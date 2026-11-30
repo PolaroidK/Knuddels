@@ -1,0 +1,2 @@
+/* Zeigt den aktuellen Stand aller Knuffeln-Mitspieler. */
+.players{border-top:1px solid #aa916c;padding:7px 13px;background:#f8f1e2}.players:before{display:block;margin-bottom:4px;color:#765439;font-size:10px;font-weight:800;letter-spacing:.12em;content:'SPIELSTAND'}.player{margin:3px 0;font-size:12px}.player.you{font-weight:800}

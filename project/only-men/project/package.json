@@ -1,0 +1,25 @@
+{
+  "name": "onlymen",
+  "version": "1.0.0",
+  "buildNumber": 1,
+  "private": true,
+  "description": "Knuddels-UserApp OnlyMen Kontaktlounge",
+  "scripts": {
+    "build": "node tools/buildDist.js",
+    "check:dist": "node tools/buildDist.js --check",
+    "check:structure": "node tools/checkStructure.js",
+    "audit:platform": "node tools/auditKnuddelsPlatform.js",
+    "test": "node --check tools/buildDist.js && node --check tools/checkStructure.js && node tools/testBuildLineEndings.js && node tools/testBehavior.js",
+    "test:client": "node tools/testPlatformClient.js",
+    "capture:preview": "node tools/capturePreview.js",
+    "emulator": "node tools/start-emulator.js",
+    "test:integration": "node tools/testChannelConnection.js && node tools/testVersionedUpdates.js"
+  },
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=24 <25"
+  },
+  "devDependencies": {
+    "playwright": "1.64.1"
+  }
+}

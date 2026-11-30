@@ -1,0 +1,2 @@
+/* Züge, Ablegen und Einsturz werden framegenau im three.js-Renderer animiert. */
+.tower-webgl{opacity:1;transition:opacity .18s ease}.tower-canvas:empty+.webgl-fallback:not([hidden]){display:grid}

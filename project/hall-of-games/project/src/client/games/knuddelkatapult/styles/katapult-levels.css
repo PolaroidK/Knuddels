@@ -1,0 +1,24 @@
+.level-picker{display:flex;align-items:center;gap:8px;max-width:100%;min-height:44px;margin-top:4px;padding:5px 0;border:0;background:transparent;color:var(--channel-muted);text-align:left;font-size:13px;line-height:1.35}
+.level-picker:hover:not(:disabled){background:transparent;color:var(--channel-ink);border:0}.level-picker>span:first-child{overflow-wrap:anywhere}
+.level-picker:disabled{opacity:1;cursor:default}.level-picker:disabled>.level-chevron{visibility:hidden}
+.katapult-header>div:first-child{min-width:0}
+.save-state{display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-size:11px;color:var(--channel-muted);min-height:17px}
+.save-state>button{font-size:11px;padding:4px 8px;min-height:44px}
+.katapult-levels-panel{width:min(850px,100%);padding:20px}
+.katapult-levels-panel>header{display:flex;align-items:center;justify-content:space-between;gap:16px;position:sticky;top:-20px;z-index:2;padding:4px 0 12px;background:var(--channel-ground)}
+.katapult-levels-panel>header h2{margin:0}.katapult-levels-panel>p{color:var(--channel-muted);font-size:13px}
+.katapult-level-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.katapult-chapters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:14px 0}
+.katapult-chapters>button{min-width:0;padding:9px 6px;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
+.katapult-chapters>button[aria-pressed=true]{color:var(--channel-ink);border-color:#e7c47d;background:var(--channel-elevated)}
+@media(max-width:600px){.katapult-chapters{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.katapult-level-card{display:flex;flex-direction:column;gap:6px;min-width:0;padding:0 0 12px;overflow:hidden;text-align:left;border:1px solid var(--channel-line);background:var(--channel-surface);border-radius:12px}
+.katapult-level-card:hover:not(:disabled),.katapult-chapters>button:hover:not(:disabled){background:var(--channel-surface);color:var(--channel-ink);border-color:#e7c47d}
+.katapult-level-card[aria-current=true]{border-color:#e7c47d;box-shadow:0 0 0 1px #e7c47d55}
+.katapult-level-card>strong,.katapult-level-card>span,.katapult-level-card>small{padding:0 12px;overflow-wrap:anywhere}
+.katapult-level-card>strong{font-size:14px;line-height:1.35}.katapult-level-card>span{font-size:12px;color:var(--channel-muted)}
+.katapult-level-card>small{margin-top:auto;font-size:11px;color:var(--channel-muted)}.katapult-level-card.is-complete>small{color:var(--channel-success)}
+.katapult-level-preview{position:relative;width:100%;aspect-ratio:4/3;overflow:hidden;background:#102546;border-bottom:1px solid #c6a26544}
+.katapult-level-world{position:absolute;left:0;top:0;width:1200px;height:600px;transform-origin:0 0;background:url('../assets/lantern-garden-v1.png') center/100% 100% no-repeat;pointer-events:none}
+.katapult-level-world .physics-body{will-change:auto}
+@media(max-width:600px){.katapult-levels{padding:10px}.katapult-levels-panel{padding:14px;max-height:calc(100dvh - 20px)}.katapult-levels-panel>header{top:-14px}.katapult-level-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.katapult-level-card>strong{font-size:13px}.katapult-level-card>strong,.katapult-level-card>span,.katapult-level-card>small{padding:0 9px}.katapult-levels-panel>p{font-size:12px}.level-picker{font-size:12px}}

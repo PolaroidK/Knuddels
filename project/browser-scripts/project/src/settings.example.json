@@ -1,0 +1,93 @@
+{
+  "enableReportOverlay": "ja",
+  "enableReportRequestlink": "an",
+  "currentStyle": "Dark",
+  "enableAutoRefresh": "nein",
+  "overViewRefreshInterval": "5000",
+  "expandReportContents": "nein",
+  "enableActionFilter": "nein",
+  "enableGuiltyFilter": "ja",
+  "colorSelectReporter": "#06bc06",
+  "colorSelectReported": "#c76060",
+  "enableDeeplTranslation": "nein",
+  "enableDeeplTranslationRow": "nein",
+  "deeplAPIKey": "",
+  "showDetailsInOverview": "ja",
+  "remindReports": [],
+  "textTemplates": {
+    "botCommand": {
+      "title": "Bot",
+      "text": "#\n_Sanktion:_ Permanent gesperrt.\n_Grund:_ Es handelt sich hierbei um einen Botnick.\n#"
+    },
+    "scammerCommand": {
+      "title": "Scammer",
+      "text": "#\n_Sanktion:_ Permanent gesperrt.\n_Grund:_ Inhalte weisen deutlich auf einen Scammer hin. \n_Loginland:_ [Loginland]\n#"
+    },
+    "nagbCommand": {
+      "title": "NAGB",
+      "text": "#\n_Sanktion:_ Permanent gesperrt.\n_Grund:_ Nickname ist _{reason}_ und damit AGB widrig.\n#"
+    },
+    "vknCommand": {
+      "title": "VKN",
+      "text": "#\n_Sanktion:_ Permanent gesperrt.\n_Grund:_ Nick wurde rein aus Verkaufsabsichten registriert. [Begründung]\n#"
+    },
+    "paarCommand": {
+      "title": "Paar",
+      "text": "#\n_Sanktion:_ Permanent gesperrt.\n_Grund:_ Augenscheinlich ein Paarnick.\n#"
+    },
+    "provoCommand": {
+      "title": "Provo",
+      "text": "#\n_Sanktion:_ Permanent gesperrt.\n_Grund:_ Bekannter Provo-User, der auf der Provoliste steht und hier erneut durch Provokatives / Beleidigendes Verhalten auffällt.\n_User:_ {provouser}\n#"
+    },
+    "srelCommand": {
+      "title": "SREL",
+      "text": "\n_Sanktion:_ Permanent gesperrt.\n_Grund:_ [Begründung]#\n#"
+    },
+    "ftCommand": {
+      "title": "FT",
+      "text": "#\n_Sanktion:_ Permanent gesperrt.\n_Fotoadministration:_ Als pornographisch / freizügig entfernt, 7 Tage ULS\n\n_Grund:_ [Bildbeschreibung]#\n#"
+    },
+    "scamCommand": {
+      "title": "Scam",
+      "text": "#\n_Sanktion:_ Permanent gesperrt.\n_Fotoadministration:_ als fakeversuch ausgeblendet\n_Scamfunde:_ [Scamlink]\n#"
+    },
+    "tyCommand": {
+      "title": "TY",
+      "text": "#\n_Sanktion:_ Permanent gesperrt (ty).\n_Grund:_ Gemeldete Person ist nach eigenen Angaben jünger als 18 Jahre.\n#"
+    },
+    "vslCommand": {
+      "title": "VSL",
+      "text": "#\n_Sanktion:_ Permanent gesperrt (VSL).\n_Grund:_ Berechtigte Zweifel an den Angaben.\n\n[Begründung]\n#"
+    },
+    "fakeAgeCommand": {
+      "title": "FAKE-Alter",
+      "text": "#\n_Sanktion:_ Permanent gesperrt (fake).\n_Grund:_ Gibt ein abweichendes Alter zu.\n#",
+      "macroText": "Gibt abweichendes Alter zu"
+    },
+    "fakeGenderCommand": {
+      "title": "FAKE-Geschlecht",
+      "text": "#\n_Sanktion:_ Permanent gesperrt (fake).\n_Grund:_ Gibt ein abweichendes Geschlecht zu.\n#",
+      "macroText": "Gibt abweichendes Geschlecht zu"
+    },
+    "agbCommand": {
+      "title": "AGB Verstoß",
+      "text": "#\n_Fotoadministration:_ Als AGB Verstoß entfernt.\n_Verstoßnummer:_ [Verstoß]\n_ULS:_ [uls]\n\n_Grund:_ [Beschreibung]\n#"
+    },
+    "kiFakeCommand": {
+      "title": "KI (Fakeversuch)",
+      "text": "#\n_Fotoadministration:_ Als Fakeversuch ausgeblendet.\n_Grund:_ Bild ist laut Hive zu [Wert]% KI generiert. Untertitel KI [nicht] vorhanden.\n#"
+    },
+    "kiAGBCommand": {
+      "title": "KI (AGB Verstoß)",
+      "text": "#\n_Fotoadministration:_ Als AGB Verstoß entfernt.\n_Verstoßnummer:_ [Verstoß]\n_ULS:_ [uls]\n\n_Grund:_ Bild ist laut Hive zu [Wert]% KI generiert. Untertitel KI [nicht] vorhanden.\n#"
+    },
+    "recognizableCommand": {
+      "title": "Foto: nicht erkennbar",
+      "text": "#\n_Fotoadministration:_ Als nicht erkennbar ins Album verschoben.\n_Verstoßnummer:_ {count}\n_ULS:_ {uls}\n_Grund:_ Person ist nicht erkennbar.[Beschreibung]\n#"
+    },
+    "selfCommand": {
+      "title": "Foto: nicht selbst",
+      "text": "#\n_Fotoadministration:_ Als nicht selbst ins Album verschoben.\n_Verstoßnummer:_ {count}\n_ULS:_ {uls}\n_Grund:_ [Beschreibung]\n#"
+    }
+  }
+}

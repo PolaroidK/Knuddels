@@ -1,0 +1,465 @@
+html {
+  color-scheme: light;
+  --ac-page: white;
+  --ac-text: black;
+  --ac-row: #eee;
+  --ac-case-link: red;
+  --ac-heading-even: rgba(175, 142, 232, 0.6);
+  --ac-calendar-page: #fff;
+  --ac-calendar-day: #f5f2fa;
+  --ac-calendar-border: #dfd8e9;
+  --ac-calendar-muted: #827a8d;
+  --ac-calendar-hover: #eee5fc;
+  --ac-calendar-accent: #825cbb;
+  background-color: white;
+}
+
+.translate:not(.translateActive):hover {
+  filter: hue-rotate(180deg);
+  cursor: pointer;
+}
+
+.translateActive {
+  filter: grascale(1);
+}
+
+.bsf {
+  background-color: #a9f5e1 !important;
+}
+
+.quotedMessage {
+  background-color: rgba(220, 80, 80, 0.5) !important;
+  border-radius: 3px;
+  padding: 1px 3px;
+}
+.caseinfo2 {
+  background-color: #f2f2f2 !important;
+  margin-left: -5px;
+}
+
+.logoutLink {
+  text-decoration: none;
+}
+
+.loginForm {
+  background-color: #fff !important;
+  border: 1px solid #e6e6e6 !important;
+  border-radius: 5px;
+  padding-left: 10px;
+}
+
+.memberWrapper {
+  border: 1px solid #e6e6e6 !important;
+  padding: 10px;
+  border: #838b8b solid 1px;
+  border-radius: 5px;
+}
+
+.hilite {
+  background-color: #f3e2a9 !important;
+}
+
+.memberWrapper:hover,
+.loginForm:hover {
+  border: 1px solid rgb(175, 142, 232) !important;
+
+  h3 {
+    color: rgb(175, 142, 232);
+  }
+}
+
+hr {
+  width: 1020px;
+}
+
+.log {
+  overflow-x: hidden !important;
+}
+
+.infoMessage {
+  background-color: #fff !important;
+  border: none !important;
+  width: 500px !important;
+}
+
+.log,
+.content-type-section {
+  background-color: white !important;
+  gap: 0.4em !important;
+}
+
+.content-type-section p {
+  padding: 0;
+  margin: 0;
+  width: 98%;
+  padding-left: 2px;
+  padding-right: 5px;
+}
+
+.configContent .reportContent .content-type-section p {
+  padding: 0;
+  margin: 0;
+  width: 730;
+  padding-left: 2px;
+  padding-right: 5px;
+}
+
+.content-type-section h4 {
+  background-color: #f7f8e0 !important;
+}
+
+.content-type-section h4 {
+  background-color: lightgray !important;
+}
+
+/* °r° soll im Kommentar nur die Farbe zurücksetzen. */
+.commentOutput .colorReset {
+  font-size: inherit !important;
+  font-weight: inherit;
+  font-style: inherit;
+  text-decoration: inherit;
+}
+
+#footer {
+  padding: 15px;
+  padding-left: 0;
+  padding-right: 0;
+  padding-top: 20px;
+  color: #000;
+  font-size: 11px;
+  margin-top: 300px;
+  text-align: right;
+}
+
+#reportInfo {
+  font-size: 14px;
+  padding-top: 10px;
+}
+
+#header {
+  background-color: rgb(175, 142, 232) !important;
+  font-family: "Bahnschrift", "Segoe UI", sans-serif;
+  font-size: 30px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  width: 100%;
+  height: 245px;
+  margin: 0;
+  color: white;
+  background-image: url(https://i.ibb.co/HpB34x6b/exec-6417f36c-f8dd-4ed0-9ef8-a5b5cc9d2a86.png);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  text-align: center;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.55), 0 1px 1px rgba(0, 0, 0, 0.45);
+}
+
+#main {
+  background-color: white;
+  padding: 0px;
+  margin: 0px;
+  font-size: 14px;
+}
+
+.commentOutput {
+  width: 800px;
+  font-size: 14px !important;
+  line-height: 1.3 !important;
+  /*max-width: 700px; */
+}
+
+.commentOutput * {
+  font-size: 14px !important;
+  line-height: 1.3 !important;
+}
+
+.configContent .commentOutput,
+.reportContent .commentOutput {
+  width: 600px;
+}
+
+#navi {
+  position: absolute;
+  top: 180px;
+  left: 0;
+  width: 100%;
+  text-align: center;
+  color: rgb(175, 142, 232);
+  font-family: "Bahnschrift", "Segoe UI", sans-serif;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: 0.15px;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+}
+
+#navi a {
+  color: white;
+  font-family: "Bahnschrift", "Segoe UI", sans-serif;
+  font-size: 20px;
+  font-weight: 600;
+  padding-left: 10px;
+  padding-right: 10px;
+  text-decoration: none;
+}
+
+#navi a:hover {
+  color: rgb(175, 142, 232);
+}
+
+a {
+  color: rgb(175, 142, 232);
+  font-weight: bold;
+}
+
+a:hover {
+  color: #ff0000;
+}
+
+.loginDetail {
+  color: white;
+  font-family: "Bahnschrift", "Segoe UI", sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.1px;
+  position: absolute;
+  top: 10px;
+  right: 20px;
+  max-width: 350px;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+}
+
+.content-type-section {
+  background-color: #f0f0f0;
+}
+
+.content-type-section p {
+  padding-top: 0;
+  padding-bottom: 0;
+  margin: 0;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: "Bahnschrift", "Segoe UI", sans-serif;
+  font-size: 14px;
+  line-height: 1.3;
+  overflow-x: hidden;
+}
+
+button, input, select, textarea {
+  font-family: "Bahnschrift", "Segoe UI", sans-serif;
+  font-size: inherit;
+}
+
+input, textarea {
+  caret-color: #1c1c1c;
+}
+
+table {
+  font-size: 14px;
+  border-collapse: collapse;
+  margin-top: 1em;
+  margin-bottom: 1em;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+table td:first-child {
+  text-align: left;
+  width: 100px;
+  padding-left: 5px;
+  padding-right: 10px;
+}
+
+tr:nth-child(odd):not(:first-child) {
+  background: #eee;
+}
+
+td:not(:first-child) {
+  padding-top: 5px;
+  padding-bottom: 5px;
+}
+
+/* td:last-child { width: 0px; } */
+
+td:nth-child(3) {
+  max-width: 300px;
+}
+
+td a {
+  color: #ff0000;
+  text-decoration: none;
+}
+
+td {
+  vertical-align: top;
+  max-width: 200px;
+}
+
+th {
+  background-color: rgba(175, 142, 232, 0.5);
+  font-weight: bold;
+  padding: 5px;
+}
+
+th:nth-child(even) {
+  background-color: rgba(175, 142, 232, 0.6);
+}
+
+tr:not(:first-child):hover {
+  background-color: rgba(175, 142, 232, 0.3);
+}
+
+.modern-button {
+  background-color: rgba(175, 142, 232, 1);
+  border: 1px solid transparent;
+  border-radius: 3px;
+  box-shadow: rgba(255, 255, 255, 0.4) 0 1px 0 0 inset;
+  box-sizing: border-box;
+  color: #fff;
+  cursor: pointer;
+  font-family: "Bahnschrift", "Segoe UI", sans-serif;
+  font-size: 14px;
+  font-weight: bold;
+  line-height: 1.15385;
+  outline: none;
+  padding: 4px 0.4em;
+  position: relative;
+  text-align: center;
+  text-decoration: none;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+  vertical-align: baseline;
+  white-space: nowrap;
+}
+
+.modern-button:hover,
+.modern-button:focus {
+  background-color: rgba(175, 142, 232, 0.7);
+}
+
+.modern-button:focus {
+  box-shadow: 0 0 0 4px rgba(175, 142, 232, 0.15);
+}
+
+.modern-button:active {
+  background-color: rgba(175, 142, 232, 0.3);
+  box-shadow: none;
+}
+
+.modal,
+.config {
+  font-size: 13px;
+  display: none; /* Hidden by default */
+  position: fixed; /* Stay in place */
+  z-index: 1; /* Sit on top */
+  padding-top: 100px; /* Location of the box */
+  left: 0;
+  top: 0;
+  width: 100%; /* Full width */
+  height: 100%; /* Full height */
+  overflow: hidden !important; /* Enable scroll if needed */
+  background-color: rgb(0, 0, 0); /* Fallback color */
+  background-color: rgba(0, 0, 0, 0.7); /* Black w/ opacity */
+}
+
+
+/* Modal Content */
+.modal-content {
+  background-color: white;
+  margin: auto;
+  padding: 20px;
+  border: 1px solid #888;
+  width: 800px;
+  height: 700px;
+  border-radius: 10px;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.configContent,
+.reportContent {
+  height: 100px;
+  height: 650px;
+  overflow-x: hidden;
+}
+
+details {
+  font-size: 14px;
+}
+
+a > .close {
+  color: #aaaaaa;
+  float: right;
+  font-size: 28px;
+  font-weight: bold;
+  font-family: "Bahnschrift", "Segoe UI", sans-serif;
+}
+
+.close:hover,
+.close:focus {
+  color: #000;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+#changelog,
+#settings {
+  font-size: 10px;
+}
+ul#tabs {
+  position: relative;
+  list-style-type: none;
+  padding: 0;
+  width: 100%;
+  -webkit-filter: drop-shadow(0 0 8px rgba(0, 0, 0, 0.2));
+
+  li {
+    float: left;
+
+    > input {
+      display: none;
+
+      &:checked {
+        ~ label {
+          color: #000;
+          border-bottom-color: transparent;
+        }
+        ~ section {
+          display: block;
+          z-index: 1;
+          -webkit-transition-delay: 0.5s;
+        }
+      }
+    }
+    > label {
+      display: block;
+      padding: 8px;
+      background: #fff;
+      border-top-left-radius: 4px;
+      border-top-right-radius: 4px;
+      border-right: 1px solid rgba(0, 0, 0, 0.2);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.2);
+    }
+    > section {
+      position: absolute;
+      display: none;
+      overflow: hidden;
+      padding: 8px;
+      left: 0;
+      right: 0;
+      background: #fff;
+      text-align: left;
+      -webkit-transition: max-height 0.5s ease-in-out;
+      border-bottom-left-radius: 4px;
+      border-bottom-right-radius: 4px;
+    }
+  }
+}
+
+.markMapHilite { background-color: #c9a227; }
+.markMapBsf { background-color: #2aa583; }

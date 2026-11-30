@@ -1,0 +1,66 @@
+/* Ergebnis und nächste Aktion bleiben nach der letzten Bewegung in der Brettszene. */
+#result {
+  position: absolute;
+  z-index: 40;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  gap: 8px 12px;
+  width: min(94%, 430px);
+  max-height: calc(100% - 20px);
+  overflow: auto;
+  padding: 15px;
+  border: 1px solid #f0d68a;
+  border-radius: 18px;
+  background:
+    linear-gradient(
+      145deg,
+      #193b35f5,
+      #071b29fa);
+  box-shadow: 0 12px 36px #000e;
+  color: #fff4d8;
+}
+#result-figure {
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+  align-self: center;
+}
+#result h2 {
+  margin: 0 0 6px;
+  font: 700 23px/1.15 Georgia, serif;
+  color: #f5d77e;
+  overflow-wrap: anywhere;
+}
+#result p {
+  margin: 0;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+#replay {
+  grid-column: 1/-1;
+  justify-self: stretch;
+  background: linear-gradient(#f5dc8b, #ba8029);
+  color: #182238;
+}
+@media (max-height:480px) {
+  #result {
+    bottom: 4px;
+    max-height: calc(100% - 8px);
+    padding: 8px;
+    grid-template-columns: 40px minmax(0, 1fr);
+    gap: 4px 8px;
+  }
+  #result-figure {
+    width: 40px;
+    height: 40px;
+  }
+  #result h2 {
+    font-size: 18px;
+  }
+  #result p {
+    font-size: 12px;
+  }
+}

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Knuno | Hall of Games</title>
+  <link rel="stylesheet" href="styles/knuno.css">
+  <link rel="stylesheet" href="styles/knuno-responsive.css">
+  <link rel="stylesheet" href="styles/knuno-call.css">
+  <link rel="stylesheet" href="../../styles/game-help.css">
+  <script defer src="../../app/channel-theme.js"></script><script defer src="../../app/hog-sound-catalog.js"></script><script defer src="../../app/hog-sound.js"></script><script defer src="../../app/hog-defeat.js"></script><script defer src="../../app/hog-game-sounds.js"></script><script defer src="../../app/hog-board-result.js"></script>
+  <script defer src="../../app/hog-state-sync.js"></script>
+  <script defer src="../../app/game-notice.js"></script>
+  <script defer src="../../app/hog-victory-overlay.js"></script>
+  <script defer src="../../app/hog-victory-particles.js"></script>
+  <script defer src="../../app/hog-victory-timeline.js"></script>
+  <script defer src="../../app/hog-victory-sound.js"></script>
+  <script defer src="../../app/hog-victory-fireworks.js"></script>
+  <script defer src="../../app/hog-victory.js"></script>
+  <script defer src="../../app/hog-resign-confirmation.js"></script>
+  <script defer src="app/knuno-transport.js"></script>
+  <script defer src="app/knuno-information.js"></script>
+  <script defer src="app/knuno-sounds.js"></script><script defer src="app/knuno-game.js"></script>
+  <script defer src="../../app/game-help.js"></script>
+<link rel="stylesheet" href="../../styles/game-viewport.css"><link rel="stylesheet" href="../../styles/game-frame.css"><link rel="stylesheet" href="../../styles/game-overlays.css"><script defer src="../../app/gameViewportMetrics.js"></script><script defer src="../../app/hog-runtime-activity.js"></script><script defer src="../../app/gameFrame.js"></script><link rel="stylesheet" href="../../styles/hog-board-result.css"></head>
+<body data-game-help="knuno" data-game-id="knuno">
+  <main id="game" hidden>
+    <header><b>Knuno</b><span>Hall of Games</span><b id="timer" aria-label="Zugzeit" hidden></b><span id="version"></span></header>
+    <section class="opponents"><article><small>DU</small><strong id="you"></strong><span><b id="you-count">0</b> <span id="you-cards">Karten</span> <b id="you-call" class="knuddel-call" hidden>Knuddel!</b></span></article><article><small>GEGNER</small><strong id="opponent"></strong><span><b id="opponent-count">0</b> <span id="opponent-cards">Karten</span> <b id="opponent-call" class="knuddel-call" hidden>Knuddel!</b></span></article></section>
+    <p id="hint" role="status" aria-live="polite"></p>
+    <section class="play-table" aria-label="Knuno-Tisch"><div class="table-felt"><img class="table-emblem" src="../../assets/brand/hall-of-games-emblem-silver-v3.png" alt=""><button id="deck" class="draw-pile" type="button" aria-label="Karte ziehen"><span>ZIEHEN</span></button><div class="discard-pile"><span class="table-label">ABLAGE</span><div id="top" class="card" aria-label="Oberste Karte"></div><span id="current-colour"></span></div></div></section>
+    <section id="colours" role="dialog" aria-modal="true" aria-labelledby="colour-title" hidden><div class="colour-dialog"><h2 id="colour-title">Farbe wählen</h2><div class="colour-options"><button data-colour="red" type="button">Rot</button><button data-colour="yellow" type="button">Gelb</button><button data-colour="blue" type="button">Blau</button><button data-colour="green" type="button">Grün</button></div><button id="colour-cancel" type="button">Abbrechen</button></div></section>
+    <section id="hand" aria-label="Deine Handkarten"></section>
+    <footer><button id="call">Knuddel!</button><button id="catch">Erwischt!</button><button id="resign">Aufgeben</button><button id="replay" hidden>Zurück zur Lobby</button></footer>
+  </main>
+</body>
+</html>

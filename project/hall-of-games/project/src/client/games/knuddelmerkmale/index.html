@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Knuddelmerkmale | Hall of Games</title>
+  <link rel="stylesheet" href="styles/knuddelmerkmale.css">
+  <link rel="stylesheet" href="styles/knuddelmerkmale-responsive.css">
+  <link rel="stylesheet" href="../../styles/game-help.css">
+  <link rel="stylesheet" href="../../styles/game-viewport.css">
+  <link rel="stylesheet" href="../../styles/game-frame.css">
+  <link rel="stylesheet" href="../../styles/game-overlays.css">
+  <script defer src="../../app/channel-theme.js"></script><script defer src="../../app/hog-sound-catalog.js"></script><script defer src="../../app/hog-sound.js"></script><script defer src="../../app/hog-defeat.js"></script><script defer src="../../app/hog-game-sounds.js"></script><script defer src="../../app/hog-board-result.js"></script><script defer src="../../app/game-notice.js"></script>
+  <script defer src="../../app/hog-state-sync.js"></script>
+  <script defer src="../../app/hog-victory-overlay.js"></script>
+  <script defer src="../../app/hog-victory-particles.js"></script>
+  <script defer src="../../app/hog-victory-timeline.js"></script>
+  <script defer src="../../app/hog-victory-sound.js"></script>
+  <script defer src="../../app/hog-victory-fireworks.js"></script>
+  <script defer src="../../app/hog-victory.js"></script>
+  <script defer src="../../app/hog-resign-confirmation.js"></script>
+  <script defer src="app/knuddelmerkmale-transport.js"></script>
+  <script defer src="app/knuddelmerkmale-slots.js"></script>
+  <script defer src="app/knuddelmerkmale-view.js"></script>
+  <script defer src="app/knuddelmerkmale-motion.js"></script>
+  <script defer src="app/knuddelmerkmale-interactions.js"></script>
+  <script defer src="../../app/game-help.js"></script>
+  <script defer src="../../app/gameViewportMetrics.js"></script>
+  <script defer src="../../app/hog-runtime-activity.js"></script>
+  <script defer src="../../app/gameFrame.js"></script>
+<link rel="stylesheet" href="../../styles/hog-board-result.css"></head>
+<body data-game-help="knuddelmerkmale" data-game-id="knuddelmerkmale">
+  <main class="merkmale-shell">
+    <header class="game-brand"><strong>Knuddelmerkmale</strong><span>Hall of Games</span><span id="version"></span></header>
+    <section id="game" class="merkmale-game" hidden>
+      <header class="game-head">
+        <div class="task"><h1 id="phase-title">Gib die Figur vor</h1><p id="status" aria-live="polite">Partie wird vorbereitet …</p></div>
+        <div id="timer-card" class="timer-card"><span>ZUGZEIT</span><b id="timer">–</b></div>
+      </header>
+      <div class="players"><span id="you-name">Du</span><i aria-hidden="true"></i><span id="opponent-name">Gegner</span></div>
+      <section id="table" class="table">
+        <div class="board-stage">
+          <span class="stage-label">SPIELBRETT <i></i> 4 × 4</span>
+          <div id="board" class="merkmale-board" aria-label="Knuddelmerkmale Spielbrett"></div>
+          <section id="result" class="result" hidden aria-live="assertive" data-hog-result="#board" data-hog-result-actions="#replay"><h2 id="result-title"></h2><p id="result-detail"></p></section>
+        </div>
+        <aside id="selection-panel" class="piece-panel">
+          <div class="panel-heading"><h2 id="selection-title">Gib eine Figur vor</h2><p id="selection-help">Wähle eine freie Figur für den nächsten Zug.</p></div>
+          <div id="selection" class="selection" aria-label="Alle 16 Knuddelmerkmale-Figuren"></div>
+
+        </aside>
+      </section>
+      <footer><button id="resign" type="button">Aufgeben</button><button id="replay" type="button" hidden>Zurück zur Lobby</button></footer>
+    </section>
+  </main>
+</body>
+</html>

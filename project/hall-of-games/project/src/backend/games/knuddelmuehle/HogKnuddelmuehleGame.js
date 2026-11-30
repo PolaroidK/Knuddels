@@ -1,0 +1,10 @@
+// Baut das eigenständige Knuddelmühle-Paket aus Regeln, UI und Transport.
+require('server/games/knuddelmuehle/ui/HogKnuddelmuehleGuide.js');
+require('server/games/knuddelmuehle/domain/KnuddelmuehleGeometry.js');
+require('server/games/knuddelmuehle/domain/KnuddelmuehleSnapshot.js');
+require('server/games/knuddelmuehle/domain/KnuddelmuehleMatch.js');
+require('server/games/knuddelmuehle/domain/KnuddelmuehleComputer.js');
+require('server/games/knuddelmuehle/ui/HogKnuddelmuehleOverlay.js');
+require('server/games/knuddelmuehle/ui/HogKnuddelmuehleEvents.js');
+require('server/games/knuddelmuehle/ui/HogKnuddelmuehleLobby.js');
+HOG.games.knuddelmuehle = { create: function (shared) { var overlay = HOG.ui.createKnuddelmuehleOverlay(shared.settings), lobby, events; events = HOG.ui.createKnuddelmuehleEvents(HOG.game.createKnuddelmuehleMatch(), { openGame: overlay.openGame, openGameForUser: overlay.openGameForUser, onGameFinished: function (game) { if (shared.results) { shared.results.announce({ title: 'Knuddelmühle' }, game); } }, onFinished: function (game) { HOG.core.finishLobbyGame(lobby, game); }, reopenLobby: function (user) { overlay.close(user); lobby.open(user); } }); lobby = HOG.ui.createKnuddelmuehleLobby(shared.lobbyFactory, events); return { id: 'knuddelmuehle', catalog: { id: 'knuddelmuehle', title: 'Knuddelmühle', subtitle: '1 gegen 1 oder Computer', description: 'Bilde Mühlen und knuddel deine Gegner vom Brett.', icon: 'game-fallback', image: 'assets/game-art/knuddelmuehle-card.jpg' }, eventPrefixes: ['hog:lobby:knuddelmuehle:', 'hog:muehle:'], onEventReceived: function (user, type, data, session) { if (type.indexOf('hog:lobby:knuddelmuehle:') === 0) { lobby.onEventReceived(user, type, data, session); } else { events.onEventReceived(user, type, data, session); } }, onUserLeft: function (user) { events.onUserLeft(user); lobby.onUserLeft(user); }, activeGameCount: events.activeGameCount, drain: events.drain, notifyShutdown: function () { lobby.notifyShutdown(); events.notifyShutdown(); }, lobby: lobby }; } };

@@ -1,0 +1,2 @@
+/* Solo-Lobbys behalten nur die tatsächlich benötigte Konfiguration. */
+.lobby-solo .hog-lobby .lobby-workspace{grid-template-columns:minmax(0,1fr);width:100%;max-width:560px;margin-inline:auto}

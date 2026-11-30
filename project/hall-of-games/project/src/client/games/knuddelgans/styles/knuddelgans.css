@@ -1,0 +1,263 @@
+/* Auf breiten Ansichten bleibt das Landschaftsbrett groß; Status und Aktionen stehen daneben. */
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+* {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+#loading {
+  display: grid;
+  place-items: center;
+  min-height: var(--hog-view-height,100vh);
+  background: #071727;
+  color: #e4c16e;
+  font: 700 16px Georgia, serif;
+}
+#game {
+  height: var(--hog-view-height,100vh);
+  min-height: 0;
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr) auto;
+  gap: 8px;
+  padding: 10px;
+  background:
+    radial-gradient(
+      ellipse at top,
+      #173b39,
+      #071727 80%);
+  color: #f5f3f8;
+  font: 14px/1.35 Arial, sans-serif;
+}
+header {
+  min-height: 30px;
+  padding-right: 48px;
+  display: flex;
+  align-items: center;
+}
+header h1 {
+  margin: 0;
+  color: #e4c16e;
+  font: 700 22px Georgia, serif;
+}
+#players {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 6px;
+  max-width: 1060px;
+  width: 100%;
+  justify-self: center;
+}
+.player-card {
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr);
+  column-gap: 7px;
+  min-width: 0;
+  min-height: 50px;
+  padding: 5px 8px;
+  border: 1px solid #4c6b62;
+  border-radius: 10px;
+  background: #0b2227;
+  color: #f5f3f8;
+  text-align: left;
+  cursor: pointer;
+}
+.player-card img {
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+  grid-row: 1/3;
+  align-self: center;
+}
+.player-card b {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 14px;
+}
+.player-card small {
+  font-size: 14px;
+  color: #dfdbc5;
+  overflow-wrap: anywhere;
+}
+.player-card.active-player {
+  border-color: #e4c16e;
+  box-shadow: inset 0 0 0 1px #e4c16e55;
+}
+.player-card:disabled {
+  cursor: default;
+}
+button:focus-visible,
+#board-viewport:focus-visible {
+  outline: 3px solid #fff1af;
+  outline-offset: -3px;
+}
+.controls {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 12px;
+  border: 1px solid #746b52;
+  border-radius: 12px;
+  background: #0c1e2be6;
+}
+.controls > div:not(.resign-actions) {
+  min-width: 0;
+}
+.controls small {
+  display: block;
+  margin-top: 3px;
+  overflow-wrap: anywhere;
+  color: #d6ddcf;
+}
+.controls #clock {
+  color: #ffdb7d;
+  font-weight: bold;
+}
+.controls #action-error {
+  color: #ffd7ce;
+}
+.controls button,
+.board-tools button,
+#replay {
+  min-height: 44px;
+  padding: 9px 12px;
+  border: 1px solid #b18b44;
+  border-radius: 8px;
+  background: #172d32;
+  color: #f7f0db;
+  font: 700 14px Arial, sans-serif;
+  cursor: pointer;
+}
+.roll-button {
+  min-width: 154px;
+  min-height: 58px !important;
+  background: linear-gradient(#f5dc8b, #ba8029) !important;
+  color: #182238 !important;
+  box-shadow: inset 0 1px #fff8, 0 3px 8px #0008;
+}
+.roll-button:disabled {
+  opacity: .48;
+  filter: grayscale(.45);
+  cursor: wait;
+}
+.resign-actions {
+  display: flex;
+  align-items: center;
+  justify-self: end;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+@media (max-width:600px) {
+  #game {
+    padding: 6px;
+    gap: 6px;
+  }
+  header h1 {
+    font-size: 20px;
+  }
+  #players {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .player-card {
+    grid-template-columns: 24px minmax(0, 1fr);
+    padding: 4px 6px;
+  }
+  .player-card img {
+    width: 24px;
+    height: 28px;
+  }
+  .controls {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 6px;
+    padding: 6px;
+  }
+  .controls > div:not(.resign-actions) {
+    grid-column: 1/-1;
+    grid-row: 1;
+  }
+  .roll-button {
+    grid-column: 1;
+    min-width: 0;
+  }
+  .resign-actions {
+    grid-column: 2;
+  }
+}
+@media (max-height:480px) {
+  #game {
+    gap: 4px;
+    padding: 4px;
+  }
+  header {
+    min-height: 24px;
+  }
+  header h1 {
+    font-size: 18px;
+  }
+  #players {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .player-card {
+    min-height: 38px;
+    grid-template-columns: 24px minmax(0, 1fr);
+    padding: 2px 6px;
+  }
+  .player-card img {
+    width: 24px;
+    height: 28px;
+  }
+  .controls {
+    padding: 4px 8px;
+  }
+  .roll-button {
+    min-height: 44px !important;
+  }
+  .controls small {
+    margin-top: 0;
+  }
+}
+@media (min-width:900px) {
+  #game {
+    grid-template-columns: minmax(0, 1fr) 280px;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+  }
+  header {
+    grid-column: 1/-1;
+  }
+  #players {
+    grid-column: 2;
+    grid-row: 2;
+    grid-template-columns: 1fr;
+    align-self: start;
+  }
+  #table {
+    grid-column: 1;
+    grid-row: 2/4;
+  }
+  .controls {
+    grid-column: 2;
+    grid-row: 3;
+    grid-template-columns: 1fr;
+    gap: 10px;
+    padding: 12px;
+  }
+  .controls > div:not(.resign-actions) {
+    grid-row: 1;
+  }
+  .roll-button {
+    grid-row: 2;
+  }
+  .resign-actions {
+    grid-row: 3;
+    justify-self: stretch;
+  }
+  .resign-actions #resign {
+    width: 100%;
+  }
+}

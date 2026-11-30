@@ -1,0 +1,60 @@
+name: Repository-Stamm prüfen
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'README.md'
+      - 'AGENTS.md'
+      - 'agent-rules.json'
+      - '.gitignore'
+      - '.gitattributes'
+      - '.gitmodules'
+      - 'project/tools/**'
+      - 'project/*/UEBERBLICK.md'
+      - '.github/workflows/**'
+  pull_request:
+    paths:
+      - 'README.md'
+      - 'AGENTS.md'
+      - 'agent-rules.json'
+      - '.gitignore'
+      - '.gitattributes'
+      - '.gitmodules'
+      - 'project/tools/**'
+      - 'project/*/UEBERBLICK.md'
+      - '.github/workflows/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  structure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: 24
+      - name: Einstiege, Regeldatei, Bereichswurzeln, Workflows und README-Verweise prüfen
+        run: node project/tools/check-repository.mjs
+      - name: Gemeinsame Artefaktbereinigung prüfen
+        run: node --test project/tools/cleanup-artifacts.test.cjs
+      - name: Inventar für UserApp-Freigaben prüfen
+        run: node --test project/tools/userapp-inventory.test.cjs project/tools/userapp-publish.test.cjs
+  userapp-freigabe:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: 24
+      - uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5.4.0
+        with:
+          dotnet-version: '10.0.x'
+      - name: Freigabe mit MyChannel Deploy prüfen
+        run: node --test project/tools/userapp-integration.test.cjs

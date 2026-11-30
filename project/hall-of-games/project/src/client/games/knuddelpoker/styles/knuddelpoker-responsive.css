@@ -1,0 +1,56 @@
+/* Ein Spielkopf, eine Handlungsanzeige und ausreichend große Würfelplätze. */
+#game>.game-heading{display:flex;flex:none;align-items:center;min-height:52px;margin:0;border-bottom:1px solid var(--channel-line);padding:4px 12px;gap:12px}
+.game-heading h1{margin:0;font-size:18px;letter-spacing:0}.game-heading #version{margin-left:auto}
+.poker-layout{flex:1;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);width:100%;height:auto;min-height:0;gap:8px;padding:8px}
+.score-panel{display:grid;grid-template-columns:150px minmax(0,1fr);align-items:center;gap:12px;padding:6px 10px}
+.score-heading{min-height:44px;padding:0;border:0;gap:8px}.score-heading .eyebrow{font-size:12px;letter-spacing:0}.score-heading strong{font-size:18px}
+.players{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;min-width:0;padding:0}
+.players:has(>.player:nth-child(3)){grid-template-columns:repeat(4,minmax(0,1fr))}
+.player{min-height:52px;grid-template-columns:28px minmax(0,1fr) auto;gap:6px;padding:5px 7px}.player.turn{transform:none}
+.player-mark{width:26px;height:26px;font-size:12px}.player-details strong{display:block;font-size:14px;line-height:1.25}.player-details>span{font-size:12px}.player-details>span:empty{display:none}.player>b{font-size:18px}
+.poker-table{display:grid;grid-template-rows:minmax(0,1fr) auto;min-height:0;padding:6px;gap:0}
+.table-topline{position:absolute;z-index:1;top:3%;right:16px;left:16px;justify-content:flex-end;min-height:20px;padding:0;font-size:14px;letter-spacing:0}
+.table-zones{position:absolute;inset:12% 6% 19%;display:grid;min-height:0;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(100px,1fr) 86px auto;margin:0;gap:8px}
+.zone{min-height:0;margin:0;border:0!important;padding:7px 10px;gap:4px}.zone-label{font-size:14px;letter-spacing:0;min-height:20px}
+.roll-zone{grid-column:1;grid-row:1}.kept-zone{grid-column:1;grid-row:2}.hand-zone{grid-column:1;grid-row:3}
+.dice,.held-dice{position:relative;isolation:isolate;min-width:0;gap:8px}
+.roll-zone .dice{flex:1;min-height:72px;overflow:hidden}.held-dice{min-height:52px;gap:5px}
+.roll-zone .die,.roll-zone .die-slot{width:64px;height:64px;max-width:none;flex:0 0 64px}
+.held-dice .die,.held-dice .die-slot{width:44px;height:44px;max-width:none;flex:0 0 44px}
+.die.held{transform:none}.die-slot{border-style:solid}.die:focus-visible{outline:2px solid var(--channel-accent);outline-offset:3px}
+.hand-zone{display:flex;min-height:48px;flex-direction:row;align-items:center;justify-content:space-between;text-align:left}
+.hand-zone .zone-label{width:auto;flex:none;gap:10px}.hand-label{min-width:0;font-size:20px;line-height:1.2;text-align:right}.hand-caption:empty{display:none}
+.hand-zone.is-revealing{visibility:hidden}
+.companion{right:10px;bottom:4px;width:38px;max-height:8%;object-fit:contain}
+.table-footer{display:grid;grid-template-rows:38px 44px;gap:4px;padding-top:4px}
+.hint{grid-row:1;min-height:0;max-height:38px;overflow:auto;margin:0;font-size:14px;line-height:1.3;align-content:safe center}
+.actions{grid-row:2;display:flex;flex-wrap:nowrap;min-height:44px;gap:6px}
+.actions .action{flex:1;min-width:0;height:44px;min-height:44px;margin:0;padding:5px 8px;font-size:14px;line-height:1.15}.actions .action.resign{margin:0}
+.poker-table:has(#event-result:not([hidden])) .table-footer{grid-template-rows:44px}.poker-table:has(#event-result:not([hidden])) .actions{grid-row:1}
+#game.is-finished .table-footer{display:none}
+.event-result #event-kicker{font-size:12px;letter-spacing:.08em}.event-result #event-detail{font-size:14px}.event-result #event-detail:empty{display:none}
+@media(max-width:720px){
+ .poker-layout{padding:6px;gap:6px}.score-panel{grid-template-columns:minmax(0,1fr);gap:4px;padding:5px 7px}
+ .score-heading{min-height:24px;flex-direction:row;justify-content:space-between}.score-heading>div{display:flex;align-items:center;gap:6px}.score-heading strong{font-size:16px}
+ .players{gap:5px}.players:has(>.player:nth-child(3)){grid-template-columns:repeat(2,minmax(0,1fr))}
+ .player{min-height:46px;padding:4px;grid-template-columns:24px minmax(0,1fr) auto;gap:4px}.player-mark{width:23px;height:23px}.player>b{font-size:16px}
+ .table-zones{grid-template-rows:minmax(100px,1fr) 82px auto;gap:6px}
+ .zone{padding:6px 8px}.roll-zone .die,.roll-zone .die-slot{width:44px;height:44px;flex-basis:44px}.dice{gap:8px}.held-dice{gap:5px}
+ .hand-zone{min-height:48px}.hand-label{font-size:18px}.companion{width:32px;max-height:8%}
+}
+@media(max-height:520px) and (orientation:landscape){
+ .poker-layout{grid-template-columns:164px minmax(0,1fr);grid-template-rows:minmax(0,1fr);padding:6px;gap:6px}
+ .score-panel{display:flex;flex-direction:column;align-items:stretch;padding:6px;gap:8px}
+ .score-heading{flex:none;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:5px}
+ .players,.players:has(>.player:nth-child(3)){display:flex;flex:1;flex-direction:column;align-items:stretch;gap:4px}
+ .player{min-height:46px;flex:none;grid-template-columns:24px minmax(0,1fr) auto;gap:4px;padding:4px}
+ .player-mark{width:23px;height:23px}.player-details>span{font-size:12px}.player>b{font-size:16px}
+ .table-zones{inset:11% 5% 12%;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;margin:0;gap:4px}
+ .roll-zone{grid-column:1;grid-row:1}.kept-zone{grid-column:2;grid-row:1}.hand-zone{grid-column:1/-1;grid-row:2;min-height:38px;padding:4px 8px}
+ .zone{padding:4px;gap:2px}.zone-label{font-size:12px;min-height:16px}
+ .roll-zone .dice{min-height:60px;gap:4px}.held-dice{min-height:52px;gap:3px;overflow-x:auto}
+ .roll-zone .die,.roll-zone .die-slot{width:44px;height:44px;flex-basis:44px}.hand-label{font-size:18px}
+ .companion{display:none}.table-footer{grid-template-rows:36px 44px}.hint{max-height:36px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important}}
+#table-zones[hidden],.hand-zone[hidden]{display:none}

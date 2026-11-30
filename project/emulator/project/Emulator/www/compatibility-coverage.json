@@ -1,0 +1,139 @@
+{
+  "checkedAt": "2026-10-28",
+  "wikiRevision": "131dd6fd88c1cbd1b8f9df9db94c88eecec7abd2",
+  "sources": {
+    "wiki": "https://github.com/knuddelsgmbh/UserApps/wiki",
+    "api": "https://developer.knuddels.de/docs/",
+    "precedence": "Bei widersprüchlichen Beispielen gilt die Methodenreferenz. Nicht belegte Client-Unterschiede werden nicht erfunden."
+  },
+  "areas": [
+    {
+      "name": "Einstieg und Projektstruktur",
+      "pages": [
+        "Home",
+        "Erste-Schritte",
+        "Projektstruktur"
+      ],
+      "status": "teilweise",
+      "detail": "main.js, app.config, www und require werden lokal geladen. FTP, Entwicklerfreischaltung, Installationsrechte und gemeinsame Shared-Ordner benötigen das Knuddels-System."
+    },
+    {
+      "name": "iOS und Client-Typen",
+      "pages": [
+        "FAQ",
+        "HTML-UI"
+      ],
+      "status": "simuliert",
+      "detail": "Fehlende Apple-Entwickler-ID blockiert App-Inhalte. Client-Typ, User-Agent und Viewport sind simuliert. Apple-Lizenz, natives WebKit, Geräteleistung und Geräteeingaben benötigen einen echten Client."
+    },
+    {
+      "name": "App-Fenster und Kommunikation",
+      "pages": [
+        "HTML-UI",
+        "Client-Server-Kommunikation"
+      ],
+      "status": "teilweise",
+      "detail": "Inhalte, Sessions, Ersetzen, Schließen, Listener, JSON und Event-Limits sind nachgebildet. Ladeanzeigen sowie Applet-Popup-Symbole und Größenänderung sind lokal dargestellt. DirectConnection und native Fensterdetails benötigen echte Clients."
+    },
+    {
+      "name": "Lebenszyklus",
+      "pages": [
+        "App-Lifecycle"
+      ],
+      "status": "teilweise",
+      "detail": "Start, Shutdown, Beitritt, Verlassen, private und öffentliche Ereignisse sowie Nutzerlöschung sind testbar. Lokale App-Familien unterstützen Neustart, geplantes Update, Abbruch, Stopp und Cache-Invalidierung. Die reale Serverwarteschlange und Ausfälle bleiben extern."
+    },
+    {
+      "name": "Server-API",
+      "pages": [
+        "Server-API"
+      ],
+      "status": "teilweise",
+      "detail": "Lokaler Channel, Logger, Timer, Dateiladen, Würfel und String-Hilfen sind vorhanden. Textbreiten sind angenähert; unveröffentlichte Wortfilter werfen einen erklärenden Fehler. Server- und Plattformdaten bleiben Testwerte."
+    },
+    {
+      "name": "Nutzer und Nachrichten",
+      "pages": [
+        "Benutzer-und-Nachrichten"
+      ],
+      "status": "teilweise",
+      "detail": "Profile, Fotos als URL, Teams, Status, Rechte, Mute, Sperre, Rederecht und Channelvorgaben sind konfigurierbare Testszenarien. Private Nachrichten, öffentliche Ereignisse und Bot-Drosselung sind nachgebildet. Plattformmoderation und echte Zustellung bleiben extern."
+    },
+    {
+      "name": "Datenspeicherung",
+      "pages": [
+        "Datenspeicherung"
+      ],
+      "status": "teilweise",
+      "detail": "Typen, Eintragsgrößen, lokale Gesamtquote mit Rücknahme bei Speicherfehlern, SQL-Filter, Sammeländerungen, Schlüsselabfragen, asynchrone Iteration, Wertebereiche, Zielnutzer, Paging und benachbarte Einträge sind vorhanden. Das echte Datenbankformat benötigt einen Plattformtest."
+    },
+    {
+      "name": "Toplisten und Profileinträge",
+      "pages": [
+        "Toplisten"
+      ],
+      "status": "teilweise",
+      "detail": "Lokale Ranglisten berücksichtigen Gleichstände, Positionen, Labelgrenzen, Sortierung und Rang-/Label-Listener. Sammeländerungen lösen keine Listener aus. Profileinträge werden gespeichert; ihre Darstellung und Verzögerung im echten Profil bleiben extern."
+    },
+    {
+      "name": "Knuddel und Zahlungen",
+      "pages": [
+        "Knuddel-und-Zahlungen"
+      ],
+      "status": "simuliert",
+      "detail": "Testkonten mit Cent-Beträgen, Tageslimit, Steuer, Transfers und Annahme-Hooks. Asynchrone Shop-/Bonus-/Treueabfragen, Produktkatalog, Kaufdialog, Abbruch, Doppelabschluss und Speicherfehler sind testbar. Es gibt keine echten Käufe oder Plattformabrechnung."
+    },
+    {
+      "name": "Quests",
+      "pages": [
+        "Quests"
+      ],
+      "status": "simuliert",
+      "detail": "Aufgaben und Fortschritt können als Testszenario zugewiesen werden. Einreichung, öffentliche Channels, Zeitvorgaben und Plattformbelohnungen müssen bei Knuddels geprüft werden."
+    },
+    {
+      "name": "Globale Apps",
+      "pages": [
+        "Globale-Apps"
+      ],
+      "status": "teilweise",
+      "detail": "Lokales Menü, Zugangskriterien, Sessions, Öffnungs-Callback, Favoriten und Beschränkung auf vorgegebene Test-IPs sind vorhanden. Getrennte lokale Channel sind testbar. Plattformweite Registrierung und Synchronisierung bleiben extern."
+    },
+    {
+      "name": "Externe Server",
+      "pages": [
+        "Externe-Server",
+        "Best-Practices"
+      ],
+      "status": "simuliert",
+      "detail": "Explizite lokale Domain-Freigaben, GET/POST und dokumentierte Größen-, Parallelitäts- und Zeitfensterlimits. Freigaben sind lokale Testszenarien und keine Bestätigung einer Freigabe durch Knuddels."
+    },
+    {
+      "name": "KCode",
+      "pages": [
+        "KCode"
+      ],
+      "status": "teilweise",
+      "detail": "Grundformatierung, Bilder, Befehlslinks, MouseOver, Bildschaltflächen, einfache Tabellen, Ausrichtung und dokumentierte Buttonoptionen sind lokal dargestellt. PC-Buttons haben außerhalb des Applet-Profils einen Text-/Link-Fallback. Native Countdowns und alle Rendererdetails bleiben offen."
+    },
+    {
+      "name": "Rhino und Browser",
+      "pages": [
+        "FAQ",
+        "Best-Practices"
+      ],
+      "status": "teilweise",
+      "detail": "Der vorhandene Syntaxscanner meldet bekannte Rhino-Abweichungen. Servercode läuft weiterhin in Node.js; die Ausführung ist kein Beweis für Rhino-Kompatibilität. Frontend-API- und GPU-Proben prüfen den lokalen Browser."
+    },
+    {
+      "name": "Dev-Server und Tutorials",
+      "pages": [
+        "Dev-Server",
+        "Tutorials",
+        "Tutorial-Tic-Tac-Toe"
+      ],
+      "status": "extern",
+      "detail": "Tutorial-Muster dienen als Regressionen. Lokale Tochterchannel, weitere Apps, getrennte Zustände und App-Ereignisse sind testbar. FTP, /apps login, Live-Deployment und echte Geräte erfordern das offizielle System."
+    }
+  ]
+}

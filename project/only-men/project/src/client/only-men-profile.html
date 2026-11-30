@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>OnlyMen · Mein Profil</title><link rel="stylesheet" href="styles/only-men-theme.css"><link rel="stylesheet" href="styles/only-men-logo.css"><link rel="stylesheet" href="styles/only-men-profile.css">
+</head>
+<body>
+  <main class="editor"><button class="overlay-close" type="button" data-close-overlay aria-label="Mein Profil schließen" title="Schließen">×</button>
+    <header class="brand"><span class="logo-wrap"><img class="logo" src="assets/onlymen-logo-header-18-v1.png" alt="OnlyMen 18+"><span class="logo-sparkle" aria-hidden="true"></span></span><p class="eyebrow">Kontaktanzeige</p></header>
+    <section class="editor-content"><h1 class="title">Mein Profil</h1>
+    <p class="intro">So zeigst du dich in deiner Kontaktanzeige.</p>
+    <form id="profileForm">
+      <label for="nickname">Dein Knuddels-Nick</label><input id="nickname" readonly aria-label="Dein Knuddels-Nick">
+      <label for="alias">Alias <span>(optional)</span></label><input id="alias" maxlength="24" autocomplete="off" placeholder="Wird hinter deinem Nick angezeigt">
+      <label for="about">Über dich <span>(optional)</span></label><textarea id="about" maxlength="240" placeholder="Was sollten andere Männer über dich wissen?"></textarea>
+      <label for="vibe">Dein Vibe</label><select id="vibe"><option>Top</option><option>Bottom</option><option>Vers</option><option>Egal</option></select>
+      <label for="status">Heute bin ich ...</label><select id="status"><option>Nur schauen</option><option>Lust auf Nachrichten</option><option>Offen für Flirt</option><option>Heute spontan</option><option>Date erwünscht</option></select>
+      <label class="photo-option"><input id="showPhoto" type="checkbox">Mein Profilbild in Kontaktanzeige und öffentlichen Momenten zeigen</label>
+      <label class="photo-option"><input id="allowMoments" type="checkbox">Ich möchte keine öffentlichen OnlyMen-Momente erhalten</label>
+      <div class="actions"><button id="openPreferences" class="secondary switch-forward" type="button">Vorlieben &amp; Suche <span aria-hidden="true">→</span></button><button id="save" type="submit">Profil speichern</button></div>
+      <button id="deleteProfile" class="delete-profile" type="button">Profil und App-Daten löschen</button>
+      <section id="deleteConfirmation" class="delete-confirmation" role="alertdialog" aria-labelledby="deleteConfirmationTitle" aria-describedby="deleteConfirmationText" hidden>
+        <h2 id="deleteConfirmationTitle">Profil wirklich löschen?</h2><p id="deleteConfirmationText">Dein OnlyMen-Profil und die zugehörigen App-Daten werden unwiderruflich gelöscht.</p>
+        <div class="actions"><button id="cancelDeleteProfile" class="secondary" type="button">Abbrechen</button><button id="confirmDeleteProfile" type="button">Endgültig löschen</button></div>
+      </section>
+      <p id="notice" class="notice" aria-live="polite"></p>
+    </form></section>
+  </main>
+  <script src="app/only-men-profile-state.js"></script><script src="app/only-men-profile-renderer.js"></script><script src="app/only-men-profile-deletion.js"></script><script src="app/only-men-profile-controller.js"></script><script src="app/only-men-overlay-close.js"></script>
+</body>
+</html>

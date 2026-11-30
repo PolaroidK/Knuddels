@@ -1,0 +1,10 @@
+# Bereichseigene Ergänzung zur Stamm-.gitignore. Temporäre Ausgaben liegen unter build/hall-of-games/ im Repository-Stamm.
+node_modules/
+.local/
+*.log
+tmp/
+dist.new/
+dist.old/
+# Zugangsdaten niemals committen
+ftp.md
+*.env

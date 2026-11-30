@@ -1,0 +1,85 @@
+<p align="center">
+  <img src="project/assets/aet.png" alt="AntiExtremismusTool" width="120">
+</p>
+
+# AntiExtremismusTool (AET)
+
+![Windows 11](https://img.shields.io/badge/Platform-Windows%2011-0078D6?logo=windows&logoColor=white) ![C# / .NET 10](https://img.shields.io/badge/C%23%20%2F%20.NET%2010-512BD4?logo=dotnet&logoColor=white) ![WPF](https://img.shields.io/badge/UI-WPF-512BD4?logo=windows&logoColor=white) [![CI](https://github.com/PolaroidK/Knuddels/actions/workflows/anti-extremismus-tool-windows.yml/badge.svg)](https://github.com/PolaroidK/Knuddels/actions/workflows/anti-extremismus-tool-windows.yml)
+
+AntiExtremismusTool unterstützt dich bei der lokalen Einordnung von Chattexten nach deinem vorhandenen Moderationskatalog. Die Windows-Anwendung zeigt passende Regeln, Fachbegriffe und Kontextsignale. Du prüfst den Zusammenhang selbst; AET führt keine Sanktionen aus und trifft keine automatische strafrechtliche Bewertung. Dieser Bereich gehört zum Monorepo [Knuddels](../../README.md); dort stehen alle Bereiche im Überblick.
+
+## Vorschau
+
+![AET ordnet einen neutralen synthetischen Beispieltext ein](project/docs/screenshots/kontextpruefung-beispiel.png)
+
+Die Aufnahme zeigt die echte WPF-Ansicht mit einem neutralen synthetischen Beispieltext und dem dazu ermittelten Ergebnis; sie enthält keine echten Chatverläufe.
+
+## Funktionen
+
+- 148 vorhandene Katalog-, Moderations-, Wissens- und Fallwissenseinträge lokal auswerten.
+- Schlüsselwörter, Satzmuster sowie Bericht, Zitat, Frage, Distanzierung und Verneinung berücksichtigen.
+- Mit **F7** das laufende Tool öffnen oder fokussieren; bei belegter Taste zeigt AET einen Hinweis.
+- Bestätigtes eigenes Wissen hinzufügen und nach einer Rückfrage wieder entfernen.
+- Eine einzige Instanz je Datenablage verwenden; ein erneuter Start öffnet das vorhandene Fenster.
+
+Das Schließen des Fensters hält AET im Infobereich bereit. Dort lässt es sich wieder öffnen; **Beenden** beendet die Anwendung vollständig. Die Gestaltung übernimmt Pflaumenviolett, Lavendel, Elfenbein und Bernstein aus dem eigenen Logo – einschließlich Titelleiste, Wissensansichten, Auswahlfeldern und Kontextmenüs.
+
+## Voraussetzungen und Installation
+
+Voraussetzung ist **Windows 11 mit 64 Bit**; für die normale Installation sind Administratorrechte erforderlich. Die .NET-Laufzeit ist im Setup enthalten. Für die Nutzung brauchst du keine Entwicklungswerkzeuge, PowerShell, KI-Anbindung oder Internetverbindung.
+
+1. Die Datei [AntiExtremismusTool-Setup-1.0.exe](https://github.com/PolaroidK/Knuddels/releases/download/anti-extremismus-tool/v1.0/AntiExtremismusTool-Setup-1.0.exe) aus dem Release **AntiExtremismusTool 1.0** (Tag `anti-extremismus-tool/v1.0`) herunterladen.
+2. Setup öffnen und die Windows-Abfrage für die Installation bestätigen. Der Standardpfad ist `C:\Program Files\AntiExtremismusTool`.
+3. Im Setup auswählen, ob AET bei der Windows-Anmeldung im Infobereich starten soll. Eine Desktop-Verknüpfung ist optional.
+4. AntiExtremismusTool über das Startmenü oder nach Abschluss des Setups öffnen.
+
+Das Repository ist bis zum Abschluss der ersten CI-Läufe öffentlich und wird danach privat gestellt; für den Download ist dann ein GitHub-Konto mit Zugriff erforderlich. Die Release-Datei entsteht erst mit dem Versionstag. Zum Aktualisieren das neue Setup ausführen; zur Deinstallation den Eintrag **AntiExtremismusTool (AET)** in den installierten Windows-Apps verwenden. Eigene Regeln bleiben dabei erhalten.
+
+## Erste Schritte
+
+1. Wortlaut und nötigen Gesprächskontext in **Chattext** einfügen.
+2. **Einordnung prüfen** wählen oder **Strg+Enter** drücken.
+3. **AET**, **Fachbegriffe** und **Einordnung** gemeinsam lesen. Die Hinweise nennen die gefundenen Regeln und ihre Begründungen.
+4. Mit **Leeren** Eingabe und Ergebnis aus der Ansicht entfernen.
+
+**JA** kennzeichnet einen klaren AET-Hinweis, **PRÜFEN** einen Kontextfall und **NEIN** eine Abgrenzung beziehungsweise einen regulären Meldefall. Rot, Gelb und Blau unterstützen diese Unterscheidung; die Bedeutung steht zusätzlich im Text. Ohne passenden Treffer bleibt das Ergebnis **PRÜFEN** – das ist keine Entwarnung. Katalogstufen dokumentieren die vorhandenen Projektregeln und lösen keine Maßnahme aus.
+
+## Konfiguration und Daten
+
+Unter **Wissen hinzufügen** Auslöser, Titel, Fachbegriff, Einordnungsstufe und Begründung hinterlegen. Die Voreinstellung behandelt den Auslöser als Wortlaut. Für einen regulären Ausdruck diese Auswahl ausschalten. Unter **Wissen verwalten** lassen sich eigene Regeln neu einlesen und nach Bestätigung entfernen; der eingebaute Katalog bleibt erhalten.
+
+Ein vorhandener Wissensbestand aus `%LOCALAPPDATA%\AntiExtremisTool` wird bei fehlender neuer Datei geprüft und bytegleich übernommen; sonst wird der ältere Bestand aus `Knuddels-Aussage` berücksichtigt. Die Originale bleiben erhalten.
+
+Eigene Regeln liegen lokal unter `%LOCALAPPDATA%\AntiExtremismusTool\eigenes-wissen.json` und bleiben bei einer Deinstallation erhalten. Nur bestätigte Einordnungen speichern; keine privaten Chatverläufe in Wissensregeln übernehmen. Der eingegebene Chattext und die Ergebnisse werden von AET weder gespeichert noch übertragen. Es gibt keine externe Modellanfrage.
+
+Eine beschädigte Wissensdatei oder ein zu langsames Muster erzeugt eine sichtbare Fehlermeldung. AET übernimmt dann keine unvollständige Einordnung. Weitere Hinweise stehen unter [Bedienung und Fehlerbehebung](project/docs/USAGE.md); die Sicherheitsgrenzen beschreibt [SECURITY.md](SECURITY.md).
+
+## Entwicklung
+
+Für einen Quellbuild werden **Windows x64**, das **.NET 10 SDK**, **PowerShell 7** und **Inno Setup 6** benötigt; private Schlüssel, GitHub-Secrets oder eine Anmeldung sind nicht nötig. Arbeitsverzeichnis für die Build-Befehle ist `project/anti-extremismus-tool/project`; die Skripte unter `tools/` lösen ihre Pfade selbst auf und können von überall aufgerufen werden. Submodule werden für diesen Bereich nicht benötigt.
+
+```powershell
+git clone https://github.com/PolaroidK/Knuddels.git
+cd Knuddels/project/anti-extremismus-tool/project
+dotnet run --project tests/AntiExtremismusTool.Tests/AntiExtremismusTool.Tests.csproj -c Release
+dotnet run --project tests/AntiExtremismusTool.UiTests/AntiExtremismusTool.UiTests.csproj -c Release
+./Build.ps1 -TestOutputDir build/anti-extremismus-tool/release-check
+```
+
+Für einen festgelegten Stand `git clone --branch anti-extremismus-tool/v1.0 https://github.com/PolaroidK/Knuddels.git` verwenden. Der Build prüft die Bereichsstruktur, die Funktionstests, die veröffentlichte EXE, den Installer samt isolierter Installation und legt ohne `-TestOutputDir` ausschließlich `AntiExtremismusTool-Setup-1.0.exe` unter `<Dokumente>\Releases\Windows\AntiExtremismusTool` ab. Windows ermittelt den Dokumente-Ordner einschließlich Umleitungen. `-TestOutputDir` wählt ein isoliertes Prüfziel; relative Angaben gelten ab dem Repository-Stamm und müssen unter `build/anti-extremismus-tool/` liegen.
+
+Quellen und Build-Eingaben liegen unter `project/`, sämtliche temporären SDK- und Paketierungsdateien im Repository-Stamm unter `build/anti-extremismus-tool/`. Ein dauerhafter `dist/`-Ordner entfällt; der Installer ist ausschließlich ein Release-Asset. Der Workflow `anti-extremismus-tool-windows.yml` prüft jede Änderung des Bereichs und veröffentlicht bei einem Tag `anti-extremismus-tool/v<Version>` das geprüfte Setup. Die ausführliche Anleitung steht unter [Build, Prüfung und Auslieferung](project/docs/BUILD.md).
+
+## Hilfe und Mitwirken
+
+- [Bedienung, F7, Infobereich und lokale Daten](project/docs/USAGE.md)
+- [Kataloggrundlage und fachliche Grenzen](project/docs/CATALOG.md)
+- [C#-Build, Funktionstests und Installer](project/docs/BUILD.md)
+- [Designsystem und Logo](project/docs/DESIGN.md) sowie [Vorschau erneuern](project/docs/PREVIEW.md)
+- [Änderungsverlauf](CHANGELOG.md) und [Datenschutz und Sicherheitsgrenzen](SECURITY.md)
+
+Fehler mit Programmversion, erwartetem und tatsächlichem Verhalten sowie einem synthetischen Beispieltext im [Issue-Tracker](https://github.com/PolaroidK/Knuddels/issues) melden und dabei den Bereich AntiExtremismusTool nennen; keine privaten Chatverläufe oder Zugangsdaten anhängen. Beiträge und Änderungen an fachlichen Regeln zunächst im Issue-Tracker abstimmen.
+
+## Lizenz und Verantwortliche
+
+Für den eigenen Programmcode ist keine Lizenz festgelegt; die Bedingungen für Weitergabe und Wiederverwendung sind offen. Die mitgelieferte .NET-Laufzeit besitzt eigene [Lizenz-](project/licenses/dotnet-LICENSE.txt) und [Drittherstellerhinweise](project/licenses/dotnet-ThirdPartyNotices.txt); diese liegen auch im installierten Programm. Maintainer ist [PolaroidK](https://github.com/PolaroidK).

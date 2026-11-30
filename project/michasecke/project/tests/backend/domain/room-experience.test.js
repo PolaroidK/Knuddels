@@ -1,0 +1,24 @@
+'use strict';
+const assert = require('assert');
+const load = require('../support/load-app-module');
+const App = {};
+load('server/domain/room-time-phase.js', App);
+load('server/domain/room-state-transition.js', App);
+load('server/domain/polaroid-moment-eligibility.js', App);
+assert.strictEqual(App._roomTimePhase(7), 'morning');
+assert.strictEqual(App._roomTimePhase(12), 'day');
+assert.strictEqual(App._roomTimePhase(20), 'evening');
+assert.strictEqual(App._roomTimePhase(1), 'night');
+let state = {};
+const start = 1000000;
+['A', 'B', 'C'].forEach((nick, index) => {
+  state = App._transitionRoomState({ state, actionId: 'snack', userId: nick, nick, now: start + index, day: '2026-07-22' });
+});
+assert.strictEqual(state.catMood, 'mischievous');
+assert.strictEqual(state.eventId, 'snackChaos');
+const snackMoments = App._eligiblePolaroidMoments({ state, actionId: 'snack', nick: 'C', now: start + 2, hour: 20 });
+assert(snackMoments.some(item => item.type === 'snackChaos'));
+state = App._transitionRoomState({ state, actionId: 'coffee', userId: 'D', nick: 'D', now: start + 3, day: '2026-07-22' });
+const midnight = App._eligiblePolaroidMoments({ state, actionId: 'coffee', nick: 'D', now: start + 3, hour: 1 });
+assert(midnight.some(item => item.type === 'midnightCoffee'));
+console.log('Raumphase, MichasCat-Zustand und Polaroid-Regeln erfolgreich geprüft.');

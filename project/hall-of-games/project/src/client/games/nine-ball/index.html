@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>9-Ball | Hall of Games</title>
+  <link rel="stylesheet" href="../../styles/pool/game-shell.css">
+  <link rel="stylesheet" href="../../styles/pool/game-hud.css">
+  <link rel="stylesheet" href="../../styles/pool/pool-table.css">
+  <link rel="stylesheet" href="../../styles/pool/pool-layout.css">
+  <link rel="stylesheet" href="../../styles/pool/pool-controls.css">
+  <link rel="stylesheet" href="../../styles/game-help.css">
+  <script>window.HogPoolEventPrefix = 'hog:nineball'; window.HogPoolCloseEvent = 'hog:close-nine-ball'; window.HogPoolBallAssetBase = '../../assets/pool/balls/pool-ball-';</script>
+  <script defer src="../../app/channel-theme.js"></script><script defer src="../../app/hog-board-result.js"></script>
+  <script defer src="../../app/hog-victory-overlay.js"></script>
+  <script defer src="../../app/hog-victory-particles.js"></script>
+  <script defer src="../../app/hog-victory-timeline.js"></script>
+  <script defer src="../../app/hog-victory-sound.js"></script>
+  <script defer src="../../app/hog-victory-fireworks.js"></script>
+  <script defer src="../../app/hog-victory.js"></script>
+  <script defer src="../../app/hog-resign-confirmation.js"></script>
+  <script defer src="../../app/pool/pool-geometry.js"></script>
+  <script defer src="../../app/pool/pool-physics-core.js"></script>
+  <script defer src="../../app/pool/pool-power-meter.js"></script>
+  <script defer src="../../app/pool/pool-pocket-tray.js"></script>
+  <script defer src="../../app/pool/pool-pocket-target.js"></script>
+  <script defer src="../../app/pool/pool-table-controls.js"></script>
+  <script defer src="../../app/pool/pool-shot-report.js"></script>
+  <script defer src="../../app/pool/pool-ball-renderer.js"></script>
+  <script defer src="../../app/pool/pool-aim-geometry.js"></script>
+  <script defer src="../../app/pool/pool-aim-renderer.js"></script>
+  <script defer src="../../app/pool/pool-cue-renderer.js"></script>
+  <script defer src="../../app/pool/pool-pointer-space.js"></script>
+  <script defer src="../../app/pool/pool-table.js"></script>
+  <script defer src="../../app/pool/match-transport.js"></script>
+  <script defer src="../../app/pool/game-hud.js"></script>
+  <script defer src="../../app/pool/shot-declarations.js"></script>
+  <script defer src="../../app/pool/pool-computer-shot.js"></script>
+  <script defer src="../../app/pool/pool-group-labels.js"></script>
+  <script defer src="../../app/pool/pool-resign.js"></script>
+  <script defer src="../../app/pool/pool-feedback.js"></script>
+  <script defer src="../../app/pool/pool-match-view.js"></script>
+  <script defer src="../../app/pool/game-shell.js"></script>
+  <script defer src="../../app/pool/pool-view.js"></script>
+  <script defer src="../../app/game-help.js"></script>
+<link rel="stylesheet" href="../../styles/game-viewport.css"><link rel="stylesheet" href="../../styles/game-frame.css"><link rel="stylesheet" href="../../styles/game-overlays.css"><script defer src="../../app/gameViewportMetrics.js"></script><script defer src="../../app/gameFrame.js"></script><link rel="stylesheet" href="../../styles/hog-board-result.css"></head>
+<body data-game-help="nine-ball" data-game-id="nine-ball">
+  <main data-game-dialog-host class="app-shell">
+    <header class="topbar"><strong>🎱 9-Ball</strong><span class="game-label">Hall of Games · Online</span><span class="version" id="version"></span><button class="resign" id="resign" type="button" hidden>Aufgeben</button><button class="lobby-close" id="lobby-close" type="button" aria-label="Spiel schließen">×</button></header>
+    <section class="layout"><section class="game-view" id="game-view" hidden><div class="table-hud" aria-label="Spielstand"><section class="player-hud player-hud-you" id="your-hud"><span class="player-caption">Du</span><strong id="you-name">Du</strong></section><section class="player-hud player-hud-opponent" id="opponent-hud"><span class="player-caption">Gegner</span><strong id="opponent-name">Gegner</strong></section><div class="pool-objective"><strong id="pool-target"></strong><span class="ball-rack" id="your-balls" aria-label="Niedrigste Kugel"></span><span class="ball-rack" id="opponent-balls" aria-label="Neun"></span><span id="pool-turn"></span><time id="pool-time"></time></div><div class="turn-clock" id="turn-clock" aria-label="Verbleibende Zugzeit"><i id="turn-clock-fill"></i></div></div><p class="match-status" id="match-status" role="status" aria-live="polite">Partie wird vorbereitet …</p>
+        <section class="table-area"><div class="table-frame"><div class="table-row"><div class="table-stage"><div id="pool-table" aria-label="Interaktiver 9-Ball-Tisch"></div></div></div></div></section><section class="game-controls" aria-label="9-Ball-Steuerung"><aside class="pool-power-control" id="pool-power-host" aria-label="Stoßkraft"></aside>
+          <button class="touch-shot" id="touch-shot" type="button" aria-label="Stoßkraft laden und beim Loslassen schießen" aria-describedby="shot-help">Stoß halten</button><p class="shot-help" id="shot-help">Warte auf deinen Zug.</p>
+          <aside class="pool-pocket-control" id="pool-pocket-host" aria-label="Versenkte Kugeln"></aside><div class="shot-declarations" id="shot-declarations" hidden><label>Ansage <select id="called-ball" aria-label="Angesagte Kugel"></select><select id="called-pocket" aria-label="Angesagte Tasche"></select></label><button id="safety-shot" type="button" aria-pressed="false">Sicherheitsstoß</button></div><div class="break-choice" id="break-choice" hidden><span id="break-choice-text"></span></div><button class="play-again" id="play-again" type="button" hidden>Neue Partie</button><span class="legacy-value" id="your-group"></span><span class="legacy-value" id="remaining"></span><p id="status" class="status"></p></section></section></section>
+  </main>
+</body>
+</html>

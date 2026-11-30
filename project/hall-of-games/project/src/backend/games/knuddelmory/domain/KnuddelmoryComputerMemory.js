@@ -1,0 +1,8 @@
+// Entscheidet, welche aufgedeckten Karten sich die Knuddelmory-KI merkt und spielt.
+HOG.game.createKnuddelmoryComputerMemory = function (random) {
+  var levels = { easy: { memory: 4, recall: 0.7 }, medium: { memory: 6, recall: 0.8 }, hard: { memory: 10, recall: 0.9 } }, roll = random && random.next || ((HOG.core && HOG.core.random && HOG.core.random.next) || function () { return 0.5; });
+  function level(game) { return levels[game.botLevel] || levels.medium; }
+  function remember(game) { var known; if (!game.computer) { return; } known = (game.botMemory || []).filter(function (entry) { return game.cards[entry.index].state !== 'won'; }); game.cards.filter(function (card) { return card.state === 'open'; }).forEach(function (card) { known = known.filter(function (entry) { return entry.index !== card.index; }); known.push({ index: card.index, motif: card.motif }); }); game.botMemory = known.slice(-level(game).memory); }
+  function pick(game, options) { var known = (game.botMemory || []).filter(function (entry) { return options.indexOf(entry.index) !== -1; }), open = game.open[0], matchCard; if (roll() < level(game).recall) { if (open !== undefined) { matchCard = known.filter(function (entry) { return entry.index !== open && entry.motif === game.cards[open].motif; })[0]; if (matchCard) { return matchCard.index; } } else { matchCard = known.filter(function (entry) { return known.some(function (other) { return other.index !== entry.index && other.motif === entry.motif; }); })[0]; if (matchCard) { return matchCard.index; } } } return options[Math.floor(roll() * options.length)]; }
+  return { remember: remember, pick: pick };
+};

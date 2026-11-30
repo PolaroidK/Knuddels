@@ -1,0 +1,22 @@
+body, button, input, select, textarea { font-family: "Bahnschrift", "Segoe UI", sans-serif !important; }
+.ems-summary, #main .ems-summary { width: auto !important; margin: 12px 0 !important; padding: 10px; border: 1px solid #888; border-radius: 5px; overflow-wrap: anywhere; }
+.ems-summary[data-state="partial"], .ems-summary[data-state="error"] { border-color: #b26b15; }
+.ems-table-scroll, #main .ems-table-scroll { width: 100% !important; max-width: 100%; min-width: 0; margin: 0 auto !important; overflow-x: auto; }
+table.ems-table { width: auto; min-width: 0; max-width: 100%; margin: 0 auto; border-collapse: collapse; font-size: 14px; }
+.ems-table th, .ems-table td { padding: 7px; vertical-align: top; text-align: left; overflow-wrap: anywhere; }
+.ems-table th { white-space: normal; overflow-wrap: normal; border-bottom: 2px solid #888; }
+.ems-table td { border-bottom: 1px solid #8886; }
+.ems-table th:last-child, .ems-table td:last-child { max-width: 110px; }
+.ems-table th:nth-child(2), .ems-table td:nth-child(2) { max-width: 190px; }
+.ems-table th:nth-child(3), .ems-table td:nth-child(3) { max-width: 180px; }
+.ems-table th:nth-child(4), .ems-table td:nth-child(4) { max-width: 105px; }
+.ems-table th:nth-child(5), .ems-table td:nth-child(5) { max-width: 175px; }
+.ems-table th:nth-child(6), .ems-table td:nth-child(6) { max-width: 120px; }
+.ems-table th:nth-child(7), .ems-table td:nth-child(7) { max-width: 180px; }
+.ems-profile-line { display: block; margin-top: 4px; }
+.ems-nick strong { white-space: pre-wrap; }
+.ems-profile-state { font-style: italic; }
+.ems-table-scroll:focus-visible { outline: 2px solid #af8ee8; outline-offset: 2px; }
+#content:has(.ems-table) { width: calc(100% - 24px); max-width: 1180px; min-width: 0; margin: 0 auto; box-sizing: border-box; }
+.ems-table-scroll { box-sizing: border-box; }
+#main .ems-table div { width: auto !important; margin: 0 !important; }

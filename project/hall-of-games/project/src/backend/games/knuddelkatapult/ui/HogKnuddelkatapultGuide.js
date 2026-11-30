@@ -1,0 +1,12 @@
+// Die Regeln der Levelreise bleiben im Spielpaket.
+(function () {
+  var guide = { intro: 'Befreie in 24 Leveln alle Knuddel aus ihren Glaskugeln. Vier Abschnitte führen vom Einstieg zu den Meisterstücken. Anzahl der Ziele und übrige Würfe stehen im Spielstand. Die Levelreise ist eine freie Übung ohne Ranglistenwertung.', sections: [
+    { title: 'Schleudern', text: 'Ziehe den Knuddel mit Maus oder Finger nach links unten. Der Auszug bestimmt Richtung und Kraft, die Punkte zeigen die Flugbahn bis zum ersten Hindernis. Lasse los, um zu schleudern. Kurzes Antippen wirft nicht.' },
+    { title: 'Material und Kettenreaktionen', text: 'Glas bricht leichter als Holz. Lose Steinblöcke sind schwer und widerstandsfähig. Gemauerte Steinwände sind fest im Boden verankert und unzerstörbar: Ziele darüber oder in die freien Zwischenräume. Treffer und herabfallende Bauteile öffnen die Glaskugeln. Warte nach jedem Wurf, bis alles zur Ruhe kommt.' },
+    { title: 'Handy und Pause', text: 'Auf dem Handy startet die vollständige Spielansicht gedreht im Querformat. Schleuder und alle Ziele bleiben gleichzeitig sichtbar. Über die Drehtaste kannst du freiwillig zur Hochansicht wechseln. Per Tastatur: Pfeile hoch/runter ändern den Bogen, links/rechts den Auszug. Leertaste oder Eingabe schleudert; Escape bricht das Zielen ab. „Pause“ hält die Bewegung an.' },
+    { title: 'Levelreise und Spielstand', text: 'Über den Levelnamen unter dem Spieltitel öffnest du die freie Levelauswahl und siehst deinen Speicherstand. Nach einem Sieg kannst du direkt zum nächsten Level wechseln. Über HOG geöffnete Spiele speichern geschaffte Level, persönliche Bestwerte und den zuletzt gewählten Level automatisch für dein Knuddels-Konto. Ein unterbrochener Level beginnt beim Wiederöffnen neu; nach einem Sieg ist der nächste Level vorgemerkt. Bei einem Speicherfehler erscheint „Erneut speichern“. Eine Vorschau ohne Spieleranmeldung speichert nicht dauerhaft.' },
+    { title: 'Wertung und Abschluss', text: 'Jeder gerettete Knuddel gibt 1.000 Punkte. Jeder übrige Wurf gibt bei Erfolg 500 Punkte. Zerbrochenes Holz und Glas geben je 75, Stein 150 Punkte. Befreie alle Knuddel innerhalb des Wurfvorrats oder versuche dasselbe Level erneut. „Aufgeben“ wartet den laufenden Wurf ab.' }
+  ] };
+  if (typeof window !== 'undefined') { window.HogKatapultGuide = guide; }
+  else { var guides = HOG.core.gameGuides = HOG.core.gameGuides || {}; guides.knuddelkatapult = guide; }
+}());

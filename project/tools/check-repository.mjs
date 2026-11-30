@@ -1,0 +1,192 @@
+#!/usr/bin/env node
+// Zentrale Stammprüfung des Knuddels-Monorepos: Einstiege, Regeldatei, Stammdateien, Bereichswurzeln,
+// Submodule, Workflows, README-Verweise und Versionsangaben. Die fachlichen Prüfungen der Bereiche laufen in
+// deren eigenen Werkzeugen; dieses Skript prüft nur, was allen Bereichen gemeinsam ist.
+import fs from 'node:fs';
+import path from 'node:path';
+import { execFileSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
+const failures = [];
+const fail = message => failures.push(message);
+const at = relative => path.join(ROOT, relative);
+const exists = relative => fs.existsSync(at(relative));
+const read = relative => fs.readFileSync(at(relative), 'utf8');
+
+function git(...args) {
+  return execFileSync('git', args, { cwd: ROOT, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
+}
+
+// Vor dem Starter-Commit zählt der nicht ignorierte Bestand als versionierbar; mit HEAD gilt der versionierte Bestand
+// zuzüglich noch nicht ignorierter neuer Dateien. Ignorierte Dateien sind in beiden Fällen kein Bestand.
+const tracked = new Set(git('ls-files', '--cached', '--others', '--exclude-standard', '-z')
+  .split('\0').filter(Boolean).map(entry => entry.replace(/\\/g, '/')));
+// Submodule sind Gitlinks im Index oder, vor dem Starter-Commit, bereits geklonte Arbeitskopien mit eigenem .git.
+const gitlinks = new Set(git('ls-files', '--stage', '-z').split('\0').filter(Boolean)
+  .filter(entry => entry.startsWith('160000 ')).map(entry => entry.split('\t')[1]));
+const declaredSubmodules = exists('.gitmodules') ? [...read('.gitmodules').matchAll(/^\s*path\s*=\s*(\S+)/gm)].map(match => match[1]) : [];
+for (const sub of declaredSubmodules) if (exists(`${sub}/.git`)) gitlinks.add(sub);
+const isOwn = file => !/(^|\/)node_modules\//.test(file) && ![...gitlinks].some(link => file.startsWith(link + '/'));
+const own = [...tracked].filter(isOwn);
+// Ein Verzeichnis gilt als im Bestand, wenn es Dateien des Bestands oder ein Submodul enthält.
+const inBestand = file => tracked.has(file) || [...tracked].some(entry => entry.startsWith(file.replace(/\/$/, '') + '/'))
+  || [...gitlinks].some(link => file === link || file.startsWith(link + '/') || link.startsWith(file.replace(/\/$/, '') + '/'));
+
+// Regeldatei
+let rules;
+try {
+  rules = JSON.parse(read('agent-rules.json'));
+} catch (error) {
+  fail(`agent-rules.json ist kein gültiges JSON: ${error.message}`);
+}
+const areas = [];
+if (rules) {
+  if (rules.schema_version !== 1) fail('agent-rules.json: schema_version muss 1 sein.');
+  const source = rules.standard_source || {};
+  if (typeof source.file_name !== 'string' || !Number.isInteger(source.version) || !/^[0-9a-f]{64}$/.test(source.sha256 || '')) {
+    fail('agent-rules.json: standard_source benötigt file_name, ganzzahlige version und SHA-256.');
+  }
+  if (!rules.common_standard || rules.common_standard.version !== source.version) {
+    fail('agent-rules.json: common_standard fehlt oder seine version weicht von standard_source.version ab.');
+  }
+  const repo = rules.repository_rules || {};
+  if (repo.scope !== '.' || repo.includes_descendants !== true || !Array.isArray(repo.sections) || !repo.sections.length) {
+    fail('agent-rules.json: repository_rules benötigt scope ".", includes_descendants true und gefüllte sections.');
+  }
+  if (!Array.isArray(rules.area_rules) || !rules.area_rules.length) fail('agent-rules.json: area_rules fehlen.');
+  for (const area of rules.area_rules || []) {
+    const match = /^project\/([a-z0-9]+(?:-[a-z0-9]+)*)$/.exec(area.scope || '');
+    if (!match) { fail(`area_rules: ungültiger scope "${area.scope}".`); continue; }
+    if (areas.includes(match[1])) fail(`area_rules: doppelter scope ${area.scope}.`);
+    areas.push(match[1]);
+    if (area.includes_descendants !== true) fail(`area_rules ${area.scope}: includes_descendants muss true sein.`);
+    if (!Array.isArray(area.sections) || !area.sections.length) fail(`area_rules ${area.scope}: sections fehlen.`);
+    else if (area.sections[0].title !== 'Bereich, Struktur und Auslieferung') {
+      fail(`area_rules ${area.scope}: erster Abschnitt muss „Bereich, Struktur und Auslieferung“ heißen.`);
+    }
+    if (!fs.existsSync(at(area.scope)) || !fs.statSync(at(area.scope)).isDirectory()) fail(`Bereichswurzel ${area.scope} fehlt.`);
+  }
+  const shared = new Set(['api', 'assets', 'tools']);
+  for (const entry of fs.readdirSync(at('project'), { withFileTypes: true })) {
+    if (entry.isDirectory() && !shared.has(entry.name) && !areas.includes(entry.name)) {
+      fail(`project/${entry.name} ist weder Bereich mit area_rules-Eintrag noch gemeinsamer Ort (api, assets, tools).`);
+    }
+  }
+}
+
+// Einstieg AGENTS.md
+const entry = rules?.common_standard?.prompt?.agent_instructions?.entry_file;
+if (!exists('AGENTS.md')) fail('AGENTS.md fehlt im Stamm.');
+else if (entry && !read('AGENTS.md').includes(entry.content)) fail('AGENTS.md enthält die Leseanweisung des Standards nicht wörtlich.');
+
+// Genau eine README.md und eine AGENTS.md, keine Regeldateien in den Bereichen
+const readmes = own.filter(file => /(^|\/)readme(\.|$)/i.test(file));
+if (readmes.length !== 1 || readmes[0] !== 'README.md') fail(`Genau eine README.md im Stamm erwartet, gefunden: ${readmes.join(', ') || 'keine'}.`);
+const agentFiles = own.filter(file => /(^|\/)agents(\.override)?\.md$/i.test(file));
+if (agentFiles.length !== 1 || agentFiles[0] !== 'AGENTS.md') fail(`Genau eine AGENTS.md im Stamm erwartet, gefunden: ${agentFiles.join(', ') || 'keine'}.`);
+for (const file of own.filter(file => /(^|\/)agents?-rules\.json$/.test(file) && file !== 'agent-rules.json')) fail(`Zweite Regeldatei: ${file}`);
+for (const file of own.filter(file => /^project\/[^/]+\/.*(^|\/)\.github(\/|$)/.test(file))) fail(`Bereichseigene .github-Dateien sind nicht erlaubt: ${file}`);
+
+// Stammdateien
+const allowedStem = new Set(['README.md', 'AGENTS.md', 'agent-rules.json', '.gitignore', '.gitattributes', '.gitmodules', '.github', 'project']);
+for (const name of new Set(own.map(file => file.split('/')[0]))) {
+  if (!allowedStem.has(name)) fail(`Nicht erlaubter Eintrag im Repository-Stamm: ${name}`);
+}
+for (const required of ['README.md', 'AGENTS.md', 'agent-rules.json', '.gitignore', '.gitattributes', '.gitmodules']) {
+  if (!tracked.has(required)) fail(`Pflichtdatei im Stamm fehlt oder ist ignoriert: ${required}`);
+}
+
+// Bereichswurzeln
+for (const area of areas) {
+  const root = `project/${area}`;
+  if (!tracked.has(`${root}/UEBERBLICK.md`)) fail(`${root}/UEBERBLICK.md fehlt oder ist nicht im Bestand.`);
+  for (const file of own.filter(file => file.startsWith(root + '/'))) {
+    const name = path.posix.basename(file);
+    if (/^readme/i.test(name) || /^agents/i.test(name) || /^agents?-rules\.json$/.test(name)) fail(`Stammdatei im Bereich ${area}: ${file}`);
+  }
+}
+
+// Submodule
+for (const sub of declaredSubmodules) {
+  if (!gitlinks.has(sub)) fail(`Submodul ${sub} ist in .gitmodules eingetragen, aber weder Gitlink im Index noch geklonte Arbeitskopie.`);
+  if (!sub.startsWith('project/api/')) fail(`Submodul außerhalb von project/api/: ${sub}`);
+}
+
+// Workflows: Bereichspräfix oder repository-, einheitliche Pins, Leserechte, retention-days
+const PINS = new Set([
+  'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1',
+  'actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1',
+  'actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1',
+  'actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1',
+  'actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f',
+  'actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131',
+]);
+const workflowDir = '.github/workflows';
+const workflows = exists(workflowDir) ? fs.readdirSync(at(workflowDir)).filter(name => /\.ya?ml$/.test(name)) : [];
+if (!workflows.length) fail('Keine Workflows unter .github/workflows/.');
+for (const name of workflows) {
+  const owner = areas.find(area => name.startsWith(`${area}-`));
+  if (!owner && !name.startsWith('repository-')) fail(`Workflow ohne Bereichs- oder repository-Präfix: ${name}`);
+  const content = read(`${workflowDir}/${name}`);
+  for (const match of content.matchAll(/^\s*-?\s*uses:\s*([^\s#]+)/gm)) {
+    if (!PINS.has(match[1])) fail(`${name}: Action ${match[1]} ist nicht auf den einheitlichen Pin festgelegt.`);
+  }
+  const checkouts = (content.match(/uses:\s*actions\/checkout@/g) || []).length;
+  const noPersist = (content.match(/persist-credentials:\s*false/g) || []).length;
+  if (noPersist < checkouts) fail(`${name}: jeder Checkout benötigt persist-credentials: false.`);
+  const uploads = (content.match(/uses:\s*actions\/upload-artifact@/g) || []).length;
+  const retention = (content.match(/retention-days:\s*1\b/g) || []).length;
+  if (retention < uploads) fail(`${name}: jeder Artefakt-Upload benötigt retention-days: 1.`);
+  const permissions = /^permissions:\n((?:[ \t]+.*\n)+)/m.exec(content);
+  if (!permissions || !/^\s+contents:\s*read\s*$/m.test(permissions[1])) fail(`${name}: Standardrechte permissions.contents müssen read sein.`);
+  if (owner && !new RegExp(`^\\s+-\\s+'project/${owner}/\\*\\*'\\s*$`, 'm').test(content)) fail(`${name}: Pfadfilter project/${owner}/** fehlt.`);
+}
+for (const required of ['repository-structure.yml', 'repository-artifact-cleanup.yml']) {
+  if (!workflows.includes(required)) fail(`Workflow ${required} fehlt.`);
+}
+
+// Maßgebliche Versionsstellen je Bereich
+function versionOf(area) {
+  const sources = {
+    'hall-of-games': () => /^appVersion\s*=\s*(\S+)/m.exec(read('project/hall-of-games/project/src/backend/app.config'))?.[1],
+    'michasecke': () => /^appVersion\s*=\s*(\S+)/m.exec(read('project/michasecke/project/config/app.config'))?.[1],
+    'only-men': () => /^appVersion\s*=\s*(\S+)/m.exec(read('project/only-men/project/src/backend/app.config'))?.[1],
+    'emulator': () => JSON.parse(read('project/emulator/project/Emulator/package.json')).displayVersion,
+    'mychannel-deploy': () => /<Version>([^<]+)<\/Version>/.exec(read('project/mychannel-deploy/project/Directory.Build.props'))?.[1],
+    'kcode-studio': () => /<Version>([^<]+)<\/Version>/.exec(read('project/kcode-studio/project/KCodeStudio.csproj'))?.[1],
+    'quickkeys': () => /<Version>([^<]+)<\/Version>/.exec(read('project/quickkeys/project/KnuddelsHotkeys.csproj'))?.[1],
+    'anti-extremismus-tool': () => /<Version>([^<]+)<\/Version>/.exec(read('project/anti-extremismus-tool/project/Directory.Build.props'))?.[1],
+    'browser-scripts': () => {
+      const versions = Object.values(JSON.parse(read('project/browser-scripts/project/package.json')).userscriptVersions || {}).map(entry => entry.version);
+      return versions.length && versions.every(version => version === versions[0]) ? versions[0] : undefined;
+    },
+  };
+  try { return sources[area]?.(); } catch { return undefined; }
+}
+const readme = exists('README.md') ? read('README.md') : '';
+const repoRulesText = JSON.stringify(rules?.repository_rules || {});
+for (const area of areas) {
+  const version = versionOf(area);
+  if (!version || !/^\d+\.\d+(\.\d+)?$/.test(version)) { fail(`Bereich ${area}: maßgebliche Produktversion nicht ermittelbar.`); continue; }
+  const tag = `${area}/v${version}`;
+  if (!readme.includes(tag)) fail(`README.md nennt den aktuellen Tag ${tag} nicht.`);
+  if (!repoRulesText.includes(tag)) fail(`repository_rules nennen den aktuellen Tag ${tag} nicht.`);
+  if (!readme.includes(`project/${area}/UEBERBLICK.md`)) fail(`README.md verlinkt project/${area}/UEBERBLICK.md nicht.`);
+}
+
+// README-Verweise auf Dateien im Bestand
+const links = [...readme.matchAll(/\]\(([^)\s]+)\)/g), ...readme.matchAll(/src="([^"]+)"/g)].map(match => match[1]);
+for (const target of links) {
+  if (/^(https?:|mailto:|#)/.test(target)) continue;
+  const clean = decodeURI(target.split('#')[0]);
+  if (!exists(clean)) fail(`README.md verweist auf eine fehlende Datei: ${target}`);
+  else if (!inBestand(clean)) fail(`README.md verweist auf eine nicht versionierte Datei: ${target}`);
+}
+
+if (failures.length) {
+  console.error('Stammprüfung fehlgeschlagen:');
+  for (const message of failures) console.error(` - ${message}`);
+  process.exit(1);
+}
+console.log(`Stammprüfung bestanden: ${areas.length} Bereiche, ${workflows.length} Workflows, ${links.length} README-Verweise, ${gitlinks.size} Submodule.`);

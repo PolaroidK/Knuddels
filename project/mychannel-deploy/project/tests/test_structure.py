@@ -1,0 +1,83 @@
+"""Bereichswurzel project/mychannel-deploy im gemeinsamen Repository prüfen."""
+from pathlib import Path
+import re
+import subprocess
+import unittest
+
+AREA_ROOT = Path(__file__).resolve().parents[2]
+REPOSITORY_ROOT = AREA_ROOT.parents[1]
+AREA = "project/mychannel-deploy"
+ALLOWED_ROOT_ENTRIES = {
+    "UEBERBLICK.md", "project", ".gitignore", ".gitattributes", ".editorconfig", "global.json", "NuGet.Config",
+    "CHANGELOG.md", "LICENSE", "THIRD_PARTY_NOTICES.md", "SECURITY.md",
+}
+REQUIRED_FILES = [
+    "UEBERBLICK.md", "project/Directory.Build.props", "project/RELEASE_NOTES.md", "project/docs/CHANGELOG.md",
+    "project/src/MyChannelDeploy.csproj", "project/tests/MyChannelDeploy.Core.Tests.csproj",
+    "project/tools/build_exe.py", "project/tools/mychannel_deploy.iss", "project/tools/ci/verified-candidate.py",
+]
+FORBIDDEN_NAMES = re.compile(r"^(README.*|AGENTS.*|agent-rules\.json|agents-rules\.json|\.github)$", re.IGNORECASE)
+OUTPUT_DIRECTORIES = {"bin", "obj", "build", "dist", "previews", "test-fixtures", "installer-probe"}
+LINK = re.compile(r"\]\(([^)\s]+)\)|src=\"([^\"]+)\"")
+
+
+def git(*arguments: str) -> str:
+    return subprocess.run(["git", "-C", str(AREA_ROOT), *arguments], check=True, capture_output=True, text=True, encoding="utf-8").stdout
+
+
+def versioned_files() -> set[str]:
+    """Versionierte und zur Versionierung vorgesehene (nicht ignorierte) Dateien, relativ zur Bereichswurzel."""
+    return {line for line in git("ls-files", "--cached", "--others", "--exclude-standard", "--", ".").splitlines() if line}
+
+
+class AreaStructureTests(unittest.TestCase):
+    def test_area_root_lies_in_repository(self):
+        toplevel = Path(git("rev-parse", "--show-toplevel").strip()).resolve()
+        self.assertEqual(toplevel, REPOSITORY_ROOT.resolve(), "Die Bereichswurzel muss zwei Ebenen unter dem Repository-Stamm liegen.")
+        self.assertEqual(AREA_ROOT.relative_to(toplevel).as_posix(), AREA)
+
+    def test_overview_exists_and_links_resolve(self):
+        overview = AREA_ROOT / "UEBERBLICK.md"
+        self.assertTrue(overview.is_file(), "UEBERBLICK.md fehlt in der Bereichswurzel.")
+        files = versioned_files()
+        for match in LINK.finditer(overview.read_text(encoding="utf-8")):
+            target = match.group(1) or match.group(2)
+            if re.match(r"^(https?:|mailto:|#)", target):
+                continue
+            relative = target.split("#", 1)[0]
+            self.assertTrue((AREA_ROOT / relative).is_file(), f"Linkziel fehlt: {target}")
+            if relative == '../../README.md':
+                self.assertTrue(git('ls-files', '--cached', '--others', '--exclude-standard', '--', relative).strip(), 'Stamm-README ist ignoriert oder fehlt.')
+            else:
+                self.assertIn(relative, files, f"Linkziel ist nicht versioniert oder ignoriert: {target}")
+
+    def test_no_root_level_documents_in_area(self):
+        for path in AREA_ROOT.rglob("*"):
+            self.assertFalse(FORBIDDEN_NAMES.match(path.name), f"Im Bereich nicht erlaubt: {path.relative_to(AREA_ROOT)}")
+
+    def test_only_allowed_entries_in_area_root(self):
+        for entry in AREA_ROOT.iterdir():
+            allowed = entry.name in ALLOWED_ROOT_ENTRIES or (entry.is_file() and entry.suffix.lower() == ".cmd")
+            self.assertTrue(allowed, f"Unerlaubter Eintrag in der Bereichswurzel: {entry.name}")
+        self.assertTrue((AREA_ROOT / "project").is_dir())
+
+    def test_required_files_are_versioned(self):
+        files = versioned_files()
+        for relative in REQUIRED_FILES:
+            self.assertTrue((AREA_ROOT / relative).is_file(), f"Pflichtdatei fehlt: {relative}")
+            self.assertIn(relative, files, f"Pflichtdatei ist nicht versioniert: {relative}")
+
+    def test_no_build_outputs_inside_area(self):
+        for path in AREA_ROOT.rglob("*"):
+            if path.is_dir() and path.name.lower() in OUTPUT_DIRECTORIES:
+                self.fail(f"Ausgaben gehören nach build/mychannel-deploy/ im Repository-Stamm, nicht nach {path.relative_to(AREA_ROOT)}")
+        for name in ("release-manifest.json", "MyChannel Deploy Setup.exe"):
+            self.assertFalse(list(AREA_ROOT.rglob(name)), f"Erzeugte Datei im Bereich: {name}")
+
+    def test_build_props_redirect_to_repository_build_root(self):
+        props = (AREA_ROOT / "project/Directory.Build.props").read_text(encoding="utf-8")
+        self.assertIn("$(MSBuildThisFileDirectory)..\\..\\..\\build\\mychannel-deploy\\", props)
+
+
+if __name__ == "__main__":
+    unittest.main()

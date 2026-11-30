@@ -1,0 +1,157 @@
+<p align="center">
+  <img src="project/src/knuddels_hotkeys/assets/app-quickkeys-wpf.png" alt="Logo von Knuddels QuickKeys" width="160">
+</p>
+
+# Knuddels QuickKeys
+![Windows](https://img.shields.io/badge/Platform-Windows-0078D6?logo=windows&logoColor=white) ![C# / .NET 10](https://img.shields.io/badge/C%23%20%2F%20.NET%2010-512BD4?logo=dotnet&logoColor=white) ![WPF](https://img.shields.io/badge/UI-WPF-512BD4?logo=windows&logoColor=white) [![CI](https://github.com/PolaroidK/Knuddels/actions/workflows/quickkeys-windows.yml/badge.svg)](https://github.com/PolaroidK/Knuddels/actions/workflows/quickkeys-windows.yml)
+
+Knuddels QuickKeys fügt wiederkehrende Texte über globale Tastenkombinationen
+in das aktive Windows-Fenster ein. Die C#/WPF-Anwendung richtet sich besonders
+an die Knuddels-Moderation und bringt bearbeitbare Hinweise, eine Merkhilfe und
+ein Teamleiter-Menü mit. Sie ist der Bereich `quickkeys` im gemeinsamen
+Knuddels-Repository; Quellen, Tests und Anleitungen liegen unter `project/`.
+
+Dieser Bereich gehört zum gemeinsamen Repository [Knuddels](../../README.md).
+
+## Vorschau
+
+![Knuddels QuickKeys mit den integrierten Beispielbausteinen und Tastenkombinationen](project/docs/screenshots/quickkeys-1.0.png)
+
+## Funktionen
+
+- Zwölf feste QuickKeys: **Alt+0 bis Alt+9**, **Alt+Z** und **Alt+,**;
+  eigene Textbausteine ergänzen und vorhandene bearbeiten.
+- Gemeinsamen Modifier auf Alt, Strg, Shift oder Windows umstellen;
+  Alt+Ziffer zusätzlich über den Ziffernblock auslösen.
+- Text durch simulierte Tastatureingaben oder Einfügen aus der Zwischenablage
+  ausgeben; optional Enter senden. Ein Fensterwechsel bricht die Ausgabe ab.
+- Beim Halten des Modifiers bis zu 16 QuickKeys über dem aktiven fremden
+  Fenster anzeigen. Die Merkhilfe übernimmt keinen Eingabefokus.
+- Teamleiter-Vorlagen über die Kontextmenü-Taste im erkannten
+  Knuddels-Java-Client einfügen, jeweils ohne abschließendes Enter.
+- Textbausteine lokal sichern und wiederherstellen; Hotkeys im Tray pausieren.
+- Eigene **Makrotaste** im Tastaturhelfer: kopierte `/macro …`-Befehle mit **Alt+Einfg**
+  Zeichen für Zeichen tippen, mit frei wählbarem Hotkey und eigenem Tempo.
+  Diese Aktion sendet niemals Enter; Escape bricht ab.
+
+## Voraussetzungen und Installation
+
+Benötigt wird **Windows x64**. Für Knuddels ist der Java-Desktopclient
+mit einem als Knuddels erkennbaren Installationspfad Voraussetzung für das
+Teamleiter-Menü. Die .NET-10-Laufzeit ist im Setup enthalten; zur Benutzung ist
+kein SDK erforderlich. Setup und Programm benötigen Administratorrechte.
+
+1. Die Datei [KnuddelsQuickKeys-Setup.exe](https://github.com/PolaroidK/Knuddels/releases/download/quickkeys/v1.0/KnuddelsQuickKeys-Setup.exe)
+   aus dem Release **Knuddels QuickKeys 1.0** (Tag `quickkeys/v1.0`) herunterladen.
+2. Setup ausführen und die Windows-Abfrage bestätigen. Es installiert nach
+   `C:\Program Files\Knuddels QuickKeys` und erstellt Verknüpfungen auf dem
+   persönlichen Desktop und im Startmenü.
+3. **Knuddels QuickKeys** über eine Verknüpfung starten. Unter
+   **Einstellungen → Allgemein** lässt sich der Autostart aktivieren.
+   Bei einer neuen Installation ist er zunächst ausgeschaltet.
+
+Das Repository ist bis zum Abschluss der ersten CI-Läufe öffentlich und wird danach privat gestellt. Für den Download ist danach ein GitHub-Konto mit Zugriff
+erforderlich. Zum Aktualisieren das neue Setup ausführen; zur Deinstallation
+den Eintrag **Knuddels QuickKeys** in den installierten Windows-Apps verwenden.
+
+## Erste Schritte
+
+1. In **QuickKeys** die Belegungen und ihre Texte ansehen. Unter
+   **Einstellungen → Textbausteine** einen Baustein mit **Bearbeiten…** ändern
+   oder mit **Neu…** einen eigenen anlegen.
+2. Unter **Einstellungen → Allgemein** **Speichern und übernehmen** wählen.
+   **Hotkeys aktiv** muss eingeschaltet sein.
+3. Für einen ersten Probelauf einen leeren Texteditor öffnen und das
+   Eingabefeld anklicken. **Alt+1** fügt den Hinweis zum Umgangston ein.
+   Danach den vorgesehenen Knuddels-Chat und dessen Eingabefeld aktivieren.
+4. **Alt** gedrückt halten, um die Merkhilfe einzublenden. Wird der gemeinsame
+   Modifier geändert, gilt die gewählte Taste auch für die festen QuickKeys.
+
+Normale QuickKeys einschließlich der Ziffern funktionieren im jeweils aktiven
+Programm. **Alt+Z** sendet standardmäßig `/admin ?time` samt Enter; die anderen
+festen Vorlagen senden standardmäßig kein abschließendes Enter. Prüfe deshalb
+Text, aktives Eingabefeld und Enter-Einstellung vor dem Auslösen.
+
+Das Schließen des Fensters lässt die App im Tray weiterlaufen. Über das
+Tray-Symbol lassen sich **Fenster öffnen**, **Hotkeys aktiv/pausiert**,
+**Neu starten** und **Beenden** wählen. Weitere Bedienwege und die
+[lokale Datenablage](project/docs/VERWENDUNG.md) sind separat beschrieben.
+
+### Makros mit dem Tastaturhelfer tippen
+
+Im Reiter **Tastaturhelfer** die eigene Tastenkombination festlegen und
+**Speichern und übernehmen** wählen. Standard ist **Alt+Einfg**. Danach den
+gewünschten einzeiligen `/macro …`-Befehl kopieren, ein leeres Eingabefeld anklicken und den
+Hotkey drücken. QuickKeys tippt den Text ohne Strg+V und ohne abschließendes Enter.
+Prüfen und Absenden bleiben manuell. **Escape**, Pausieren oder ein erkannter
+Fenster-/Fokuswechsel stoppt die Ausgabe; bereits getippter Text bleibt stehen.
+
+Die Makrotaste ist auf `/macro …` beschränkt. Normale Texte und andere
+Chatbefehle werden nicht übernommen. Sie ergänzt insbesondere die
+[BrowserScripts](../browser-scripts/UEBERBLICK.md) aus demselben Repository: Dort
+**Eingaben übernehmen** beziehungsweise einen Makrobutton wählen, dann im
+Knuddels-Eingabefeld **Alt+Einfg** oder die eigene Belegung drücken. Die
+Zwischenablage ist die einzige Übergabe; beide Programme bleiben unabhängig.
+
+![Tastaturhelfer mit eigener Hotkey-Belegung und ohne automatisches Absenden](project/docs/screenshots/quickkeys-tastaturhelfer.png)
+
+Ob dieser Eingabeweg eine konkrete Knuddels-Fehlermeldung vermeidet, ist nicht
+nachgewiesen; Längenbeschränkungen der Zielanwendung gelten weiterhin.
+
+## Konfiguration und Daten
+
+Textbausteine und Einstellungen liegen lokal unter `%LOCALAPPDATA%\KnuddelsHotkeys\snippets.json`. Die [Bedienungsanleitung](project/docs/VERWENDUNG.md) beschreibt Einstellungen und Sicherung.
+
+## Entwicklung
+
+Für einen Quellbuild werden **Windows x64**, das **.NET 10 SDK**,
+**PowerShell 7** und **Inno Setup ab 6.5.2** benötigt. Arbeitsverzeichnis für
+die .NET-Befehle ist `project/quickkeys/project`; die Skripte unter `tools/`
+lösen ihre Pfade selbst auf und können von überall aufgerufen werden.
+
+```powershell
+git clone https://github.com/PolaroidK/Knuddels.git
+cd Knuddels/project/quickkeys/project
+dotnet test tests/KnuddelsHotkeys.Tests/KnuddelsHotkeys.Tests.csproj -c Release
+./tools/build.ps1 -TestOutputDir build/quickkeys/release-check
+```
+
+Für einen festgelegten Stand `git clone --branch quickkeys/v1.0 https://github.com/PolaroidK/Knuddels.git`
+verwenden. Der Build prüft Tests und das tatsächliche Paket und legt ohne
+`-TestOutputDir` ausschließlich `KnuddelsQuickKeys-Setup.exe` unter
+`<Dokumente>\Releases\Windows\Knuddels QuickKeys` ab. Windows ermittelt den
+Dokumente-Ordner einschließlich Umleitungen. `-TestOutputDir` wählt ein
+isoliertes Prüfziel; relative Angaben gelten ab dem Repository-Stamm und müssen
+unter `build/quickkeys/` liegen. Der erhaltene Schalter `-SkipDesktopExport`
+ist ein Alias für `build/quickkeys/release-check`.
+
+Quellen und Build-Eingaben liegen unter `project/`, sämtliche temporären SDK-
+und Paketierungsdateien im Repository-Stamm unter `build/quickkeys/`. Ein
+dauerhafter `dist/`-Ordner entfällt; der Installer ist ausschließlich ein
+Release-Asset. `Start.cmd` in der Bereichswurzel ist der kurze Einstieg für den
+Quellstart und benötigt das SDK. Der Workflow `quickkeys-windows.yml` prüft
+jede Änderung des Bereichs und veröffentlicht bei einem Tag `quickkeys/v<Version>`
+das geprüfte Setup.
+[Architektur](project/docs/ARCHITECTURE.md),
+[Build und Auslieferung](project/docs/BUILD.md) sowie der
+[Änderungsverlauf](CHANGELOG.md) enthalten die Einzelheiten.
+Die [Vorschau-Anleitung](project/docs/PREVIEW.md) beschreibt die sichere Neuerzeugung des Bilds.
+Logoquelle und Symbolgrößen stehen unter [Logo und Branding](project/docs/BRANDING.md).
+
+## Hilfe und Mitwirken
+
+Bei Problemen zuerst die Statuszeile prüfen, etwa bei bereits belegten Hotkeys.
+Fehler mit Windows-Version, App-Version, Tastenkombination und nachvollziehbaren
+Schritten im [Issue-Tracker](https://github.com/PolaroidK/Knuddels/issues)
+melden und dabei den Bereich QuickKeys nennen. Persönliche Textbausteine und
+Chatinhalte dabei weglassen.
+
+Änderungsvorschläge können im Repository als Issue oder Pull Request
+eingereicht werden. Tests dürfen keine echten Tasten senden oder
+Windows-Einstellungen verändern.
+
+## Lizenz und Verantwortliche
+
+Repository-Inhaber ist [PolaroidK](https://github.com/PolaroidK);
+die Anwendung nennt **Polaroid** als Ersteller. Eine Projektlizenz wurde bisher
+nicht festgelegt. Die Bedingungen für Weitergabe und Wiederverwendung sind offen.

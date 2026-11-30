@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "profiles": {
+    "desktop": {
+      "label": "Knuddels Desktop (Chromium)",
+      "engine": "External Chromium browser",
+      "disabled": [],
+      "expected": { "webgl1": "available", "webgl2": "available", "webAssembly": "available" }
+    },
+    "android": {
+      "label": "Knuddels Android (WebView-APIs)",
+      "engine": "Desktop browser with Android user-agent and WebView API emulation",
+      "disabled": [],
+      "expected": { "webgl1": "available", "webgl2": "available", "webAssembly": "available" }
+    },
+    "webgl1-only": {
+      "label": "Eingeschränkt: nur WebGL 1",
+      "engine": "Current browser with WebGL 2 disabled before app scripts",
+      "disabled": ["webgl2"],
+      "expected": { "webgl1": "available", "webgl2": "missing", "webAssembly": "available" }
+    },
+    "no-webgl": {
+      "label": "Eingeschränkt: kein WebGL",
+      "engine": "Current browser with WebGL contexts disabled before app scripts",
+      "disabled": ["webgl1", "webgl2"],
+      "expected": { "webgl1": "missing", "webgl2": "missing", "webAssembly": "available" }
+    },
+    "no-wasm": {
+      "label": "Eingeschränkt: kein WebAssembly",
+      "engine": "Current browser with WebAssembly hidden before app scripts",
+      "disabled": ["webAssembly"],
+      "expected": { "webgl1": "available", "webgl2": "available", "webAssembly": "missing" }
+    }
+  },
+  "frameSandbox": ["allow-scripts", "allow-same-origin", "allow-forms", "allow-orientation-lock", "allow-pointer-lock"]
+}

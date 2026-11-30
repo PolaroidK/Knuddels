@@ -1,0 +1,93 @@
+// Zentraler Composition Root: lädt, verbindet und registriert OnlyMen-Module.
+require('server/core/OnlyMenAssetRevision.js');
+require('server/core/OnlyMenNamespace.js');
+require('server/core/OnlyMenListTransfer.js');
+require('server/core/OnlyMenChannelText.js');
+require('server/core/OnlyMenBotTextCatalog.js');
+require('server/core/OnlyMenPublicMessageCapacity.js');
+require('server/repositories/OnlyMenBotTextsRepository.js');
+require('server/repositories/OnlyMenNewsletterRepository.js');
+require('server/repositories/OnlyMenUserProfileRepository.js');
+require('server/repositories/OnlyMenChannelStateRepository.js');
+require('server/repositories/OnlyMenReportRepository.js');
+require('server/repositories/OnlyMenUserInteractionRepository.js');
+require('server/repositories/OnlyMenPublicMessagesRepository.js');
+require('server/core/OnlyMenPublicMessageSchedule.js');
+require('server/application/OnlyMenPresenceService.js');
+require('server/application/OnlyMenEligibilityService.js');
+require('server/application/OnlyMenParticipationService.js');
+require('server/application/OnlyMenProfileService.js');
+require('server/ui/OnlyMenHeaderbar.js');
+require('server/ui/OnlyMenOverlayLounge.js');
+require('server/ui/OnlyMenLounge.js');
+require('server/application/OnlyMenInterestService.js');
+require('server/application/OnlyMenReportService.js');
+require('server/core/OnlyMenReportRetention.js');
+require('server/application/OnlyMenAccountDeletionService.js');
+require('server/application/OnlyMenMomentService.js');
+require('server/core/OnlyMenMomentPublisher.js');
+require('server/application/OnlyMenWordFilterService.js');
+require('server/application/OnlyMenReleaseProbe.js');
+require('server/application/OnlyMenAppUpdateService.js');
+require('server/application/OnlyMenReportAdministration.js');
+require('server/application/OnlyMenAdministrationStatus.js');
+require('server/application/OnlyMenPartnerAdvertising.js');
+require('server/application/OnlyMenBotAnnouncements.js');
+require('server/application/OnlyMenBotTexts.js');
+require('server/application/OnlyMenWelcomeService.js');
+require('server/application/OnlyMenNewsletterService.js');
+require('server/core/OnlyMenLifecycle.js');
+require('server/core/OnlyMenEventRouter.js');
+require('server/ui/OnlyMenAdministrationPanel.js');
+require('server/core/OnlyMenAdministrationRouter.js');
+
+OM.core.createApplication = function(app) {
+    var userProfiles = OM.repository.createUserProfileRepository();
+    var channelState = OM.repository.createChannelStateRepository();
+    var interactions = OM.repository.createUserInteractionRepository();
+    var presence = OM.service.createPresenceService(channelState);
+    var eligibility = OM.service.createEligibilityService();
+    var wordFilter = OM.service.createWordFilterService(channelState);
+    var profiles = OM.service.createProfileService(userProfiles, presence, wordFilter, interactions);
+    var texts = OM.service.createBotTexts(OM.repository.createBotTextsRepository());
+    var welcome = OM.service.createWelcomeService(texts, profiles, eligibility);
+    var newsletter = OM.service.createNewsletterService(OM.repository.createNewsletterRepository(), profiles, eligibility);
+    var lounge = OM.ui.createLounge(profiles, presence, eligibility);
+    var participation = OM.service.createParticipationService(profiles, eligibility, lounge.openPrivacyConsent);
+    var interest = OM.service.createInterestService(presence, interactions, texts);
+    var reports = OM.service.createReportService(OM.repository.createReportRepository(), interactions, wordFilter, texts);
+    var retention = OM.core.createReportRetention(reports);
+    var moments = OM.service.createMomentService(presence, interactions, profiles, OM.core.createMomentPublisher(lounge));
+    var appUpdate = OM.service.createAppUpdateService(texts, newsletter);
+    var administrationPanel = OM.ui.createAdministrationPanel();
+    var partners = OM.service.createPartnerAdvertising(OM.repository.createPublicMessagesRepository('partners'));
+    var announcements = OM.service.createBotAnnouncements(OM.repository.createPublicMessagesRepository('announcements'));
+    var administration = OM.core.createAdministrationRouter(administrationPanel,
+        OM.service.createReportAdministration(reports), wordFilter,
+        OM.service.createAdministrationStatus(presence, wordFilter, reports), appUpdate, partners, announcements, texts, newsletter);
+    var lifecycle = OM.core.createLifecycle(lounge, presence, reports, profiles, eligibility, administrationPanel, retention, [partners, announcements], welcome, newsletter);
+    var accountDeletion = OM.service.createAccountDeletionService(channelState, reports, interactions, lounge, administrationPanel, welcome, newsletter);
+    var onEvent = OM.core.createEventRouter(profiles, lounge, interest, reports, wordFilter, eligibility, administration, newsletter, welcome);
+    return {
+        install: function() {
+            app.onAppStart = lifecycle.onAppStart;
+            app.onUserJoined = lifecycle.onUserJoined;
+            app.onUserLeft = lifecycle.onUserLeft;
+            app.onUserDeleted = accountDeletion.remove;
+            app.onPublicMessage = lifecycle.onPublicMessage;
+            app.onPublicActionMessage = lifecycle.onPublicActionMessage;
+            app.onPrepareShutdown = function() { appUpdate.stop(); lifecycle.onPrepareShutdown(); };
+            app.onShutdown = function() { appUpdate.stop(); lifecycle.onShutdown(); };
+            app.mayJoinChannel = lifecycle.mayJoinChannel;
+            app.mayShowPublicMessage = participation.mayShowPublicMessage(wordFilter.mayShowPublicMessage);
+            app.mayShowPublicActionMessage = participation.mayShowPublicMessage(wordFilter.mayShowPublicActionMessage);
+            app.onEventReceived = onEvent;
+            app.chatCommands.om = function(user) { administrationPanel.open(user); };
+            app.chatCommands.update = function(user) { appUpdate.request(user); };
+            app.chatCommands.privacy = function(user) { lounge.openPrivacy(user); };
+            app.chatCommands.liebt = function(user, params) { participation.runWhenActive(user, function() { moments.show(user, params, 'liebt'); }); };
+            app.chatCommands.mag = function(user, params) { participation.runWhenActive(user, function() { moments.show(user, params, 'mag'); }); };
+            app.chatCommands['grüßt'] = function(user, params) { participation.runWhenActive(user, function() { moments.show(user, params, 'grüßt'); }); };
+        }
+    };
+};

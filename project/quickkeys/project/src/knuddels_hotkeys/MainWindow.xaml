@@ -1,0 +1,143 @@
+<Window x:Class="KnuddelsHotkeys.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:KnuddelsHotkeys"
+        Title="Knuddels QuickKeys" Icon="/KnuddelsQuickKeys;component/src/knuddels_hotkeys/assets/app-quickkeys-wpf.ico"
+        Height="800" Width="1020" MinHeight="620" MinWidth="760"
+        Background="{StaticResource Brush.Background}" Foreground="{StaticResource Brush.Text}">
+  <Grid Margin="28" Background="{StaticResource Brush.Background}">
+    <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="*" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
+
+    <Border Style="{StaticResource Card}" Padding="20" Margin="0,0,0,18">
+      <Grid>
+        <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" /><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+        <Border Width="72" Height="72" Margin="0,0,17,0">
+          <Image Source="/KnuddelsQuickKeys;component/src/knuddels_hotkeys/assets/app-quickkeys-wpf.png" Width="72" Height="72" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality" />
+        </Border>
+        <StackPanel Grid.Column="1" VerticalAlignment="Center">
+          <TextBlock Style="{StaticResource Eyebrow}" Text="KNUDDELS QUICKKEYS" />
+          <TextBlock FontSize="23" FontWeight="SemiBold" Text="Schnell, sicher, im richtigen Fenster." Margin="0,2,0,3" />
+          <TextBlock Foreground="{StaticResource Brush.Dim}" Text="Globale Hotkeys und Textbausteine für deine Moderation." />
+        </StackPanel>
+        <WrapPanel Grid.Column="2" VerticalAlignment="Center" MaxWidth="380" HorizontalAlignment="Right">
+          <CheckBox x:Name="EnabledCheckBox" Content="Hotkeys aktiv" Margin="0,4,18,4" />
+          <CheckBox x:Name="AutostartCheckBox" Content="Autostart" Margin="0,4,0,4" />
+        </WrapPanel>
+      </Grid>
+    </Border>
+
+    <TabControl Grid.Row="1" Style="{StaticResource PrimaryTabs}">
+      <TabItem Header="QuickKeys" Style="{StaticResource PrimaryTab}">
+        <Border Style="{StaticResource Card}" Padding="22">
+          <Grid>
+            <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="*" /></Grid.RowDefinitions>
+            <Grid Margin="0,0,0,18">
+              <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+              <StackPanel>
+                <TextBlock Style="{StaticResource Eyebrow}" Text="DEINE QUICKKEYS" />
+                <TextBlock Text="Auf einen Blick" Style="{StaticResource SectionTitle}" Margin="0,2,0,3" />
+                <TextBlock Foreground="{StaticResource Brush.Dim}" Text="Alt gedrückt halten: QuickKey-Merkhilfe erscheint über dem aktiven fremden Fenster." />
+              </StackPanel>
+              <Border Grid.Column="1" Background="#FF17322E" CornerRadius="14" Padding="12,7" VerticalAlignment="Center">
+                <TextBlock Foreground="{StaticResource Brush.Success}" FontWeight="SemiBold" Text="Übersicht aktiv" />
+              </Border>
+            </Grid>
+            <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" CanContentScroll="False" PanningMode="VerticalOnly">
+              <ItemsControl x:Name="QuickkeyOverview">
+                <ItemsControl.ItemsPanel><ItemsPanelTemplate><UniformGrid Columns="3" /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                <ItemsControl.ItemContainerStyle><Style TargetType="{x:Type ContentPresenter}"><Setter Property="Margin" Value="0,0,12,12" /></Style></ItemsControl.ItemContainerStyle>
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate>
+                    <Border MinHeight="76" Background="{StaticResource Brush.SurfaceRaised}" BorderBrush="{StaticResource Brush.Border}" BorderThickness="1" CornerRadius="12" Padding="10,8">
+                      <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="Auto" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                        <Border Style="{StaticResource Keycap}" VerticalAlignment="Top"><TextBlock Text="{Binding Hotkey}" Foreground="{StaticResource Brush.AccentHi}" FontWeight="SemiBold" /></Border>
+                        <StackPanel Grid.Column="1" Margin="10,0,0,0">
+                          <TextBlock Text="{Binding Label}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+                          <TextBlock Text="{Binding Text}" Foreground="{StaticResource Brush.Dim}" FontSize="12" MaxHeight="36" TextWrapping="Wrap" TextTrimming="WordEllipsis" Margin="0,2,0,0" />
+                        </StackPanel>
+                      </Grid>
+                    </Border>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+            </ScrollViewer>
+          </Grid>
+        </Border>
+      </TabItem>
+
+      <TabItem x:Name="ClipboardTypingTab" Header="Tastaturhelfer" Style="{StaticResource PrimaryTab}">
+        <local:ClipboardTypingView x:Name="ClipboardTypingPanel" SaveRequested="ClipboardTypingSave_Click" />
+      </TabItem>
+      <TabItem Header="Einstellungen" Style="{StaticResource PrimaryTab}">
+        <TabControl Margin="0,2,0,0" Style="{StaticResource SegmentTabs}">
+          <TabItem Header="Allgemein" Style="{StaticResource SegmentTab}">
+            <Grid>
+              <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="*" /></Grid.RowDefinitions>
+              <DockPanel Margin="0,0,0,14">
+                <StackPanel DockPanel.Dock="Left"><TextBlock Style="{StaticResource Eyebrow}" Text="KONFIGURATION" /><TextBlock Text="Deine Arbeitsumgebung" Style="{StaticResource SectionTitle}" Margin="0,2,0,0" /></StackPanel>
+                <Button DockPanel.Dock="Right" Style="{StaticResource AccentButton}" Content="Speichern und übernehmen" Click="Save_Click" VerticalAlignment="Center" />
+              </DockPanel>
+              <Grid Grid.Row="1">
+                <Grid.RowDefinitions><RowDefinition Height="*" /><RowDefinition Height="*" /></Grid.RowDefinitions>
+                <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="16" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                <Border Style="{StaticResource Card}" Padding="18" Margin="0,0,0,12">
+                  <StackPanel>
+                    <TextBlock Style="{StaticResource Eyebrow}" Text="FOKUS-SCHUTZ" />
+                    <TextBlock Text="QuickKeys in jedem aktiven Programm" Style="{StaticResource SectionTitle}" Margin="0,3,0,6" />
+                    <TextBlock Foreground="{StaticResource Brush.Dim}" TextWrapping="Wrap" Text="Alt-QuickKeys und ihre Merkhilfe funktionieren überall. Wechselt das aktive Fenster während des Sendens, wird die Ausgabe sofort beendet." />
+                  </StackPanel>
+                </Border>
+                <Border Grid.Column="2" Style="{StaticResource Card}" Padding="18" Margin="0,0,0,12">
+                  <StackPanel>
+                    <TextBlock Style="{StaticResource Eyebrow}" Text="SICHER SENDEN" />
+                    <TextBlock Text="Sendeverhalten" Style="{StaticResource SectionTitle}" Margin="0,3,0,12" />
+                    <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="12" /><ColumnDefinition Width="*" /><ColumnDefinition Width="12" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                      <StackPanel><TextBlock Style="{StaticResource FieldLabel}" Text="TIPPVERZÖGERUNG · MS" /><TextBox x:Name="TypeDelayTextBox" Margin="0,5,0,0" ToolTip="Millisekunden" /></StackPanel>
+                      <StackPanel Grid.Column="2"><TextBlock Style="{StaticResource FieldLabel}" Text="VORLAUF · MS" /><TextBox x:Name="PreTypeDelayTextBox" Margin="0,5,0,0" ToolTip="Millisekunden" /></StackPanel>
+                      <StackPanel Grid.Column="4"><TextBlock Style="{StaticResource FieldLabel}" Text="VOR ENTER · MS" /><TextBox x:Name="PreEnterDelayTextBox" Margin="0,5,0,0" ToolTip="Millisekunden" /></StackPanel>
+                    </Grid>
+                    <StackPanel Orientation="Horizontal" Margin="0,12,0,0"><TextBlock Style="{StaticResource FieldLabel}" Text="ZEILENUMBRUCH" VerticalAlignment="Center" Margin="0,0,8,0" /><ComboBox x:Name="NewlineModeComboBox" Width="160" SelectedIndex="0"><ComboBoxItem Content="Zeilen: Enter" /><ComboBoxItem Content="Zeilen: Shift+Enter" /><ComboBoxItem Content="Zeilen: Leerzeichen" /></ComboBox></StackPanel>
+                  </StackPanel>
+                </Border>
+                <Border Grid.Row="1" Style="{StaticResource Card}" Padding="18">
+                  <StackPanel>
+                    <TextBlock Style="{StaticResource Eyebrow}" Text="QUICKKEYS" />
+                    <TextBlock Text="Merkhilfe" Style="{StaticResource SectionTitle}" Margin="0,3,0,6" />
+                    <TextBlock Foreground="{StaticResource Brush.Dim}" Text="Zeigt dir die belegten Tasten über dem aktiven fremden Fenster, solange du den Modifier hältst." TextWrapping="Wrap" />
+                    <Grid Margin="0,12,0,0"><Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="90" /><ColumnDefinition Width="76" /></Grid.ColumnDefinitions>
+                      <CheckBox x:Name="OverlayEnabledCheckBox" Content="Merkhilfe einblenden" VerticalAlignment="Center" />
+                      <ComboBox x:Name="OverlayModifierComboBox" Grid.Column="1" Width="76" SelectedIndex="0"><ComboBoxItem Content="Alt" /><ComboBoxItem Content="Strg" /><ComboBoxItem Content="Shift" /><ComboBoxItem Content="Win" /></ComboBox>
+                      <TextBox x:Name="OverlayDelayTextBox" Grid.Column="2" ToolTip="Millisekunden; 0 zeigt die Merkhilfe sofort" />
+                    </Grid>
+                  </StackPanel>
+                </Border>
+                <Border Grid.Row="1" Grid.Column="2" Style="{StaticResource Card}" Padding="18">
+                  <Grid><Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="*" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
+                    <StackPanel><TextBlock Style="{StaticResource Eyebrow}" Text="ANWENDUNG" /><TextBlock Text="Sicherung und Kontrolle" Style="{StaticResource SectionTitle}" Margin="0,3,0,0" /></StackPanel>
+                    <StackPanel Grid.Row="1" VerticalAlignment="Center"><CheckBox x:Name="AppendSpaceCheckBox" Content="Leerzeichen vor Textbaustein" /><CheckBox x:Name="RestoreClipboardCheckBox" Content="Zwischenablage nach Einfügen wiederherstellen" /><StackPanel Orientation="Horizontal" Margin="0,5,0,0"><TextBlock Style="{StaticResource FieldLabel}" Text="DOPPELANSCHLAG · MS" VerticalAlignment="Center" Margin="0,0,8,0" /><TextBox x:Name="RepeatGuardTextBox" Width="66" ToolTip="Millisekunden; 0 deaktiviert den Schutz" /></StackPanel></StackPanel>
+                    <DockPanel Grid.Row="2"><CheckBox x:Name="AlwaysOnTopCheckBox" Content="Immer im Vordergrund" Checked="AlwaysOnTop_Changed" Unchecked="AlwaysOnTop_Changed" VerticalAlignment="Center" /><StackPanel Orientation="Horizontal" HorizontalAlignment="Right"><Button Style="{StaticResource QuietButton}" Content="Sichern…" Click="Export_Click" Margin="0,0,7,0" /><Button Style="{StaticResource QuietButton}" Content="Wiederherstellen…" Click="Import_Click" Margin="0,0,7,0" /><Button Content="Neu starten" Click="Restart_Click" /></StackPanel></DockPanel>
+                  </Grid>
+                </Border>
+              </Grid>
+            </Grid>
+          </TabItem>
+          <TabItem Header="Textbausteine" Style="{StaticResource SegmentTab}">
+            <Grid><Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="*" /></Grid.RowDefinitions>
+              <DockPanel Margin="0,0,0,14"><StackPanel DockPanel.Dock="Left"><TextBlock Style="{StaticResource Eyebrow}" Text="QUICKKEYS" /><TextBlock Text="Textbausteine verwalten" Style="{StaticResource SectionTitle}" /><TextBlock Foreground="{StaticResource Brush.Dim}" Text="Nur hier kannst du Bausteine anlegen, bearbeiten, testen oder löschen." Margin="0,3,0,0" /></StackPanel><StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center"><Button Content="Test in 3 Sek." Click="SendSelected_Click" Margin="0,0,8,0" /><Button Content="Neu…" Click="AddSnippet_Click" Margin="0,0,8,0" /><Button Content="Bearbeiten…" Click="EditSnippet_Click" Margin="0,0,8,0" /><Button Content="Löschen" Click="DeleteSnippet_Click" /></StackPanel></DockPanel>
+              <DataGrid x:Name="SnippetGrid" Grid.Row="1" AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Single" CanUserAddRows="False" MouseDoubleClick="SnippetGrid_MouseDoubleClick">
+                <DataGrid.Resources>
+                  <SolidColorBrush x:Key="{x:Static SystemColors.HighlightBrushKey}" Color="{StaticResource Color.Selection}" />
+                  <SolidColorBrush x:Key="{x:Static SystemColors.InactiveSelectionHighlightBrushKey}" Color="{StaticResource Color.Selection}" />
+                  <SolidColorBrush x:Key="{x:Static SystemColors.HighlightTextBrushKey}" Color="{StaticResource Color.Text}" />
+                  <SolidColorBrush x:Key="{x:Static SystemColors.InactiveSelectionHighlightTextBrushKey}" Color="{StaticResource Color.Text}" />
+                </DataGrid.Resources>
+                <DataGrid.Columns><DataGridTextColumn Header="Hotkey" Binding="{Binding Hotkey}" Width="100" /><DataGridTextColumn Header="Bezeichnung" Binding="{Binding Label}" Width="180" /><DataGridTextColumn Header="Text" Binding="{Binding Text}" Width="*" /><DataGridCheckBoxColumn Header="Enter" Binding="{Binding SendEnter, Mode=OneWay}" Width="60" /><DataGridTextColumn Header="Methode" Binding="{Binding Method}" Width="80" /></DataGrid.Columns>
+              </DataGrid>
+            </Grid>
+          </TabItem>
+        </TabControl>
+      </TabItem>
+    </TabControl>
+    <Border Grid.Row="2" Style="{StaticResource Card}" Background="{StaticResource Brush.SurfaceAlt}" Padding="14,9" Margin="0,14,0,0"><Grid><Grid.ColumnDefinitions><ColumnDefinition Width="Auto" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions><Ellipse Width="7" Height="7" Fill="{StaticResource Brush.Accent}" VerticalAlignment="Center" Margin="0,0,9,0" /><TextBlock x:Name="StatusTextBlock" Grid.Column="1" VerticalAlignment="Center" Foreground="{StaticResource Brush.Dim}" /></Grid></Border>
+  </Grid>
+</Window>

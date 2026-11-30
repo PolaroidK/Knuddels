@@ -1,0 +1,43 @@
+{
+  "name": "polaroid-browser-scripts",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=24 <25"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "check:dist": "node build.mjs --check",
+    "check:structure": "node tools/check-structure.mjs",
+    "test": "node tools/check.mjs && node --test tests/*.test.mjs",
+    "test:browser": "node tools/test-browser.mjs",
+    "capture:preview": "node tools/test-browser.mjs --capture-preview"
+  },
+  "devDependencies": {
+    "jquery": "3.7.1",
+    "jquery-ui-dist": "1.13.3",
+    "marked": "18.2.1",
+    "playwright": "1.64.1"
+  },
+  "userscriptVersions": {
+    "extended_admincall.js": {
+      "version": "1.0",
+      "category": "Knuddels"
+    },
+    "Extended_EMS.js": {
+      "version": "1.0",
+      "category": "Knuddels"
+    },
+    "Extended_Photo_Administration.js": {
+      "version": "1.0",
+      "category": "Knuddels"
+    },
+    "Extended_Forum.js": {
+      "version": "1.0",
+      "category": "Knuddels"
+    }
+  },
+  "userscriptNamespace": "https://github.com/BerlinAlexK93/Windows-BrowserScripts"
+}

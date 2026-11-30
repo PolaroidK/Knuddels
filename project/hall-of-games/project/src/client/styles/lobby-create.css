@@ -1,0 +1,17 @@
+/* Formwerte bleiben spielbezogen; Felder nutzen dieselben Grundflächen wie die Verwaltung. */
+.hog-lobby .lobby-switches{display:flex;flex-direction:column;gap:8px;flex:1;min-height:0;margin-top:8px}
+.hog-lobby .lobby-form-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;align-content:start;min-height:0;overflow-y:auto;padding:4px}
+.hog-lobby #game-options{display:contents}
+.hog-lobby .lobby-invite{grid-column:1/-1}
+.hog-lobby #create-game{flex:none;width:100%;min-height:42px;margin-top:0}
+.hog-lobby .lobby-option,.hog-lobby .lobby-invite{display:grid;gap:6px;min-width:0;color:var(--channel-ink);font-size:13px}
+.hog-lobby .lobby-flags{display:flex;flex-wrap:wrap;gap:8px 20px}
+.hog-lobby .lobby-flags label,.hog-lobby .lobby-toggle-option{display:flex;align-items:center;gap:8px;min-height:36px;color:var(--channel-ink);font-size:13px}
+.hog-lobby input[type=checkbox],.hog-lobby input[type=radio]{width:18px;height:18px;flex:none;margin:0;accent-color:var(--channel-accent-hover)}
+.hog-lobby .opponent-choice{margin:0;padding:0;border:0}
+.hog-lobby .opponent-choice legend{padding:0;margin-bottom:6px;font-size:13px;color:var(--channel-ink)}
+.hog-lobby .opponent-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.hog-lobby .opponent-options label{display:flex;align-items:center;justify-content:center;gap:8px;min-width:0;min-height:40px;border:1px solid var(--lobby-line);border-radius:6px;padding:7px;color:var(--channel-muted);background:var(--channel-ground);cursor:pointer}
+.hog-lobby .opponent-options label:hover{border-color:var(--channel-accent);background:var(--channel-active)}
+.hog-lobby .opponent-options label.selected{border-color:var(--channel-accent-hover);color:var(--channel-ink);background:var(--channel-active)}
+@media(max-width:440px){.hog-lobby .lobby-form-fields{grid-template-columns:minmax(0,1fr)}}

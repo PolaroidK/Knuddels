@@ -1,0 +1,24 @@
+# Einheitliche LF-Zeilenenden für reproduzierbare Builds unter Windows und Linux.
+* text=auto eol=lf
+.github/workflows/*.yml text eol=lf
+
+# Windows-Batchdateien benötigen CRLF.
+*.cmd text eol=crlf
+*.bat text eol=crlf
+
+# Binärdateien
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary
+*.exe binary
+*.pdf binary
+*.mp3 binary
+*.wav binary
+*.ogg binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
+*.pack binary

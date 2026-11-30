@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>assets\mychannel_deploy.ico</ApplicationIcon>
+    <AssemblyName>MyChannel Deploy</AssemblyName>
+    <RootNamespace>MyChannelDeploy</RootNamespace>
+  </PropertyGroup>
+  <Target Name="RejectBundledProfiles" BeforeTargets="BeforeBuild">
+    <Error Condition="'$(BundledProfileFile)' != ''" Text="Eingebettete Zugangsdaten sind nicht zulässig. Profile lokal importieren." />
+    <Error Condition="Exists('ftp_profiles.json')" Text="Ein Profilpaket darf nicht in Build-Ausgaben gelangen." />
+  </Target>
+  <ItemGroup>
+    <Resource Include="assets\mychannel_deploy_96.png" />
+  </ItemGroup>
+</Project>

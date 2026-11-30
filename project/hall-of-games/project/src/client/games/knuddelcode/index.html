@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="de"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Knuddelcode | Hall of Games</title>
+<link rel="stylesheet" href="styles/knuddelcode.css"><link rel="stylesheet" href="styles/knuddelcode-feedback.css"><link rel="stylesheet" href="styles/knuddelcode-players.css">
+<link rel="stylesheet" href="../../styles/game-help.css"><link rel="stylesheet" href="../../styles/game-viewport.css"><link rel="stylesheet" href="../../styles/game-frame.css"><link rel="stylesheet" href="../../styles/game-overlays.css"><link rel="stylesheet" href="../../styles/hog-board-result.css">
+<script defer src="../../app/channel-theme.js"></script><script defer src="../../app/hog-sound-catalog.js"></script><script defer src="../../app/hog-sound.js"></script><script defer src="../../app/hog-defeat.js"></script><script defer src="../../app/hog-game-sounds.js"></script><script defer src="../../app/hog-board-result.js"></script><script defer src="../../app/game-notice.js"></script><script defer src="../../app/hog-state-sync.js"></script><script defer src="../../app/hog-runtime-activity.js"></script>
+<script defer src="../../app/hog-victory-overlay.js"></script><script defer src="../../app/hog-victory-particles.js"></script><script defer src="../../app/hog-victory-timeline.js"></script><script defer src="../../app/hog-victory-sound.js"></script><script defer src="../../app/hog-victory-fireworks.js"></script><script defer src="../../app/hog-victory.js"></script><script defer src="../../app/hog-resign-confirmation.js"></script>
+<script defer src="app/knuddelcode-transport.js"></script><script defer src="app/knuddelcode-board.js"></script><script defer src="app/knuddelcode-view.js"></script><script defer src="app/knuddelcode-game.js"></script><script defer src="../../app/game-help.js"></script><script defer src="../../app/gameViewportMetrics.js"></script><script defer src="../../app/gameFrame.js"></script>
+</head>
+<body data-game-help="knuddelcode" data-game-id="knuddelcode">
+<main class="code-shell">
+<header class="code-topbar"><strong>Knuddelcode</strong><span id="version"></span></header>
+<section class="code-game" id="game-view" hidden>
+<header class="code-players">
+<article><small>Du</small><strong id="you-name">–</strong></article>
+<article><small>Gegenüber</small><strong id="opponent-name">–</strong><span id="opponent-attempts"></span></article>
+<article class="attempts"><small id="attempts-label">Versuche übrig</small><b id="attempts-left">10</b></article>
+</header>
+<section class="code-status-row"><p id="status" role="status" aria-live="polite">Partie wird vorbereitet …</p><button id="resign" type="button">Aufgeben</button></section>
+<section class="code-layout">
+<div class="code-board-stage" id="code-board-stage"><section class="code-board" id="guess-board" role="region" aria-label="Knuddelcode-Spielbrett mit zehn Versuchen" tabindex="0"></section></div>
+<section class="code-controls" id="code-controls">
+<div class="palette" id="palette" aria-label="Knuddel-Figuren auswählen"></div>
+<div class="control-actions"><button id="clear-code" type="button">Leeren</button><button id="submit-code" type="button">Code prüfen</button></div>
+</section>
+</section>
+<details id="own-secret" class="own-secret" hidden><summary>Deinen Geheimcode ansehen</summary><div id="own-secret-code"></div></details>
+<section class="secret" id="secret" hidden aria-live="polite"><h2 id="secret-title"></h2><p id="secret-message"></p><small id="secret-caption">Geheimcode</small><div id="secret-code" aria-label="Aufgedeckter Geheimcode"></div><button id="play-again" type="button">Zur Lobby</button></section>
+</section></main></body></html>

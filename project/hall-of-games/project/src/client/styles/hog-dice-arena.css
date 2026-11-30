@@ -1,0 +1,11 @@
+/* HogDiceArena – Würfel über dem Brett und optional im Ergebnisbereich. */
+.hog-dice-layer{position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:var(--hog-dice-z,9000)}
+.hog-dice-tray{display:flex;align-items:center;justify-content:center;gap:3px}
+.hog-dice-tray__slot{display:flex;align-items:center;justify-content:center;flex:1 1 0;min-width:0;min-height:34px}
+.hog-dice-tray__slot.is-pending{visibility:hidden}.hog-dice-tray__slot.is-landed{animation:hog-dice-land .28s ease-out}
+.hog-dice-tray__slot .hog-dice3d{margin:0}
+/* Spielleisten setzen sonst pauschal Mindestbreiten für alle verschachtelten divs.
+   Im kompakten Würfelschacht darf das die 3D-Geometrie nicht verformen. */
+.hog-dice-tray__slot .hog-dice3d,.hog-dice-tray__slot .hog-dice3d *{min-width:0!important}
+@keyframes hog-dice-land{0%{transform:scale(1.22)}60%{transform:scale(.94)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.hog-dice-tray__slot.is-landed{animation:none}}

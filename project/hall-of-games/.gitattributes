@@ -1,0 +1,3 @@
+# Identische Build-Eingaben und FTP-Dateien auch bei core.autocrlf=true.
+/project/src/** text=auto eol=lf
+/dist/** text=auto eol=lf

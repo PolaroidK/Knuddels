@@ -1,0 +1,1 @@
+(function(M){M.bindLivingRoomInteractions=function(){M.byId('actionGrid').onclick=function(event){var button=event.target.closest('[data-living-action]');if(!button)return;M.setStatus('actionStatus','Einen Moment …',false);M.send('performInteraction',{action:button.getAttribute('data-living-action'),targetUserId:M.byId('interactionTarget').value})}}})(window.MichaseckeClient);

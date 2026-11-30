@@ -1,0 +1,17 @@
+/* Die Spielmotive bleiben eigenständig; ihre Bedienflächen folgen der gemeinsamen UI. */
+.games-page .game-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:12px;align-content:start;margin:0;padding:8px 12px}
+.games-page.catalog-expanded .game-grid{grid-template-columns:repeat(auto-fill,minmax(144px,1fr))}
+.games-page .game-card{position:relative;min-width:0;border:1px solid var(--games-line);border-radius:8px;background:var(--channel-surface)}
+.games-page .game-open{display:flex;flex-direction:column;width:100%;min-width:0;border:0;border-radius:8px;padding:0;background:transparent;text-align:center}
+.games-page .game-art{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;border-radius:7px 7px 0 0;background:var(--channel-ground)}
+.games-page .game-open>i{display:grid;place-items:center;width:100%;aspect-ratio:4/3;background:var(--channel-ground);font-style:normal}
+.games-page .game-title{display:block;min-height:42px;width:100%;padding:6px;font:500 13px/1.4 var(--interface-font);overflow-wrap:anywhere}
+.games-page .game-favourite{position:absolute;z-index:2;top:0;right:0;display:grid;place-items:center;width:40px;height:40px;border:0;padding:0;background:transparent;font:24px/1 var(--interface-font)}
+.games-page .game-favourite::before{content:"";position:absolute;z-index:-1;width:26px;height:26px;border-radius:50%;background:color-mix(in srgb,var(--channel-ground) 88%,transparent)}
+.games-page .game-favourite[aria-pressed=true]{color:var(--channel-accent-hover)}
+.games-page .game-favourite:hover:not(:disabled){background:transparent;color:var(--channel-accent-hover)}
+.games-page .game-favourite:hover::before{background:var(--channel-active)}
+.games-page .game-art-error{display:grid;place-items:center;width:100%;aspect-ratio:4/3;background:var(--channel-ground)}
+.games-page .game-context-menu{position:fixed;z-index:20;display:grid;gap:4px;min-width:200px;padding:8px;border:1px solid var(--games-line);border-radius:8px;background:var(--channel-surface)}
+.games-page .game-context-menu button{text-align:left}
+@media(max-width:440px){.games-page:not(.catalog-expanded) .game-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 8px}}

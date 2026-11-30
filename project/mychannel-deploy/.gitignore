@@ -1,0 +1,8 @@
+# Zugangsdaten und daraus erzeugte DPAPI-Dateien
+ftp.md
+ftp_profiles.json
+*.v1
+
+# Werkzeugeigener Python-Cache; alle übrigen Ausgaben liegen im Repository-Stamm unter build/mychannel-deploy/
+__pycache__/
+*.py[cod]

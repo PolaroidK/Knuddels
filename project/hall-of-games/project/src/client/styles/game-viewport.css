@@ -1,0 +1,2 @@
+:root{--hog-view-width:100vw;--hog-view-height:100dvh;--hog-view-top:0px;--hog-view-left:0px;--hog-safe-top:env(safe-area-inset-top,0px);--hog-safe-right:env(safe-area-inset-right,0px);--hog-safe-bottom:env(safe-area-inset-bottom,0px);--hog-safe-left:env(safe-area-inset-left,0px)}
+html,body{inline-size:var(--hog-view-width);min-block-size:var(--hog-view-height);margin:0}

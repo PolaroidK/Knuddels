@@ -1,0 +1,30 @@
+{
+  "name": "michasecke-app",
+  "version": "1.0.0",
+  "description": "Versionierte Quelle für die Knuddels User-App Michasecke.",
+  "private": true,
+  "main": "../../../build/michasecke/dist/main.js",
+  "scripts": {
+    "check": "npm run check:structure && node tools/check-syntax.js && node tools/check-powershell-syntax.js && node tools/audit-architecture.js",
+    "check:structure": "node tools/check-structure.js",
+    "check:dist": "node tools/check-dist.js",
+    "test": "npm run check && npm run check:dist && node tools/run-unit-tests.js",
+    "dev": "npm run emulator",
+    "emulator": "npm run build && node tools/start-emulator.js",
+    "build": "node tools/sync-upload.js",
+    "sync:upload": "npm run build",
+    "ftp:upload": "powershell -NoProfile -ExecutionPolicy Bypass -File ./tools/upload-ftp.ps1",
+    "capture:preview": "node tools/capture-preview.js"
+  },
+  "license": "UNLICENSED",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=24 <25"
+  },
+  "devDependencies": {
+    "@types/knuddels-userapp-backend-api": "^1.20240419122957.0",
+    "@types/knuddels-webapp-frontend-api": "^1.20211209174657.2",
+    "playwright": "1.64.1"
+  },
+  "buildNumber": 1
+}

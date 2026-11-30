@@ -1,0 +1,101 @@
+name: AntiExtremismusTool Windows
+
+on:
+  push:
+    branches: [main]
+    tags: ['anti-extremismus-tool/v*']
+    paths:
+      - 'project/anti-extremismus-tool/**'
+      - 'agent-rules.json'
+      - '.github/workflows/**'
+  pull_request:
+    paths:
+      - 'project/anti-extremismus-tool/**'
+      - 'agent-rules.json'
+      - '.github/workflows/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: anti-extremismus-tool-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  windows:
+    if: ${{ !startsWith(github.ref, 'refs/tags/anti-extremismus-tool/v') }}
+    runs-on: windows-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5.4.0
+        with:
+          dotnet-version: '10.0.x'
+      - name: Installer-Compiler bereitstellen
+        run: |
+          $candidates = @("$env:LOCALAPPDATA\Programs\Inno Setup 6\ISCC.exe", 'C:\Program Files (x86)\Inno Setup 6\ISCC.exe', 'C:\Program Files\Inno Setup 6\ISCC.exe')
+          if (-not ($candidates | Where-Object { Test-Path -LiteralPath $_ })) {
+            choco install innosetup --yes --no-progress
+            if ($LASTEXITCODE -ne 0) { throw 'Inno Setup konnte nicht installiert werden.' }
+          }
+      - name: Bereichsstruktur, Funktionstests, Programm und Installer prüfen
+        run: ./project/anti-extremismus-tool/project/tools/build.ps1 -TestOutputDir build/anti-extremismus-tool/release-check
+      - name: Installer und unveränderten Quellstand des Bereichs prüfen
+        run: |
+          $setups = @(Get-ChildItem 'build/anti-extremismus-tool/release-check/AntiExtremismusTool-Setup-*.exe' -File)
+          if ($setups.Count -ne 1) { throw 'Genau ein Installer wird erwartet.' }
+          if (Get-ChildItem build/anti-extremismus-tool/release-check -File -Recurse | Where-Object Extension -ne '.exe') { throw 'Unerwünschte Auslieferungsbeilage.' }
+          if (Get-ChildItem project/anti-extremismus-tool -Directory -Recurse -Force | Where-Object { $_.Name -in @('bin', 'obj', 'build', 'dist') }) { throw 'Werkzeugausgaben liegen im Bereich statt unter build/anti-extremismus-tool/.' }
+          git diff --exit-code -- project/anti-extremismus-tool
+          if ($LASTEXITCODE -ne 0) { throw 'Build verändert getrackte Quellen des Bereichs.' }
+          $changes = git status --porcelain --untracked-files=all -- project/anti-extremismus-tool
+          if ($LASTEXITCODE -ne 0) { throw 'Git-Status konnte nicht gelesen werden.' }
+          if ($changes) { throw "Der Build hat Dateien im Bereich erzeugt oder verändert: $changes" }
+
+  release:
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/anti-extremismus-tool/v')
+    runs-on: windows-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5.4.0
+        with:
+          dotnet-version: '10.0.x'
+      - name: Installer-Compiler bereitstellen
+        run: |
+          $candidates = @("$env:LOCALAPPDATA\Programs\Inno Setup 6\ISCC.exe", 'C:\Program Files (x86)\Inno Setup 6\ISCC.exe', 'C:\Program Files\Inno Setup 6\ISCC.exe')
+          if (-not ($candidates | Where-Object { Test-Path -LiteralPath $_ })) {
+            choco install innosetup --yes --no-progress
+            if ($LASTEXITCODE -ne 0) { throw 'Inno Setup konnte nicht installiert werden.' }
+          }
+      - name: Bereichsstruktur, Funktionstests, Programm und Installer vollständig prüfen
+        run: ./project/anti-extremismus-tool/project/tools/build.ps1 -TestOutputDir build/anti-extremismus-tool/release-check
+      - name: Installer und unveränderten Quellstand des Bereichs prüfen
+        run: |
+          $setups = @(Get-ChildItem 'build/anti-extremismus-tool/release-check/AntiExtremismusTool-Setup-*.exe' -File)
+          if ($setups.Count -ne 1) { throw 'Genau ein Installer wird erwartet.' }
+          if (Get-ChildItem build/anti-extremismus-tool/release-check -File -Recurse | Where-Object Extension -ne '.exe') { throw 'Unerwünschte Auslieferungsbeilage.' }
+          if (Get-ChildItem project/anti-extremismus-tool -Directory -Recurse -Force | Where-Object { $_.Name -in @('bin', 'obj', 'build', 'dist') }) { throw 'Werkzeugausgaben liegen im Bereich statt unter build/anti-extremismus-tool/.' }
+          git diff --exit-code -- project/anti-extremismus-tool
+          if ($LASTEXITCODE -ne 0) { throw 'Build verändert getrackte Quellen des Bereichs.' }
+          $changes = git status --porcelain --untracked-files=all -- project/anti-extremismus-tool
+          if ($LASTEXITCODE -ne 0) { throw 'Git-Status konnte nicht gelesen werden.' }
+          if ($changes) { throw "Der Build hat Dateien im Bereich erzeugt oder verändert: $changes" }
+      - name: Ausschließlich geprüften Installer am Versionstag veröffentlichen und bytegleich prüfen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: ./project/anti-extremismus-tool/project/tools/publish-github-release.ps1

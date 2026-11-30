@@ -1,0 +1,1 @@
+(function(){var button=document.getElementById('acceptPrivacy');button.onclick=function(){button.disabled=true;document.getElementById('notice').textContent='OnlyMen wird aktiviert …';Client.sendEvent('acceptPrivacy',{})};}());

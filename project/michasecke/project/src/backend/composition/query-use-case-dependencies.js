@@ -1,0 +1,9 @@
+App.dependencyDeclarations._loadDeveloperStatus = ['_getChannelAccessStatus'];
+App.dependencyDeclarations._loadGuestbookPage = ['_getGuestbook', '_isHumanUser', '_projectGuestbookPage'];
+App.dependencyDeclarations._loadPolaroidPage = ['_isHumanUser', '_loadPolaroidMoments', '_projectPolaroidAlbum', 'polaroidMomentCatalog'];
+App.dependencyDeclarations._loadPanelShell = ['_getProfile', '_isMichaseckeAdmin', '_loadUserNumber', '_projectPanelShell', '_userId', '_userNick', 'persistenceKeys', 'settings'];
+App.dependencyDeclarations._loadPanelView = ['_isMichaseckeAdmin', '_loadAchievementsView', '_loadAdminView', '_loadGuestbookView', '_loadLivingRoomView', '_loadPolaroidAlbumView', '_loadTodayView', '_loadVisitorsView', '_panelViews', '_selectPanelView', '_userId', 'panelViewLoaders'];
+App.dependencyDeclarations._prepareUserPanel = ['_getChannelTheme', '_isHumanUser', '_isMichaseckeAdmin', '_panelViews', '_projectPanelBootstrap', '_selectPanelView', '_userId', 'settings'];
+App.dependencyDeclarations._openAdminPopup = ['_prepareAdminPopup'];
+App.dependencyDeclarations._openPanelOverlay = ['_preparePanelOverlay'];
+App.dependencyDeclarations._closePanelOverlay = [];

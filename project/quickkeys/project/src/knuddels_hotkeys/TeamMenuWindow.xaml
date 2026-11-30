@@ -1,0 +1,33 @@
+<Window x:Class="KnuddelsHotkeys.TeamMenuWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Width="640" WindowStyle="None" AllowsTransparency="True" Background="Transparent"
+        ShowInTaskbar="False" ShowActivated="False" Focusable="False" Topmost="True">
+  <Border Background="#FF171B2A" BorderBrush="#FF343A52" BorderThickness="1" CornerRadius="10" Padding="18,12">
+    <DockPanel>
+      <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,8">
+        <Image Source="/KnuddelsQuickKeys;component/src/knuddels_hotkeys/assets/app-quickkeys-wpf.png" Width="24" Height="24" Margin="0,0,8,0" RenderOptions.BitmapScalingMode="HighQuality" />
+        <TextBlock Text="TEAMLEITER-FUNKTIONEN  ·  Kontext + Taste  ·  kein Enter" Foreground="{StaticResource Brush.Dim}" FontSize="11" FontWeight="SemiBold" VerticalAlignment="Center" />
+      </StackPanel>
+      <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" MaxHeight="620">
+        <ItemsControl x:Name="CommandsControl">
+          <ItemsControl.ItemTemplate>
+            <DataTemplate>
+              <Grid Margin="0,4">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="250" />
+                  <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Foreground="#FFFFC5B6" FontWeight="SemiBold" TextWrapping="Wrap">
+                  <Run Text="{Binding KeyLabel}" /><Run Text="  " /><Run Text="{Binding Text}" />
+                </TextBlock>
+                <TextBlock Grid.Column="1" Text="{Binding Description}" Foreground="#FFF2F4FA"
+                           TextWrapping="Wrap" VerticalAlignment="Center" />
+              </Grid>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </ScrollViewer>
+    </DockPanel>
+  </Border>
+</Window>

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Knuddelpoker | Hall of Games</title>
+  <link rel="stylesheet" href="styles/knuddelpoker.css">
+  <link rel="stylesheet" href="styles/knuddelpoker-layout.css">
+  <link rel="stylesheet" href="styles/knuddelpoker-table.css">
+
+  <link rel="stylesheet" href="styles/knuddelpoker-table-surface.css">
+  <link rel="stylesheet" href="styles/knuddelpoker-responsive.css">
+  <link rel="stylesheet" href="../../styles/game-help.css">
+  <script defer src="../../app/channel-theme.js"></script><script defer src="../../app/hog-sound-catalog.js"></script><script defer src="../../app/hog-sound.js"></script><script defer src="../../app/hog-defeat.js"></script><script defer src="../../app/hog-game-sounds.js"></script><script defer src="../../app/hog-board-result.js"></script>
+  <script defer src="../../app/hog-state-sync.js"></script><script defer src="../../app/game-notice.js"></script>
+  <script defer src="../../app/hog-victory-overlay.js"></script>
+  <script defer src="../../app/hog-victory-particles.js"></script>
+  <script defer src="../../app/hog-victory-timeline.js"></script>
+  <script defer src="../../app/hog-victory-sound.js"></script>
+  <script defer src="../../app/hog-victory-fireworks.js"></script>
+  <script defer src="../../app/hog-victory.js"></script>
+  <script defer src="../../app/hog-resign-confirmation.js"></script>
+  <script defer src="../../app/hog-dice3d-math.js"></script><script defer src="../../app/hog-dice3d-assets.js"></script><script defer src="../../app/hog-dice3d-scene.js"></script>
+  <script defer src="../../app/hog-dice3d.js"></script>
+  <script defer src="../../app/hog-dice3d-value-highlight.js"></script>
+  <script defer src="../../app/hog-player-dice-colours.js"></script><script defer src="../../app/hog-dice-throw-physics.js"></script>
+  <script defer src="../../app/hog-dice-result-motion.js"></script><script defer src="../../app/hog-dice-roll.js"></script>
+  <script defer src="app/knuddelpoker-transport.js"></script>
+  <script defer src="app/knuddelpoker-scoreboard.js"></script>
+  <script defer src="app/knuddelpoker-result.js"></script>
+  <script defer src="app/knuddelpoker-renderer.js"></script>
+  <script defer src="app/knuddelpoker-interactions.js"></script>
+  <script defer src="app/knuddelpoker-game.js"></script>
+  <script defer src="../../app/game-help.js"></script>
+<link rel="stylesheet" href="../../styles/game-viewport.css"><link rel="stylesheet" href="../../styles/game-frame.css"><link rel="stylesheet" href="../../styles/game-overlays.css"><script defer src="../../app/gameViewportMetrics.js"></script><script defer src="../../app/hog-runtime-activity.js"></script><script defer src="../../app/gameFrame.js"></script><link rel="stylesheet" href="../../styles/hog-board-result.css"></head>
+<body data-game-help="knuddelpoker" data-game-id="knuddelpoker" data-hog-dice-set="player" data-hog-dice-colors="red">
+  <main id="game" hidden>
+    <header class="game-heading"><h1>Knuddelpoker</h1><span id="version"></span></header>
+    <section class="poker-layout">
+      <aside class="score-panel" aria-label="Rundenstand und Spielende">
+        <header class="score-heading"><div><span class="eyebrow">RUNDE</span><strong id="round">1 / 7</strong></div><span class="round-track" id="round-track" aria-label="Rundenfortschritt"></span></header>
+        <div id="players" class="players" aria-label="Punktestand"></div>
+      </aside>
+      <section class="poker-table" aria-label="Knuddelpoker-Spiel">
+
+        <section class="felt" aria-label="Würfeltisch">
+          <div class="table-light" aria-hidden="true"></div>
+          <div class="table-topline"><span id="roll-count" class="roll-count"></span></div>
+          <div id="event-result" class="event-result" hidden aria-live="polite" data-hog-result=".felt" data-hog-result-actions="#next-round,#replay"><span id="event-seal" class="event-seal" aria-hidden="true">✦</span><p class="eyebrow" id="event-kicker">RUNDE ENTSCHIEDEN</p><h2 id="event-title"></h2><p id="event-copy"></p><p id="event-detail" class="event-detail"></p></div>
+          <div class="table-zones" id="table-zones">
+            <section class="zone kept-zone" aria-label="Behaltene Würfel"><div class="zone-label"><span>Behalten</span><span id="held-count">0 / 5</span></div><div id="held-dice" class="held-dice" data-hog-dice-columns="5"></div></section>
+            <section class="zone roll-zone" aria-label="Würfel im Wurf"><div class="zone-label"><span>Wurf</span><span id="roll-dice-count">5 Würfel</span></div><div id="dice" class="dice" data-hog-dice-columns="5"></div></section>
+            <section class="zone hand-zone" aria-label="Aktuelle Hand"><div class="zone-label"><span>Hand</span><span id="hand-points"></span></div><strong id="hand-label" class="hand-label">&nbsp;</strong><span id="hand-caption" class="hand-caption">Wird nach dem Wurf erkannt</span></section>
+          </div>
+          <img id="companion" class="companion" src="../../assets/figures/full/knuddel-yellow.png" alt="">
+        </section>
+        <div class="table-footer"><p id="hint" class="hint" role="status" aria-live="polite"></p>
+          <footer class="actions"><button id="roll" class="action primary" type="button">Würfeln</button><button id="bank" class="action" type="button">Hand sichern</button><button id="next-round" class="action primary" type="button" hidden>Nächste Runde</button><button id="resign" class="action resign" type="button">Aufgeben</button><button id="replay" class="action primary" type="button" hidden>Neue Partie</button></footer>
+        </div>
+      </section>
+    </section>
+  </main>
+</body>
+</html>

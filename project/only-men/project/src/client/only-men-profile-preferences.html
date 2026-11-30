@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>OnlyMen · Vorlieben &amp; Suche</title><link rel="stylesheet" href="styles/only-men-theme.css"><link rel="stylesheet" href="styles/only-men-logo.css"><link rel="stylesheet" href="styles/only-men-profile.css">
+</head>
+<body>
+  <main class="editor"><button class="overlay-close" type="button" data-close-overlay aria-label="Vorlieben und Suche schließen" title="Schließen">×</button>
+    <header class="brand"><span class="logo-wrap"><img class="logo" src="assets/onlymen-logo-header-18-v1.png" alt="OnlyMen 18+"><span class="logo-sparkle" aria-hidden="true"></span></span><p class="eyebrow">Kontaktanzeige</p></header>
+    <section class="editor-content"><h1 class="title">Vorlieben &amp; Suche</h1>
+    <p class="intro">Wen und was du gerade suchst.</p>
+    <form id="preferencesForm">
+      <label for="relationshipStatus">Beziehungsstatus</label><select id="relationshipStatus"><option>Single</option><option>Offen</option><option>Vergeben</option><option>Keine Angabe</option></select>
+      <label for="style">Worauf hast du Lust?</label><select id="style"><option>Flirt &amp; Knistern</option><option>Heiße Chats</option><option>Spontanes Date</option><option>Nähe &amp; Zweisamkeit</option><option>Diskrete Begegnung</option></select>
+      <div class="selection-heading"><span>Ich suche Männer von ... bis ...</span></div>
+      <div class="age-range"><input id="ageMin" type="number" min="18" max="99" inputmode="numeric" aria-label="Mindestalter" placeholder="18"><span>bis</span><input id="ageMax" type="number" min="18" max="99" inputmode="numeric" aria-label="Höchstalter" placeholder="99"></div>
+      <div class="selection-heading"><span>Vorlieben</span><small>Bis zu drei auswählen</small></div>
+      <div id="tagChoices" class="choices">
+        <label class="choice"><input value="Bär" type="checkbox">Bär</label><label class="choice"><input value="Twink" type="checkbox">Twink</label><label class="choice"><input value="Daddy" type="checkbox">Daddy</label><label class="choice"><input value="Jock" type="checkbox">Jock</label><label class="choice"><input value="Leather" type="checkbox">Leather</label><label class="choice"><input value="Sauna" type="checkbox">Sauna</label><label class="choice"><input value="Party" type="checkbox">Party</label><label class="choice"><input value="Kuscheln" type="checkbox">Kuscheln</label>
+      </div>
+      <label for="customTags">Eigene Tags <span>(optional, mit Komma trennen)</span></label><input id="customTags" maxlength="60" autocomplete="off" placeholder="z. B. Bart, Sportlich, Ruhig">
+      <div class="actions"><button id="openProfile" class="secondary switch-back" type="button"><span aria-hidden="true">←</span> Mein Profil</button><button id="save" type="submit">Vorlieben speichern</button></div>
+      <p id="notice" class="notice" aria-live="polite"></p>
+    </form></section>
+  </main>
+  <script src="app/only-men-profile-preferences-state.js"></script><script src="app/only-men-profile-preferences-renderer.js"></script><script src="app/only-men-profile-preferences-controller.js"></script><script src="app/only-men-overlay-close.js"></script>
+</body>
+</html>

@@ -1,0 +1,163 @@
+/* Gemeinsame Reiterleiste und spielnahe Meldungskarten im HOG-Rahmen. */
+.news-navigation {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  flex: 0 0 auto;
+  align-self: center;
+  justify-content: center;
+  gap: 4px;
+  width: min(100%, 300px);
+  margin: 4px 0 2px;
+  padding: 4px;
+  border: 1px solid color-mix(in srgb, var(--channel-line) 72%, transparent);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--channel-surface) 72%, transparent);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 3px 12px rgb(0 0 0 / 16%);
+}
+.hog-menu .news-navigation button {
+  flex: 1;
+  justify-content: center;
+  min-height: 38px;
+  padding: 8px 10px;
+  border-color: transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--channel-muted);
+  font-weight: 700;
+}
+.hog-menu .news-navigation button[aria-pressed=true] {
+  border-color: var(--channel-accent);
+  background: var(--channel-active);
+  color: var(--channel-accent);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--channel-ink) 6%, transparent);
+}
+.hog-menu .news-navigation button:hover { color: var(--channel-ink); }
+.hog-menu .news-navigation button:focus-visible {
+  outline: 2px solid var(--channel-accent);
+  outline-offset: 2px;
+}
+.menu-news>*, .menu-newsletter>* { flex-shrink: 0; }
+.hog-menu #menu-content.menu-news { padding-bottom: 2px; overflow-y: auto; }
+.menu-news .news-feed {
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  max-width: 560px;
+  padding: 2px;
+}
+.menu-news .news-story {
+  display: grid;
+  gap: 6px;
+  border: 1px solid color-mix(in srgb, var(--channel-line) 82%, transparent);
+  border-radius: 8px;
+  padding: 10px 12px;
+  background: color-mix(in srgb, var(--channel-surface) 92%, var(--channel-ground));
+}
+.menu-news .news-story.is-latest {
+  gap: 8px;
+  border-color: color-mix(in srgb, var(--channel-accent) 66%, var(--channel-line));
+  border-left: 3px solid var(--channel-accent);
+  border-radius: 10px;
+  padding: 12px;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--channel-active) 86%, var(--channel-surface)), var(--channel-surface));
+  box-shadow: 0 7px 16px rgb(0 0 0 / 13%);
+}
+.menu-news .news-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-width: 0;
+}
+.menu-news .news-card-header h3 {
+  min-width: 0;
+  margin: 0;
+  color: var(--channel-ink);
+  font: 800 14px/1.25 Bahnschrift, "Segoe UI", Tahoma, sans-serif;
+}
+.menu-news .is-latest .news-card-header h3 { font-size: 17px; }
+.menu-news .news-story-meta { display: flex; flex: 0 0 auto; align-items: center; gap: 6px; }
+.menu-news .news-card-header time { color: var(--channel-muted); font-size: 11px; white-space: nowrap; }
+.menu-news .news-story-status {
+  border-radius: 999px;
+  padding: 4px 7px;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: .04em;
+}
+.menu-news .news-story-status-neu { color: #8ee0a7; background: rgb(42 128 79 / 24%); }
+.menu-news .news-story-status-update { color: #b9d8ff; background: rgb(40 101 177 / 32%); }
+.menu-news .news-items { display: grid; }
+.menu-news .news-item {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: 9px;
+  align-items: start;
+  padding: 5px 0 0;
+  border-top: 1px solid rgb(255 255 255 / 8%);
+}
+.menu-news .news-item-tag {
+  justify-self: start;
+  min-width: 38px;
+  border-radius: 4px;
+  padding: 3px 5px;
+  text-align: center;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: .04em;
+}
+.menu-news .news-item p { margin: 0; color: var(--channel-ink); font-size: 12px; line-height: 1.42; }
+.menu-news .is-latest .news-item p { font-size: 13px; line-height: 1.46; }
+.menu-news .news-item strong { font-weight: 800; }
+.menu-news .news-item span { color: var(--channel-ink); }
+.menu-news .news-item-tag-game { color: #f4d58a; background: rgb(152 104 30 / 30%); }
+.menu-news .news-archive-hint {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  margin: auto 0 0;
+  padding: 10px 12px;
+  border: 1px solid color-mix(in srgb, var(--channel-accent) 48%, var(--channel-line));
+  border-radius: 7px;
+  background: color-mix(in srgb, var(--channel-active) 68%, var(--channel-surface));
+  color: var(--channel-muted);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: center;
+}
+.menu-news .news-archive-hint code {
+  padding: 5px 10px;
+  border: 1px solid color-mix(in srgb, var(--channel-accent) 68%, transparent);
+  border-radius: 4px;
+  color: var(--channel-accent);
+  background: color-mix(in srgb, var(--channel-ground) 65%, transparent);
+  font: 800 15px/1 Bahnschrift, "Segoe UI", Tahoma, sans-serif;
+  letter-spacing: .3px;
+}
+@media (min-height: 600px) {
+  .menu-news .news-feed { flex-grow: 0; }
+}
+@media (max-width: 480px) {
+  .news-navigation { width: min(100%, 280px); }
+  .menu-news .news-feed { gap: 8px; }
+  .menu-news .news-story { padding: 9px 10px; }
+  .menu-news .news-story.is-latest { padding: 10px; }
+  .menu-news .news-card-header { gap: 6px; }
+  .menu-news .news-card-header h3 { font-size: 13px; }
+  .menu-news .is-latest .news-card-header h3 { font-size: 15px; }
+  .menu-news .news-story-meta { gap: 4px; }
+  .menu-news .news-card-header time { font-size: 10px; }
+  .menu-news .news-story-status { padding: 3px 6px; font-size: 9px; }
+  .menu-news .news-item { grid-template-columns: 40px minmax(0, 1fr); gap: 7px; }
+  .menu-news .news-item-tag { font-size: 9px; }
+  .menu-news .news-item p, .menu-news .is-latest .news-item p { font-size: 11px; line-height: 1.4; }
+  .menu-news .news-archive-hint { gap: 7px; padding: 9px 10px; font-size: 11px; }
+  .menu-news .news-archive-hint code { font-size: 13px; }
+}

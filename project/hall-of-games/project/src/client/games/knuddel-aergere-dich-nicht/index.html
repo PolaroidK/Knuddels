@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Knuddel ärgere dich nicht | Hall of Games</title>
+<link rel="stylesheet" href="styles/knuddel-aergere-dich-nicht.css">
+<link rel="stylesheet" href="../../styles/hog-dice-arena.css">
+<link rel="stylesheet" href="../../styles/game-help.css">
+<script defer src="../../app/channel-theme.js"></script><script defer src="../../app/hog-sound-catalog.js"></script><script defer src="../../app/hog-sound.js"></script><script defer src="../../app/hog-defeat.js"></script><script defer src="../../app/hog-game-sounds.js"></script><script defer src="../../app/hog-board-result.js"></script>
+  <script defer src="../../app/hog-state-sync.js"></script>
+<script defer src="../../app/hog-runtime-activity.js"></script>
+<script defer src="../../app/hog-event-playback.js"></script>
+<script defer src="../../app/hog-dice3d-math.js"></script>
+<script defer src="../../app/hog-dice3d-assets.js"></script>
+<script defer src="../../app/hog-dice3d-scene.js"></script>
+<script defer src="../../app/hog-dice3d.js"></script>
+<script defer src="../../app/hog-dice-arena-assets.js"></script>
+<script defer src="../../app/hog-dice-arena-layout.js"></script>
+<script defer src="../../app/hog-dice-throw-physics.js"></script><script defer src="../../app/hog-dice-arena-orientation.js"></script><script defer src="../../app/hog-dice-arena-motion.js"></script><script defer src="../../app/hog-dice-arena-tray.js"></script><script defer src="../../app/hog-dice-arena-animation.js"></script>
+<script defer src="../../app/hog-dice-arena.js"></script>
+<script defer src="../../app/hog-victory-overlay.js"></script>
+<script defer src="../../app/hog-victory-particles.js"></script>
+<script defer src="../../app/hog-victory-timeline.js"></script>
+<script defer src="../../app/hog-victory-sound.js"></script>
+<script defer src="../../app/hog-victory-fireworks.js"></script>
+<script defer src="../../app/hog-victory.js"></script>
+<script defer src="../../app/hog-resign-confirmation.js"></script>
+<script defer src="app/knuddel-aergere-dich-nicht-transport.js"></script>
+<script defer src="app/knuddel-aergere-dich-nicht-geometry.js"></script>
+<script defer src="app/knuddel-aergere-dich-nicht-board.js"></script>
+<script defer src="app/knuddel-aergere-dich-nicht-event-state.js"></script>
+<script defer src="app/knuddel-aergere-dich-nicht-game.js"></script>
+<script defer src="../../app/game-help.js"></script>
+<link rel="stylesheet" href="../../styles/game-viewport.css">
+<link rel="stylesheet" href="../../styles/game-frame.css">
+<link rel="stylesheet" href="../../styles/game-overlays.css">
+<script defer src="../../app/gameViewportMetrics.js"></script>
+<script defer src="../../app/gameFrame.js"></script><link rel="stylesheet" href="../../styles/hog-board-result.css"></head>
+<body data-game-help="knuddel-aergere-dich-nicht" data-game-id="knuddel-aergere-dich-nicht" data-hog-dice-set="player">
+  <p id="loading">Knuddel ärgere dich nicht wird verbunden …</p>
+  <main id="game" hidden>
+    <header><b>Knuddel ärgere dich nicht</b><span id="version"></span></header>
+    <section id="players" aria-label="Spielstand und Platzierungen"></section>
+    <section id="table-area" aria-label="Verschiebbares Spielbrett">
+      <p id="board-hint" hidden></p>
+      <div id="board-scene">
+        <div id="board-viewport" tabindex="0" aria-label="Spielbrett verschieben"><section id="board" aria-label="Spielbrett"></section></div>
+        <section id="result" aria-label="Spielergebnis" hidden data-hog-result="#board-scene" data-hog-result-actions="#replay"><div class="result-card" data-hog-result-body><img id="result-figure" alt=""><h1 id="result-title"></h1><p id="result-detail"></p><button id="replay" type="button">Zur Lobby</button></div></section>
+      </div>
+    </section>
+    <footer class="controls">
+      <div id="dice" aria-label="Letzter tatsächlicher Wurf"></div>
+      <div class="turn-status"><b id="turn" role="status" aria-live="polite"></b><small id="roll-note" aria-label="Verbleibende Würfe"></small><small id="clock" aria-label="Verbleibende Zugzeit" hidden></small><p id="action-error" role="alert" hidden></p></div>
+      <button id="roll" class="roll-button" type="button">Würfeln</button><button id="resign" type="button">Aufgeben</button>
+    </footer>
+  </main>
+</body></html>

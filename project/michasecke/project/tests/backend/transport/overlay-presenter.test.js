@@ -1,0 +1,28 @@
+'use strict';
+const assert=require('assert'),load=require('../support/load-app-module');
+let created,shown,switched,removed=0;
+function HTMLFile(path,data){created={path,data}}
+const notices=[],logs=[];
+const App={overlayConfiguration:{assetPath:'overlay.html',width:550,height:400},_logApplicationWarning:message=>logs.push(message),_sendPrivateText:(user,message)=>{notices.push(message);return true}};
+const AppContent={overlayContent:(file,width,height)=>({file,width,height,setResponsive:()=>{}})};
+load('server/transport/overlay-presenter.js',App,{AppContent,HTMLFile,AppViewMode:{Overlay:'Overlay'}});
+const user={getUserId:()=> 'new',getAppContentSession:()=>null,canShowAppViewMode:()=>true,canSendAppContent:()=>true,sendAppContent:content=>{shown=content;return {}}};
+assert.strictEqual(App._showPanelOverlay(user,{view:'today',pageData:{presentation:'overlay'}}),true);
+assert.deepStrictEqual(created,{path:'overlay.html',data:{presentation:'overlay'}});
+assert.strictEqual(shown.width,550);assert.strictEqual(shown.height,400);
+const own={getAppViewMode:()=> 'Overlay',getAppContent:()=>({getHTMLFile:()=>({getAssetPath:()=> 'overlay.html'})}),sendEvent:(type,data)=>{switched={type,data}}};
+const ownUser={getUserId:()=> 'own',getAppContentSession:()=>own,canShowAppViewMode:()=>true,canSendAppContent:()=>true,sendAppContent:()=>{throw new Error('Darf beim Wechsel nicht senden.')}};
+assert.strictEqual(App._showPanelOverlay(ownUser,{view:'moments',pageData:{presentation:'overlay'}}),true);
+assert.strictEqual(switched.type,'overlayView');assert.strictEqual(switched.data.view,'moments');
+const foreign={remove:()=>{removed++},getAppViewMode:()=> 'Overlay',getAppContent:()=>({getHTMLFile:()=>({getAssetPath:()=> 'other.html'})})};
+const foreignUser={getUserId:()=> 'foreign',getAppContentSession:()=>foreign,canShowAppViewMode:()=>true,canSendAppContent:()=>true,sendAppContent:()=>{throw new Error('Fremdes Overlay darf nicht ersetzt werden.')}};
+assert.strictEqual(App._showPanelOverlay(foreignUser,{view:'today',pageData:{presentation:'overlay'}}),false);
+assert.strictEqual(removed,0);assert(notices.pop().includes('anderes Fenster'));
+const deniedUser={getUserId:()=> 'denied',getAppContentSession:()=>null,canShowAppViewMode:()=>false,canSendAppContent:()=>true,sendAppContent:()=>null};
+assert.strictEqual(App._showPanelOverlay(deniedUser,{view:'today',pageData:{presentation:'overlay'}}),false);
+assert(notices.pop().includes('unterstützt dieses Fenster'));assert(logs.some(message=>message.includes('abgelehnt')));
+let closed=0;
+const closing={remove:()=>{closed++},getAppViewMode:()=> 'Overlay',getAppContent:()=>({getHTMLFile:()=>({getAssetPath:()=> 'overlay.html'})})};
+const closingUser={getUserId:()=> 'closing',getAppContentSession:()=>closing};
+App.panelOverlaySessions.closing=closing;
+assert.strictEqual(App._removeOwnPanelOverlay(closingUser,closing),true);assert.strictEqual(closed,1);

@@ -1,0 +1,2 @@
+.hog-game-frame{block-size:var(--hog-view-height)!important;max-block-size:var(--hog-view-height)!important;min-block-size:0!important;overflow:auto!important;overscroll-behavior:contain;padding-bottom:max(0px,var(--hog-safe-bottom))}
+@media(max-width:520px){.hog-game-frame{padding-inline:max(0px,var(--hog-safe-left)) max(0px,var(--hog-safe-right))}}

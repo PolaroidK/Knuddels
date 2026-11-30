@@ -1,0 +1,9 @@
+<Project>
+  <PropertyGroup>
+    <!-- Temporäre SDK-Ausgaben des Bereichs kcode-studio liegen im Repository-Stamm unter build/kcode-studio/. -->
+    <KCodeStudioBuildRoot>$([MSBuild]::NormalizeDirectory('$(MSBuildThisFileDirectory)..\..\..\build\kcode-studio\'))</KCodeStudioBuildRoot>
+    <BaseOutputPath>$(KCodeStudioBuildRoot)bin\$(MSBuildProjectName)\</BaseOutputPath>
+    <BaseIntermediateOutputPath>$(KCodeStudioBuildRoot)obj\$(MSBuildProjectName)\</BaseIntermediateOutputPath>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+  </PropertyGroup>
+</Project>

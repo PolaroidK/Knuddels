@@ -1,0 +1,13 @@
+/* Das mobile Blatt bleibt proportional und vergrößert seine gedruckten Felder statt sie zu quetschen. */
+@media(max-width:760px){
+.cross-topbar{padding:4px 10px}.cross-game{width:calc(100% - 16px);padding:8px 0 16px}.cross-head{align-items:stretch;flex-direction:column;gap:10px;padding:12px;margin-bottom:8px}
+#decision{font-size:14px}.head-actions{justify-content:flex-start}.head-actions button{min-height:44px;font-size:14px;padding:10px 12px}
+.play-layout{grid-template-columns:minmax(0,1fr);grid-template-areas:"turn" "dice" "sheet" "summary";gap:8px}.turn-card{padding:10px 12px}.turn-card strong{font-size:14px}
+.dice-area{padding:10px 12px;min-height:160px}.dice-set{grid-template-columns:repeat(3,52px);gap:6px 16px}.cross-die{width:52px;height:52px}
+.player-summary #players{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.player-summary article{grid-template-columns:minmax(0,1fr)}.player-summary article+article{margin:0}.player-summary article span{grid-row:2}.player-summary article small{grid-row:3}
+.score-sheet{--sheet-units:580;width:740px;min-width:740px;aspect-ratio:1600/580;background-image:url("../assets/knuddelkreuz-scorecard-mobile-v2.svg")}
+.row-red{--row-y:178}.row-yellow{--row-y:289}.row-green{--row-y:400}.row-blue{--row-y:511}
+.sheet-title strong{font-size:16px}.sheet-total strong{font-size:30px}
+}
+@media(max-width:560px){.cross-topbar strong{font-size:18px}.finish-place{grid-template-columns:20px minmax(0,1fr) auto}}
+@media(max-height:500px) and (min-width:761px){.play-layout{grid-template-columns:minmax(0,1fr) 230px}.dice-area{min-height:130px}.dice-set{grid-template-columns:repeat(6,46px);gap:6px}.cross-die{width:46px;height:46px}.score-sheet{min-width:920px}}

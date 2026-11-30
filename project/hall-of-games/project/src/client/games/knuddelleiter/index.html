@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Knuddelleiter | Hall of Games</title>
+<link rel="stylesheet" href="styles/knuddelleiter.css">
+<link rel="stylesheet" href="../../styles/game-help.css">
+<link rel="stylesheet" href="styles/knuddelleiter-board.css">
+<link rel="stylesheet" href="styles/knuddelleiter-result.css">
+<link rel="stylesheet" href="../../styles/hog-dice-arena.css">
+<link rel="stylesheet" href="../../styles/game-viewport.css">
+<link rel="stylesheet" href="../../styles/game-frame.css">
+<link rel="stylesheet" href="../../styles/game-overlays.css">
+<script defer src="../../app/channel-theme.js"></script><script defer src="../../app/hog-sound-catalog.js"></script><script defer src="../../app/hog-sound.js"></script><script defer src="../../app/hog-defeat.js"></script><script defer src="../../app/hog-game-sounds.js"></script><script defer src="../../app/hog-board-result.js"></script>
+<script defer src="../../app/hog-state-sync.js"></script>
+<script defer src="../../app/hog-runtime-activity.js"></script>
+<script defer src="../../app/hog-event-playback.js"></script>
+<script defer src="../../app/hog-board-viewport.js"></script>
+<script defer src="../../app/hog-dice3d-math.js"></script>
+<script defer src="../../app/hog-dice3d-assets.js"></script>
+<script defer src="../../app/hog-dice3d-scene.js"></script>
+<script defer src="../../app/hog-dice3d.js"></script>
+<script defer src="../../app/hog-dice-arena-assets.js"></script>
+<script defer src="../../app/hog-dice-arena-layout.js"></script>
+<script defer src="../../app/hog-dice-throw-physics.js"></script>
+<script defer src="../../app/hog-dice-arena-orientation.js"></script>
+<script defer src="../../app/hog-dice-arena-motion.js"></script>
+<script defer src="../../app/hog-dice-arena-tray.js"></script>
+<script defer src="../../app/hog-dice-arena-animation.js"></script>
+<script defer src="../../app/hog-dice-arena.js"></script>
+<script defer src="../../app/hog-victory-overlay.js"></script>
+<script defer src="../../app/hog-victory-particles.js"></script>
+<script defer src="../../app/hog-victory-timeline.js"></script>
+<script defer src="../../app/hog-victory-sound.js"></script>
+<script defer src="../../app/hog-victory-fireworks.js"></script>
+<script defer src="../../app/hog-victory.js"></script>
+<script defer src="../../app/hog-resign-confirmation.js"></script>
+<script defer src="app/knuddelleiter-transport.js"></script>
+<script defer src="app/knuddelleiter-geometry.js"></script>
+<script defer src="app/knuddelleiter-board.js"></script>
+<script defer src="app/knuddelleiter-animation.js"></script>
+<script defer src="app/knuddelleiter-event-state.js"></script>
+<script defer src="app/knuddelleiter-game.js"></script>
+<script defer src="../../app/game-help.js"></script>
+<script defer src="../../app/gameViewportMetrics.js"></script>
+<script defer src="../../app/gameFrame.js"></script>
+<link rel="stylesheet" href="../../styles/hog-board-result.css"></head>
+<body data-game-help="knuddelleiter" data-game-id="knuddelleiter" data-hog-dice-set="player">
+<p id="loading">Knuddelleiter wird verbunden …</p>
+<main id="game" hidden>
+<header><h1>Knuddelleiter</h1><span id="version"></span></header>
+<section id="players" aria-label="Spielstand und aktuelle Felder"></section>
+<section id="table" aria-label="Leiterspiel mit vollständigem Holz- und Messingbrett">
+<nav class="board-tools" aria-label="Brettansicht"><button id="zoom-out" type="button" aria-label="Brett verkleinern">−</button><button id="zoom-fit" type="button" aria-label="Ganzes Brett anzeigen">Ganzes Brett</button><button id="zoom-in" type="button" aria-label="Brett vergrößern">+</button></nav>
+<p id="board-hint" hidden></p>
+<div id="board-scene"><div id="board-viewport" tabindex="0" role="region" aria-label="Spielbrett verschieben"><section id="board" role="region" aria-label="Knuddelleiter Spielbrett"></section></div>
+<section id="result" role="region" aria-label="Spielergebnis" hidden data-hog-result="#board-scene" data-hog-result-actions="#replay"><img id="result-figure" alt=""><div><h2 id="result-title"></h2><p id="result-detail"></p></div><button id="replay" type="button">Zur Lobby</button></section></div>
+</section>
+<footer id="controls" class="controls"><button id="roll" class="roll-button" type="button">Würfeln</button><div class="turn-copy"><b id="turn" role="status" aria-live="polite">Warte auf den Zug …</b><small id="clock" aria-label="Verbleibende Zugzeit"></small><small id="notice" aria-label="Letzter Wurf"></small><small id="action-error" role="alert" hidden></small><details class="history"><summary>Letzte Würfe</summary><p id="history" aria-label="Würfelhistorie"></p></details></div><div class="resign-actions"><button id="resign" type="button">Aufgeben</button></div></footer>
+</main>
+</body>
+</html>

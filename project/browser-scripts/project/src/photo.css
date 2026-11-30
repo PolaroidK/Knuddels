@@ -1,0 +1,25 @@
+body, button, input, select, textarea { font-family: "Bahnschrift", "Segoe UI", sans-serif !important; }
+body { font-size: 14px; } button, input, select, textarea { font-size: inherit; }
+.ai-image-wrapper { display: inline-flex; flex-direction: column; vertical-align: top; max-width: 100%; min-width: 0; }
+.ai-image-wrapper > img { max-width: 100%; align-self: center; }
+/* Native Bildboxen vererben teils 0.1px Zeilenhöhe. */
+.ai-tools { align-self: center; width: fit-content; margin: 6px auto; font-size: 14px; line-height: 1.4; text-align: center; max-width: 100%; box-sizing: border-box; }
+.ai-check-button { position: static; border: 1px solid #666; border-radius: 4px; padding: 5px 7px; line-height: 1.4; cursor: pointer; }
+.ai-check-button:disabled { cursor: progress; opacity: .7; }
+.ai-result-container { position: static; width: fit-content; margin: 6px auto 0; padding: 8px 10px; border-radius: 4px; box-sizing: border-box; max-width: 100%; overflow-wrap: anywhere; }
+.ai-result-heading { display: flex; gap: 5px; align-items: center; justify-content: center; flex-wrap: wrap; }
+.ai-result-main { display: inline-flex; gap: 6px; align-items: baseline; justify-content: center; flex-wrap: wrap; white-space: normal; min-width: 0; }
+.ai-result-label { margin-top: 4px; }
+.ai-info { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 18px; width: 18px; height: 18px; box-sizing: border-box; border: 1px solid currentColor; border-radius: 50%; padding: 0; font-size: 12px; font-weight: 700; line-height: 1; background: transparent; color: inherit; cursor: help; }
+.ai-info:hover { background: rgba(0, 0, 0, .07); }
+.ai-info:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.ai-low { color: #155724; background: #d4edda; border: 1px solid #8bbb95; }
+.ai-medium { color: #765800; background: #fff3cd; border: 1px solid #d4b05b; }
+.ai-high { color: #721c24; background: #f8d7da; border: 1px solid #cf9197; }
+.ai-error { color: #721c24; background: #f8d7da; border: 1px solid #cf9197; }
+.ai-generated-image { outline: 3px solid #dc3545; outline-offset: -3px; }
+.ai-modified-image { outline: 3px solid #faab00; outline-offset: -3px; }
+.photo-okay-feedback { box-shadow: 0 0 0 3px #28a745; }
+.photo-underage, .photo-underage .user-info, .photo-underage .photo_cell_header, .photo-underage .photo_cell_header a { background-color: #F7BE81 !important; }
+.photo-bot { margin-left: 6px; padding: 3px 7px; cursor: pointer; }
+.photo-notice { position: fixed; bottom: 15px; right: 15px; z-index: 10000; max-width: min(330px, calc(100vw - 30px)); padding: 10px; border-radius: 5px; background: #333; color: #fff; box-sizing: border-box; overflow-wrap: anywhere; white-space: pre-wrap; }

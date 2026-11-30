@@ -1,0 +1,5 @@
+/* Im kleineren Desktop-Popup bleiben Namen und Punkte in eigenen Zeilen lesbar. */
+@media(min-width:761px) and (max-width:1000px){
+.play-layout{grid-template-columns:minmax(0,1fr) 230px}.cross-head{gap:10px;padding:12px}#decision{font-size:14px}.head-actions{max-width:52%}.dice-set{grid-template-columns:repeat(3,56px)}.dice-area{min-height:180px}
+.player-summary article{grid-template-columns:minmax(0,1fr)}.player-summary article span{grid-row:2}.player-summary article small{grid-row:3}
+}

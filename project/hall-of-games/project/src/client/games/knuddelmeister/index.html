@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Knuddelmeister | Hall of Games</title>
+  <link rel="stylesheet" href="../../styles/game-frame.css">
+  <link rel="stylesheet" href="../../styles/game-viewport.css">
+  <link rel="stylesheet" href="../../styles/game-overlays.css">
+  <link rel="stylesheet" href="../../styles/game-help.css">
+  <link rel="stylesheet" href="../../styles/hog-board-result.css">
+  <link rel="stylesheet" href="styles/meister-layout.css">
+  <link rel="stylesheet" href="styles/meister-table.css">
+  <script defer src="../../app/channel-theme.js"></script><script defer src="../../app/hog-sound-catalog.js"></script><script defer src="../../app/hog-sound.js"></script><script defer src="../../app/hog-defeat.js"></script><script defer src="../../app/hog-game-sounds.js"></script><script defer src="../../app/hog-victory-sound.js"></script>
+  <script defer src="../../app/hog-state-sync.js"></script>
+  <script defer src="../../app/hog-event-playback.js"></script>
+  <script defer src="../../app/hog-runtime-activity.js"></script>
+  <script defer src="../../app/hog-board-result.js"></script>
+  <script defer src="../../app/hog-resign-confirmation.js"></script>
+  <script defer src="app/meister-cards.js"></script>
+  <script defer src="app/meister-slots.js"></script>
+  <script defer src="app/meister-transport.js"></script>
+  <script defer src="app/meister-view.js"></script>
+  <script defer src="app/meister-motion.js"></script>
+  <script defer src="app/meister-game.js"></script>
+  <script defer src="../../app/game-help.js"></script>
+  <script defer src="../../app/gameViewportMetrics.js"></script>
+  <script defer src="../../app/gameFrame.js"></script>
+</head>
+<body data-game-id="knuddelmeister" data-game-help="knuddelmeister">
+  <main class="meister-shell">
+    <header class="meister-brand"><h1>Knuddelmeister</h1><span id="version"></span></header>
+    <section id="game" class="meister-game" hidden>
+      <div class="meister-turn"><p id="status" role="status" aria-live="polite">Partie wird verbunden …</p><span id="timer" hidden></span></div>
+      <section class="rival-zone" aria-label="Gegenseite"><strong id="rival-name"></strong><div id="rival-cards" class="card-hand rival-hand"></div></section>
+      <div class="meister-table">
+        <section id="board" class="meister-board" aria-label="Spielbrett mit 25 Feldern und zwei Tempeln"></section>
+        <aside class="exchange-zone"><span>Wechselkarte</span><div id="exchange-card"></div><small id="exchange-start" hidden></small></aside>
+      </div>
+      <section class="own-zone" aria-label="Deine Bewegungskarten"><strong id="you-name"></strong><div id="own-cards" class="card-hand"></div></section>
+      <footer class="meister-actions"><button id="resign" type="button">Aufgeben</button><button id="pass" type="button" hidden>Karte tauschen</button></footer>
+      <button id="replay" type="button" hidden>Zurück zur Lobby</button>
+    </section>
+  </main>
+</body>
+</html>

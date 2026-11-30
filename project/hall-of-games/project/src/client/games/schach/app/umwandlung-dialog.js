@@ -1,0 +1,5 @@
+// Bietet ausschließlich die echte Figurenauswahl bei Bauernumwandlung an.
+(function () { var types = [{ id: 5, label: 'Dame' }, { id: 4, label: 'Turm' }, { id: 3, label: 'Läufer' }, { id: 2, label: 'Springer' }];
+  function choose(side, callback, cancelled) { var dialog = document.getElementById('promotion-dialog'), host = document.getElementById('promotion-options'); host.textContent = ''; var chosen=false; dialog.onclose=function(){if(!chosen&&cancelled){cancelled();}}; types.forEach(function (entry) { var button = document.createElement('button'), image = document.createElement('img'); button.type = 'button'; image.src = '../../assets/chess/pieces/512/' + (side === 'w' ? 'weiss' : 'schwarz') + '-' + HogChessPieces.name(entry.id) + '.png'; image.alt = entry.label; button.appendChild(image); button.appendChild(document.createTextNode(entry.label)); button.addEventListener('click', function () { chosen=true; dialog.close(); callback(entry.id); }); host.appendChild(button); }); dialog.showModal(); }
+  window.HogChessPromotion = { choose: choose };
+}());

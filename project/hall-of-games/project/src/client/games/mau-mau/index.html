@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Mau-Mau | Hall of Games</title>
+  <link rel="stylesheet" href="styles/mau-mau.css">
+  <link rel="stylesheet" href="styles/mau-mau-responsive.css">
+  <link rel="stylesheet" href="styles/mau-mau-motion.css">
+  <link rel="stylesheet" href="../../styles/game-help.css">
+  <script defer src="../../app/channel-theme.js"></script><script defer src="../../app/hog-sound-catalog.js"></script><script defer src="../../app/hog-sound.js"></script><script defer src="../../app/hog-game-sounds.js"></script><script defer src="../../app/hog-board-result.js"></script>
+  <script defer src="../../app/game-notice.js"></script>
+  <script defer src="../../app/hog-state-sync.js"></script>
+  <script defer src="../../app/hog-victory-overlay.js"></script>
+  <script defer src="../../app/hog-victory-particles.js"></script>
+  <script defer src="../../app/hog-victory-timeline.js"></script>
+  <script defer src="../../app/hog-victory-sound.js"></script>
+  <script defer src="../../app/hog-victory-fireworks.js"></script>
+  <script defer src="../../app/hog-victory.js"></script>
+  <script defer src="app/mau-mau-transport.js"></script>
+  <script defer src="../../app/hog-french-cards.js"></script><script defer src="app/mau-mau-cards.js"></script>
+  <script defer src="app/mau-mau-motion.js"></script>
+  <script defer src="app/mau-mau-game.js"></script>
+  <script defer src="../../app/game-help.js"></script>
+<link rel="stylesheet" href="../../styles/game-viewport.css"><link rel="stylesheet" href="../../styles/game-frame.css"><link rel="stylesheet" href="../../styles/game-overlays.css"><script defer src="../../app/gameViewportMetrics.js"></script><script defer src="../../app/hog-runtime-activity.js"></script><script defer src="../../app/gameFrame.js"></script><link rel="stylesheet" href="../../styles/hog-board-result.css"></head>
+<body data-game-help="mau-mau" data-game-id="mau-mau">
+  <main id="game" hidden>
+    <header><b>Mau-Mau</b><span>Hall of Games</span><span id="version"></span></header>
+    <section class="head" aria-live="polite">
+      <span id="status">Partie wird vorbereitet …</span>
+      <b id="timer">–</b>
+    </section>
+    <section class="table-zone" aria-label="Mau-Mau-Tisch">
+      <section id="players" aria-label="Mitspielende"></section>
+      <div class="table-center">
+        <div class="table-title"><span>Aktuelle Farbe</span><strong id="suit">♥ Herz</strong></div>
+        <div id="table" aria-label="Kartenstapel">
+          <div class="card-stack"><span>Karte ziehen</span><button id="deck" type="button" aria-label="Karte ziehen"></button></div>
+          <div class="card-stack"><span>Ablage</span><div id="discard" aria-label="Oberste Ablagekarte"></div></div>
+        </div>
+        <p id="hint">Wähle eine passende Handkarte oder ziehe.</p>
+      </div>
+      <section id="suit-picker" hidden role="dialog" aria-modal="true" aria-label="Farbe für den Buben wählen"><b>Welche Farbe wünschst du?</b><div><button type="button" data-suit="H" aria-label="Herz">♥</button><button type="button" data-suit="D" aria-label="Karo">♦</button><button type="button" data-suit="S" aria-label="Pik">♠</button><button type="button" data-suit="C" aria-label="Kreuz">♣</button></div><button id="suit-cancel" type="button">Abbrechen</button></section>
+    </section>
+    <section class="hand-zone" aria-label="Deine Handkarten">
+      <div class="hand-summary"><b>DEINE HAND</b><strong id="hand-count">0</strong><small>Karten</small></div>
+      <div id="hand" class="cards" aria-label="Deine Handkarten"></div>
+    </section>
+    <footer aria-label="Spielaktionen">
+      <div class="turn-actions"><button id="mau" type="button">Mau ansagen</button><button id="catch" type="button" title="Vergessenen Mau-Ruf melden">Mau fangen</button></div>
+      <div class="match-actions"><button id="resign" type="button">Aufgeben</button><button id="resign-cancel" type="button" hidden>Abbrechen</button><button id="replay" type="button" hidden>Zur Lobby</button></div>
+    </footer>
+  </main>
+</body>
+</html>

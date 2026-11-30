@@ -1,0 +1,59 @@
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; background: var(--channel-ground); color: var(--channel-ink); font: 16px/1.4 system-ui, sans-serif; }
+[hidden] { display: none !important; }
+button, summary { font: inherit; color: inherit; touch-action: manipulation; }
+button { min-height: 44px; border: 1px solid var(--channel-line); border-radius: 9px; background: var(--channel-surface); padding: 8px 12px; cursor: pointer; }
+button:disabled { cursor: default; opacity: .45; }
+button:focus-visible, summary:focus-visible { outline: 3px solid var(--channel-ink); outline-offset: 2px; }
+.netz-shell { max-width: 1080px; margin: auto; padding: 10px 18px 16px; }
+.netz-brand { display: flex; align-items: center; justify-content: space-between; min-height: 38px; border-bottom: 1px solid var(--channel-line); }
+.netz-brand h1 { margin: 0; font-size: 22px; font-weight: 650; }
+.netz-turn { min-height: 48px; display: flex; justify-content: center; align-items: center; gap: 12px; flex-wrap: wrap; padding: 6px 0; }
+.netz-turn p { margin: 0; text-align: center; font-size: 16px; font-weight: 600; }
+#timer { color: var(--channel-muted); font-size: 14px; font-variant-numeric: tabular-nums; }
+.netz-workspace { display: grid; grid-template-columns: minmax(0, 1fr) 310px; align-items: start; gap: 24px; }
+.netz-own { min-width: 0; }
+.netz-player { display: flex; justify-content: space-between; gap: 12px; padding: 0 6px 8px; font-size: 16px; }
+.netz-player strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.netz-player span { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.netz-controls { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.netz-material { display: grid; grid-template-columns: minmax(0, 1fr) 126px; gap: 10px; align-items: start; }
+.netz-material.solo { grid-template-columns: 1fr; }
+.netz-palette, .netz-special-palette { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.netz-rival { min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.netz-rival strong { width: 100%; font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: center; }
+.netz-rival span { font-size: 14px; }
+#rival-zoom { width: 100%; font-size: 14px; padding: 5px 3px; }
+.netz-selection { display: flex; flex-direction: column; gap: 6px; }
+.netz-selection strong { font-size: 15px; min-height: 21px; font-weight: 600; }
+.netz-orientation { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.netz-primary { background: var(--channel-active); border-color: var(--channel-accent); font-weight: 650; }
+details { min-width: 0; border-top: 1px solid var(--channel-line); }
+summary { min-height: 44px; padding: 10px 2px; cursor: pointer; font-size: 14px; }
+.netz-special-palette { padding-bottom: 10px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.netz-actions { display: flex; flex-wrap: wrap; gap: 6px; padding-top: 2px; }
+dialog { background: var(--channel-ground); color: var(--channel-ink); border: 1px solid var(--channel-line); border-radius: 16px; width: min(660px, calc(100vw - 20px)); max-height: calc(100svh - 24px); overflow: auto; padding: 14px; }
+dialog::backdrop { background: #000b; }
+.netz-dialog-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 10px; }
+.netz-dialog-head strong { overflow-wrap: anywhere; }
+@media (max-width: 760px) {
+  .netz-shell { padding: 8px; }
+  .netz-brand h1 { font-size: 20px; }
+  .netz-workspace { grid-template-columns: 1fr; gap: 12px; max-width: 560px; margin: auto; }
+  .netz-turn { min-height: 44px; gap: 4px; }
+  .netz-turn p { font-size: 15px; }
+  .netz-controls { gap: 8px; }
+  .netz-material { grid-template-columns: minmax(0, 1fr) 134px; gap: 12px; }
+  .netz-selection { flex-direction: row; align-items: center; justify-content: space-between; gap: 8px; }
+  .netz-selection strong { width: 40%; }
+  .netz-orientation { width: 60%; }
+  .netz-orientation button { padding: 8px 4px; font-size: 14px; }
+}
+@media (max-height: 560px) and (min-width: 761px) {
+  .netz-shell { padding: 4px 12px 8px; }
+  .netz-brand { min-height: 32px; }
+  .netz-turn { min-height: 38px; }
+  .netz-workspace { grid-template-columns: minmax(0, 1fr) 310px; gap: 18px; }
+  .netz-board-stage { max-width: calc(100svh - 150px); margin: auto; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; } }

@@ -1,0 +1,6 @@
+// Zeichnet die spielbezogenen Feldmarkierungen über dem Brett.
+(function () {
+  function marker(board, index, className, side) { var node = document.createElement('i'), place = HogChessBoard.position(index, side); node.className = 'board-mark ' + className; node.style.left = place.left + '%'; node.style.bottom = place.bottom + '%'; board.appendChild(node); }
+  function render(board, state, selected) { board.querySelectorAll('.board-mark').forEach(function (node) { node.remove(); }); if (!state) { return; } (state.legal || []).filter(function (move) { return selected === move.from; }).forEach(function (move) { marker(board, move.to, state.board[move.to] || move.ep ? 'capture' : 'legal', state.side); }); if (selected !== null && selected !== undefined) { marker(board, selected, 'selected', state.side); } if (state.moves && state.moves.length) { var last = state.moves[state.moves.length - 1].move; marker(board, last.from, 'last', state.side); marker(board, last.to, 'last', state.side); } if (state.check) { state.board.forEach(function (piece, index) { if (Math.abs(piece) === 6 && (piece > 0 ? 'w' : 'b') === (state.turn === 'you' ? state.side : state.side === 'w' ? 'b' : 'w')) { marker(board, index, 'check', state.side); } }); } }
+  window.HogChessMarkers = { render: render };
+}());

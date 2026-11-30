@@ -1,0 +1,19 @@
+:root {
+  --onlymen-channel-bg: #21171b;
+  --onlymen-text: #b8b4b2;
+  --onlymen-text-bright: #dedbd8;
+  --onlymen-text-muted: #999592;
+  --onlymen-text-gradient: linear-gradient(180deg, #dedbd8 0%, #b8b4b2 52%, #999592 100%);
+  --onlymen-shine: linear-gradient(110deg, transparent 44%, rgba(240,240,240,.06) 48%, rgba(240,240,240,.72) 50%, rgba(240,240,240,.1) 52%, transparent 56%);
+  --onlymen-text-shine: linear-gradient(110deg, transparent 44%, rgba(255,255,255,.08) 48%, rgba(255,255,255,.96) 50%, rgba(255,255,255,.12) 52%, transparent 56%);
+  --onlymen-shine-mask: linear-gradient(110deg, transparent 44%, rgba(0,0,0,.06) 48%, #000 50%, rgba(0,0,0,.1) 52%, transparent 56%);
+  --onlymen-shine-size: 250% 100%;
+  --onlymen-shine-duration: 12s;
+}
+
+@keyframes onlymen-shine-traverse {
+  0% { opacity: 0; background-position: 130% 0; -webkit-mask-position: 130% 0; }
+  7% { opacity: 1; background-position: 130% 0; -webkit-mask-position: 130% 0; }
+  46% { opacity: 1; background-position: -130% 0; -webkit-mask-position: -130% 0; }
+  53%, 100% { opacity: 0; background-position: -130% 0; -webkit-mask-position: -130% 0; }
+}

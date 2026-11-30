@@ -1,0 +1,13 @@
+# Bereichsergänzung zur Stamm-.gitignore (project/michasecke). Temporäre Ausgaben
+# liegen ausschließlich unter build/michasecke/ im Repository-Stamm (dort ignoriert).
+
+# Installierte Abhängigkeiten
+node_modules/
+
+# Testausgaben
+coverage/
+
+# Temporäre Dateien
+*.log
+*.tmp
+*.bak

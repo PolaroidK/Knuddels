@@ -1,0 +1,3 @@
+.hog-game-help,[role="dialog"],[aria-modal="true"]{max-inline-size:calc(var(--hog-view-width) - var(--hog-safe-left) - var(--hog-safe-right) - 16px);max-block-size:calc(var(--hog-view-height) - var(--hog-safe-top) - var(--hog-safe-bottom) - 16px);overflow:auto}
+.hog-game-help{padding:max(12px,var(--hog-safe-top)) max(12px,var(--hog-safe-right)) max(12px,var(--hog-safe-bottom)) max(12px,var(--hog-safe-left))}
+.hog-game-help p{max-block-size:calc(var(--hog-view-height) - var(--hog-safe-top) - var(--hog-safe-bottom) - 48px);overflow:auto}

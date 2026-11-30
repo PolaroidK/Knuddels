@@ -1,0 +1,6 @@
+[submodule "project/api/UserApps"]
+	path = project/api/UserApps
+	url = https://github.com/knuddelsgmbh/UserApps.git
+[submodule "project/api/UserApps.wiki"]
+	path = project/api/UserApps.wiki
+	url = https://github.com/knuddelsgmbh/UserApps.wiki.git

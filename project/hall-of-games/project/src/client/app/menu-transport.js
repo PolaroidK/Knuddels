@@ -1,0 +1,1 @@
+(function(){function send(type,data){return !!(window.HogClientTransport&&HogClientTransport.send(type,data||{}));}window.HogMenuTransport={send:send,on:function(fn){if(window.HogClientTransport){HogClientTransport.listen('hog:menu:state',function(data){fn(data||{});});}},start:function(area){send('hog:menu:show',{area:area});}};}());

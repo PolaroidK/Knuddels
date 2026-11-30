@@ -1,0 +1,4 @@
+/* Verdichtet die Snooker-Punktestände, ohne den gemeinsamen Hall-of-Games-Rahmen zu verändern. */
+.snooker-shell .player-hud { grid-template-columns: 1fr auto; }
+.snooker-shell .snooker-score { grid-column: 2; grid-row: 1 / span 2; align-self: center; color: var(--hog-gold); font-size: 1.65rem; line-height: 1; text-shadow: 0 2px 5px #080b15; }
+.snooker-shell .ball-rack { grid-column: 1 / -1; }

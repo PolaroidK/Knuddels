@@ -1,0 +1,7 @@
+# Neues AntiExtremismusTool-Logo
+
+Erstellt mit der eingebauten Bildgenerierung (`image_gen`), anschließend unverändert als `aet-source.png` übernommen. Das C#-Werkzeug erzeugt nur die benötigten Größen und das Windows-ICO. Die Palette des Originals ist die Grundlage der Oberfläche. Die Originaldatei und ihre Ableitungen sind Projektassets, keine zusätzlichen Release-Assets.
+
+Ursprünglicher Entwurfsauftrag (noch mit der damaligen Kurzschreibweise des Produktnamens):
+
+> Use case: logo-brand. Create one polished, original Windows desktop application icon for 'AntiExtremisTool' (AET), a private offline tool for careful, contextual review of chat language. A premium, minimal, memorable symbol of dialogue and analysis: a rounded speech bubble cleverly interlocked with a clean magnifying-glass shape or an abstract letter A in negative space. Refined modern geometry, strong silhouette at 32 pixels. Deep midnight-plum foundation, luminous lavender-violet and warm ivory, one restrained warm amber detail. Subtle dimensional depth and precise edges, elegant professional software branding. Centered square composition, generous transparent padding, actual transparent background. No words, no lettering, no letters K, no shield or police badge, no gavel or scales, no political or extremist symbols, no mint or green, no complex micro-details, no watermark. Produce a final high-quality icon, not a presentation sheet, no text labels.

@@ -1,0 +1,4 @@
+# Bereichseigene Ergänzung zur Stamm-.gitignore. Temporäre Ausgaben liegen unter build/only-men/ im Repository-Stamm.
+project/node_modules/
+project/.local/
+*.env

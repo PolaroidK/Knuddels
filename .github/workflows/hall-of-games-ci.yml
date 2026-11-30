@@ -1,0 +1,116 @@
+name: Hall of Games prüfen
+on:
+  push:
+    branches: [main]
+    tags: ['hall-of-games/v*']
+    paths:
+      - 'project/hall-of-games/**'
+      - 'project/emulator/**'
+      - 'project/api/**'
+      - 'project/tools/userapp-**'
+      - 'agent-rules.json'
+      - '.github/workflows/**'
+  pull_request:
+    paths:
+      - 'project/hall-of-games/**'
+      - 'project/emulator/**'
+      - 'project/api/**'
+      - 'project/tools/userapp-**'
+      - 'agent-rules.json'
+      - '.github/workflows/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: ${{ !startsWith(github.ref, 'refs/tags/hall-of-games/v') }}
+    name: Tests, Struktur und erzeugter FTP-Kandidat
+    runs-on: ubuntu-latest
+    env:
+      HOG_BUG_RECEIVER_CONFIG: project/config/bug-receiver.example.json
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: project/hall-of-games/project/package-lock.json
+      - name: App-Abhängigkeiten installieren
+        run: npm ci --ignore-scripts --prefix project/hall-of-games/project
+      - name: Gemeinsame Emulator-Laufzeit installieren
+        run: npm ci --ignore-scripts --prefix project/emulator/project/Emulator
+      - name: FTP-Kandidat mit synthetischer Konfiguration bauen
+        run: npm run build --prefix project/hall-of-games/project
+      - name: Entwicklungsabhängigkeiten prüfen
+        run: npm audit --prefix project/hall-of-games/project --audit-level=low
+      - name: Isolierte Build-Verträge prüfen
+        run: npm run test:build --prefix project/hall-of-games/project
+      - name: Bereichsstruktur und Modulgrenzen prüfen
+        run: npm run check:structure --prefix project/hall-of-games/project
+      - name: Reproduzierbaren FTP-Stand vergleichen
+        run: npm run check:dist --prefix project/hall-of-games/project
+      - name: Reguläre Tests
+        run: npm test --prefix project/hall-of-games/project
+      - name: Getrennte Pool-Abnahme
+        run: npm run test:acceptance --prefix project/hall-of-games/project
+      - name: Unveränderten Bereichsstand bestätigen
+        run: git diff --exit-code -- project/hall-of-games
+  release:
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/hall-of-games/v')
+    name: Release am Versionstag
+    runs-on: ubuntu-latest
+    env:
+      HOG_BUG_RECEIVER_CONFIG: project/config/bug-receiver.example.json
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: project/hall-of-games/project/package-lock.json
+      - name: Tag gegen App-Version prüfen
+        shell: bash
+        run: |
+          version="${GITHUB_REF_NAME#hall-of-games/v}"
+          configured="$(sed -n 's/^appVersion *= *//p' project/hall-of-games/project/src/backend/app.config | tr -d '\r')"
+          test "$version" = "$configured" || { echo "Tag $GITHUB_REF_NAME passt nicht zu appVersion $configured."; exit 1; }
+      - name: App-Abhängigkeiten installieren
+        run: npm ci --ignore-scripts --prefix project/hall-of-games/project
+      - name: Gemeinsame Emulator-Laufzeit installieren
+        run: npm ci --ignore-scripts --prefix project/emulator/project/Emulator
+      - name: FTP-Kandidat mit synthetischer Konfiguration bauen
+        run: npm run build --prefix project/hall-of-games/project
+      - name: Isolierte Build-Verträge prüfen
+        run: npm run test:build --prefix project/hall-of-games/project
+      - name: Bereichsstruktur und Modulgrenzen prüfen
+        run: npm run check:structure --prefix project/hall-of-games/project
+      - name: Reproduzierbaren FTP-Stand vergleichen
+        run: npm run check:dist --prefix project/hall-of-games/project
+      - name: Reguläre Tests
+        run: npm test --prefix project/hall-of-games/project
+      - name: Getrennte Pool-Abnahme
+        run: npm run test:acceptance --prefix project/hall-of-games/project
+      - name: Unveränderten Bereichsstand bestätigen
+        run: git diff --exit-code -- project/hall-of-games
+      - name: GitHub-Release ohne Dateianhänge anlegen
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version="${GITHUB_REF_NAME#hall-of-games/v}"
+          if gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "Release $GITHUB_REF_NAME existiert bereits; keine Änderung."
+            exit 0
+          fi
+          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" \
+            --title "Knuddels-UserApp HOG $version" \
+            --notes-file project/hall-of-games/project/docs/RELEASE_NOTES.md \
+            --verify-tag

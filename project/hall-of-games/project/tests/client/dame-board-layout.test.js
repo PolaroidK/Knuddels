@@ -1,0 +1,30 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+
+test('platziert Dame-Knuddel als zentrierte Spielsteine mit freiem Feldrand', () => {
+  const style = fs.readFileSync(path.resolve(__dirname, '..', '..', 'src', 'client', 'games', 'dame', 'styles', 'dame.css'), 'utf8');
+  const game = fs.readFileSync(path.resolve(__dirname, '..', '..', 'src', 'client', 'games', 'dame', 'app', 'dame-game.js'), 'utf8');
+  const motion = fs.readFileSync(path.resolve(__dirname, '..', '..', 'src', 'client', 'games', 'dame', 'app', 'dame-motion.js'), 'utf8');
+  const page = fs.readFileSync(path.resolve(__dirname, '..', '..', 'src', 'client', 'games', 'dame', 'index.html'), 'utf8');
+  assert.match(style, /\.dame-square-grid\{position:absolute;inset:6\.38%;display:grid;grid-template:repeat\(8,1fr\)\/repeat\(8,1fr\)}/);
+  assert.match(game, /grid\.className = 'dame-square-grid';/);
+  assert.match(game, /grid\.appendChild\(tile\)/);
+  assert.match(style, /\.dame-square\{[^}]*display:grid;place-items:center/);
+  assert.match(style, /\.dame-knuddel,\.dame-moving-knuddel\{[^}]*display:block;width:78%;height:82%;object-fit:contain/);
+  assert.match(style, /\.dame-knuddel,\.dame-moving-knuddel\{[^}]*drop-shadow\(0 4px 3px #000a\)/);
+  assert.match(style, /\.dame-board\{[^}]*width:min\(100%,68vh\);max-height:100%;aspect-ratio:1/);
+  assert.match(style, /@media\(min-width:700px\)\{\.dame-layout\{grid-template-columns:minmax\(0,1fr\) 210px;grid-template-rows:auto minmax\(0,1fr\) auto;width:min\(1040px,calc\(100% - 24px\)\)}/);
+  assert.match(style, /\.dame-players\{grid-column:2;grid-row:1\/3;grid-template-columns:1fr;grid-template-rows:auto auto auto;align-content:start/);
+  assert.match(style, /\.dame-capture-fading\{animation:dame-captured \.46s ease-in forwards/);
+  assert.doesNotMatch(page, /dame-kicker|SCHLAGPFLICHT|Meistere das Damenbrett/);
+  assert.match(page, /class="dame-board-status" id="board-status"/);
+  assert.match(game, /el\('board-status'\)\.hidden = !result/);
+  assert.match(game, /queue = \[\], transitioning = false/);
+  assert.match(game, /HogDameMotion\.play\(board, old, state, finish\)/);
+  assert.doesNotMatch(game, /HogVictory\.playForWinner/);
+  assert.match(motion, /function centre\(board, element\).*bounds = board\.getBoundingClientRect\(\)/);
+  assert.match(motion, /centre\(board, from\)/);
+  assert.match(motion, /centre\(board, to\)/);
+});

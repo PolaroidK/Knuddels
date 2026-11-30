@@ -1,0 +1,26 @@
+{
+  "name": "hog",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Knuddels-UserApp HOG für den Channel Hall of Games",
+  "scripts": {
+    "test:build": "node tools/runTests.js --build",
+    "test": "node tools/runTests.js",
+    "test:list": "node tools/runTests.js --list",
+    "test:acceptance": "node tools/runTests.js --acceptance",
+    "check:architecture": "node tools/checkArchitecture.js",
+    "build": "node tools/buildDist.js",
+    "check:dist": "node tools/buildDist.js --check",
+    "emulator": "node tools/start-emulator.js",
+    "check:structure": "node tools/checkArchitecture.js"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "three": "0.160.0"
+  },
+  "license": "UNLICENSED",
+  "buildNumber": 1,
+  "engines": {
+    "node": ">=24 <25"
+  }
+}

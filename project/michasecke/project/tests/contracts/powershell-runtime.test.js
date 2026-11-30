@@ -1,0 +1,10 @@
+'use strict';
+const assert = require('assert'), { check } = require('../../tools/check-powershell-syntax');
+const lines = [], report = text => lines.push(text);
+assert.strictEqual(check({ platform: 'linux', report, spawn: () => ({ error: { code: 'ENOENT' }, status: null }) }), 2);
+assert.match(lines.pop(), /nicht geprüft.*kein Interpreter/);
+assert.strictEqual(check({ report, spawn: () => ({ error: { code: 'EACCES' }, status: null }) }), 2);
+let calls = 0;
+assert.strictEqual(check({ report, spawn: () => ({ status: calls++ ? 1 : 0, stderr: 'Parserfehler' }) }), 1);
+assert.match(lines.pop(), /Syntaxfehler/);
+assert.strictEqual(check({ report, spawn: () => ({ status: 0 }) }), 0);

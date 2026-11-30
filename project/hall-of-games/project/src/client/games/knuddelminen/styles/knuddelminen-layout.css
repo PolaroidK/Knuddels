@@ -1,0 +1,13 @@
+/* Das Feld nutzt die freie Fläche; im Querformat liegen Status und Aktionen daneben. */
+.mines-layout{grid-template-areas:"score" "tools" "table" "actions";grid-template-rows:auto auto minmax(0,1fr) auto}
+.mines-scoreboard{grid-area:score}.minefield-tools{grid-area:tools}.mines-table{grid-area:table}.mines-actions{grid-area:actions}
+.minefield-frame{container-type:size}.minefield{width:min(100cqw,100cqh);height:auto;max-height:none;aspect-ratio:1}
+.mines-player span,.mines-player small,.mines-status small{font-size:14px}.mines-brand strong{font-size:15px}.mine-tile{font-size:clamp(14px,4cqh,22px)}
+@media(max-height:520px) and (orientation:landscape){
+  .mines-topbar{min-height:40px}.mines-brand img{width:26px;height:26px}
+  .mines-layout{grid-template-areas:"score table" "tools table" "actions table";grid-template-columns:minmax(180px,27%) minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto auto;gap:5px;margin:5px auto}
+  .mines-scoreboard,.is-solo .mines-scoreboard{grid-template-columns:1fr;grid-template-rows:auto auto auto;align-content:start;gap:5px}
+  .mines-player,.mines-status{min-height:0;padding:4px 7px}.mines-player b{font-size:20px}
+  .mines-table,.minefield-frame{padding:5px}.minefield-tools{padding:0;gap:4px}.minefield-tools button{min-width:0;flex:1;padding:8px 5px}
+  .mines-actions button{min-width:132px;padding:5px 10px}
+}

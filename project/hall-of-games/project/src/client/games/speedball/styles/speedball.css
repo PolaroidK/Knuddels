@@ -1,0 +1,3 @@
+.speedball .shot-declarations{display:none!important}
+.speedball .pool-countdown{grid-template-columns:minmax(0,1fr)}
+.speedball .pool-countdown strong{overflow:visible;text-overflow:clip}

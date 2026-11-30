@@ -1,0 +1,94 @@
+{
+  "name": "knuddels-userapp-emulator",
+  "version": "1.0.0",
+  "displayVersion": "1.0",
+  "description": "Lokaler Emulator für Knuddels UserApps - simuliert einen Chat-Channel zum Testen",
+  "main": "app/main.js",
+  "author": "BerlinAlexK93",
+  "scripts": {
+    "start": "node runtime/startEmulator.js",
+    "app": "electron app/main.js",
+    "build": "node runtime/buildDesktop.js",
+    "dev": "node server.js --watch",
+    "test": "node runtime/runTests.js",
+    "test:desktop": "node test/desktop-integration.test.js",
+    "test:installation": "pwsh -NoProfile -File launcher/Test-Installation.ps1",
+    "verify:release": "node runtime/verifyRelease.js",
+    "check:structure": "node runtime/checkStructure.js",
+    "capture:preview": "node runtime/createPreview.js",
+    "test:build": "node --test test/build-contract.test.js"
+  },
+  "dependencies": {
+    "acorn": "^8.19.0",
+    "express": "4.22.3",
+    "https-proxy-agent": "^7.0.6",
+    "three": "^0.160.0",
+    "ws": "8.22.1"
+  },
+  "devDependencies": {
+    "electron": "45.2.3",
+    "electron-builder": "26.18.0",
+    "rcedit": "^5.0.2"
+  },
+  "overrides": {
+    "minimatch@>=7 <11.0.1": "11.0.1"
+  },
+  "build": {
+    "appId": "de.knuddels.userapp-emulator",
+    "productName": "K-UserAppEmulator",
+    "buildVersion": "1.0",
+    "artifactName": "${productName}-Setup-${buildVersion}.${ext}",
+    "icon": "assets/emulator-icon.ico",
+    "afterPack": "runtime/setWindowsIcon.js",
+    "asar": false,
+    "directories": {
+      "output": "../../../../build/emulator/desktop-package"
+    },
+    "files": [
+      "app/**/*",
+      "runtime/**/*",
+      "www/**/*",
+      "assets/emulator-icon.ico",
+      "server.js",
+      "emulator.apps.json",
+      "package.json",
+      "node_modules/**/*"
+    ],
+    "extraResources": [
+      {
+        "from": "node_modules/three/build",
+        "to": "vendor/three/build"
+      },
+      {
+        "from": "node_modules/three/examples/jsm/loaders/GLTFLoader.js",
+        "to": "vendor/three/examples/jsm/loaders/GLTFLoader.js"
+      },
+      {
+        "from": "node_modules/three/examples/jsm/libs/meshopt_decoder.module.js",
+        "to": "vendor/three/examples/jsm/libs/meshopt_decoder.module.js"
+      }
+    ],
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "differentialPackage": false,
+      "include": "assets/installer.nsh",
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "K-UserAppEmulator",
+      "uninstallDisplayName": "K-UserAppEmulator",
+      "installerIcon": "assets/emulator-icon.ico",
+      "uninstallerIcon": "assets/emulator-icon.ico"
+    }
+  },
+  "engines": {
+    "node": ">=24 <25"
+  }
+}

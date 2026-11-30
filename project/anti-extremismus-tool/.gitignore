@@ -1,0 +1,7 @@
+# Bereichseigene Ergänzung zur Stamm-.gitignore. Temporäre Ausgaben liegen im Repository-Stamm unter
+# build/anti-extremismus-tool/ (dort ignoriert); bin/, obj/, build/ oder dist/ im Bereich sind Abweichungen,
+# die check-structure.ps1 meldet, und werden deshalb hier bewusst nicht ignoriert.
+
+# Lokale Konfigurationen des früheren Einzel-Repos mit Zugangsdaten; keine Laufzeitabhängigkeit, nie versionieren.
+KAT-WebResearch.local.psd1
+KAT-Gemini.local.psd1

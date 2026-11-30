@@ -1,0 +1,18 @@
+# Änderungsprotokoll
+
+## 1.0 / Build 1 – 30. November 2026 (Monorepo)
+
+- In das gemeinsame Repository `PolaroidK/Knuddels` als Bereich `project/michasecke` übernommen; Tag-Schema `michasecke/v<Version>`, Workflow `michasecke-ci.yml`, temporäre Ausgaben unter `build/michasecke/`.
+- Gemeinsame Emulator-Laufzeit (`project/emulator/project/Emulator`) und gemeinsame API-Submodule (`project/api`) statt eigener Submodule; Emulator-Verteilung entfällt.
+- Strukturprüfung auf die Bereichswurzel umgestellt; historisches Prüfprotokoll als Altbestand entfernt.
+- Produktfunktionen, Version 1.0 / Build 1 und die Produktfunktionen sind unverändert.
+
+## 1.0 / Build 1 – 14. November 2026
+
+- Vollständigen bisherigen Funktionsstand als einzigen Starter-Commit mit Versionstag zusammengeführt.
+- Standard und kanonische lokale Agentenregeln übernommen; echte reproduzierbare Vorschau unter project/docs/.
+- Eigene Buildnummer 1 und gemeinsame Versionssperre für die vorhandenen Updatewege eingeführt. Öffentliche App-Version 1.0, npm-Version 1.0.0.
+- Fehler-, Rechte-, Paket-, Shutdown- und Wiederholungsprüfungen ergänzt; Plattform-Autoupdates deaktiviert und bisher deaktivierten eigenen Monitor beibehalten.
+- README, Projektpfade, CI, lokales Transportarchiv und Papierkorb-Bereinigung abgestimmt. Veraltete Dokumentationsangaben zu Playlist und Audioeinstellungen korrigiert.
+- Vorhandene Gestaltung, Headerbar, Inhalts-Overlays, Verwaltungsrechte und Persistenz erhalten.
+- Keine zusätzlichen GitHub-Release-Assets. Live-FTP und produktive Knuddels-Aktivierung bleiben getrennte Betreiberaufträge.

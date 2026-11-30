@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <ApplicationIcon>src\knuddels_hotkeys\assets\app-quickkeys-wpf.ico</ApplicationIcon>
+    <AssemblyName>KnuddelsQuickKeys</AssemblyName>
+    <RootNamespace>KnuddelsHotkeys</RootNamespace>
+    <AssemblyTitle>Knuddels QuickKeys</AssemblyTitle>
+    <Product>Knuddels QuickKeys</Product>
+    <Company>Polaroid</Company>
+    <Description>Globale QuickKeys für Knuddels.</Description>
+    <Version>1.0</Version>
+    <AssemblyVersion>1.0.0.0</AssemblyVersion>
+    <FileVersion>1.0.0.0</FileVersion>
+    <InformationalVersion>1.0</InformationalVersion>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <EnableDefaultPageItems>false</EnableDefaultPageItems>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="src\knuddels_hotkeys\**\*.cs" />
+    <ApplicationDefinition Include="src\knuddels_hotkeys\App.xaml" />
+    <Page Include="src\knuddels_hotkeys\**\*.xaml" Exclude="src\knuddels_hotkeys\App.xaml" />
+    <Resource Include="src\knuddels_hotkeys\assets\app-quickkeys-wpf.png" />
+    <Resource Include="src\knuddels_hotkeys\assets\app-quickkeys-wpf.ico" />
+  </ItemGroup>
+</Project>

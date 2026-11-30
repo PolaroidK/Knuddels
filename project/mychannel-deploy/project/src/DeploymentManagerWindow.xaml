@@ -1,0 +1,39 @@
+<Window x:Class="MyChannelDeploy.DeploymentManagerWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Zuordnungen verwalten" Height="520" Width="900" MinHeight="420" MinWidth="720"
+        WindowStartupLocation="CenterOwner" Background="{StaticResource CanvasBrush}" Foreground="{StaticResource TextBrush}">
+  <Border Background="{StaticResource CanvasBrush}">
+    <Grid Margin="20">
+      <Grid.RowDefinitions>
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="10" />
+        <RowDefinition Height="*" />
+        <RowDefinition Height="Auto" />
+      </Grid.RowDefinitions>
+      <StackPanel>
+        <TextBlock x:Name="StatusText" Foreground="#FFB1C1" TextWrapping="Wrap" />
+        <TextBlock FontSize="20" FontWeight="SemiBold" Text="Zuordnungen" />
+        <TextBlock Margin="0,4,0,0" Foreground="{StaticResource MutedBrush}" Text="Alle manuellen und importierten App-Zuordnungen, auch offene Einrichtungsfälle. Bearbeiten zeigt Quelle, Releaseordner, Freigabe und FTP-Ziel. Änderungen an Importen werden in ftp.md zurückgeschrieben." TextWrapping="Wrap" />
+      </StackPanel>
+      <DataGrid x:Name="DeploymentGrid" Grid.Row="2" ItemsSource="{Binding Deployments}" SelectedItem="{Binding SelectedDeployment}" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False" BorderThickness="0" RowHeight="30" ColumnHeaderHeight="30" MouseDoubleClick="DeploymentDoubleClicked" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+        <DataGrid.Columns>
+          <DataGridTextColumn Header="NAME" Binding="{Binding Definition.Name}" Width="1.1*" MinWidth="120" />
+          <DataGridTextColumn Header="QUELLE" Binding="{Binding Origin}" Width="65" />
+          <DataGridTextColumn Header="FTP-KONTO" Binding="{Binding Definition.Profile}" Width="1*" MinWidth="110" />
+          <DataGridTextColumn Header="FTP-ZIEL" Binding="{Binding Definition.Root}" Width="1*" MinWidth="130" />
+          <DataGridTextColumn Header="STATUS" Binding="{Binding Status}" Width="1.5*" MinWidth="210" />
+        </DataGrid.Columns>
+      </DataGrid>
+      <Grid Grid.Row="3" Margin="0,16,0,0">
+        <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+        <StackPanel Orientation="Horizontal">
+          <Button Style="{StaticResource SecondaryButton}" Click="ProfilesClicked" Content="FTP-Profile" />
+          <Button Margin="8,0,0,0" Style="{StaticResource SecondaryButton}" Click="NewClicked" Content="+ Zuordnung anlegen" />
+          <Button Margin="8,0,0,0" Style="{StaticResource SecondaryButton}" Click="EditClicked" Content="Bearbeiten" />
+        </StackPanel>
+        <Button Grid.Column="1" Style="{StaticResource SecondaryButton}" Padding="18,8" Click="CloseClicked" Content="Schließen" />
+      </Grid>
+    </Grid>
+  </Border>
+</Window>

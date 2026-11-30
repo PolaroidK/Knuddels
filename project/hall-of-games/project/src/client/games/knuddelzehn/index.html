@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Knuddelzehn | Hall of Games</title>
+  <link rel="stylesheet" href="styles/knuddelzehn.css">
+  <link rel="stylesheet" href="styles/knuddelzehn-table.css">
+  <link rel="stylesheet" href="styles/knuddelzehn-actions.css">
+  <link rel="stylesheet" href="styles/knuddelzehn-responsive.css">
+  <link rel="stylesheet" href="../../styles/game-help.css">
+  <script defer src="../../app/channel-theme.js"></script><script defer src="../../app/hog-sound-catalog.js"></script><script defer src="../../app/hog-sound.js"></script><script defer src="../../app/hog-defeat.js"></script><script defer src="../../app/hog-game-sounds.js"></script><script defer src="../../app/hog-board-result.js"></script>
+  <script defer src="../../app/hog-state-sync.js"></script>
+  <script defer src="../../app/hog-victory-overlay.js"></script>
+  <script defer src="../../app/hog-victory-particles.js"></script>
+  <script defer src="../../app/hog-victory-timeline.js"></script>
+  <script defer src="../../app/hog-victory-sound.js"></script>
+  <script defer src="../../app/hog-victory-fireworks.js"></script>
+  <script defer src="../../app/hog-victory.js"></script>
+  <script defer src="../../app/hog-resign-confirmation.js"></script>
+  <script defer src="../../app/hog-dice3d-math.js"></script>
+  <script defer src="../../app/hog-dice3d-assets.js"></script>
+  <script defer src="../../app/hog-dice3d-scene.js"></script>
+  <script defer src="../../app/hog-dice3d.js"></script>
+  <script defer src="../../app/hog-dice3d-value-highlight.js"></script>
+  <script defer src="../../app/hog-player-dice-colours.js"></script>
+  <script defer src="../../app/hog-dice-throw-physics.js"></script>
+  <script defer src="../../app/hog-dice-result-motion.js"></script><script defer src="../../app/hog-dice-roll.js"></script>
+  <script defer src="app/knuddelzehn-transport.js"></script>
+  <script defer src="app/knuddelzehn-interactions.js"></script>
+  <script defer src="app/knuddelzehn-information.js"></script>
+  <script defer src="app/knuddelzehn-renderer.js"></script>
+  <script defer src="app/knuddelzehn-game.js"></script>
+  <script defer src="../../app/game-help.js"></script>
+  <link rel="stylesheet" href="../../styles/game-viewport.css">
+  <link rel="stylesheet" href="../../styles/game-frame.css">
+  <link rel="stylesheet" href="../../styles/game-overlays.css">
+  <script defer src="../../app/gameViewportMetrics.js"></script>
+  <script defer src="../../app/hog-runtime-activity.js"></script>
+  <script defer src="../../app/gameFrame.js"></script>
+<link rel="stylesheet" href="../../styles/hog-board-result.css"></head>
+<body data-game-help="knuddelzehn" data-game-id="knuddelzehn" data-hog-dice-set="player" data-hog-dice-colors="red">
+  <main id="game" class="ten-game" hidden>
+    <header class="ten-masthead">
+      <div class="game-brand"><h1>Knuddelzehn</h1></div>
+      <span id="version" class="version"></span>
+    </header>
+    <div class="ten-layout">
+      <aside class="score-panel" aria-label="Ziel und Punktestand">
+        <header class="target-header"><span class="eyebrow">ZIEL</span><strong id="target">10.000</strong><span>Punkte zum Sieg</span></header>
+        <div class="target-rule" aria-hidden="true"><span></span></div>
+        <div id="players" class="players" aria-label="Punktestand"></div>
+        <details class="score-guide" aria-label="Wertungshinweis"><summary>Wertung ansehen</summary>
+          <div class="score-guide-content">
+          <div class="guide-heading"><span class="guide-gem" aria-hidden="true">✦</span><strong>Wertung</strong><span>kurz erklärt</span></div>
+          <p><b>1</b> zählt 100 · <b>5</b> zählt 50</p>
+          <p>Drillinge: Augenwert × 100<br>Drillinge mit 1: 1.000 Punkte</p>
+          <p><b>Straße</b> 1–6: 1.500 · <b>drei Paare</b>: 750</p>
+          <p>Vier, fünf oder sechs gleiche Würfel verdoppeln jeweils die Drilling-Punkte. Nur eine vollständig wertende Auswahl zählt.</p>
+          </div>
+        </details>
+      </aside>
+      <section class="table-stage" aria-label="Knuddelzehn Spieltisch">
+        <section class="felt" aria-label="Würfel und Risikotopf">
+          <div class="felt-rim" aria-hidden="true"></div>
+          <div class="felt-content">
+          <div class="pot-display"><div><span class="eyebrow">RISIKOTOPF</span><strong id="pot">0 <small>Pkt.</small></strong></div><div class="dice-remaining"><span class="remaining-icon" aria-hidden="true">⬡</span><span><strong id="dice-count">6</strong><small>Würfel</small></span></div></div>
+          <div class="risk-callout" id="risk-callout" hidden><span id="risk-note"></span></div>
+          <div class="dice-zone">
+            <section class="dice-bay" aria-label="Würfel im Wurf"><div class="bay-heading"><strong><span class="zone-dot active-dot"></span>Im Wurf</strong><span id="selection-label">Wähle Punktewürfel</span></div><div id="dice" data-hog-dice-columns="3" class="dice" aria-label="Würfel im Wurf"></div></section>
+            <section class="dice-bay secured-bay" aria-label="Gesicherte Würfel"><div class="bay-heading"><strong><span class="zone-dot secured-dot"></span>Gesichert</strong><span id="secured-label">Noch keine</span></div><div id="secured-dice" data-hog-dice-columns="3" class="secured-dice" tabindex="0" aria-label="Gesicherte Würfel durchsehen"></div></section>
+          </div>
+          </div>
+          <div id="round-result" class="round-result" aria-live="assertive" hidden data-hog-result=".felt" data-hog-result-actions="#replay"></div>
+        </section>
+        <p id="hint" class="hint" aria-live="polite"></p>
+        <footer class="actions" aria-label="Spielaktionen"><button id="roll" class="action-primary" type="button">Würfeln</button><button id="risk" class="action-secondary" type="button">Würfel sichern</button><button id="bank" class="action-bank" type="button">Punkte in die Bank</button><button id="resign" class="action-quiet" type="button">Aufgeben</button><button id="replay" class="action-primary" type="button" hidden>Neue Partie</button></footer>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>4-Knuddel-Gewinnt | Hall of Games</title>
+  <link rel="stylesheet" href="styles/four-knuddel.css">
+  <link rel="stylesheet" href="styles/four-knuddel-layout.css">
+  <link rel="stylesheet" href="../../styles/game-help.css">
+  <script defer src="../../app/channel-theme.js"></script><script defer src="../../app/hog-sound-catalog.js"></script><script defer src="../../app/hog-sound.js"></script><script defer src="../../app/hog-defeat.js"></script><script defer src="../../app/hog-game-sounds.js"></script><script defer src="../../app/hog-victory-sound.js"></script><script defer src="../../app/hog-board-result.js"></script><script defer src="../../app/game-notice.js"></script>
+  <script defer src="../../app/hog-state-sync.js"></script>
+  <script defer src="../../app/hog-resign-confirmation.js"></script>
+  <script defer src="app/four-knuddel-transport.js"></script>
+  <script defer src="app/four-knuddel-game.js"></script>
+  <script defer src="../../app/game-help.js"></script>
+<link rel="stylesheet" href="../../styles/game-viewport.css"><link rel="stylesheet" href="../../styles/game-frame.css"><link rel="stylesheet" href="../../styles/game-overlays.css"><script defer src="../../app/gameViewportMetrics.js"></script><script defer src="../../app/hog-runtime-activity.js"></script><script defer src="../../app/gameFrame.js"></script><link rel="stylesheet" href="../../styles/hog-board-result.css"></head>
+<body data-game-help="four-knuddel" data-game-id="four-knuddel">
+  <main class="konnekt-shell">
+    <header class="konnekt-topbar"><strong>🔴 4-Knuddel</strong><span>Hall of Games</span><span id="version"></span></header>
+    <section class="konnekt-game" id="game-view" hidden>
+      <section class="match-head"><p id="match-status" role="status" aria-live="polite">Partie wird vorbereitet …</p><div class="players"><span id="you-name">Du</span><b>gegen</b><span id="opponent-name">Gegner</span></div><div class="turn-badge" id="turn-badge" role="status" aria-live="polite">Warte auf deinen Zug</div><button id="resign" type="button" hidden>Aufgeben</button></section>
+      <section class="board-stage"><div class="board-stack"><div class="column-guides" id="column-guides" aria-label="Einwurfspalten"></div><div class="knuddel-board" id="knuddel-board" aria-label="4-Knuddel-Gewinnt-Spielfeld"></div></div><p class="board-help" id="board-help" hidden></p><section class="result-card" id="result-card" aria-live="assertive" hidden data-hog-result=".board-stack" data-hog-result-actions="#play-again"><p class="result-message" id="result-message"></p><button class="play-again" id="play-again" type="button">Neue Partie</button></section></section>
+    </section>
+  </main>
+</body>
+</html>

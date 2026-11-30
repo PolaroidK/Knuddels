@@ -1,0 +1,15 @@
+App.dependencyDeclarations = App.dependencyDeclarations || {};
+App.dependencyDeclarations._isAllowedChannelName = ['_normalizeChannelName'];
+App.dependencyDeclarations._getDailyMoodState = ['dailyMoodChoices'];
+App.dependencyDeclarations._selectPanelView = ['_cleanText'];
+App.dependencyDeclarations._plainActivityText = ['_cleanText'];
+App.dependencyDeclarations._buildAchievementState = ['_achievementProgress'];
+App.dependencyDeclarations._projectAutoUpdateStatus = ['_cleanText'];
+App.dependencyDeclarations._projectPanelBootstrap = ['_cleanText'];
+App.dependencyDeclarations._projectPanelShell = ['_attendanceHighlightLabel', '_attendanceProgress', '_dayNumber'];
+App.dependencyDeclarations._projectLivingView = ['_projectRoomScene'];
+App.dependencyDeclarations._projectRoomScene = ['_roomTimePhase'];
+App.dependencyDeclarations._countPanelPages = ['panelPageSize'];
+App.dependencyDeclarations._projectGuestbookView = [];
+App.dependencyDeclarations._projectGuestbookPage = [];
+App.dependencyDeclarations._projectPolaroidAlbum = ['_countPanelPages', '_projectPolaroidMoment', 'panelPageSize'];

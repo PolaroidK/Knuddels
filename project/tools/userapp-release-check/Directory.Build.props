@@ -1,0 +1,6 @@
+<Project>
+  <PropertyGroup>
+    <BaseOutputPath>$(MSBuildThisFileDirectory)..\..\..\build\mychannel-deploy\userapp-release-check\bin\</BaseOutputPath>
+    <BaseIntermediateOutputPath>$(MSBuildThisFileDirectory)..\..\..\build\mychannel-deploy\userapp-release-check\obj\</BaseIntermediateOutputPath>
+  </PropertyGroup>
+</Project>

@@ -1,0 +1,16 @@
+App.dependencyDeclarations._isConfiguredAppManager = ['_cleanText', 'settings'];
+App.dependencyDeclarations._isMichaseckeAdmin = ['_cleanText', '_isConfiguredAppManager', '_isRunningInAllowedChannel', 'settings'];
+App.dependencyDeclarations._mayRunMichaseckeUpdate = ['_cleanText', '_isRunningInAllowedChannel'];
+App.dependencyDeclarations._getRunningAppVersion = ['_runningRelease'];
+App.dependencyDeclarations._releaseProbe = [];
+App.dependencyDeclarations._getChannelTheme = ['_readChannelColor'];
+App.dependencyDeclarations._newId = ['_idCounter'];
+App.dependencyDeclarations._findInteractionTarget = ['_cleanText', '_getOnlineHumanUsers'];
+App.dependencyDeclarations._getOnlineInteractionTargets = ['_getOnlineHumanUsers', '_isRunningInAllowedChannel', '_plainUserLabel'];
+App.dependencyDeclarations._getOnlineHumanUsers = ['_isHumanUser'];
+App.dependencyDeclarations._isPersistencePayloadWithinLimit = ['persistencePayloadLimit'];
+App.dependencyDeclarations._checkAppPersistenceCapacity = ['appPersistenceCapacityCheckIntervalMilliseconds', 'appPersistenceCapacityLastCheckedAt', 'appPersistenceCapacityWarningActive', 'appPersistenceCapacityWarningThreshold'];
+App.dependencyDeclarations._setupAttendanceProfileHighlight = ['_isRunningInAllowedChannel', 'persistenceKeys'];
+App.dependencyDeclarations._userLabel = ['_userNick'];
+App.dependencyDeclarations._plainUserLabel = ['_userNick'];
+App.dependencyDeclarations._userNick = ['_cleanText'];

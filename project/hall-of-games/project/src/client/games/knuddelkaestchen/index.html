@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Knuddelkästchen | Hall of Games</title>
+  <link rel="stylesheet" href="styles/knuddelkaestchen.css">
+  <link rel="stylesheet" href="../../styles/game-help.css">
+  <script defer src="../../app/channel-theme.js"></script><script defer src="../../app/hog-sound-catalog.js"></script><script defer src="../../app/hog-sound.js"></script><script defer src="../../app/hog-defeat.js"></script><script defer src="../../app/hog-game-sounds.js"></script><script defer src="../../app/hog-board-result.js"></script><script defer src="../../app/game-notice.js"></script>
+  <script defer src="../../app/hog-state-sync.js"></script>
+  <script defer src="../../app/hog-victory-overlay.js"></script>
+  <script defer src="../../app/hog-victory-particles.js"></script>
+  <script defer src="../../app/hog-victory-timeline.js"></script>
+  <script defer src="../../app/hog-victory-sound.js"></script>
+  <script defer src="../../app/hog-victory-fireworks.js"></script>
+  <script defer src="../../app/hog-victory.js"></script>
+  <script defer src="../../app/hog-resign-confirmation.js"></script>
+  <script defer src="app/knuddelkaestchen-transport.js"></script>
+  <script defer src="app/knuddelkaestchen-game.js"></script>
+  <script defer src="../../app/game-help.js"></script>
+<link rel="stylesheet" href="../../styles/game-viewport.css"><link rel="stylesheet" href="../../styles/game-frame.css"><link rel="stylesheet" href="../../styles/game-overlays.css"><script defer src="../../app/gameViewportMetrics.js"></script><script defer src="../../app/hog-runtime-activity.js"></script><script defer src="../../app/gameFrame.js"></script><link rel="stylesheet" href="../../styles/hog-board-result.css"></head>
+<body data-game-help="knuddelkaestchen" data-game-id="knuddelkaestchen">
+  <main class="boxes-shell">
+    <header class="boxes-topbar"><strong>Knuddelkästchen</strong><span>Hall of Games</span><span id="version"></span></header>
+    <section class="boxes-game" id="game" hidden>
+      <p id="status" class="boxes-notice" aria-live="polite" hidden></p>
+      <section class="boxes-score"><article><small>DU</small><strong id="you-name">Du</strong><b><span id="you-score">0</span> Kästchen</b></article><p id="turn">Warte auf den Zug</p><article id="opponent-card"><small>GEGNER</small><strong id="opponent-name">Gegner</strong><b><span id="opponent-score">0</span> Kästchen</b></article></section>
+      <section class="board-stage"><div class="dots-board" id="board" aria-label="Knuddelkästchen-Spielfeld"></div><div id="result" class="boxes-result" role="status" hidden data-hog-result=".board-stage" data-hog-result-actions="#play-again"></div></section>
+      <footer><span class="move-count"><b id="moves">0</b>/24 Linien</span><button type="button" id="resign">Aufgeben</button><button type="button" id="play-again" hidden>Zurück zur Lobby</button></footer>
+    </section>
+  </main>
+</body>
+</html>

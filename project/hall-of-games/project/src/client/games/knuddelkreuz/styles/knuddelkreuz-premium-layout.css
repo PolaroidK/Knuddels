@@ -1,0 +1,17 @@
+/* Ruhige Tischkomposition; Status und Entscheidungen gehören in genau einen Kopfbereich. */
+.tabletop-scene{position:relative;min-width:0}.play-layout{display:grid;grid-template-columns:minmax(0,1fr) 290px;grid-template-areas:"turn summary" "dice summary" "sheet sheet";align-items:start;gap:12px}
+.turn-card{grid-area:turn;display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;min-width:0;padding:12px 16px;border:1px solid #9f7d3d;border-radius:14px;background:linear-gradient(145deg,#211941,#130e2a)}
+.turn-card small{color:var(--cross-gold);font-size:12px;letter-spacing:1px}.turn-card strong{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:16px}.turn-card span{font-size:14px;color:var(--cross-muted);font-variant-numeric:tabular-nums}
+.dice-table{grid-area:dice;min-width:0}.dice-area{position:relative;min-width:0;min-height:132px;overflow:hidden;padding:12px 18px;border:1px solid #9f7d3d;border-radius:16px;background:linear-gradient(145deg,#211941,#130e2a)}
+.dice-label{margin:0 0 6px;color:var(--cross-gold);font-size:14px}.dice-set{position:relative;display:grid;grid-template-columns:repeat(6,56px);justify-content:center;align-content:center;gap:8px;min-height:66px}
+.cross-die{display:block;width:56px;height:56px;object-fit:contain;aspect-ratio:1;background:transparent}
+.player-summary{grid-area:summary;min-width:0;padding:12px;border:1px solid #9f7d3d;border-radius:16px;background:linear-gradient(145deg,#211941,#130e2a)}
+.player-summary h2{margin:0 0 8px;color:var(--cross-gold);font-family:Georgia,serif;font-size:16px}
+.player-summary article{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 8px;min-width:0;padding:8px;border:1px solid #ffffff22;border-radius:10px;background:#ffffff08}
+.player-summary article+article{margin-top:6px}.player-summary article.active{border-color:#e3bc55;background:#e3bc5517}
+.player-summary article strong{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px}.player-summary article span{font-size:16px;font-weight:700;white-space:nowrap}.player-summary article small{grid-column:1/-1;color:var(--cross-muted);font-size:14px}
+.score-sheet-section{grid-area:sheet;min-width:0}.score-sheet-stage{position:relative;min-width:0}
+#sheet-navigation{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 8px;color:var(--cross-muted);font-size:14px}
+#sheet-navigation button{min-width:44px;font-size:20px;padding:6px 12px}
+.cross-game--finished .cross-head,.cross-game--finished .turn-card,.cross-game--finished .player-summary,.cross-game--finished .dice-table,.cross-game--finished #sheet-navigation{display:none}
+.cross-game--finished .play-layout{grid-template-columns:minmax(0,1fr);grid-template-areas:"sheet"}

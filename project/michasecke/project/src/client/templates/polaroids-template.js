@@ -1,0 +1,1 @@
+(function(M){M.templates.moments='<section class="view" id="view-moments"><div class="viewHead"><h2>Momente</h2></div><div class="stage momentsStage"><div class="momentsGallery" id="polaroidGrid"></div><div class="pager" id="polaroidPager"></div><div class="status" id="polaroidStatus" role="status"></div></div></section>'})(window.MichaseckeClient);

@@ -1,0 +1,21 @@
+/* Das sekundäre Menü klappt vor einem Breitenüberstand in den Inhaltsbereich. */
+@media(max-width:1150px){
+  .games-page .games-secondary{position:absolute;top:48px;left:0;right:0;z-index:6;display:grid;grid-template-rows:1fr 1fr;gap:4px;height:112px;margin:0;padding:6px 8px;background:var(--channel-surface);background-image:var(--interface-stripes);border-bottom:1px solid var(--games-line);overflow-y:auto}
+  .games-page .games-tools,.games-page .header-meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;border:0;padding:0}
+  .games-page .games-secondary .header-action{width:100%;min-width:0;min-height:44px;padding:5px 8px;white-space:normal}
+  .games-page .games-nav{margin-right:auto}
+  .games-page .games-more{flex:none;min-width:54px}
+  .games-page .games-more[aria-expanded=true]{background:var(--channel-active);color:var(--channel-ink)}
+}
+@media(max-width:600px){
+  .games-page .games-bar{gap:2px;padding:2px 4px}.games-page .games-nav{flex:1;justify-content:space-between;gap:0}
+  .games-page .games-tab{min-width:0;min-height:36px;padding:8px 4px;font-size:12px;gap:3px}
+  .games-page .games-nav .hog-icon{display:none!important}.games-page .games-home{width:28px;padding:4px}
+  .games-page .games-more{min-width:44px;padding:7px;font-size:12px}.games-page .games-secondary{padding:4px}
+  .games-page .games-secondary .header-action{padding:4px 2px;font-size:12px}.games-page .games-secondary .hog-icon{display:none!important}
+  .games-page .games-banner{padding:0 22px}.games-page .games-brand-emblem{width:clamp(48px,12vw,68px);max-height:calc(100% - 18px)}
+  .games-page .games-brand-emblem-left{left:8px}.games-page .games-brand-emblem-right{right:8px}
+  .games-page .games-brand{gap:4px;padding-bottom:5px}.games-page .games-brand-title{font-size:clamp(27px,8vw,42px);letter-spacing:-.6px;transform:scaleX(1.08)}
+  .games-page .games-brand-subtitle{gap:8px;width:100%;font-size:clamp(13px,3.8vw,17px);letter-spacing:0}.games-page .games-brand-subtitle::before,.games-page .games-brand-subtitle::after{flex-basis:22px}
+  .games-page .catalog-footer{gap:4px;padding-inline:6px}.games-page .catalog-footer button{padding-inline:5px}
+}

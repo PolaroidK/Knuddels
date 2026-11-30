@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Domino | Hall of Games</title>
+  <link rel="stylesheet" href="../../styles/game-frame.css">
+  <link rel="stylesheet" href="../../styles/game-viewport.css">
+  <link rel="stylesheet" href="../../styles/game-overlays.css">
+  <link rel="stylesheet" href="../../styles/game-help.css">
+  <link rel="stylesheet" href="../../styles/hog-board-result.css">
+  <link rel="stylesheet" href="styles/domino-layout.css">
+  <link rel="stylesheet" href="styles/domino-table.css">
+  <script defer src="../../app/channel-theme.js"></script>
+  <script defer src="../../app/hog-sound-catalog.js"></script>
+  <script defer src="../../app/hog-sound.js"></script>
+  <script defer src="../../app/hog-game-sounds.js"></script>
+  <script defer src="../../app/hog-victory-sound.js"></script>
+  <script defer src="../../app/hog-state-sync.js"></script>
+  <script defer src="../../app/hog-event-playback.js"></script>
+  <script defer src="../../app/hog-runtime-activity.js"></script>
+  <script defer src="../../app/hog-board-result.js"></script>
+  <script defer src="../../app/hog-resign-confirmation.js"></script>
+  <script defer src="app/domino-tiles.js"></script>
+  <script defer src="app/domino-rules.js"></script>
+  <script defer src="app/domino-geometry.js"></script>
+  <script defer src="app/domino-layout.js"></script>
+  <script defer src="app/domino-images.js"></script>
+  <script defer src="app/domino-projection.js"></script>
+  <script defer src="app/domino-transport.js"></script>
+  <script defer src="app/domino-board.js"></script>
+  <script defer src="app/domino-view.js"></script>
+  <script defer src="app/domino-motion.js"></script>
+  <script defer src="app/domino-game.js"></script>
+  <script defer src="../../app/game-help.js"></script>
+  <script defer src="../../app/gameFrame.js"></script>
+  <script defer src="../../app/gameViewportMetrics.js"></script>
+</head>
+<body data-game-id="domino" data-game-help="domino">
+  <main class="domino-shell" tabindex="-1">
+    <header class="domino-brand"><h1>Domino</h1><span id="version"></span></header>
+    <section id="game" hidden>
+      <p id="status" class="domino-status" role="status" aria-live="polite">Partie wird verbunden …</p>
+      <div class="domino-players"><div id="opponents" class="domino-opponents" aria-label="Computergegner"></div><div id="stock" class="domino-stock"><img id="stock-image" src="assets/tiles/back.png" alt="Verdeckter Vorrat"><span id="stock-count"></span></div></div>
+      <div class="domino-play-area">
+        <section class="domino-table-area" aria-label="Dominokette">
+          <div class="domino-end-actions"><button id="left-end" type="button">Linkes Ende</button><button id="right-end" type="button">Rechtes Ende</button></div>
+          <div id="table-shell" class="domino-table-shell"><div id="chain-viewport" class="domino-chain-viewport" tabindex="0" aria-label="Verschiebbarer Dominotisch"><div id="chain-world" class="domino-world"></div></div><p id="empty-table" hidden></p></div>
+          <p id="pan-help" class="domino-pan-help">Kette verschieben · Enden über die Tasten anzeigen</p>
+        </section>
+        <section class="domino-own-area" aria-label="Deine Hand und Aktionen">
+          <div class="domino-hand-heading"><img id="own-avatar" class="domino-avatar" alt=""><h2 id="hand-title">Deine Steine</h2><button id="selection-clear" type="button" hidden>Auswahl lösen</button></div>
+          <div id="hand" class="domino-hand" role="group" aria-label="Deine Dominosteine"><span id="draw-target" aria-hidden="true"></span></div>
+          <div class="domino-actions"><button id="draw" class="domino-primary" type="button" hidden>Stein ziehen</button><button id="pass" class="domino-primary" type="button" hidden>Passen</button><button id="resign" type="button">Aufgeben</button><details class="domino-options"><summary>Tischansicht</summary><label>Vergrößerung <select id="zoom" aria-label="Tischvergrößerung"><option value=".85">Kompakt</option><option value="1" selected>Normal</option><option value="1.2">Groß</option></select></label></details></div>
+          <details id="scores" hidden><summary>Restaugen ansehen</summary><div id="score-list"></div></details>
+        </section>
+      </div>
+      <button id="replay" type="button" hidden>Zurück zur Lobby</button>
+    </section>
+  </main>
+</body>
+</html>

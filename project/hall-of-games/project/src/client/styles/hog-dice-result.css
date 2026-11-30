@@ -1,0 +1,2 @@
+.die { width: clamp(56px,10vw,104px); aspect-ratio: 1; overflow: visible; border: 0; border-radius: 0; padding: 0; background: transparent; box-shadow: none; cursor: pointer; transition: transform .16s, outline-color .16s; }
+.die.rolling { will-change: transform, filter; }

@@ -1,0 +1,38 @@
+@import url("lobby-overlay.css");
+html,.lobby-page{height:100%;margin:0;overflow:hidden;background:var(--channel-ground)}
+.hog-lobby *{box-sizing:border-box}.hog-lobby [hidden]{display:none!important}
+.hog-lobby h1,.hog-lobby h2,.hog-lobby p{margin:0}
+.hog-lobby h2{font-size:18px;font-weight:600;line-height:1.4}
+.hog-lobby strong{font-weight:600}
+.hog-lobby .lobby-topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;min-width:0;padding-bottom:12px}
+.hog-lobby .lobby-brand{display:flex;align-items:center;gap:10px;min-width:0}
+.hog-lobby .lobby-brand-emblem{width:36px;height:36px;flex:none;object-fit:contain}
+.hog-lobby .lobby-kicker{margin-bottom:4px;color:var(--channel-accent-hover);font-size:12px;font-weight:500;letter-spacing:.04em}
+.hog-lobby .lobby-brand h1{font-size:26px;font-weight:600;line-height:1.25;letter-spacing:-.6px;overflow-wrap:anywhere}
+.hog-lobby .lobby-tools{display:flex;align-items:center;gap:4px;flex:none}
+.hog-lobby .lobby-tools button{display:grid;place-items:center;width:40px;height:40px;padding:6px}
+.hog-lobby #help-button{font-size:19px}
+.hog-lobby .lobby-workspace{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;min-height:0;padding:16px;background:var(--channel-surface);border:1px solid var(--lobby-line);border-radius:8px}
+.hog-lobby .lobby-create{display:flex;flex-direction:column;min-width:0;min-height:0;overflow:hidden}
+.hog-lobby .lobby-card-heading{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.hog-lobby .lobby-card-heading p{color:var(--channel-muted);font-size:13px;line-height:1.6}
+.hog-lobby .lobby-create .lobby-card-heading{display:flex;align-items:baseline;flex-wrap:wrap}
+.hog-lobby .lobby-create .lobby-card-heading p{margin-top:4px}
+.hog-lobby .lobby-field-error{color:var(--channel-danger);font-size:12px}
+.hog-lobby .lobby-stats{border-top:1px solid var(--lobby-line);padding-top:8px;color:var(--channel-muted);font-size:12px}
+.hog-lobby .lobby-stats summary{width:max-content;min-height:32px;cursor:pointer}
+.hog-lobby .lobby-stat-values{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:8px}
+.hog-lobby .lobby-stat-values b{margin-left:4px;color:var(--channel-ink);font-weight:600}
+.hog-lobby .lobby-form-fields,.hog-lobby .lobby-participation,.hog-lobby .lobby-workspace{scrollbar-width:thin;scrollbar-color:var(--lobby-line) transparent;overscroll-behavior:contain}
+.hog-lobby :is(.lobby-form-fields,.lobby-participation,.lobby-workspace)::-webkit-scrollbar{display:block;width:7px}
+.hog-lobby :is(.lobby-form-fields,.lobby-participation,.lobby-workspace)::-webkit-scrollbar-thumb{background:var(--lobby-line);border-radius:8px}
+@media(max-width:560px){
+  .hog-lobby{padding:16px 12px 10px;gap:12px}.hog-lobby .lobby-brand{gap:8px}
+  .hog-lobby .lobby-brand-emblem{width:30px;height:30px}.hog-lobby .lobby-brand h1{font-size:24px}
+  .hog-lobby .lobby-tools{gap:2px}.hog-lobby .lobby-tools button{width:36px;height:40px}
+  .hog-lobby .lobby-workspace{grid-template-columns:1fr;gap:24px;overflow-y:auto;align-content:start}
+  .hog-lobby .lobby-create{overflow:visible}.hog-lobby .lobby-switches{flex:none}
+  .hog-lobby .lobby-form-fields{overflow:visible}
+  .hog-lobby .lobby-participation{overflow:visible}.hog-lobby .lobby-card-heading{flex-wrap:wrap}
+}
+@media(max-height:540px){.hog-lobby{padding-top:10px;gap:8px}.hog-lobby .lobby-topbar{padding-bottom:8px}.hog-lobby .lobby-workspace{padding-block:12px}.hog-lobby .lobby-create .lobby-card-heading{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 8px}.hog-lobby .lobby-create .lobby-card-heading p{margin:0}}

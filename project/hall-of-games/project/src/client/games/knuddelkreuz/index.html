@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Knuddelkreuz | Hall of Games</title>
+  <link rel="stylesheet" href="styles/knuddelkreuz.css">
+  <link rel="stylesheet" href="styles/knuddelkreuz-scorecard.css">
+  <link rel="stylesheet" href="styles/knuddelkreuz-premium-layout.css">
+  <link rel="stylesheet" href="styles/knuddelkreuz-popup-layout.css">
+  <link rel="stylesheet" href="styles/knuddelkreuz-responsive.css">
+  <link rel="stylesheet" href="../../styles/game-help.css">
+  <script defer src="../../app/channel-theme.js"></script><script defer src="../../app/hog-sound-catalog.js"></script><script defer src="../../app/hog-sound.js"></script><script defer src="../../app/hog-defeat.js"></script><script defer src="../../app/hog-game-sounds.js"></script><script defer src="../../app/hog-board-result.js"></script>
+  <script defer src="../../app/game-notice.js"></script><script defer src="../../app/hog-state-sync.js"></script>
+  <script defer src="../../app/hog-victory-overlay.js"></script>
+  <script defer src="../../app/hog-victory-particles.js"></script>
+  <script defer src="../../app/hog-victory-timeline.js"></script>
+  <script defer src="../../app/hog-victory-sound.js"></script>
+  <script defer src="../../app/hog-victory-fireworks.js"></script>
+  <script defer src="../../app/hog-victory.js"></script>
+  <script defer src="../../app/hog-resign-confirmation.js"></script>
+  <script defer src="../../app/hog-dice3d-math.js"></script><script defer src="../../app/hog-dice3d-assets.js"></script><script defer src="../../app/hog-dice3d-scene.js"></script>
+  <script defer src="../../app/hog-dice3d.js"></script>
+  <script defer src="../../app/hog-dice3d-value-highlight.js"></script>
+  <script defer src="../../app/hog-dice-result-motion.js"></script><script defer src="../../app/hog-dice-roll.js"></script>
+  <script defer src="app/knuddelkreuz-transport.js"></script>
+  <script defer src="app/knuddelkreuz-dice.js"></script>
+  <script defer src="app/knuddelkreuz-results.js"></script>
+  <script defer src="app/knuddelkreuz-sheet.js"></script><script defer src="app/knuddelkreuz-game.js"></script>
+  <script defer src="../../app/game-help.js"></script>
+  <link rel="stylesheet" href="../../styles/game-viewport.css"><link rel="stylesheet" href="../../styles/game-frame.css"><link rel="stylesheet" href="../../styles/game-overlays.css"><script defer src="../../app/gameViewportMetrics.js"></script><script defer src="../../app/hog-runtime-activity.js"></script><script defer src="../../app/gameFrame.js"></script>
+<link rel="stylesheet" href="../../styles/hog-board-result.css"></head>
+<body data-game-help="knuddelkreuz" data-game-id="knuddelkreuz" data-hog-dice-colors="white,red,yellow,green,blue">
+  <main class="cross-shell">
+    <header class="cross-topbar"><strong>Knuddelkreuz</strong><span id="version"></span></header>
+    <section class="cross-game" id="game" hidden>
+      <header class="cross-head"><p id="decision" role="status" aria-live="polite">Partie wird vorbereitet …</p><div class="head-actions"><button type="button" id="roll">Würfeln</button><button type="button" id="pass" hidden>Passen</button><button type="button" id="resign">Aufgeben</button></div></header>
+      <div class="tabletop-scene">
+        <section class="play-layout"><aside class="turn-card"><small id="turn-label">AM ZUG</small><strong id="turn-name">–</strong><span id="white-sum">Weiße Summe: –</span><span id="clock" class="turn-clock" hidden></span></aside><section class="dice-table"><div class="dice-area"><p class="dice-label">Wurf</p><div class="dice-set" id="dice"></div></div></section><section class="score-sheet-section"><nav id="sheet-navigation" aria-label="Wertungsblatt verschieben" hidden><button id="sheet-back" type="button" aria-label="Vorherige Zahlen">←</button><span id="sheet-scroll-hint">Weitere Zahlen rechts</span><button id="sheet-next" type="button" aria-label="Weitere Zahlen">→</button></nav><div class="score-sheet-stage"><div class="score-sheet-viewport" role="region" aria-label="Wertungsblatt, horizontal verschiebbar" tabindex="0"><section class="score-sheet"><header><div class="sheet-title"><small>DEIN WERTUNGSBLATT</small><strong id="sheet-owner">–</strong></div><div class="sheet-misses"><small>FEHLWÜRFE</small><div id="misses" aria-label="0 von 4 Fehlwürfen"></div><em id="misses-caption">0 von 4 · je −5 Punkte</em></div><div class="sheet-total"><small>PUNKTE</small><strong id="your-score">0</strong></div></header><div id="rows"></div></section></div></div></section><aside class="player-summary"><h2>Rundenstand</h2><div id="players"></div></aside></section>
+        <section class="finish" id="finish" hidden aria-live="polite" data-hog-result=".score-sheet-stage" data-hog-result-actions="#play-again"><h2 id="finish-title">Partie beendet</h2><p id="finish-detail">Dein Wertungsblatt ist abgeschlossen.</p><div id="finish-ranking" class="finish-ranking" aria-label="Endstand"></div><button type="button" id="play-again">Zurück zur Lobby</button></section>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

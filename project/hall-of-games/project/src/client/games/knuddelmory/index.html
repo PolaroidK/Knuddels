@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Knuddelpärchen | Hall of Games</title>
+  <link rel="preload" as="image" href="assets/cards/backs/card-back-violet-gold.webp">
+  <link rel="stylesheet" href="styles/knuddelmory.css">
+  <link rel="stylesheet" href="styles/knuddelmory-card-back.css">
+  <link rel="stylesheet" href="../../styles/game-help.css">
+  <script defer src="../../app/channel-theme.js"></script><script defer src="../../app/hog-sound-catalog.js"></script><script defer src="../../app/hog-sound.js"></script><script defer src="../../app/hog-defeat.js"></script><script defer src="../../app/hog-game-sounds.js"></script><script defer src="../../app/hog-board-result.js"></script><script defer src="../../app/game-notice.js"></script>
+  <script defer src="../../app/hog-state-sync.js"></script>
+  <script defer src="../../app/hog-victory-overlay.js"></script>
+  <script defer src="../../app/hog-victory-particles.js"></script>
+  <script defer src="../../app/hog-victory-timeline.js"></script>
+  <script defer src="../../app/hog-victory-sound.js"></script>
+  <script defer src="../../app/hog-victory-fireworks.js"></script>
+  <script defer src="../../app/hog-victory.js"></script>
+  <script defer src="../../app/hog-resign-confirmation.js"></script>
+  <script defer src="app/knuddelmory-motifs.js"></script>
+  <script defer src="app/knuddelmory-transport.js"></script>
+  <script defer src="app/knuddelmory-game.js"></script>
+  <script defer src="../../app/game-help.js"></script>
+<link rel="stylesheet" href="../../styles/game-viewport.css"><link rel="stylesheet" href="../../styles/game-frame.css"><link rel="stylesheet" href="../../styles/game-overlays.css"><script defer src="../../app/gameViewportMetrics.js"></script><script defer src="../../app/hog-runtime-activity.js"></script><script defer src="../../app/gameFrame.js"></script><link rel="stylesheet" href="../../styles/hog-board-result.css"></head>
+<body data-game-help="knuddelmory" data-game-id="knuddelmory">
+  <main class="memory-shell">
+    <header><strong>Knuddelpärchen</strong><span>Hall of Games</span><span id="version"></span></header>
+    <section id="game" hidden>
+      <div class="memory-hud"><section><small>DU</small><b id="you-name">Du</b><strong><span id="you-score">0</span> Paare</strong></section><div class="memory-status"><p id="status">Partie wird vorbereitet …</p><b id="turn">Warte auf deinen Zug</b><time id="clock" hidden></time></div><section id="opponent-panel"><small>GEGNER</small><b id="opponent-name">Gegner</b><strong><span id="opponent-score">0</span> Paare</strong></section><section id="solo-panel" hidden><small>ALLEIN</small><b><span id="solo-moves">0</span> Züge</b><strong id="solo-time">0 Sekunden</strong></section></div>
+      <div class="memory-table"><div class="memory-result" id="result" role="status" aria-live="polite" hidden data-hog-result=".memory-table" data-hog-result-actions="#play-again"></div><div class="memory-grid" id="memory-grid" aria-label="Knuddelpärchen-Spielfeld"></div></div>
+      <footer><button id="resign" type="button">Aufgeben</button><button id="play-again" type="button" hidden>Zurück zur Lobby</button></footer>
+    </section>
+  </main>
+</body>
+</html>

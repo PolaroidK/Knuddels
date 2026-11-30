@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Knuddelkatapult | Hall of Games</title>
+  <link rel="stylesheet" href="../../styles/game-frame.css">
+  <link rel="stylesheet" href="../../styles/game-overlays.css">
+  <link rel="stylesheet" href="../../styles/game-viewport.css">
+  <link rel="stylesheet" href="../../styles/hog-landscape-view.css">
+  <link rel="stylesheet" href="../../styles/hog-board-result.css">
+  <link rel="stylesheet" href="../../styles/game-help.css">
+  <link rel="stylesheet" href="styles/katapult-layout.css">
+  <link rel="stylesheet" href="styles/katapult-scene.css">
+  <link rel="stylesheet" href="styles/katapult-levels.css">
+  <link rel="stylesheet" href="styles/katapult-view.css">
+  <script defer src="../../app/channel-theme.js"></script><script defer src="../../app/hog-sound-catalog.js"></script><script defer src="../../app/hog-sound.js"></script><script defer src="../../app/hog-defeat.js"></script><script defer src="../../app/hog-victory-sound.js"></script>
+  <script defer src="../../app/hog-board-result.js"></script>
+  <script defer src="../../app/gameViewportMetrics.js"></script>
+  <script defer src="../../app/gameFrame.js"></script>
+  <script defer src="../../app/hog-landscape-view.js"></script>
+  <script defer src="../../app/hog-resign-confirmation.js"></script>
+  <script defer src="app/physics/KatapultBodies.js"></script>
+  <script defer src="app/physics/KatapultContacts.js"></script>
+  <script defer src="app/physics/KatapultSolver.js"></script>
+  <script defer src="app/physics/KatapultTrajectory.js"></script>
+  <script defer src="app/physics/KatapultPrecisionLevels.js"></script>
+  <script defer src="app/physics/KatapultBastionLevels.js"></script>
+  <script defer src="app/physics/KatapultMasterLevels.js"></script>
+  <script defer src="app/physics/KatapultLevelCatalog.js"></script>
+  <script defer src="app/physics/KatapultLevel.js"></script>
+  <script defer src="app/physics/KatapultMatch.js"></script>
+  <script defer src="app/physics/KatapultProgressState.js"></script>
+  <script defer src="app/katapult-materials.js"></script>
+  <script defer src="app/katapult-body-view.js"></script>
+  <script defer src="app/katapult-glass-shatter.js"></script>
+  <script defer src="app/katapult-flight.js"></script>
+  <script defer src="app/katapult-view.js"></script>
+  <script defer src="app/katapult-scene.js"></script>
+  <script defer src="app/katapult-input.js"></script>
+  <script defer src="app/katapult-guide.js"></script>
+  <script defer src="app/katapult-level-menu.js"></script>
+  <script defer src="app/katapult-progress.js"></script>
+  <script defer src="app/katapult-game.js"></script>
+  <script defer src="../../app/game-help.js"></script>
+</head>
+<body data-game-id="knuddelkatapult">
+  <main class="katapult-shell" data-game-dialog-host>
+    <header class="katapult-header">
+      <div><h1>Knuddelkatapult</h1><button id="level-picker" class="level-picker" type="button" aria-haspopup="dialog" disabled><span id="level-caption">Spielstand wird geladen …</span><span class="level-chevron" aria-hidden="true">⌄</span></button><div class="save-state" id="save-state" hidden><span id="save-status" aria-live="polite"></span><button id="save-retry" type="button" hidden>Erneut speichern</button></div></div>
+      <div class="header-actions"><button id="view-toggle" type="button" aria-label="Hochansicht anzeigen" hidden>↻</button><span id="version"></span><button id="close" type="button" aria-label="Spiel schließen">×</button></div>
+    </header>
+    <section class="katapult-hud" aria-label="Spielstand">
+      <div><span>Würfe übrig</span><strong id="throws">3</strong><div id="ammunition" aria-hidden="true"></div></div>
+      <div><span>Knuddel gerettet</span><strong id="rescued">0 / 3</strong></div>
+      <div><span>Punkte</span><strong id="score">0</strong></div>
+    </section>
+    <section class="stage" id="stage" aria-label="Spielfeld">
+      <div class="camera" id="camera" aria-label="Vollständiges Spielfeld">
+        <div class="world-space" id="world-space"><div class="world" id="world">
+          <img class="sling" src="assets/slingshot-v2.png" alt="" draggable="false">
+          <div id="band-left" class="elastic"></div><div id="band-right" class="elastic"></div>
+          <button id="aim-bird" class="aim-bird" type="button" aria-label="Knuddel zum Zielen zurückziehen" aria-describedby="keyboard-help"><span class="aim-figure"><img alt="" draggable="false"></span></button>
+          <div id="trajectory" aria-hidden="true"></div>
+          <div id="bodies" aria-hidden="true"></div><div id="effects" aria-hidden="true"></div>
+        </div></div>
+      </div>
+      <div class="play-controls"><button id="pause" type="button" aria-pressed="false">Pause</button><button id="resign" type="button">Aufgeben</button></div>
+    </section>
+    <p class="keyboard-help" id="status" role="status" aria-live="polite">Dein Spielstand wird geladen …</p>
+    <p class="keyboard-help" id="keyboard-help">Tastatur: Pfeile hoch und runter ändern den Bogen, links und rechts den Auszug. Leertaste oder Eingabe schleudert, Escape bricht das Zielen ab.</p>
+    <button id="next-level" type="button" hidden>Nächstes Level</button>
+    <button id="replay" type="button" hidden>Level erneut spielen</button>
+    <button id="choose-level" type="button" hidden>Level wählen</button>
+  </main>
+</body>
+</html>

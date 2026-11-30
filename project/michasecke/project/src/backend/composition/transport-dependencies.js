@@ -1,0 +1,15 @@
+App.dependencyDeclarations._sendChannelRestrictionNotice = ['channelRestrictionMessage'];
+App.dependencyDeclarations._refreshOpenMichaseckeHubs = ['_getOnlineHumanUsers', '_isOwnPanelOverlaySession', '_sendSessionEvent'];
+App.dependencyDeclarations._sendSessionEvent = ['_payloadSize', 'panelPayloadLimit'];
+App.dependencyDeclarations._sendPrivateText = ['_isTextWithinLimit', 'chatMessageLimit'];
+App.dependencyDeclarations._sendPublicMessage = ['_isTextWithinLimit', 'chatMessageLimit', 'publicMessageIntervalMilliseconds', 'publicMessageNextSendAt', 'publicMessageQueue', 'publicMessageQueueLimit', 'publicMessageQueueOverflowLogged'];
+App.dependencyDeclarations._stopPublicMessageDrain = ['publicMessageDrainTimer', 'publicMessageNextSendAt', 'publicMessageQueue', 'publicMessageQueueOverflowLogged'];
+App.dependencyDeclarations._sendUseCaseResponse = ['_sendSessionEvent', 'clientErrorEvents'];
+App.dependencyDeclarations._showUserPanel = ['_isOwnHeaderbarSession', '_payloadSize', 'headerbarConfiguration', 'panelPayloadLimit'];
+App.dependencyDeclarations._isOwnHeaderbarSession = ['headerbarConfiguration'];
+App.dependencyDeclarations._showAdminPopup = ['adminPopupConfiguration'];
+App.dependencyDeclarations._showPanelOverlay = ['_isOwnPanelOverlaySession', '_reportPanelOverlayFailure', 'overlayConfiguration', 'panelOverlaySessions'];
+App.dependencyDeclarations._isOwnPanelOverlaySession = ['overlayConfiguration'];
+App.dependencyDeclarations._reportPanelOverlayFailure = ['_logApplicationWarning', '_sendPrivateText'];
+App.dependencyDeclarations._removeOwnPanelOverlay = ['_isOwnPanelOverlaySession', '_reportPanelOverlayFailure', 'panelOverlaySessions'];
+App.dependencyDeclarations._sendScheduledUpdateResult = ['_logAutoUpdate', '_sendPublicMessage', 'settings'];

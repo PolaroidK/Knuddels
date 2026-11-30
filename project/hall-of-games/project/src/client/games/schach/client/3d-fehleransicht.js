@@ -1,0 +1,1 @@
+export function fehleransicht(host, text) { var node = document.createElement('section'); node.className = 'schach-3d-fehler'; node.innerHTML = '<strong>3D-Schach konnte nicht gestartet werden.</strong><span></span>'; node.querySelector('span').textContent = text; host.appendChild(node); return node; }

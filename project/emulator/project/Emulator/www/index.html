@@ -1,0 +1,2130 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>K-UserAppEmulator</title>
+    <script src="/emulator/kcode.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        [hidden] { display: none !important; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #1e1e2e; color: #cdd6f4; height: 100vh; display: flex; flex-direction: column; }
+
+        /* Header */
+        #header { background: #313244; padding: 8px 16px; display: flex; align-items: center; gap: 12px; border-bottom: 2px solid #45475a; }
+        #header h1 { font-size: 16px; color: #89b4fa; }
+        body.android-fullscreen-app #chat-area, body.android-fullscreen-app #headerbar-area { display: none; }
+        body.android-fullscreen-app #app-area { flex: 1; max-height: none; }
+        #header .app-info { font-size: 13px; color: #a6adc8; }
+        #header .status-dot { width: 10px; height: 10px; border-radius: 50%; background: #a6e3a1; display: inline-block; }
+        #capability-button { margin-left: auto; padding: 5px 9px; background: #45475a; color: #cdd6f4; border: 1px solid #585b70; border-radius: 4px; cursor: pointer; font-size: 12px; }
+        #capability-button.warn { color: #fab387; border-color: #fab387; }
+        #software-rendering-option { display: flex; align-items: center; gap: 5px; color: #a6adc8; font-size: 12px; cursor: pointer; }
+        #software-rendering-option input { margin: 0; }
+        #rhino-warning { color: #fab387; font-size: 12px; }
+        #desktop-app-option { display: flex; align-items: center; gap: 5px; color: #a6adc8; font-size: 12px; }
+        #desktop-app-select { background: #45475a; color: #cdd6f4; border: 1px solid #585b70; border-radius: 4px; padding: 4px; max-width: 180px; }
+
+        /* Main Layout */
+        #main { flex: 1; display: flex; overflow: hidden; }
+
+        /* Sidebar - Users (right side) */
+        #sidebar { width: 200px; background: #181825; border-left: 1px solid #45475a; display: flex; flex-direction: column; order: 3; }
+        #sidebar h3 { padding: 10px 12px 6px; font-size: 13px; color: #a6adc8; text-transform: uppercase; letter-spacing: 1px; }
+        #user-list { flex: 1; overflow-y: auto; padding: 4px 8px; }
+        .user-item { padding: 6px 8px; margin: 2px 0; border-radius: 4px; font-size: 13px; cursor: pointer; display: flex; align-items: center; gap: 6px; }
+        .user-item:hover { background: #313244; }
+        .user-item .dot { width: 8px; height: 8px; border-radius: 50%; background: #a6e3a1; flex-shrink: 0; }
+        .user-item .nick { color: #cdd6f4; }
+        .user-item .client-type { margin-left: auto; color: #a6adc8; font-size: 11px; white-space: nowrap; }
+        .user-item .nicklist-icons { display: flex; align-items: center; gap: 3px; flex-shrink: 0; margin-left: auto; }
+        .user-item .nicklist-icons img { height: 16px; display: block; }
+        .user-item.bot .nick { color: #f9e2af; }
+
+        /* Join Controls */
+        #join-panel { padding: 8px; border-top: 1px solid #45475a; }
+        #join-panel input { width: 100%; padding: 6px 8px; background: #313244; border: 1px solid #45475a; color: #cdd6f4; border-radius: 4px; font-size: 13px; margin-bottom: 4px; }
+        #join-panel select { width: 100%; padding: 4px 6px; background: #313244; border: 1px solid #45475a; color: #cdd6f4; border-radius: 4px; font-size: 12px; margin-bottom: 4px; }
+        #join-panel .checkbox-option { display: flex; align-items: center; gap: 5px; margin: 2px 0 6px; color: #cdd6f4; font-size: 12px; cursor: pointer; }
+        #join-panel .checkbox-option input { width: auto; margin: 0; }
+        #role-controls { border: 1px solid #45475a; border-radius: 4px; padding: 5px 6px; margin-bottom: 4px; }
+        #role-controls legend { padding: 0 3px; color: #a6adc8; font-size: 11px; }
+        #responsive-viewport-controls { border: 1px solid #45475a; border-radius: 4px; padding: 5px 6px; margin-bottom: 4px; }
+        #responsive-viewport-controls legend { padding: 0 3px; color: #a6adc8; font-size: 11px; }
+        #responsive-viewport-help { color: #a6adc8; font-size: 10px; line-height: 1.3; margin: 0 0 4px; }
+        #custom-viewport-controls { display: flex; align-items: center; gap: 4px; margin-bottom: 2px; }
+        #join-panel #custom-viewport-controls input { width: 0; min-width: 0; flex: 1; margin: 0; }
+        #custom-viewport-controls span { color: #a6adc8; }
+        #join-panel button { width: 100%; padding: 6px; background: #89b4fa; color: #1e1e2e; border: none; border-radius: 4px; font-size: 13px; cursor: pointer; font-weight: 600; }
+        #join-panel button:hover { background: #74c7ec; }
+        #join-panel button.leave { background: #f38ba8; }
+        #join-panel button.leave:hover { background: #eba0ac; }
+
+        /* Center: Chat + App Content */
+        #center { flex: 1; display: flex; flex-direction: column; order: 2; }
+
+        /* Headerbar area */
+        #headerbar-area { background: #313244; display: none; }
+        #headerbar-area iframe { width: 100%; border: none; display: block; }
+
+        /* Resize bar (docked below headerbar/overlay area) */
+        #app-resize-bar { display: none; height: 10px; background: #313244; border-bottom: 1px solid #45475a; justify-content: flex-end; align-items: center; flex-shrink: 0; }
+        #app-resize-bar .resize-toggle { display: flex; align-items: center; height: 10px; padding: 0 8px; font-size: 10px; line-height: 10px; color: #a6adc8; cursor: pointer; user-select: none; }
+        #app-resize-bar .resize-toggle:hover { color: #89b4fa; }
+        /* Vollhöhe: Bereich füllt die Fensterhöhe, App wird darin zentriert (keine Hochskalierung) */
+        #app-area.maximized { max-height: none; flex-direction: column; }
+        #app-area.maximized #app-frames { margin: auto; }
+
+        /* App Content area (tabs) */
+        #app-area { display: none; border-bottom: 1px solid #45475a; max-height: 50vh; }
+        #app-tabs { display: flex; background: #313244; border-bottom: 1px solid #45475a; flex-shrink: 0; }
+        .app-tab { padding: 6px 14px; font-size: 12px; cursor: pointer; border-right: 1px solid #45475a; color: #a6adc8; display: flex; align-items: center; gap: 6px; }
+        .app-tab.active { background: #1e1e2e; color: #89b4fa; }
+        .app-tab .close-btn { font-size: 14px; cursor: pointer; }
+        .app-tab .close-btn:hover { color: #f38ba8; }
+        #app-frames { position: relative; background: #fff; overflow: hidden; margin: 0 auto; }
+        /* The viewport profile, not the selected client type, controls the
+           dimensions that a UserApp sees through CSS and window.innerWidth. */
+        #app-frames.viewport-phone, #drawer-app-body.viewport-phone iframe { border-radius: 26px; box-shadow: 0 0 0 7px #101116, 0 8px 24px rgba(0, 0, 0, .55); }
+        #app-frames.viewport-tablet, #drawer-app-body.viewport-tablet iframe { border-radius: 14px; box-shadow: 0 0 0 6px #101116, 0 8px 24px rgba(0, 0, 0, .55); }
+        #app-frames iframe { border: none; position: absolute; top: 0; left: 0; transform-origin: top left; }
+
+        /* Chat area */
+        #chat-area { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+        #chat-messages { flex: 1; overflow-y: auto; padding: 10px 14px; }
+        .chat-msg { margin: 3px 0; font-size: 13px; line-height: 1.5; word-wrap: break-word; }
+        .chat-msg .nick { font-weight: 700; cursor: pointer; }
+        .chat-msg .nick.bot { color: #f9e2af; }
+        .chat-msg .nick.user { color: #89b4fa; }
+        .chat-msg .text { color: #cdd6f4; }
+        .chat-msg.system { color: #a6adc8; font-style: italic; }
+        .chat-msg.private { color: #cba6f7; }
+        .chat-msg.error { color: #f38ba8; }
+        .chat-msg.warn { color: #fab387; }
+
+        /* Chat Input */
+        #chat-input-area { padding: 8px 12px; background: #313244; border-top: 1px solid #45475a; display: flex; gap: 8px; }
+        #chat-input { flex: 1; padding: 8px 12px; background: #1e1e2e; border: 1px solid #45475a; color: #cdd6f4; border-radius: 6px; font-size: 14px; outline: none; }
+        #chat-input:focus { border-color: #89b4fa; }
+        #chat-input-area button { padding: 8px 16px; background: #89b4fa; color: #1e1e2e; border: none; border-radius: 6px; font-size: 14px; cursor: pointer; font-weight: 600; }
+
+        /* Left menu bar (icon rail, like the real chat) */
+        #menubar { width: 56px; background: #11111b; border-right: 1px solid #45475a; display: flex; flex-direction: column; align-items: center; padding: 8px 0; gap: 6px; order: 0; flex-shrink: 0; }
+        .menu-icon { width: 42px; height: 42px; border: none; background: transparent; color: #a6adc8; font-size: 20px; border-radius: 8px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background 0.15s, color 0.15s; }
+        .menu-icon:hover { background: #313244; color: #cdd6f4; }
+        .menu-icon.active { background: #89b4fa; color: #1e1e2e; }
+
+        /* Left drawer: opens on the left, closed by default. Holds Log / Apps / launched GlobalApp */
+        #left-drawer { width: 0; background: #181825; border-right: 1px solid #45475a; display: flex; flex-direction: column; order: 1; overflow: hidden; transition: width 0.15s ease; position: relative; }
+        /* So breit wie der verbleibende Chat+Nicklisten-Bereich (halbe nutzbare Breite) */
+        #left-drawer.open { width: calc((100vw - 56px) / 2); }
+        #drawer-resize { display: none; position: absolute; top: 0; right: 0; width: 5px; height: 100%; cursor: ew-resize; z-index: 5; }
+        #left-drawer.open #drawer-resize { display: block; }
+        .drawer-view { flex: 1; min-height: 0; flex-direction: column; display: none; }
+        .drawer-view.active { display: flex; }
+        .drawer-head { padding: 10px 12px; font-size: 13px; color: #a6adc8; text-transform: uppercase; letter-spacing: 1px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #45475a; flex-shrink: 0; }
+        .drawer-head button { background: none; border: none; color: #a6adc8; cursor: pointer; font-size: 12px; }
+        .drawer-head button:hover { color: #89b4fa; }
+
+        /* GlobalApps grid */
+        #global-apps-grid { flex: 1; overflow-y: auto; padding: 12px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-content: start; }
+        .gapp-card { background: #1e1e2e; border: 1px solid #45475a; border-radius: 10px; overflow: hidden; cursor: pointer; display: flex; flex-direction: column; transition: border-color 0.15s, transform 0.1s; }
+        .gapp-card:hover { border-color: #89b4fa; transform: translateY(-2px); }
+        .gapp-card .gapp-img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; background: #313244; display: block; }
+        .gapp-card .gapp-img-fallback { width: 100%; aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center; font-size: 34px; background: #313244; }
+        .gapp-card .gapp-name { padding: 8px 10px; font-size: 13px; color: #cdd6f4; text-align: center; }
+        #global-apps-empty { grid-column: 1 / -1; color: #6c7086; font-size: 13px; text-align: center; padding: 20px; }
+
+        /* Launched GlobalApp inside drawer */
+        #drawer-app-body { flex: 1; min-height: 0; position: relative; background: #fff; }
+        #drawer-app-body iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: none; display: block; }
+        #drawer-app-body.device-viewport { display: flex; align-items: center; justify-content: center; overflow: hidden; background: #181825; }
+        #drawer-app-body.device-viewport iframe { position: relative; inset: auto; flex: none; transform-origin: center center; }
+
+        #log-messages { flex: 1; overflow-y: auto; padding: 6px 10px; font-family: 'Cascadia Code', 'Fira Code', monospace; font-size: 12px; }
+        .log-entry { margin: 2px 0; padding: 2px 4px; border-radius: 2px; white-space: pre-wrap; word-break: break-all; }
+        .log-entry.debug { color: #6c7086; }
+        .log-entry.info { color: #89b4fa; }
+        .log-entry.warn { color: #fab387; background: rgba(250,179,135,0.08); }
+        .log-entry.error { color: #f38ba8; background: rgba(243,139,168,0.08); }
+        .log-entry.fatal { color: #f38ba8; font-weight: bold; background: rgba(243,139,168,0.15); }
+
+        /* Commands Panel */
+        #commands-panel { padding: 8px; border-top: 1px solid #45475a; max-height: 120px; overflow-y: auto; }
+        #commands-panel h4 { font-size: 11px; color: #a6adc8; margin-bottom: 4px; }
+        .cmd-tag { display: inline-block; padding: 2px 6px; margin: 2px; background: #313244; border-radius: 3px; font-size: 11px; color: #89b4fa; cursor: pointer; }
+        .cmd-tag:hover { background: #45475a; }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #45475a; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #585b70; }
+
+        /* Responsive app frame sizing */
+        .app-frame-container { overflow: hidden; }
+
+        /* Toplist Modal */
+        #toplist-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 9999; justify-content: center; align-items: center; }
+        #toplist-overlay.visible { display: flex; }
+        #toplist-modal { background: #1e1e2e; border: 1px solid #45475a; border-radius: 10px; width: 420px; max-height: 70vh; display: flex; flex-direction: column; box-shadow: 0 8px 32px rgba(0,0,0,0.5); }
+        #toplist-modal-header { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; border-bottom: 1px solid #45475a; background: #313244; border-radius: 10px 10px 0 0; }
+        #toplist-modal-header h3 { font-size: 15px; color: #89b4fa; }
+        #toplist-modal-header .close-btn { background: none; border: none; color: #a6adc8; font-size: 20px; cursor: pointer; line-height: 1; }
+        #toplist-modal-header .close-btn:hover { color: #f38ba8; }
+        #toplist-modal-body { flex: 1; overflow-y: auto; padding: 12px 16px; }
+        .toplist-item { padding: 10px 12px; margin: 4px 0; background: #313244; border-radius: 6px; cursor: pointer; font-size: 14px; color: #cdd6f4; transition: background 0.15s; }
+        .toplist-item:hover { background: #45475a; }
+        .toplist-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+        .toplist-table th { text-align: left; padding: 6px 10px; color: #a6adc8; border-bottom: 1px solid #45475a; font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px; }
+        .toplist-table td { padding: 7px 10px; border-bottom: 1px solid rgba(69,71,90,0.4); }
+        .toplist-table tr.highlight { background: rgba(137,180,250,0.1); }
+        .toplist-table .rank { color: #a6adc8; width: 40px; }
+        .toplist-table .rank-1 { color: #f9e2af; font-weight: 700; }
+        .toplist-table .rank-2 { color: #a6adc8; font-weight: 600; }
+        .toplist-table .rank-3 { color: #fab387; font-weight: 600; }
+        .toplist-table .value { color: #89b4fa; text-align: right; }
+        .toplist-back-btn { background: none; border: none; color: #89b4fa; cursor: pointer; font-size: 13px; padding: 4px 0; margin-bottom: 8px; }
+        .toplist-back-btn:hover { text-decoration: underline; }
+
+        /* App Popup Windows */
+        #popup-container { position: fixed; inset: 0; pointer-events: none; z-index: 1000; }
+        .app-popup { position: absolute; background: #1e1e2e; border: 1px solid #45475a; border-radius: 8px; box-shadow: 0 8px 32px rgba(0,0,0,0.6); display: flex; flex-direction: column; pointer-events: all; min-width: 200px; min-height: 100px; }
+        .app-popup.maximized { left: 0 !important; top: 0 !important; width: 100% !important; height: 100% !important; border-radius: 0 !important; }
+        .app-popup.maximized .app-popup-titlebar { border-radius: 0; }
+        .app-popup.maximized .app-popup-body { border-radius: 0; }
+        .app-popup-titlebar { background: #313244; border-radius: 8px 8px 0 0; padding: 6px 10px; display: flex; align-items: center; gap: 8px; cursor: move; user-select: none; border-bottom: 1px solid #45475a; flex-shrink: 0; }
+        .app-popup-title { flex: 1; font-size: 13px; color: #cdd6f4; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .app-popup-maximize { background: none; border: none; color: #a6adc8; font-size: 14px; cursor: pointer; line-height: 1; padding: 0 4px; }
+        .app-popup-maximize:hover { color: #89b4fa; }
+        .app-popup-close { background: none; border: none; color: #a6adc8; font-size: 18px; cursor: pointer; line-height: 1; padding: 0 4px; }
+        .app-popup-close:hover { color: #f38ba8; }
+        .app-popup-body { flex: 1; background: #1e1e2e; border-radius: 0 0 8px 8px; position: relative; overflow: visible; clip-path: inset(0); }
+        .app-popup-body iframe { position: absolute; top: 0; left: 0; border: none; display: block; transform-origin: top left; }
+        .app-popup.loading .app-popup-body iframe { visibility: hidden; }
+        .app-popup-loading { position: absolute; inset: 0; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; color: #a6adc8; font-size: 13px; background: #1e1e2e; }
+        .app-popup-loading-spinner { width: 26px; height: 26px; border: 3px solid #45475a; border-top-color: #89b4fa; border-radius: 50%; animation: app-popup-spin 0.8s linear infinite; }
+        .app-popup:not(.loading) .app-popup-loading { display: none; }
+        @keyframes app-popup-spin { to { transform: rotate(360deg); } }
+        /* Resize handles */
+        .popup-resize-n  { position: absolute; top: -3px;    left: 8px;    right: 8px;   height: 6px;  cursor: n-resize;  z-index: 11; }
+        .popup-resize-s  { position: absolute; bottom: -3px; left: 8px;    right: 8px;   height: 6px;  cursor: s-resize;  z-index: 11; }
+        .popup-resize-e  { position: absolute; right: -3px;  top: 8px;     bottom: 8px;  width: 6px;   cursor: e-resize;  z-index: 11; }
+        .popup-resize-w  { position: absolute; left: -3px;   top: 8px;     bottom: 8px;  width: 6px;   cursor: w-resize;  z-index: 11; }
+        .popup-resize-ne { position: absolute; top: -3px;    right: -3px;  width: 12px;  height: 12px; cursor: ne-resize; z-index: 12; }
+        .popup-resize-nw { position: absolute; top: -3px;    left: -3px;   width: 12px;  height: 12px; cursor: nw-resize; z-index: 12; }
+        .popup-resize-se { position: absolute; bottom: -3px; right: -3px;  width: 12px;  height: 12px; cursor: se-resize; z-index: 12; }
+        .popup-resize-sw { position: absolute; bottom: -3px; left: -3px;   width: 12px;  height: 12px; cursor: sw-resize; z-index: 12; }
+        .app-tab .popout-btn { font-size: 13px; cursor: pointer; opacity: 0.6; padding: 0 2px; }
+        .app-tab .popout-btn:hover { opacity: 1; color: #89b4fa; }
+    </style>
+</head>
+<body>
+
+<div id="header">
+    <span class="status-dot"></span>
+    <h1>K-UserAppEmulator</h1>
+    <span class="app-info" id="app-info">Verbinde...</span>
+    <span id="rhino-warning" hidden></span>
+    <label id="desktop-app-option" hidden>App <select id="desktop-app-select" title="Aktive Emulator-App"></select></label>
+    <label id="software-rendering-option" title="Die Rendering-Vorgabe wird beim Start der Desktop-Anwendung gesetzt."><input id="software-rendering-checkbox" type="checkbox" disabled> Software-Rendering (Vorgabe)</label>
+    <button id="capability-button" type="button" onclick="openCapabilityReport()">Fähigkeiten prüfen</button>
+    <button type="button" onclick="window.open('/emulator/compatibility.html?instance=' + encodeURIComponent(activeInstanceId), '_blank', 'noopener')" style="padding:5px 9px;background:#45475a;color:#cdd6f4;border:1px solid #585b70;border-radius:4px;cursor:pointer">Kompatibilität &amp; Tests</button>
+</div>
+
+<div id="main">
+    <!-- User Sidebar -->
+    <div id="sidebar">
+        <h3>Online Users</h3>
+        <div id="user-list"></div>
+        <div id="join-panel">
+            <input type="text" id="nick-input" placeholder="Nickname" value="TestUser" />
+            <select id="gender-select">
+                <option value="Male">Männlich</option>
+                <option value="Female">Weiblich</option>
+                <option value="Unknown">Unbekannt</option>
+            </select>
+            <fieldset id="role-controls">
+                <legend>Rollen (unabhängig)</legend>
+                <label class="checkbox-option"><input type="checkbox" id="channel-moderator-checkbox" /> Channelmoderator (MCM)</label>
+                <label class="checkbox-option"><input type="checkbox" id="app-manager-checkbox" checked /> AppManager / AppDeveloper</label>
+            </fieldset>
+            <label class="checkbox-option"><input type="checkbox" id="age-verified-checkbox" /> Altersverifiziert (18+)</label>
+            <select id="client-type-select" title="Simulierter Knuddels-Client" aria-label="Simulierter Knuddels-Client">
+                <option value="Browser">Desktop / Web</option>
+                <option value="Applet">PC-App</option>
+                <option value="Android">Android</option>
+                <option value="IOS">iOS</option>
+            </select>
+            <p id="platform-warning" role="alert" hidden style="color:#fab387;font-size:12px;line-height:1.5;margin:6px 0"></p>
+            <fieldset id="responsive-viewport-controls" hidden>
+                <legend>Responsive-Viewport</legend>
+                <p id="responsive-viewport-help">Steuert CSS-Breite und -Höhe unabhängig vom Client-Typ.</p>
+                <select id="viewport-profile-select" title="Viewport für responsive CSS-Tests" aria-label="Responsive-Viewport">
+                    <option value="desktop">Desktop (freie Größe)</option>
+                    <option value="phone-portrait">Schmal – Hochformat (390 × 844)</option>
+                    <option value="phone-landscape">Schmal – Querformat (844 × 390)</option>
+                    <option value="tablet">Tablet (768 × 1024)</option>
+                    <option value="split-screen">Split-Screen (600 × 900)</option>
+                    <option value="custom">Eigene Größe…</option>
+                </select>
+                <div id="custom-viewport-controls" hidden>
+                    <input id="viewport-width-input" type="number" min="200" max="4096" step="1" value="390" inputmode="numeric" aria-label="Viewport-Breite in Pixel" title="Breite in Pixel" />
+                    <span>×</span>
+                    <input id="viewport-height-input" type="number" min="200" max="4096" step="1" value="844" inputmode="numeric" aria-label="Viewport-Höhe in Pixel" title="Höhe in Pixel" />
+                </div>
+            </fieldset>
+            <select id="capability-profile-select" title="Browser- und Fallback-Profil">
+                <option value="desktop">Knuddels Desktop (Chromium)</option>
+                <option value="android">Knuddels Android (WebView-APIs)</option>
+                <option value="webgl1-only">Eingeschränkt: nur WebGL 1</option>
+                <option value="no-webgl">Eingeschränkt: kein WebGL</option>
+                <option value="no-wasm">Eingeschränkt: kein WebAssembly</option>
+            </select>
+            <button id="join-btn" onclick="toggleJoin()">Channel betreten</button>
+        </div>
+    </div>
+
+    <!-- Center: Chat + App -->
+    <div id="center">
+        <!-- Headerbar -->
+        <div id="headerbar-area"></div>
+
+        <!-- App Content -->
+        <div id="app-area">
+            <div id="app-tabs"></div>
+            <div id="app-frames"></div>
+        </div>
+
+        <!-- Resize bar (docked below headerbar/overlay area) -->
+        <div id="app-resize-bar">
+            <span class="resize-toggle" id="app-resize-toggle" title="Vergrößern" onclick="toggleAppRegionSize()">&#x2922;</span>
+        </div>
+
+        <!-- Chat -->
+        <div id="chat-area">
+            <div id="chat-messages"></div>
+            <div id="chat-input-area">
+                <input type="text" id="chat-input" placeholder="Nachricht oder /befehl eingeben..." />
+                <button onclick="sendChat()">Senden</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Left menu bar (icon rail) -->
+    <div id="menubar">
+        <button class="menu-icon" data-view="log" title="App Log" onclick="toggleDrawerView('log')">📜</button>
+        <button class="menu-icon" data-view="apps" title="Apps und Spiele" onclick="toggleDrawerView('apps')">🎮</button>
+    </div>
+
+    <!-- Left drawer (opens on the left, closed by default) -->
+    <div id="left-drawer">
+        <!-- Log view -->
+        <div class="drawer-view" id="drawer-log">
+            <div class="drawer-head">
+                App Log
+                <span>
+                    <button onclick="clearLog()">Leeren</button>
+                    <button onclick="closeDrawer()" title="Schließen">✕</button>
+                </span>
+            </div>
+            <div id="log-messages"></div>
+            <div id="commands-panel">
+                <h4>Registrierte Befehle:</h4>
+                <div id="commands-list"></div>
+            </div>
+        </div>
+
+        <!-- Apps und Spiele view -->
+        <div class="drawer-view" id="drawer-apps">
+            <div class="drawer-head">
+                Apps und Spiele
+                <button onclick="closeDrawer()" title="Schließen">✕</button>
+            </div>
+            <div id="global-apps-grid"></div>
+        </div>
+
+        <!-- Launched GlobalApp view -->
+        <div class="drawer-view" id="drawer-app">
+            <div class="drawer-head">
+                <span id="drawer-app-title">App</span>
+                <span>
+                    <button onclick="backToAppsGrid()" title="Zur Übersicht">◀ Apps</button>
+                    <button onclick="closeDrawerApp()" title="App schließen">✕</button>
+                </span>
+            </div>
+            <div id="drawer-app-body"></div>
+        </div>
+
+        <div id="drawer-resize"></div>
+    </div>
+</div>
+
+<script>
+// --- State ---
+let ws = null;
+const activeInstanceId = new URLSearchParams(location.search).get('instance') || 'root';
+let currentCacheInvalidationId = 'emulator_' + activeInstanceId + '_1';
+let purchaseDialog = null;
+let joined = false;
+let currentNick = '';
+let currentClientType = 'Browser';
+let currentCapabilityProfile = 'desktop';
+let currentViewportProfile = 'desktop';
+let currentCustomViewport = { width: 390, height: 844 };
+// The server correctly removes a user when its WebSocket goes away. Keep the
+// requested channel membership for the lifetime of this browser tab so a UI
+// reload (for example caused by the desktop file watcher) can join again.
+let channelJoin = null;
+let softwareRenderingInfo = { softwareRendering: false, source: 'gpu-default' };
+let appSessions = {}; // sessionId -> { htmlPath, pageData, viewMode, width, height, iframe, ready, eventQueue }
+let activeSessionId = null;
+
+// These are presentation sizes only. They intentionally do not map to
+// Android or iOS, so responsive layouts are tested by available width.
+const RESPONSIVE_VIEWPORTS = {
+    'phone-portrait': { width: 390, height: 844, cssClass: 'viewport-phone' },
+    'phone-landscape': { width: 844, height: 390, cssClass: 'viewport-phone' },
+    tablet: { width: 768, height: 1024, cssClass: 'viewport-tablet' },
+    'split-screen': { width: 600, height: 900, cssClass: 'viewport-phone' }
+};
+
+const CHANNEL_JOIN_STORAGE_KEY = 'emulator-channel-join:' + activeInstanceId;
+
+function isWebSocketOpen() {
+    return ws && ws.readyState === WebSocket.OPEN;
+}
+
+function setJoinControls(joinedState) {
+    if (!joinedState) document.getElementById('platform-warning').hidden = true;
+    document.getElementById('join-btn').textContent = joinedState ? 'Channel verlassen' : 'Channel betreten';
+    document.getElementById('join-btn').className = joinedState ? 'leave' : '';
+    document.getElementById('nick-input').disabled = joinedState;
+    document.getElementById('gender-select').disabled = joinedState;
+    document.getElementById('role-controls').disabled = joinedState;
+    document.getElementById('age-verified-checkbox').disabled = joinedState;
+    document.getElementById('client-type-select').disabled = joinedState;
+    document.getElementById('capability-profile-select').disabled = joinedState;
+}
+
+function rememberChannelJoin(joinData) {
+    channelJoin = joinData;
+    try { sessionStorage.setItem(CHANNEL_JOIN_STORAGE_KEY, JSON.stringify(joinData)); } catch (_) {}
+}
+
+function forgetChannelJoin() {
+    channelJoin = null;
+    try { sessionStorage.removeItem(CHANNEL_JOIN_STORAGE_KEY); } catch (_) {}
+}
+
+function restoreChannelJoin() {
+    try {
+        const saved = JSON.parse(sessionStorage.getItem(CHANNEL_JOIN_STORAGE_KEY) || 'null');
+        if (!saved || typeof saved.nick !== 'string' || !saved.nick.trim()) return;
+        channelJoin = {
+            nick: saved.nick.trim(),
+            gender: saved.gender || 'Male',
+            age: Number(saved.age) || 25,
+            roles: saved.roles || {},
+            isAgeVerified: saved.isAgeVerified === true,
+            clientType: saved.clientType || 'Browser'
+        };
+        currentNick = channelJoin.nick;
+        currentClientType = channelJoin.clientType;
+        document.getElementById('nick-input').value = channelJoin.nick;
+        document.getElementById('gender-select').value = channelJoin.gender;
+        document.getElementById('channel-moderator-checkbox').checked = channelJoin.roles.isChannelModerator === true;
+        document.getElementById('app-manager-checkbox').checked = channelJoin.roles.isAppManager === true;
+        document.getElementById('age-verified-checkbox').checked = channelJoin.isAgeVerified;
+        document.getElementById('client-type-select').value = channelJoin.clientType;
+        joined = true;
+        setJoinControls(true);
+    } catch (_) {
+        forgetChannelJoin();
+    }
+}
+
+function sendChannelJoin() {
+    if (channelJoin && isWebSocketOpen()) ws.send(JSON.stringify(Object.assign({ type: 'join' }, channelJoin)));
+}
+
+function normalizeViewportDimension(value, fallback) {
+    const parsed = Number(value);
+    return Number.isFinite(parsed) ? Math.min(4096, Math.max(200, Math.round(parsed))) : fallback;
+}
+
+function readCustomViewport() {
+    return {
+        width: normalizeViewportDimension(document.getElementById('viewport-width-input').value, 390),
+        height: normalizeViewportDimension(document.getElementById('viewport-height-input').value, 844)
+    };
+}
+
+function cloneViewport(viewport) {
+    return { width: viewport.width, height: viewport.height };
+}
+
+function getViewportForSelection(profile, customViewport, fallbackWidth, fallbackHeight) {
+    const preset = RESPONSIVE_VIEWPORTS[profile];
+    if (preset) return preset;
+    if (profile === 'custom') {
+        const custom = customViewport || currentCustomViewport;
+        return { width: custom.width, height: custom.height, cssClass: 'viewport-phone' };
+    }
+    return { width: fallbackWidth || 800, height: fallbackHeight || 600, cssClass: '' };
+}
+
+function getSessionViewport(session, fallbackWidth, fallbackHeight) {
+    if (session && session.responsive === false && session.viewMode !== 'Headerbar') {
+        return { width: session.width || 800, height: session.height || 600, cssClass: 'viewport-fixed' };
+    }
+    const profile = session && session.viewportProfile ? session.viewportProfile : currentViewportProfile;
+    const custom = session && session.customViewport ? session.customViewport : currentCustomViewport;
+    return getViewportForSelection(profile, custom, fallbackWidth, fallbackHeight);
+}
+
+function setViewportClass(element, session) {
+    if (!element) return;
+    element.classList.remove('device-viewport', 'viewport-phone', 'viewport-tablet');
+    const viewport = getSessionViewport(session, 0, 0);
+    if (session && session.viewportProfile !== 'desktop') element.classList.add('device-viewport', viewport.cssClass);
+}
+
+function updateCustomViewportControls() {
+    const isCustom = document.getElementById('viewport-profile-select').value === 'custom';
+    document.getElementById('custom-viewport-controls').hidden = !isCustom;
+}
+
+function hasMobileClientType() {
+    return document.getElementById('client-type-select').value === 'Android' || document.getElementById('client-type-select').value === 'IOS';
+}
+
+function updateViewportAvailability() {
+    const available = hasMobileClientType();
+    document.getElementById('responsive-viewport-controls').hidden = !available;
+    updateCustomViewportControls();
+    return available;
+}
+
+function syncViewportFromControls() {
+    const mobileClient = updateViewportAvailability();
+    currentViewportProfile = mobileClient ? document.getElementById('viewport-profile-select').value : 'desktop';
+    currentCustomViewport = readCustomViewport();
+}
+
+function applyResponsiveViewport() {
+    syncViewportFromControls();
+    Object.keys(appSessions).forEach(function(id) {
+        const session = appSessions[id];
+        session.viewportProfile = currentViewportProfile;
+        session.customViewport = cloneViewport(currentCustomViewport);
+        if (session.viewMode === 'Global') applyGlobalFrameSize(session);
+        else if (session.viewMode === 'Popup' && session.popupEl) applyPopupFrameSize(session);
+        else if (session.viewMode === 'Headerbar') applyHeaderbarViewport(session);
+        else applyAppFrameSize(session);
+    });
+}
+
+// --- WebSocket ---
+function connect() {
+    const protocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
+    ws = new WebSocket(`${protocol}//${location.host}/?instance=${encodeURIComponent(activeInstanceId)}`);
+
+    ws.onopen = function() {
+        document.getElementById('app-info').textContent = 'Verbunden';
+        ws.send(JSON.stringify({ type: 'getStatus' }));
+        // A reconnect always receives a fresh server-side user session.
+        sendChannelJoin();
+    };
+
+    ws.onmessage = function(event) {
+        const msg = JSON.parse(event.data);
+        handleMessage(msg);
+    };
+
+    ws.onclose = function() {
+        document.getElementById('app-info').textContent = joined
+            ? 'Verbindung getrennt. Verbinde erneut und trete wieder bei...'
+            : 'Verbindung getrennt. Verbinde erneut...';
+        setTimeout(connect, 2000);
+    };
+
+    ws.onerror = function() {};
+}
+
+function handleMessage(msg) {
+    switch (msg.type) {
+        case 'status':
+            currentCacheInvalidationId = msg.cacheId || currentCacheInvalidationId;
+            document.getElementById('app-info').textContent = `${msg.appName} v${msg.appVersion}`;
+            updateUserList(msg.usersWithIcons || msg.users);
+            updateCommands(msg.commands);
+            showRhinoWarnings(msg.rhinoWarnings || []);
+            break;
+
+        case 'publicMessage':
+            addChatMessage(msg.nick, msg.message, msg.isBot ? 'bot' : 'user');
+            break;
+
+        case 'privateMessage':
+            addChatMessage(msg.from, msg.message, 'private', '(privat)');
+            break;
+
+        case 'postMessage':
+            addChatMessage(msg.from, `[${msg.topic}] ${msg.text}`, 'private', '(Post)');
+            break;
+
+        case 'userJoined':
+            updateUserList(msg.usersWithIcons || msg.users);
+            break;
+
+        case 'userLeft':
+            updateUserList(msg.usersWithIcons || msg.users);
+            break;
+
+        case 'nicklistIconUpdate':
+            updateUserList(msg.users);
+            break;
+
+        case 'appContent':
+            currentCacheInvalidationId = msg.cacheId || currentCacheInvalidationId;
+            showAppContent(msg.sessionId, msg.htmlPath, msg.pageData, msg.viewMode, msg.width, msg.height);
+            configureAppSession(msg);
+            break;
+
+        case 'appContentReplace':
+            currentCacheInvalidationId = msg.cacheId || currentCacheInvalidationId;
+            replaceAppContent(msg.sessionId, msg.htmlPath, msg.pageData, msg.viewMode, msg.width, msg.height);
+            configureAppSession(msg);
+            break;
+
+        case 'testUserDeleted':
+            if (msg.nick === currentNick) {
+                joined = false; forgetChannelJoin(); setJoinControls(false);
+                addChatMessage('System', 'Der Testnutzer wurde gelöscht. Ein erneuter Beitritt erstellt eine neue Nutzer-ID.', 'system');
+            }
+            break;
+
+        case 'appContentRemove':
+            removeAppContent(msg.sessionId);
+            break;
+
+        case 'appContentSettings':
+            configureAppSession(msg);
+            break;
+
+        case 'compatibilityWarning':
+            document.getElementById('platform-warning').textContent = msg.message;
+            document.getElementById('platform-warning').hidden = false;
+            addChatMessage('System', msg.message, 'system');
+            break;
+
+        case 'joinRejected':
+            joined = false; forgetChannelJoin(); setJoinControls(false);
+            addChatMessage('System', msg.message, 'system');
+            break;
+        case 'cacheInvalidated':
+            currentCacheInvalidationId = msg.cacheId;
+            break;
+        case 'appRestarted':
+            currentCacheInvalidationId = msg.cacheId;
+            updateCommands(msg.commands); refreshGlobalApps();
+            addLogEntry('info', 'Die lokale App wurde neu gestartet.');
+            break;
+        case 'testPurchase':
+            showTestPurchase(msg.purchase);
+            break;
+        case 'testPurchaseResult':
+            if (msg.result.error && purchaseDialog) purchaseDialog.querySelector('[role="status"]').textContent = msg.result.error;
+            else {
+                if (purchaseDialog) { purchaseDialog.close(); purchaseDialog.remove(); purchaseDialog = null; }
+                addLogEntry('info', msg.result.purchased ? 'Testkauf abgeschlossen. Es wurde kein echtes Geld verwendet.' : 'Testkauf abgebrochen.');
+            }
+            break;
+
+        case 'sessionEvent':
+            forwardEventToApp(msg.sessionId, msg.eventType, msg.eventData);
+            break;
+
+        case 'log':
+            addLogEntry(msg.level, msg.message);
+            break;
+
+        case 'commands':
+            updateCommands(msg.commands);
+            break;
+
+        case 'toplistOverview':
+            showToplistOverview(msg.toplists);
+            break;
+
+        case 'toplistDetail':
+            showToplistDetail(msg.displayName, msg.ascending, msg.entries);
+            break;
+
+        case 'toplistError':
+            addChatMessage('System', msg.message, 'error');
+            break;
+
+        case 'globalApps':
+            renderGlobalAppsGrid(msg.apps || []);
+            break;
+    }
+}
+
+function showRhinoWarnings(warnings) {
+    const indicator = document.getElementById('rhino-warning');
+    indicator.hidden = warnings.length === 0;
+    if (!warnings.length) return;
+    indicator.textContent = `Rhino: ${warnings.length} Warnung${warnings.length === 1 ? '' : 'en'}`;
+    indicator.title = warnings.map(function(item) { return `${item.file}:${item.line} – ${item.hint}`; }).join('\n');
+    warnings.forEach(function(item) {
+        addLogEntry('warn', `[Rhino 1.9.1] ${item.file}:${item.line} – ${item.hint}`);
+    });
+}
+
+function configureAppSession(message) {
+    const session = appSessions[message.sessionId];
+    if (!session) return;
+    session.responsive = message.responsive === true;
+    session.width = message.width; session.height = message.height;
+    if (session.viewMode === 'Popup' && session.popupEl) applyPopupFrameSize(session);
+    else if (session.viewMode === 'Global') applyGlobalFrameSize(session);
+    else if (session.viewMode === 'Headerbar') applyHeaderbarViewport(session);
+    else applyAppFrameSize(session);
+    if (message.loading && !session.ready && session.iframe) {
+        const config = message.loading;
+        const existing = session.popupEl && session.popupEl.querySelector('.app-popup-loading');
+        const loader = existing || document.createElement('div');
+        if (!existing) {
+            loader.style.cssText = 'position:fixed;z-index:10000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;pointer-events:none';
+            const rect = session.iframe.getBoundingClientRect();
+            Object.assign(loader.style, { left: rect.left + 'px', top: rect.top + 'px', width: rect.width + 'px', height: rect.height + 'px' });
+            document.body.appendChild(loader);
+        }
+        loader.replaceChildren();
+        loader.hidden = !config.enabled;
+        loader.style.display = config.enabled ? 'flex' : 'none';
+        if (!config.enabled && session.popupEl) session.popupEl.classList.remove('loading');
+        loader.style.backgroundColor = config.background; loader.style.color = config.foreground;
+        const safeImage = value => /^(?:https?:\/\/|\/app(?:-instances)?\/)/i.test(value);
+        if (safeImage(config.backgroundImage)) loader.style.backgroundImage = 'url(' + JSON.stringify(config.backgroundImage) + ')';
+        if (safeImage(config.indicatorImage)) { const image = document.createElement('img'); image.src = config.indicatorImage; image.alt = ''; image.style.maxWidth = '64px'; loader.appendChild(image); }
+        else { const spinner = document.createElement('div'); spinner.className = 'app-popup-loading-spinner'; loader.appendChild(spinner); }
+        const label = document.createElement('span'); label.textContent = config.text; loader.appendChild(label);
+        session.iframe.addEventListener('load', () => loader.remove(), { once: true });
+        session.loadingEl = loader;
+    }
+}
+
+function showTestPurchase(purchase) {
+    if (purchaseDialog) { purchaseDialog.close(); purchaseDialog.remove(); }
+    const dialog = document.createElement('dialog'); purchaseDialog = dialog;
+    dialog.style.cssText = 'margin:auto;padding:24px;border:1px solid #585b70;border-radius:12px;background:#1e1e2e;color:#cdd6f4;max-width:480px';
+    const title = document.createElement('h2'); title.textContent = 'Lokaler Testkauf';
+    const description = document.createElement('p'); description.textContent = 'Es findet keine echte Zahlung statt. Der Abschluss schreibt nur Testguthaben gut.'; description.style.margin = '16px 0';
+    const message = document.createElement('p'); message.textContent = purchase.customMessage || '';
+    const select = document.createElement('select'); select.setAttribute('aria-label', 'Testprodukt'); select.style.cssText = 'display:block;width:100%;padding:10px;margin:16px 0';
+    purchase.products.forEach(product => {
+        const option = document.createElement('option'); option.value = product.productId;
+        option.textContent = (product.newKnuddelPayout === undefined ? product.origKnuddelPayout : product.newKnuddelPayout) + ' Testknuddel · simulierter Preis ' +
+            ((product.newPriceCents === undefined ? product.origPriceCents : product.newPriceCents) / 100).toFixed(2) + ' €';
+        option.selected = product.productId === purchase.productId; select.appendChild(option);
+    });
+    select.disabled = purchase.immutableProduct;
+    const result = document.createElement('p'); result.setAttribute('role', 'status'); result.style.color = '#fab387';
+    const complete = document.createElement('button'); complete.textContent = 'Testkauf abschließen'; complete.style.padding = '10px';
+    const cancel = document.createElement('button'); cancel.textContent = 'Abbrechen'; cancel.style.cssText = 'padding:10px;margin-left:10px';
+    complete.onclick = () => ws.send(JSON.stringify({ type: 'completeTestPurchase', id: purchase.id, accept: true, productId: select.value }));
+    cancel.onclick = () => ws.send(JSON.stringify({ type: 'completeTestPurchase', id: purchase.id, accept: false }));
+    dialog.addEventListener('cancel', event => { event.preventDefault(); cancel.click(); });
+    dialog.append(title, description, message, select, result, complete, cancel); document.body.appendChild(dialog); dialog.showModal();
+}
+
+const persistedControlIds = ['nick-input', 'gender-select', 'channel-moderator-checkbox', 'app-manager-checkbox', 'age-verified-checkbox', 'client-type-select', 'viewport-profile-select', 'viewport-width-input', 'viewport-height-input', 'capability-profile-select'];
+
+function restoreUiPreferences() {
+    try {
+        const stored = JSON.parse(localStorage.getItem('emulator-ui-preferences') || '{}');
+        persistedControlIds.forEach(function(id) {
+            const element = document.getElementById(id);
+            if (!element || stored[id] === undefined) return;
+            if (element.type === 'checkbox') element.checked = !!stored[id]; else element.value = stored[id];
+        });
+        currentCapabilityProfile = document.getElementById('capability-profile-select').value;
+        syncViewportFromControls();
+    } catch (_) { /* Einstellungen sind optional. */ }
+}
+
+function persistUiPreferences() {
+    const values = {};
+    persistedControlIds.forEach(function(id) {
+        const element = document.getElementById(id);
+        values[id] = element.type === 'checkbox' ? element.checked : element.value;
+    });
+    try { localStorage.setItem('emulator-ui-preferences', JSON.stringify(values)); } catch (_) {}
+}
+
+async function setupDesktopShell() {
+    if (!window.desktopEmulator) return;
+    const option = document.getElementById('desktop-app-option');
+    const select = document.getElementById('desktop-app-select');
+    option.hidden = false;
+    const apps = await window.desktopEmulator.apps();
+    const active = await window.desktopEmulator.activeApp();
+    apps.forEach(function(entry) {
+        const item = document.createElement('option'); item.value = entry.alias; item.textContent = entry.name + ' (Port ' + entry.port + ')';
+        item.selected = active && active.alias === entry.alias; select.appendChild(item);
+    });
+    select.addEventListener('change', async function() {
+        select.disabled = true;
+        try { await window.desktopEmulator.switchApp(select.value); } catch (error) { addLogEntry('error', error.message); select.disabled = false; }
+    });
+    const renderingCheckbox = document.getElementById('software-rendering-checkbox');
+    renderingCheckbox.disabled = true;
+    document.getElementById('software-rendering-option').title = 'Im Desktop-Fenster wird Software-Rendering über das Emulator-Menü umgeschaltet.';
+    window.desktopEmulator.onServerError(function(message) { addLogEntry('error', message); });
+}
+
+function applySoftwareRenderingInfo(info) {
+    softwareRenderingInfo = info;
+    const checkbox = document.getElementById('software-rendering-checkbox');
+    checkbox.checked = !!info.softwareRendering;
+    checkbox.disabled = true;
+    document.getElementById('software-rendering-option').title = info.softwareRendering
+        ? 'Startvorgabe: SwiftShader. Der Fähigkeitenbericht prüft den tatsächlichen Renderer.'
+        : 'Startvorgabe: Hardwarebeschleunigung. Umschalten erfolgt im Desktop-Menü mit Neustart; der Fähigkeitenbericht prüft den tatsächlichen Renderer.';
+}
+
+async function loadRuntimeInfo() {
+    try {
+        const response = await fetch('/emulator/runtime-info');
+        if (response.ok) applySoftwareRenderingInfo(await response.json());
+    } catch (_) { /* Die eigentliche Emulator-Funktion bleibt davon unabhängig. */ }
+}
+
+document.getElementById('software-rendering-checkbox').addEventListener('change', async function() {
+    const checkbox = this;
+    const previous = softwareRenderingInfo.softwareRendering;
+    try {
+        const response = await fetch('/emulator/browser-rendering', {
+            method: 'POST', headers: { 'content-type': 'application/json' },
+            body: JSON.stringify({ softwareRendering: checkbox.checked })
+        });
+        const info = await response.json();
+        if (!response.ok) throw new Error(info.error || 'Browsermodus konnte nicht geändert werden.');
+        applySoftwareRenderingInfo(info);
+        if (info.restarted) document.getElementById('app-info').textContent = 'Browser wird mit neuem Rendering-Modus geöffnet...';
+    } catch (error) {
+        checkbox.checked = previous;
+        addLogEntry('warn', error.message);
+    }
+});
+
+// --- Chat ---
+function addChatMessage(nick, message, type, prefix) {
+    const div = document.createElement('div');
+    div.className = 'chat-msg' + (type === 'private' ? ' private' : '');
+
+    if (type === 'system') {
+        div.className = 'chat-msg system';
+        div.textContent = message;
+    } else {
+        const nickSpan = document.createElement('span');
+        nickSpan.className = 'nick ' + (type === 'bot' ? 'bot' : 'user');
+        nickSpan.textContent = nick + (prefix ? ' ' + prefix : '') + ': ';
+        div.appendChild(nickSpan);
+
+        const textSpan = document.createElement('span');
+        textSpan.className = 'text';
+        renderEmulatorKCode(textSpan, message, handleKCodeLink, function(warning) { addLogEntry('warn', warning); }, currentClientType);
+        div.appendChild(textSpan);
+    }
+
+    const chatMsgs = document.getElementById('chat-messages');
+    chatMsgs.appendChild(div);
+    chatMsgs.scrollTop = chatMsgs.scrollHeight;
+}
+
+function handleKCodeLink(action) {
+    if (action.startsWith('/')) {
+        // It's a chat command
+        const parts = action.substring(1).split(' ');
+        const cmd = parts[0];
+        const params = parts.slice(1).join(' ');
+        if (joined) {
+            ws.send(JSON.stringify({ type: 'chatCommand', command: cmd, params: params }));
+            addLogEntry('info', `Ausgeführt: ${action}`);
+        }
+    }
+}
+
+function sendChat() {
+    const input = document.getElementById('chat-input');
+    const text = input.value.trim();
+    if (!text || !joined) return;
+
+    if (text.startsWith('/')) {
+        // Chat command
+        const parts = text.substring(1).split(' ');
+        const command = parts[0];
+        const params = parts.slice(1).join(' ');
+        ws.send(JSON.stringify({ type: 'chatCommand', command: command, params: params }));
+        addChatMessage(currentNick, text, 'user');
+    } else {
+        // Public message
+        ws.send(JSON.stringify({ type: 'publicMessage', message: text }));
+    }
+
+    input.value = '';
+}
+
+document.getElementById('chat-input').addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') sendChat();
+});
+
+// --- User Management ---
+function toggleJoin() {
+    if (joined) {
+        // Clear this before sending so an intentional leave cannot be undone
+        // by a simultaneously closing WebSocket.
+        forgetChannelJoin();
+        if (isWebSocketOpen()) ws.send(JSON.stringify({ type: 'leave' }));
+        joined = false;
+        currentNick = '';
+        setJoinControls(false);
+        // Close all app content
+        Object.keys(appSessions).forEach(id => removeAppContent(id));
+    } else {
+        const nick = document.getElementById('nick-input').value.trim();
+        const gender = document.getElementById('gender-select').value;
+        const roles = {
+            isChannelModerator: document.getElementById('channel-moderator-checkbox').checked,
+            isAppManager: document.getElementById('app-manager-checkbox').checked
+        };
+        const isAgeVerified = document.getElementById('age-verified-checkbox').checked;
+        const clientType = document.getElementById('client-type-select').value;
+        const capabilityProfile = document.getElementById('capability-profile-select').value;
+        if (!nick) return;
+        currentNick = nick;
+        currentClientType = clientType;
+        currentCapabilityProfile = capabilityProfile;
+        rememberChannelJoin({ nick: nick, gender: gender, age: 25, roles: roles, isAgeVerified: isAgeVerified, clientType: clientType });
+        joined = true;
+        setJoinControls(true);
+        sendChannelJoin();
+    }
+}
+
+function updateUserList(users) {
+    const list = document.getElementById('user-list');
+    list.innerHTML = '';
+
+    // Always show bot
+    const botDiv = document.createElement('div');
+    botDiv.className = 'user-item bot';
+    botDiv.innerHTML = '<span class="dot" style="background:#f9e2af"></span><span class="nick">AppBot</span>';
+    list.appendChild(botDiv);
+
+    if (users) {
+        users.forEach(item => {
+            const div = document.createElement('div');
+            div.className = 'user-item';
+
+            // Support both old format (string) and new format (object with icons)
+            const nick = typeof item === 'string' ? item : item.nick;
+            const icons = typeof item === 'object' && item.icons ? item.icons : [];
+            const clientType = typeof item === 'object' ? item.clientType : null;
+            const clientLabel = clientType === 'Android' ? 'Android' : clientType === 'IOS' ? 'iOS' : clientType === 'Applet' ? 'PC-App' : clientType ? 'Web' : '';
+
+            let html = `<span class="dot"></span><span class="nick">${nick}</span>`;
+
+            if (clientLabel) {
+                html += `<span class="client-type">${clientLabel}</span>`;
+            }
+
+            if (icons.length > 0) {
+                html += '<span class="nicklist-icons">';
+                icons.forEach(ic => {
+                    const w = ic.imageWidth || 16;
+                    html += `<img src="${ic.imagePath}" width="${w}" height="${w}" title="${ic.imagePath}" />`;
+                });
+                html += '</span>';
+            }
+
+            div.innerHTML = html;
+            list.appendChild(div);
+        });
+    }
+}
+
+// --- Linke Schublade: Log / Apps und Spiele / gestartete GlobalApp ---
+let drawerView = null; // 'log' | 'apps' | 'app' | null
+
+function showDrawerView(view) {
+    drawerView = view;
+    ['log', 'apps', 'app'].forEach(function(v) {
+        const el = document.getElementById('drawer-' + v);
+        if (el) el.classList.toggle('active', v === view);
+    });
+    // Menü-Icon aktiv markieren (die gestartete App gehört zur "apps"-Rubrik)
+    const iconView = (view === 'app') ? 'apps' : view;
+    document.querySelectorAll('#menubar .menu-icon').forEach(function(btn) {
+        btn.classList.toggle('active', btn.getAttribute('data-view') === iconView);
+    });
+}
+
+function openDrawer(view) {
+    document.getElementById('left-drawer').classList.add('open');
+    showDrawerView(view);
+}
+
+function closeDrawer() {
+    const drawer = document.getElementById('left-drawer');
+    drawer.classList.remove('open');
+    drawer.style.width = ''; // evtl. per Resize gesetzte Inline-Breite entfernen
+    document.querySelectorAll('#menubar .menu-icon').forEach(function(btn) { btn.classList.remove('active'); });
+    drawerView = null;
+}
+
+// Menü-Icon-Klick: Ansicht öffnen bzw. schließen, wenn schon aktiv.
+function toggleDrawerView(view) {
+    const isOpen = document.getElementById('left-drawer').classList.contains('open');
+    const activeIcon = (drawerView === 'app') ? 'apps' : drawerView;
+    if (isOpen && activeIcon === view) {
+        closeDrawer();
+        return;
+    }
+    openDrawer(view);
+    if (view === 'apps' && drawerView !== 'app') {
+        refreshGlobalApps();
+    }
+}
+
+function refreshGlobalApps() {
+    if (ws && ws.readyState === WebSocket.OPEN) {
+        ws.send(JSON.stringify({ type: 'getGlobalApps' }));
+    }
+}
+
+function renderGlobalAppsGrid(apps) {
+    const grid = document.getElementById('global-apps-grid');
+    if (!grid) return;
+    grid.innerHTML = '';
+    if (!apps || apps.length === 0) {
+        grid.innerHTML = '<div id="global-apps-empty">Keine GlobalApps registriert.</div>';
+        return;
+    }
+    apps.forEach(function(app) {
+        const card = document.createElement('div');
+        card.className = 'gapp-card';
+        card.onclick = function() { requestOpenGlobalApp(app.id); };
+        const imgUrl = app.image ? ('/app/' + app.image.replace(/^\/+/, '')) : '';
+        let media;
+        if (imgUrl) {
+            media = '<img class="gapp-img" src="' + imgUrl + '" alt="" ' +
+                    'onerror="this.outerHTML=\'<div class=&quot;gapp-img-fallback&quot;>🎮</div>\'" />';
+        } else {
+            media = '<div class="gapp-img-fallback">🎮</div>';
+        }
+        card.innerHTML = media + '<div class="gapp-name">' + (app.name || app.id) + '</div>';
+        grid.appendChild(card);
+    });
+}
+
+function requestOpenGlobalApp(appId) {
+    if (!joined) {
+        addChatMessage('System', 'Bitte zuerst den Channel betreten, um eine GlobalApp zu öffnen.', 'warn');
+        return;
+    }
+    ws.send(JSON.stringify({ type: 'openGlobalApp', appId: appId }));
+}
+
+// GlobalApp-Inhalt in der Schublade rendern (Lobby oder Spielfenster).
+function showGlobalAppInDrawer(sessionId, htmlPath, pageData) {
+    // Vorherige GlobalApp-Session(s) ablösen – es gibt immer nur eine im Emulator.
+    Object.keys(appSessions).forEach(function(id) {
+        if (appSessions[id].viewMode === 'Global' && id !== sessionId) {
+            if (appSessions[id].iframe) appSessions[id].iframe.remove();
+            delete appSessions[id];
+        }
+    });
+
+    const session = {
+        htmlPath: htmlPath,
+        pageData: pageData,
+        viewMode: 'Global',
+        clientType: currentClientType,
+        viewportProfile: currentViewportProfile,
+        customViewport: cloneViewport(currentCustomViewport),
+        iframe: null,
+        ready: false,
+        eventQueue: []
+    };
+    appSessions[sessionId] = session;
+
+    const body = document.getElementById('drawer-app-body');
+    body.innerHTML = '';
+    const iframe = document.createElement('iframe');
+    iframe.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-forms allow-orientation-lock allow-pointer-lock');
+    body.appendChild(iframe);
+    session.iframe = iframe;
+
+    const titleEl = document.getElementById('drawer-app-title');
+    if (titleEl) titleEl.textContent = (pageData && pageData.displayName) || htmlPath || 'App';
+
+    openDrawer('app');
+    applyGlobalFrameSize(session);
+
+    loadAndInjectClientAPI(iframe, sessionId, htmlPath, pageData, function() {
+        session.ready = true;
+        (session.eventQueue || []).forEach(function(evt) { _doForwardEvent(session, evt.eventType, evt.eventData); });
+        session.eventQueue = [];
+    });
+}
+
+function backToAppsGrid() {
+    showDrawerView('apps');
+    refreshGlobalApps();
+}
+
+// App im Schubladen-Fenster schließen (meldet dem Server das Session-Ende).
+function closeDrawerApp() {
+    const gid = Object.keys(appSessions).find(function(id) { return appSessions[id].viewMode === 'Global'; });
+    if (gid) {
+        ws.send(JSON.stringify({ type: 'appContentClosed', sessionId: gid }));
+        removeAppContent(gid);
+    } else {
+        showDrawerView('apps');
+        refreshGlobalApps();
+    }
+}
+
+// Schublade in der Breite ziehbar machen.
+(function setupDrawerResize() {
+    let dragging = false;
+    document.addEventListener('mousedown', function(e) {
+        if (e.target && e.target.id === 'drawer-resize') { dragging = true; e.preventDefault(); }
+    });
+    document.addEventListener('mousemove', function(e) {
+        if (!dragging) return;
+        const drawer = document.getElementById('left-drawer');
+        const left = drawer.getBoundingClientRect().left;
+        let w = e.clientX - left;
+        if (w < 260) w = 260;
+        if (w > window.innerWidth - 360) w = window.innerWidth - 360;
+        drawer.style.width = w + 'px';
+    });
+    document.addEventListener('mouseup', function() { dragging = false; });
+})();
+
+// --- App Content ---
+function showAppContent(sessionId, htmlPath, pageData, viewMode, width, height) {
+    if (viewMode === 'Headerbar') {
+        showHeaderbar(sessionId, htmlPath, pageData, height);
+        return;
+    }
+
+    if (viewMode === 'Popup' && currentClientType !== 'Android') {
+        showAppPopup(sessionId, htmlPath, pageData, width, height);
+        return;
+    }
+
+    if (viewMode === 'Popup' && currentClientType === 'Android') document.body.classList.add('android-fullscreen-app');
+
+    // GlobalApp: wird links in der Schublade angezeigt (nicht im Center-Bereich).
+    if (viewMode === 'Global') {
+        showGlobalAppInDrawer(sessionId, htmlPath, pageData);
+        return;
+    }
+
+    const session = {
+        htmlPath: htmlPath,
+        pageData: pageData,
+        viewMode: viewMode,
+        width: width,
+        height: height,
+        clientType: currentClientType,
+        viewportProfile: currentViewportProfile,
+        customViewport: cloneViewport(currentCustomViewport),
+        iframe: null,
+        ready: false,
+        eventQueue: []
+    };
+    appSessions[sessionId] = session;
+
+    // Show app area; neue Inhalte setzen den Resize-Zyklus auf Standard zurück
+    document.getElementById('app-area').style.display = 'block';
+    appRegionSizeCycle = 0;
+    applyAppRegionSize();
+
+    // Create tab
+    updateAppTabs();
+
+    // Create iframe
+    createAppFrame(sessionId);
+
+    // Activate this tab
+    activateSession(sessionId);
+}
+
+function replaceAppContent(sessionId, htmlPath, pageData, viewMode, width, height) {
+    const session = appSessions[sessionId];
+    if (!session) {
+        showAppContent(sessionId, htmlPath, pageData, viewMode, width, height);
+        return;
+    }
+
+    // Handle headerbar replacement
+    if (viewMode === 'Headerbar' || session.viewMode === 'Headerbar') {
+        removeAppContent(sessionId);
+        showAppContent(sessionId, htmlPath, pageData, viewMode, width, height);
+        return;
+    }
+
+    // Handle popup replacement
+    if (viewMode === 'Popup' || session.viewMode === 'Popup') {
+        removeAppContent(sessionId);
+        showAppContent(sessionId, htmlPath, pageData, viewMode, width, height);
+        return;
+    }
+
+    // GlobalApp: Inhalt in der Schublade neu laden (Lobby <-> Spielfenster).
+    if (viewMode === 'Global' || session.viewMode === 'Global') {
+        session.htmlPath = htmlPath;
+        session.pageData = pageData;
+        session.viewMode = 'Global';
+        session.ready = false;
+        session.eventQueue = [];
+        if (session.iframe) session.iframe.remove();
+        const body = document.getElementById('drawer-app-body');
+        const iframe = document.createElement('iframe');
+        iframe.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-forms allow-orientation-lock allow-pointer-lock');
+        body.appendChild(iframe);
+        session.iframe = iframe;
+        applyGlobalFrameSize(session);
+        loadAndInjectClientAPI(iframe, sessionId, htmlPath, pageData, function() {
+            session.ready = true;
+            (session.eventQueue || []).forEach(function(evt) { _doForwardEvent(session, evt.eventType, evt.eventData); });
+            session.eventQueue = [];
+        });
+        return;
+    }
+
+    session.htmlPath = htmlPath;
+    session.pageData = pageData;
+    session.viewMode = viewMode || session.viewMode;
+    session.width = width;
+    session.height = height;
+    session.ready = false;
+    session.eventQueue = [];
+
+    // Recreate iframe
+    if (session.iframe) {
+        session.iframe.remove();
+    }
+    createAppFrame(sessionId);
+
+    // Keep active tab
+    if (activeSessionId === sessionId) {
+        activateSession(sessionId);
+    }
+    updateAppTabs();
+}
+
+function removeAppContent(sessionId) {
+    const session = appSessions[sessionId];
+    if (!session) return;
+    if (session.loadingEl) session.loadingEl.remove();
+
+    // GlobalApp (Schublade): iframe entfernen und zurück zur App-Übersicht.
+    if (session.viewMode === 'Global') {
+        if (session.iframe) session.iframe.remove();
+        delete appSessions[sessionId];
+        if (activeSessionId === sessionId) activeSessionId = null;
+        // Schublade offen lassen und die Übersicht zeigen (falls Schublade offen ist)
+        if (document.getElementById('left-drawer').classList.contains('open')) {
+            showDrawerView('apps');
+            refreshGlobalApps();
+        }
+        return;
+    }
+
+    if (session.iframe) session.iframe.remove();
+    if (session.popupEl) session.popupEl.remove();
+    delete appSessions[sessionId];
+
+    if (!Object.values(appSessions).some(item => item.viewMode === 'Popup' && item.clientType === 'Android')) document.body.classList.remove('android-fullscreen-app');
+
+    if (session.viewMode === 'Headerbar' && !getHeaderbarSession()) {
+        const area = document.getElementById('headerbar-area');
+        area.style.display = 'none';
+        area.style.width = '';
+        area.style.maxWidth = '';
+        area.style.marginLeft = '';
+        area.style.marginRight = '';
+        area.classList.remove('device-viewport', 'viewport-phone', 'viewport-tablet');
+    }
+    updateResizeBarVisibility();
+
+    if (activeSessionId === sessionId) {
+        activeSessionId = null;
+        const keys = Object.keys(appSessions);
+        if (keys.length > 0) activateSession(keys[0]);
+    }
+
+    updateAppTabs();
+
+    if (Object.values(appSessions).filter(item => item.viewMode !== 'Headerbar' && (!item.popupEl)).length === 0) {
+        document.getElementById('app-area').style.display = 'none';
+    }
+}
+
+function calcAppFrameSize(origWidth, origHeight) {
+    // Available space: #center width, max 50% of viewport height
+    var center = document.getElementById('center');
+    var availW = center ? center.clientWidth : window.innerWidth - 200;
+    var maxH;
+    if (appRegionSizeCycle === 1 || document.body.classList.contains('android-fullscreen-app')) {
+        // Vollhöhe: gesamte Center-Höhe abzüglich Headerbar und Resize-Balken
+        var hbEl = document.getElementById('headerbar-area');
+        var hbH = (hbEl && hbEl.style.display !== 'none') ? hbEl.offsetHeight : 0;
+        var barEl = document.getElementById('app-resize-bar');
+        var barH = barEl ? (barEl.offsetHeight || 10) : 10;
+        maxH = (center ? center.clientHeight : window.innerHeight) - hbH - barH;
+    } else {
+        maxH = Math.floor(window.innerHeight * 0.5);
+    }
+    // Account for tabs bar (~30px)
+    var tabsH = 30;
+    var availH = maxH - tabsH;
+    if (availH < 50) availH = 50;
+
+    var w = origWidth || 800;
+    var h = origHeight || 600;
+    var ratio = w / h;
+
+    // Scale down to fit available width (nie über die Originalgröße hinaus)
+    var displayW = Math.min(w, availW);
+    var displayH = Math.round(displayW / ratio);
+
+    // If still too tall, constrain by height
+    if (displayH > availH) {
+        displayH = availH;
+        displayW = Math.round(displayH * ratio);
+    }
+
+    return { displayW: displayW, displayH: displayH, origW: w, origH: h };
+}
+
+function applyAppFrameSize(session) {
+    if (!session || !session.iframe) return;
+    var viewport = getSessionViewport(session, session.width, session.height);
+    var size = calcAppFrameSize(viewport.width, viewport.height);
+    var iframe = session.iframe;
+    var framesEl = document.getElementById('app-frames');
+    setViewportClass(framesEl, session);
+
+    // Set iframe to original logical size, then scale to fit
+    iframe.style.width = size.origW + 'px';
+    iframe.style.height = size.origH + 'px';
+    var scaleX = size.displayW / size.origW;
+    var scaleY = size.displayH / size.origH;
+    var scale = Math.min(scaleX, scaleY);
+    iframe.style.transform = 'scale(' + scale + ')';
+
+    // Container holds the scaled visual size
+    framesEl.style.width = Math.round(size.origW * scale) + 'px';
+    framesEl.style.height = Math.round(size.origH * scale) + 'px';
+}
+
+function applyGlobalFrameSize(session) {
+    if (!session || !session.iframe) return;
+    var body = document.getElementById('drawer-app-body');
+    if (!body) return;
+    var viewport = getSessionViewport(session, body.clientWidth, body.clientHeight);
+    setViewportClass(body, session);
+    if (session.viewportProfile === 'desktop' && session.responsive !== false) {
+        session.iframe.style.width = '';
+        session.iframe.style.height = '';
+        session.iframe.style.transform = '';
+        return;
+    }
+    var scale = Math.min(body.clientWidth / viewport.width, body.clientHeight / viewport.height, 1);
+    session.iframe.style.width = viewport.width + 'px';
+    session.iframe.style.height = viewport.height + 'px';
+    session.iframe.style.transform = 'scale(' + scale + ')';
+}
+
+function applyHeaderbarViewport(session) {
+    if (!session || !session.iframe) return;
+    const area = document.getElementById('headerbar-area');
+    if (!area) return;
+    setViewportClass(area, session);
+    if (session.viewportProfile === 'desktop') {
+        area.style.width = '';
+        area.style.maxWidth = '';
+        area.style.marginLeft = '';
+        area.style.marginRight = '';
+    } else {
+        const viewport = getSessionViewport(session, area.parentElement ? area.parentElement.clientWidth : 800, session.height || 46);
+        area.style.width = viewport.width + 'px';
+        area.style.maxWidth = '100%';
+        area.style.marginLeft = 'auto';
+        area.style.marginRight = 'auto';
+    }
+    session.iframe.style.width = '100%';
+}
+
+function createAppFrame(sessionId) {
+    const session = appSessions[sessionId];
+    if (!session) return;
+
+    const iframe = document.createElement('iframe');
+    iframe.style.display = 'none';
+    iframe.id = 'frame-' + sessionId;
+    iframe.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-forms allow-orientation-lock allow-pointer-lock');
+
+    document.getElementById('app-frames').appendChild(iframe);
+    session.iframe = iframe;
+    session.ready = false;
+
+    applyAppFrameSize(session);
+
+    // Fetch HTML and inject Client API BEFORE any app scripts execute
+    loadAndInjectClientAPI(iframe, sessionId, session.htmlPath, session.pageData, function() {
+        // Callback: iframe is ready, flush queued events
+        session.ready = true;
+        if (session.eventQueue && session.eventQueue.length > 0) {
+            session.eventQueue.forEach(function(evt) {
+                _doForwardEvent(session, evt.eventType, evt.eventData);
+            });
+            session.eventQueue = [];
+        }
+    });
+}
+
+function showAppPopup(sessionId, htmlPath, pageData, width, height) {
+    const viewport = getViewportForSelection(currentViewportProfile, currentCustomViewport, width || 600, height || 400);
+    const w = Math.max(50, viewport.width);
+    const h = Math.max(50, viewport.height);
+    const titlebarH = 34;
+
+    const session = {
+        htmlPath: htmlPath,
+        pageData: pageData,
+        viewMode: 'Popup',
+        width: width || 600,
+        height: height || 400,
+        clientType: currentClientType,
+        viewportProfile: currentViewportProfile,
+        customViewport: cloneViewport(currentCustomViewport),
+        iframe: null,
+        popupEl: null,
+        ready: false,
+        eventQueue: []
+    };
+    appSessions[sessionId] = session;
+
+    // Build popup element
+    const popup = document.createElement('div');
+    popup.className = 'app-popup loading';
+    popup.id = 'popup-' + sessionId;
+    popup.style.width = w + 'px';
+    popup.style.height = (h + titlebarH) + 'px';
+
+    // Center initially, offset a bit per existing popup count
+    const existingPopups = document.querySelectorAll('.app-popup').length;
+    const offset = existingPopups * 24;
+    popup.style.left = Math.max(20, (window.innerWidth - w) / 2 + offset) + 'px';
+    popup.style.top  = Math.max(20, (window.innerHeight - h - titlebarH) / 2 + offset) + 'px';
+
+    const label = htmlPath || 'App';
+    popup.innerHTML =
+        '<div class="app-popup-titlebar" id="popup-title-' + sessionId + '">' +
+            '<span class="app-popup-title">' + label + '</span>' +
+            '<button class="app-popup-maximize" title="Maximieren" onclick="toggleMaximize(\'' + sessionId + '\')">&#x25A1;</button>' +
+            '<button class="app-popup-close" title="Schlie\xdfen" onclick="closeAppSession(\'' + sessionId + '\')">\xd7</button>' +
+        '</div>' +
+        '<div class="app-popup-body" id="popup-body-' + sessionId + '">' +
+            '<div class="app-popup-loading"><div class="app-popup-loading-spinner"></div><span>Lade App …</span></div>' +
+        '</div>' +
+        '<div class="popup-resize-n"  data-dir="n"></div>' +
+        '<div class="popup-resize-s"  data-dir="s"></div>' +
+        '<div class="popup-resize-e"  data-dir="e"></div>' +
+        '<div class="popup-resize-w"  data-dir="w"></div>' +
+        '<div class="popup-resize-ne" data-dir="ne"></div>' +
+        '<div class="popup-resize-nw" data-dir="nw"></div>' +
+        '<div class="popup-resize-se" data-dir="se"></div>' +
+        '<div class="popup-resize-sw" data-dir="sw"></div>';
+
+    document.getElementById('popup-container').appendChild(popup);
+    session.popupEl = popup;
+
+    // Focus popup to front on click
+    popup.addEventListener('mousedown', function() { bringPopupToFront(popup); });
+
+    // Create iframe
+    const iframe = document.createElement('iframe');
+    iframe.style.display = 'block';
+    iframe.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-forms allow-orientation-lock allow-pointer-lock');
+    document.getElementById('popup-body-' + sessionId).appendChild(iframe);
+    session.iframe = iframe;
+
+    // Double-click titlebar to toggle maximize
+    document.getElementById('popup-title-' + sessionId).addEventListener('dblclick', function(e) {
+        if (e.target.tagName !== 'BUTTON') toggleMaximize(sessionId);
+    });
+
+    applyPopupFrameSize(session);
+    makeDraggable(popup, document.getElementById('popup-title-' + sessionId));
+    makeResizable(popup, sessionId);
+
+    loadAndInjectClientAPI(iframe, sessionId, htmlPath, pageData, function() {
+        session.ready = true;
+        popup.classList.remove('loading');
+        if (session.eventQueue && session.eventQueue.length > 0) {
+            session.eventQueue.forEach(function(evt) {
+                _doForwardEvent(session, evt.eventType, evt.eventData);
+            });
+            session.eventQueue = [];
+        }
+    });
+}
+
+function applyPopupFrameSize(session) {
+    if (!session || !session.iframe || !session.popupEl) return;
+    var bodyEl = session.popupEl.querySelector('.app-popup-body');
+    if (!bodyEl) return;
+    var bodyW = bodyEl.clientWidth;
+    var bodyH = bodyEl.clientHeight;
+    if (!bodyW || !bodyH) return;
+    var viewport = getSessionViewport(session, session.width, session.height);
+    var logW = viewport.width;
+    var logH = viewport.height;
+    var scale = Math.min(bodyW / logW, bodyH / logH);
+    var scaledW = logW * scale;
+    var offsetX = Math.max(0, (bodyW - scaledW) / 2);
+    session.iframe.style.width  = logW + 'px';
+    session.iframe.style.height = logH + 'px';
+    session.iframe.style.transform = 'translate(' + offsetX + 'px, 0) scale(' + scale + ')';
+    session.iframe.style.transformOrigin = 'top left';
+}
+
+function bringPopupToFront(popup) {
+    var maxZ = 1000;
+    document.querySelectorAll('.app-popup').forEach(function(p) {
+        var z = parseInt(p.style.zIndex) || 1000;
+        if (z > maxZ) maxZ = z;
+    });
+    popup.style.zIndex = maxZ + 1;
+}
+
+function makeDraggable(popup, handle) {
+    handle.addEventListener('mousedown', function(e) {
+        if (e.target.tagName === 'BUTTON') return;
+        e.preventDefault();
+        bringPopupToFront(popup);
+        var startX = e.clientX;
+        var startY = e.clientY;
+        var startLeft = parseFloat(popup.style.left) || 0;
+        var startTop  = parseFloat(popup.style.top)  || 0;
+
+        function onMove(e) {
+            popup.style.left = (startLeft + e.clientX - startX) + 'px';
+            popup.style.top  = (startTop  + e.clientY - startY) + 'px';
+        }
+        function onUp() {
+            document.removeEventListener('mousemove', onMove);
+            document.removeEventListener('mouseup', onUp);
+        }
+        document.addEventListener('mousemove', onMove);
+        document.addEventListener('mouseup', onUp);
+    });
+}
+
+function makeResizable(popup, sessionId) {
+    popup.querySelectorAll('[data-dir]').forEach(function(handle) {
+        handle.addEventListener('mousedown', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            // No resize when maximized
+            if (popup.classList.contains('maximized')) return;
+            bringPopupToFront(popup);
+            var dir      = handle.dataset.dir;
+            var startX   = e.clientX;
+            var startY   = e.clientY;
+            var startL   = parseFloat(popup.style.left)   || 0;
+            var startT   = parseFloat(popup.style.top)    || 0;
+            var startW   = popup.offsetWidth;
+            var startH   = popup.offsetHeight;
+            var minW = parseFloat(popup.style.minWidth) || 50;
+            var minH = parseFloat(popup.style.minHeight) || 84;
+
+            function onMove(e) {
+                var dx = e.clientX - startX;
+                var dy = e.clientY - startY;
+                var newL = startL, newT = startT, newW = startW, newH = startH;
+
+                if (dir.includes('e')) newW = Math.max(minW, startW + dx);
+                if (dir.includes('w')) { newW = Math.max(minW, startW - dx); newL = startL + (startW - newW); }
+                if (dir.includes('s')) newH = Math.max(minH, startH + dy);
+                if (dir.includes('n')) { newH = Math.max(minH, startH - dy); newT = startT + (startH - newH); }
+                if (popup.style.maxWidth) newW = Math.min(newW, parseFloat(popup.style.maxWidth));
+                if (popup.style.maxHeight) newH = Math.min(newH, parseFloat(popup.style.maxHeight));
+
+                popup.style.left   = newL + 'px';
+                popup.style.top    = newT + 'px';
+                popup.style.width  = newW + 'px';
+                popup.style.height = newH + 'px';
+
+                var session = appSessions[sessionId];
+                if (session) applyPopupFrameSize(session);
+            }
+            function onUp() {
+                document.removeEventListener('mousemove', onMove);
+                document.removeEventListener('mouseup',  onUp);
+            }
+            document.addEventListener('mousemove', onMove);
+            document.addEventListener('mouseup',   onUp);
+        });
+    });
+}
+
+function toggleMaximize(sessionId) {
+    var session = appSessions[sessionId];
+    if (!session || !session.popupEl) return;
+    var popup = session.popupEl;
+    var btn = popup.querySelector('.app-popup-maximize');
+
+    if (popup.classList.contains('maximized')) {
+        popup.classList.remove('maximized');
+        if (session._savedRect) {
+            popup.style.left   = session._savedRect.left;
+            popup.style.top    = session._savedRect.top;
+            popup.style.width  = session._savedRect.width;
+            popup.style.height = session._savedRect.height;
+        }
+        if (btn) { btn.innerHTML = '&#x25A1;'; btn.title = 'Maximieren'; }
+    } else {
+        session._savedRect = {
+            left:   popup.style.left,
+            top:    popup.style.top,
+            width:  popup.style.width,
+            height: popup.style.height
+        };
+        popup.classList.add('maximized');
+        if (btn) { btn.innerHTML = '&#x25A3;'; btn.title = 'Wiederherstellen'; }
+    }
+    setTimeout(function() { applyPopupFrameSize(session); }, 0);
+}
+
+// Pop an existing embedded-tab session out into a floating popup
+function popOutSession(sessionId) {
+    const session = appSessions[sessionId];
+    if (!session || session.viewMode === 'Popup' || session.viewMode === 'Headerbar') return;
+
+    const htmlPath = session.htmlPath;
+    const pageData = session.pageData;
+    const width    = session.width;
+    const height   = session.height;
+
+    // Remove only the embedded iframe (no server-close event — session stays alive)
+    if (session.iframe) session.iframe.remove();
+    delete appSessions[sessionId];
+
+    if (activeSessionId === sessionId) {
+        activeSessionId = null;
+        const keys = Object.keys(appSessions).filter(k => appSessions[k].viewMode !== 'Headerbar' && appSessions[k].viewMode !== 'Popup');
+        if (keys.length > 0) activateSession(keys[0]);
+    }
+    updateAppTabs();
+    if (Object.keys(appSessions).filter(k => appSessions[k].viewMode !== 'Headerbar' && appSessions[k].viewMode !== 'Popup').length === 0) {
+        document.getElementById('app-area').style.display = 'none';
+    }
+    updateResizeBarVisibility();
+
+    showAppPopup(sessionId, htmlPath, pageData, width, height);
+}
+
+function showHeaderbar(sessionId, htmlPath, pageData, height) {
+    const area = document.getElementById('headerbar-area');
+    area.style.display = 'block';
+    area.innerHTML = '';
+
+    const iframe = document.createElement('iframe');
+    iframe.style.height = (height || 46) + 'px';
+    iframe.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-forms allow-orientation-lock allow-pointer-lock');
+    area.appendChild(iframe);
+    const session = { htmlPath, pageData, viewMode: 'Headerbar', clientType: currentClientType, viewportProfile: currentViewportProfile, customViewport: cloneViewport(currentCustomViewport), width: -1, height, iframe, ready: false, eventQueue: [] };
+    appSessions[sessionId] = session;
+    applyHeaderbarViewport(session);
+
+    // Resize-Balken andocken und auf Standardgröße zurücksetzen
+    appRegionSizeCycle = 0;
+    applyAppRegionSize();
+
+    // Fetch HTML and inject Client API BEFORE any app scripts execute
+    loadAndInjectClientAPI(iframe, sessionId, htmlPath, pageData, function() {
+        session.ready = true;
+        if (session.eventQueue && session.eventQueue.length > 0) {
+            session.eventQueue.forEach(function(evt) {
+                _doForwardEvent(session, evt.eventType, evt.eventData);
+            });
+            session.eventQueue = [];
+        }
+    });
+}
+
+// --- App-Bereich (Headerbar/Overlay) Resize ---
+// Zyklus: 0 = Standard (Icon: Vergrößern) -> 1 = Vollhöhe (Icon: Verkleinern)
+//      -> 2 = Standard (Icon: Verkleinern) -> 3 = Minimiert (Icon: Vergrößern) -> 0
+let appRegionSizeCycle = 0;
+
+function getHeaderbarSession() {
+    const id = Object.keys(appSessions).find(k => {
+        const s = appSessions[k];
+        return s.viewMode === 'Headerbar' && s.iframe && s.iframe.isConnected;
+    });
+    return id ? appSessions[id] : null;
+}
+
+function hasOverlaySessions() {
+    return Object.values(appSessions).some(isDockedSession);
+}
+
+function isDockedSession(session) {
+    return !!session && !session.popupEl && session.viewMode !== 'Headerbar' && session.viewMode !== 'Global';
+}
+
+function toggleAppRegionSize() {
+    appRegionSizeCycle = (appRegionSizeCycle + 1) % 4;
+    applyAppRegionSize();
+}
+
+function updateResizeBarVisibility() {
+    const bar = document.getElementById('app-resize-bar');
+    bar.style.display = (hasOverlaySessions() || getHeaderbarSession()) ? 'flex' : 'none';
+}
+
+function applyAppRegionSize() {
+    const toggle = document.getElementById('app-resize-toggle');
+    const appArea = document.getElementById('app-area');
+    const hbArea = document.getElementById('headerbar-area');
+    const hbSession = getHeaderbarSession();
+    const minimized = (appRegionSizeCycle === 3);
+    const maximized = (appRegionSizeCycle === 1);
+
+    // Icon zeigt die Aktion des nächsten Klicks
+    const expandIcon = (appRegionSizeCycle === 0 || appRegionSizeCycle === 3);
+    toggle.innerHTML = expandIcon ? '&#x2922;' : '&#x2921;';
+    toggle.title = expandIcon ? 'Vergrößern' : 'Verkleinern';
+
+    updateResizeBarVisibility();
+
+    // Minimiert: nur der Resize-Balken bleibt sichtbar
+    appArea.style.display = (hasOverlaySessions() && !minimized) ? (maximized ? 'flex' : 'block') : 'none';
+    hbArea.style.display = (hbSession && !minimized) ? 'block' : 'none';
+
+    // Overlay-Bereich: Vollhöhe = Bereich auf Fensterhöhe strecken, App darin zentrieren
+    appArea.classList.toggle('maximized', maximized);
+    if (maximized && hasOverlaySessions()) {
+        const center = document.getElementById('center');
+        const barH = document.getElementById('app-resize-bar').offsetHeight || 10;
+        const hbH = hbSession ? (hbSession.height || 46) : 0;
+        appArea.style.height = Math.max(80, center.clientHeight - hbH - barH) + 'px';
+    } else {
+        appArea.style.height = '';
+    }
+    if (isDockedSession(appSessions[activeSessionId])) {
+        applyAppFrameSize(appSessions[activeSessionId]);
+    }
+
+    // Headerbar-iframe
+    if (hbSession && hbSession.iframe && !minimized) {
+        if (maximized && !hasOverlaySessions()) {
+            // Headerbar allein: füllt die gesamte Fensterhöhe (abzüglich Resize-Balken)
+            const center = document.getElementById('center');
+            const barH = document.getElementById('app-resize-bar').offsetHeight || 10;
+            hbSession.iframe.style.height = Math.max(50, center.clientHeight - barH) + 'px';
+        } else {
+            hbSession.iframe.style.height = (hbSession.height || 46) + 'px';
+        }
+    }
+}
+
+function activateSession(sessionId) {
+    activeSessionId = sessionId;
+    Object.keys(appSessions).forEach(id => {
+        const s = appSessions[id];
+        // Floating popups are independent windows. Tab activation must never
+        // hide their iframe.
+        if (s.iframe && isDockedSession(s)) {
+            s.iframe.style.display = (id === sessionId) ? 'block' : 'none';
+        }
+    });
+    // Resize the active frame to current viewport
+    const active = appSessions[sessionId];
+    if (isDockedSession(active)) {
+        applyAppFrameSize(active);
+    }
+    updateAppTabs();
+}
+
+function updateAppTabs() {
+    const tabs = document.getElementById('app-tabs');
+    tabs.innerHTML = '';
+    Object.keys(appSessions).forEach(id => {
+        const s = appSessions[id];
+        if (!isDockedSession(s)) return;
+
+        const tab = document.createElement('div');
+        tab.className = 'app-tab' + (id === activeSessionId ? ' active' : '');
+        tab.innerHTML = `
+            <span onclick="activateSession('${id}')">${s.viewMode}: ${s.htmlPath || 'App'}</span>
+            <span class="popout-btn" title="Als Popup öffnen" onclick="popOutSession('${id}')">&#x2750;</span>
+            <span class="close-btn" onclick="closeAppSession('${id}')">&times;</span>
+        `;
+        tabs.appendChild(tab);
+    });
+}
+
+function closeAppSession(sessionId) {
+    ws.send(JSON.stringify({ type: 'appContentClosed', sessionId: sessionId }));
+    removeAppContent(sessionId);
+}
+
+// --- App-frame navigation ---
+// A real iframe navigation is required for WebViews that do not reliably render
+// a document written into about:blank. The server injects the Client API before
+// the App scripts, preserving the API's startup contract.
+function loadAndInjectClientAPI(iframe, sessionId, htmlPath, pageData, onReady) {
+    var config = {
+        sessionId: sessionId,
+        pageData: pageData || {},
+        nick: currentNick,
+        clientType: currentClientType,
+        viewMode: appSessions[sessionId] ? appSessions[sessionId].viewMode : 'Overlay',
+        instanceId: activeInstanceId,
+        cacheInvalidationId: currentCacheInvalidationId,
+        capabilityProfile: currentCapabilityProfile
+    };
+    var encodedConfig;
+    try {
+        encodedConfig = btoa(unescape(encodeURIComponent(JSON.stringify(config))))
+            .replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    } catch (error) {
+        console.error('[Emulator] Fehler beim Kodieren der App-Konfiguration:', error);
+        if (onReady) onReady();
+        return;
+    }
+
+    var loaded = false;
+    iframe.onload = function() {
+        if (loaded) return;
+        loaded = true;
+        iframe.onload = null;
+        if (onReady) onReady();
+    };
+    iframe.onerror = function() {
+        console.error('[Emulator] Fehler beim Navigieren zur App-HTML:', htmlPath);
+        iframe.onerror = null;
+        if (!loaded && onReady) onReady();
+    };
+    iframe.src = '/emulator/app-frame?instance=' + encodeURIComponent(activeInstanceId) + '&path=' + encodeURIComponent(htmlPath) + '&config=' + encodedConfig;
+}
+
+function capabilityReportUrl() {
+    return '/emulator/capabilities.html?profile=' + encodeURIComponent(currentCapabilityProfile);
+}
+
+function openCapabilityReport() {
+    window.open(capabilityReportUrl(), 'emulator-capabilities', 'width=1120,height=760,resizable=yes');
+}
+
+function runCapabilityProbe() {
+    var existing = document.getElementById('background-capability-probe');
+    if (existing) existing.remove();
+    var probe = document.createElement('iframe');
+    probe.id = 'background-capability-probe';
+    probe.hidden = true;
+    probe.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-forms allow-orientation-lock allow-pointer-lock');
+    probe.src = capabilityReportUrl();
+    document.body.appendChild(probe);
+}
+
+document.getElementById('capability-profile-select').addEventListener('change', function() {
+    if (!joined) {
+        currentCapabilityProfile = this.value;
+        runCapabilityProbe();
+    }
+});
+
+document.getElementById('client-type-select').addEventListener('change', function() {
+    syncViewportFromControls();
+    persistUiPreferences();
+});
+
+document.getElementById('viewport-profile-select').addEventListener('change', function() {
+    applyResponsiveViewport();
+    persistUiPreferences();
+});
+
+['viewport-width-input', 'viewport-height-input'].forEach(function(id) {
+    document.getElementById(id).addEventListener('input', function() {
+        if (document.getElementById('viewport-profile-select').value !== 'custom') return;
+        applyResponsiveViewport();
+        persistUiPreferences();
+    });
+});
+
+persistedControlIds.forEach(function(id) { document.getElementById(id).addEventListener('change', persistUiPreferences); });
+
+// Re-scale app frames on window resize
+window.addEventListener('resize', function() {
+    if (activeSessionId && appSessions[activeSessionId]) {
+        var s = appSessions[activeSessionId];
+        if (s.viewMode !== 'Headerbar') applyAppFrameSize(s);
+    }
+    // Maximierten App-Bereich an neue Fensterhöhe anpassen
+    if (appRegionSizeCycle === 1) applyAppRegionSize();
+    Object.keys(appSessions).forEach(function(id) {
+        if (appSessions[id].viewMode === 'Global') applyGlobalFrameSize(appSessions[id]);
+        if (appSessions[id].viewMode === 'Headerbar') applyHeaderbarViewport(appSessions[id]);
+    });
+});
+
+// Listen for messages from app iframes
+window.addEventListener('message', function(event) {
+    if (event.data && event.data.source === 'emulator-capability-report') {
+        var button = document.getElementById('capability-button');
+        var deviations = event.data.report && event.data.report.deviations || [];
+        button.classList.toggle('warn', deviations.length > 0);
+        button.textContent = deviations.length ? 'Fähigkeiten: Abweichung' : 'Fähigkeiten: OK';
+        return;
+    }
+    if (!event.data || event.data.source !== 'knuddels-app') return;
+
+    switch (event.data.type) {
+        case 'hostFrameSettings': {
+            const session = appSessions[event.data.sessionId];
+            if (!session || !session.iframe || event.source !== session.iframe.contentWindow) break;
+            const settings = event.data.settings || {};
+            if (settings.focus) session.iframe.focus();
+            if (settings.background) session.iframe.style.backgroundColor = settings.background;
+            if (settings.icons && session.popupEl) {
+                const caption = session.popupEl.querySelector('.app-popup-title');
+                let icon = session.popupEl.querySelector('.app-window-icon');
+                if (icon) icon.remove();
+                const source = settings.icons.find(value => /^(?:https?:\/\/|\/app(?:-instances)?\/)/i.test(value));
+                if (source && caption) { icon = document.createElement('img'); icon.className = 'app-window-icon'; icon.src = source; icon.alt = ''; icon.style.cssText = 'width:18px;height:18px;object-fit:contain;margin-right:6px'; caption.prepend(icon); }
+            }
+            if (settings.title !== undefined) {
+                session.title = settings.title;
+                const caption = session.popupEl && session.popupEl.querySelector('.app-popup-title');
+                if (caption) caption.textContent = settings.title;
+                updateAppTabs();
+            }
+            if (settings.resizable !== undefined && session.popupEl) {
+                session.resizable = settings.resizable;
+                session.popupEl.querySelectorAll('[class*="popup-resize-"]').forEach(handle => { handle.hidden = !settings.resizable; });
+            }
+            ['minWidth', 'minHeight', 'maxWidth', 'maxHeight'].forEach(property => {
+                const value = settings[property];
+                if (typeof value === 'number' && Number.isFinite(value) && value >= 0 && session.popupEl) session.popupEl.style[property] = value + 'px';
+            });
+            break;
+        }
+        case 'clientEvent':
+            if (ws && joined) {
+                ws.send(JSON.stringify({
+                    type: 'clientEvent',
+                    sessionId: event.data.sessionId,
+                    eventType: event.data.eventType,
+                    eventData: event.data.eventData
+                }));
+            }
+            break;
+
+        case 'closeSession':
+            closeAppSession(event.data.sessionId);
+            break;
+
+        case 'slashCommand':
+            if (ws && joined) {
+                const cmd = event.data.command;
+                if (cmd.startsWith('/')) {
+                    const parts = cmd.substring(1).split(' ');
+                    ws.send(JSON.stringify({ type: 'chatCommand', command: parts[0], params: parts.slice(1).join(' ') }));
+                }
+            }
+            break;
+
+        case 'hostFrameSetSize':
+            (function() {
+                var sid = event.data.sessionId;
+                var session = appSessions[sid];
+                if (session && session.iframe) {
+                    var h = event.data.height;
+                    if (h && h > 0) {
+                        session.height = h;
+                        // Headerbar: neue Standardhöhe nur übernehmen, wenn nicht maximiert/minimiert
+                        if (session.viewMode !== 'Headerbar' || appRegionSizeCycle === 0 || appRegionSizeCycle === 2) {
+                            session.iframe.style.height = h + 'px';
+                        }
+                    }
+                    // For non-headerbar: also adjust width
+                    if (session.viewMode !== 'Headerbar' && event.data.width && event.data.width > 0) {
+                        session.iframe.style.width = event.data.width + 'px';
+                        session.width = event.data.width;
+                    }
+                }
+            })();
+            break;
+    }
+});
+
+// Forward events from server to app iframe (with buffering)
+function forwardEventToApp(sessionId, eventType, eventData) {
+    const session = appSessions[sessionId];
+    if (!session) return;
+
+    if (!session.ready) {
+        // Buffer events until iframe is ready
+        if (!session.eventQueue) session.eventQueue = [];
+        session.eventQueue.push({ eventType: eventType, eventData: eventData });
+        return;
+    }
+
+    _doForwardEvent(session, eventType, eventData);
+}
+
+function _doForwardEvent(session, eventType, eventData) {
+    if (!session || !session.iframe) return;
+    try {
+        const iframeWindow = session.iframe.contentWindow;
+        if (iframeWindow && iframeWindow.Client && iframeWindow.Client._receiveEvent) {
+            iframeWindow.Client._receiveEvent(eventType, eventData);
+        } else {
+            // Client not yet available, retry after short delay
+            setTimeout(function() {
+                try {
+                    const w = session.iframe && session.iframe.contentWindow;
+                    if (w && w.Client && w.Client._receiveEvent) {
+                        w.Client._receiveEvent(eventType, eventData);
+                    }
+                } catch(e) { /* ignore */ }
+            }, 100);
+        }
+    } catch (e) {
+        console.error('Fehler beim Weiterleiten des Events:', e);
+    }
+}
+
+// --- Log ---
+function addLogEntry(level, message) {
+    const div = document.createElement('div');
+    div.className = 'log-entry ' + level;
+    div.textContent = `[${new Date().toLocaleTimeString()}] ${message}`;
+
+    const logMsgs = document.getElementById('log-messages');
+    logMsgs.appendChild(div);
+    logMsgs.scrollTop = logMsgs.scrollHeight;
+}
+
+function clearLog() {
+    document.getElementById('log-messages').innerHTML = '';
+}
+
+// --- Commands ---
+function updateCommands(commands) {
+    const list = document.getElementById('commands-list');
+    list.innerHTML = '';
+    if (commands) {
+        commands.forEach(cmd => {
+            const tag = document.createElement('span');
+            tag.className = 'cmd-tag';
+            tag.textContent = '/' + cmd;
+            tag.onclick = function() {
+                document.getElementById('chat-input').value = '/' + cmd + ' ';
+                document.getElementById('chat-input').focus();
+            };
+            list.appendChild(tag);
+        });
+    }
+}
+
+// --- Toplist ---
+let _toplistOverviewCache = null;
+
+function showToplistOverview(toplists) {
+    _toplistOverviewCache = toplists;
+    const body = document.getElementById('toplist-modal-body');
+    document.getElementById('toplist-title').textContent = 'Toplisten';
+    if (!toplists || toplists.length === 0) {
+        body.innerHTML = '<div style="color:#a6adc8;padding:16px;text-align:center;">Keine Toplisten vorhanden.</div>';
+    } else {
+        body.innerHTML = toplists.map(t =>
+            `<div class="toplist-item" onclick="requestToplistDetail('${t.key}')">${t.displayName}</div>`
+        ).join('');
+    }
+    document.getElementById('toplist-overlay').classList.add('visible');
+}
+
+function showToplistDetail(displayName, ascending, entries) {
+    const body = document.getElementById('toplist-modal-body');
+    document.getElementById('toplist-title').textContent = displayName;
+    let html = '';
+    if (_toplistOverviewCache && _toplistOverviewCache.length > 1) {
+        html += '<button class="toplist-back-btn" onclick="showToplistOverview(_toplistOverviewCache)">&larr; Alle Toplisten</button>';
+    }
+    if (!entries || entries.length === 0) {
+        html += '<div style="color:#a6adc8;padding:16px;text-align:center;">Noch keine Einträge.</div>';
+    } else {
+        html += '<table class="toplist-table"><thead><tr><th>#</th><th>Spieler</th><th style="text-align:right">Wert</th></tr></thead><tbody>';
+        entries.forEach(e => {
+            const rankClass = e.rank <= 3 ? ' rank-' + e.rank : '';
+            const isMe = e.nick === currentNick;
+            html += `<tr class="${isMe ? 'highlight' : ''}"><td class="rank${rankClass}">${e.rank}.</td><td>${e.nick}</td><td class="value">${e.value}</td></tr>`;
+        });
+        html += '</tbody></table>';
+    }
+    body.innerHTML = html;
+    document.getElementById('toplist-overlay').classList.add('visible');
+}
+
+function requestToplistDetail(key) {
+    if (ws && ws.readyState === WebSocket.OPEN) {
+        ws.send(JSON.stringify({ type: 'chatCommand', command: 'apptop', params: key }));
+    }
+}
+
+function closeToplist() {
+    document.getElementById('toplist-overlay').classList.remove('visible');
+}
+
+// --- Init ---
+restoreUiPreferences();
+restoreChannelJoin();
+setupDesktopShell();
+connect();
+loadRuntimeInfo();
+runCapabilityProbe();
+</script>
+
+<!-- Popup Container (floating app windows) -->
+<div id="popup-container"></div>
+
+<!-- Toplist Modal -->
+<div id="toplist-overlay" onclick="if(event.target===this)closeToplist()">
+    <div id="toplist-modal">
+        <div id="toplist-modal-header">
+            <h3 id="toplist-title">Toplisten</h3>
+            <button class="close-btn" onclick="closeToplist()">&times;</button>
+        </div>
+        <div id="toplist-modal-body"></div>
+    </div>
+</div>
+
+</body>
+</html>

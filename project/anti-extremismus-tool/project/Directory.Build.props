@@ -1,0 +1,13 @@
+<Project>
+ <PropertyGroup>
+  <!-- Temporäre SDK-Ausgaben aller Projekte liegen im Repository-Stamm unter build/anti-extremismus-tool/,
+       aufgelöst relativ zu dieser Datei (project/anti-extremismus-tool/project/), nie zum Aufrufverzeichnis. -->
+  <AetBuildRoot>$(MSBuildThisFileDirectory)..\..\..\build\anti-extremismus-tool\</AetBuildRoot>
+  <BaseOutputPath>$(AetBuildRoot)bin\$(MSBuildProjectName)\</BaseOutputPath>
+  <BaseIntermediateOutputPath>$(AetBuildRoot)obj\$(MSBuildProjectName)\</BaseIntermediateOutputPath>
+  <Nullable>enable</Nullable><ImplicitUsings>enable</ImplicitUsings><TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  <Deterministic>true</Deterministic><Version>1.0</Version><AssemblyVersion>1.0.0.0</AssemblyVersion><FileVersion>1.0.0.0</FileVersion>
+  <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+  <Company>BerlinAlexK93</Company><Product>AntiExtremismusTool</Product><Copyright>BerlinAlexK93</Copyright>
+ </PropertyGroup>
+</Project>

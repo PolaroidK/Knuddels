@@ -1,0 +1,63 @@
+const assert = require('assert/strict');
+const { fixture } = require('./runtime-fixture');
+
+(async function() {
+    const test = fixture();
+    try {
+        const { runner, context } = test;
+        const users = Array.from({ length: 30 }, (_, index) => test.join('Nutzer' + index));
+        users.forEach((user, index) => { user.getPersistence().setNumber('points', index); user.getPersistence().setString('name', index % 2 ? 'Grüße' : 'Hallo'); user.getPersistence().setObject('profile', { index }); });
+        const numbers = context.UserPersistenceNumbers;
+        assert.equal(numbers.getSortedEntries('points').length, 25);
+        assert.equal(numbers.getSortedEntries('points')[0].getValue(), 0, 'Standard ist aufsteigend.');
+        context.KnuddelsServer.getToplistAccess().createOrUpdateToplist('points', 'Punkte', { ascending: true });
+        assert.equal(runner.getToplistRankings('points').entries[0].value, 0, 'Auch die Chatansicht muss Nullwerte anzeigen.');
+        assert.deepEqual(numbers.getSortedEntries('points', { count: 5, page: 2 }).map(entry => entry.getValue()), [10, 11, 12, 13, 14]);
+        assert.equal(numbers.getCount('points', { minimumValue: 10, maximumValue: 15 }), 6);
+        assert.equal(numbers.getRank('points', users[15].getUserId(), { ascending: false }), 15);
+        assert.equal(numbers.getSortedEntriesAdjacent('points', users[15], { count: 5 })[2].getUser(), users[15]);
+        assert.throws(() => numbers.getSortedEntries('points', { count: 101 }));
+        assert.throws(() => numbers.getSortedEntries('points', { page: -1 }));
+        assert.equal(context.UserPersistenceStrings.exists('name', 'grüße', true), true);
+        assert.equal(context.UserPersistenceStrings.exists('name', 'grüße'), false);
+        assert.deepEqual(context.UserPersistenceStrings.getAllKeys('am'), ['name'], 'Sammelschlüssel verwenden Teilstrings statt SQL-Wildcards.');
+        assert.deepEqual(context.UserPersistenceStrings.getAllKeys('%'), []);
+        runner.userLeave('Nutzer0');
+        let synchronous = true;
+        const completed = new Promise(resolve => context.UserPersistenceObjects.each('profile', (user, value, index, count, key) => {
+            assert.equal(synchronous, false); assert.equal(user.isOnline(), false); assert.equal(value.index, 0); assert.equal(index, 0); assert.equal(count, 1); assert.equal(key, 'profile');
+        }, { online: false, onEnd: resolve }));
+        synchronous = false; await completed;
+        let rankEvents = 0; let labelEvents = 0;
+        const toplist = context.KnuddelsServer.getToplistAccess().createOrUpdateToplist('points', 'Punkte', { labelMapping: { 0: 'Anfänger', 50: 'Profi' } });
+        toplist.addRankChangeListener(() => rankEvents++); toplist.addLabelChangeListener(() => labelEvents++);
+        users[0].getPersistence().setNumber('points', 100);
+        assert(rankEvents > 1, 'Auch überholte Nutzer müssen Rangereignisse erhalten.'); assert.equal(labelEvents, 1);
+        const previousRankEvents = rankEvents; const previousLabelEvents = labelEvents;
+        assert.equal(numbers.addNumber('points', 100, { targetUsers: [users[1]], minimumValue: 0, maximumValue: 5 }), 1);
+        assert.equal(rankEvents, previousRankEvents); assert.equal(labelEvents, previousLabelEvents, 'Batch-Updates lösen keine Listener aus.');
+        users[2].getPersistence().setNumber('taken', 1);
+        assert.throws(() => numbers.updateKey('points', 'taken'), /belegt/);
+        assert.equal(users[0].getPersistence().hasNumber('points'), true);
+        assert.equal(numbers.updateValue('points', 101, 7), 1);
+        users[3].getPersistence().setNumber('points', 7);
+        const rankings = runner.getToplistRankings('points').entries.filter(entry => entry.value === 7);
+        assert.equal(rankings[0].rank, rankings[1].rank); assert.notEqual(rankings[0].position, rankings[1].position);
+        const write = runner._writePersistenceFile.bind(runner); let written = 0;
+        runner._writePersistenceFile = (name, data) => { if (++written === 2) throw new Error('Datenträger voll'); write(name, data); };
+        assert.throws(() => numbers.addNumber('points', 500, { targetUsers: [users[1], users[3]] }), /Datenträger voll/);
+        runner._writePersistenceFile = write;
+        assert.equal(users[1].getPersistence().getNumber('points'), 7); assert.equal(users[3].getPersistence().getNumber('points'), 7);
+        assert.equal(runner._loadPersistence('user_' + users[1].getUserId()).numbers.points, 7);
+        assert.equal(numbers.updateKey('points', 'score'), 30);
+        assert.equal(users[1].getPersistence().getNumber('score'), 7);
+        const currentSize = runner._databaseSize(); runner.virtualServices.state.settings.databaseFileSizeLimit = currentSize + 5;
+        assert.throws(() => users[0].getPersistence().setString('tooLarge', 'x'.repeat(5000)), /Datenbanklimit/);
+        assert.equal(users[0].getPersistence().hasString('tooLarge'), false, 'Abgelehnte Schreibvorgänge müssen auch im Speicher zurückgerollt werden.');
+        context.KnuddelsServer.getToplistAccess().createOrUpdateToplist('__proto__', 'Sonderschlüssel');
+        context.KnuddelsServer.getToplistAccess().createOrUpdateToplist('hasOwnProperty', 'Weiterer Schlüssel');
+        assert(runner.getAvailableToplists().some(entry => entry.key === '__proto__'));
+        assert.equal(runner.getToplistRankings('toString'), null);
+        console.log('Speicherfunktionen: Filter, Paging, asynchrone Iteration, Batch-Updates, Listener und Quoten geprüft.');
+    } finally { test.cleanup(); }
+})().catch(error => { console.error(error); process.exitCode = 1; });

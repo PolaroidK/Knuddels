@@ -1,0 +1,4 @@
+# Werkzeugeigene Ausgabeorte des Emulators; temporäre Prüf- und Paketausgaben liegen unter build/emulator/ im Repository-Stamm.
+project/Emulator/node_modules/
+project/Emulator/data/
+project/Emulator/reports/

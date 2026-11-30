@@ -1,0 +1,38 @@
+/* Navigation und Katalograhmen verwenden die Bausteine der Verwaltungsoberfläche. */
+.games-page{--games-bar-height:48px;--games-line:var(--interface-line);display:grid;grid-template-rows:48px minmax(0,1fr) auto;height:100%;margin:0;overflow:hidden;background:var(--channel-ground);background-image:var(--interface-stripes)}
+html{height:100%;overflow:hidden}.games-page *{box-sizing:border-box}.games-page [hidden]{display:none!important}
+.games-page .games-bar{position:relative;grid-row:1;display:flex;align-items:center;gap:8px;min-width:0;padding:2px 8px;z-index:5}
+.games-page .games-nav{display:flex;align-items:center;gap:4px;min-width:0;flex:none}
+.games-page .games-tab,.games-page .header-action{display:flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}
+.games-page .games-tab{padding-inline:7px}
+.games-page .games-tab[aria-pressed=true]{color:var(--channel-ink);text-decoration:underline;text-decoration-color:var(--channel-accent-hover);text-decoration-thickness:2px;text-underline-offset:7px}
+.games-page .games-bar button:hover:not(:disabled){border-color:transparent;color:var(--channel-ink)}
+.games-page .header-action .hog-icon,.games-page .games-tab .hog-icon{width:18px!important;height:18px!important;flex:0 0 18px}
+.games-page .games-secondary{display:flex;align-items:center;gap:8px;margin-left:auto;min-width:0}
+.games-page .games-tools,.games-page .header-meta{display:flex;align-items:center;gap:2px;min-width:0}
+.games-page .header-meta{border-left:1px solid var(--games-line);padding-left:8px}
+.games-page .header-action{padding-inline:7px}
+.games-page .games-more{margin-left:auto;border-color:var(--games-line);background:var(--channel-surface)}
+.games-page .games-home{flex:none;width:36px;padding:6px}
+.games-page .games-home>span:not(.hog-icon){display:none}
+.games-page #open-lobbies-count{display:grid;place-items:center;min-width:18px;height:18px;border-radius:12px;padding:0 4px;background:var(--channel-accent-hover);color:var(--channel-ground);font-size:11px}
+.games-page .games-banner{position:relative;grid-row:2;display:flex;align-items:center;justify-content:center;padding:0 5vw;min-width:0;overflow:hidden;border-bottom:1px solid var(--channel-line);text-align:center}
+.games-page .games-brand-emblem{position:absolute;z-index:1;top:50%;width:clamp(70px,7.2vw,116px);max-height:calc(100% - 4px);object-fit:contain;pointer-events:none;transform:translateY(-50%) scale(1.14);filter:brightness(.76) saturate(.62) contrast(.94) drop-shadow(0 2px 3px rgb(0 0 0 / 55%))}
+.games-page .games-brand-emblem-left{left:clamp(20px,9vw,220px)}
+.games-page .games-brand-emblem-right{right:clamp(20px,9vw,220px)}
+.games-page .games-brand{position:relative;z-index:1;display:grid;justify-items:center;gap:6px;width:100%;margin:0;padding:1px 0 7px;color:var(--channel-ink);line-height:1;text-align:center}
+.games-page .games-brand-title{display:block;font-family:"Trebuchet MS","Segoe UI",Tahoma,sans-serif;font-size:clamp(34px,4.45vw,68px);font-style:italic;font-weight:900;letter-spacing:-1px;line-height:.92;transform:scaleX(1.16);background:linear-gradient(180deg,#fff 0%,#edf3ff 42%,#a9bbd9 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 2px 7px color-mix(in srgb,var(--channel-accent) 20%,transparent))}
+.games-page .games-brand-subtitle{display:flex;align-items:center;gap:13px;width:min(82vw,880px);color:var(--channel-muted);font-family:"Segoe UI",Tahoma,sans-serif;font-size:clamp(15px,1.45vw,22px);font-weight:650;letter-spacing:.15px;line-height:1.6;white-space:nowrap}
+.games-page .games-brand-subtitle::before,.games-page .games-brand-subtitle::after{flex:1 1 64px;height:1px;content:"";background:linear-gradient(90deg,transparent,var(--channel-line),var(--channel-accent))}
+.games-page .games-brand-subtitle::after{background:linear-gradient(90deg,var(--channel-accent),var(--channel-line),transparent)}
+.games-page .games-hub{grid-row:2;min-height:0;background-color:var(--channel-ground);background-image:var(--interface-stripes);overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--games-line) transparent;scrollbar-gutter:stable}
+.games-page .games-hub::-webkit-scrollbar{display:block;width:7px}
+.games-page .games-hub::-webkit-scrollbar-thumb{background:var(--games-line);border-radius:8px}
+.games-page .catalog-footer{grid-row:3;display:flex;align-items:center;justify-content:flex-end;gap:8px;min-height:40px;padding:2px 10px;border-top:1px solid var(--games-line);background:var(--channel-ground);background-image:var(--interface-stripes);font-size:12px}
+.games-page #catalog-progress{margin-right:auto;color:var(--channel-muted)}
+.games-page .catalog-footer button{min-height:36px;padding:7px 8px;font-size:12px}
+.games-page .catalog-note{display:grid;justify-items:center;align-content:center;gap:12px;min-height:100%;padding:20px;text-align:center}
+.games-page .catalog-note h2{margin:0;font-size:18px;font-weight:600;line-height:1.4}
+.games-page .catalog-note p{margin:0;color:var(--channel-muted);font-size:13px;line-height:1.6}
+.games-page .catalog-status{position:fixed;z-index:8;right:8px;bottom:40px;left:8px}
+.games-page .catalog-status button{margin-left:12px}

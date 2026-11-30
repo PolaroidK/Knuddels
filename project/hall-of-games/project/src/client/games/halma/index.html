@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Knuddel-Halma | Hall of Games</title>
+  <link rel="stylesheet" href="styles/halma.css"><link rel="stylesheet" href="styles/halma-board.css">
+  <link rel="stylesheet" href="../../styles/game-help.css"><link rel="stylesheet" href="../../styles/game-viewport.css">
+  <link rel="stylesheet" href="../../styles/game-frame.css"><link rel="stylesheet" href="../../styles/game-overlays.css">
+  <script defer src="../../app/channel-theme.js"></script><script defer src="../../app/hog-sound-catalog.js"></script><script defer src="../../app/hog-sound.js"></script><script defer src="../../app/hog-defeat.js"></script><script defer src="../../app/hog-game-sounds.js"></script><script defer src="../../app/hog-board-result.js"></script><script defer src="../../app/hog-state-sync.js"></script>
+  <script defer src="../../app/hog-runtime-activity.js"></script>
+  <script defer src="../../app/hog-victory-overlay.js"></script><script defer src="../../app/hog-victory-particles.js"></script>
+  <script defer src="../../app/hog-victory-timeline.js"></script><script defer src="../../app/hog-victory-sound.js"></script>
+  <script defer src="../../app/hog-victory-fireworks.js"></script><script defer src="../../app/hog-victory.js"></script>
+  <script defer src="../../app/hog-resign-confirmation.js"></script><script defer src="app/halma-transport.js"></script>
+  <script defer src="app/halma-well-map.js"></script><script defer src="app/halma-state.js"></script>
+  <script defer src="app/halma-playback.js"></script><script defer src="app/halma-board.js"></script>
+  <script defer src="app/halma-viewport.js"></script><script defer src="app/halma-game.js"></script>
+  <script defer src="../../app/game-help.js"></script><script defer src="../../app/gameViewportMetrics.js"></script>
+  <script defer src="../../app/gameFrame.js"></script>
+<link rel="stylesheet" href="../../styles/hog-board-result.css"></head>
+<body data-game-help="halma" data-game-id="halma">
+  <main id="game" hidden>
+    <header><b>Knuddel-Halma</b><span id="version"></span></header>
+    <section id="players" aria-label="Spielende"></section>
+    <section id="table" aria-label="Halma-Spieltisch">
+      <div id="board-viewport" tabindex="0" aria-label="Brettansicht, vergrößert mit Wischen oder Pfeiltasten verschiebbar">
+        <section id="board" aria-label="Halma-Spielbrett"></section>
+        <section id="result" class="halma-result" aria-label="Partieergebnis" hidden data-hog-result="#table" data-hog-result-actions="#replay">
+          <div class="result-card" data-hog-result-body><img id="result-figure" alt=""><h1 id="result-title"></h1><p id="result-detail"></p><button id="replay" type="button">Zur Lobby</button></div>
+        </section>
+      </div>
+    </section>
+    <div class="board-tools" aria-label="Brettgröße"><span id="board-hint" hidden></span><button id="zoom-out" type="button" aria-label="Brett verkleinern">−</button><button id="zoom-fit" type="button" aria-label="Ganzes Brett anzeigen">Ganzes Brett</button><button id="zoom-in" type="button" aria-label="Brett vergrößern">+</button></div>
+    <section class="controls"><p id="turn" role="status">Warte auf den Zug …</p><button id="resign" type="button">Aufgeben</button></section>
+  </main>
+</body>
+</html>

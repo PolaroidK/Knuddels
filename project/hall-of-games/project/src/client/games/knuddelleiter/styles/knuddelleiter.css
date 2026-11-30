@@ -1,0 +1,297 @@
+/* Spielstand und Aktionen bleiben neben dem verschiebbaren Originalmaterial erreichbar. */
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+* {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+#loading {
+  display: grid;
+  place-items: center;
+  min-height: var(--hog-view-height,100vh);
+  background: #071727;
+  color: #e4c16e;
+  font: 700 16px Georgia, serif;
+}
+#game {
+  height: var(--hog-view-height,100vh);
+  min-height: 0;
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr) auto;
+  gap: 8px;
+  padding: 10px;
+  background:
+    radial-gradient(
+      ellipse at top,
+      #173b39,
+      #071727 80%);
+  color: #f5f3f8;
+  font: 14px/1.35 Arial, sans-serif;
+}
+header {
+  position: relative;
+  min-height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-right: 0;
+}
+header h1 {
+  margin: 0;
+  color: #e4c16e;
+  font: 700 22px Georgia, serif;
+}
+button,
+summary {
+  font: inherit;
+  font-weight: 700;
+}
+button {
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid #a9955c;
+  border-radius: 9px;
+  background: #142f35;
+  color: #f8edd0;
+  cursor: pointer;
+}
+button:disabled {
+  cursor: default;
+  opacity: .5;
+}
+button:focus-visible,
+summary:focus-visible,
+#board-viewport:focus-visible {
+  outline: 3px solid #ffe69c;
+  outline-offset: 2px;
+}
+#players {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  min-width: 0;
+}
+.player-card {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr);
+  column-gap: 7px;
+  align-items: center;
+  padding: 6px 9px;
+  text-align: left;
+  background: #0b2229;
+  border-color: #52706b;
+}
+.player-card img {
+  width: 26px;
+  height: 30px;
+  object-fit: contain;
+  grid-row: span 2;
+}
+.player-card b {
+  font-size: 14px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.player-card small {
+  font-size: 14px;
+  color: #d1dfd3;
+  overflow-wrap: anywhere;
+}
+.player-card.active-player {
+  border-color: #f4d475;
+  box-shadow: inset 0 0 0 1px #e5bd58, 0 0 12px #dfb44b20;
+}
+.player-card:disabled {
+  opacity: 1;
+}
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px;
+  border: 1px solid #52706b;
+  border-radius: 12px;
+  background: #0a1d29;
+  min-width: 0;
+}
+.turn-copy {
+  flex: 1;
+  min-width: 0;
+}
+.controls b,
+.controls small {
+  display: block;
+  overflow-wrap: anywhere;
+}
+.controls b {
+  font-size: 14px;
+}
+.controls small {
+  margin-top: 3px;
+  font-size: 14px;
+  color: #d7dfd3;
+}
+.controls #clock {
+  color: #ffdb7d;
+}
+.controls #action-error {
+  color: #ffcebe;
+}
+.roll-button {
+  min-width: 130px;
+  background: linear-gradient(#f2d78e, #bd8c32);
+  color: #1b2732;
+  box-shadow: inset 0 1px #fff8, 0 3px 8px #0008;
+}
+.resign-actions {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+
+
+
+.history {
+  position: relative;
+  font-size: 14px;
+  color: #d1d9d0;
+}
+.history summary {
+  cursor: pointer;
+  padding: 3px 0;
+}
+.history p {
+  position: absolute;
+  z-index: 30;
+  bottom: 100%;
+  left: 0;
+  width: min(380px, 70vw);
+  max-height: 160px;
+  overflow: auto;
+  margin: 0;
+  padding: 12px;
+  background: #0a2029;
+  border: 1px solid #a9955c;
+  border-radius: 9px;
+  overflow-wrap: anywhere;
+}
+@media (min-width:900px) {
+  #game {
+    grid-template-columns: 220px minmax(0, 1fr);
+    grid-template-rows: auto auto minmax(0, 1fr) auto;
+    grid-template-areas: "header table" "players table" ". table" "controls table";
+  }
+  header {
+    grid-area: header;
+    display: block;
+    padding: 0;
+  }
+  header h1 {
+    margin-bottom: 10px;
+  }
+
+
+  #players {
+    grid-area: players;
+    grid-template-columns: 1fr;
+  }
+  .controls {
+    grid-area: controls;
+    flex-wrap: wrap;
+  }
+  .turn-copy {
+    flex-basis: 100%;
+    order: -1;
+  }
+  .controls .roll-button {
+    flex: 1;
+  }
+  .resign-actions {
+    flex-basis: 100%;
+  }
+  .resign-actions button {
+    flex: 1;
+  }
+  #table {
+    grid-area: table;
+  }
+}
+@media (max-width:520px) {
+  #game {
+    padding: 6px;
+    gap: 5px;
+  }
+  header h1 {
+    font-size: 20px;
+  }
+  header {
+    padding-right: 0;
+  }
+  .player-card {
+    padding: 5px;
+    column-gap: 4px;
+    grid-template-columns: 24px minmax(0, 1fr);
+  }
+  .player-card b {
+    font-size: 14px;
+  }
+  .player-card img {
+    width: 24px;
+    height: 28px;
+  }
+  .controls {
+    flex-wrap: wrap;
+    padding: 6px;
+    gap: 6px;
+  }
+  .turn-copy {
+    order: -1;
+    flex-basis: 100%;
+  }
+  .controls .roll-button {
+    flex: 1;
+  }
+  .controls small {
+    font-size: 14px;
+  }
+  .history {
+    display: none;
+  }
+}
+@media (max-height:480px) and (min-width:521px) {
+  #game {
+    padding: 5px;
+    gap: 4px;
+  }
+  header {
+    min-height: 44px;
+  }
+  #players {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .player-card {
+    padding: 4px 6px;
+  }
+  .history {
+    display: none;
+  }
+  .controls {
+    padding: 4px 6px;
+  }
+  .controls small {
+    font-size: 14px;
+  }
+}
+
+#version { margin-left:auto; }
+.hog-game-help-button,.hog-game-help-close { min-height:44px; min-width:44px; }

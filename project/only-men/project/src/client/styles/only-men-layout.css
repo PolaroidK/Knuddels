@@ -1,0 +1,11 @@
+:root{--radius:14px;--popup-radius:22px}
+html,body{height:100%;margin:0;overflow:hidden;background:var(--onlymen-channel-bg)}
+body{padding:10px}
+.lounge{position:relative;min-height:0;overflow:hidden;padding:14px;border:1px solid var(--line);border-radius:var(--popup-radius);background:#1a1619}
+.overlay-close{position:absolute;top:10px;right:10px;z-index:2;display:grid;width:30px;height:30px;place-items:center;padding:0;border:1px solid #76636b;border-radius:50%;background:#211b20;color:var(--onlymen-text-bright);font-size:22px;font-weight:400;line-height:1}.overlay-close:hover,.overlay-close:focus{border-color:#ef7773;background:#35262c;color:#fff;outline:0}
+.top{position:relative;height:62px;display:flex;align-items:center;justify-content:center;margin:-14px -14px 0;padding:0 52px 0 14px;border-bottom:1px solid var(--line);background:#211b20}
+.top img{width:175px;height:auto}
+.top-copy{position:absolute;right:52px;color:var(--onlymen-text);font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.lounge-grid{padding-top:14px}
+@media(max-width:760px){body{padding:8px}.top-copy{display:none}}
+@media(max-width:390px){.top img{width:140px}}

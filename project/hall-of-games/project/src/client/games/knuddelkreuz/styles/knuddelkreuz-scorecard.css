@@ -1,0 +1,20 @@
+/* Originaldruck und alle dynamischen Trefferflächen teilen exakt dieselben 1600 × 450 Einheiten. */
+.score-sheet-viewport{min-width:0;overflow-x:auto;overflow-y:hidden;overscroll-behavior-inline:contain;scrollbar-color:#d8b85f #251f35;scrollbar-width:thin}
+.score-sheet{--sheet-units:450;position:relative;width:100%;min-width:920px;aspect-ratio:1600/450;color:#fff4d2;background:url("../assets/knuddelkreuz-scorecard-wide-v2.svg") center/100% 100% no-repeat;filter:drop-shadow(0 10px 12px #0008)}
+.score-sheet>header{position:absolute;inset:0 6.8% auto 8.2%;height:21%;display:grid;grid-template-columns:1fr 1.15fr .7fr;align-items:center;gap:8px}
+.score-sheet header>div{min-width:0}.score-sheet small{display:block;color:#f0c653;font-size:12px;font-weight:600;letter-spacing:.5px}
+.sheet-title strong{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:Georgia,serif;font-size:18px}
+.sheet-misses{text-align:center}.sheet-misses #misses{display:flex;justify-content:center;gap:5px;margin:3px 0}.sheet-misses #misses span{display:grid;place-items:center;width:19px;height:19px;border:1px solid #d7a933;border-radius:50%;background:#10254a;color:#ffc6b3;font-size:17px;line-height:1}
+.sheet-misses #misses span.missed{border-color:#f18879;background:#713e51}.sheet-misses em{display:block;font-size:12px;font-style:normal;white-space:nowrap;color:#e9d49b}
+.sheet-total{text-align:right}.sheet-total strong{display:block;font-size:34px;line-height:1}
+.score-sheet>#rows{position:absolute;inset:0}.score-row{position:absolute;top:calc(100% * var(--row-y) / var(--sheet-units));width:100%;height:0}
+.row-red{--row-y:139}.row-yellow{--row-y:218}.row-green{--row-y:297}.row-blue{--row-y:376}
+.row-heading,.row-meta{position:absolute;top:0;width:8.2%;transform:translateY(-50%);color:#fff4d2;text-align:center;font-size:14px;line-height:1.25}
+.row-heading{left:1.5%}.row-meta{right:1.5%;display:grid;gap:2px}.row-meta small,.row-meta em{font-size:14px;font-weight:600;font-style:normal;color:inherit}
+.number-track{position:absolute;inset:0;height:0}.number-track button{position:absolute;top:0;width:44px;height:44px;min-height:44px;padding:0;border:2px solid transparent;border-radius:50%;transform:translate(-50%,-50%);background:transparent;color:transparent;touch-action:manipulation}
+.number-track button:disabled{opacity:1}.number-track button.skipped{opacity:.48}.number-track button.skipped:after{position:absolute;top:50%;left:18%;width:64%;height:1px;background:#624932;content:""}
+.number-track button.crossed:after{position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-52%);color:#311a0c;font-family:"Segoe Print",cursive;font-size:32px;font-weight:800;line-height:1;text-shadow:0 1px #fff7;content:"×"}
+.number-track button.available{border-color:#fff0af;box-shadow:0 0 0 2px #a8761988,0 0 12px #ffd46488;cursor:pointer;animation:offer-pulse 1.35s ease-in-out infinite}
+.number-track button.available:hover,.number-track button.available:focus-visible{outline:2px solid #17122e;outline-offset:2px}
+.score-sheet-viewport::-webkit-scrollbar{height:9px}.score-sheet-viewport::-webkit-scrollbar-thumb{border:2px solid #251f35;border-radius:9px;background:#d8b85f}
+.sheet-misses small,.sheet-misses em{line-height:1}

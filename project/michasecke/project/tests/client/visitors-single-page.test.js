@@ -1,0 +1,14 @@
+'use strict';
+const assert=require('assert'),fs=require('fs'),path=require('path');
+const client=path.resolve(__dirname,'..','..','src','client');
+const view=fs.readFileSync(path.join(client,'views','visitors.js'),'utf8');
+const template=fs.readFileSync(path.join(client,'templates','visitors-template.js'),'utf8');
+const style=fs.readFileSync(path.join(client,'styles','presentation.css'),'utf8');
+const theme=fs.readFileSync(path.join(client,'styles','channel-theme.css'),'utf8');
+assert(view.includes('pageSize=3'),'Besucher werden in kleinen Seiten dargestellt.');
+assert(view.includes('pages=1+Math.ceil(visitors.length/pageSize)'),'Das Profil bleibt die erste Seite vor dem Besucherverzeichnis.');
+assert(view.includes('M.pager('),'Besucher und Stammgäste lassen sich mit Pfeilen wechseln.');
+assert(view.includes('visitors.slice(start,start+pageSize)'),'Jede Verzeichnisseite zeigt nur ihre Einträge.');
+assert(template.includes('visitorPager'),'Die Besucheransicht enthält die Seitennavigation.');
+assert(style.includes('.visitorRows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}'),'Die Besucherliste nutzt ein kompaktes Raster.');
+assert(theme.includes('.tag{display:inline-flex;align-items:center;'),'Status-Tags dürfen nicht als unlesbarer Balken erscheinen.');

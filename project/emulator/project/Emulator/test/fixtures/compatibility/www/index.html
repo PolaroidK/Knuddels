@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="de">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Kompatibilitätsprobe</title>
+<style>body{font:16px 'Segoe UI',sans-serif;padding:20px;background:#eef2ff;color:#20253a}button{padding:12px;margin:5px;border-radius:7px;border:1px solid #9ba7cc;background:white;cursor:pointer}pre{white-space:pre-wrap;background:white;padding:14px;border-radius:8px}</style></head>
+<body><h1>Kompatibilitätsprobe</h1><p id="client"></p>
+<button onclick="Client.sendEvent('ping', {})">Status prüfen</button><button onclick="Client.sendEvent('broadcast', {})">Alle Fenster erreichen</button>
+<button onclick="Client.sendEvent('pay', {})">1 Testknuddel bezahlen</button><button onclick="Client.sendEvent('quest', {})">Questschritt lösen</button>
+<button onclick="Client.sendEvent('points', {})">10 Punkte erhalten</button><pre id="result">Bereit für den Test.</pre>
+<button onclick="Client.sendEvent('shop', {})">Testshop öffnen</button><button onclick="Client.sendEvent('kcode', {})">KCode anzeigen</button>
+<script>
+document.getElementById('client').textContent = 'Client: ' + Client.getClientType() + ' · Ansicht: ' + Client.getHostFrame().getAppViewMode();
+['pong','broadcast','payment','quest','points'].forEach(function(type) {
+    Client.addEventListener(type, function(event) { document.getElementById('result').textContent = type + '\n' + JSON.stringify(event.data, null, 2); });
+});
+</script></body></html>

@@ -1,0 +1,2 @@
+.tower-layout--solo{grid-template-columns:minmax(0,1fr)}
+.game-notice{min-height:1.25em;margin:8px 0 0!important;color:#c7d7e7!important;font-size:11px!important;line-height:1.35}.game-notice--error{color:#ffd19b!important}

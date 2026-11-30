@@ -1,0 +1,36 @@
+[hidden]{display:none!important}
+.konnekt-shell{display:flex;flex-direction:column;overflow:hidden}
+.konnekt-topbar{min-height:48px;flex:none}
+.konnekt-game{display:flex;flex:1;flex-direction:column;min-height:0;margin:8px auto}
+.match-head{flex:none;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:12px;padding:8px 12px;min-height:0}
+.match-head .players{display:grid;font-size:14px;line-height:1.35}
+.match-head .players span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.match-head .players b{font-size:10px}
+.match-head button,.play-again{min-height:44px;font-size:14px}
+.turn-badge{position:static;max-width:100%;margin:0;white-space:normal;overflow-wrap:anywhere;transform:none;text-align:center}
+.turn-badge,.board-help{font-size:14px;line-height:1.35}
+#match-status:empty{display:none}
+.board-stage{flex:1;min-height:0;overflow:visible;padding:57px 14px 15px}
+.board-stack,.konnekt-game.is-finished .board-stack{flex:none;width:min(580px,100%,calc((100cqh - 10px)*7/6));aspect-ratio:auto}
+.knuddel-board{position:relative;inset:auto;width:100%;height:auto;grid-template-rows:repeat(6,auto)}
+.slot{max-height:none}
+.column-guides{top:-50px;height:44px}
+.column-guide img{width:26px;height:26px}
+.slot.preview{outline:2px solid #fff0b3;outline-offset:1px;filter:brightness(1.16)}
+.slot.preview .knuddel{opacity:.72;transform:translateY(-12%)}
+.konnekt-game.is-finished .board-stack{width:min(580px,100%,calc((100cqh - 72px)*7/6))}
+.konnekt-game.is-finished .column-guides{display:none}
+.result-message{font-size:14px}
+@media(max-width:620px){
+ .konnekt-game{margin:5px auto}.match-head{grid-template-columns:minmax(0,1fr) auto;gap:6px;padding:8px}
+ .match-head .turn-badge{grid-column:1/-1;grid-row:2}.match-head #match-status{grid-column:1/-1}
+ .board-stage{padding:57px 4px 15px}
+}
+@media(max-height:520px) and (orientation:landscape){
+ .konnekt-game{display:grid;grid-template-columns:220px minmax(0,1fr);gap:9px;width:calc(100% - 18px);margin:6px auto}
+ .match-head{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:14px}
+ .match-head .players{gap:5px}.match-head button{margin-top:auto}
+ .board-stage{height:100%;margin:0;padding:53px 10px 9px}
+ .konnekt-game.is-finished .board-stage{padding-top:8px}
+ .konnekt-game.is-finished .board-stack{width:min(580px,100%,calc((100cqh - 65px)*7/6))}
+}

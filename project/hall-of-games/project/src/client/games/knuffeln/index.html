@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Knuffeln | Hall of Games</title>
+  <link rel="preload" as="image" href="../../assets/scorecards/knuffeln-scorecard-printed-v1.png">
+  <link rel="stylesheet" href="styles/knuffeln.css">
+  <link rel="stylesheet" href="../../styles/hog-dice-result.css">
+  <link rel="stylesheet" href="styles/knuffeln-scorecard.css">
+  <link rel="stylesheet" href="styles/knuffeln-scorecards.css">
+  <link rel="stylesheet" href="styles/knuffeln-play-area.css">
+  <link rel="stylesheet" href="styles/knuffeln-players.css">
+  <link rel="stylesheet" href="styles/knuffeln-finish.css">
+  <link rel="stylesheet" href="../../styles/game-help.css">
+  <script defer src="../../app/channel-theme.js"></script><script defer src="../../app/hog-sound-catalog.js"></script><script defer src="../../app/hog-sound.js"></script><script defer src="../../app/hog-defeat.js"></script><script defer src="../../app/hog-game-sounds.js"></script><script defer src="../../app/hog-victory-sound.js"></script><script defer src="../../app/hog-board-result.js"></script>
+  <script defer src="../../app/hog-state-sync.js"></script>
+  <script defer src="../../app/game-notice.js"></script>
+  <script defer src="../../app/hog-resign-confirmation.js"></script>
+  <script defer src="../../app/hog-dice3d-math.js"></script><script defer src="../../app/hog-dice3d-assets.js"></script><script defer src="../../app/hog-dice3d-scene.js"></script>
+  <script defer src="../../app/hog-dice3d.js"></script>
+  <script defer src="../../app/hog-dice3d-value-highlight.js"></script>
+  <script defer src="../../app/hog-player-dice-colours.js"></script>
+  <script defer src="../../app/hog-dice-throw-physics.js"></script>
+  <script defer src="../../app/hog-dice-result-motion.js"></script><script defer src="../../app/hog-dice-roll.js"></script>
+  <script defer src="app/knuffeln-transport.js"></script>
+  <script defer src="app/knuffeln-scorecards.js"></script>
+  <script defer src="app/knuffeln-game.js"></script>
+  <script defer src="../../app/game-help.js"></script>
+<link rel="stylesheet" href="../../styles/game-viewport.css"><link rel="stylesheet" href="../../styles/game-frame.css"><link rel="stylesheet" href="../../styles/game-overlays.css"><script defer src="../../app/gameViewportMetrics.js"></script><script defer src="../../app/hog-runtime-activity.js"></script><script defer src="../../app/gameFrame.js"></script><link rel="stylesheet" href="../../styles/hog-board-result.css"></head>
+<body data-game-help="knuffeln" data-game-id="knuffeln" data-hog-dice-set="player" data-hog-dice-colors="red">
+  <main class="knuffeln-shell" id="game" hidden>
+    <header class="knuffeln-topbar"><strong>Knuffeln</strong><span>Hall of Games</span><span id="version"></span></header>
+    <section class="knuffeln-layout">
+      <section class="knuffeln-table"><header><p id="status" role="status" aria-live="polite">Partie wird vorbereitet …</p></header><section class="play-area" aria-label="Dein Würfelbereich"><div class="play-surface"><section class="held-tray" aria-label="Würfelablage"><span>Behalten</span><div class="held-dice" id="held-dice"></div></section><div id="dice" class="dice-tray" aria-label="Deine Würfel"></div></div></section><div class="actions"><button id="roll" type="button">Würfeln</button><button id="resign" type="button">Aufgeben</button></div><section class="finish" id="finish" hidden data-hog-result=".play-area" data-hog-result-actions="#replay"><strong id="finish-title"></strong><button id="replay" type="button">Neue Partie</button></section></section>
+      <section class="scorecards" id="scorecards" aria-label="Wertungsblöcke aller Spieler" tabindex="0" hidden></section>
+    </section>
+  </main>
+</body>
+</html>

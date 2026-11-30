@@ -1,0 +1,20 @@
+// Verwaltet Eingaben, Timer und die sequenzielle Darstellung autoritativer Züge.
+(function () {
+  var sounds = window.HogGameSounds && HogGameSounds.create();
+  var current = null, queued = [], busy = false, requestPending = false, resultShown = {}, timerNode = document.getElementById('timer'), resignation;
+  function seconds(state) { return state && state.turnDeadline ? Math.max(0, Math.ceil((state.turnDeadline - Date.now()) / 1000)) : -1; }
+  function render(state) { HogMerkmaleView.render(state, { locked: busy || requestPending, seconds: seconds(state), actions: { choose: choose, place: place } }); }
+  function action(send) { if (!current || current.phase === 'finished' || current.turn !== 'you' || !current.legal || busy || requestPending) { return; } requestPending = true; render(current); send(); }
+  function choose(piece) { action(function () { HogMerkmaleTransport.choose(piece); }); }
+  function place(field) { action(function () { HogMerkmaleTransport.place(field); }); }
+  function isMove(before, after) { return !!(before && before.id === after.id && after.last && (!before.last || before.last.type !== after.last.type || before.last.piece !== after.last.piece || before.last.field !== after.last.field)); }
+  function drain() { var next, before; if (busy || !queued.length) { return; } next = queued.shift(); before = current; requestPending = false; if (sounds) { sounds.pause(); } if (isMove(before, next) && window.HogMerkmaleMotion) { busy = true; render(before); var landed = !next.restore && window.HogSound ? HogSound.cue('piece-place') : null; HogMerkmaleMotion.play(before, next, function () { if (landed) { landed(); } current = next; busy = false; render(next); afterRender(next); drain(); }); return; } current = next; render(next); afterRender(next); drain(); }
+  function afterRender(state) { if (sounds) { sounds.update({ id: state.id, active: state.phase !== 'finished', myTurn: state.turn === 'you', deadline: state.turnDeadline, restored: state.restore }); } if (window.HogDefeat) { HogDefeat.forWinner(state); } if (state.phase === 'finished' && state.winner === 'you' && !resultShown[state.id]) { resultShown[state.id] = true; window.setTimeout(function () { if (current && current.id === state.id && current.phase === 'finished' && window.HogVictory) { HogVictory.playForWinner(state, { container: document.getElementById('result'), sound: !!(window.Client && Client.pageData && Client.pageData.sound) }); } }, 900); } }
+  function receive(state) { if (state.phase === 'finished' && resignation) { resignation.reset(); } queued.push(state); drain(); }
+  function tick() { if (!current || current.phase === 'finished' || !current.turnDeadline) { timerNode.textContent = '–'; timerNode.classList.remove('urgent'); return; } var left = seconds(current); timerNode.textContent = left + ' s'; timerNode.classList.toggle('urgent', left <= 8); timerNode.setAttribute('aria-label', left + ' Sekunden verbleibend'); }
+  HogMerkmaleView.initialize(); document.getElementById('board').addEventListener('click', function (event) { var item = event.target.closest('.board-cell'), field; if (!item || !current || !current.legal || current.legal.type !== 'place') { return; } field = Number(item.dataset.field); if (current.legal.fields.indexOf(field) !== -1) { place(field); } });
+  document.getElementById('replay').addEventListener('click', function () { HogMerkmaleTransport.replay(); });
+  document.getElementById('version').textContent = window.Client && Client.pageData ? 'v' + Client.pageData.version : '';
+  HogMerkmaleTransport.onState(receive); HogMerkmaleTransport.onError(function (error) { if (sounds && current && current.phase !== 'finished') { sounds.error(); } requestPending = false; if (current) { render(current); } document.getElementById('status').textContent = error.message || 'Das war gerade nicht möglich.'; });
+  window.setInterval(tick, 250); resignation = HogResignConfirmation.attach(document.getElementById('resign'), function () { requestPending = true; if (current) { render(current); } HogMerkmaleTransport.resign(); }); HogMerkmaleTransport.connect();
+}());

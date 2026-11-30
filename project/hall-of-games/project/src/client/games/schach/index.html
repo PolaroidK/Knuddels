@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Schach | Hall of Games</title><link rel="stylesheet" href="styles/schach.css"><link rel="stylesheet" href="styles/schach-spielkopf.css"><link rel="stylesheet" href="../../styles/game-help.css"><script defer src="../../app/channel-theme.js"></script><script defer src="../../app/hog-sound-catalog.js"></script><script defer src="../../app/hog-sound.js"></script><script defer src="../../app/hog-defeat.js"></script><script defer src="../../app/hog-game-sounds.js"></script><script defer src="../../app/hog-board-result.js"></script>
+  <script defer src="../../app/game-notice.js"></script><script defer src="../../app/hog-state-sync.js"></script><script defer src="../../app/hog-victory-overlay.js"></script><script defer src="../../app/hog-victory-particles.js"></script><script defer src="../../app/hog-victory-timeline.js"></script><script defer src="../../app/hog-victory-sound.js"></script><script defer src="../../app/hog-victory-fireworks.js"></script><script defer src="../../app/hog-victory.js"></script><script defer src="../../app/hog-resign-confirmation.js"></script><script defer src="app/rules/ChessBoard.js"></script><script defer src="app/rules/ChessMoves.js"></script><script defer src="app/rules/ChessExecution.js"></script><script defer src="app/rules/ChessStatus.js"></script><script defer src="app/rules/ChessNotation.js"></script><script defer src="app/schach-transport.js"></script><script defer src="app/brett-ansicht.js"></script><script defer src="app/figuren-ansicht.js"></script><script defer src="app/markierungen.js"></script><script defer src="app/eingabe.js"></script><script defer src="app/umwandlung-dialog.js"></script><script defer src="app/zugliste.js"></script><script defer src="app/schach-engine.js"></script><script defer src="app/schach-view.js"></script><script defer src="app/schach-ui.js"></script><script defer src="../../app/game-help.js"></script><link rel="stylesheet" href="../../styles/game-viewport.css"><link rel="stylesheet" href="../../styles/game-frame.css"><link rel="stylesheet" href="../../styles/game-overlays.css"><script defer src="../../app/gameViewportMetrics.js"></script><script defer src="../../app/hog-runtime-activity.js"></script><script defer src="../../app/gameFrame.js"></script><link rel="stylesheet" href="../../styles/hog-board-result.css"></head>
+<body data-game-help="schach" data-game-id="schach">
+<main class="schach-shell">
+  <header class="schach-topbar"><strong>Schach</strong><span id="version"></span><button id="close" aria-label="Spiel schließen" type="button">×</button></header>
+  <section id="game" class="schach-game" hidden>
+    <header class="schach-head">
+      <div class="game-status"><p id="status" role="status" aria-live="polite">Partie wird vorbereitet …</p></div>
+      <div class="match-strip">
+        <article id="opponent-card" class="player-card compact-player"><img id="opponent-avatar" alt=""><div><small>Gegner</small><strong id="opponent-name"></strong><b id="opponent-clock">–</b></div></article>
+        <article id="player-card" class="player-card compact-player"><img id="player-avatar" alt=""><div><small>Du</small><strong id="player-name"></strong><b id="player-clock">–</b></div></article>
+      </div>
+      <nav class="match-tools" aria-label="Partieaktionen">
+        <details class="camera-menu"><summary>Ansicht</summary><div class="camera-tools" aria-label="Brettansicht">
+          <button data-camera="up" type="button" aria-label="Brett nach oben kippen">↟</button><button data-camera="left" type="button" aria-label="Brett nach links drehen">↶</button><button data-camera="reset" type="button">Zurücksetzen</button><button data-camera="right" type="button" aria-label="Brett nach rechts drehen">↷</button><button data-camera="down" type="button" aria-label="Brett nach unten kippen">↡</button>
+        </div></details>
+        <details class="match-details"><summary title="Züge und geschlagene Figuren">Züge</summary><div class="match-details-content">
+          <section class="captured"><small>Von dir geschlagen</small><div id="captured-by-you"></div></section>
+          <section class="move-panel"><header><strong>Partieprotokoll</strong><button id="copy-pgn" type="button">Partieprotokoll kopieren</button></header><ol id="move-list"></ol></section>
+          <section class="captured"><small>Deine geschlagenen Figuren</small><div id="captured-by-opponent"></div></section>
+        </div></details>
+        <div class="game-actions compact-actions"><button id="draw" type="button">Remis</button><button id="decline-draw" type="button" hidden>Ablehnen</button><button id="resign" type="button">Aufgeben</button></div>
+      </nav>
+    </header>
+    <section class="schach-layout"><section class="board-stage"><div class="chess-camera" id="camera"><div class="chess-board" id="board" aria-label="Schachbrett"></div></div></section></section>
+  </section>
+</main>
+<dialog id="promotion-dialog"><form method="dialog"><h2>Figur umwandeln</h2><p>Wähle deine neue Figur.</p><div id="promotion-options"></div></form></dialog>
+<section id="result-dialog" class="result-dialog" hidden data-hog-result="#camera" data-hog-result-actions="#result-replay"><h2 id="result-title"></h2><p id="result-reason"></p><button id="result-replay" type="button">Zur Lobby</button></section>
+<script defer src="app/vendor/hog-chess-three.js"></script><script defer src="app/schachViewportResize.js"></script><script defer src="app/drei-d-start.js"></script>
+</body></html>

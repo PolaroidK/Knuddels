@@ -1,0 +1,6 @@
+<Solution>
+  <Folder Name="/tests/">
+    <Project Path="tests/KnuddelsHotkeys.Tests/KnuddelsHotkeys.Tests.csproj" />
+  </Folder>
+  <Project Path="KnuddelsHotkeys.csproj" />
+</Solution>

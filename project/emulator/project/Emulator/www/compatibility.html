@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Kompatibilität und Testszenarien</title>
+    <style>
+        :root { color-scheme: dark; font-family: 'Segoe UI', sans-serif; background: #181825; color: #cdd6f4; }
+        body { max-width: 1140px; margin: auto; padding: 28px; }
+        h1 { margin-bottom: 8px; } h2 { font-size: 20px; margin-top: 0; } p { line-height: 1.6; }
+        a { color: #89b4fa; } button, input, select, textarea { font: inherit; border: 1px solid #585b70; border-radius: 6px; background: #313244; color: inherit; padding: 9px; }
+        button { cursor: pointer; } button:hover { border-color: #89b4fa; } input, textarea { box-sizing: border-box; max-width: 100%; }
+        input[type=checkbox] { padding: 0; } label { display: block; margin: 12px 0 5px; } textarea { width: 100%; min-height: 80px; }
+        .intro { color: #a6adc8; } .toolbar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 20px 0; }
+        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; } section { background: #1e1e2e; border: 1px solid #45475a; border-radius: 10px; padding: 20px; margin-bottom: 18px; }
+        .notice { border-left: 3px solid #fab387; padding-left: 14px; } .good { color: #a6e3a1; } .warn { color: #fab387; }
+        #result { min-height: 24px; } table { width: 100%; border-collapse: collapse; } td, th { text-align: left; vertical-align: top; padding: 12px 8px; border-bottom: 1px solid #45475a; }
+        th:first-child { width: 22%; } .views label { display: inline-flex; align-items: center; gap: 5px; margin-right: 12px; }
+        .quest { display: grid; grid-template-columns: minmax(120px, 1fr) 80px 80px auto; gap: 7px; margin: 9px 0; }
+        .quest input { width: 100%; } .small { color: #a6adc8; font-size: 13px; } #messages li { margin-bottom: 10px; }
+        @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } body { padding: 14px; } table { font-size: 13px; } }
+    </style>
+</head>
+<body>
+    <h1>Kompatibilität und Testszenarien</h1>
+    <p class="intro">Prüfe Voraussetzungen, Fehlerfälle und den Umfang der lokalen Nachbildung. Ein erfolgreicher lokaler Test bestätigt die hier beschriebenen Regeln; echte Geräte und Plattformdienste bleiben Teil der Abnahme.</p>
+    <div class="toolbar"><button id="refresh" type="button">Bericht aktualisieren</button><button id="download" type="button">Bericht speichern</button><span id="app-name"></span></div>
+    <section><h2>iOS und Verbindung</h2><div id="platform"></div></section>
+    <div class="grid">
+        <section>
+            <h2>Testkonto und Quests</h2>
+            <p class="small">Die Änderungen gelten nur für diesen Emulator und bleiben nach einem Neustart erhalten. Neue Testkonten starten mit 100 Knuddel.</p>
+            <label for="user">Nutzer oder App-Bot</label><select id="user"></select>
+            <p id="user-info" class="small"></p>
+            <label for="balance">Testguthaben in Knuddel</label><input id="balance" type="number" min="0" step="0.01" value="100">
+            <label for="daily-limit">Tageslimit in Testknuddeln (leer = unbegrenzt)</label><input id="daily-limit" type="number" min="0" step="0.01">
+            <p id="daily-info" class="small"></p><label><input id="reset-daily" type="checkbox"> Bisherigen Tagesverbrauch zurücksetzen</label>
+            <details><summary style="margin-top:18px;cursor:pointer">Nutzerprofil und Moderation</summary>
+                <label for="profile-age">Alter</label><input id="profile-age" type="number" min="0" max="150" step="1">
+                <label for="profile-status">Mitgliedsstatus</label><select id="profile-status"><option>Newbie</option><option>Family</option><option>Stammi</option><option>HonoryMember</option><option>Admin</option><option>SystemBot</option><option>Sysadmin</option></select>
+                <label for="profile-regdate">Registriert seit</label><input id="profile-regdate" type="date">
+                <label for="profile-ip">Simulierte IP-Adresse</label><input id="profile-ip" type="text" placeholder="127.0.0.1">
+                <label for="profile-talk">Rederecht</label><select id="profile-talk"><option>Default</option><option>TalkOnce</option><option>TalkPermanent</option><option>VIP</option><option>Moderator</option><option>NotInChannel</option></select>
+                <div id="profile-flags" class="views"></div>
+                <label for="profile-teams">Teams (durch Komma getrennt)</label><input id="profile-teams" type="text">
+                <label for="profile-photo">Profilfoto: URL oder /app/-Pfad</label><input id="profile-photo" type="text">
+                <label for="profile-readme">Readme</label><textarea id="profile-readme"></textarea>
+                <label for="payment-result">Antwort des Testshops</label><select id="payment-result"><option value="success">Erfolgreiche Antwort</option><option value="timeout">Zeitüberschreitung</option></select>
+                <label for="loyalty-points">Simulierte Treuepunkte</label><input id="loyalty-points" type="number" min="0" step="1">
+            </details>
+            <label>Verfügbare Ansichten im Testszenario</label><div id="views" class="views"></div>
+            <p class="small">Damit lassen sich fehlende Client-Fähigkeiten prüfen. Diese Auswahl ist eine Testvorgabe und keine bestätigte Liste nativer iOS- oder Android-Fähigkeiten.</p>
+            <label>Quests: Schlüssel, Ziel, Fortschritt</label><div id="quests"></div>
+            <button id="add-quest" type="button">Quest hinzufügen</button>
+            <div class="toolbar"><button id="save-user" type="button">Szenario übernehmen</button><button id="delete-user" type="button">Testnutzer löschen…</button></div>
+        </section>
+        <section>
+            <h2>Externe Domains</h2>
+            <p>Trage die genauen Hostnamen ein, die im Test erreichbar sein dürfen. Ohne Freigabe schlägt der Aufruf über die Server-API fehl.</p>
+            <label for="domains">Ein Hostname pro Zeile</label><textarea id="domains" placeholder="api.beispiel.de"></textarea>
+            <button id="save-domains" type="button">Freigaben übernehmen</button>
+            <p class="small">Lokale Freigaben bestätigen keine Freigabe durch Knuddels. Die dokumentierten Request-, Antwort- und Zeitfensterlimits gelten auch im Emulator.</p>
+            <h2 style="margin-top:28px">Beobachtete Abweichungen</h2><ul id="messages"></ul>
+        </section>
+    </div>
+    <p id="result" role="status" aria-live="polite"></p>
+    <div class="grid">
+        <section><h2>Channel und Plattformvorgaben</h2>
+            <label for="channel-topic">Channelthema</label><input id="channel-topic" type="text">
+            <label for="channel-talk">Schreibmodus</label><select id="channel-talk"><option value="Everyone">Alle dürfen schreiben</option><option value="OnlyWithTalkPermission">Nur mit Rederecht</option><option value="FilteredByModerators">Moderierter Testchannel</option></select>
+            <label><input id="channel-visible" type="checkbox"> Channel sichtbar</label>
+            <label for="database-limit">Lokales Datenbanklimit in MB</label><input id="database-limit" type="number" min="0.000001" step="0.001">
+            <label for="tax-rate">Simulierte Steuer auf App-Einnahmen in Prozent</label><input id="tax-rate" type="number" min="0" max="100" step="0.01">
+            <p class="small">Die Teststeuer wird pro Eingang auf volle Cent abgerundet. Dies ist eine lokale Rechenvorgabe und keine Bestätigung der Plattformabrechnung.</p>
+            <button id="save-platform" type="button">Vorgaben übernehmen</button>
+        </section>
+        <section><h2>Lokaler Testshop</h2>
+            <p>Der Shop verwendet ausschließlich Testguthaben. Ein Testkauf kann angenommen oder abgebrochen werden; echtes Geld wird nicht verwendet.</p>
+            <div id="purchases"></div>
+            <details><summary>Produkte und Boni konfigurieren</summary>
+                <label for="shop-catalog">Testshops und Produkte als JSON</label><textarea id="shop-catalog" style="min-height:180px"></textarea>
+                <label for="bonus-end">Bonusende: Unix-Zeitstempel in Millisekunden (0 = kein Bonus)</label><input id="bonus-end" type="number" min="0" step="1">
+                <button id="save-shops" type="button">Testprodukte übernehmen</button>
+            </details>
+        </section>
+    </div>
+    <section><h2>Lokale App-Instanzen</h2><p class="small">Tochterinstanzen haben getrennte Daten und können App-Ereignisse austauschen. Für Tochterchannel ist multiChannel=true erforderlich. Weitere registrierte Apps lassen sich im selben Testchannel starten.</p>
+        <div id="instances"></div>
+        <div class="toolbar"><input id="copy-channel" type="text" placeholder="Name des Tochterchannels (optional)" aria-label="Name des Tochterchannels"><button id="create-copy" type="button">Tochterinstanz starten</button></div>
+        <div class="toolbar"><select id="peer-app" aria-label="Zusätzliche registrierte App"></select><button id="create-peer" type="button">App im Testchannel starten</button></div>
+    </section>
+    <section><h2>Abdeckung der Dokumentation</h2><p id="sources" class="small"></p><table><thead><tr><th>Bereich</th><th>Stand</th><th>Umfang und Grenzen</th></tr></thead><tbody id="coverage"></tbody></table></section>
+    <script src="/emulator/compatibility-report.js"></script>
+</body>
+</html>

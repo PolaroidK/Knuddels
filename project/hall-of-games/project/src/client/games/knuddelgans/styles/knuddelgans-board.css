@@ -1,0 +1,133 @@
+/* Eine einzige Originalgrafik enthält Material, Nummern und sämtliche Sonderfelder. */
+#table {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-width: 1060px;
+  width: 100%;
+  justify-self: center;
+}
+.board-tools {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.board-tools #zoom-in,
+.board-tools #zoom-out {
+  min-width: 44px;
+  font-size: 20px;
+  padding: 4px 12px;
+}
+.board-tools button:disabled {
+  opacity: .42;
+  cursor: default;
+}
+#board-hint {
+  margin: 0;
+  flex-shrink: 0;
+  text-align: center;
+  color: #d4dccd;
+  font-size: 12px;
+}
+#board-scene {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  flex: 1;
+}
+#board-viewport {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  touch-action: pan-x pan-y;
+  border-radius: 12px;
+}
+#board {
+  position: relative;
+  isolation: isolate;
+  margin-inline: auto;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 2%;
+  background: #12372e url(../../../assets/boards/knuddelgans-board-v10.png) center/100% 100% no-repeat;
+  box-shadow: 0 10px 24px #000d, 0 0 0 1px #f3d88477;
+}
+.field-action {
+  position: absolute;
+  z-index: 20;
+  left: 50%;
+  top: 50%;
+  display: grid;
+  gap: 3px;
+  max-width: 54%;
+  padding: 12px 18px;
+  translate: -50% -50%;
+  text-align: center;
+  border: 1px solid #f4d475;
+  border-radius: 14px;
+  background:
+    linear-gradient(
+      135deg,
+      #112a37ed,
+      #06131ee8);
+  box-shadow: 0 10px 24px #000b;
+  color: #fff4c9;
+  opacity: 0;
+}
+.field-action b {
+  font: 700 clamp(14px, 3vw, 23px) Georgia, serif;
+  color: #f6d36f;
+}
+.field-action span {
+  font-size: 13px;
+  font-weight: bold;
+  line-height: 1.3;
+}
+.field-action.show {
+  opacity: 1;
+}
+.token {
+  position: absolute;
+  z-index: 6;
+  translate: -50% -50%;
+  width: 5.5%;
+  height: 5.5%;
+  object-fit: contain;
+  filter: drop-shadow(0 3px 2px #000c) drop-shadow(0 0 4px #ffe7a466);
+}
+.token.event-token {
+  width: 4.5%;
+  height: 4.5%;
+}
+.token.moving {
+  z-index: 9;
+  filter: drop-shadow(0 0 8px #ffe079);
+}
+.token.bridge {
+  filter: drop-shadow(0 0 9px #8ce9ff);
+}
+.token.maze {
+  filter: drop-shadow(0 0 9px #a7e679);
+}
+.token.death {
+  filter: drop-shadow(0 0 9px #ff8c75);
+}
+.token.resigned {
+  opacity: .38;
+  filter: grayscale(1);
+}
+@media (max-height:480px) {
+  #board-hint {
+    font-size: 11px;
+  }
+  .board-tools button {
+    min-height: 44px;
+    padding: 4px 10px;
+  }
+}

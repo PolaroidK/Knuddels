@@ -1,0 +1,20 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const path = require('node:path');
+const base = path.join(__dirname, '../../../src/backend/games/schach/shared');
+['ChessBoard.js', 'ChessMoves.js', 'ChessExecution.js', 'ChessStatus.js', 'ChessNotation.js'].forEach((file) => require(path.join(base, file)));
+const chess = global.HogChessRules;
+global.HOG = { game: {} };
+require(path.join(__dirname, '../../../src/backend/games/schach/domain/ChessClock.js'));
+const createClock = global.HOG.game.createChessClock;
+function perft(state, depth) { if (!depth) return 1; return chess.legalMoves(state).reduce((total, move) => { const next = chess.clone(state); chess.applyUnchecked(next, move, false); return total + perft(next, depth - 1); }, 0); }
+test('Perft Startstellung Tiefe 1 bis 4', () => { const state = chess.create(); [20, 400, 8902, 197281].forEach((value, index) => assert.equal(perft(state, index + 1), value)); });
+test('Perft Kiwipete Tiefe 1 bis 3', () => { const state = chess.create('r3k2r/p1ppqpb1/bn2pnp1/3PN3/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQkq - 0 1'); [48, 2039, 97862].forEach((value, index) => assert.equal(perft(state, index + 1), value)); });
+test('Perft Stellung 3 Tiefe 1 bis 4', () => { const state = chess.create('8/2p5/3p4/KP5r/1R3p1k/8/4P1P1/8 w - - 0 1'); [14, 191, 2812, 43238].forEach((value, index) => assert.equal(perft(state, index + 1), value)); });
+test('setzt en passant, Rochade und Umwandlung regelkonform um', () => { let state = chess.create('r3k2r/8/8/3pP3/8/8/8/R3K2R w KQkq d6 0 1'); assert.ok(chess.apply(state, { from: chess.index('e5'), to: chess.index('d6') })); assert.equal(state.board[chess.index('d5')], 0); state = chess.create('r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1'); assert.ok(chess.apply(state, { from: chess.index('e1'), to: chess.index('g1') })); assert.equal(state.board[chess.index('f1')], chess.PIECES.ROOK); state = chess.create('8/P7/8/8/8/8/8/k6K w - - 0 1'); assert.ok(chess.apply(state, { from: chess.index('a7'), to: chess.index('a8'), promotion: chess.PIECES.QUEEN })); assert.equal(state.board[chess.index('a8')], chess.PIECES.QUEEN); });
+test('Schachuhr zählt den aktiven Zug und wechselt korrekt', () => { const clock = createClock(), game = { timeMode: '3+0', state: { turn: 'w' } }; clock.start(game, 0); assert.equal(clock.remaining(game, 'w', 1000), 179000); assert.equal(clock.remaining(game, 'b', 1000), 180000); game.state.turn = 'b'; clock.switchTurn(game, 1000); assert.equal(clock.remaining(game, 'w', 1000), 179000); assert.equal(clock.remaining(game, 'b', 2000), 179000); });
+global.HOG.core = {};
+require(path.join(__dirname, '../../../src/backend/core/HogAiLevels.js'));
+require(path.join(__dirname, '../../../src/backend/core/HogBoardSearch.js'));
+require(path.join(__dirname, '../../../src/backend/games/schach/domain/ChessComputer.js'));
+test('Schachcomputer liefert auf jeder Stufe einen legalen serverseitigen Zug', () => { const computer = global.HOG.game.createChessComputer(), state = chess.create(); ['Anfänger', 'Leicht', 'Mittel', 'Stark', 'Meister'].forEach((level) => { const move = computer.choose(state, level); assert.ok(chess.legalMoves(state).some((candidate) => candidate.from === move.from && candidate.to === move.to && candidate.promotion === move.promotion)); }); });

@@ -1,0 +1,839 @@
+    /* Seitenfarben gezielt übernehmen. Semantische Farben auf inneren Elementen
+       (Rollen, Accountstatus, KCode) behalten ihre eigene Zuständigkeit. */
+    html[data-polaroid-theme] body,
+    html[data-polaroid-theme] #main,
+    html[data-polaroid-theme] #main #content {
+        color: var(--ac-text);
+        background-color: var(--ac-page);
+    }
+    /* Das native rote Zusatztheme setzt diese Eigenschaften ausdrücklich wichtig. */
+    html[data-polaroid-theme] body { background-image: none !important; }
+    html[data-polaroid-theme] #main h2 { color: rgb(175, 142, 232) !important; }
+    html[data-polaroid-theme] #main #content :is(h2, h3, h4, h5) {
+        color: rgb(175, 142, 232);
+        text-align: center;
+        font-weight: bold;
+    }
+    /* Die Rollenüberschrift enthält zwei native Profilspalten statt eines
+       einzelnen Titels. Deren Inhalt bleibt bündig zu den übrigen Profildaten. */
+    html[data-polaroid-theme] #main #content h3:has(> div > :is(.userReported, .userReporting)),
+    html[data-polaroid-theme] #main #content h3:has(> div > :is(.userReported, .userReporting)) > div {
+        text-align: left;
+        max-width: 100%;
+    }
+    html[data-polaroid-theme] #main #content .reportInfo h3,
+    html[data-polaroid-theme] #main #content .reportInfo h3 > div {
+        text-align: left;
+    }
+    html[data-polaroid-theme] #main #content .memberWrapper h3:has(.userReported, .userReporting),
+    html[data-polaroid-theme] #main #content .reportInfo h3 {
+        font-size: 14px;
+    }
+    /* Typ und übrige Fallfelder beginnen an derselben Wertespalte. */
+    .memberWrapper h3:has(> .ac-case-label) { display: flow-root; }
+    .memberWrapper .ac-case-label,
+    .memberWrapper .ac-case-value { box-sizing: border-box; padding: 0 !important; max-width: 100%; }
+    .memberWrapper .ac-case-label { width: 150px !important; }
+    .memberWrapper .ac-case-value { width: calc(100% - 150px) !important; overflow-wrap: anywhere; }
+    @media (max-width: 720px) {
+        .memberWrapper .ac-case-label,
+        .memberWrapper .ac-case-value { float: none !important; width: 100% !important; }
+        .memberWrapper .ac-case-label { margin-bottom: 4px; }
+        .memberWrapper .ac-case-value { margin-bottom: 8px; }
+    }
+    /* Native feste Titelspalten und die frühere Mindestbreite der Filter
+       dürfen den Inhaltsrahmen nicht auseinanderziehen. */
+    .reported-content-heading,
+    .reported-content-heading > div {
+        box-sizing: border-box;
+        display: flow-root;
+        float: none !important;
+        width: 100% !important;
+        max-width: 100%;
+        text-align: center !important;
+    }
+    .filter-controls { box-sizing: border-box; width: 100%; margin-bottom: 15px; font-size: 12px; clear: both; }
+    .filter-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; width: 100%; }
+    .filter-inputs,
+    .filter-translation { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; min-width: 0; }
+    .filter-inputs { flex: 1 1 490px; }
+    .filter-option { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 5px; max-width: 100%; cursor: pointer; font-size: 12px; }
+    .filter-controls .highlightLog { box-sizing: border-box; width: 150px; max-width: 100%; min-width: 0; }
+    .filter-controls input[type="checkbox"] { width: 14px; height: 14px; }
+    .filter-expand { margin-left: auto; min-width: 0; }
+    .filter-translation a,
+    .filter-expand a { overflow-wrap: anywhere; font-size: 12px; }
+    /* Suchfelder nutzen den Rahmen, ihre native Gruppierung bleibt erhalten. */
+    body #searchform {
+        display: flow-root;
+        box-sizing: border-box;
+        width: 900px;
+        max-width: 100%;
+        margin-left: auto;
+        margin-right: auto;
+    }
+    body #searchform > div,
+    body #searchform input,
+    body #searchform select { box-sizing: border-box; max-width: 100%; }
+    #searchform :is(.ac-search-label, .ac-search-value, .ac-search-relation, .ac-search-types) { float: left; box-sizing: border-box; }
+    #searchform .ac-search-label { width: 180px; line-height: 30px; }
+    #searchform .ac-search-value,
+    #searchform .ac-search-relation { width: calc((100% - 180px) / 2); }
+    #searchform .ac-search-value { padding-right: 12px; }
+    #searchform .ac-search-relation { line-height: 30px; }
+    #searchform .ac-search-types { width: calc(100% - 180px); }
+    /* Die nativen Felder setzen Schrift und Breite direkt im style-Attribut. */
+    #searchform input,
+    #searchform select { font: inherit !important; font-size: 14px !important; }
+    #searchform .ac-search-value :is(input, select),
+    #searchform .ac-search-types select { width: 100% !important; min-height: 30px; }
+    #searchform .ac-search-relation select { width: calc(100% - 50px) !important; min-height: 30px; }
+    #searchform #types { min-height: 150px; }
+    #searchform input[type="submit"] { width: 140px !important; height: 36px !important; margin: 12px 0 4px !important; }
+    @media (max-width: 720px) {
+        #searchform :is(.ac-search-label, .ac-search-value, .ac-search-relation, .ac-search-types) { float: none; width: 100%; padding-right: 0; }
+        #searchform .ac-search-label { line-height: 1.5; margin-bottom: 4px; }
+        #searchform .ac-search-relation { margin-top: 6px; text-align: left !important; }
+    }
+    html[data-polaroid-theme] .ae-topic-select,
+    html[data-polaroid-theme] .ae-topic-select option,
+    html[data-polaroid-theme] .ae-topic-select optgroup {
+        color: var(--ac-text);
+        background-color: var(--ac-page);
+        text-align: center;
+    }
+    html[data-polaroid-theme] .ae-topic-select optgroup { color: rgb(175, 142, 232); font-weight: bold; }
+    html[data-polaroid-theme] select:is([name="judgement"], [name^="judgeculpritnick"], [name^="judgeaccusernick"]),
+    html[data-polaroid-theme] select:is([name="judgement"], [name^="judgeculpritnick"], [name^="judgeaccusernick"]) option {
+        color: var(--ac-text);
+        background-color: var(--ac-page);
+    }
+    /* Die Bewertung bleibt auch ohne Eingabefokus als Auswahl erkennbar. */
+    html[data-polaroid-theme] select:is([name="judgement"], [name^="judgeculpritnick"], [name^="judgeaccusernick"]) option:checked {
+        background: #9371cf !important;
+        color: #fff !important;
+        font-weight: bold;
+    }
+    html[data-polaroid-theme] a { color: rgb(175, 142, 232) !important; }
+    html[data-polaroid-theme] a:hover { color: red !important; }
+    html[data-polaroid-theme] #navi,
+    html[data-polaroid-theme] #main #navi {
+        background: transparent !important;
+        border: 0 !important;
+    }
+    html[data-polaroid-theme] #navi a,
+    html[data-polaroid-theme] #main #navi a { color: white !important; }
+    html[data-polaroid-theme] #navi a:hover,
+    html[data-polaroid-theme] #navi a:focus-visible,
+    html[data-polaroid-theme] #navi a:active,
+    html[data-polaroid-theme] #navi a.active,
+    html[data-polaroid-theme] #navi a.activeNavi,
+    html[data-polaroid-theme] #main #navi a:hover,
+    html[data-polaroid-theme] #main #navi a:focus-visible,
+    html[data-polaroid-theme] #main #navi a:active,
+    html[data-polaroid-theme] #main #navi a.active,
+    html[data-polaroid-theme] #main #navi a.activeNavi { color: rgb(175, 142, 232) !important; }
+    html[data-polaroid-theme] #main #content table { color: var(--ac-text); }
+    html[data-polaroid-theme] #main #content table tr { background: var(--ac-page); }
+    html[data-polaroid-theme] #main #content table tr:nth-child(odd):not(:first-child) { background: var(--ac-row); }
+    html[data-polaroid-theme] #main #content table tr:not(:first-child):hover { background: rgba(175, 142, 232, 0.3); }
+    html[data-polaroid-theme] #main #content table td,
+    html[data-polaroid-theme] #main #content table th { color: var(--ac-text); }
+    html[data-polaroid-theme] #main #content table td { background: transparent; }
+    html[data-polaroid-theme] #main #content table th { background: rgba(175, 142, 232, 0.5) !important; color: var(--ac-text) !important; }
+    html[data-polaroid-theme] #main #content table th:nth-child(even) { background: var(--ac-heading-even) !important; }
+    html[data-polaroid-theme] #main #content table .blind { color: var(--ac-case-link) !important; }
+
+    /* Nur den äußeren Seitenrahmen vereinheitlichen, keine inneren Spalten verbreitern. */
+    body #main {
+        box-sizing: border-box;
+        width: 100%;
+        max-width: none;
+        min-width: 0;
+        margin: 0;
+    }
+    body #main #content,
+    body #footer {
+        box-sizing: border-box;
+        width: calc(100% - 24px);
+        max-width: 1000px;
+        min-width: 0;
+        margin-left: auto;
+        margin-right: auto;
+    }
+    body #header,
+    body #navi { box-sizing: border-box; width: 100%; max-width: none; }
+    body #navi { margin: 0; padding: 0; }
+    @media (max-width: 600px) {
+        body #navi { top: 150px; line-height: 1.5; }
+        body #navi, body #navi a { font-size: 16px; }
+    }
+    #showInputsLink a.aet-case-action {
+        box-sizing: border-box;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: min(100%, 480px);
+        min-height: 36px;
+        margin: 4px 0;
+        padding: 8px 12px;
+        line-height: 1.35;
+        white-space: normal;
+        vertical-align: middle;
+    }
+    html[data-polaroid-theme] a.modern-button { color: white !important; background: rgb(175, 142, 232) !important; }
+    html[data-polaroid-theme] a.modern-button:hover,
+    html[data-polaroid-theme] a.modern-button:focus {
+        color: #fff !important;
+        background: rgb(148, 113, 207) !important;
+    }
+    html[data-polaroid-theme] a.modern-button:active {
+        color: #fff !important;
+        background: rgb(130, 92, 187) !important;
+    }
+    a.modern-button:focus-visible { outline: 2px solid #9371cf; outline-offset: 3px; }
+
+    /* Die umfangreiche Versionsübersicht bleibt in ihrem eigenen Bereich scrollbar. */
+    .modal:has(.changelog) { box-sizing: border-box; padding-top: 0 !important; }
+    .modal-content:has(.changelog) {
+        box-sizing: border-box;
+        width: min(800px, calc(100vw - 24px)) !important;
+        height: min(80vh, 740px) !important;
+        max-height: calc(100vh - 24px);
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        padding: 18px;
+    }
+    .modal-content:has(.changelog) > .reportIDFlied,
+    .modal-content:has(.changelog) > br { display: none; }
+    .modal-content:has(.changelog) > .reportContent {
+        flex: 1;
+        min-height: 0;
+        height: auto !important;
+        overflow: hidden;
+    }
+    .reportContent .changelog {
+        box-sizing: border-box;
+        height: 100%;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        padding-right: 10px;
+        text-align: left;
+        font-size: 14px;
+        font-weight: 400;
+        line-height: 1.6;
+        overflow-wrap: anywhere;
+    }
+    .changelog h2 { font-size: 21px; line-height: 1.3; margin: 0 0 14px; }
+    .changelog h3 { font-size: 17px; line-height: 1.4; margin: 22px 0 8px; }
+    .changelog p { margin: 0 0 12px; font-weight: 400; }
+    .changelog code { overflow-wrap: anywhere; font-size: .95em; }
+    /* Das Fenster liegt außerhalb von #main; native Seitenregeln dürfen dort nicht durchscheinen. */
+    html[data-polaroid-theme] .modal-content { color: var(--ac-text); }
+    html[data-polaroid-theme] .changelog :is(div, h2, h3, p) {
+        position: static !important; float: none !important; width: auto !important; max-width: 100% !important; height: auto !important; padding: 0 !important;
+        border: 0 !important; outline: 0 !important; background: none !important; box-shadow: none !important; text-align: left !important;
+    }
+    html[data-polaroid-theme] .changelog :is(div, h2, h3, p)::before,
+    html[data-polaroid-theme] .changelog :is(div, h2, h3, p)::after { content: none !important; }
+    html[data-polaroid-theme] .changelog :is(div, p, strong, code) { color: var(--ac-text) !important; }
+    html[data-polaroid-theme] .changelog :is(h2, h3) { color: var(--ac-calendar-accent) !important; text-indent: 0 !important; }
+
+    #content textarea[name="comment"] {
+        box-sizing: border-box;
+        min-width: 0;
+        width: 100%;
+        max-width: 100%;
+        min-height: 375px;
+        resize: both;
+    }
+    #showInputsLink {
+        text-align: center;
+    }
+    .aet-safe-reload {
+        margin: 8px 0;
+        text-align: right;
+    }
+    .aet-safe-reload .modern-button + .modern-button {
+        margin-left: 6px;
+    }
+    .aet-forwarding-team-required,
+    .aet-forwarding-team-required:disabled {
+        opacity: 0.42;
+        filter: grayscale(1);
+        cursor: not-allowed;
+        box-shadow: none;
+    }
+    #toast-container {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        z-index: 9999;
+      }
+      .modern-toast {
+        background: rgba(50, 50, 50, 0.9);
+        color: white;
+        padding: 12px 20px;
+        border-radius: 4px;
+        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+        margin-bottom: 10px;
+        font-size: 14px;
+        min-width: 250px;
+        max-width: 350px;
+        transform: translateX(400px);
+        opacity: 0;
+        transition: transform 0.4s ease-out, opacity 0.3s ease-in;
+      }
+      .modern-toast.visible {
+        transform: translateX(0);
+        opacity: 1;
+      }
+      .modern-toast.hiding {
+        transform: translateX(400px);
+        opacity: 0;
+      }
+      .modern-toast a {
+        text-decoration: none;
+      }
+      .modern-toast a:hover {
+        /* color: #81d4fa; */
+        text-decoration: none;
+      }
+
+      .dropdown-content {
+          display: none;
+          position: absolute;
+          max-width: 130px;
+          background-color: {bgColor};
+          box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+          z-index: 1;
+          border-radius: 5px;
+          > a {
+            /* padding: 12px 16px; */
+            padding: 5px;
+            text-decoration: none;
+            display: block;
+            color: white;
+            background-color: rgba(175, 142, 232, 1);
+            border: 1px solid #000;
+            border-radius: 5px;
+          };
+          > a:hover {
+            background-color: rgba(175, 142, 232, 0.7);
+          }
+        }
+
+      /* Menüs und Überschriften bleiben auf den verfügbaren Bereich begrenzt. */
+      #main .dropdown-content:has(> .copyWarn) {
+          box-sizing: border-box;
+          width: 340px !important;
+          min-width: 0 !important;
+          max-width: calc(100vw - 24px);
+          max-height: min(65vh, 520px);
+          margin: 0 !important;
+          overflow-y: auto;
+          overscroll-behavior: contain;
+          z-index: 20;
+          white-space: normal;
+          text-align: center;
+      }
+      #main .dropdown-content > .copyWarn {
+          box-sizing: border-box;
+          width: 100%;
+          padding: 4px 7px;
+          font-size: 14px;
+          line-height: 1.3;
+          overflow-wrap: anywhere;
+      }
+      /* Auch Menülinks konkurrieren mit dem wichtigen nativen Linkhintergrund. */
+      html[data-polaroid-theme] .dropdown-content > a {
+          color: white !important;
+          background: rgb(175, 142, 232) !important;
+          padding-left: 7px !important;
+          text-align: center;
+      }
+      html[data-polaroid-theme] .dropdown-content > a:hover,
+      html[data-polaroid-theme] .dropdown-content > a:focus {
+          color: white !important;
+          background: rgb(148, 113, 207) !important;
+      }
+      html[data-polaroid-theme] .dropdown-content > a:active {
+          color: white !important;
+          background: rgb(130, 92, 187) !important;
+      }
+      #main .dropdown-content .warning-menu-heading {
+          box-sizing: border-box;
+          width: auto !important;
+          margin: 0 !important;
+          padding: 9px 7px 5px;
+          text-align: center;
+          color: var(--ac-text);
+          background-color: var(--ac-page);
+          border-top: 1px solid rgb(175, 142, 232);
+          font-size: 12px;
+          font-weight: bold;
+      }
+
+    .show {display: block;}
+
+    details:hover {
+      color: rgba(175, 142, 232, 1);
+    }
+
+    /* Eigener Kalender: Tabellen- und Linkregeln der nativen Seite bleiben
+       außerhalb dieses Widgets unverändert. Sieben feste Spalten verhindern
+       die breite erste Datumsspalte der allgemeinen Meldungstabelle. */
+    html[data-polaroid-theme] #ui-datepicker-div {
+        box-sizing: border-box;
+        width: min(336px, calc(100vw - 24px));
+        padding: 12px;
+        border: 1px solid var(--ac-calendar-border);
+        border-radius: 12px;
+        background: var(--ac-calendar-page) !important;
+        color: var(--ac-text) !important;
+        box-shadow: 0 12px 32px #0003;
+        font-family: "Bahnschrift", "Segoe UI", sans-serif;
+        font-size: 14px;
+    }
+    html[data-polaroid-theme] #ui-datepicker-div .ui-datepicker-header {
+        position: relative;
+        box-sizing: border-box;
+        height: 40px;
+        padding: 2px 0;
+        margin-bottom: 6px;
+        border: 0;
+        border-bottom: 1px solid var(--ac-calendar-border);
+        border-radius: 0;
+        background: transparent !important;
+        color: var(--ac-text) !important;
+    }
+    html[data-polaroid-theme] #ui-datepicker-div .ui-datepicker-title {
+        margin: 0 38px;
+        line-height: 32px;
+        text-align: center;
+        font-size: 15px;
+        font-weight: 600;
+        color: var(--ac-text);
+    }
+    html[data-polaroid-theme] #ui-datepicker-div :is(.ui-datepicker-prev, .ui-datepicker-next) {
+        display: grid;
+        place-items: center;
+        position: absolute;
+        top: 0;
+        box-sizing: border-box;
+        width: 32px;
+        height: 32px;
+        padding: 0 !important;
+        border: 1px solid transparent;
+        border-radius: 7px;
+        background: transparent !important;
+        cursor: pointer;
+    }
+    html[data-polaroid-theme] #ui-datepicker-div .ui-datepicker-prev { left: 0; }
+    html[data-polaroid-theme] #ui-datepicker-div .ui-datepicker-next { right: 0; }
+    html[data-polaroid-theme] #ui-datepicker-div :is(.ui-datepicker-prev, .ui-datepicker-next):hover {
+        background: var(--ac-calendar-hover) !important;
+    }
+    html[data-polaroid-theme] #ui-datepicker-div :is(.ui-datepicker-prev, .ui-datepicker-next) span {
+        position: static;
+        display: block;
+        box-sizing: border-box;
+        width: 9px;
+        height: 9px;
+        margin: 0;
+        overflow: hidden;
+        text-indent: -9999px;
+        border-top: 2px solid var(--ac-text);
+        border-left: 2px solid var(--ac-text);
+        background: none !important;
+    }
+    html[data-polaroid-theme] #ui-datepicker-div .ui-datepicker-prev span { transform: rotate(-45deg); }
+    html[data-polaroid-theme] #ui-datepicker-div .ui-datepicker-next span { transform: rotate(135deg); }
+    html[data-polaroid-theme] #ui-datepicker-div .ui-datepicker-calendar {
+        table-layout: fixed;
+        box-sizing: border-box;
+        width: 100%;
+        margin: 0;
+        border: 0;
+        border-collapse: separate;
+        border-spacing: 0;
+        font-size: 14px;
+    }
+    html[data-polaroid-theme] #ui-datepicker-div .ui-datepicker-calendar :is(thead, tbody, tr) {
+        background: transparent !important;
+    }
+    html[data-polaroid-theme] #ui-datepicker-div .ui-datepicker-calendar :is(th, td) {
+        box-sizing: border-box;
+        width: calc(100% / 7);
+        min-width: 0;
+        max-width: none;
+        padding: 2px !important;
+        border: 0;
+        text-align: center;
+        vertical-align: middle;
+        background: transparent !important;
+    }
+    html[data-polaroid-theme] #ui-datepicker-div .ui-datepicker-calendar th {
+        height: 30px;
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--ac-calendar-muted) !important;
+    }
+    html[data-polaroid-theme] #ui-datepicker-div .ui-datepicker-calendar td :is(a, span) {
+        box-sizing: border-box;
+        display: grid;
+        place-items: center;
+        width: 100%;
+        height: 36px;
+        margin: 0;
+        padding: 0 !important;
+        border: 1px solid transparent;
+        border-radius: 6px;
+        background: var(--ac-calendar-day) !important;
+        color: var(--ac-text) !important;
+        text-decoration: none !important;
+        text-align: center;
+        font-size: 14px;
+        font-weight: 500;
+        line-height: 1;
+    }
+    html[data-polaroid-theme] #ui-datepicker-div .ui-datepicker-calendar td a:hover {
+        border-color: var(--ac-calendar-accent);
+        background: var(--ac-calendar-hover) !important;
+    }
+    html[data-polaroid-theme] #ui-datepicker-div .ui-datepicker-calendar .ui-datepicker-today > :is(a, span) {
+        border-color: var(--ac-calendar-accent);
+    }
+    html[data-polaroid-theme] #ui-datepicker-div .ui-datepicker-calendar a.ui-state-active {
+        border-color: #825cbb;
+        background: #825cbb !important;
+        color: #fff !important;
+        font-weight: 700;
+    }
+    html[data-polaroid-theme] #ui-datepicker-div .ui-state-disabled { opacity: 1 !important; filter: none; }
+    html[data-polaroid-theme] #ui-datepicker-div .ui-datepicker-calendar .ui-state-disabled span,
+    html[data-polaroid-theme] #ui-datepicker-div .ui-datepicker-calendar .ui-datepicker-other-month span {
+        background: transparent !important;
+        color: var(--ac-calendar-muted) !important;
+    }
+    html[data-polaroid-theme] #ui-datepicker-div :is(.ui-datepicker-prev, .ui-datepicker-next).ui-state-disabled {
+        opacity: .35 !important;
+        cursor: default;
+    }
+    html[data-polaroid-theme] #ui-datepicker-div a:focus-visible,
+    html[data-polaroid-theme] #ui-datepicker-div .ui-datepicker-days-cell-over a {
+        outline: 2px solid var(--ac-calendar-accent);
+        outline-offset: -2px;
+    }
+  /* --- Kommentar-Entwurf --- */
+    .draftHint { margin-top: 4px; font-size: 11px; opacity: 0.85; }
+
+    /* --- Maßnahmen: Suche + Chips --- */
+    .sanctionSearchWrapper { padding: 2px 0 6px 0; }
+    #sanctionSearch {
+      width: 98%;
+      padding: 2px;
+      font-family: "Bahnschrift", "Segoe UI", sans-serif;
+      font-size: 11px;
+    }
+
+    /* --- Quick-Links am Nick --- */
+    .nickTools { margin-left: 10px; font-weight: normal; }
+    .nickTools a { margin-right: 8px; font-size: inherit; text-decoration: none; }
+
+    /* --- Kontaktfilter --- */
+    .contactFilterState { padding: 0 6px; border-radius: 8px; font-weight: bold; }
+    .contactFilterOff { background: rgba(220, 80, 80, 0.45); }
+    .contactFilterOn  { background: rgba(1, 223, 1, 0.30); }
+    .clipboardPreview {
+      display: block;
+      padding: 4px 6px;
+      border-radius: 4px;
+      background: rgba(0, 0, 0, 0.35);
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 11px;
+      line-height: 1.4;
+      word-break: break-all;
+      white-space: pre-wrap;
+      user-select: all;
+    }
+    .clipboardFallback { background: rgba(220, 80, 80, 0.45); }
+    .modern-toast { max-width: 420px; }
+
+     .settingsPage { position: relative; padding-top: 10px; }
+
+    /* Modalmaße abschalten: keine feste Höhe, keine eigene Scrollbar */
+    .settingsPage .configContent {
+      height: auto !important;
+      min-height: 0 !important;
+      overflow: visible !important;
+    }
+
+    /* Die eigenen Tab-Inhalte bleiben unabhängig von festen Modalmaßen. */
+    .settingsPage .configContent,
+    .settingsPage .configContent div {
+      width: auto !important;
+      margin-left: 0 !important;
+      margin-right: 0 !important;
+    }
+
+    /* Tabs: Labels nebeneinander, aktive Section darunter im Fluss.
+       display:contents löst die <li> als Box auf, sodass Label und
+       Section direkte Flex-Kinder der Liste werden – der
+       ~-Selektor für :checked bleibt davon unberührt. */
+    .settingsPage ul#tabs {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      max-width: none !important;
+    }
+    .settingsPage ul#tabs > li { display: contents; float: none; }
+    .settingsPage ul#tabs > li > label { order: 1; }
+    .settingsPage ul#tabs > li > section {
+      order: 2;
+      position: static;
+      width: 100%;
+      box-sizing: border-box;
+      overflow: visible;
+    }
+
+    .settingsPage h2 { margin-top: 0; }
+
+    /* 300px Leerraum unter der Seite sind hier unnötig */
+    body:has(.settingsPage) #footer { margin-top: 40px; }
+
+    .parallelCases {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 9998;
+      max-width: 320px;
+      padding: 8px 10px;
+      font-size: 12px;
+      line-height: 1.5;
+      background: {bgColor};
+      border: 1px solid rgba(175, 142, 232, 1);
+      border-radius: 8px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
+    }
+    .parallelHead { padding-right: 16px; }
+    .parallelToggle {
+      position: absolute;
+      top: 6px;
+      right: 8px;
+      text-decoration: none;
+      font-size: 14px;
+    }
+    .parallelList { margin: 6px 0 0 0; padding: 0 0 0 16px; max-height: 240px; overflow-y: auto; }
+    .parallelList li { margin-bottom: 4px; }
+    .parallelMeta { display: block; opacity: 0.75; }
+    .parallelHint { margin-top: 6px; opacity: 0.6; }
+    .parallelCases.collapsed .parallelList,
+    .parallelCases.collapsed .parallelHint { display: none; }
+    .parallelOpen a { color: #FE9A2E; }
+    .parallelClosed { opacity: 0.75; }
+    .parallelBadge {
+      background: rgba(175, 142, 232, 1);
+      color: #fff;
+      border-radius: 8px;
+      padding: 0 6px;
+      margin-left: 4px;
+    }
+
+    .parallelList li.parallelEntryNew,
+    .parallelList li.parallelEntryChanged {
+      margin-left: -8px;
+      padding-left: 5px;
+      border-left: 3px solid transparent;
+      border-radius: 3px;
+    }
+    .parallelList li.parallelEntryNew {
+      border-left-color: #FE9A2E;
+      animation: parallelPulse 1.1s ease-out 2;
+    }
+    .parallelList li.parallelEntryChanged { border-left-color: rgba(175, 142, 232, 1); }
+    .parallelMark {
+      font-size: 9px;
+      font-weight: bold;
+      letter-spacing: 0.5px;
+      border-radius: 6px;
+      padding: 1px 5px;
+      margin-left: 4px;
+      vertical-align: 1px;
+    }
+    .parallelMarkNew { background: #FE9A2E; color: #000; }
+    .parallelMarkChanged { background: rgba(175, 142, 232, 1); color: #fff; }
+    .parallelBadgeNew { background: #FE9A2E; color: #000; }
+    @keyframes parallelPulse {
+      0%   { background: rgba(254, 154, 46, 0.45); }
+      100% { background: transparent; }
+    }
+
+    #navi a.activeNavi { color: rgb(175, 142, 232); }
+    #navi a { font-size: 17px !important; }
+
+    .markNavRow {
+      display: flex;
+      justify-content: flex-end;
+      width: auto !important;
+      margin: 6px 0 0 0 !important;
+    }
+
+    .markNav {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 2px 10px;
+      border: 1px solid rgba(175, 142, 232, 1);
+      border-radius: 12px;
+      white-space: nowrap;
+    }
+
+    .markNav a { text-decoration: none; font-size: 13px; line-height: 1; }
+    .markCount { font-size: 11px; opacity: 0.8; min-width: 60px; text-align: center; }
+    .markCurrent { outline: 2px solid rgba(175, 142, 232, 1); outline-offset: -2px; }
+
+    .markMapWrapper {
+      display: flex;
+      align-items: stretch;
+      gap: 6px;
+      width: auto !important;
+      margin: 0 !important;
+    }
+
+    .markMapWrapper > .log { flex: 1 1 auto; min-width: 0; }
+
+    .markMap {
+      position: relative;
+      flex: 0 0 10px;
+      width: 10px !important;
+      margin: 15px 0 0 0 !important;
+      border-radius: 5px;
+      background: rgba(128, 128, 128, 0.18);
+    }
+
+    .markMapEntry {
+      position: absolute;
+      left: 1px;
+      right: 1px;
+      height: 4px;
+      border-radius: 2px;
+      cursor: pointer;
+      opacity: 0.9;
+    }
+
+    .markMapEntry:hover { opacity: 1; }
+
+    .markMapCurrent {
+      height: 6px;
+      opacity: 1;
+      box-shadow: 0 0 0 1px rgba(175, 142, 232, 1);
+    }
+
+    /* Aus dem Protokoll übernommene Zeile; die Farbe folgt dem Theme. */
+    .log p.case-quote-taken {
+      box-shadow: inset 4px 0 0 var(--ac-calendar-accent);
+      padding-left: 8px;
+    }
+
+    .acPromptBackdrop {
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 10000;
+      background: rgba(0, 0, 0, 0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .acPromptBox {
+      width: 420px !important;
+      margin: 0 !important;
+      padding: 16px;
+      font-size: 14px;
+      background: {bgColor};
+      border: 1px solid rgba(175, 142, 232, 1);
+      border-radius: 8px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+    }
+
+    .acPromptTitle { font-weight: bold; margin-bottom: 10px; }
+    .acPromptInput { width: 100%; box-sizing: border-box; padding: 4px; font-family: "Bahnschrift", "Segoe UI", sans-serif; font-size: 12px; }
+    .acPromptButtons { margin-top: 12px; text-align: right; }
+    .acPromptButtons input { margin-left: 6px; }
+
+    .acPromptMessage { margin-bottom: 4px; }
+    .acPromptList { margin: 0; padding-left: 18px; }
+    .acPromptList li { margin-bottom: 4px; }
+
+    .reportContent div {
+      width: auto !important;
+      margin-left: 0 !important;
+      margin-right: 0 !important;
+    }
+
+    .reportContent .filter-expand { margin-left: auto !important; }
+    .filter-controls:has(.markNavRow) { margin-bottom: 2px !important; }
+    .markNavRow { margin: 4px 0 0 0 !important; }
+
+.warning-case-fields,
+.ae-forward-topic {
+  display: block;
+  width: auto !important;
+  max-width: 100%;
+  margin: 8px 0 !important;
+  box-sizing: border-box;
+}
+.warning-case-fields label { display: block; margin: 6px 0; }
+.warning-case-fields input,
+.warning-case-fields textarea,
+.ae-topic-select { box-sizing: border-box; max-width: 100%; width: 100%; min-width: 0; }
+.warning-case-fields .warning-message { min-height: 100px; }
+.warning-case-fields details { width: auto !important; }
+.warning-correction { width: auto !important; padding: 8px; border: 2px solid #a85d13; }
+.warning-correction p { margin: 0 0 8px; }
+.warningTexts:focus-visible,
+.copyWarn:focus-visible { outline: 2px solid #af8ee8; outline-offset: 2px; }
+#content div:has(> #commonCommands),
+#content #warningTexts,
+#content .warning-case-fields div { width: auto !important; }
+#content div:has(> #commonCommands),
+#content .profileCommands { max-width: 100%; box-sizing: border-box; }
+.settingsPage #warningSettings {
+  max-height: 70vh;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+.settingsPage #warningSettings table {
+  table-layout: fixed;
+  width: 100%;
+}
+.settingsPage #warningSettings th:first-child { width: auto !important; }
+.settingsPage #warningSettings th:not(:first-child) { width: 42px !important; }
+.settingsPage #warningSettings td { overflow-wrap: anywhere; vertical-align: top; }
+.settingsPage #warningSettings p { margin: 6px 0; }
+.settingsPage #warningSettings details { white-space: normal; }
+.settingsPage #warningSettings label { display: block; margin: 8px 0; }
+.settingsPage #warningSettings textarea { box-sizing: border-box; width: 100%; min-width: 0; }
+body:has(.settingsPage) #main .settingsPage {
+  width: 100% !important;
+  max-width: 1000px;
+  min-width: 0;
+  box-sizing: border-box;
+}
+#toast-container .modern-toast {
+  width: fit-content;
+  max-width: min(350px, calc(100vw - 40px));
+  min-width: min(250px, calc(100vw - 40px));
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+.settingsPage #warningSettings > table:first-of-type tr { display: flex; }
+.settingsPage #warningSettings > table:first-of-type td:first-child { display: none; }
+.settingsPage #warningSettings > table:first-of-type td:nth-child(2) { flex: 0 0 120px; }
+.settingsPage #warningSettings > table:first-of-type td:nth-child(3) { flex: 1; min-width: 0; }
+.settingsPage #warningSettings input[type="file"] { max-width: 100%; min-width: 0; }

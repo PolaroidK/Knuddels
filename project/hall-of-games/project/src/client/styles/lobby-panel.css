@@ -1,0 +1,20 @@
+:root{font-family:"Segoe UI",Tahoma,sans-serif;color:var(--channel-ink);background:var(--channel-ground)}
+*{box-sizing:border-box}
+button,input,select,textarea{font:inherit}
+body{font-size:13px}
+.lobby-panel{display:flex;height:100%;min-height:0;flex-direction:column;padding:16px}
+.lobby-panel>header{display:flex;flex:none;align-items:center;justify-content:space-between;padding-bottom:12px;border-bottom:1px solid var(--channel-line)}
+.lobby-panel h1{margin:0;font-family:Bahnschrift,"Segoe UI",Tahoma,sans-serif;font-size:19px}
+.lobby-panel button{display:grid;width:28px;height:28px;place-items:center;border:1px solid var(--channel-line);border-radius:5px;padding:0;background:var(--channel-surface);color:var(--channel-ink);cursor:pointer}
+.lobby-panel button:hover,.lobby-panel button:focus-visible{border-color:var(--channel-accent);color:var(--channel-accent);outline:0}
+.lobby-panel section{margin-top:13px;padding:12px;border:1px solid var(--channel-line);border-left:3px solid var(--channel-accent);border-radius:6px;background:color-mix(in srgb,var(--channel-surface) 74%,var(--channel-ground))}
+.lobby-panel section[hidden]{display:none}
+.lobby-panel ol{display:grid;gap:5px;margin:0;padding-left:24px;line-height:1.5}
+.lobby-panel li{padding:3px 0;color:var(--channel-ink)}
+.lobby-panel p{margin:0;color:var(--channel-muted);line-height:1.55}
+#panel-help{display:grid;min-height:0;flex:1;grid-template-rows:auto minmax(0,1fr);gap:11px;padding:0;border:0;background:none}
+#panel-help-intro{padding:10px 12px;border:1px solid var(--channel-line);border-left:3px solid var(--channel-accent);border-radius:6px;background:color-mix(in srgb,var(--channel-surface) 74%,var(--channel-ground));font-size:13px}
+#panel-help-steps{display:grid;min-height:0;gap:7px;padding:0;list-style:none;overflow:auto}
+#panel-help-steps li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:9px;padding:10px;border:1px solid var(--channel-line);border-left:3px solid color-mix(in srgb,var(--channel-accent) 76%,var(--channel-line));border-radius:6px;background:color-mix(in srgb,var(--channel-surface) 82%,var(--channel-ground))}
+#panel-help-steps .help-step-number{display:grid;width:28px;height:28px;place-items:center;border-radius:5px;background:var(--channel-accent);color:var(--channel-ground);font-weight:800;font-size:11px}
+#panel-help-steps strong{display:block;margin-bottom:2px;font-size:13px;color:var(--channel-ink)}

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OnlyMen · Verwaltung</title><link rel="stylesheet" href="styles/only-men-theme.css"><link rel="stylesheet" href="styles/only-men-administration.css"><link rel="stylesheet" href="styles/only-men-administration-communication.css"></head>
+<body><main class="administration">
+<header class="admin-heading"><div><p class="eyebrow">OnlyMen · Die Kontaktlounge für Männer</p><h1>Verwaltung</h1></div><div class="admin-identity"><span id="adminRole">Geschützter Bereich</span><span id="adminVersion"></span></div></header>
+<nav class="admin-tabs" role="tablist" aria-label="Verwaltungsbereiche">
+<button id="tab-reports" role="tab" aria-controls="panel-reports" aria-selected="true" data-admin-tab="reports">Meldungen <span id="reportBadge" class="tab-badge">0</span></button>
+<button id="tab-words" role="tab" aria-controls="panel-words" aria-selected="false" tabindex="-1" data-admin-tab="words">Wortfilter</button>
+<button id="tab-partners" role="tab" aria-controls="panel-partners" aria-selected="false" tabindex="-1" data-admin-tab="partners">Partner</button>
+<button id="tab-announcements" role="tab" aria-controls="panel-announcements" aria-selected="false" tabindex="-1" data-admin-tab="announcements">Hinweise</button>
+<button id="tab-operations" role="tab" aria-controls="panel-operations" aria-selected="false" tabindex="-1" data-admin-tab="operations">Betrieb</button>
+</nav>
+<div id="adminNotice" class="admin-notice" role="status" aria-live="polite">Verwaltung wird geladen …</div>
+<div id="adminContent" class="admin-content">
+<section id="panel-reports" role="tabpanel" aria-labelledby="tab-reports" tabindex="0">
+<div class="section-heading"><div><h2>Vertrauliche Meldungen</h2><p>Prüfen, einordnen und direkt als erledigt markieren.</p></div><button id="refreshReports" class="subtle">Aktualisieren</button></div>
+<p id="reportSummary" class="summary">Meldungen werden geladen …</p>
+<div class="report-tools"><label class="search-field" for="reportSearch">Meldung suchen<input id="reportSearch" type="search" maxlength="80" placeholder="Person, Thema oder Inhalt"></label><div class="filter-group" aria-label="Meldungsstatus"><button data-report-filter="Neu" aria-pressed="true">Offen</button><button data-report-filter="Erledigt" aria-pressed="false">Erledigt</button><button data-report-filter="Alle" aria-pressed="false">Alle</button></div></div>
+<p id="emptyReports" class="empty-state" hidden>Keine passenden Meldungen vorhanden.</p><div id="adminReports" class="report-list"></div>
+<div class="pagination"><button id="previousReports">Zurück</button><span id="reportPage">Seite 1 von 1</span><button id="nextReports">Weiter</button></div><p class="hint">Meldungen werden nach 30 Tagen automatisch gelöscht. Die meldende Person wird hier nicht angezeigt.</p>
+</section>
+<section id="panel-words" role="tabpanel" aria-labelledby="tab-words" tabindex="0" hidden>
+<div class="section-heading"><div><h2>Wortfilter</h2><p>Gesperrte Wörter unterdrücken öffentliche Nachrichten und Aktionen.</p></div><button id="refreshWords" class="subtle">Aktualisieren</button></div>
+<form id="wordForm" class="admin-card"><label for="wordInput">Wort sperren</label><div class="input-action"><input id="wordInput" maxlength="32" autocomplete="off" placeholder="Ein Wort ohne Leerzeichen" required><button id="addWord" class="primary" type="submit">Sperren</button></div><p class="hint">Änderungen gelten sofort. Der Absender erhält einen privaten Hinweis.</p></form>
+<label for="wordSearch">Gesperrte Wörter durchsuchen<input id="wordSearch" type="search" maxlength="32" placeholder="Wort suchen"></label><p id="wordCount" class="summary"></p><p id="emptyWords" class="empty-state">Noch keine Wörter gesperrt.</p><ul id="words" class="word-list"></ul>
+</section>
+<section id="panel-partners" role="tabpanel" aria-labelledby="tab-partners" tabindex="0" hidden></section>
+<section id="panel-announcements" role="tabpanel" aria-labelledby="tab-announcements" tabindex="0" hidden></section>
+<section id="panel-operations" role="tabpanel" aria-labelledby="tab-operations" tabindex="0" hidden>
+<div class="section-heading"><div><h2>Betrieb</h2><p>Aktueller Überblick und kontrollierte App-Updates.</p></div><button id="refreshOperations" class="subtle">Aktualisieren</button></div>
+<dl class="status-grid"><div><dt>Online im Channel</dt><dd id="operationOnline">—</dd></div><div><dt>Sichtbare Anzeigen</dt><dd id="operationProfiles">—</dd></div><div><dt>Offene Meldungen</dt><dd id="operationReports">—</dd></div><div><dt>Gesperrte Wörter</dt><dd id="operationWords">—</dd></div></dl>
+<article class="admin-card"><h3>App aktualisieren</h3><p>Der Dateistand wird vor jedem Update geprüft. Ohne Änderungen wird kein Neustart angefordert.</p><button id="requestAppUpdate" class="primary">Auf Änderungen prüfen und aktualisieren</button><p class="hint">Bei einem Update wird die App kurz neu gestartet. Die gespeicherten App-Daten bleiben erhalten.</p></article>
+</section>
+</div>
+<footer class="admin-footer"><p id="adminSaveHint">Keine offenen Änderungen.</p><button id="closeAdministration" type="button">Fertig</button></footer>
+<section id="adminCloseConfirmation" class="admin-confirmation" role="dialog" aria-modal="true" aria-labelledby="adminCloseTitle" hidden><div><h2 id="adminCloseTitle">Ungespeicherte Änderungen</h2><p>Fertig speichert keine Texte. Offene Entwürfe gehen verloren; bereits gesendete Anfragen können weiterlaufen.</p><button id="continueAdministration" type="button">Weiter bearbeiten</button><button id="discardAdministration" type="button">Ohne Speichern schließen</button></div></section></main>
+<script src="app/only-men-message-editor.js"></script><script src="app/only-men-administration-confirmation.js"></script><script src="app/only-men-administration-public-message-layout.js"></script><script src="app/only-men-administration-communication-layout.js"></script><script src="app/only-men-administration-bot-texts.js"></script><script src="app/only-men-administration-newsletter.js"></script><script src="app/only-men-list-transfers.js"></script><script src="app/only-men-word-filter-state.js"></script><script src="app/only-men-word-filter-renderer.js"></script><script src="app/only-men-administration-report-state.js"></script><script src="app/only-men-administration-report-renderer.js"></script><script src="app/only-men-administration-reports.js"></script><script src="app/only-men-administration-words.js"></script><script src="app/only-men-administration-drafts.js"></script><script src="app/only-men-administration-requests.js"></script><script src="app/only-men-administration-message-settings.js"></script><script src="app/only-men-administration-partners.js"></script><script src="app/only-men-administration-announcements.js"></script><script src="app/only-men-administration-operations.js"></script><script src="app/only-men-administration.js"></script></body></html>

@@ -1,0 +1,5 @@
+'use strict';
+const assert=require('assert'),load=require('../support/load-app-module');let updateLog='';
+const files=Array.from({length:194},(_,index)=>'server/datei-'+index+'.js'),App={channelRestrictionMessage:'gesperrt',_isRunningInAllowedChannel:()=>true,_autoUpdateInProgress:false,_runningRelease:{version:'1.0',buildNumber:1},_releaseProbe:()=>({read:()=>({version:'1.1',buildNumber:2}),checkFiles:()=>{}}),_cleanText:value=>String(value||''),_finishUpdateCheck:status=>status,_getRootAppInstance:()=>({updateAppFiles:()=>files,invalidateClientCache:()=>{},updateApp:(message,log)=>(updateLog=log,5)})};
+load('server/domain/update-file-report.js',App);load('server/services/app-update-inspection-service.js',App);
+const result=App._inspectAppUpdates('automatic');assert.match(result.publicMessage,/geprüfte Update/);assert.doesNotMatch(result.publicMessage,/\/update/);assert.strictEqual(result.status.changedFileCount,194);assert.match(updateLog,/194 geänderte Dateien/);assert(updateLog.length<1800);

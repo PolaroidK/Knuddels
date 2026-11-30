@@ -1,0 +1,4 @@
+.tower-scene{position:relative;height:min(710px,calc(100dvh - 90px));min-height:280px;overflow:hidden;background:radial-gradient(ellipse at 50% 63%,#547b9f4d,transparent 52%),linear-gradient(145deg,#102944,#061221)}
+.tower-canvas,.tower-webgl{position:absolute;inset:0;width:100%;height:100%;display:block}.tower-webgl{touch-action:none;outline:0}
+@media(max-width:690px) and (min-height:501px){.tower-scene{height:clamp(360px,calc(100dvh - 252px),650px)}}
+@media(max-height:500px) and (min-width:691px){.tower-scene{height:calc(100dvh - 76px);min-height:260px}}

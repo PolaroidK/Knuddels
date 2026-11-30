@@ -1,0 +1,42 @@
+<Window x:Class="MyChannelDeploy.DeploymentEditorWindow"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Title="App-Zuordnung anlegen" Height="780" Width="900" MinHeight="600" MinWidth="760"
+ WindowStartupLocation="CenterOwner" Background="{StaticResource CanvasBrush}" Foreground="{StaticResource TextBrush}">
+ <Border Background="{StaticResource CanvasBrush}"><Grid Margin="20">
+  <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+  <StackPanel Margin="0,0,0,16">
+   <TextBlock FontSize="20" FontWeight="SemiBold" Text="Welche App soll wohin hochgeladen werden?"/>
+   <TextBlock x:Name="SourceText" Margin="0,6,0,0" TextWrapping="Wrap" Foreground="{StaticResource MutedBrush}"/>
+  </StackPanel>
+  <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+   <Grid x:Name="FormGrid" Margin="0,0,10,0">
+    <Grid.ColumnDefinitions><ColumnDefinition Width="150"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+    <TextBlock Text="Anzeigename" VerticalAlignment="Top" Margin="0,8,0,0"/>
+    <StackPanel Grid.Column="1"><TextBox x:Name="NameBox"/><TextBlock Text="Name dieser Zuordnung in der Übersicht, z. B. Meine App." FontSize="11" Foreground="{StaticResource MutedBrush}" TextWrapping="Wrap" Margin="0,3,0,0"/></StackPanel>
+    <TextBlock Grid.Row="1" Text="Projektordner" Margin="0,18,0,0"/>
+    <StackPanel Grid.Row="1" Grid.Column="1" Margin="0,10,0,0"><TextBox x:Name="ProjectBox"/><TextBlock Text="Absoluter Ordner des Projekts. Ohne Releaseordner wird dessen dist-Unterordner verwendet." FontSize="11" Foreground="{StaticResource MutedBrush}" TextWrapping="Wrap" Margin="0,3,0,0"/></StackPanel>
+    <TextBlock Grid.Row="2" Text="Releaseordner" Margin="0,18,0,0"/>
+    <StackPanel Grid.Row="2" Grid.Column="1" Margin="0,10,0,0"><TextBox x:Name="UploadBox"/><TextBlock Text="Enthält direkt die fertigen Uploaddateien. Für Knuddels-UserApps erforderlich." FontSize="11" Foreground="{StaticResource MutedBrush}" TextWrapping="Wrap" Margin="0,3,0,0"/></StackPanel>
+    <TextBlock Grid.Row="3" Text="Freigabedatei (JSON)" Margin="0,18,0,0"/>
+    <StackPanel Grid.Row="3" Grid.Column="1" Margin="0,10,0,0"><TextBox x:Name="ReadyBox"/><TextBlock Text="Vollständiger Pfad außerhalb des Releaseordners, z. B. …/.freigaben/Meine App.json." FontSize="11" Foreground="{StaticResource MutedBrush}" TextWrapping="Wrap" Margin="0,3,0,0"/></StackPanel>
+    <TextBlock Grid.Row="4" Text="Appname im Manifest" Margin="0,18,0,0"/>
+    <StackPanel Grid.Row="4" Grid.Column="1" Margin="0,10,0,0"><TextBox x:Name="AppNameBox"/><TextBlock Text="Muss genau mit appName in der JSON-Freigabe übereinstimmen." FontSize="11" Foreground="{StaticResource MutedBrush}" TextWrapping="Wrap" Margin="0,3,0,0"/></StackPanel>
+    <TextBlock Grid.Row="5" Text="FTP-Konto" Margin="0,18,0,0"/>
+    <StackPanel Grid.Row="5" Grid.Column="1" Margin="0,10,0,0"><ComboBox x:Name="ProfileBox" ItemTemplate="{StaticResource NamedItemTemplate}" TextSearch.TextPath="Name"/><TextBlock Text="Gespeicherter Zugang zum FTP-Server. Importierte Apps zeigen die Konten ihres Entwickler-Nicks." FontSize="11" Foreground="{StaticResource MutedBrush}" TextWrapping="Wrap" Margin="0,3,0,0"/></StackPanel>
+    <TextBlock Grid.Row="6" Text="Zielordner auf FTP" Margin="0,18,0,0"/>
+    <StackPanel Grid.Row="6" Grid.Column="1" Margin="0,10,0,0"><TextBox x:Name="RootBox"/><TextBlock Text="Direkter App-Ordner auf dem Server, z. B. /ftp/meine-app. Vor Aktivierung wird er lesend geprüft." FontSize="11" Foreground="{StaticResource MutedBrush}" TextWrapping="Wrap" Margin="0,3,0,0"/></StackPanel>
+    <CheckBox x:Name="AutomaticUploadBox" Grid.Row="7" Grid.Column="1" Margin="0,16,0,0" IsChecked="False" Content="Nach Prüfung automatisch hochladen"/>
+   </Grid>
+  </ScrollViewer>
+  <StackPanel Grid.Row="2" Margin="0,12,0,0">
+   <TextBlock x:Name="StatusText" Foreground="#FF6B82" TextWrapping="Wrap" Margin="0,0,0,10"/>
+   <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+    <Button x:Name="DeleteButton" HorizontalAlignment="Left" Padding="16,7" Click="DeleteClicked" Content="Zuordnung löschen" Visibility="Collapsed"/>
+    <Button Grid.Column="1" Padding="16,7" Click="CancelClicked" Content="Abbrechen"/>
+    <Button x:Name="SaveButton" Grid.Column="2" Margin="8,0,0,0" Padding="16,7" Click="SaveClicked" Content="Zuordnung speichern"/>
+   </Grid>
+  </StackPanel>
+ </Grid></Border>
+</Window>

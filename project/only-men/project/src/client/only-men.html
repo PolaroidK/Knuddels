@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>OnlyMen · Entdecken</title>
+  <link rel="stylesheet" href="styles/only-men-theme.css">
+  <link rel="stylesheet" href="styles/only-men-base.css">
+  <link rel="stylesheet" href="styles/only-men-logo.css">
+  <link rel="stylesheet" href="styles/only-men-layout.css">
+  <link rel="stylesheet" href="styles/only-men-discover.css">
+  <link rel="stylesheet" href="styles/only-men-lounge-popup.css">
+</head>
+<body>
+  <main class="lounge"><button class="overlay-close" type="button" data-close-overlay aria-label="Entdecken schließen" title="Schließen">×</button>
+    <header class="top"><span class="logo-wrap"><img class="logo" src="assets/onlymen-logo-header-18-v1.png" alt="OnlyMen 18+"><span class="logo-sparkle" aria-hidden="true"></span></span><span class="top-copy">Kontaktlounge für schwule Männer</span></header>
+    <section class="lounge-grid">
+      <section class="discover">
+        <header class="discover-title"><div><p class="eyebrow">Gerade online</p><h1>Entdecken <span id="count">0 Anzeigen</span></h1></div><button id="refreshProfiles" class="refresh" type="button" title="Aktualisieren">↻</button></header>
+        <p id="notice" class="notice" aria-live="polite"></p>
+        <section id="cards" class="cards" tabindex="0" aria-label="Aktuelle Kontaktanzeigen"></section>
+      </section>
+    </section>
+  </main>
+  <script src="app/only-men-discover-renderer.js"></script>
+  <script src="app/only-men-list-transfers.js"></script>
+  <script src="app/only-men-discover-controller.js"></script>
+  <script src="app/only-men-overlay-close.js"></script>
+</body>
+</html>

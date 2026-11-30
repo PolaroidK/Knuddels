@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Emulator-Fähigkeitsbericht</title>
+  <script type="importmap">{"imports":{"three":"/emulator/vendor/three/build/three.module.js"}}</script>
+  <style>
+    body { margin: 0; background: #1e1e2e; color: #cdd6f4; font: 14px/1.45 system-ui, sans-serif; }
+    header { padding: 14px 18px; background: #313244; border-bottom: 1px solid #45475a; display: flex; gap: 12px; align-items: center; }
+    h1 { font-size: 17px; margin: 0; color: #89b4fa; } #summary { color: #a6e3a1; }
+    main { display: grid; grid-template-columns: minmax(340px, 1fr) minmax(300px, 42%); gap: 14px; padding: 14px; }
+    #report { white-space: pre-wrap; background: #181825; border: 1px solid #45475a; border-radius: 7px; padding: 12px; margin: 0; overflow: auto; }
+    #viewer { min-height: 360px; background: #11111b; border: 1px solid #45475a; border-radius: 7px; display: grid; place-items: center; overflow: hidden; }
+    #viewer canvas { max-width: 100%; height: auto; } .warn { color: #fab387; } .fail { color: #f38ba8; }
+  </style>
+  <script>
+    // Keep profile behaviour identical to the early UserApp-frame injection.
+    (function () {
+      var profile = new URLSearchParams(location.search).get('profile') || 'desktop';
+      var noWebGL = profile === 'no-webgl', noWebGL2 = noWebGL || profile === 'webgl1-only';
+      if (noWebGL || noWebGL2) {
+        var original = HTMLCanvasElement.prototype.getContext;
+        HTMLCanvasElement.prototype.getContext = function (type) {
+          if ((noWebGL && (type === 'webgl' || type === 'experimental-webgl')) || (noWebGL2 && type === 'webgl2')) return null;
+          return original.apply(this, arguments);
+        };
+      }
+      if (profile === 'no-wasm') try { Object.defineProperty(window, 'WebAssembly', { configurable: true, value: undefined }); } catch (_) {}
+      window.__CAPABILITY_PROFILE__ = profile;
+    })();
+  </script>
+</head>
+<body>
+  <header><h1>Emulator-Fähigkeitsbericht</h1><span id="summary">Prüfung läuft …</span><span id="rendering-mode"></span></header>
+  <main><pre id="report">Initialisiere …</pre><div id="viewer" aria-label="WebGL-Render-Test"></div></main>
+  <script>
+    // This bootstrap deliberately is not a module. If an ES module cannot be
+    // loaded (for example a missing vendor file), the user still receives a
+    // useful result instead of an endless “Initialisiere …” screen.
+    (function () {
+      var timeout, finished = false;
+      function showFailure(error) {
+        if (finished) return;
+        finished = true;
+        clearTimeout(timeout);
+        var message = error && error.message ? error.message : String(error);
+        document.getElementById('report').textContent = 'Die Fähigkeitsprüfung konnte nicht vollständig starten.\n\n' + message + '\n\nBitte den Bericht-Ordner bzw. die Entwicklerkonsole prüfen.';
+        var summary = document.getElementById('summary');
+        summary.textContent = 'Prüfung abgebrochen – Details anzeigen';
+        summary.className = 'fail';
+      }
+      window.__capabilityBoot = {
+        started: function () {},
+        modulesReady: function () { clearTimeout(timeout); },
+        finished: function () { if (!finished) { finished = true; clearTimeout(timeout); } },
+        failed: showFailure
+      };
+      window.addEventListener('error', function (event) { showFailure(event.error || event.message); }, true);
+      window.addEventListener('unhandledrejection', function (event) { showFailure(event.reason); });
+      timeout = setTimeout(function () { showFailure(new Error('Zeitüberschreitung beim Start der Modul- oder WebGL-Prüfung (10 Sekunden).')); }, 10000);
+    })();
+  </script>
+  <script type="module">
+    window.__capabilityBoot.started();
+    let THREE, GLTFLoader, MeshoptDecoder;
+    try {
+      THREE = await import('/emulator/vendor/three/build/three.module.js');
+      ({ GLTFLoader } = await import('/emulator/vendor/three/examples/jsm/loaders/GLTFLoader.js'));
+      ({ MeshoptDecoder } = await import('/emulator/vendor/three/examples/jsm/libs/meshopt_decoder.module.js'));
+      window.__capabilityBoot.modulesReady();
+    } catch (error) {
+      window.__capabilityBoot.failed(new Error('3D-Prüfmodule konnten nicht geladen werden: ' + (error && error.message ? error.message : error)));
+      throw error;
+    }
+
+    const profile = window.__CAPABILITY_PROFILE__;
+    const report = {
+      schemaVersion: 1, createdAt: new Date().toISOString(), profile,
+      engine: { userAgent: navigator.userAgent, devicePixelRatio: devicePixelRatio, three: THREE.REVISION },
+      checks: {}, warnings: [], screenshot: null
+    };
+    const output = document.getElementById('report');
+    const summary = document.getElementById('summary');
+    const viewer = document.getElementById('viewer');
+    try {
+      const runtimeInfo = await withTimeout('Abfrage des Rendering-Modus', () => fetch('/emulator/runtime-info').then(response => response.ok ? response.json() : null), 8000);
+      if (runtimeInfo) {
+        report.engine.softwareRendering = !!runtimeInfo.softwareRendering;
+        report.engine.softwareRenderingSource = runtimeInfo.source;
+        document.getElementById('rendering-mode').textContent = runtimeInfo.softwareRendering ? 'Startvorgabe: SwiftShader. Tatsächlicher Renderer siehe WebGL-Prüfung.' : 'Startvorgabe: Hardwarebeschleunigung. Tatsächlicher Renderer siehe WebGL-Prüfung.';
+      }
+    } catch (error) { report.warnings.push('Rendering-Modus konnte nicht abgefragt werden: ' + error.message); }
+    function entry(status, value, error) { return { status, value: value === undefined ? null : value, error: error || null }; }
+    function withTimeout(name, promise, milliseconds) {
+      return Promise.race([
+        Promise.resolve().then(promise),
+        new Promise((resolve, reject) => setTimeout(() => reject(new Error(name + ' hat nach ' + milliseconds / 1000 + ' Sekunden nicht geantwortet.')), milliseconds))
+      ]);
+    }
+    async function check(name, fn) {
+      output.textContent = 'Prüfe ' + name + ' …';
+      try {
+        const value = await withTimeout(name, fn, 8000);
+        report.checks[name] = entry(value === false || value === null ? 'missing' : 'available', value);
+        return value;
+      } catch (error) {
+        report.checks[name] = entry('missing', null, error && error.message ? error.message : String(error));
+        return null;
+      }
+    }
+    function webgl(kind) {
+      const canvas = document.createElement('canvas'); canvas.width = canvas.height = 32;
+      const gl = canvas.getContext(kind, { preserveDrawingBuffer: true });
+      if (!gl) return null;
+      const vertex = gl.createShader(gl.VERTEX_SHADER);
+      gl.shaderSource(vertex, 'attribute vec2 p; void main(){gl_Position=vec4(p,0.,1.);}'); gl.compileShader(vertex);
+      const fragment = gl.createShader(gl.FRAGMENT_SHADER);
+      gl.shaderSource(fragment, 'void main(){gl_FragColor=vec4(0.2,0.8,1.,1.);}'); gl.compileShader(fragment);
+      const program = gl.createProgram(); gl.attachShader(program, vertex); gl.attachShader(program, fragment); gl.linkProgram(program); gl.useProgram(program);
+      if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(program) || 'Shader-Link fehlgeschlagen');
+      const buffer = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, 0, 1]), gl.STATIC_DRAW);
+      const attribute = gl.getAttribLocation(program, 'p'); gl.enableVertexAttribArray(attribute); gl.vertexAttribPointer(attribute, 2, gl.FLOAT, false, 0, 0);
+      const texture = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, texture);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([255, 255, 255, 255]));
+      const textureError = gl.getError(); gl.drawArrays(gl.TRIANGLES, 0, 3); const drawError = gl.getError();
+      if (textureError || drawError) throw new Error('GL-Fehler: Textur ' + textureError + ', Zeichnen ' + drawError);
+      const extensions = ['OES_vertex_array_object', 'OES_texture_float', 'OES_standard_derivatives', 'ANGLE_instanced_arrays', 'WEBGL_depth_texture'];
+      const debugRendererInfo = gl.getExtension('WEBGL_debug_renderer_info');
+      return {
+        version: gl.getParameter(gl.VERSION), vendor: gl.getParameter(gl.VENDOR), renderer: gl.getParameter(gl.RENDERER),
+        unmaskedVendor: debugRendererInfo ? gl.getParameter(debugRendererInfo.UNMASKED_VENDOR_WEBGL) : null,
+        unmaskedRenderer: debugRendererInfo ? gl.getParameter(debugRendererInfo.UNMASKED_RENDERER_WEBGL) : null,
+        maxTextureSize: gl.getParameter(gl.MAX_TEXTURE_SIZE), extensions: Object.fromEntries(extensions.map(x => [x, !!gl.getExtension(x)])), triangle: true, textureUpload: true
+      };
+    }
+    await check('webgl1', () => webgl('webgl'));
+    await check('webgl2', () => webgl('webgl2'));
+    await check('qualityFallback', () => {
+      // This is deliberately the same context order as the chess app:
+      // WebGL 2 (high) -> WebGL 1 (medium) -> explicit error view.
+      const canvas = document.createElement('canvas');
+      const webgl2 = canvas.getContext('webgl2');
+      const webgl1 = webgl2 ? null : (canvas.getContext('webgl') || canvas.getContext('experimental-webgl'));
+      return { selected: webgl2 ? 'hoch-webgl2' : webgl1 ? 'mittel-webgl1' : 'fehleransicht', webgl2: !!webgl2, webgl1: !!webgl1 };
+    });
+    await check('webAssembly', async () => {
+      const bytes = new Uint8Array([0,97,115,109,1,0,0,0]);
+      if (!window.WebAssembly || !WebAssembly.validate(bytes)) return false;
+      await WebAssembly.instantiate(bytes); return true;
+    });
+    await check('modernJavaScript', () => ({ asyncAwait: (async () => 1)() instanceof Promise, optionalChaining: eval('({x:{y:1}}).x?.y') === 1, classFields: eval('class X { x = 1 }; new X().x') === 1, bigInt: typeof BigInt === 'function', promiseAllSettled: typeof Promise.allSettled === 'function' }));
+    await check('fetch', async () => { const response = await fetch(location.href, { method: 'HEAD' }); return response.ok; });
+    await check('browserApis', () => ({ resizeObserver: !!window.ResizeObserver, intersectionObserver: !!window.IntersectionObserver, pointerEvents: !!window.PointerEvent, touchEvents: 'ontouchstart' in window, canvas2d: !!document.createElement('canvas').getContext('2d'), offscreenCanvas: !!window.OffscreenCanvas, webAudio: !!(window.AudioContext || window.webkitAudioContext), localStorage: !!window.localStorage, clipboard: !!navigator.clipboard, fullscreen: !!document.documentElement.requestFullscreen, matchMedia: !!window.matchMedia, intl: !!window.Intl, textDecoder: !!window.TextDecoder, blobUrl: !!(window.Blob && window.URL && URL.createObjectURL), worker: !!window.Worker }));
+    await check('animationFrame', () => new Promise(resolve => { let start; requestAnimationFrame(t1 => requestAnimationFrame(t2 => resolve({ hz: Math.round(1000 / Math.max(1, t2 - t1)), visible: document.visibilityState }))); }));
+    await check('threeAndGlbRender', async () => {
+      const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); renderer.setSize(480, 360); viewer.appendChild(renderer.domElement);
+      const scene = new THREE.Scene(); scene.background = new THREE.Color(0x171724);
+      const camera = new THREE.PerspectiveCamera(45, 4 / 3, 0.1, 100); camera.position.set(3, 2.5, 5); camera.lookAt(0, 0.8, 0);
+      scene.add(new THREE.HemisphereLight(0xffffff, 0x222244, 2)); const light = new THREE.DirectionalLight(0xffffff, 2); light.position.set(4, 6, 4); scene.add(light);
+      const cube = new THREE.Mesh(new THREE.BoxGeometry(), new THREE.MeshStandardMaterial({ color: 0x89b4fa })); cube.position.set(-1.6, 0.6, 0); scene.add(cube);
+      const loader = new GLTFLoader(); loader.setMeshoptDecoder(MeshoptDecoder);
+      async function loadChessModel(name) {
+        try {
+          const gltf = await loader.loadAsync('/app/assets/chess3d/glb-meshopt/' + name + '.glb');
+          return { gltf, source: 'meshopt' };
+        } catch (meshoptError) {
+          const gltf = await loader.loadAsync('/app/assets/chess3d/glb/' + name + '.glb');
+          return { gltf, source: 'unkomprimierte-glb', meshoptError: meshoptError && meshoptError.message ? meshoptError.message : String(meshoptError) };
+        }
+      }
+      const pawn = await loadChessModel('weiss-bauer'); pawn.gltf.scene.position.set(0, 0, 0); pawn.gltf.scene.scale.setScalar(0.9); scene.add(pawn.gltf.scene);
+      const board = await loadChessModel('brett'); board.gltf.scene.scale.setScalar(0.55); board.gltf.scene.position.set(0, -0.02, 0); scene.add(board.gltf.scene);
+      renderer.render(scene, camera); report.screenshot = renderer.domElement.toDataURL('image/png');
+      return { cube: true, weissBauer: pawn.source, brett: board.source, meshoptFallback: pawn.source !== 'meshopt' || board.source !== 'meshopt', renderer: renderer.info.render };
+    });
+    const expected = await withTimeout('Profil-Konfiguration', () => fetch('/emulator/capability-profiles.json').then(r => r.json()), 8000);
+    const target = expected.profiles[profile] || expected.profiles.desktop;
+    report.expected = target.expected; report.deviations = [];
+    Object.keys(target.expected).forEach(name => { if (!report.checks[name] || report.checks[name].status !== target.expected[name]) report.deviations.push(name + ': erwartet ' + target.expected[name] + ', erhalten ' + (report.checks[name] ? report.checks[name].status : 'nicht geprüft')); });
+    if (report.deviations.length) report.warnings.push('Profil-Soll weicht ab: ' + report.deviations.join('; '));
+    if (!report.screenshot) {
+      // A no-WebGL profile must prove its intended user-facing failure path too.
+      const canvas = document.createElement('canvas'); canvas.width = 480; canvas.height = 360; viewer.appendChild(canvas);
+      const context = canvas.getContext('2d');
+      context.fillStyle = '#171724'; context.fillRect(0, 0, canvas.width, canvas.height);
+      context.fillStyle = '#f38ba8'; context.font = 'bold 25px system-ui'; context.fillText('3D-Fehleransicht', 38, 105);
+      context.fillStyle = '#cdd6f4'; context.font = '17px system-ui'; context.fillText('Kein WebGL-Kontext verfügbar.', 38, 148);
+      context.fillStyle = '#a6adc8'; context.font = '14px system-ui'; context.fillText('Das Profil erzwingt den Rückfall ohne 3D-Renderer.', 38, 184);
+      report.errorView = true; report.screenshot = canvas.toDataURL('image/png');
+    }
+    output.textContent = JSON.stringify(report, null, 2);
+    summary.textContent = report.deviations.length ? 'Profilabweichung – Bericht prüfen' : 'Alle Profil-Sollwerte erfüllt';
+    summary.className = report.deviations.length ? 'warn' : '';
+    try { await fetch('/emulator/capability-report', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(report) }); } catch (error) { report.warnings.push('Bericht konnte nicht gespeichert werden: ' + error.message); }
+    if (window.parent !== window) window.parent.postMessage({ source: 'emulator-capability-report', report }, '*');
+    window.__capabilityBoot.finished();
+  </script>
+</body>
+</html>

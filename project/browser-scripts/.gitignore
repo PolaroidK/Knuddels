@@ -1,0 +1,7 @@
+node_modules/
+settings.local.json
+settings_*.json
+.env
+.env.*
+!.env.example
+*.log

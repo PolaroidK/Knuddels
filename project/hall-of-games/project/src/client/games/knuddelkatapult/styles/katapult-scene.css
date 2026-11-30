@@ -1,0 +1,38 @@
+.world{background:url('../assets/lantern-garden-v1.png') center/100% 100% no-repeat}
+.sling{position:absolute;left:122.5px;top:320px;width:125px;height:auto;filter:drop-shadow(3px 5px 3px #0009);z-index:3;pointer-events:none;user-select:none}
+.elastic{position:absolute;height:5px;background:linear-gradient(#c39961,#68442e 42%,#2a1b17);border:1px solid #322016;border-radius:4px;box-shadow:0 1px 2px #0008;transform-origin:0 50%;z-index:2;pointer-events:none}
+.aim-bird{position:absolute;width:84px;height:84px;min-height:0;padding:0;border:0;background:transparent;left:143px;top:343px;z-index:4;cursor:grab;touch-action:none;border-radius:50%}
+.aim-bird:hover:not(:disabled){border:0;background:transparent}.aim-bird:disabled{opacity:1}.aim-bird.is-pulling{cursor:grabbing}
+.aim-figure{position:absolute;left:50%;top:50%;width:42px;height:42px;transform:translate(-50%,-50%)}
+.aim-figure::before{content:"";position:absolute;left:2px;top:29px;width:38px;height:13px;border-radius:5px 5px 12px 12px;border:1px solid #452a1b;background:linear-gradient(#b8844a,#49301e);box-shadow:0 2px 3px #0008}
+.aim-bird:focus-visible{outline:0}.aim-bird:focus-visible>.aim-figure{outline:2px solid #edca85;outline-offset:4px;border-radius:50%}
+#trajectory{position:absolute;inset:0;pointer-events:none}
+.aim-bird img,.physics-body img,.rescue-effect img{position:absolute;width:155%;height:155%;left:-27.5%;top:-27.5%;object-fit:contain;user-select:none;pointer-events:none}
+.physics-body{position:absolute;top:0;left:0;transform-origin:50% 50%;will-change:transform;pointer-events:none;box-shadow:2px 4px 5px #0005}
+.material-definitions{position:absolute;overflow:hidden;pointer-events:none}
+.material-surface{position:absolute;inset:0;width:100%;height:100%;overflow:hidden;border-radius:inherit;pointer-events:none}
+.material-wood{border-radius:3px;border:0;background:#9a5d28;box-shadow:3px 5px 6px #0008}
+.material-glass{border-radius:2px;border:0;background:#77cad209;box-shadow:2px 3px 4px #0004}
+.material-stone{border-radius:3px;border:0;background:#4c596c;box-shadow:3px 4px 6px #0008}
+.material-stone.is-anchored{border-radius:5px 5px 0 0;border-bottom:0;box-shadow:3px 3px 5px #0009}
+.material-target{border-radius:50%;border:0;background:transparent;box-shadow:0 0 8px #bddbd424}
+.material-target img{width:125%;height:125%;left:-12.5%;top:-12.5%}
+.material-target>.bubble-skin{width:106%;height:106%;left:-3%;top:-3%;z-index:2;opacity:.9}
+.material-bird{border:0;border-radius:50%;box-shadow:none;filter:drop-shadow(2px 3px 2px #0006);z-index:5}
+.flight-trail{position:absolute;left:0;top:0;width:1200px;height:600px;overflow:hidden;pointer-events:none;z-index:1}
+.impact-dust{position:absolute;width:6px;height:4px;pointer-events:none;z-index:6;background:#c49258;clip-path:polygon(0 20%,70% 0,100% 70%,25% 100%);animation:impact-dust .36s ease-out forwards}
+.dust-stone{background:#9fa8b4}.stage.is-paused .impact-dust{animation-play-state:paused}
+@keyframes impact-dust{from{transform:translate(-50%,-50%) rotate(0);opacity:.85}to{transform:translate(var(--dust-x),var(--dust-y)) rotate(135deg);opacity:0}}
+.physics-body.damaged::after{content:"";position:absolute;inset:0;background:linear-gradient(65deg,transparent 46%,#fff9 47% 49%,transparent 50%),linear-gradient(-35deg,transparent 53%,#273337aa 54% 56%,transparent 57%);border-radius:inherit}
+.physics-body.fragment{opacity:.8;box-shadow:1px 2px 2px #0004}
+.trajectory-dot{position:absolute;width:7px;height:7px;margin:-3.5px;border-radius:50%;background:#ffe7ac;box-shadow:0 0 5px #edb75e88;pointer-events:none}
+.rescue-effect{position:absolute;width:48px;height:48px;animation:rescue-flight 1.4s ease-out forwards;pointer-events:none;z-index:6;filter:drop-shadow(0 0 12px #ffe37b)}
+.impact-spark{position:absolute;width:30px;height:30px;border:3px solid #e6d69bcc;border-radius:50%;animation:impact-ring .4s ease-out forwards;pointer-events:none}
+@keyframes rescue-flight{0%{transform:translate(-50%,-50%) scale(1);opacity:1}70%{opacity:1}100%{transform:translate(-50%,-170px) scale(.6);opacity:0}}
+@keyframes impact-ring{to{transform:scale(2.5);opacity:0}}
+
+.glass-splinter{position:absolute;pointer-events:none;z-index:5;background:linear-gradient(125deg,#e3ffffef,#8ee1ea80 28%,#d4fff52b 54%,#fff 59%,#97d8e983);box-shadow:inset 0 0 2px #efffff;animation:glass-scatter .8s linear forwards;will-change:transform,opacity}
+.stage.is-paused .glass-splinter,.stage.is-paused .rescue-effect,.stage.is-paused .impact-spark{animation-play-state:paused}
+@keyframes glass-scatter{0%{transform:var(--glass-0);opacity:.95}25%{transform:var(--glass-1);opacity:.85}50%{transform:var(--glass-2);opacity:.7}75%{transform:var(--glass-3);opacity:.4}100%{transform:var(--glass-4);opacity:0}}
+@media(prefers-reduced-motion:reduce){.glass-splinter{animation-duration:.25s!important}}
+@media(prefers-reduced-motion:reduce){.flight-trail{visibility:hidden}.impact-dust{animation-duration:.15s}}

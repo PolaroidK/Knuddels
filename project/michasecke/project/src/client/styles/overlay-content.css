@@ -1,0 +1,172 @@
+/* Bereichslayouts richten sich nach der Inhaltsfläche des Host-Frames. */
+html.overlayMode .momentsGallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: auto;
+  gap: 16px;
+}
+html.overlayMode .momentCard,
+html.overlayMode .momentCard:only-child {
+  display: block;
+  grid-column: auto;
+  grid-row: auto;
+  min-height: 0;
+  padding: 8px;
+  border: 1px solid #d5c3a2;
+  border-radius: 4px;
+  color: #3c2a1e;
+  background: #eddfc5;
+  box-shadow: 0 5px 14px #0005;
+}
+html.overlayMode .momentCard:only-child { grid-column: 1 / -1; }
+html.overlayMode .momentVisual { aspect-ratio: 4 / 3; background: #5c4432; }
+html.overlayMode .momentImage { height: 100%; object-fit: cover; transition: none; }
+html.overlayMode .momentCard:hover .momentImage { transform: none; }
+html.overlayMode .momentCopy,
+html.overlayMode .momentHero .momentCopy {
+  gap: 7px;
+  padding: 12px 5px 5px;
+  background: transparent;
+}
+html.overlayMode .momentCopy h3 { color: #3c2a1e; font: 700 20px/1.25 Georgia, serif; }
+html.overlayMode .momentCopy p { color: #594637; font-size: 13px; line-height: 1.5; }
+html.overlayMode .momentMeta { color: #594126; font-size: 12px; line-height: 1.5; }
+html.overlayMode .momentMeta time { color: #66513f; font-size: 11px; }
+html.overlayMode .momentsEmpty { grid-column: 1 / -1; min-height: 180px; }
+html.overlayMode .todayOverview { grid-template-columns: 100px minmax(0, 1fr); gap: 12px; }
+html.overlayMode .todayOverview .card { padding: 14px; }
+html.overlayMode .todayVisitors { display: flex; flex-direction: column; justify-content: center; }
+html.overlayMode .todayVisitors .metric { font-size: 36px; margin: 0 0 4px; }
+html.overlayMode .todayKicker { font-size: 11px; color: var(--channel-foreground); letter-spacing: .055em; }
+html.overlayMode .todayMood h3 { font-size: 16px; text-align: left; }
+html.overlayMode .todayMood .todayKicker { text-align: left; }
+html.overlayMode .todayMood .moodChoices { gap: 7px; margin-top: 12px; }
+html.overlayMode .todayMood .moodChoice { flex-direction: row; min-height: 48px; padding: 10px 8px; font-size: 14px; }
+html.overlayMode .moodChoice.active { color: #fff0d8; background: #624b32; border-color: #e0bb7d; }
+html.overlayMode .moodCount { color: inherit; opacity: .8; }
+html.overlayMode .view .todayOverview .todayTask { grid-column: 1 / -1; text-align: left; }
+html.overlayMode .todayTask p { margin: 6px 0 12px; font-size: 14px; line-height: 1.55; }
+html.overlayMode .todayTask .button { margin: 0; min-height: 52px; }
+html.overlayMode .todayActivity { display: block; margin-top: 18px; }
+html.overlayMode .todayActivity .todayNote {
+  margin-bottom: 16px;
+  padding: 4px 12px;
+  border: 0;
+  border-left: 2px solid #bd925b;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  text-align: left;
+}
+html.overlayMode .todayNote p { line-height: 1.6; }
+html.overlayMode .todayActivityList { padding: 0; border: 0; background: transparent; text-align: left; }
+html.overlayMode .todayActivity .list { display: block; }
+html.overlayMode .todayActivity .entry {
+  min-height: 0;
+  padding: 10px 0;
+  border: 0;
+  border-bottom: 1px solid #a9845b38;
+  border-radius: 0;
+  background: transparent;
+}
+html.overlayMode .todayActivity .entryText { display: block; overflow: visible; overflow-wrap: anywhere; }
+html.overlayMode .entry time { font-size: 11px; }
+html.overlayMode .view .profileStats { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; }
+html.overlayMode .view .profileStats .card {
+  padding: 4px;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+  text-align: center;
+}
+html.overlayMode .profileStats .metric { margin: 0 0 3px; font-size: 23px; }
+html.overlayMode .profileStats .muted { display: block; font-size: 11px; line-height: 1.4; overflow-wrap: anywhere; }
+html.overlayMode .view .profileStats .profileStatus {
+  grid-column: 1 / -1;
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-left: 2px solid #bd925b;
+  background: #b18a6010;
+  text-align: left;
+}
+html.overlayMode .profileStatus .metric { font-size: 17px; }
+html.overlayMode .profileStatusLabel { display: block; margin-bottom: 3px; color: var(--muted); font-size: 11px; }
+html.overlayMode .visitorDirectory { margin-top: 18px; }
+html.overlayMode .visitorDirectory h3 { margin-bottom: 3px; font: 700 19px/1.3 Georgia, serif; }
+html.overlayMode #visitorSummary { margin: 0 0 10px; font-size: 12px; }
+html.overlayMode .visitorRows { grid-template-columns: 1fr; gap: 0; }
+html.overlayMode .view .visitorRows .entry {
+  padding: 11px 2px;
+  border: 0;
+  border-top: 1px solid #a9845b38;
+  border-radius: 0;
+  background: transparent;
+  text-align: left;
+}
+html.overlayMode .visitorRows .muted { margin-top: 3px; font-size: 12px; }
+html.overlayMode .tag { max-width: 100%; margin: 3px 0; padding: 3px 6px; white-space: normal; overflow-wrap: anywhere; font-size: 11px; }
+html.overlayMode .guestbookRows { gap: 14px; }
+html.overlayMode .guestbookRows .entry {
+  padding: 14px 16px;
+  border: 1px solid #a9845b38;
+  border-left: 3px solid #bd925b;
+  border-radius: 3px 10px 10px 3px;
+  background: #b18a600a;
+  text-align: left;
+}
+html.overlayMode .guestbookRows .entryText { margin-top: 8px; font-size: 15px; line-height: 1.65; }
+html.overlayMode .entry .delete {
+  min-height: 44px;
+  margin: 10px 0 0;
+  padding: 10px 14px;
+  border-color: var(--channel-line);
+  background: var(--channel-surface);
+  color: var(--channel-error);
+  font-size: 13px;
+}
+html.overlayMode .view .guestForm { padding: 16px; text-align: left; }
+html.overlayMode .view.guestbookFormPage .stage { display: flex; flex-direction: column; overflow: auto; }
+html.overlayMode .view.guestbookFormPage .pageArea { flex: 0 0 auto; overflow: visible; }
+html.overlayMode .view.guestbookFormPage .guestForm { padding: 12px; }
+html.overlayMode .view.guestbookFormPage .guestForm textarea { height: 80px; min-height: 80px; }
+html.overlayMode .view.guestbookFormPage .guestbookPager { margin-top: auto; padding-top: 6px; }
+html.overlayMode .guestForm label { font-size: 14px; }
+html.overlayMode .guestForm label .muted { display: block; margin-top: 4px; font-size: 12px; font-weight: 400; }
+html.overlayMode .guestForm textarea { height: 120px; padding: 12px; font-size: 15px; line-height: 1.6; background: var(--cream); }
+html.overlayMode .guestForm .formActions { margin-top: 14px; }
+html.overlayMode .guestbookPager .writeButton { margin-left: auto; }
+html.overlayMode .view .achievementRows { grid-template-columns: 1fr; gap: 12px; }
+html.overlayMode .view .achievement {
+  align-items: flex-start;
+  gap: 14px;
+  padding: 14px;
+  background: transparent;
+  border-color: #a9845b38;
+  box-shadow: none;
+}
+html.overlayMode .view .achievement.unlocked { border-color: #b78a5259; background: #bc8a3612; }
+html.overlayMode .achievement .badge { width: 72px; height: 72px; flex-basis: 72px; border-radius: 8px; }
+html.overlayMode .achievement:not(.unlocked) .badge { opacity: .65; }
+html.overlayMode .achievementCopy h3 { margin-bottom: 6px; font: 700 18px/1.25 Georgia, serif; }
+html.overlayMode .achievementCopy .muted { font-size: 13px; line-height: 1.5; }
+html.overlayMode .achievement time { margin-top: 8px; color: var(--channel-foreground); font-size: 12px; }
+html.overlayMode .achievement progress { display: block; width: 100%; height: 6px; margin-top: 9px; border: 0; border-radius: 8px; overflow: hidden; accent-color: #d3aa69; background: #4b3b2c; }
+html.overlayMode progress::-webkit-progress-bar { background: #4b3b2c; }
+html.overlayMode progress::-webkit-progress-value { background: #d3aa69; }
+html.overlayMode progress::-moz-progress-bar { background: #d3aa69; }
+@media (max-width: 430px) {
+  html.overlayMode .momentsGallery { grid-template-columns: 1fr; }
+  html.overlayMode .todayOverview { grid-template-columns: 1fr; }
+  html.overlayMode .todayVisitors { flex-direction: row; align-items: baseline; justify-content: flex-start; gap: 8px; }
+  html.overlayMode .todayVisitors .metric { margin: 0; font-size: 28px; }
+  html.overlayMode .todayVisitors .todayKicker { margin: 0 auto 0 0; }
+  html.overlayMode .view .profileStats { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 10px; }
+  html.overlayMode .achievement .badge { width: 58px; height: 58px; flex-basis: 58px; }
+  html.overlayMode .guestbookPager .writeButton { width: 100%; margin-left: 0; }
+}
+@media (min-width: 431px) {
+  html.overlayMode .momentCard:only-child { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); align-items: center; }
+  html.overlayMode .momentCard:only-child .momentVisual { aspect-ratio: 1; }
+  html.overlayMode .momentCard:only-child .momentCopy { padding: 12px; }
+}

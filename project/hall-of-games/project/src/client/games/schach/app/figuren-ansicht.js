@@ -1,0 +1,8 @@
+// Rendert ausschließlich die gelieferten Figuren und Kontakt-Schatten.
+(function () { var names = ['', 'bauer', 'springer', 'laeufer', 'turm', 'dame', 'koenig'], field = 10.9375;
+  function label(piece) { return ['', 'Bauer', 'Springer', 'Läufer', 'Turm', 'Dame', 'König'][Math.abs(piece)]; }
+  function asset(path) { return window.HogAssetUrl ? HogAssetUrl(path) : path; }
+  function pieceNode(piece, index, side) { var node = document.createElement('button'), image = document.createElement('img'), shadow = document.createElement('img'), place = HogChessBoard.position(index, side), colour = piece > 0 ? 'weiss' : 'schwarz', name = names[Math.abs(piece)], directory = matchMedia('(max-width:400px)').matches ? '512' : '1024'; node.type = 'button'; node.className = 'chess-piece ' + colour; node.dataset.square = index; node.style.left = (place.left + field / 2) + '%'; node.style.bottom = (place.bottom - 1) + '%'; node.style.zIndex = Math.floor(index / 8) + 5; node.setAttribute('aria-label', (piece > 0 ? 'Weiß: ' : 'Schwarz: ') + label(piece) + ' auf ' + HogChessRules.name(index)); shadow.className = 'piece-shadow'; shadow.src = asset('../../assets/chess/pieces/schatten.png'); image.className = 'piece-image'; image.src = asset('../../assets/chess/pieces/' + directory + '/' + colour + '-' + name + '.png'); image.alt = ''; node.appendChild(shadow); node.appendChild(image); return node; }
+  function render(board, state) { board.querySelectorAll('.chess-piece').forEach(function (node) { node.remove(); }); state.board.forEach(function (piece, index) { if (piece) { board.appendChild(pieceNode(piece, index, state.side)); } }); }
+  window.HogChessPieces = { render: render, label: label, name: function (piece) { return names[Math.abs(piece)]; } };
+}());

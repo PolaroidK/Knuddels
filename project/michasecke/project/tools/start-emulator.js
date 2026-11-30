@@ -1,0 +1,24 @@
+'use strict';
+
+const fs = require('fs');
+const path = require('path');
+const { spawnSync } = require('child_process');
+const { areaRoot, buildRoot, distRoot, emulatorRoot } = require('./project-layout');
+
+// Gemeinsame Emulator-Laufzeit des Bereichs emulator; kein Submodul, keine Kopie.
+const emulatorServer = path.join(emulatorRoot, 'server.js');
+if (!fs.existsSync(emulatorServer)) {
+  console.error(`Emulator-Laufzeit fehlt: ${emulatorServer}. Erwartet wird project/emulator/project/Emulator im Repository-Stamm.`);
+  process.exit(1);
+}
+const dataDirectory = path.join(buildRoot, 'emulator-data');
+fs.mkdirSync(dataDirectory, { recursive: true });
+
+const result = spawnSync(process.execPath, [emulatorServer, distRoot], {
+  cwd: areaRoot,
+  env: Object.assign({}, process.env, { EMULATOR_RUNTIME_DATA_ROOT: dataDirectory, EMULATOR_SKIP_LOCAL_DELIVERY: '1' }),
+  stdio: 'inherit'
+});
+
+if (result.error) throw result.error;
+process.exitCode = result.status === null ? 1 : result.status;

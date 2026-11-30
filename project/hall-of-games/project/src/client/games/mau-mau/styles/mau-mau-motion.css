@@ -1,0 +1,12 @@
+/* Kartenbewegungen und Übergang zum einzigen Tisch-Ergebnis. */
+.landed{animation:mau-land .48s cubic-bezier(.16,.86,.27,1.14)}
+@keyframes mau-land{from{opacity:.12;transform:translateY(-95px) rotate(16deg) scale(.68)}68%{opacity:1;transform:translateY(5px) rotate(-3deg) scale(1.06)}to{transform:none}}
+.dealt{animation:mau-deal .5s ease-out}.drew{animation:mau-draw .5s ease-out}.called,#suit.changed{animation:mau-call .5s ease-out}
+@keyframes mau-deal{from{opacity:0;transform:translate(-35px,-20px) rotate(-8deg)}to{opacity:1;transform:none}}
+@keyframes mau-draw{50%{transform:translateY(5px);filter:brightness(1.4)}}
+@keyframes mau-call{50%{filter:brightness(1.7);text-shadow:0 0 12px #ffe3a0}}
+@keyframes mau-result{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.landed,.dealt,.drew,.called,#suit.changed,#result{animation-duration:.01ms;animation-delay:0s}}
+.landed.from-own{animation-name:mau-own}
+@keyframes mau-clear{to{opacity:0;visibility:hidden;transform:translateY(12px)}}
+@keyframes mau-own{from{opacity:.2;transform:translateY(95px) rotate(-12deg) scale(.8)}to{opacity:1;transform:none}}

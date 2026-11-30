@@ -1,0 +1,5 @@
+// Konfiguriert Gegner und KI-Stufe; Figurenfarben sind Spielmerkmale, keine Spielerseiten.
+HOG.ui.createKnuddelmerkmaleLobby = function (factory, events) {
+  var lobby = factory.create({ gameId: 'knuddelmerkmale', soundEffects: true, title: 'Knuddelmerkmale', icon: 'knuddelmerkmale', image: 'assets/game-art/knuddelmerkmale.png', subtitle: '1 gegen 1 oder Computer', roles: ['Merkmalsmeister 1', 'Merkmalsmeister 2'], playerChoice: true, minPlayers: 2, maxPlayers: 2, options: HOG.core.withAiLevelOption([{ id: 'opponent', label: 'Gegner', values: ['Spieler', 'Computer'], default: 'Computer' }], { id: 'opponent', value: 'Computer' }), help: 'Gib deinem Gegner eine Figur vor, setze seine Vorgabe und bilde eine Reihe aus vier Figuren mit mindestens einem gemeinsamen Merkmal.', onCreate: function (user, data, session) { if (!data.options || data.options.opponent !== 'Computer') { return false; } events.startComputer(user, { level: data.options.level, timeout: data.timeout }, session); return true; }, onStarted: function (entry, sessions) { events.startFromLobby(entry, sessions); } });
+  return HOG.core.createMatchLobbyFacade(lobby, events);
+};

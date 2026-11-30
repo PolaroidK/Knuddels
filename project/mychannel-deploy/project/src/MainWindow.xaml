@@ -1,0 +1,105 @@
+<Window x:Class="MyChannelDeploy.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="MyChannel Deploy" Height="760" Width="1040" MinHeight="690" MinWidth="940" WindowStyle="None" AllowsTransparency="True" ResizeMode="NoResize" Background="Transparent"
+        WindowStartupLocation="CenterScreen" Loaded="OnLoaded" Closing="WindowClosing" Closed="WindowClosed">
+  <Border Background="{StaticResource CanvasBrush}" BorderBrush="#2A3A59" BorderThickness="1" CornerRadius="9">
+  <Grid>
+    <Grid.RowDefinitions><RowDefinition Height="34" /><RowDefinition Height="*" /></Grid.RowDefinitions>
+    <Border Grid.Row="0" Background="#0D1527" CornerRadius="8,8,0,0" MouseLeftButtonDown="TitleBarMouseDown">
+      <DockPanel LastChildFill="True">
+        <TextBlock Margin="14,0" VerticalAlignment="Center" Foreground="{StaticResource MutedBrush}" Text="MyChannel Deploy" />
+        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+          <Button Width="42" Padding="0" Background="Transparent" Foreground="{StaticResource MutedBrush}" Click="MinimizeClicked" Content="—" />
+          <Button Width="42" Padding="0" Background="Transparent" Foreground="{StaticResource MutedBrush}" Click="CloseClicked" Content="×" />
+        </StackPanel>
+      </DockPanel>
+    </Border>
+    <Grid Grid.Row="1" Margin="20">
+      <Grid.RowDefinitions>
+        <RowDefinition Height="128" />
+        <RowDefinition Height="14" />
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="10" />
+        <RowDefinition Height="*" />
+      </Grid.RowDefinitions>
+
+      <Border CornerRadius="10" ClipToBounds="True">
+        <Border.Background>
+          <LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#0E172F" Offset="0" /><GradientStop Color="#23246A" Offset="1" /></LinearGradientBrush>
+        </Border.Background>
+        <Grid>
+          <Ellipse Width="360" Height="340" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,-170,-105,0" Fill="#273D93" Opacity="0.9" />
+          <Ellipse Width="220" Height="186" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,-90,-78" Fill="#4730A0" Opacity="0.95" />
+          <Border Width="68" Height="68" Margin="28,0,0,0" HorizontalAlignment="Left" VerticalAlignment="Center" CornerRadius="34" Background="#152451" BorderBrush="#4DDBFF" BorderThickness="1">
+            <Image Width="52" Height="52" Stretch="Uniform" Source="pack://application:,,,/assets/mychannel_deploy_96.png" />
+          </Border>
+          <StackPanel Margin="118,0,260,0" VerticalAlignment="Center">
+            <TextBlock FontSize="24" FontWeight="SemiBold" Text="MyChannel Deploy" />
+            <TextBlock Margin="2,5,0,0" Foreground="#C8D8F2" Text="Alle Zuordnungen im Blick. Änderungen werden gezielt bereitgestellt." />
+          </StackPanel>
+          <Border HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,24,0" Padding="18,9" CornerRadius="18" Background="#1B295B" BorderBrush="#536DC4" BorderThickness="1">
+            <TextBlock Foreground="#86EBFF" FontSize="12" FontWeight="SemiBold" Text="ÜBERWACHUNG AKTIV" />
+          </Border>
+        </Grid>
+      </Border>
+
+      <Border Grid.Row="2" Background="{StaticResource SurfaceBrush}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" CornerRadius="7" Padding="16,13">
+        <Grid>
+          <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
+          <DockPanel>
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+              <TextBlock Margin="0,0,18,0" FontSize="15" FontWeight="SemiBold" Text="Aktive Überwachung" />
+              <Button x:Name="ManageButton" Style="{StaticResource SecondaryButton}" Click="ManageDeploymentsClicked" Content="Zuordnungen verwalten" />
+              <Button x:Name="ImportButton" Margin="8,0,0,0" Style="{StaticResource SecondaryButton}" Click="ImportClicked" Content="ftp.md importieren" />
+              <Button x:Name="RescanButton" Margin="8,0,0,0" Style="{StaticResource SecondaryButton}" Click="ReloadClicked" Content="Alle Ziele neu abgleichen" />
+            </StackPanel>
+          </DockPanel>
+          <TextBlock Grid.Row="1" x:Name="OverviewText" Margin="0,11,0,8" Foreground="{StaticResource MutedBrush}" TextWrapping="Wrap" />
+          <DataGrid x:Name="DeploymentOverviewGrid" Grid.Row="2" ItemsSource="{Binding DeploymentOverview}" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False" HeadersVisibility="Column" BorderThickness="0" RowHeight="28" ColumnHeaderHeight="28" MaxHeight="178" PreviewMouseRightButtonDown="DeploymentOverviewRightClicked" ScrollViewer.VerticalScrollBarVisibility="Auto" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+            <DataGrid.ContextMenu>
+              <ContextMenu Background="{StaticResource SurfaceBrush}" Foreground="{StaticResource TextBrush}" BorderBrush="{StaticResource CyanBrush}" BorderThickness="1" Padding="2">
+                <MenuItem Header="Server neu prüfen" Click="RescanDeploymentFromOverviewClicked" />
+              </ContextMenu>
+            </DataGrid.ContextMenu>
+            <DataGrid.Columns>
+              <DataGridTextColumn Header="ZUORDNUNG" Binding="{Binding Name}" Width="1.25*" />
+              <DataGridTextColumn Header="ÜBERWACHUNG" Binding="{Binding Monitoring}" Width="120" />
+              <DataGridTextColumn Header="STATUS" Binding="{Binding Status}" Width="2*" />
+              <DataGridTextColumn Header="FTP-ZIEL" Binding="{Binding Target}" Width="1.1*" />
+            </DataGrid.Columns>
+          </DataGrid>
+        </Grid>
+      </Border>
+
+      <Border Grid.Row="4" Background="{StaticResource SurfaceBrush}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" CornerRadius="7" Padding="16,13">
+        <Grid>
+          <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="*" /></Grid.RowDefinitions>
+          <TextBlock FontSize="15" FontWeight="SemiBold" Text="Letzte Bereitstellungen aller Zuordnungen" Margin="0,0,0,10" />
+        <Grid Grid.Row="1">
+          <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /><RowDefinition Height="*" /></Grid.RowDefinitions>
+          <TextBlock x:Name="StatusText" TextWrapping="Wrap" />
+          <TextBlock Grid.Row="1" x:Name="ProgressText" Margin="0,4,0,9" Foreground="{StaticResource MutedBrush}" />
+          <DataGrid x:Name="ActivitiesGrid" Grid.Row="2" ItemsSource="{Binding Activities}" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False" HeadersVisibility="Column" BorderThickness="0" MinRowHeight="28" RowHeight="NaN" ColumnHeaderHeight="28" Cursor="Hand" ToolTipOpening="ActivitiesToolTipOpening" MouseLeftButtonUp="ActivitiesClicked" ScrollViewer.VerticalScrollBarVisibility="Auto" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+            <DataGrid.ToolTip>
+              <ToolTip Background="{StaticResource SurfaceBrush}" BorderBrush="{StaticResource CyanBrush}" BorderThickness="1" Padding="12,10">
+                <ContentControl x:Name="ActivitiesToolTipContent" />
+              </ToolTip>
+            </DataGrid.ToolTip>
+            <DataGrid.Columns>
+              <DataGridTextColumn Header="DATUM &amp; UHRZEIT" Binding="{Binding At, StringFormat={}{0:dd.MM.yyyy HH:mm}}" Width="175" />
+              <DataGridTextColumn Header="ZUORDNUNG" Binding="{Binding Deployment}" Width="1.2*" />
+              <DataGridTextColumn Header="ERGEBNIS" Binding="{Binding Outcome}" Width="140" />
+              <DataGridTextColumn Header="VORGANG" Binding="{Binding Summary}" Width="2*"><DataGridTextColumn.ElementStyle><Style TargetType="TextBlock"><Setter Property="TextWrapping" Value="Wrap"/><Setter Property="Margin" Value="4,5"/><Setter Property="ToolTip" Value="{Binding Summary}"/></Style></DataGridTextColumn.ElementStyle></DataGridTextColumn>
+            </DataGrid.Columns>
+          </DataGrid>
+        </Grid>
+        </Grid>
+      </Border>
+
+      <!-- Kept only as internal context for legacy manual operations. -->
+      <ComboBox x:Name="DeploymentBox" Visibility="Collapsed" ItemsSource="{Binding Deployments}" />
+    </Grid>
+  </Grid>
+  </Border>
+</Window>

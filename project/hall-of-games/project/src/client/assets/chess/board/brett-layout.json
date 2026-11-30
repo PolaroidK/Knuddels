@@ -1,0 +1,6 @@
+{
+  "groesse": 2048,
+  "rahmen": 128,
+  "feld": 224,
+  "hinweis": "Feld a8 beginnt bei (rahmen, rahmen); Weiß unten."
+}

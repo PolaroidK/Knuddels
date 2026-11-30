@@ -1,0 +1,3 @@
+Lies vor jeder Planung, Prüfung und Änderung die Datei [agent-rules.json](agent-rules.json) vollständig und befolge den darin enthaltenen gemeinsamen Standard sowie die für den Auftrag geltenden Projekt- und Teilbereichsregeln.
+
+Vollständig gelesen werden dabei immer common_standard und repository_rules. Von den area_rules werden die Einträge vollständig gelesen, deren scope ein vom Auftrag berührter Bereich ist; die übrigen Bereichsregeln gelten nur für Arbeit in ihrem Bereich. Diese Lesepflicht ist eine bestätigte Nutzerentscheidung vom 30. November 2026 und in repository_rules festgehalten.

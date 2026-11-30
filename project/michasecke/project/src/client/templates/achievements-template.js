@@ -1,0 +1,1 @@
+(function(M){M.templates.achievements='<section class="view" id="view-achievements"><div class="viewHead"><h2>Erfolge</h2></div><div class="stage"><div class="pageArea"><div class="grid achievementRows" id="achievementGrid"></div></div><div class="pager" id="achievementPager"></div></div></section>'})(window.MichaseckeClient);

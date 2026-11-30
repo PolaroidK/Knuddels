@@ -1,0 +1,56 @@
+/* Tisch, Ablage und Aktionen folgen der verfügbaren Fläche. */
+.ten-game{height:var(--hog-view-height,100dvh)}
+.ten-masthead{flex:none;height:52px;min-height:52px;padding:4px 12px;gap:12px}
+.game-brand h1{margin:0;font:700 22px/1.1 Georgia,serif}
+.ten-layout{width:100%;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:8px;padding:8px}
+.score-panel{display:grid;position:relative;grid-template-columns:130px minmax(0,1fr) 160px;align-items:center;gap:12px;padding:6px 10px}
+.target-header{padding:0}.target-header .eyebrow{font-size:12px;letter-spacing:0}.target-header>strong{font-size:28px}.target-header>span:last-child{font-size:12px;margin:2px 0 0}
+.target-rule{display:none}.players{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:0;gap:8px}
+.players:has(>.player:nth-child(3)){grid-template-columns:repeat(4,minmax(0,1fr))}
+.player{min-height:48px;padding:5px 7px;grid-template-columns:8px minmax(0,1fr) auto;grid-template-rows:auto 3px;gap:4px 6px}
+.player strong{font-size:14px}.player b{font-size:17px}.player-details:empty{display:none}.player-details{font-size:12px}.player-marker{grid-row:1}.player-progress{grid-row:2}
+.score-guide{position:relative;z-index:8;margin:0;border:0;padding:0;font-size:14px}
+.score-guide summary{min-height:44px;border:1px solid var(--channel-line);border-radius:8px;padding:10px 8px;color:var(--channel-ink);cursor:pointer;list-style-position:inside;text-align:center}
+.score-guide-content{position:absolute;top:calc(100% + 8px);right:0;width:min(370px,calc(100vw - 28px));max-height:calc(var(--hog-view-height,100dvh) - 200px);overflow:auto;border:1px solid var(--channel-line);border-radius:12px;padding:14px;background:var(--channel-surface);box-shadow:0 12px 36px var(--channel-ground)}
+.score-guide p{margin:8px 0;font-size:14px}.guide-heading{font-size:14px}.guide-heading>span:last-child{font-size:12px}
+.table-stage{display:grid;grid-template-rows:minmax(0,1fr) 40px 44px;gap:4px}
+.felt{display:block;min-height:0;flex:none;padding:0;border-radius:18px;background-image:linear-gradient(130deg,color-mix(in srgb,var(--channel-ground) 10%,transparent),transparent),url('../../../assets/pool/knuddelpoker-tabletop-v2.png');background-size:cover;background-position:center}
+/* Das Original hat blaue Innenkanten bei y=112 und y=780 von941px. Cover beschneidet nur weiter außen. */
+.felt-content{position:absolute;inset:12% 8% 17%;display:grid;grid-template-rows:54px 22px minmax(0,1fr);min-width:0;min-height:0}
+.felt-rim{display:none}.pot-display{gap:22px;min-height:0;padding:0}.pot-display .eyebrow{font-size:14px;letter-spacing:.04em}.pot-display>div:first-child>strong{font-size:34px}.dice-remaining{padding-left:18px}.dice-remaining strong{font-size:24px}.dice-remaining small{font-size:14px}.remaining-icon{display:none}
+.risk-callout{min-height:22px;margin:0;padding:0;font-size:13px;line-height:1.2}.risk-callout[hidden]{display:block;visibility:hidden}
+.dice-zone{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);min-height:0;margin:4px 0 0;gap:12px}
+.dice-bay{min-height:0;padding:6px;border:0;background:transparent;box-shadow:none}.secured-bay{border-left:1px solid var(--channel-line);border-radius:0}
+.bay-heading{min-height:28px;padding:0 0 6px;gap:6px;flex-wrap:wrap;font-size:14px}.bay-heading>strong{font-size:14px}.bay-heading>span:last-child{white-space:normal}
+.dice,.secured-dice{position:relative;isolation:isolate;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));grid-auto-rows:60px;min-height:0;gap:8px;overflow:hidden}
+.secured-dice{max-height:none;overflow:auto;align-content:start;grid-template-rows:repeat(2,minmax(52px,1fr));grid-auto-rows:52px}.dice:empty,.secured-dice:empty{min-height:0}.die{width:clamp(44px,5vw,70px);height:clamp(44px,5vw,70px);min-height:44px;max-width:100%}.die.selected,.die:hover:not(:disabled){transform:none}.die[aria-pressed=true]{box-shadow:none;background:transparent}
+.hint{width:100%;max-width:none;height:40px;min-height:40px;margin:0;padding:4px 8px;display:grid;place-items:center;overflow:auto;font-size:14px;line-height:1.2}
+.actions{display:flex;height:44px;min-height:44px;gap:6px;padding:0;flex-wrap:nowrap}
+.actions button{flex:1;min-width:0;height:44px;min-height:44px;padding:4px 8px;font-size:14px;line-height:1.15}.actions .action-quiet{margin:0;font-size:14px}.actions [hidden]{display:none!important}
+.round-result{font-size:22px}.is-finished .hint{min-height:40px}.is-finished .dice-zone{visibility:hidden}.is-finished .risk-callout{visibility:hidden}
+@media(max-width:600px){
+ .ten-layout{gap:6px;padding:6px}.game-brand h1{font-size:20px}
+ .score-panel{grid-template-columns:80px minmax(0,1fr);gap:6px;padding:5px 7px}.target-header>strong{font-size:24px}.target-header>span:last-child{font-size:12px;text-align:center}
+ .players{gap:4px}.players:has(>.player:nth-child(3)){grid-template-columns:repeat(2,minmax(0,1fr))}
+ .player{grid-template-columns:6px minmax(0,1fr);grid-template-rows:auto auto 3px;gap:2px 4px;padding:4px;min-height:48px}.player b{grid-column:2;grid-row:2;font-size:16px}.player-progress{grid-column:1/-1;grid-row:3}.player strong{font-size:14px}
+ .score-guide{grid-column:1/-1;justify-self:stretch}.score-guide summary{min-height:44px;padding:10px 6px}.score-guide-content{right:0;max-height:calc(var(--hog-view-height,100dvh) - 230px)}
+ .table-stage{grid-template-rows:minmax(0,1fr) 40px 94px}
+ .felt-content{grid-template-rows:50px 22px minmax(0,1fr)}
+ .dice-zone{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(120px,1fr) 82px;gap:4px;margin:0}
+ .dice-bay{padding:2px 4px}.bay-heading{min-height:24px;padding:0 0 4px;font-size:13px}.bay-heading>strong{font-size:14px}
+ .dice{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:6px}.die{width:44px;height:44px}
+ .secured-bay{border-left:0;border-top:1px solid var(--channel-line);padding-top:4px}.secured-dice{grid-template-columns:repeat(6,minmax(44px,1fr));grid-template-rows:52px;grid-auto-rows:52px;gap:3px;min-height:52px}.secured-dice .die{width:44px;height:44px}
+ .actions{display:grid;height:94px;grid-template-columns:1fr 1fr;grid-template-rows:44px 44px;gap:6px}.actions .action-primary,.actions .action-quiet{grid-column:1/-1}.actions .action-quiet{grid-row:2}
+}
+@media(max-height:500px) and (orientation:landscape){
+ .ten-masthead{display:flex;height:44px;min-height:44px}.game-brand h1{font-size:20px}
+ .ten-layout{grid-template-columns:162px minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:6px;padding:6px}
+ .score-panel{display:flex;flex-direction:column;align-items:stretch;gap:5px;padding:6px;overflow:visible}.target-header>strong{font-size:24px}.target-header .eyebrow,.target-header>span:last-child{font-size:12px}
+ .players{grid-template-columns:minmax(0,1fr);gap:3px}.players:has(>.player:nth-child(3)){grid-template-columns:repeat(2,minmax(0,1fr))}.player{min-height:42px;padding:3px;gap:2px 4px}.player strong{font-size:14px}.player b{font-size:14px}
+ .score-guide{margin-top:auto}.score-guide summary{padding:10px 2px;font-size:13px}.score-guide-content{position:fixed;top:55px;right:12px;max-height:calc(var(--hog-view-height,100dvh) - 70px)}
+ .table-stage{grid-template-rows:minmax(0,1fr) 36px 44px;gap:3px}.hint{height:36px;min-height:36px}
+ .felt-content{grid-template-rows:36px 14px minmax(0,1fr)}.pot-display>div:first-child{display:flex;align-items:center;gap:7px}.pot-display>div:first-child>strong{font-size:27px}.pot-display .eyebrow,.risk-callout{font-size:12px}.risk-callout{min-height:14px}.dice-zone{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr);margin:0;gap:8px}
+ .dice-bay{padding:2px}.bay-heading{min-height:22px;padding:0 0 2px;font-size:12px}.bay-heading>strong{font-size:12px}.dice,.secured-dice{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:4px;min-height:0}.die,.secured-dice .die{width:44px;height:44px}.secured-bay{border-top:0;border-left:1px solid var(--channel-line);padding-top:2px}
+ .secured-dice{grid-template-rows:repeat(2,52px);grid-auto-rows:52px}
+ .actions{display:flex;height:44px;gap:5px}.actions button{padding:3px 5px;font-size:14px}.actions .action-quiet{min-width:0}.is-finished .hint{min-height:36px}
+}

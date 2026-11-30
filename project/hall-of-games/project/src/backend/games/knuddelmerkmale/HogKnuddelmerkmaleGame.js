@@ -1,0 +1,10 @@
+// Verdrahtet das eigenständige Knuddelmerkmale-Spielpaket.
+require('server/games/knuddelmerkmale/ui/HogKnuddelmerkmaleGuide.js');
+require('server/games/knuddelmerkmale/domain/KnuddelmerkmalePieces.js');
+require('server/games/knuddelmerkmale/domain/KnuddelmerkmaleSnapshot.js');
+require('server/games/knuddelmerkmale/domain/KnuddelmerkmaleMatch.js');
+require('server/games/knuddelmerkmale/domain/KnuddelmerkmaleComputer.js');
+require('server/games/knuddelmerkmale/ui/HogKnuddelmerkmaleOverlay.js');
+require('server/games/knuddelmerkmale/ui/HogKnuddelmerkmaleEvents.js');
+require('server/games/knuddelmerkmale/ui/HogKnuddelmerkmaleLobby.js');
+HOG.games.knuddelmerkmale = { create: function (shared) { var overlay = HOG.ui.createKnuddelmerkmaleOverlay(shared.settings), lobby, events = HOG.ui.createKnuddelmerkmaleEvents(HOG.game.createKnuddelmerkmaleMatch(), { openGame: overlay.openGame, openGameForUser: overlay.openGameForUser, onGameFinished: function (game) { if (shared.results) { shared.results.announce({ title: 'Knuddelmerkmale' }, game); } }, onFinished: function (game) { HOG.core.finishLobbyGame(lobby, game); }, reopenLobby: function (user) { overlay.close(user); lobby.open(user); } }); lobby = HOG.ui.createKnuddelmerkmaleLobby(shared.lobbyFactory, events); return { id: 'knuddelmerkmale', catalog: { id: 'knuddelmerkmale', title: 'Knuddelmerkmale', subtitle: '1 gegen 1 oder Computer', description: 'Gib Figuren vor und bilde gemeinsame Merkmale.', icon: 'knuddelmerkmale', image: 'assets/game-art/knuddelmerkmale.png' }, eventPrefixes: ['hog:lobby:knuddelmerkmale:', 'hog:merkmale:'], onEventReceived: function (user, type, data, session) { return type.indexOf('hog:lobby:knuddelmerkmale:') === 0 ? lobby.onEventReceived(user, type, data, session) : events.onEventReceived(user, type, data, session); }, onUserLeft: function (user) { events.onUserLeft(user); lobby.onUserLeft(user); }, activeGameCount: events.activeGameCount, drain: function () { events.drain(); lobby.drain(); }, notifyShutdown: function () { lobby.notifyShutdown(); events.notifyShutdown(); }, lobby: lobby }; } };

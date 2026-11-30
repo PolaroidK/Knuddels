@@ -1,0 +1,15 @@
+'use strict';
+const assert=require('assert'),fs=require('fs'),path=require('path'),vm=require('vm');
+const source=fs.readFileSync(path.resolve(__dirname,'..','..','src','client','components','pagination.js'),'utf8');
+const root={children:[],appendChild:function(item){this.children.push(item)}};
+const M={page:{moments:0},byId:function(){return root},clear:function(target){target.children=[]},make:function(){return{}}};
+vm.runInNewContext(source,{window:{MichaseckeClient:M}});
+assert.strictEqual(M.slicePage([], 'moments', 3).items.length, 0);
+assert.strictEqual(M.slicePage([], 'moments', 3).total, 1);
+assert.strictEqual(M.slicePage([1,2,3], 'moments', 3).total, 1);
+assert.strictEqual(M.slicePage([1,2,3,4], 'moments', 3).total, 2);
+assert.strictEqual(M.slicePage(null, 'moments', 3).total, 1);
+M.pager({target:'moments',key:'moments',total:1,render:function(){}});
+assert.strictEqual(root.hidden,true);assert.strictEqual(root.children.length,0);
+M.pager({target:'moments',key:'moments',total:2,render:function(){}});
+assert.strictEqual(root.hidden,false);assert.strictEqual(root.children.length,3);

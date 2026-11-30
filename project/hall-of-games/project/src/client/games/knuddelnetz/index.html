@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Knuddelnetz | Hall of Games</title>
+  <link rel="stylesheet" href="../../styles/game-frame.css">
+  <link rel="stylesheet" href="../../styles/game-viewport.css">
+  <link rel="stylesheet" href="../../styles/game-overlays.css">
+  <link rel="stylesheet" href="../../styles/game-help.css">
+  <link rel="stylesheet" href="../../styles/hog-board-result.css">
+  <link rel="stylesheet" href="../../styles/hog-dice-arena.css">
+  <link rel="stylesheet" href="styles/netz-layout.css">
+  <link rel="stylesheet" href="styles/netz-table.css">
+  <script defer src="../../app/channel-theme.js"></script><script defer src="../../app/hog-sound-catalog.js"></script><script defer src="../../app/hog-sound.js"></script><script defer src="../../app/hog-defeat.js"></script><script defer src="../../app/hog-game-sounds.js"></script><script defer src="../../app/hog-victory-sound.js"></script>
+  <script defer src="../../app/hog-state-sync.js"></script>
+  <script defer src="../../app/hog-event-playback.js"></script>
+  <script defer src="../../app/hog-runtime-activity.js"></script>
+  <script defer src="../../app/hog-board-result.js"></script>
+  <script defer src="../../app/hog-resign-confirmation.js"></script>
+  <script defer src="../../app/hog-dice3d-math.js"></script>
+  <script defer src="../../app/hog-dice3d-assets.js"></script>
+  <script defer src="../../app/hog-dice3d-scene.js"></script>
+  <script defer src="../../app/hog-dice3d.js"></script>
+  <script defer src="../../app/hog-dice-arena-assets.js"></script>
+  <script defer src="../../app/hog-dice-arena-layout.js"></script>
+  <script defer src="../../app/hog-dice-throw-physics.js"></script>
+  <script defer src="../../app/hog-dice-arena-orientation.js"></script>
+  <script defer src="../../app/hog-dice-arena-motion.js"></script>
+  <script defer src="../../app/hog-dice-arena-tray.js"></script>
+  <script defer src="../../app/hog-dice-arena-animation.js"></script>
+  <script defer src="../../app/hog-dice-arena.js"></script>
+  <script defer src="app/netz-tiles.js"></script>
+  <script defer src="app/netz-geometry.js"></script>
+  <script defer src="app/netz-placement.js"></script>
+  <script defer src="app/netz-rules.js"></script>
+  <script defer src="app/netz-transport.js"></script>
+  <script defer src="app/netz-board.js"></script>
+  <script defer src="app/netz-view.js"></script>
+  <script defer src="app/netz-motion.js"></script>
+  <script defer src="app/netz-game.js"></script>
+  <script defer src="../../app/game-help.js"></script>
+  <script defer src="../../app/gameViewportMetrics.js"></script>
+  <script defer src="../../app/gameFrame.js"></script>
+</head>
+<body data-game-id="knuddelnetz" data-game-help="knuddelnetz">
+  <main class="netz-shell" tabindex="-1">
+    <header class="netz-brand"><h1>Knuddelnetz</h1><span id="version"></span></header>
+    <section id="game" hidden>
+      <div class="netz-turn"><p id="status" role="status" aria-live="polite">Partie wird verbunden …</p><span id="timer" hidden></span></div>
+      <div class="netz-workspace">
+        <section class="netz-own" aria-label="Dein Streckennetz">
+          <div class="netz-player"><strong id="own-name"></strong><span id="own-score"></span></div>
+          <div id="board-stage" class="netz-board-stage"><div id="board" class="netz-board" role="group" aria-label="Dein 7 mal 7 Tableau"></div></div>
+        </section>
+        <aside class="netz-controls" aria-label="Strecken und Aktionen">
+          <div id="dice-stage" class="netz-dice-stage" aria-label="Vier gemeinsame Streckenwürfel"><div id="dice-tray"></div></div>
+          <div class="netz-material">
+            <div id="palette" class="netz-palette" role="group" aria-label="Vier verfügbare Würfelteile"></div>
+            <section id="rival-panel" class="netz-rival" hidden aria-label="Das andere Streckennetz">
+              <strong id="rival-name"></strong><span id="rival-score"></span>
+              <div id="rival-board" class="netz-board netz-mini-board" role="img" aria-label="Das andere Tableau"></div>
+              <button id="rival-zoom" type="button">Netz ansehen</button>
+            </section>
+          </div>
+          <div class="netz-selection"><strong id="selected-name">Streckenteil wählen</strong><div class="netz-orientation"><button id="rotate" type="button" disabled>Drehen ↻</button><button id="mirror" type="button" disabled>Spiegeln</button></div></div>
+          <button id="commit" class="netz-primary" type="button" disabled>Teil setzen</button>
+          <button id="ready" class="netz-primary" type="button" hidden>Runde abschließen</button>
+          <details id="specials"><summary id="special-summary">Spezialstücke</summary><div id="special-palette" class="netz-special-palette" role="group" aria-label="Einmalige Spezialstücke"></div></details>
+          <details id="scoring"><summary>Wertung ansehen</summary><div id="score-sheet" class="netz-score-sheet" role="group" aria-label="Deine Wertung"></div></details>
+          <footer class="netz-actions"><button id="resign" type="button">Aufgeben</button></footer>
+        </aside>
+      </div>
+      <button id="replay" type="button" hidden>Zurück zur Lobby</button>
+    </section>
+    <dialog id="rival-dialog"><div class="netz-dialog-head"><strong id="rival-dialog-name"></strong><button id="close-rival" type="button">Schließen</button></div><div id="rival-large" class="netz-board" role="img" aria-label="Das andere Tableau vergrößert"></div></dialog>
+  </main>
+</body>
+</html>

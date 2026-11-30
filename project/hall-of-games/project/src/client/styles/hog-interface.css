@@ -1,0 +1,84 @@
+/* Gemeinsame Spielerbausteine nach den tatsächlich verwendeten Regeln in game-access.css. */
+.hog-interface {
+  --interface-font: system-ui,"Segoe UI",sans-serif;
+  --interface-line: color-mix(in srgb,var(--channel-ink) 12%,var(--channel-ground));
+  --interface-control-font: 500 13px/1.4 var(--interface-font);
+  --interface-field-font: 400 14px/1.5 var(--interface-font);
+  /* Das ursprüngliche HOG-Muster bleibt hinter den ruhigen Bedienflächen. */
+  --interface-stripes:
+    linear-gradient(90deg,transparent,
+      color-mix(in srgb,var(--channel-line) 48%,transparent) 14%,transparent 32%,
+      transparent 68%,color-mix(in srgb,var(--channel-line) 48%,transparent) 86%,transparent),
+    repeating-linear-gradient(90deg,transparent 0,transparent 34px,
+      color-mix(in srgb,var(--channel-ink) 5%,transparent) 35px,transparent 36px);
+  font: 14px/1.5 var(--interface-font);
+  color: var(--channel-ink);
+  color-scheme: dark;
+}
+.hog-interface button {
+  min-height: 36px;
+  border: 1px solid var(--interface-line);
+  border-radius: 6px;
+  padding: 7px 12px;
+  background: transparent;
+  color: var(--channel-ink);
+  font: var(--interface-control-font);
+  cursor: pointer;
+  transition: background .12s,color .12s,border-color .12s;
+}
+.hog-interface button:hover:not(:disabled) {
+  background: var(--channel-active);
+  border-color: var(--channel-accent);
+}
+.hog-interface button:disabled { opacity: .45; cursor: default; }
+.hog-interface :is(button,input,textarea,select,summary,[tabindex]):focus-visible {
+  outline: 2px solid var(--channel-accent-hover);
+  outline-offset: 3px;
+}
+.hog-interface .ui-primary {
+  background: var(--channel-accent-hover);
+  border-color: transparent;
+  color: var(--channel-ground);
+}
+.hog-interface .ui-primary:hover:not(:disabled) {
+  background: var(--channel-ink);
+  color: var(--channel-ground);
+  border-color: transparent;
+}
+.hog-interface .ui-danger { color: var(--channel-danger); }
+.hog-interface .ui-secondary { border-color: transparent; color: var(--channel-muted); }
+.hog-interface .ui-secondary:hover:not(:disabled) { color: var(--channel-ink); }
+.hog-interface .ui-tab { border: 0; color: var(--channel-muted); padding: 8px; }
+.hog-interface .ui-tab:is([aria-pressed=true],[aria-selected=true]) {
+  background: var(--channel-active);
+  color: var(--channel-ink);
+  box-shadow: inset 0 -2px var(--channel-accent-hover);
+}
+.hog-interface :is(select,textarea,input[type=text],input[type=search]) {
+  width: 100%;
+  min-width: 0;
+  min-height: 40px;
+  border: 1px solid var(--interface-line);
+  border-radius: 6px;
+  padding: 9px 10px;
+  background: var(--channel-ground);
+  color: var(--channel-ink);
+  font: var(--interface-field-font);
+}
+.hog-interface :is(input,select,textarea)[aria-invalid=true] { border-color: var(--channel-danger); }
+.hog-interface .ui-message {
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: 6px;
+  background: var(--channel-active);
+  color: var(--channel-ink);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.hog-interface .ui-message:is(.error,.is-error) { color: var(--channel-danger); }
+@media(max-width:560px) {
+  .hog-interface { font-size:13px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .hog-interface * { transition:none!important;scroll-behavior:auto!important; }
+}

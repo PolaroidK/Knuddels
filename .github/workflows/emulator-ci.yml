@@ -1,0 +1,128 @@
+name: K-UserAppEmulator prüfen und paketieren
+on:
+  push:
+    branches: [main]
+    tags: ['emulator/v*']
+    paths:
+      - 'project/emulator/**'
+      - 'project/api/**'
+      - 'agent-rules.json'
+      - '.github/workflows/**'
+  pull_request:
+    paths:
+      - 'project/emulator/**'
+      - 'project/api/**'
+      - 'agent-rules.json'
+      - '.github/workflows/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  windows:
+    if: ${{ !startsWith(github.ref, 'refs/tags/emulator/v') }}
+    runs-on: windows-latest
+    timeout-minutes: 40
+    defaults:
+      run:
+        shell: pwsh
+    env:
+      EMULATOR_SKIP_DESKTOP_EXPORT: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: project/emulator/project/Emulator/package-lock.json
+      - name: Eindeutige temporäre Testpfade unter build/emulator vorbereiten
+        run: |
+          $testRoot = Join-Path $env:GITHUB_WORKSPACE 'build/emulator/test-work'
+          New-Item -ItemType Directory -Path $testRoot -Force | Out-Null
+          "TEMP=$testRoot" >> $env:GITHUB_ENV
+          "TMP=$testRoot" >> $env:GITHUB_ENV
+      - run: npm ci --prefix project/emulator/project/Emulator
+      - name: Electron-Binary laden (das Paket besitzt kein Postinstall)
+        run: node project/emulator/project/Emulator/node_modules/electron/install.js
+      - name: Sicherheitsprüfung mit ausdrücklich begrenzter Build-Ausnahme
+        run: |
+          node --test project/emulator/project/tools/audit-dependencies.test.mjs
+          node project/emulator/project/tools/audit-dependencies.mjs
+      - name: Bereichsstruktur und Buildgrenzen prüfen
+        run: npm run check:structure --prefix project/emulator/project/Emulator
+      - name: Papierkorb und Ausgabeorte prüfen
+        run: npm run test:build --prefix project/emulator/project/Emulator
+      - name: Laufzeit und Projektverträge prüfen
+        run: npm test --prefix project/emulator/project/Emulator
+      - name: Windows-Installer nach build/emulator bauen
+        run: npm run build --prefix project/emulator/project/Emulator
+      - name: Gepackten Server prüfen
+        run: node project/emulator/project/Emulator/test/packaged-release.test.js
+      - name: Gebaute Desktop-Anwendung isoliert prüfen
+        run: |
+          $env:EMULATOR_TEST_EXECUTABLE = Join-Path $env:GITHUB_WORKSPACE 'build/emulator/desktop-package/win-unpacked/K-UserAppEmulator.exe'
+          npm run test:desktop --prefix project/emulator/project/Emulator
+      - name: Installation und Deinstallation isoliert prüfen
+        run: npm run test:installation --prefix project/emulator/project/Emulator
+      - name: Unveränderte Quelldateien des Bereichs bestätigen
+        run: git diff --exit-code -- project/emulator
+  release:
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/emulator/v')
+    runs-on: windows-latest
+    timeout-minutes: 40
+    permissions:
+      contents: write
+    defaults:
+      run:
+        shell: pwsh
+    env:
+      EMULATOR_SKIP_DESKTOP_EXPORT: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: project/emulator/project/Emulator/package-lock.json
+      - name: Eindeutige temporäre Testpfade unter build/emulator vorbereiten
+        run: |
+          $testRoot = Join-Path $env:GITHUB_WORKSPACE 'build/emulator/test-work'
+          New-Item -ItemType Directory -Path $testRoot -Force | Out-Null
+          "TEMP=$testRoot" >> $env:GITHUB_ENV
+          "TMP=$testRoot" >> $env:GITHUB_ENV
+      - run: npm ci --prefix project/emulator/project/Emulator
+      - name: Electron-Binary laden (das Paket besitzt kein Postinstall)
+        run: node project/emulator/project/Emulator/node_modules/electron/install.js
+      - name: Sicherheitsprüfung, Struktur, Laufzeit und Paketgrenzen prüfen
+        run: |
+          node --test project/emulator/project/tools/audit-dependencies.test.mjs
+          if ($LASTEXITCODE -ne 0) { throw 'Audit-Prüfung fehlgeschlagen.' }
+          node project/emulator/project/tools/audit-dependencies.mjs
+          if ($LASTEXITCODE -ne 0) { throw 'Sicherheitsprüfung fehlgeschlagen.' }
+          npm run check:structure --prefix project/emulator/project/Emulator
+          if ($LASTEXITCODE -ne 0) { throw 'Strukturprüfung fehlgeschlagen.' }
+          npm run test:build --prefix project/emulator/project/Emulator
+          if ($LASTEXITCODE -ne 0) { throw 'Buildvertrag fehlgeschlagen.' }
+          npm test --prefix project/emulator/project/Emulator
+          if ($LASTEXITCODE -ne 0) { throw 'Laufzeittests fehlgeschlagen.' }
+      - name: Windows-Installer nach build/emulator bauen
+        run: npm run build --prefix project/emulator/project/Emulator
+      - name: Gepackten Server und gebaute Desktop-Anwendung prüfen
+        run: |
+          node project/emulator/project/Emulator/test/packaged-release.test.js
+          if ($LASTEXITCODE -ne 0) { throw 'Paketprüfung fehlgeschlagen.' }
+          $env:EMULATOR_TEST_EXECUTABLE = Join-Path $env:GITHUB_WORKSPACE 'build/emulator/desktop-package/win-unpacked/K-UserAppEmulator.exe'
+          npm run test:desktop --prefix project/emulator/project/Emulator
+          if ($LASTEXITCODE -ne 0) { throw 'Desktopprüfung fehlgeschlagen.' }
+      - name: Installation und Deinstallation isoliert prüfen
+        run: npm run test:installation --prefix project/emulator/project/Emulator
+      - name: Unveränderte Quelldateien des Bereichs bestätigen
+        run: git diff --exit-code -- project/emulator
+      - name: Geprüfte Setup-EXE am Versionstag veröffentlichen und bytegleich herunterladen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: ./project/emulator/project/tools/Publish-GitHubRelease.ps1

@@ -1,0 +1,6 @@
+/* Seltene Regeln folgen denselben Trennlinien wie die Verwaltungsformulare. */
+.hog-lobby #rule-options{min-width:0;color:var(--channel-muted);font-size:12px}
+.hog-lobby #rule-options summary{min-height:36px;line-height:36px;width:max-content;cursor:pointer}
+.hog-lobby #rule-options[open]{grid-column:1/-1;padding-top:8px;border-top:1px solid var(--lobby-line)}
+.hog-lobby #rule-options>span{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 18px;padding:12px 0 0}
+@media(max-width:440px){.hog-lobby #rule-options>span{grid-template-columns:minmax(0,1fr)}}

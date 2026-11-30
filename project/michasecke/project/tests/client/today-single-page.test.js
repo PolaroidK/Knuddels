@@ -1,0 +1,13 @@
+'use strict';
+const assert=require('assert'),fs=require('fs'),path=require('path');
+const client=path.resolve(__dirname,'..','..','src','client');
+const view=fs.readFileSync(path.join(client,'views','today.js'),'utf8');
+const template=fs.readFileSync(path.join(client,'templates','today-template.js'),'utf8');
+const style=fs.readFileSync(path.join(client,'styles','today-mobile.css'),'utf8');
+assert(view.includes('pageSize=5'),'Heute teilt Aktivitäten in kompakte Seiten mit fünf Einträgen.');
+assert(view.includes('pages=1+Math.ceil(activities.length/pageSize)'),'Seite eins bleibt der Stimmung und Tagesinfos vorbehalten.');
+assert(view.includes('M.pager('),'Heute bietet Pfeile für die Aktivitätsseiten.');
+assert(template.includes('todayPager'),'Heute zeigt die Seitennavigation unter dem Inhalt.');
+assert(view.includes('items.slice(start,start+pageSize)'),'Jede Aktivitätsseite zeigt nur ihre Einträge.');
+assert(style.includes('.todayMood .moodChoices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))'),'Die Stimmungswahl muss im kompakten Zweispaltenraster bleiben.');
+assert(style.includes('.todayActivity:not(.withEvent) .todayActivityList{grid-column:auto}'),'Ohne Ereignis müssen Nachricht und Aktivitäten gleichwertig ausgerichtet werden.');

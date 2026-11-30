@@ -1,0 +1,2 @@
+.camera-reset{position:absolute;top:10px;right:10px;z-index:3;min-height:44px;padding:8px 12px;border:1px solid #f1c76c7d;border-radius:9px;color:#f6dda0;background:#0b1c30ed;font-size:14px;font-weight:600;cursor:pointer}
+.camera-reset:hover,.camera-reset:focus-visible{background:#1a3b60}.tower-webgl{cursor:grab}.tower-webgl:active{cursor:grabbing}

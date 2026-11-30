@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Knuddelrennen | Hall of Games</title>
+  <link rel="stylesheet" href="styles/knuddelrennen.css"><link rel="stylesheet" href="../../styles/hog-dice-arena.css">
+  <link rel="stylesheet" href="../../styles/game-help.css"><link rel="stylesheet" href="../../styles/game-viewport.css">
+  <link rel="stylesheet" href="../../styles/game-frame.css"><link rel="stylesheet" href="../../styles/game-overlays.css">
+  <script defer src="../../app/channel-theme.js"></script><script defer src="../../app/hog-sound-catalog.js"></script><script defer src="../../app/hog-sound.js"></script><script defer src="../../app/hog-defeat.js"></script><script defer src="../../app/hog-game-sounds.js"></script><script defer src="../../app/hog-board-result.js"></script><script defer src="../../app/hog-state-sync.js"></script>
+  <script defer src="../../app/hog-runtime-activity.js"></script>
+  <script defer src="../../app/hog-dice3d-math.js"></script><script defer src="../../app/hog-dice3d-assets.js"></script>
+  <script defer src="../../app/hog-dice3d-scene.js"></script><script defer src="../../app/hog-dice3d.js"></script>
+  <script defer src="../../app/hog-dice-arena-assets.js"></script><script defer src="../../app/hog-dice-arena-layout.js"></script>
+  <script defer src="../../app/hog-dice-throw-physics.js"></script><script defer src="../../app/hog-dice-arena-orientation.js"></script><script defer src="../../app/hog-dice-arena-motion.js"></script><script defer src="../../app/hog-dice-arena-tray.js"></script><script defer src="../../app/hog-dice-arena-animation.js"></script><script defer src="../../app/hog-dice-arena.js"></script>
+  <script defer src="../../app/hog-victory-overlay.js"></script><script defer src="../../app/hog-victory-particles.js"></script>
+  <script defer src="../../app/hog-victory-timeline.js"></script><script defer src="../../app/hog-victory-sound.js"></script>
+  <script defer src="../../app/hog-victory-fireworks.js"></script><script defer src="../../app/hog-victory.js"></script>
+  <script defer src="../../app/hog-resign-confirmation.js"></script><script defer src="app/knuddelrennen-transport.js"></script>
+  <script defer src="app/knuddelrennen-lane-coordinates.js"></script><script defer src="app/knuddelrennen-event-state.js"></script>
+  <script defer src="app/knuddelrennen-playback.js"></script><script defer src="app/knuddelrennen-board.js"></script>
+  <script defer src="app/knuddelrennen-game.js"></script><script defer src="../../app/game-help.js"></script>
+  <script defer src="../../app/gameViewportMetrics.js"></script><script defer src="../../app/gameFrame.js"></script>
+<link rel="stylesheet" href="../../styles/hog-board-result.css"></head>
+<body data-game-help="knuddelrennen" data-game-id="knuddelrennen" data-hog-dice-set="player">
+  <p id="loading">Knuddelrennen wird verbunden …</p>
+  <main id="game" hidden>
+    <header><b>Knuddelrennen</b><span id="version"></span></header>
+    <section id="players" aria-label="Rennstand und Spielende"></section>
+    <section id="race-content" aria-label="Rennbahn und Bahnauswahl">
+      <section id="lane-picker" aria-label="Freie Rennbahn auswählen" hidden></section>
+      <div id="race-scene">
+        <div id="board-viewport" tabindex="0" aria-label="Rennbrett, bei schmaler Ansicht seitlich verschiebbar">
+          <section id="board" aria-label="Knuddelrennen: Start links, jede Mulde ist ein Treffer, Ziel rechts"><div id="runners"></div></section>
+        </div>
+        <section id="result" aria-label="Rennergebnis" hidden data-hog-result="#race-scene" data-hog-result-actions="#replay"><div class="result-card" data-hog-result-body><img id="result-figure" alt=""><h1 id="result-title"></h1><p id="result-detail"></p><button id="replay" type="button">Zur Lobby</button></div></section>
+      </div>
+    </section>
+    <footer class="controls"><button id="roll" type="button" aria-label="Zwei Würfel werfen">2 Würfel werfen</button><div class="turn-status"><b id="turn" role="status" aria-live="polite">Warte auf den Zug …</b><small id="clock" aria-label="Verbleibende Zugzeit"></small><p id="action-error" role="alert" hidden></p></div><button id="resign" type="button">Aufgeben</button></footer>
+  </main>
+</body>
+</html>

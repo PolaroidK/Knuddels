@@ -1,0 +1,20 @@
+App.dependencyDeclarations.onAppStart = ['_logApplicationWarning', '_presentApplicationStart', '_startApplication'];
+App.dependencyDeclarations._presentApplicationStart = ['_setupAttendanceProfileHighlight', '_showUserPanel', '_startAutoUpdateMonitor', '_startProfileAttendanceMonitor'];
+App.dependencyDeclarations._presentApplicationResult = ['_logAutoUpdate', '_refreshOpenMichaseckeHubs', '_removeOwnPanelOverlay', '_sendPublicMessage', '_sendSessionEvent', '_sendUseCaseResponse', '_showAdminPopup', '_showPanelOverlay', '_showUserPanel', '_startAutoUpdateMonitor', 'settings'];
+App.dependencyDeclarations._requireAllowedChannel = ['_isRunningInAllowedChannel', '_sendChannelRestrictionNotice'];
+App.dependencyDeclarations.onEventReceived = ['_dispatchClientEvent', '_logApplicationError', '_requireAllowedChannel', '_sendSessionEvent'];
+App.dependencyDeclarations._dispatchClientEvent = ['_addGuestbookEntry', '_cleanText', '_closePanelOverlay', '_completeDailyTask', '_deleteGuestbookEntry', '_loadGuestbookPage', '_loadPanelShell', '_loadPanelView', '_loadPolaroidPage', '_openAdminPopup', '_openPanelOverlay', '_payloadSize', '_performLivingRoomAction', '_presentApplicationResult', '_runAutoUpdateFromAdmin', '_saveMichaseckeSettings', '_saveUserPreferences', '_sendSessionEvent', '_setDailyMood', 'clientEventHandlers', 'panelPayloadLimit'];
+App.dependencyDeclarations.onDeveloperCommand = ['_loadDeveloperStatus', '_sendPrivateText'];
+App.dependencyDeclarations.runMichaseckeUpdateCommand = ['_logAutoUpdate', '_runMichaseckeUpdateCommand', '_sendPrivateText', '_sendPublicMessage', 'settings'];
+App.dependencyDeclarations.openMichasecke = ['_isMichaseckeAdmin', '_openAdminPopup', '_preparePanelOverlay', '_prepareUserPanel', '_sendPrivateText', '_showAdminPopup', '_showPanelOverlay', '_showUserPanel'];
+App.dependencyDeclarations.onShutdown = ['_runningRelease', '_shutdownApplication', '_stopAutoUpdateMonitor', '_stopProfileAttendanceMonitor', '_stopPublicMessageDrain'];
+App.dependencyDeclarations.onUserJoined = ['_logApplicationError', '_sendPrivateText', '_isHumanUser', '_presentApplicationResult', '_registerUserJoin', '_requireAllowedChannel'];
+App.dependencyDeclarations.onUserLeft = ['_isHumanUser', '_isRunningInAllowedChannel', '_presentApplicationResult', '_registerUserLeave'];
+App.dependencyDeclarations.onUserDeleted = ['_logApplicationWarning', '_removeVisitorFromDeletedAccount'];
+App.dependencyDeclarations._runScheduledUpdateCheck = ['_checkScheduledUpdates', '_sendScheduledUpdateResult'];
+App.dependencyDeclarations._startAutoUpdateMonitor = ['_logAutoUpdate', '_stopAutoUpdateMonitor'];
+App.dependencyDeclarations._stopAutoUpdateMonitor = ['_autoUpdateIntervalTimer', '_autoUpdateStartupTimer'];
+App.dependencyDeclarations._startProfileAttendanceMonitor = ['_isRunningInAllowedChannel', '_profileAttendanceTimer', '_stopProfileAttendanceMonitor', '_syncOnlineProfileAttendance'];
+App.dependencyDeclarations._stopProfileAttendanceMonitor = ['_profileAttendanceTimer'];
+
+App.dependencyDeclarations.onPrepareShutdown = ['_runningRelease', '_stopAutoUpdateMonitor'];
