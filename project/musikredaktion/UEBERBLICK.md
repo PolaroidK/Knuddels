@@ -18,7 +18,7 @@ Die folgenden Aufnahmen zeigen die tatsächliche WPF-Oberfläche mit ausschließ
 
 Der veröffentlichte Installer 1.1 enthält noch nicht die späteren Korrekturen im aktuellen Quellstand. Diese sind im [Änderungsprotokoll](project/docs/CHANGELOG.md) gekennzeichnet.
 
-Der [Installer für Version 1.1](https://github.com/PolaroidK/Windows-Web-App-MischWerk/releases/download/musikredaktion/v1.1/MischWerk-Musikredaktion-Setup-1.1.exe) enthält den Windows-x64-Installer für den gemeinsamen Musikordner und die integrierten Musikwerkzeuge.
+Der [Installer für Version 1.1](https://github.com/PolaroidK/Knuddels/releases/download/musikredaktion/v1.1/MischWerk-Musikredaktion-Setup-1.1.exe) enthält den Windows-x64-Installer für den gemeinsamen Musikordner und die integrierten Musikwerkzeuge.
 
 Diese Fassung enthält ausschließlich die Musikredaktion. Konten, DJ-Zugänge und Berechtigungen werden in der eigenständigen **MischWerk Verwaltung** gepflegt. Bestehende Anmeldung, Musikordner und Musik bleiben beim Update erhalten.
 

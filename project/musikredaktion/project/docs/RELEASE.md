@@ -5,7 +5,7 @@ Aufbereitung und lokalem Musikschnitt in einer Windows-Anwendung. Die Produktver
 ist **1.1**; Produktkennung, Einstellungen und Musik bleiben erhalten.
 
 Der Release gehört zum Tag **musikredaktion/v1.1** im gemeinsamen Repository
-`Windows-Web-App-MischWerk`. Der Tag löst ausschließlich Build, Prüfung und
+`Knuddels`. Der Tag löst ausschließlich Build, Prüfung und
 Veröffentlichung dieses Bereichs über die Monorepo-CI
 `.github/workflows/musikredaktion-ci.yml` aus; die Repositorysichtbarkeit bleibt privat.
 

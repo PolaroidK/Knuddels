@@ -28,7 +28,7 @@ Die Aufnahmen zeigen die echte Anwendung mit synthetischen Daten. Der [Aufnahmew
 
 ## Installieren und starten
 
-Den [Installer für Version 1.1 herunterladen](https://github.com/PolaroidK/Windows-Web-App-MischWerk/releases/download/verwaltung/v1.1/MischWerk-Verwaltung-Setup-1.1.exe). Das Repository und seine Downloads sind privat; du benötigst ein dafür freigeschaltetes GitHub-Konto.
+Den [Installer für Version 1.1 herunterladen](https://github.com/PolaroidK/Knuddels/releases/download/verwaltung/v1.1/MischWerk-Verwaltung-Setup-1.1.exe). Das Repository und seine Downloads sind privat; du benötigst ein dafür freigeschaltetes GitHub-Konto.
 
 Das Setup enthält die .NET-Laufzeit und die vorbereitete MischWerk-Clientverbindung. Es installiert das Programm fest für das aktuelle Windows-Konto unter `%LOCALAPPDATA%\Programs\MischWerk Verwaltung`. Voraussetzung ist Windows x64 ab Windows 10 Build 19045. Es werden keine Administratorrechte benötigt.
 

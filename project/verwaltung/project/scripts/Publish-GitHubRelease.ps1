@@ -1,4 +1,4 @@
-# Verwaltungseigene Vorprüfungen (Quellstand, annotierter Tag, Paketnachweis) vor dem gemeinsamen
+# Verwaltungseigene Vorprüfungen (Quellstand, Versionstag, Paketnachweis) vor dem gemeinsamen
 # Veröffentlichungswerkzeug project/tools/Publish-WindowsInstaller.ps1, das Upload, Asset-Digest und
 # bytegleichen Download prüft.
 [CmdletBinding()]
@@ -21,9 +21,14 @@ try {
 
     $repository = $env:GITHUB_REPOSITORY
     $remoteRef = & gh api "repos/$repository/git/ref/tags/$tag" | ConvertFrom-Json
-    if ($LASTEXITCODE -ne 0 -or $remoteRef.object.type -cne 'tag') { throw 'Der annotierte Versionstag ist auf GitHub nicht eindeutig vorhanden.' }
-    $remoteTag = & gh api "repos/$repository/git/tags/$($remoteRef.object.sha)" | ConvertFrom-Json
-    if ($LASTEXITCODE -ne 0 -or $remoteTag.object.type -cne 'commit' -or $remoteTag.object.sha -cne $head) { throw 'Der GitHub-Versionstag zeigt nicht auf den geprüften Build-Commit.' }
+    if ($LASTEXITCODE -ne 0) { throw 'Der Versionstag ist auf GitHub nicht eindeutig vorhanden.' }
+    $remoteObject = $remoteRef.object
+    if ($remoteObject.type -ceq 'tag') {
+        $remoteTag = & gh api "repos/$repository/git/tags/$($remoteObject.sha)" | ConvertFrom-Json
+        if ($LASTEXITCODE -ne 0) { throw 'Das GitHub-Tagobjekt konnte nicht gelesen werden.' }
+        $remoteObject = $remoteTag.object
+    }
+    if ($remoteObject.type -cne 'commit' -or $remoteObject.sha -cne $head) { throw 'Der GitHub-Versionstag zeigt nicht auf den geprüften Build-Commit.' }
 
     $filename = "MischWerk-Verwaltung-Setup-$version.exe"
     $files = @(Get-ChildItem -LiteralPath (Join-Path $workspaceRoot 'build/verwaltung/release') -File)

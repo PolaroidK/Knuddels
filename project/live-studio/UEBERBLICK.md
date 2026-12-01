@@ -10,7 +10,7 @@
 
 Dein Radio-Studio für Windows: zwei Decks, Musikbibliothek, Warteschlange, Mikrofon und Hörerwünsche in einer gemeinsamen Oberfläche. Bereite deine Sendung vor, übernimm vom AutoDJ und sende mit persönlichen SPCast- oder Icecast-Zugängen.
 
-**[Installer herunterladen](https://github.com/PolaroidK/Windows-Web-App-MischWerk/releases/download/live-studio/v1.1/MischWerk-Live-Studio-Setup.exe)** · [Schnellstart](#schnellstart) · [Kurzanleitung](project/docs/ANLEITUNG.txt) · [Version 1.1](project/docs/RELEASE.md)
+**[Installer herunterladen](https://github.com/PolaroidK/Knuddels/releases/download/live-studio/v1.1/MischWerk-Live-Studio-Setup.exe)** · [Schnellstart](#schnellstart) · [Kurzanleitung](project/docs/ANLEITUNG.txt) · [Version 1.1](project/docs/RELEASE.md)
 
 Das Repository ist privat. Für den Download benötigst du eine GitHub-Zugriffsberechtigung.
 
@@ -43,7 +43,7 @@ Wünsche behalten ihre bestätigte Ankunftsreihenfolge. Titel, Herkunft mit Wuns
 
 Du benötigst **Windows x64 ab Build 19041**, ein bereitgestelltes Firebase-Konto und Internet für Anmeldung und Übertragung. Für Moderation und Abhöre sind passende Windows-Audiogeräte erforderlich. Electron, die .NET-Audiolaufzeit und FFmpeg werden mitgeliefert.
 
-1. [MischWerk-Live-Studio-Setup.exe herunterladen](https://github.com/PolaroidK/Windows-Web-App-MischWerk/releases/download/live-studio/v1.1/MischWerk-Live-Studio-Setup.exe).
+1. [MischWerk-Live-Studio-Setup.exe herunterladen](https://github.com/PolaroidK/Knuddels/releases/download/live-studio/v1.1/MischWerk-Live-Studio-Setup.exe).
 2. Installer starten und die Administratorabfrage bestätigen. Der feste Installationspfad lautet **`C:\Program Files\MischWerk`**.
 3. Über Startmenü oder Desktop-Verknüpfung öffnen. Im normalen Betrieb sind keine Administratorrechte nötig.
 

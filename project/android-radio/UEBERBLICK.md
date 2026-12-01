@@ -16,8 +16,8 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/PolaroidK/Windows-Web-App-MischWerk/releases/download/android-radio/v1.1/Radio-MischWerk_1.1_APP.apk"><strong>Android-App herunterladen</strong></a> ·
-  <a href="https://github.com/PolaroidK/Windows-Web-App-MischWerk/releases/download/android-radio/v1.1/Radio-MischWerk_1.1_WATCH.apk"><strong>Watch-App herunterladen</strong></a> ·
+  <a href="https://github.com/PolaroidK/Knuddels/releases/download/android-radio/v1.1/Radio-MischWerk_1.1_APP.apk"><strong>Android-App herunterladen</strong></a> ·
+  <a href="https://github.com/PolaroidK/Knuddels/releases/download/android-radio/v1.1/Radio-MischWerk_1.1_WATCH.apk"><strong>Watch-App herunterladen</strong></a> ·
   <a href="https://radio-mischwerk.de/"><strong>Im Browser hören</strong></a>
 </p>
 
@@ -80,14 +80,14 @@ bei frisch bestätigter Freigabe. [Anmeldung und Aufbewahrung](project/docs/LIST
 
 ## Installieren und loshören
 
-Beide APKs gehören zum [Release 1.1 / Build 2](https://github.com/PolaroidK/Windows-Web-App-MischWerk/releases/tag/android-radio/v1.1)
+Beide APKs gehören zum [Release 1.1 / Build 2](https://github.com/PolaroidK/Knuddels/releases/tag/android-radio/v1.1)
 und verwenden dieselbe bestehende Signieridentität. Für private Downloads mit
 einem berechtigten GitHub-Konto anmelden.
 
 | Download | Voraussetzung | Einstieg |
 | --- | --- | --- |
-| [Android-App herunterladen](https://github.com/PolaroidK/Windows-Web-App-MischWerk/releases/download/android-radio/v1.1/Radio-MischWerk_1.1_APP.apk) | Android 12 / API 31 oder neuer. | APK auf dem Handy öffnen und die Installation für die verwendete Downloadquelle erlauben. |
-| [Watch-App herunterladen](https://github.com/PolaroidK/Windows-Web-App-MischWerk/releases/download/android-radio/v1.1/Radio-MischWerk_1.1_WATCH.apk) | Wear OS 3 / API 30 oder neuer, gekoppeltes Android-Handy und Google Play-Dienste. | Beide Apps aus demselben Release verwenden; [ADB-Anleitung für Wear OS](https://developer.android.com/training/wearables/get-started/debugging). |
+| [Android-App herunterladen](https://github.com/PolaroidK/Knuddels/releases/download/android-radio/v1.1/Radio-MischWerk_1.1_APP.apk) | Android 12 / API 31 oder neuer. | APK auf dem Handy öffnen und die Installation für die verwendete Downloadquelle erlauben. |
+| [Watch-App herunterladen](https://github.com/PolaroidK/Knuddels/releases/download/android-radio/v1.1/Radio-MischWerk_1.1_WATCH.apk) | Wear OS 3 / API 30 oder neuer, gekoppeltes Android-Handy und Google Play-Dienste. | Beide Apps aus demselben Release verwenden; [ADB-Anleitung für Wear OS](https://developer.android.com/training/wearables/get-started/debugging). |
 | [Homepage öffnen](https://radio-mischwerk.de/) | Browser und Internetzugang. | Öffnen und die Playtaste wählen. |
 
 1. Android-App öffnen und die Playtaste antippen.

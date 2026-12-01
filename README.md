@@ -31,10 +31,10 @@ Die Badges nennen die Produktversion je Bereich. Das Repository ist privat; Down
 | [Michasecke](project/michasecke/UEBERBLICK.md) | Knuddels-UserApp als digitales Wohnzimmer mit Wohnzimmeraktionen, MichasCat, Gästebuch, Momenten und Erfolgen | Channelbesucher und Betreiber | 1.0 / Build 1 · [Release `michasecke/v1.0`](https://github.com/PolaroidK/Knuddels/releases/tag/michasecke/v1.0) |
 | [OnlyMen](project/only-men/UEBERBLICK.md) | Knuddels-UserApp als Kontaktlounge für altersverifizierte Männer ab 18 | Channelbesucher und Betreiber | 1.0 / Build 1 · [Release `only-men/v1.0`](https://github.com/PolaroidK/Knuddels/releases/tag/only-men/v1.0) |
 | [MischWerk](project/mischwerk/UEBERBLICK.md) | Radio-UserApp mit Musikwünschen und Sendeplan für den Channel MischWerk | Hörer und Betreiber | 0.1.473 / Build 473 · vorgesehener Tag `mischwerk/v0.1.473` |
-| [Live Studio](project/live-studio/UEBERBLICK.md) | Sendungen mit zwei Decks, Mikrofon und Wunschbox | DJs | 1.1 · [Windows-Installer](https://github.com/PolaroidK/Windows-Web-App-MischWerk/releases/download/live-studio/v1.1/MischWerk-Live-Studio-Setup.exe) |
-| [Musikredaktion](project/musikredaktion/UEBERBLICK.md) | Gemeinsame Musik laden, aufbereiten, schneiden und abgleichen | Redaktion und DJs | 1.1 · [Windows-Installer](https://github.com/PolaroidK/Windows-Web-App-MischWerk/releases/download/musikredaktion/v1.1/MischWerk-Musikredaktion-Setup-1.1.exe) |
-| [Verwaltung](project/verwaltung/UEBERBLICK.md) | Konten, Rechte und DJ-Zugänge verwalten | nur Inhaberkonto | 1.1 · [Windows-Installer](https://github.com/PolaroidK/Windows-Web-App-MischWerk/releases/download/verwaltung/v1.1/MischWerk-Verwaltung-Setup-1.1.exe) |
-| [Radio](project/android-radio/UEBERBLICK.md) | Android-App, Wear-OS-Begleitapp, Homepage und gemeinsames Backend | Hörer und Redaktion | 1.1 · [Android-App](https://github.com/PolaroidK/Windows-Web-App-MischWerk/releases/download/android-radio/v1.1/Radio-MischWerk_1.1_APP.apk) · [Watch-App](https://github.com/PolaroidK/Windows-Web-App-MischWerk/releases/download/android-radio/v1.1/Radio-MischWerk_1.1_WATCH.apk) · [Homepage](https://www.radio-mischwerk.de/) |
+| [Live Studio](project/live-studio/UEBERBLICK.md) | Sendungen mit zwei Decks, Mikrofon und Wunschbox | DJs | 1.1 · [Windows-Installer](https://github.com/PolaroidK/Knuddels/releases/download/live-studio/v1.1/MischWerk-Live-Studio-Setup.exe) |
+| [Musikredaktion](project/musikredaktion/UEBERBLICK.md) | Gemeinsame Musik laden, aufbereiten, schneiden und abgleichen | Redaktion und DJs | 1.1 · [Windows-Installer](https://github.com/PolaroidK/Knuddels/releases/download/musikredaktion/v1.1/MischWerk-Musikredaktion-Setup-1.1.exe) |
+| [Verwaltung](project/verwaltung/UEBERBLICK.md) | Konten, Rechte und DJ-Zugänge verwalten | nur Inhaberkonto | 1.1 · [Windows-Installer](https://github.com/PolaroidK/Knuddels/releases/download/verwaltung/v1.1/MischWerk-Verwaltung-Setup-1.1.exe) |
+| [Radio](project/android-radio/UEBERBLICK.md) | Android-App, Wear-OS-Begleitapp, Homepage und gemeinsames Backend | Hörer und Redaktion | 1.1 · [Android-App](https://github.com/PolaroidK/Knuddels/releases/download/android-radio/v1.1/Radio-MischWerk_1.1_APP.apk) · [Watch-App](https://github.com/PolaroidK/Knuddels/releases/download/android-radio/v1.1/Radio-MischWerk_1.1_WATCH.apk) · [Homepage](https://www.radio-mischwerk.de/) |
 | [K-UserAppEmulator](project/emulator/UEBERBLICK.md) | Lokaler Windows-Emulator (Electron), der die vier UserApps zum Entwickeln und Prüfen ausführt | Entwickler | 1.0 · [Windows-Installer](https://github.com/PolaroidK/Knuddels/releases/download/emulator/v1.0/K-UserAppEmulator-Setup-1.0.exe) |
 | [MyChannel Deploy](project/mychannel-deploy/UEBERBLICK.md) | Windows-Programm, das freigegebene UserApp-Stände nach vollständiger Freigabeprüfung per FTP hochlädt | Betreiber | 1.0 · [Windows-Installer](https://github.com/PolaroidK/Knuddels/releases/download/mychannel-deploy/v1.0/MyChannel-Deploy-Setup.exe) |
 | [KCode Studio](project/kcode-studio/UEBERBLICK.md) | Windows-Editor für Knuddels-KCode mit Live-Vorschau und Zielprofilen | Moderation und Betreiber | 1.0 · [Windows-Installer](https://github.com/PolaroidK/Knuddels/releases/download/kcode-studio/v1.0/KCode-Studio-Setup.exe) |
@@ -93,8 +93,8 @@ Die [MischWerk-UserApp](project/mischwerk/UEBERBLICK.md) wurde von **Yves ([Yves
 
 | Zugang | Voraussetzung | Installation |
 | --- | --- | --- |
-| [Android-App](https://github.com/PolaroidK/Windows-Web-App-MischWerk/releases/download/android-radio/v1.1/Radio-MischWerk_1.1_APP.apk) (privater Download) | Android 12 oder neuer | APK auf dem Handy öffnen und die Installation für die Downloadquelle erlauben |
-| [Watch-App](https://github.com/PolaroidK/Windows-Web-App-MischWerk/releases/download/android-radio/v1.1/Radio-MischWerk_1.1_WATCH.apk) (privater Download) | Wear OS 3 oder neuer, gekoppeltes Android-Handy mit der App aus demselben Release | Per [ADB auf der Uhr](https://developer.android.com/training/wearables/get-started/debugging) installieren |
+| [Android-App](https://github.com/PolaroidK/Knuddels/releases/download/android-radio/v1.1/Radio-MischWerk_1.1_APP.apk) (privater Download) | Android 12 oder neuer | APK auf dem Handy öffnen und die Installation für die Downloadquelle erlauben |
+| [Watch-App](https://github.com/PolaroidK/Knuddels/releases/download/android-radio/v1.1/Radio-MischWerk_1.1_WATCH.apk) (privater Download) | Wear OS 3 oder neuer, gekoppeltes Android-Handy mit der App aus demselben Release | Per [ADB auf der Uhr](https://developer.android.com/training/wearables/get-started/debugging) installieren |
 | [Homepage](https://www.radio-mischwerk.de/) | Browser | Keine |
 
 **Erste Schritte:** App oder Homepage öffnen und Play wählen. Über die Navigation geht es zu Team, Wunschbox, Sendeplan, Historie und Chartstürmern. Zum Hören ist kein Konto nötig, eine Internetverbindung schon. [Radio im Überblick](project/android-radio/UEBERBLICK.md) · [Bedienung und Fehlerhilfe](project/android-radio/project/docs/USAGE.md).
@@ -112,7 +112,7 @@ Die [MischWerk-UserApp](project/mischwerk/UEBERBLICK.md) wurde von **Yves ([Yves
 
 ## Musikredaktion
 
-Der verlinkte Installer ist die veröffentlichte Version 1.1. Der Quellstand enthält bereits spätere Korrekturen, die in diesem Release noch nicht enthalten sind; siehe [Änderungen](project/musikredaktion/project/docs/CHANGELOG.md).
+Die Änderungen der Musikredaktion stehen im [Änderungsprotokoll](project/musikredaktion/project/docs/CHANGELOG.md).
 
 ![Musikredaktion mit den zuletzt hinzugefügten Titeln](project/musikredaktion/project/docs/screenshots/musikredaktion-beispieltitel.png)
 
