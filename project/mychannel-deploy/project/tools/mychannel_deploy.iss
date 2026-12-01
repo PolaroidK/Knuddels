@@ -21,7 +21,7 @@
 #endif
 
 #define MyAppName "MyChannel Deploy"
-#define MyAppPublisher "BerlinAlexK93"
+#define MyAppPublisher "PolaroidK"
 #define MyAppExeName "MyChannel Deploy.exe"
 
 [Setup]

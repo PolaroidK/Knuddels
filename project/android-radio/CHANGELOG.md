@@ -58,7 +58,7 @@
 - Web und Android legen Gastkonten erst bei eigenen Wünschen oder Bewertungen an; öffentliche Abrufe bleiben ohne Anmeldung lesbar und vorhandene Sitzungen über Neustarts erhalten.
 - Gleichzeitige Web-Anmeldungen gebündelt, gelöschte Gastsitzungen behandelbar; E-Mail-Konten unverändert.
 - Private tägliche Bereinigung nach 30 Tagen ohne Nutzung schützt Profile, Rechte, aktive Wunschbelege und Bewertungsquittungen. Abgelaufene abgeschlossene Wunschzuordnungen werden transaktional entfernt.
-- Einzelheiten und getrennte Prüfwege: project/docs/LISTENER_IDENTITIES.md.
+- Einzelheiten und getrennte Prüfwege: project/docs/HOERERKENNUNGEN.md.
 
 ## Zentrale Berechtigungen – 13. November 2026
 

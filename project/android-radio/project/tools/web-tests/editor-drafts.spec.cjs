@@ -22,19 +22,20 @@ test('Erfolgsmeldungen verschwinden und löschen keine neueren Entwurfs- oder Fe
 });
 
 test('Teambilder akzeptieren 20 MB und weisen größere Dateien ohne Bildverlust ab',async({page,context})=>{
-  test.setTimeout(60000);
+  // Geprüft wird die 20-MB-Grenze, keine Geschwindigkeit; private GitHub-Runner sind deutlich langsamer.
+  test.setTimeout(240000);const langsam={timeout:60000};
   const f=await editorFixture(context);await page.goto('/preview/?firebase=live#team');await login(page);await openEditing(page);await teamEditor(page);
   const png=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jRZkAAAAASUVORK5CYII=','base64');
   const boundary=Buffer.concat([png,Buffer.alloc(20*1024*1024-png.length)]);
   // Im Browser vergleichen: toHaveAttribute würde die rund 27 MB große Adresse bei jeder Abfrage übertragen.
-  const previewIsPng=()=>expect.poll(()=>page.locator('#team-edit-photo-preview').evaluate(image=>image.src.startsWith('data:image/png;base64,')),{timeout:15000}).toBe(true);
+  const previewIsPng=()=>expect.poll(()=>page.locator('#team-edit-photo-preview').evaluate(image=>image.getAttribute('src').startsWith('data:image/png;base64,')),langsam).toBe(true);
   await page.locator('#team-edit-photo').setInputFiles({name:'grenze.png',mimeType:'image/png',buffer:boundary});
   await previewIsPng();
-  await expect(page.locator('#team-edit-save')).toBeEnabled();await expect(page.locator('#team-edit-feedback')).toBeEmpty();
+  await expect(page.locator('#team-edit-save')).toBeEnabled(langsam);await expect(page.locator('#team-edit-feedback')).toBeEmpty(langsam);
   await page.locator('#team-edit-photo').setInputFiles({name:'zu-groß.png',mimeType:'image/png',buffer:Buffer.concat([boundary,Buffer.alloc(1)])});
-  await expect(page.locator('#team-edit-feedback')).toContainText('höchstens 20 MB');
+  await expect(page.locator('#team-edit-feedback')).toContainText('höchstens 20 MB',langsam);
   await previewIsPng();
-  await page.locator('#team-edit-save').click();await expect(page.locator('#team-edit-feedback')).toHaveText('Profil gespeichert.',{timeout:15000});
+  await page.locator('#team-edit-save').click();await expect(page.locator('#team-edit-feedback')).toHaveText('Profil gespeichert.',langsam);
   expect(Buffer.from(f.writes[0].payload.profile.photo.split(',')[1],'base64').equals(boundary)).toBe(true);f.verify();
 });
 

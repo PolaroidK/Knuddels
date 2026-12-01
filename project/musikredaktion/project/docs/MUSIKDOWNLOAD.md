@@ -60,4 +60,4 @@ dotnet run --project project/MischWerk.Musikredaktion.Tests --configuration Rele
 ./project/scripts/Capture-Screenshots.ps1
 ```
 
-Die Mehrfachlink-Aufnahme entsteht im isolierten Aufruf `--download` unter `build/musikredaktion-regression/<ID>/download-mehrere-links.png`; die geprüfte Aufnahme wird nach `project/docs/screenshots/musikredaktion-mehrere-links.png` übernommen. Sie verwendet ausschließlich synthetische Video-IDs.
+Die Mehrfachlink-Aufnahme entsteht im isolierten Aufruf `--download` unter `build/musikredaktion/musikredaktion-regression/<ID>/download-mehrere-links.png`; die geprüfte Aufnahme wird nach `project/docs/screenshots/musikredaktion-mehrere-links.png` übernommen. Sie verwendet ausschließlich synthetische Video-IDs.

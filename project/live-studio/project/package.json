@@ -5,7 +5,7 @@
   "shortVersionWindows": "1.1.0.0",
   "description": "Eigenständige Musik-Sendesoftware für Windows",
   "main": "src/main.js",
-  "author": "BerlinAlexK93",
+  "author": "PolaroidK",
   "license": "UNLICENSED",
   "private": true,
   "overrides": {
@@ -28,6 +28,7 @@
     "test:studio-contract": "node --test scripts/test-studio-contract.js scripts/test-broadcast-recovery.js",
     "test:studio-availability": "node --test scripts/test-studio-availability.cjs",
     "test:build-dependencies": "node --test scripts/test-build-dependencies.cjs",
+    "test:installer-identity": "node --test scripts/test-installer-identity.cjs",
     "test:icecast": "node scripts/test-icecast.js",
     "test:icecast-runtime": "npm run ffmpeg:prepare && npm run audio:publish && node scripts/test-icecast-runtime.js",
     "test:queue": "node scripts/test-queue-persistence.js",
@@ -90,7 +91,7 @@
   },
   "build": {
     "afterPack": "scripts/after-pack.cjs",
-    "appId": "de.berlinalexk93.mischwerk",
+    "appId": "de.solvex.livestudio",
     "productName": "MischWerk Live Studio",
     "electronLanguages": [
       "de",
@@ -145,7 +146,7 @@
         "to": "THIRD-PARTY-NOTICES-DotNet.txt"
       },
       {
-        "from": "docs/THIRD_PARTY_NOTICES.md",
+        "from": "../THIRD_PARTY_NOTICES.md",
         "to": "THIRD_PARTY_NOTICES.md"
       }
     ],
@@ -155,6 +156,7 @@
       "target": "nsis"
     },
     "nsis": {
+      "guid": "06e1bc87-d9f8-5fb7-9d27-0682499685f5",
       "oneClick": false,
       "perMachine": true,
       "allowElevation": true,

@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name         Polaroid Extended Admincall
-// @namespace   https://github.com/BerlinAlexK93/Windows-BrowserScripts
+// @namespace   de.solvex.browserscripts
 // @version      1.0
 // @author       Polaroid
 // @match        https://*.knuddels.de/ac/*

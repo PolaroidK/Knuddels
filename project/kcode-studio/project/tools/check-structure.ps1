@@ -7,7 +7,7 @@ sowie keine Werkzeugausgaben außerhalb von build/kcode-studio/. Stammdateien pr
 $ErrorActionPreference='Stop'
 Import-Module "$PSScriptRoot/ReleaseFiles.psm1" -Force
 $area=Get-KCodeAreaRoot
-foreach($name in @('UEBERBLICK.md','CHANGELOG.md','LICENSE','Start-KCode-Anzeiger.cmd','project/Directory.Build.props','project/KCodeStudio.csproj','project/KCode-Studio.iss','project/build.ps1','project/TargetProfile.cs','project/KCODE-SUPPORT-MATRIX.md','project/docs/INSTALLATION.txt','project/docs/RELEASE_NOTES.md','project/docs/PREVIEW.md','project/docs/screenshots/kcode-studio-vorschau.png','project/tests/KCodeStudio.Checks/KCodeStudio.Checks.csproj')) {
+foreach($name in @('UEBERBLICK.md','CHANGELOG.md','LICENSE','Start-KCode-Anzeiger.cmd','project/Directory.Build.props','project/KCodeStudio.csproj','project/KCode-Studio.iss','project/build.ps1','project/TargetProfile.cs','project/docs/KCODE-UNTERSTUETZUNG.md','project/docs/INSTALLATION.txt','project/docs/RELEASE_NOTES.md','project/docs/ENTWICKLUNG.md','project/docs/BEDIENUNG.md','project/docs/VORSCHAU.md','project/docs/screenshots/kcode-studio-vorschau.png','project/tests/KCodeStudio.Checks/KCodeStudio.Checks.csproj')) {
     if(-not (Test-Path -LiteralPath (Join-Path $area $name) -PathType Leaf)) { throw "Erforderliche Datei fehlt: $name" }
 }
 $allowed=@('UEBERBLICK.md','project','CHANGELOG.md','LICENSE','THIRD_PARTY_NOTICES.md','SECURITY.md','Start-KCode-Anzeiger.cmd','.gitignore','.gitattributes','.editorconfig','global.json','NuGet.Config')

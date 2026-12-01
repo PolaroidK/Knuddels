@@ -29,6 +29,17 @@ try {
         if (Test-Path -LiteralPath $prepared) { throw 'Die Vorschau hat ungefragt persönliche Konfiguration übernommen.' }
         $checks.Add('Vorschau ohne explizite Quelle ignoriert auch vorhandene persönliche Clientkonfiguration')
     } finally { $env:LOCALAPPDATA = $previousLocalAppData }
+    $version = "$(([xml](Get-Content -LiteralPath (Join-Path $repositoryRoot 'project/MischWerk.Musikredaktion/MischWerk.Musikredaktion.csproj') -Raw)).Project.PropertyGroup.Version)".Trim()
+    $copy = Join-Path $PSScriptRoot 'Copy-ReleaseToReleases.ps1'
+    $setup = Join-Path $root 'synthetischer-installer.exe'
+    $delivery = Join-Path $root 'ablage'
+    Set-Content -LiteralPath $setup -Value 'synthetisch' -Encoding utf8
+    & $copy -SourcePath $setup -OutputDirectory $delivery | Out-Null
+    $names = @(Get-ChildItem -LiteralPath $delivery -Force | ForEach-Object Name)
+    if ($names.Count -ne 1 -or $names[0] -cne "MischWerk-Musikredaktion-Setup-$version.exe") { throw "Die Ablage verwendet nicht die Produktversion: $($names -join ', ')" }
+    $checks.Add('Release-Ablage benennt den Installer nach der Produktversion')
+    Set-Content -LiteralPath (Join-Path $delivery 'MischWerk-Musikredaktion-Setup-0.0.exe') -Value 'alt' -Encoding utf8
+    Expect-Failure { & $copy -SourcePath $setup -OutputDirectory $delivery } '*enthält weitere Dateien*' 'Release-Ablage duldet keine weiteren Dateien'
     $missing = Join-Path $root 'nicht-vorhanden.json'
     Expect-Failure { & $prepare -ConfigPath $missing } '*fehlt*' 'Fehlende Release-Verbindung verhindert die Auslieferung'
     if (Test-Path -LiteralPath $prepared) { throw 'Ein fehlgeschlagener Lauf hat eine veraltete Client-Verbindung behalten.' }

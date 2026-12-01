@@ -40,8 +40,9 @@ try {
     foreach ($source in $evidence.Sources) {
         if ((Get-FileHash -LiteralPath (Join-Path $repositoryRoot $source.path)).Hash -cne $source.sha256) { throw "Buildquelle inzwischen verändert: $($source.path)" }
     }
-    $notes = (Resolve-Path -LiteralPath "project/docs/RELEASE-$version.md" -ErrorAction SilentlyContinue).Path
-    if (!$notes -or !(Test-Path -LiteralPath $notes -PathType Leaf)) { throw 'Die passenden Release-Hinweise fehlen.' }
+    $notes = (Resolve-Path -LiteralPath 'project/docs/RELEASE_NOTES.md' -ErrorAction SilentlyContinue).Path
+    if (!$notes -or !(Test-Path -LiteralPath $notes -PathType Leaf)) { throw 'Die Release-Hinweise fehlen.' }
+    if ((Get-Content -LiteralPath $notes -Raw) -notmatch ('(?m)^MischWerk Verwaltung ' + [regex]::Escape($version) + '(?!\.?\d)')) { throw 'Die Release-Hinweise gehören nicht zur Produktversion.' }
 }
 finally { Pop-Location }
 

@@ -113,7 +113,7 @@ Startversuch, Puffern und Fehlern gilt ausschließlich die Aus-Grafik. Die
 Schneefallwerte stehen im gemeinsamen JSON. Der Player übernimmt vom
 Normalmodus die matte Fläche `#141414` und die Werkhallenstruktur.
 
-Die [gemeinsame Designreferenz](../docs/MISCHWERK_DESIGNREFERENZ.md) enthält
+Die [gemeinsame Designreferenz](../docs/MISCHWERK-DESIGNREFERENZ.md) enthält
 die geprüften Ansichten, Hostgrenzen und das Verfahren für weitere Designs.
 
 ### Geplante Kugeln und Eckgruppen
@@ -207,7 +207,7 @@ Breitenmatrix bleiben erhalten. Knuddels übernimmt die fertigen PNGs
 später bytegleich und weist die Übernahme mit SHA-256 nach.
 
 Nach dem Austausch in Chrome die
-[vollständige Breitenmatrix](../docs/MISCHWERK_DESIGNREFERENZ.md#breiten-und-offene-grenzen)
+[vollständige Breitenmatrix](../docs/MISCHWERK-DESIGNREFERENZ.md#breiten-und-offene-grenzen)
 prüfen und alle vier Ecken je Host als Detail aufnehmen: Knuddels
 1645 × 176 und 1645 × 220, Web 390 und 1440 px, jeweils An und Aus.
 Die bisherige optische Abnahme für Knuddels Build 463 und die gemeinsamen
@@ -268,7 +268,7 @@ Die zusätzliche 512er-Ableitung `icons/mischwerk-store.png` wird für den
 APK-Store-Vertrag aus demselben hochauflösenden Originalmotiv erzeugt. Sie liegt
 einmal zentral und wird von Smartphone und Watch als `assets/store-icon.png`
 eingebettet. Das bisherige 64er-Favicon bleibt ausschließlich eine Webressource.
-Aufnahmen und Paketprüfung beschreibt [Android-Store-Inhalte](../docs/ANDROID_STORE_ASSETS.md).
+Aufnahmen und Paketprüfung beschreibt [Android-Store-Inhalte](../docs/ANDROID-STORE-INHALTE.md).
 
 
 ## README-Header

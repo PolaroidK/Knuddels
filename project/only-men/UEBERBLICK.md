@@ -1,21 +1,24 @@
 <p align="center">
-  <img src="project/src/client/assets/onlymen-logo-header-18-v1.png" alt="OnlyMen 18+" width="560">
+  <img src="project/src/client/assets/onlymen-logo-header-18-v1.png" alt="OnlyMen 18+" width="820">
 </p>
 
-# OnlyMen – die Kontaktlounge für schwule Männer
-![Knuddels UserApp](https://img.shields.io/badge/Platform-Knuddels%20UserApp-0079D3) ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black) [![OnlyMen prüfen](https://github.com/PolaroidK/Knuddels/actions/workflows/only-men-ci.yml/badge.svg)](https://github.com/PolaroidK/Knuddels/actions/workflows/only-men-ci.yml)
+# OnlyMen
 
-**Knuddels-UserApp OnlyMen · Version 1.0 · Build 1**
+<p align="center">
+  <img src="https://img.shields.io/badge/Platform-Knuddels%20UserApp-0079D3" alt="Knuddels UserApp">
+  <img src="https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&amp;logoColor=black" alt="JavaScript">
+  <a href="https://github.com/PolaroidK/Knuddels/actions/workflows/only-men-ci.yml"><img src="https://github.com/PolaroidK/Knuddels/actions/workflows/only-men-ci.yml/badge.svg" alt="OnlyMen prüfen"></a>
+</p>
 
-OnlyMen ist eine Knuddels-UserApp für altersverifizierte Männer ab 18 Jahren. Sie bietet im Channel einen freiwilligen und diskreten Ort, um andere schwule Männer kennenzulernen, Kontaktanzeigen zu gestalten und Interesse zu zeigen. Der Bereich `project/only-men` ist Teil des gemeinsamen Repositorys `PolaroidK/Knuddels`.
-
-Dieser Bereich gehört zum gemeinsamen Repository [Knuddels](../../README.md).
+OnlyMen, Version 1.0 / Build 1, ist die Kontaktlounge für schwule Männer: eine Knuddels-UserApp für altersverifizierte Männer ab 18 Jahren. Sie bietet im Channel einen freiwilligen und diskreten Ort, um andere schwule Männer kennenzulernen, Kontaktanzeigen zu gestalten und Interesse zu zeigen. Der Bereich `project/only-men` gehört zum gemeinsamen Repository [Knuddels](../../README.md).
 
 ## Vorschau
 
 Die Entdecken-Ansicht mit ausschließlich synthetischen Beispieldaten:
 
-![OnlyMen-Entdecken-Ansicht mit synthetischen Beispielanzeigen](project/docs/screenshots/onlymen-entdecken-beispieldaten.png)
+<p align="center">
+  <img src="project/docs/screenshots/onlymen-entdecken-beispieldaten.png" alt="OnlyMen-Entdecken-Ansicht mit synthetischen Beispielanzeigen" width="760">
+</p>
 
 ## Funktionen
 
@@ -35,7 +38,7 @@ Für Teilnehmende wird ein Knuddels-Konto benötigt. Die OnlyMen-Funktionen steh
 
 ### Installation für Betreiber
 
-Das Repository ist bis zum Abschluss der ersten CI-Läufe öffentlich und wird danach privat gestellt. Der FTP-Stand wird aus den Quellen gebaut. Betreiber benötigen einen freigeschalteten Knuddels-Entwicklerzugang, FTP-Zugangsdaten und das Installationsrecht für den Zielchannel.
+Das Repository ist privat; entsprechender GitHub-Zugang ist erforderlich. Der [Release zum Tag `only-men/v1.0`](https://github.com/PolaroidK/Knuddels/releases/tag/only-men/v1.0) verweist auf den Quellstand. Der FTP-Stand wird aus den Quellen gebaut. Betreiber benötigen einen freigeschalteten Knuddels-Entwicklerzugang, FTP-Zugangsdaten und das Installationsrecht für den Zielchannel.
 
 1. Den festgelegten Stand klonen:
 
@@ -47,12 +50,16 @@ Das Repository ist bis zum Abschluss der ersten CI-Läufe öffentlich und wird d
    npm run build --prefix project/only-men/project
    ```
 
-2. Die erzeugte `build/only-men/dist/app.config` prüfen: Appname **OnlyMen**, Version **1.0**, Entwickler **Eucalyptus** auf `knuddelsDE` und eingeschränktes Installationsrecht. Die eigene Zuordnung und Berechtigung müssen passen. Änderungen ausschließlich an `project/src/backend/app.config` vornehmen und anschließend wie in der [Build-Anleitung](project/docs/BUILD.md) neu bauen; Installationsrechte nicht pauschal öffnen.
+2. Die erzeugte `build/only-men/dist/app.config` prüfen: Appname **OnlyMen**, Version **1.0**, Entwickler **Eucalyptus** auf `knuddelsDE` und eingeschränktes Installationsrecht. Die eigene Zuordnung und Berechtigung müssen passen. Änderungen ausschließlich an `project/src/backend/app.config` vornehmen und anschließend wie in der [Entwicklungsanleitung](project/docs/ENTWICKLUNG.md#bauen) neu bauen; Installationsrechte nicht pauschal öffnen.
 3. Mit `node project/tools/userapp-release.cjs only-men --publish` aus dem Repository-Stamm den geprüften Stand samt Freigabe bereitstellen. Ein aktiv eingerichtetes MyChannel Deploy kann die Freigabe automatisch übertragen. `main.js`, `app.config`, `server/` und `www/` liegen im App-Ordner gemeinsam ohne zusätzliche `dist/`-Ebene.
 4. Im eigenen Zielchannel `/apps` öffnen, **App installieren** wählen und gegebenenfalls den AppBot anlegen. Die [offizielle Anleitung](https://github.com/knuddelsgmbh/UserApps/wiki/Erste-Schritte#app-hochladen-und-installieren) erklärt die Freischaltung und Installation.
 5. Danach mit getrennten Testkonten Beitritt, Einwilligung, Profil, Interesse, Meldung und Verwaltungsrechte kontrollieren. Der vorbereitete Stand enthält `autoUpdate = false`. Updates über `/update` oder die Verwaltung verlangen eine geänderte `appVersion` und eine fortgeführte Buildnummer; [Updateablauf und erstmalige Übernahme](project/docs/UPDATES.md) beachten.
 
-Die persönliche geprüfte Uploadablage liegt unter `<Dokumente>\Releases\Knuddels User Apps\OnlyMen`. `<Dokumente>` bezeichnet den tatsächlich bekannten Dokumente-Ordner des jeweiligen Windows-Benutzers. Die Uploaddateien und Unterordner liegen direkt darin, ohne zusätzliche `dist`-Ebene. Erst nach vollständigem Pfad-/Größen-/SHA-256-Abgleich entsteht die externe Freigabe unter `<Dokumente>\Releases\Knuddels User Apps\.freigaben\OnlyMen.json`. Ablauf und Grenzen stehen in der [Build- und Auslieferungsanleitung](project/docs/BUILD.md#persönliche-uploadablage-und-freigabe). Ein aktiv eingerichtetes MyChannel Deploy kann eine neue Freigabe automatisch übertragen.
+### Persönliche Uploadablage
+
+Die persönliche geprüfte Uploadablage liegt unter `<Dokumente>\Releases\Knuddels User Apps\OnlyMen`. `<Dokumente>` bezeichnet den tatsächlich bekannten Dokumente-Ordner des jeweiligen Windows-Benutzers. Die Uploaddateien und Unterordner liegen direkt darin, ohne zusätzliche `dist`-Ebene. Erst nach vollständigem Pfad-/Größen-/SHA-256-Abgleich entsteht die externe Freigabe unter `<Dokumente>\Releases\Knuddels User Apps\.freigaben\OnlyMen.json`. Ablauf und Grenzen stehen in der [Entwicklungsanleitung](project/docs/ENTWICKLUNG.md#persönliche-uploadablage-und-freigabe). Ein aktiv eingerichtetes MyChannel Deploy kann eine neue Freigabe automatisch übertragen.
+
+### Grenzen der lokalen Prüfung
 
 Lokale Funktionstests ersetzen keine Abnahme im echten Knuddels-Channel. Eine Knuddels-DEV-Zuordnung und eine iOS-Kennung sind im ausgelieferten Stand nicht eingerichtet.
 
@@ -73,36 +80,26 @@ Eine Anzeige lässt sich im Profil wieder löschen. Die App verwendet dafür ein
 
 ## Konfiguration und Daten
 
-Die App-Konfiguration und der kontrollierte Updateablauf sind in der [Build-Anleitung](project/docs/BUILD.md) und unter [Updates](project/docs/UPDATES.md) beschrieben.
+Die App-Konfiguration liegt unter `project/src/backend/app.config`. Sie und der kontrollierte Updateablauf sind in der [Entwicklungsanleitung](project/docs/ENTWICKLUNG.md) und unter [App-Version, Buildnummer und kontrollierte Updates](project/docs/UPDATES.md) beschrieben.
 
 ## Entwicklung
 
-Node.js 24 und für die Browserprüfungen Microsoft Edge verwenden. Arbeitsverzeichnis ist die Bereichswurzel `project/only-men`; `--prefix project` zeigt auf das Paket unter `project/only-men/project`. Die App lässt sich ohne FTP-Zugang und ohne private Schlüssel vollständig bauen:
+Die [Entwicklungsanleitung](project/docs/ENTWICKLUNG.md) beschreibt Einrichtung, Aufbau, Build, Prüfungen, Emulator und Auslieferung. Die App lässt sich ohne FTP-Zugang und ohne private Schlüssel vollständig bauen; ein lokaler Build veröffentlicht oder installiert die App nicht.
 
-```powershell
-git clone https://github.com/PolaroidK/Knuddels.git
-cd Knuddels
-git submodule update --init -- project/api
-cd project/only-men
-npm ci --ignore-scripts --prefix project
-npm run build --prefix project
-npm test --prefix project
-```
+- [Knuddels-Plattformreferenz](project/docs/KNUDDELS-PLATTFORMREFERENZ.md)
+- [Channel-Verbindung und `/confirm`](project/docs/CHANNEL-VERBINDUNG.md)
+- [Vorschauaufnahme](project/docs/VORSCHAU.md)
+- [Änderungsprotokoll](CHANGELOG.md) und [Versionshinweise 1.0](project/docs/RELEASE_NOTES.md)
 
-Die gemeinsame Emulator-Laufzeit liegt im selben Repository unter `project/emulator`; Integrationstests und `npm run emulator --prefix project` benötigen einmalig `npm ci --ignore-scripts --prefix ../emulator/project/Emulator`. Temporäre Ausgaben entstehen ausschließlich unter `build/only-men/` im Repository-Stamm. Die [Build-Anleitung](project/docs/BUILD.md) beschreibt alle weiteren Prüfungen, den Emulator und die Auslieferung; die [Aufnahmeanleitung](project/docs/PREVIEW.md) erklärt die reproduzierbare Vorschau. Ein lokaler Build veröffentlicht oder installiert die App nicht.
+Quellen und Werkzeuge liegen unter `project/`; der vollständige FTP-Kandidat wird daraus nach `build/only-men/dist/` gebaut und durch Neubau verglichen. Für Prüfungen ausschließlich künstliche Konten und Daten verwenden; private Profile und lokale Einstellungen gehören nicht in Git.
 
 ## Hilfe und Mitwirken
 
+- [Bedienung, Verwaltung und Newsletter](project/docs/BEDIENUNG.md).
 - Für Probleme im Channel: **Melden** oder das zuständige Channelteam verwenden.
 - Für Codefehler und Vorschläge: [Issue-Tracker](https://github.com/PolaroidK/Knuddels/issues), mit Bereich OnlyMen, Version, Ansicht und nachvollziehbaren Schritten. Keine Zugangsdaten oder privaten Meldungs-/Profildaten veröffentlichen.
-- [Verwaltung und Newsletter](project/docs/administration.md).
-- [Build, Tests, Emulator und Auslieferung](project/docs/BUILD.md).
-- [App-Version, Buildnummer und kontrollierte Updates](project/docs/UPDATES.md).
-- [Knuddels-Plattformreferenz](project/docs/knuddels-platform-reference.md).
-- [Channel-Verbindung und `/confirm`](project/docs/channel-connection-keepalive.md).
-- [Änderungen](project/docs/CHANGELOG.md) und [Versionshinweise 1.0](project/docs/RELEASE_NOTES.md).
 
-Änderungen zunächst mit dem Maintainer über den Issue-Tracker abstimmen. Quellen und Werkzeuge liegen unter `project/`; der vollständige FTP-Kandidat wird daraus nach `build/only-men/dist/` gebaut und durch Neubau verglichen. Für Prüfungen ausschließlich künstliche Konten und Daten verwenden; private Profile und lokale Einstellungen gehören nicht in Git.
+Änderungen zunächst mit dem Maintainer über den Issue-Tracker abstimmen.
 
 ## Lizenz und Verantwortliche
 

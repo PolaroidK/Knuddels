@@ -6,7 +6,7 @@ from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table, Tabl
 
 import os
 # Ziel relativ zu diesem Skript: project/hall-of-games/project/docs/
-output = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'docs', 'hall-of-games-bug-empfaenger-anleitung.pdf')
+output = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'docs', 'BUG-EMPFAENGER-ANLEITUNG.pdf')
 ink = HexColor('#182033')
 purple = HexColor('#8752a5')
 soft = HexColor('#f4f0f7')

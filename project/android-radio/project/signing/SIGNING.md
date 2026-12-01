@@ -24,7 +24,7 @@ GitHub-Secret. Ein berechtigter Klon enthält die Sicherung, aber kein Passwort.
 
 Voraussetzungen: GnuPG, JDK 21, Node.js 22, Python ab 3.11,
 Android SDK sowie unter Windows PowerShell und die freigegebene Firebase-Clientdatei gemäß
-[Build-Anleitung](../docs/BUILD_RELEASE.md). GnuPG muss über `PATH` erreichbar
+[Build-Anleitung](../docs/ENTWICKLUNG.md). GnuPG muss über `PATH` erreichbar
 sein; bei Git für Windows kann alternativ `SIGNING_GPG` auf die vorhandene
 `gpg.exe` zeigen. Aus dem Bereichsordner project/android-radio:
 
@@ -85,7 +85,7 @@ ausgelöster manueller Prüflauf ist auch während der ausdrücklich beauftragte
 keine entschlüsselten Dateien hoch.
 
 Der Release-Workflow verwendet den jeweiligen GitHub-Repositorykontext als
-Uploadziel. Manuell ausgelöst wird nur gebaut und geprüft. Ein `v*`-Tag-Push
+Uploadziel. Manuell ausgelöst wird nur gebaut und geprüft. Ein `android-radio/v*`-Tag-Push
 kann dort einen Release veröffentlichen; dazu sind passende Schreibrechte nötig.
 Ein lokaler Testlauf oder ein Fork veröffentlicht damit nicht beim Ursprungsrepo.
 Temporäre Signier- und Firebase-Dateien werden im CI-Abschlussschritt auch nach

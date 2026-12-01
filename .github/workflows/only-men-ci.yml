@@ -27,9 +27,9 @@ concurrency:
   cancel-in-progress: ${{ !startsWith(github.ref, 'refs/tags/') }}
 
 jobs:
-  # OnlyMen veröffentlicht keine Release-Dateien (der FTP-Stand liegt versioniert unter project/only-men/dist).
+  # OnlyMen veröffentlicht keine Release-Dateien (der FTP-Kandidat entsteht aus den Quellen unter build/only-men/dist und ist nicht versioniert).
   # Der Prüfjob läuft ohne Tag; der Release-Job wiederholt am Tag only-men/v* alle Prüfungen und legt den Release
-  # ohne Datei-Assets an, wie bei den beiden anderen UserApps.
+  # ohne Datei-Assets an, wie bei den drei anderen UserApps.
   verify:
     if: ${{ !startsWith(github.ref, 'refs/tags/only-men/v') }}
     runs-on: windows-latest

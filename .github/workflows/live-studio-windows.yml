@@ -5,7 +5,7 @@ on:
     paths:
       - 'project/live-studio/**'
       - 'project/docs/**'
-      - 'project/android-radio/project/docs/STUDIO_BROADCAST_CONTRACT.md'
+      - 'project/android-radio/project/docs/STUDIO-SENDUNGSVERTRAG.md'
       - 'project/android-radio/project/firebase/test-support/studio-v2*.json'
       - 'project/contracts/**'
       - 'project/android-radio/project/firebase/firestore.rules'
@@ -15,7 +15,7 @@ on:
     paths:
       - 'project/live-studio/**'
       - 'project/docs/**'
-      - 'project/android-radio/project/docs/STUDIO_BROADCAST_CONTRACT.md'
+      - 'project/android-radio/project/docs/STUDIO-SENDUNGSVERTRAG.md'
       - 'project/android-radio/project/firebase/test-support/studio-v2*.json'
       - 'project/contracts/**'
       - 'project/android-radio/project/firebase/firestore.rules'

@@ -25,7 +25,7 @@ dotnet run --project tools/BrandAssets/BrandAssets.csproj -c Release -- src/knud
 Es enthält 32-Bit-Bildrahmen in 16, 20, 24, 32, 40, 48, 64, 128 und 256 Pixeln.
 Das Tray wählt die zur Windows-Skalierung passende kleine Symbolgröße.
 Die Formatumwandlung verändert die PNG-Quelle nicht. Nach einem Logowechsel
-ICO und [echte Vorschau](PREVIEW.md) gemeinsam erneuern und prüfen.
+ICO und [echte Vorschau](VORSCHAU.md) gemeinsam erneuern und prüfen.
 
 Die technische Hochformat-Einpassung für den Installer wird ausschließlich im
 Repository-Stamm unter `build/quickkeys/branding/setup-wizard.png` erzeugt und

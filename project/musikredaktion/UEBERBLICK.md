@@ -4,46 +4,27 @@
 
 # MischWerk Musikredaktion
 
-![Version 1.1](https://img.shields.io/badge/Version-1.1-d9b864) ![Windows x64](https://img.shields.io/badge/Windows-10%2F11%20x64-0078D4) ![WPF und .NET 10](https://img.shields.io/badge/WPF-.NET%2010-512BD4)
+<p align="center">
+  <img src="https://img.shields.io/badge/Version-1.1-d9b864" alt="Version 1.1">
+  <img src="https://img.shields.io/badge/Windows-10%2F11%20x64-0078D4" alt="Windows x64">
+  <img src="https://img.shields.io/badge/WPF-.NET%2010-512BD4" alt="WPF und .NET 10">
+</p>
 
-Ein eigenständiges Windows-Programm für eure gemeinsame Musikbibliothek. Aktive Arbeitskonten empfangen gemeinsame Musik und können ihre Dateien aufbereiten oder am Anfang und Ende schneiden. Die zentrale Freigabe bestimmt, welche Änderungen automatisch gemeinsam verteilt werden. Die MischWerk-Oberfläche verwendet Reiter und durchgängig scrollbare Titellisten. Konten, DJ-Zugänge und Berechtigungen werden im eigenständigen Programm **MischWerk Verwaltung** gepflegt.
+Ein eigenständiges Windows-Programm für eure gemeinsame Musikbibliothek. Aktive Arbeitskonten empfangen gemeinsame Musik und können ihre Dateien aufbereiten oder am Anfang und Ende schneiden. [Zurück zur gemeinsamen README](../../README.md)
+
+**[Installer herunterladen](https://github.com/PolaroidK/Knuddels/releases/download/musikredaktion/v1.1/MischWerk-Musikredaktion-Setup-1.1.exe)** · [Erste Schritte](#erste-schritte) · [Version 1.1](project/docs/RELEASE_NOTES.md) · [Änderungen](CHANGELOG.md)
 
 ## Vorschau
 
-Die folgenden Aufnahmen zeigen die tatsächliche WPF-Oberfläche mit ausschließlich synthetischen Daten. Der [wiederholbare Aufnahmeweg](project/docs/ENTWICKLUNG.md#screenshots-wiederholen) rendert die Ansichten außerhalb des aktiven Desktops.
+<p align="center"><img src="project/docs/screenshots/musikredaktion-beispieltitel.png" alt="Gemeinsamer Musikbestand mit synthetischen Beispieltiteln" width="820"></p>
 
-![Gemeinsamer Musikbestand mit synthetischen Beispieltiteln](project/docs/screenshots/musikredaktion-beispieltitel.png)
+Die Aufnahmen in diesem Überblick zeigen die tatsächliche WPF-Oberfläche mit ausschließlich synthetischen Daten. Der [wiederholbare Aufnahmeweg](project/docs/VORSCHAU.md#aufnahmen-wiederholen) rendert die Ansichten außerhalb des aktiven Desktops.
 
-## Download und Einstieg
+## Funktionen
 
-Der veröffentlichte Installer 1.1 enthält noch nicht die späteren Korrekturen im aktuellen Quellstand. Diese sind im [Änderungsprotokoll](project/docs/CHANGELOG.md) gekennzeichnet.
+Die zentrale Freigabe bestimmt, welche Änderungen automatisch gemeinsam verteilt werden. Die MischWerk-Oberfläche verwendet Reiter und durchgängig scrollbare Titellisten. Konten, DJ-Zugänge und Berechtigungen werden im eigenständigen Programm **MischWerk Verwaltung** gepflegt.
 
-Der [Installer für Version 1.1](https://github.com/PolaroidK/Knuddels/releases/download/musikredaktion/v1.1/MischWerk-Musikredaktion-Setup-1.1.exe) enthält den Windows-x64-Installer für den gemeinsamen Musikordner und die integrierten Musikwerkzeuge.
-
-Diese Fassung enthält ausschließlich die Musikredaktion. Konten, DJ-Zugänge und Berechtigungen werden in der eigenständigen **MischWerk Verwaltung** gepflegt. Bestehende Anmeldung, Musikordner und Musik bleiben beim Update erhalten.
-
-Der Installer ist auf ausdrückliche Projektentscheidung nicht digital signiert. Die GitHub-Downloads liegen in einem privaten Repository und sind nur mit einem dafür freigeschalteten GitHub-Konto erreichbar. Das Windows-Symbol zeigt das vergrößerte Plattenspieler-Emblem ohne kleinteiligen Schriftzug und unterscheidet sich vom Radio-Symbol des Live Studios. Desktop und Startmenü verwenden dafür ausdrücklich die mitinstallierte ICO-Datei, damit ein alter Windows-EXE-Symbolcache nicht das frühere Logo zeigt.
-
-Die Windows-x64-Installation enthält die .NET-Laufzeit, Analysemodelle und Audiowerkzeuge. Voraussetzung ist mindestens Windows 10 Build 19045. Für gemeinsame Musik sind Internet und ein freigeschaltetes MischWerk-Konto erforderlich. Der aktuelle Installer enthält die Client-Verbindung für die direkte Anmeldung.
-
-1. Den aktuellen Installer ausführen und **MischWerk Musikredaktion** starten.
-2. Direkt im Programm mit E-Mail-Adresse und Passwort anmelden. Neue Konten werden in **MischWerk Verwaltung** angelegt; über **Passwort vergessen?** lässt sich ein eigenes Passwort setzen beziehungsweise zurücksetzen.
-3. Die App startet für alle Musikrollen mit **Frisch hinzugefügt**. Die angemeldete E-Mail-Adresse ist im Kopfbereich sichtbar. Während des Abgleichs steht dort **Synchronisierung läuft …**; der Hinweis unter der Tabelle zeigt den Fortschritt. Bereits vorhandene und neu veröffentlichte Cloud-Titel erscheinen sofort. **Lokale Vorschau** bezeichnet ausschließlich den getrennten Vorschaumodus. Bei einem Fehler zeigt der Hinweis unter der Tabelle die Ursache; er ist auch am Verbindungsstatus als Tooltip erreichbar.
-4. Unter **Einstellungen → Musikordner** bei Bedarf einen anderen Ordner wählen. Standard ist `%USERPROFILE%\Music`.
-
-**Einstellungen** enthält ausschließlich die lokale Musikordnerwahl. Konten anlegen, private Kontonamen, fremde DJ-Zugänge, Knuddels-Nickzuordnungen und Rechteänderungen gehören zu **MischWerk Verwaltung**. Beide Programme verwenden die bestehenden Firebase-Konten und Freigaben; eine Datenmigration ist nicht erforderlich.
-
-![Musikordner-Einstellungen ohne Verwaltungsbereiche](project/docs/screenshots/musikredaktion-einstellungen.png)
-
-Die Sitzung bleibt durch Windows-Benutzerschutz gespeichert. **X** blendet die App in den Tray aus; **Beenden** schließt sie vollständig. Nach der ersten Anmeldung ist der Windows-Autostart aktiv und lässt sich im Tray-Menü ausschalten. [Anmeldung und Programmstart](project/docs/PROGRAMMSTART.md).
-
-## Funktionen: gemeinsame Musik
-
-Die [Clientsicht auf das gemeinsame Firebase-Backend](project/docs/FIREBASE_SHARED_PROJECT.md)
-nennt die von der Musikredaktion genutzten Schnittstellen in `radio-mischwerk`
-und verweist auf die führende Übersicht im Bereich android-radio.
-
-Live Studio, Musikredaktion, Android und Web verwenden das gemeinsame Firebase-Projekt `radio-mischwerk`. Die zentralen Freigaben bleiben den vorhandenen Radio-Konten zugeordnet; bisherige Rechte bleiben erhalten.
+### Gemeinsame Musik
 
 - **Frisch hinzugefügt:** Zeigt ausschließlich Titel aus den letzten 72 Stunden ab der ersten Synchronisierung in den gemeinsamen Cloud-Bestand, neueste zuerst. Bearbeitungen und erneute Downloads verlängern diese Frist nicht. **Musikbestand** enthält weiterhin alle Titel alphabetisch mit Suche und Scrollliste.
 - **Musik herunterladen:** Mehrere YouTube-Links gemeinsam hinzufügen, Album-/Playlist-/Mix-Titel auswählen und mit **Downloads starten** ausdrücklich beginnen. Fest 320 kbit/s, „Titel - Künstler.mp3“, passende Titel-/Künstler-Tags und freie Genrebezeichnungen einschließlich mehrerer gelieferter Werte. Ohne Gain und zusätzliche Aufbereitung. Warteschlange mit Pause, Fortsetzen, Wiederholen und Wiederherstellung; fertige Musik wird automatisch gemeinsam synchronisiert. [Bedienung und Prüfung](project/docs/MUSIKDOWNLOAD.md).
@@ -55,15 +36,13 @@ Live Studio, Musikredaktion, Android und Web verwenden das gemeinsame Firebase-P
 - **Aktuelle Angaben für vorhandene Bestände:** Korrigierte gemeinsame Titel, Interpreten, Genres, Jahre und Prüfbestätigungen aktualisieren auch früher geprüfte alte Kopien. Ein unveränderter Altbestand schreibt seine alten Angaben nicht zurück. Frühere Originaldownloads werden auch ohne lokales Manifest anhand ihrer vollständigen Prüfsumme erkannt. Echte gleichzeitige Bearbeitungen bleiben durch die Ausgangsversion geschützt.
 - **Gewählter Ordner:** Ausschließlich der eingestellte Musikordner und seine echten Unterordner werden synchronisiert. Frühere Desktop-Ablagen werden nicht automatisch übernommen. Ein späterer Ordnerwechsel lädt den gemeinsamen Bestand in den neuen Ordner; bisherige lokale Dateien bleiben erhalten.
 
-Die automatische Übertragung setzt funktionierende Firebase-Regeln und einen eingerichteten Storage-Bucket voraus. Dateien ohne Tags bleiben mit ihrem Dateinamen und „Unbekannt“ als Interpret sichtbar. Die App überträgt Audiodateien und gemeinsame Metadaten; absolute lokale Dateipfade bleiben auf dem PC. Cloud Storage wird im Blaze-Tarif betrieben; Kosten hängen von Speicher und Übertragung ab.
+<p align="center"><img src="project/docs/screenshots/musikredaktion-titelauswahl.png" alt="Gezielte Titelauswahl über Kästchen mit synthetischen Beispielen" width="820"></p>
 
-![Gezielte Titelauswahl über Kästchen mit synthetischen Beispielen](project/docs/screenshots/musikredaktion-titelauswahl.png)
+<p align="center"><img src="project/docs/screenshots/musikredaktion-offene-abgleiche.png" alt="Alle offenen Abgleiche mit gezielter Wiederholung und synthetischen Beispielen" width="820"></p>
 
-![Alle offenen Abgleiche mit gezielter Wiederholung und synthetischen Beispielen](project/docs/screenshots/musikredaktion-offene-abgleiche.png)
+### Aufbereitung
 
-## Funktionen: Aufbereitung und Musikschnitt
-
-![Aufbereitung eines synthetischen MP3-Testtons](project/docs/screenshots/musikredaktion-aufbereitung.png)
+<p align="center"><img src="project/docs/screenshots/musikredaktion-aufbereitung.png" alt="Aufbereitung eines synthetischen MP3-Testtons" width="820"></p>
 
 Über **Prüfgrund** Titel nach offenen Punkten anzeigen, beispielsweise **Namen/Fassung – sonst vollständig**. Mit den Häkchen oder **Alle auswählen** die gewünschte Gruppe markieren und gemeinsam bestätigen. Die Auswahl umfasst auch nicht sichtbare Scrollzeilen; fehlende Angaben sind rot markiert. Die Bestätigung übernimmt die angezeigten Angaben ohne erneute Recherche oder Gain. Einzelne Fehler bleiben offen und blockieren die übrigen Titel nicht.
 
@@ -77,13 +56,54 @@ Die **Bibliotheksprüfung** steht als eigener Bereich zwischen **Herunterladen**
 
 **Bereinigen überschreibt die Quelldatei ohne Originalsicherung.** Geänderte Dateien im gemeinsamen Musikordner werden anschließend automatisch synchronisiert. [Aufbereitung bedienen](project/docs/AUFBEREITUNG-BEDIENUNG.md).
 
-![Musik schneiden mit fester Arbeitsfläche und scrollbarer Titelliste](project/docs/screenshots/musikredaktion-musikschnitt.png)
+### Musikschnitt
+
+<p align="center"><img src="project/docs/screenshots/musikredaktion-musikschnitt.png" alt="Musik schneiden mit fester Arbeitsfläche und scrollbarer Titelliste" width="820"></p>
 
 **Musik schneiden** lädt unterstützte Dateien aus dem Musikordner. Die Reiter **Anhören**, **Schnittmarken** und **Erkennung** bündeln Wellenform, Hörproben, Sekundenwerte und lokale Spracherkennung. Zusammenhängende Randbereiche werden pro Anfang beziehungsweise Ende berechnet; der musikalische Mittelteil bleibt geschützt. Vorschläge müssen bewusst ausgewählt werden. Die Erkennung kann Musik falsch einschätzen; vor dem Speichern anhören.
 
 Auch im Musikschnitt entfällt die Datei- und Ordnerauswahl. Drag-and-drop übernimmt neue Dateien in den festen Musikordner und synchronisiert sie. Schnittfassungen werden dort ohne Zielordnerabfrage als MP3 gespeichert. **Gleichnamige Dateien werden ersetzt, einschließlich der Quelle bei identischem MP3-Namen.** Persönliche Prüflisten bleiben lokal. [Musik schneiden bedienen](project/docs/MUSIKSCHNITT.md).
 
-## Entwickeln und prüfen
+## Voraussetzungen und Installation
+
+Die Windows-x64-Installation enthält die .NET-Laufzeit, Analysemodelle und Audiowerkzeuge. Voraussetzung ist mindestens Windows 10 Build 19045. Für gemeinsame Musik sind Internet und ein freigeschaltetes MischWerk-Konto erforderlich. Der aktuelle Installer enthält die Client-Verbindung für die direkte Anmeldung.
+
+Der [Installer für Version 1.1](https://github.com/PolaroidK/Knuddels/releases/download/musikredaktion/v1.1/MischWerk-Musikredaktion-Setup-1.1.exe) enthält den Windows-x64-Installer für den gemeinsamen Musikordner und die integrierten Musikwerkzeuge.
+
+Der veröffentlichte Installer 1.1 enthält noch nicht die späteren Korrekturen im aktuellen Quellstand. Diese sind im [Änderungsprotokoll](CHANGELOG.md) gekennzeichnet.
+
+Diese Fassung enthält ausschließlich die Musikredaktion. Konten, DJ-Zugänge und Berechtigungen werden in der eigenständigen **MischWerk Verwaltung** gepflegt. Bestehende Anmeldung, Musikordner und Musik bleiben beim Update erhalten.
+
+Der Installer ist auf ausdrückliche Projektentscheidung nicht digital signiert. Die GitHub-Downloads liegen in einem privaten Repository und sind nur mit einem dafür freigeschalteten GitHub-Konto erreichbar. Das Windows-Symbol zeigt das vergrößerte Plattenspieler-Emblem ohne kleinteiligen Schriftzug und unterscheidet sich vom Radio-Symbol des Live Studios. Desktop und Startmenü verwenden dafür ausdrücklich die mitinstallierte ICO-Datei, damit ein alter Windows-EXE-Symbolcache nicht das frühere Logo zeigt.
+
+## Erste Schritte
+
+1. Den aktuellen Installer ausführen und **MischWerk Musikredaktion** starten.
+2. Direkt im Programm mit E-Mail-Adresse und Passwort anmelden. Neue Konten werden in **MischWerk Verwaltung** angelegt; über **Passwort vergessen?** lässt sich ein eigenes Passwort setzen beziehungsweise zurücksetzen.
+3. Die App startet für alle Musikrollen mit **Frisch hinzugefügt**. Die angemeldete E-Mail-Adresse ist im Kopfbereich sichtbar. Während des Abgleichs steht dort **Synchronisierung läuft …**; der Hinweis unter der Tabelle zeigt den Fortschritt. Bereits vorhandene und neu veröffentlichte Cloud-Titel erscheinen sofort. **Lokale Vorschau** bezeichnet ausschließlich den getrennten Vorschaumodus. Bei einem Fehler zeigt der Hinweis unter der Tabelle die Ursache; er ist auch am Verbindungsstatus als Tooltip erreichbar.
+4. Unter **Einstellungen → Musikordner** bei Bedarf einen anderen Ordner wählen. Standard ist `%USERPROFILE%\Music`.
+
+Die Sitzung bleibt durch Windows-Benutzerschutz gespeichert. **X** blendet die App in den Tray aus; **Beenden** schließt sie vollständig. Nach der ersten Anmeldung ist der Windows-Autostart aktiv und lässt sich im Tray-Menü ausschalten. [Anmeldung und Programmstart](project/docs/PROGRAMMSTART.md).
+
+## Konfiguration und Daten
+
+**Einstellungen** enthält ausschließlich die lokale Musikordnerwahl. Konten anlegen, private Kontonamen, fremde DJ-Zugänge, Knuddels-Nickzuordnungen und Rechteänderungen gehören zu **MischWerk Verwaltung**. Beide Programme verwenden die bestehenden Firebase-Konten und Freigaben; eine Datenmigration ist nicht erforderlich.
+
+<p align="center"><img src="project/docs/screenshots/musikredaktion-einstellungen.png" alt="Musikordner-Einstellungen ohne Verwaltungsbereiche" width="820"></p>
+
+Die [Clientsicht auf das gemeinsame Firebase-Backend](project/docs/GEMEINSAMES-FIREBASE.md)
+nennt die von der Musikredaktion genutzten Schnittstellen in `radio-mischwerk`
+und verweist auf die führende Übersicht im Bereich android-radio.
+
+Live Studio, Musikredaktion, Android und Web verwenden das gemeinsame Firebase-Projekt `radio-mischwerk`. Die zentralen Freigaben bleiben den vorhandenen Radio-Konten zugeordnet; bisherige Rechte bleiben erhalten.
+
+Die automatische Übertragung setzt funktionierende Firebase-Regeln und einen eingerichteten Storage-Bucket voraus. Dateien ohne Tags bleiben mit ihrem Dateinamen und „Unbekannt“ als Interpret sichtbar. Die App überträgt Audiodateien und gemeinsame Metadaten; absolute lokale Dateipfade bleiben auf dem PC. Cloud Storage wird im Blaze-Tarif betrieben; Kosten hängen von Speicher und Übertragung ab.
+
+Berechtigungen und Einrichtung: [Firebase-Berechtigungen](project/docs/ROLLENZUWEISUNG.md), [Musikordner und Synchronisierung](project/docs/GEMEINSAME-MUSIK.md).
+
+## Entwicklung
+
+Aufbau, Schnittstellen, Build, Prüfungen und Auslieferung beschreibt die [Entwicklungsanleitung](project/docs/ENTWICKLUNG.md).
 
 Voraussetzungen: Windows x64, PowerShell 7, Python 3.11 oder neuer für den Build-Helfer und das SDK aus [global.json](global.json). Die installierte App benötigt kein Python. Alle Befehle in der Bereichswurzel `project/musikredaktion` ausführen.
 
@@ -105,21 +125,12 @@ dotnet run --project project/MischWerk.Musikredaktion.Tests --configuration Rele
 dotnet run --project project/MischWerk.Musikredaktion.Tests --configuration Release -- --schnitt-vorschau
 ```
 
-Die CI verwendet denselben Prüfweg. Entwicklungsprüfungen erzeugen ausdrücklich ein Vorschaupaket ohne Produktionsverbindung; Release-Builds benötigen die extern hinterlegte Client-Verbindung und brechen ohne direkte Anmeldung ab. Der echte Installer wird auf Erststart, Aktualisierung und Deinstallation geprüft. Ein Versionstag veröffentlicht ausschließlich diesen geprüften Installer. Umfang und Grenzen der Prüfung stehen unter [Prüfungen](project/docs/ENTWICKLUNG.md#prüfungen).
+Die CI verwendet denselben Prüfweg. Entwicklungsprüfungen erzeugen ausdrücklich ein Vorschaupaket ohne Produktionsverbindung; Release-Builds benötigen die extern hinterlegte Client-Verbindung und brechen ohne direkte Anmeldung ab. Der echte Installer wird auf Erststart, Aktualisierung und Deinstallation geprüft. Ein Versionstag veröffentlicht ausschließlich diesen geprüften Installer. Umfang und Grenzen der Prüfung stehen unter [Prüfungen](project/docs/ENTWICKLUNG.md#prüfen).
 
 ## Hilfe und Mitwirken
 
-Fehler mit Programmversion, Windows-Version, nachvollziehbaren Schritten und erwartetem Ergebnis im verlinkten Issue-Tracker melden. Persönliche Musik, Konten, Passwörter und lokale Dateipfade aus Beispielen entfernen. Änderungen mit dem Maintainer [PolaroidK](https://github.com/PolaroidK) abstimmen; für Beiträge gelten die [Repository-Regeln](../../AGENTS.md) und der gemeinsame Prüfweg.
+Fehler mit Programmversion, Windows-Version, nachvollziehbaren Schritten und erwartetem Ergebnis im [Issue-Tracker](https://github.com/PolaroidK/Knuddels/issues) melden. Persönliche Musik, Konten, Passwörter und lokale Dateipfade aus Beispielen entfernen. Änderungen mit dem Maintainer [PolaroidK](https://github.com/PolaroidK) abstimmen; für Beiträge gelten die [Repository-Regeln](../../AGENTS.md) und der gemeinsame Prüfweg.
 
-## Lizenz und weitere Informationen
+## Lizenz und Verantwortliche
 
-- [Aufbau, Schnittstellen und Auslieferung](project/docs/ENTWICKLUNG.md)
-- [Musikordner und Synchronisierung](project/docs/GEMEINSAME-MUSIK.md)
-- [Firebase-Berechtigungen und Einrichtung](project/firebase/ROLLENZUWEISUNG.md)
-- [Änderungen](project/docs/CHANGELOG.md)
-- [Fehler melden](https://github.com/PolaroidK/Knuddels/issues)
-- [Drittkomponenten und Lizenzbeigaben](project/licenses/THIRD-PARTY-NOTICES.md)
-
-Für den eigenen Anwendungscode ist bislang keine Repository-Lizenz festgelegt. Die Lizenzen der Drittkomponenten gelten für die jeweils genannten Bestandteile.
-
-[Zurück zur gemeinsamen README](../../README.md)
+Verantwortlich ist [PolaroidK](https://github.com/PolaroidK). Für den eigenen Anwendungscode ist bislang keine Repository-Lizenz festgelegt. Die Lizenzen der Drittkomponenten gelten für die jeweils genannten Bestandteile: [Drittkomponenten und Lizenzbeigaben](THIRD_PARTY_NOTICES.md).

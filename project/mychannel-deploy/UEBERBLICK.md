@@ -4,23 +4,23 @@
 
 # MyChannel Deploy
 
-![Windows x64](https://img.shields.io/badge/Windows-x64-0078D6?logo=windows&logoColor=white)
-![.NET 10 / WPF](https://img.shields.io/badge/.NET_10-WPF-512BD4?logo=dotnet&logoColor=white)
-[![CI](https://github.com/PolaroidK/Knuddels/actions/workflows/mychannel-deploy-windows.yml/badge.svg)](https://github.com/PolaroidK/Knuddels/actions/workflows/mychannel-deploy-windows.yml)
+<p align="center">
+  <img src="https://img.shields.io/badge/Windows-x64-0078D6?logo=windows&logoColor=white" alt="Windows x64">
+  <img src="https://img.shields.io/badge/.NET_10-WPF-512BD4?logo=dotnet&logoColor=white" alt=".NET 10 / WPF">
+  <a href="https://github.com/PolaroidK/Knuddels/actions/workflows/mychannel-deploy-windows.yml"><img src="https://github.com/PolaroidK/Knuddels/actions/workflows/mychannel-deploy-windows.yml/badge.svg" alt="CI"></a>
+</p>
 
-MyChannel Deploy ist eine Windows-App für Betreiber von Knuddels-UserApps.
+MyChannel Deploy ist eine Windows-App für Betreiber von Knuddels-UserApps und ein
+Bereich des gemeinsamen Repositorys [Knuddels](../../README.md).
 Sie prüft fertig abgelegte Releases anhand ihrer Freigabedatei und lädt den
 vollständigen geprüften Stand automatisch zum ausdrücklich zugeordneten FTP-Ziel.
 Das Dashboard zeigt Überwachung und letzte Bereitstellungen je App.
 
-Der Bereich `project/mychannel-deploy` gehört zum gemeinsamen Repository
-`PolaroidK/Knuddels`; Version 1.0, Tag `mychannel-deploy/v1.0`.
-
-Dieser Bereich gehört zum gemeinsamen Repository [Knuddels](../../README.md).
-
 ## Vorschau
 
-![Echte WPF-Oberfläche mit fünf synthetischen App-Zuordnungen und umbrochenem Bereitstellungsverlauf](project/docs/screenshots/dashboard-beispiel.png)
+<p align="center">
+  <img src="project/docs/screenshots/dashboard-beispiel.png" alt="Echte WPF-Oberfläche mit fünf synthetischen App-Zuordnungen und umbrochenem Bereitstellungsverlauf" width="820">
+</p>
 
 ## Funktionen
 
@@ -39,10 +39,9 @@ Die .NET-Laufzeit ist im Setup enthalten. Python und das .NET-SDK werden nur
 für den Eigenbau benötigt. Das Setup benötigt Administratorrechte und richtet
 Startmenü, Desktop-Verknüpfung sowie den Anmeldestart im Infobereich ein.
 
-[MyChannel-Deploy-Setup.exe aus dem Release 1.0 herunterladen](https://github.com/PolaroidK/Knuddels/releases/download/mychannel-deploy/v1.0/MyChannel-Deploy-Setup.exe)
-(Release-Seite: [mychannel-deploy/v1.0](https://github.com/PolaroidK/Knuddels/releases/tag/mychannel-deploy/v1.0)).
-Das Repository ist bis zum Abschluss der ersten CI-Läufe öffentlich und wird danach privat gestellt; für den Download wird dann ein berechtigtes GitHub-Konto benötigt;
-der Release entsteht mit dem ersten Push des Tags `mychannel-deploy/v1.0`.
+[MyChannel-Deploy-Setup.exe aus dem Release 1.1 herunterladen](https://github.com/PolaroidK/Knuddels/releases/download/mychannel-deploy/v1.1/MyChannel-Deploy-Setup.exe)
+(Release-Seite: [mychannel-deploy/v1.1](https://github.com/PolaroidK/Knuddels/releases/tag/mychannel-deploy/v1.1)).
+Das Repository ist privat; der Download benötigt ein berechtigtes GitHub-Konto.
 Der Installer enthält keine FTP-Konten; eigene Profile werden nach der
 Installation lokal eingerichtet oder aus der privaten Quelle übernommen.
 Die Ausgabe heißt lokal `build/mychannel-deploy/dist/MyChannel Deploy Setup.exe`
@@ -96,7 +95,7 @@ git clone https://github.com/PolaroidK/Knuddels.git
 cd Knuddels
 ```
 
-Für einen festgelegten Stand zusätzlich `--branch mychannel-deploy/v1.0`.
+Für einen festgelegten Stand zusätzlich `--branch mychannel-deploy/v1.1`.
 Die Quellen liegen unter `project/mychannel-deploy/project/`; alle Befehle
 gelten aus dem Repository-Stamm, temporäre Ausgaben entstehen ausschließlich
 unter `build/mychannel-deploy/`:
@@ -108,21 +107,22 @@ python project/mychannel-deploy/project/tools/build_exe.py --verify-release
 ```
 
 Die App beim Entwickeln mit echten gespeicherten Zuordnungen startet deren
-vorhandene Überwachung. Für eine isolierte Vorschau ohne Benutzerprofil gilt:
+vorhandene Überwachung. Für eine isolierte Vorschau ohne Benutzerprofil
+([Aufnahmeweg](project/docs/VORSCHAU.md)) gilt:
 
 ```powershell
 python project/mychannel-deploy/project/tools/capture_preview.py
 ```
 
-[Entwicklung, Prüfungen und Auslieferung](project/docs/entwicklung.md) beschreibt
+[Entwicklung, Prüfungen und Auslieferung](project/docs/ENTWICKLUNG.md) beschreibt
 sämtliche Prüfbefehle, Ausgabeorte und die sichere Veröffentlichung.
 
 ## Hilfe und Mitwirken
 
-- [Bedienung und Fehlerhilfe](project/docs/bedienung.md)
-- [Importformat und Zuordnungen](project/docs/projektimport.md)
-- [Architektur und Freigabevertrag](project/docs/architektur.md)
-- [Änderungen](project/docs/CHANGELOG.md)
+- [Bedienung und Fehlerhilfe](project/docs/BEDIENUNG.md)
+- [Importformat und Zuordnungen](project/docs/PROJEKTIMPORT.md)
+- [Architektur und Freigabevertrag](project/docs/ARCHITEKTUR.md)
+- [Änderungen](CHANGELOG.md)
 - [Fehler melden oder Beiträge abstimmen](https://github.com/PolaroidK/Knuddels/issues)
 
 ## Lizenz und Verantwortliche

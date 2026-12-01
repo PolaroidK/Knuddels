@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join, resolve, relative, dirname } from 'node:path';
 import { marked, Renderer } from 'marked';
 import { root, distributionEntries } from '../build.mjs';
@@ -23,7 +23,7 @@ export async function checkDocumentation({ browser, fixture, shell, passed, outp
   assert(overview.startsWith('<p align="center">'));
   assert.match(overview, /^# BrowserScripts$/m);
   assert(!overview.includes('browser-scripts.png') && !overview.includes('browser-scripts-header.svg'));
-  const docs = ['UEBERBLICK.md', 'project/docs/installation-und-nutzung.md', 'project/docs/BUILD.md'];
+  const docs = ['UEBERBLICK.md', ...readdirSync(join(root, 'project/docs')).filter(name => name.endsWith('.md')).map(name => 'project/docs/' + name)];
   for (const file of docs) {
     const rendered = renderMarkdown(readFileSync(join(root, file), 'utf8'));
     for (const match of rendered.matchAll(/(?:href|src)="([^"\s]+)"/g)) {

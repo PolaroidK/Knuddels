@@ -1,17 +1,21 @@
 <p align="center"><img src="project/Emulator/assets/emulator-icon.png" width="190" alt="K-UserAppEmulator Logo"></p>
 
 # K-UserAppEmulator
-![Windows 11](https://img.shields.io/badge/Platform-Windows%2011-0078D6?logo=windows&logoColor=white) ![Electron](https://img.shields.io/badge/Desktop-Electron-47848F?logo=electron&logoColor=white) ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black) [![K-UserAppEmulator CI](https://github.com/PolaroidK/Knuddels/actions/workflows/emulator-ci.yml/badge.svg)](https://github.com/PolaroidK/Knuddels/actions/workflows/emulator-ci.yml)
 
-K-UserAppEmulator führt Knuddels-UserApps lokal auf einem Windows-PC aus. Du kannst Testnutzer in einen Channel schicken, App-Ansichten öffnen und Nachrichten, Berechtigungen sowie Client-/Server-Ereignisse prüfen. Verwendet wird der App-Ordner einer UserApp. Der Emulator ist ein eigener Bereich des Knuddels-Monorepos (`project/emulator`); Hall of Games, Michasecke, OnlyMen und MischWerk liegen als Nachbarbereiche daneben und nutzen ihn direkt.
+<p align="center">
+  <img src="https://img.shields.io/badge/Platform-Windows%2011-0078D6?logo=windows&logoColor=white" alt="Windows 11">
+  <img src="https://img.shields.io/badge/Desktop-Electron-47848F?logo=electron&logoColor=white" alt="Electron">
+  <img src="https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black" alt="JavaScript">
+  <a href="https://github.com/PolaroidK/Knuddels/actions/workflows/emulator-ci.yml"><img src="https://github.com/PolaroidK/Knuddels/actions/workflows/emulator-ci.yml/badge.svg" alt="K-UserAppEmulator CI"></a>
+</p>
 
-Dieser Bereich gehört zum gemeinsamen Repository [Knuddels](../../README.md).
+K-UserAppEmulator führt Knuddels-UserApps lokal auf einem Windows-PC aus. Du kannst Testnutzer in einen Channel schicken, App-Ansichten öffnen und Nachrichten, Berechtigungen sowie Client-/Server-Ereignisse prüfen. Der Emulator ist der Bereich `project/emulator` des gemeinsamen Repositories [Knuddels](../../README.md); Hall of Games, Michasecke, OnlyMen und MischWerk liegen als Nachbarbereiche daneben und nutzen ihn direkt.
 
 ## Vorschau
 
 Der Emulator zeigt einen lokalen Beispielchannel mit einer UserApp und ausschließlich synthetischen Testdaten.
 
-![K-UserAppEmulator mit Beispielchannel, synthetischem Testnutzer und bestätigtem Client-/Server-Ereignis](project/docs/screenshots/k-userapp-emulator-beispielchannel.png)
+<p align="center"><img src="project/docs/screenshots/k-userapp-emulator-beispielchannel.png" width="820" alt="K-UserAppEmulator mit Beispielchannel, synthetischem Testnutzer und bestätigtem Client-/Server-Ereignis"></p>
 
 Die [Vorschauanleitung](project/docs/VORSCHAU.md) beschreibt die unsichtbare, wiederholbare Aufnahme mit getrenntem Testprofil.
 
@@ -32,7 +36,7 @@ Geprüfte Plattform: **Windows 11, x64**. Die Laufzeit ist im Setup enthalten; f
 2. Die feste Installation abschließen. Voreingestellt ist `%LOCALAPPDATA%\Programs\K-UserAppEmulator`.
 3. **K-UserAppEmulator** über das Startmenü öffnen.
 
-Freigegebene Setup-Dateien liegen als Release-Assets zum Tag `emulator/v<Version>` in der [Releaseübersicht](https://github.com/PolaroidK/Knuddels/releases). Das Repository ist bis zum Abschluss der ersten CI-Läufe öffentlich und wird danach privat gestellt; die Downloads benötigen anschließend entsprechende Zugriffsrechte. Persönlich ausgelieferte Installer liegen zusätzlich unter `<Dokumente>\Releases\Windows\K-UserAppEmulator`.
+Freigegebene Setup-Dateien liegen als Release-Assets zum Tag `emulator/v<Version>` in der [Releaseübersicht](https://github.com/PolaroidK/Knuddels/releases). Das Repository ist privat; die Downloads benötigen entsprechende Zugriffsrechte. Persönlich ausgelieferte Installer liegen zusätzlich unter `<Dokumente>\Releases\Windows\K-UserAppEmulator`.
 
 ## Erste Schritte
 
@@ -50,7 +54,7 @@ Das Menü **Emulator** enthält die App-Auswahl, automatisches Laden und den bew
 
 Registrierungen, Fensterzustand und getrennte App-Daten liegen unter `%LOCALAPPDATA%\KnuddelsEmulator`. Die Windows-Deinstallation entfernt das Programm; persönliche Testdaten werden nicht automatisch gelöscht.
 
-Der Emulator veröffentlicht keine App auf Knuddels und lädt nichts per FTP hoch. Lokale Prüfungen ergänzen den Test auf der echten Plattform. Unterschiede und Grenzen beschreibt die [Kompatibilitätsreferenz](project/Emulator/COMPATIBILITY.md).
+Der Emulator veröffentlicht keine App auf Knuddels und lädt nichts per FTP hoch. Lokale Prüfungen ergänzen den Test auf der echten Plattform. Unterschiede und Grenzen beschreibt die [Kompatibilitätsreferenz](project/docs/KOMPATIBILITAET.md).
 
 ## Entwicklung
 
@@ -62,7 +66,7 @@ $env:EMULATOR_RUNTIME_DATA_ROOT = "$PWD\build\emulator\emulator-data"
 node project/emulator/project/Emulator/server.js hall-of-games
 ```
 
-Die [Laufzeitanleitung](project/Emulator/LAUFZEIT.md) beschreibt Start, Datenpfade und Grenzen des Servers.
+Die [Laufzeitanleitung](project/docs/LAUFZEIT.md) beschreibt Start, Datenpfade und Grenzen des Servers.
 
 Für die Entwicklung auf Windows x64 mit Node.js 24 vom Repository-Stamm aus:
 
@@ -83,8 +87,8 @@ Das Arbeitsverzeichnis für Paketbefehle ist `project/emulator/project/Emulator`
 
 Beiträge mit einem nachvollziehbaren Fehlerfall oder Test abstimmen.
 
-Die [Bedienungsanleitung](project/docs/BEDIENUNG.md) erklärt Registrierung, Clientprofile und Datenablage. Die [Fähigkeitenreferenz](project/Emulator/CAPABILITIES.md) behandelt WebGL, Rendering und Fallbacks. Für Fehler und Vorschläge gibt es den [Issue-Tracker](https://github.com/PolaroidK/Knuddels/issues); bitte ein synthetisches Beispiel und die betroffene Version nennen.
+Die [Bedienungsanleitung](project/docs/BEDIENUNG.md) erklärt Registrierung, Clientprofile und Datenablage. Die [Fähigkeitenreferenz](project/docs/FAEHIGKEITEN.md) behandelt WebGL, Rendering und Fallbacks. Für Fehler und Vorschläge gibt es den [Issue-Tracker](https://github.com/PolaroidK/Knuddels/issues); bitte ein synthetisches Beispiel und die betroffene Version nennen.
 
 ## Lizenz und Verantwortliche
 
-Verantwortlich: **BerlinAlexK93**. Eine eigene Projektlizenz ist noch nicht festgelegt. Die [Drittanbieterhinweise](THIRD_PARTY_NOTICES.md) erläutern die enthaltenen Komponenten. K-UserAppEmulator ist ein unabhängiges Werkzeug und keine offizielle Knuddels-Anwendung.
+Verantwortlich: **PolaroidK**. Eine eigene Projektlizenz ist noch nicht festgelegt. Die [Drittanbieterhinweise](THIRD_PARTY_NOTICES.md) erläutern die enthaltenen Komponenten. K-UserAppEmulator ist ein unabhängiges Werkzeug und keine offizielle Knuddels-Anwendung.

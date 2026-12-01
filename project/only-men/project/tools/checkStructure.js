@@ -13,7 +13,7 @@ const inside = (file, directory) => file === directory || file.startsWith(direct
 const required = [
   'UEBERBLICK.md',
   'project/docs/screenshots/onlymen-entdecken-beispieldaten.png',
-  'project/docs/PREVIEW.md',
+  'project/docs/VORSCHAU.md',
   'project/tools/capturePreview.js',
   'project/API',
   'project/assets',

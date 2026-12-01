@@ -3,20 +3,27 @@
 </p>
 
 # KCode Studio
-![Windows](https://img.shields.io/badge/Platform-Windows-0078D6?logo=windows&logoColor=white) ![C# / .NET 10](https://img.shields.io/badge/C%23%20%2F%20.NET%2010-512BD4?logo=dotnet&logoColor=white) ![WPF](https://img.shields.io/badge/UI-WPF-512BD4?logo=windows&logoColor=white) [![Windows CI](https://github.com/PolaroidK/Knuddels/actions/workflows/kcode-studio-windows.yml/badge.svg)](https://github.com/PolaroidK/Knuddels/actions/workflows/kcode-studio-windows.yml)
 
-KCode Studio ist ein lokaler Windows-Editor für Knuddels-KCode. Er hilft
+<p align="center">
+  <img src="https://img.shields.io/badge/Platform-Windows-0078D6?logo=windows&logoColor=white" alt="Windows">
+  <img src="https://img.shields.io/badge/C%23%20%2F%20.NET%2010-512BD4?logo=dotnet&logoColor=white" alt="C# / .NET 10">
+  <img src="https://img.shields.io/badge/UI-WPF-512BD4?logo=windows&logoColor=white" alt="WPF">
+  <a href="https://github.com/PolaroidK/Knuddels/actions/workflows/kcode-studio-windows.yml"><img src="https://github.com/PolaroidK/Knuddels/actions/workflows/kcode-studio-windows.yml/badge.svg" alt="Windows CI"></a>
+</p>
+
+KCode Studio ist ein lokaler Windows-Editor für Knuddels-KCode und ein Bereich
+des gemeinsamen Repositorys [Knuddels](../../README.md). Er hilft
 Channel-Betreibern, Moderation und UserApp-Entwicklern, Texte zu formatieren,
 die Vorschau zu prüfen und den erzeugten Code in das gewünschte Knuddels-Feld
 zu kopieren. Eingabe, Live-Vorschau und KCode stehen in getrennten Bereichen.
-
-Dieser Bereich gehört zum gemeinsamen Repository [Knuddels](../../README.md).
 
 ## Vorschau
 
 Editor, Live-Vorschau und erzeugter KCode mit synthetischem Beispieltext.
 
-![KCode Studio mit Beispieltext, Live-Vorschau und erzeugtem KCode](project/docs/screenshots/kcode-studio-vorschau.png)
+<p align="center">
+  <img src="project/docs/screenshots/kcode-studio-vorschau.png" alt="KCode Studio mit Beispieltext, Live-Vorschau und erzeugtem KCode" width="820">
+</p>
 
 ## Funktionen
 
@@ -39,8 +46,7 @@ zur Benutzung sind weder SDK noch PowerShell nötig. Die Installation verlangt
 Administratorrechte.
 
 1. [KCode-Studio-Setup.exe für Version 1.0 herunterladen](https://github.com/PolaroidK/Knuddels/releases/download/kcode-studio/v1.0/KCode-Studio-Setup.exe).
-   Das Repository ist bis zum Abschluss der ersten CI-Läufe öffentlich und wird
-   danach privat gestellt; der Download benötigt dann ein GitHub-Konto mit Zugriff.
+   Das Repository ist privat; der Download benötigt ein GitHub-Konto mit Zugriff.
 2. Setup ausführen und den Installationspfad bestätigen. Vorgabe ist
    `C:\Program Files\KCode Studio`. Eine Desktop-Verknüpfung ist optional.
 3. **KCode Studio** über das Startmenü oder die Desktop-Verknüpfung öffnen.
@@ -66,9 +72,9 @@ Schließen den KCode kopieren und bei Bedarf extern sichern; ein PNG ist ein Bil
 Die Vorschau ist eine lokale Darstellung. Die tatsächliche Verarbeitung im
 gewählten Knuddels-Ziel wird dadurch nicht live geprüft.
 
-Die [Bedienungsanleitung](project/docs/VERWENDUNG.md) erklärt Import,
+Die [Bedienungsanleitung](project/docs/BEDIENUNG.md) erklärt Import,
 Zielwechsel und Formatierung. Die vollständige
-[KCode-Support-Matrix](project/KCODE-SUPPORT-MATRIX.md) trennt bestätigte
+[KCode-Support-Matrix](project/docs/KCODE-UNTERSTUETZUNG.md) trennt bestätigte
 Zielregeln von unbestätigten Komponenten.
 
 ## Entwicklung
@@ -98,9 +104,9 @@ im Repository-Stamm, fertige Auslieferungen ausschließlich in der Releases-Abla
 Ein `dist/`-Ordner entfällt. Der Workflow `kcode-studio-windows.yml` im
 Repository-Stamm prüft Bereichsänderungen und veröffentlicht beim Tag
 `kcode-studio/v<Version>` ausschließlich den geprüften Installer. Einzelheiten
-stehen unter [Build und Architektur](project/docs/BUILD.md) und im
+stehen unter [Entwicklung und Auslieferung](project/docs/ENTWICKLUNG.md) und im
 [Änderungsverlauf](CHANGELOG.md). Den Aufnahmeweg erklärt
-[Vorschau erneuern](project/docs/PREVIEW.md).
+[Vorschau erneuern](project/docs/VORSCHAU.md).
 
 Die Support-Matrix verweist als Lesereferenz auf die offizielle KCode-Seite im
 Submodul `project/api/UserApps.wiki`; zum Bauen und Prüfen ist das Submodul nicht

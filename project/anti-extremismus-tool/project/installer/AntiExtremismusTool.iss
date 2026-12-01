@@ -13,7 +13,7 @@
 AppId={{B143052B-D171-46F8-9CBA-32ED47DD786E}
 AppName=AntiExtremismusTool (AET)
 AppVersion={#AppVersion}
-AppPublisher=BerlinAlexK93
+AppPublisher=PolaroidK
 AppPublisherURL=https://github.com/PolaroidK
 AppSupportURL=https://github.com/PolaroidK/Knuddels/issues
 AppUpdatesURL=https://github.com/PolaroidK/Knuddels/releases
@@ -71,7 +71,7 @@ begin
     if WizardIsTaskSelected('autostart') then begin
       User := GetEnv('USERDOMAIN') + '\' + GetUserNameString();
       Definition := Service.NewTask(0);
-      Definition.RegistrationInfo.Author := 'BerlinAlexK93';
+      Definition.RegistrationInfo.Author := 'PolaroidK';
       Definition.RegistrationInfo.Description := 'AntiExtremismusTool bei der eigenen Windows-Anmeldung im Infobereich starten.';
       Definition.Principal.UserId := User;
       Definition.Principal.LogonType := 3;

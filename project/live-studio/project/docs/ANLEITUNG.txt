@@ -100,7 +100,7 @@ auf die alte Wunschregie.
 
 Fehlerberichte: https://github.com/PolaroidK/Knuddels/issues
 Das Repository ist privat. Keine Passwörter oder persönlichen Dateien melden.
-Verantwortlich: BerlinAlexK93. Projektlizenz: UNLICENSED, noch offen.
+Verantwortlich: PolaroidK. Projektlizenz: UNLICENSED, noch offen.
 
 Studiooberfläche:
 Mikrofoneinstellungen liegen unter Einstellungen > Mikrofon. „Sprechen“ öffnet das

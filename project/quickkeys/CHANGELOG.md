@@ -50,5 +50,5 @@
 
 Die frühere Python-Implementierung ist vollständig ersetzt. Ihre überholten
 Build- und Bedienungsanweisungen werden nicht parallel gepflegt; aktuelle
-Anweisungen stehen in UEBERBLICK.md und project/docs/VERWENDUNG.md. Die bestehende
+Anweisungen stehen in UEBERBLICK.md und project/docs/BEDIENUNG.md. Die bestehende
 Konfigurationskompatibilität bleibt im C#-Code und seinen Regressionstests erhalten.

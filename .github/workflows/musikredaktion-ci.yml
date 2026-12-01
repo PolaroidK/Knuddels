@@ -140,4 +140,4 @@ jobs:
         run: |
           $setup = 'build/musikredaktion/release/MischWerk-Musikredaktion-Setup-1.1.exe'
           $version = [Diagnostics.FileVersionInfo]::GetVersionInfo((Resolve-Path -LiteralPath $setup).Path).ProductVersion.Trim()
-          ./project/tools/Publish-WindowsInstaller.ps1 -Area musikredaktion -Version $version -Title 'MischWerk Musikredaktion' -Installer $setup -Notes 'project/musikredaktion/project/docs/RELEASE.md'
+          ./project/tools/Publish-WindowsInstaller.ps1 -Area musikredaktion -Version $version -Title 'MischWerk Musikredaktion' -Installer $setup -Notes 'project/musikredaktion/project/docs/RELEASE_NOTES.md'

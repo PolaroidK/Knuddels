@@ -1,5 +1,5 @@
 // ==UserScript==
-// @namespace   https://github.com/BerlinAlexK93/Windows-BrowserScripts
+// @namespace   de.solvex.browserscripts
 // @name        Polaroid Extended Photo Administration
 // @match       https://photo.knuddels.de/photos-admin*
 // @match       https://photo.knuddels.de/photos-profile*

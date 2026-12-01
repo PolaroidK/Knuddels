@@ -1,12 +1,16 @@
 #requires -Version 7.0
 # Legt einen geprüften Installer in <Dokumente>\Releases\Windows\MischWerk Musikredaktion ab.
 # Ohne -SourcePath gilt ausschließlich der von Build-Installer.ps1 bestätigte Installerpfad.
+# -OutputDirectory ersetzt die persönliche Ablage, etwa für isolierte Prüfungen.
 [CmdletBinding()]
-param([string]$SourcePath)
+param([string]$SourcePath, [string]$OutputDirectory)
 $ErrorActionPreference = 'Stop'
 
 $repositoryRoot = (Resolve-Path (Join-Path $PSScriptRoot '../..')).Path
-$setupName = 'MischWerk-Musikredaktion-Setup-1.0.exe'
+$projectFile = Join-Path $repositoryRoot 'project/MischWerk.Musikredaktion/MischWerk.Musikredaktion.csproj'
+$version = "$(([xml](Get-Content -LiteralPath $projectFile -Raw)).Project.PropertyGroup.Version)".Trim()
+if ($version -notmatch '^\d+(\.\d+)+$') { throw "Die Produktversion fehlt oder ist ungültig: '$version'" }
+$setupName = "MischWerk-Musikredaktion-Setup-$version.exe"
 $source = $SourcePath
 if (!$source) {
     $validated = Join-Path $repositoryRoot '../../build/musikredaktion/validated-installer-path.txt'
@@ -15,8 +19,11 @@ if (!$source) {
     }
     $source = (Get-Content -LiteralPath $validated -Raw).Trim()
 }
-$documents = [Environment]::GetFolderPath([Environment+SpecialFolder]::MyDocuments)
-$destination = Join-Path $documents 'Releases\Windows\MischWerk Musikredaktion'
+$destination = $OutputDirectory
+if (!$destination) {
+    $documents = [Environment]::GetFolderPath([Environment+SpecialFolder]::MyDocuments)
+    $destination = Join-Path $documents 'Releases\Windows\MischWerk Musikredaktion'
+}
 
 if (-not (Test-Path -LiteralPath $source -PathType Leaf)) {
     throw "Die Setup-Datei fehlt: $source"

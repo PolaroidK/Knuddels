@@ -3,19 +3,26 @@
 </p>
 
 # Knuddels QuickKeys
-![Windows](https://img.shields.io/badge/Platform-Windows-0078D6?logo=windows&logoColor=white) ![C# / .NET 10](https://img.shields.io/badge/C%23%20%2F%20.NET%2010-512BD4?logo=dotnet&logoColor=white) ![WPF](https://img.shields.io/badge/UI-WPF-512BD4?logo=windows&logoColor=white) [![CI](https://github.com/PolaroidK/Knuddels/actions/workflows/quickkeys-windows.yml/badge.svg)](https://github.com/PolaroidK/Knuddels/actions/workflows/quickkeys-windows.yml)
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Platform-Windows-0078D6?logo=windows&logoColor=white" alt="Windows">
+  <img src="https://img.shields.io/badge/C%23%20%2F%20.NET%2010-512BD4?logo=dotnet&logoColor=white" alt="C# / .NET 10">
+  <img src="https://img.shields.io/badge/UI-WPF-512BD4?logo=windows&logoColor=white" alt="WPF">
+  <a href="https://github.com/PolaroidK/Knuddels/actions/workflows/quickkeys-windows.yml"><img src="https://github.com/PolaroidK/Knuddels/actions/workflows/quickkeys-windows.yml/badge.svg" alt="CI"></a>
+</p>
 
 Knuddels QuickKeys fügt wiederkehrende Texte über globale Tastenkombinationen
 in das aktive Windows-Fenster ein. Die C#/WPF-Anwendung richtet sich besonders
 an die Knuddels-Moderation und bringt bearbeitbare Hinweise, eine Merkhilfe und
 ein Teamleiter-Menü mit. Sie ist der Bereich `quickkeys` im gemeinsamen
-Knuddels-Repository; Quellen, Tests und Anleitungen liegen unter `project/`.
-
-Dieser Bereich gehört zum gemeinsamen Repository [Knuddels](../../README.md).
+Repository [Knuddels](../../README.md); Quellen, Tests und Anleitungen liegen
+unter `project/`.
 
 ## Vorschau
 
-![Knuddels QuickKeys mit den integrierten Beispielbausteinen und Tastenkombinationen](project/docs/screenshots/quickkeys-1.0.png)
+<p align="center">
+  <img src="project/docs/screenshots/quickkeys-1.0.png" alt="Knuddels QuickKeys mit den integrierten Beispielbausteinen und Tastenkombinationen" width="820">
+</p>
 
 ## Funktionen
 
@@ -50,7 +57,7 @@ kein SDK erforderlich. Setup und Programm benötigen Administratorrechte.
    **Einstellungen → Allgemein** lässt sich der Autostart aktivieren.
    Bei einer neuen Installation ist er zunächst ausgeschaltet.
 
-Das Repository ist bis zum Abschluss der ersten CI-Läufe öffentlich und wird danach privat gestellt. Für den Download ist danach ein GitHub-Konto mit Zugriff
+Das Repository ist privat; für den Download ist ein GitHub-Konto mit Zugriff
 erforderlich. Zum Aktualisieren das neue Setup ausführen; zur Deinstallation
 den Eintrag **Knuddels QuickKeys** in den installierten Windows-Apps verwenden.
 
@@ -75,7 +82,7 @@ Text, aktives Eingabefeld und Enter-Einstellung vor dem Auslösen.
 Das Schließen des Fensters lässt die App im Tray weiterlaufen. Über das
 Tray-Symbol lassen sich **Fenster öffnen**, **Hotkeys aktiv/pausiert**,
 **Neu starten** und **Beenden** wählen. Weitere Bedienwege und die
-[lokale Datenablage](project/docs/VERWENDUNG.md) sind separat beschrieben.
+[lokale Datenablage](project/docs/BEDIENUNG.md) sind separat beschrieben.
 
 ### Makros mit dem Tastaturhelfer tippen
 
@@ -93,14 +100,16 @@ Chatbefehle werden nicht übernommen. Sie ergänzt insbesondere die
 Knuddels-Eingabefeld **Alt+Einfg** oder die eigene Belegung drücken. Die
 Zwischenablage ist die einzige Übergabe; beide Programme bleiben unabhängig.
 
-![Tastaturhelfer mit eigener Hotkey-Belegung und ohne automatisches Absenden](project/docs/screenshots/quickkeys-tastaturhelfer.png)
+<p align="center">
+  <img src="project/docs/screenshots/quickkeys-tastaturhelfer.png" alt="Tastaturhelfer mit eigener Hotkey-Belegung und ohne automatisches Absenden" width="820">
+</p>
 
 Ob dieser Eingabeweg eine konkrete Knuddels-Fehlermeldung vermeidet, ist nicht
 nachgewiesen; Längenbeschränkungen der Zielanwendung gelten weiterhin.
 
 ## Konfiguration und Daten
 
-Textbausteine und Einstellungen liegen lokal unter `%LOCALAPPDATA%\KnuddelsHotkeys\snippets.json`. Die [Bedienungsanleitung](project/docs/VERWENDUNG.md) beschreibt Einstellungen und Sicherung.
+Textbausteine und Einstellungen liegen lokal unter `%LOCALAPPDATA%\KnuddelsHotkeys\snippets.json`. Die [Bedienungsanleitung](project/docs/BEDIENUNG.md) beschreibt Einstellungen und Sicherung.
 
 ## Entwicklung
 
@@ -132,10 +141,10 @@ Release-Asset. `Start.cmd` in der Bereichswurzel ist der kurze Einstieg für den
 Quellstart und benötigt das SDK. Der Workflow `quickkeys-windows.yml` prüft
 jede Änderung des Bereichs und veröffentlicht bei einem Tag `quickkeys/v<Version>`
 das geprüfte Setup.
-[Architektur](project/docs/ARCHITECTURE.md),
-[Build und Auslieferung](project/docs/BUILD.md) sowie der
+[Architektur](project/docs/ARCHITEKTUR.md),
+[Entwicklung und Auslieferung](project/docs/ENTWICKLUNG.md) sowie der
 [Änderungsverlauf](CHANGELOG.md) enthalten die Einzelheiten.
-Die [Vorschau-Anleitung](project/docs/PREVIEW.md) beschreibt die sichere Neuerzeugung des Bilds.
+Die [Vorschau-Anleitung](project/docs/VORSCHAU.md) beschreibt die sichere Neuerzeugung des Bilds.
 Logoquelle und Symbolgrößen stehen unter [Logo und Branding](project/docs/BRANDING.md).
 
 ## Hilfe und Mitwirken

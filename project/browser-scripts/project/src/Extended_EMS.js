@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name        Polaroid Extended EMS
-// @namespace   https://github.com/BerlinAlexK93/Windows-BrowserScripts
+// @namespace   de.solvex.browserscripts
 // @grant       GM_xmlhttpRequest
 // @connect     *.knuddels.de
 // @match        https://*.knuddels.de/ac/ac_search.pl*

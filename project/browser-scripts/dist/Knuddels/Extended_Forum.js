@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name         Polaroid Extended Forum
-// @namespace    https://github.com/BerlinAlexK93/Windows-BrowserScripts
+// @namespace    de.solvex.browserscripts
 // @version      1.0
 // @description  Übersichtliches Knuddels-Forum mit geordneten Themen, lesbaren Beiträgen und eigener lokaler Merkliste.
 // @author       Polaroid

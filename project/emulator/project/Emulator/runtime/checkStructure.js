@@ -53,8 +53,8 @@ assert(!fs.existsSync(path.join(areaRoot, 'dist')), 'Der Emulator besitzt keine 
 
 // Bereichseigene Pflichtdateien.
 for (const required of ['UEBERBLICK.md', 'THIRD_PARTY_NOTICES.md', 'project/Emulator/server.js', 'project/Emulator/package.json',
-    'project/Emulator/package-lock.json', 'project/Emulator/emulator.apps.json', 'project/Emulator/LAUFZEIT.md',
-    'project/Emulator/COMPATIBILITY.md', 'project/Emulator/CAPABILITIES.md', 'project/docs/ENTWICKLUNG.md', 'project/docs/BEDIENUNG.md',
+    'project/Emulator/package-lock.json', 'project/Emulator/emulator.apps.json', 'project/docs/LAUFZEIT.md',
+    'project/docs/KOMPATIBILITAET.md', 'project/docs/FAEHIGKEITEN.md', 'project/docs/ENTWICKLUNG.md', 'project/docs/BEDIENUNG.md',
     'project/docs/VORSCHAU.md', 'project/tools/audit-dependencies.mjs', 'project/tools/Publish-GitHubRelease.ps1']) {
     assert(tracked.has(required), 'Pflichtdatei fehlt oder ist nicht versioniert: ' + required);
 }

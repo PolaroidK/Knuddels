@@ -28,7 +28,7 @@ for (const file of inventory) {
 }
 for (const required of ['UEBERBLICK.md', 'project/package.json', 'project/package-lock.json', 'project/build.mjs', 'project/src/changelog.html',
   'project/src/Warntexts_default.json', 'project/src/settings.example.json', 'project/assets/browser-scripts-header.png', 'project/assets/forum-icon.png',
-  'project/docs/BUILD.md', 'project/docs/installation-und-nutzung.md', 'project/docs/RELEASE_NOTES.md']) {
+  'project/docs/ENTWICKLUNG.md', 'project/docs/BEDIENUNG.md', 'project/docs/VORSCHAU.md', 'project/docs/RELEASE_NOTES.md']) {
   assert(inventory.includes(required), 'Pflichtdatei des Bereichs fehlt: ' + required);
 }
 
@@ -48,7 +48,7 @@ for (const match of readFileSync(join(root, 'UEBERBLICK.md'), 'utf8').matchAll(/
 const documents = inventory.filter(file => /\.md$/.test(file)).map(file => readFileSync(join(root, file), 'utf8')).join('\n');
 for (const file of inventory) {
   if (/\.(?:png|jpe?g|gif|webp|bmp)$/i.test(file) && !file.startsWith('project/assets/'))
-    assert(file.startsWith('project/docs/screenshots/') && new RegExp('!\\[[^\\]]*\\]\\([^)]*' + file.split('/').at(-1).replaceAll('.', '\\.') + '\\)').test(documents), 'Bild ohne aktuelle Verwendung in der Dokumentation: ' + file);
+    assert(file.startsWith('project/docs/screenshots/') && new RegExp('(?:!\\[[^\\]]*\\]\\([^)]*|<img\\b[^>]*\\bsrc="[^"]*)' + file.split('/').at(-1).replaceAll('.', '\\.') + '[)"]').test(documents), 'Bild ohne aktuelle Verwendung in der Dokumentation: ' + file);
   assert(!/(?:^|\/)(?:results?|failure|final-review|test-?report)[^/]*\.(?:json|html|txt|xml)$|\.(?:log|trx|tap)$/i.test(file), 'Prüfbericht oder Testprotokoll im Projektbestand: ' + file);
 }
 // Temporäre Ausgaben liegen ausschließlich unter build/browser-scripts/ im Repository-Stamm;
@@ -64,6 +64,7 @@ assert.deepEqual(distributionTree(join(root, 'dist')), {
 });
 for (const entry of distributionEntries) assert(inventory.includes('dist/' + entry.path), 'Installierbares Script ist nicht versioniert: dist/' + entry.path);
 const config = JSON.parse(readFileSync(join(root, 'project/package.json'), 'utf8'));
+assert.equal(config.userscriptNamespace, 'de.solvex.browserscripts');
 for (const { name, version: declaredVersion } of distributionEntries) {
   const source = readFileSync(join(root, 'project/src', name), 'utf8');
   const version = source.match(/^\/\/ @version\s+(\S+)/m)?.[1];
@@ -72,8 +73,8 @@ for (const { name, version: declaredVersion } of distributionEntries) {
   assert.equal(source.match(/^\/\/ @namespace\s+(\S+)/m)?.[1], config.userscriptNamespace);
   assert.match(source, /^\/\/ @updateURL\s+none$/m);
   assert.match(source, /^\/\/ @downloadURL\s+none$/m);
-  // Der Namespace ist eine stabile Scriptidentität; alle übrigen Repository-Verweise zeigen auf PolaroidK/Knuddels.
-  assert(!source.replaceAll(config.userscriptNamespace, '').includes('Windows-BrowserScripts'), name + ': Verweis auf das frühere Repository.');
+  // Der Namespace ist eine stabile Scriptidentität; alle Repository-Verweise zeigen auf PolaroidK/Knuddels.
+  assert(!/Windows-BrowserScripts|BerlinAlexK93/i.test(source), name + ': Verweis auf das frühere Repository oder Konto.');
 }
 const settings = JSON.parse(readFileSync(join(root, 'project/src/settings.example.json'), 'utf8'));
 assert(!settings.deeplAPIKey, 'Persönlicher API-Schlüssel im Einstellungsbeispiel.');

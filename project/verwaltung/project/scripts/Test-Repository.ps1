@@ -13,7 +13,7 @@ try {
     if ($rules.repository_rules.scope -ne '.' -or !$rules.repository_rules.includes_descendants) { throw 'Der Regelgeltungsbereich fehlt.' }
     if (-not (Get-Content ../../AGENTS.md -Raw).Contains($rules.common_standard.prompt.agent_instructions.entry_file.content.Replace('agent-rules.json', $rules.repository_rules.rules_file))) { throw 'Der Agenteneinstieg weicht ab.' }
     if (@(Get-ChildItem project -Recurse -File -Filter '*README*').Count -ne 0 -or @(Get-ChildItem project -Recurse -File -Filter 'AGENTS*.md').Count -ne 0) { throw 'Zusätzliche README- oder Agenteneinstiege gefunden.' }
-    foreach ($name in @('UEBERBLICK.md', 'project/docs/ENTWICKLUNG.md', 'project/docs/INTEGRATION.md', 'project/MischWerk.Verwaltung/Assets/verwaltung.ico', 'project/MischWerk.Verwaltung/Assets/verwaltung.png')) {
+    foreach ($name in @('UEBERBLICK.md', 'CHANGELOG.md', 'THIRD_PARTY_NOTICES.md', 'project/docs/ARCHITEKTUR.md', 'project/docs/ENTWICKLUNG.md', 'project/docs/INTEGRATION.md', 'project/docs/RELEASE_NOTES.md', 'project/docs/VORSCHAU.md', 'project/MischWerk.Verwaltung/Assets/verwaltung.ico', 'project/MischWerk.Verwaltung/Assets/verwaltung.png')) {
         if (!(Test-Path -LiteralPath $name -PathType Leaf)) { throw "Erforderliche Datei fehlt: $name" }
     }
     & dotnet restore project/MischWerk.Verwaltung.slnx --locked-mode

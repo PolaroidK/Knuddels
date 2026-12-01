@@ -40,7 +40,7 @@ Eigene Steine liegen in einer horizontal scrollbar bedienbaren Hand. Fremde Abla
 
 Alle Spielobjekte sind PNGs; weder Canvas noch SVG werden verwendet. Vorbereitete Querbilder vermeiden gedrehte Bildrahmen mit falschem Maßstab. Menschen- und Computersteine bewegen sich erst nach Serverbestätigung. Das gemeinsame Journal reiht Folgezustände ein, statt eine laufende Animation abzubrechen. Ein Pass wird kurz in derselben Statuszeile gezeigt. Nach dem Ende verschwinden Zughinweise und Auswahlmarkierungen; genau eine zentrale Brett-Ergebnisszene bietet die Lobby-Rückkehr an.
 
-`HogSound.cue('piece-place')` vertont Anlegen und verdecktes Ziehen erst nach der Landung. `HogGameSounds` übernimmt Start, eigenen Zugbeginn, Fehler sowie persönlichen Sieg oder Verlust. Sofortige Stummschaltung, verworfene vorgemerkte Töne, Wiederaufnahme und doppelte Zustände verwenden die gemeinsamen Verträge. Mangels Zeitlimit gibt es keine künstliche Zeitwarnung. Die [Assetdokumentation](domino-assets.md) und [Soundbibliothek](../audio-assets.md) nennen Quellen und Zuordnung.
+`HogSound.cue('piece-place')` vertont Anlegen und verdecktes Ziehen erst nach der Landung. `HogGameSounds` übernimmt Start, eigenen Zugbeginn, Fehler sowie persönlichen Sieg oder Verlust. Sofortige Stummschaltung, verworfene vorgemerkte Töne, Wiederaufnahme und doppelte Zustände verwenden die gemeinsamen Verträge. Mangels Zeitlimit gibt es keine künstliche Zeitwarnung. Die [Assetdokumentation](domino-assets.md) und [Soundbibliothek](../AUDIO-ASSETS.md) nennen Quellen und Zuordnung.
 
 ## Abnahme
 

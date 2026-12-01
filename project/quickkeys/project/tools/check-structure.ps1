@@ -6,7 +6,7 @@ $ErrorActionPreference='Stop'
 Set-StrictMode -Version Latest
 Import-Module "$PSScriptRoot/ReleaseFiles.psm1" -Force
 $root=(Get-QuickKeysPaths).AreaRoot
-foreach($name in @('UEBERBLICK.md','CHANGELOG.md','Start.cmd','project/KnuddelsHotkeys.csproj','project/Directory.Build.props','project/installer/KnuddelsHotkeys.iss','project/src/knuddels_hotkeys/Core/AppConfiguration.cs','project/docs/PREVIEW.md','project/docs/RELEASE_NOTES.md','project/docs/screenshots/quickkeys-1.0.png')) {
+foreach($name in @('UEBERBLICK.md','CHANGELOG.md','Start.cmd','project/KnuddelsHotkeys.csproj','project/Directory.Build.props','project/installer/KnuddelsHotkeys.iss','project/src/knuddels_hotkeys/Core/AppConfiguration.cs','project/docs/ENTWICKLUNG.md','project/docs/BEDIENUNG.md','project/docs/ARCHITEKTUR.md','project/docs/VORSCHAU.md','project/docs/RELEASE_NOTES.md','project/docs/screenshots/quickkeys-1.0.png')) {
     if(-not (Test-Path -LiteralPath (Join-Path $root $name) -PathType Leaf)) { throw "Erforderliche Datei fehlt: $name" }
 }
 foreach($name in @('agents-rules.json','docs','build','dist','project/docs/HISTORIE.md','project/tools/ci')) {

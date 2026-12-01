@@ -41,7 +41,7 @@ function main() {
     return remoteObject?.type === 'commit' ? remoteObject.sha : null;
   };
   const plan=planRelease(previous,{commit,assets,remoteTagCommit:readRemoteTagCommit()});
-  const notes=path.join(root,'project/docs/RELEASE.md');
+  const notes=path.join(root,'project/docs/RELEASE_NOTES.md');
   if (plan === 'create') {
     const options = ['--verify-tag', '--repo', repository,
       '--title', 'Radio MischWerk ' + version, '--notes-file', notes];

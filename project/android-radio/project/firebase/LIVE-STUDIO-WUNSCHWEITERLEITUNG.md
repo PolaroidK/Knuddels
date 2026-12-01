@@ -1,6 +1,6 @@
 # Weiterleitung der Knuddels-Wunschupdates ans Live Studio
 
-Historische Beschreibung des früheren projektübergreifenden Wegs. Die aktuelle Implementierung verarbeitet die Outbox bereits innerhalb von radio-mischwerk. Für die lokal vorbereitete Studioautorität ist ausschließlich [STUDIO_BROADCAST_CONTRACT.md](../docs/STUDIO_BROADCAST_CONTRACT.md) maßgeblich; keine zweite Firebase-Queue oder Empfängerfunction einrichten.
+Historische Beschreibung des früheren projektübergreifenden Wegs. Die aktuelle Implementierung verarbeitet die Outbox bereits innerhalb von radio-mischwerk. Für die lokal vorbereitete Studioautorität ist ausschließlich [STUDIO-SENDUNGSVERTRAG.md](../docs/STUDIO-SENDUNGSVERTRAG.md) maßgeblich; keine zweite Firebase-Queue oder Empfängerfunction einrichten.
 
 ## Zweck und Richtung
 

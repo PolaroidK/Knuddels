@@ -22,7 +22,7 @@ Headerbar, Popup und weitere App-Ansichten werden im Emulator dargestellt. Die P
 
 **Fähigkeiten prüfen** öffnet eine eigene Diagnoseansicht. WebGL 1/2 werden durch tatsächliche Zeichen-/Texturprüfungen bewertet. Software-Rendering wird bewusst über das Menü gewählt und erfordert einen Neustart.
 
-**Kompatibilität & Tests** bietet synthetische Szenarien für Nutzerrechte, Guthaben, Käufe, Quests, Persistenz und weitere API-Bereiche. Die [Kompatibilitätsreferenz](../Emulator/COMPATIBILITY.md) grenzt Simulation und echte Plattform ab.
+**Kompatibilität & Tests** bietet synthetische Szenarien für Nutzerrechte, Guthaben, Käufe, Quests, Persistenz und weitere API-Bereiche. Die [Kompatibilitätsreferenz](KOMPATIBILITAET.md) grenzt Simulation und echte Plattform ab.
 
 ## Daten und Deinstallation
 

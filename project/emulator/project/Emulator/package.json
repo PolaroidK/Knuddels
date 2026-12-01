@@ -4,7 +4,7 @@
   "displayVersion": "1.0",
   "description": "Lokaler Emulator für Knuddels UserApps - simuliert einen Chat-Channel zum Testen",
   "main": "app/main.js",
-  "author": "BerlinAlexK93",
+  "author": "PolaroidK",
   "scripts": {
     "start": "node runtime/startEmulator.js",
     "app": "electron app/main.js",
@@ -34,7 +34,7 @@
     "minimatch@>=7 <11.0.1": "11.0.1"
   },
   "build": {
-    "appId": "de.knuddels.userapp-emulator",
+    "appId": "de.solvex.userappemulator",
     "productName": "K-UserAppEmulator",
     "buildVersion": "1.0",
     "artifactName": "${productName}-Setup-${buildVersion}.${ext}",
@@ -75,6 +75,7 @@
       "signAndEditExecutable": false
     },
     "nsis": {
+      "guid": "cbd4eef0-b369-5c3b-ae37-6ac22f50c2ad",
       "differentialPackage": false,
       "include": "assets/installer.nsh",
       "oneClick": false,

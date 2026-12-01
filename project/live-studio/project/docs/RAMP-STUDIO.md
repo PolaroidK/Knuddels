@@ -1,6 +1,6 @@
 # Ramp im Live Studio
 
-Wie das Live Studio Ramp-Marken liest und anzeigt. Datenformat, Aufnahmebindung, Revisionen und Vorrang regelt der gemeinsame [Ramp-Datenvertrag](../../../docs/RAMP-DATENVERTRAG.md); dieses Dokument ergänzt ihn nur um das Verhalten des Studios. Bedienung und Prüfweg stehen in [BUILD.md](BUILD.md).
+Wie das Live Studio Ramp-Marken liest und anzeigt. Datenformat, Aufnahmebindung, Revisionen und Vorrang regelt der gemeinsame [Ramp-Datenvertrag](../../../docs/RAMP-DATENVERTRAG.md); dieses Dokument ergänzt ihn nur um das Verhalten des Studios. Bedienung und Prüfweg stehen in [ENTWICKLUNG.md](ENTWICKLUNG.md#ramp-je-deck).
 
 ## Leser und Deckanzeige
 

@@ -6,6 +6,10 @@ Die aktuelle Arbeitsliste ist **game-prompts.json**. Sie enthält alle Prompttex
 - **73–80:** Spiele ohne Prompt: Oware, Kamisado, Surakarta, Alquerque, GIPF, Knuddelbuchstaben, Mikado und Kacheln. Mikado bleibt zurückgestellt; bei Kacheln sind Regeln und Spielablauf offen.
 - **Fünf integrierte Spiele:** als Historie ohne neue Arbeitsnummer erhalten. Laut bisherigem Index sind Neubauaufträge erledigt; vollständige Geräte-/Live-Abnahme wird damit nicht behauptet.
 
+## Aktuelle Dateinamen
+
+Die Prompttexte sind unverändert übernommen und nennen frühere Dateinamen. Es gelten: `game-catalog.md` heißt jetzt [SPIELKATALOG.md](../SPIELKATALOG.md), `audio-assets.md` heißt [AUDIO-ASSETS.md](../AUDIO-ASSETS.md) und `card-deck.md` heißt [FRANZOESISCHES-BLATT.md](../FRANZOESISCHES-BLATT.md).
+
 ## Einzeln abarbeiten
 
 Der JSON-Datei jeweils diesen Auftrag mitgeben:
@@ -22,6 +26,6 @@ Die Nummern künftig beibehalten und abgeschlossene Einträge nicht löschen. Di
 
 Grundlage ist der bisherige Index mit seinem dokumentierten Katalogabgleich vom 03.11.2026. Der tatsächliche Implementierungsstand im Repository wurde bei dieser Formatumstellung nicht erneut geprüft.
 
-Alle 75 bisherigen Markdown-/CSV-Dateien liegen unverändert unter `archiv/2026-11-13-md-originale/`. Die vollständigen Spielprompts sind zusätzlich direkt in der JSON enthalten. Das Archiv ist eine historische Sicherung. Seine alte Löschregel und Anweisung zur Übergabe einzelner Markdown-Dateien gelten für die neue Arbeitsliste nicht mehr.
+Die vollständigen Spielprompts sind direkt in der JSON enthalten. Das dort genannte Archiv `archiv/2026-11-13-md-originale/` der 75 bisherigen Markdown-/CSV-Dateien ist nicht Teil dieses Repositories. Die alte Löschregel und Anweisung zur Übergabe einzelner Markdown-Dateien gelten für die neue Arbeitsliste nicht mehr.
 
 Die Spielregeln, sechs individuellen Regieblöcke, Design-, Sound- und Abnahmeanforderungen der 72 Prompts wurden vollständig übernommen. Das echte Repository und seine aktuelle AGENTS.md bleiben für die Umsetzung erforderlich.

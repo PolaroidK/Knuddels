@@ -72,4 +72,4 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           $package=Get-Content project/live-studio/project/package.json -Raw | ConvertFrom-Json
-          ./project/tools/Publish-WindowsInstaller.ps1 -Area live-studio -Version $package.shortVersion -Title 'MischWerk Live Studio' -Installer 'build/live-studio/ci-release/MischWerk-Live-Studio-Setup.exe' -Notes 'project/live-studio/project/docs/RELEASE.md'
+          ./project/tools/Publish-WindowsInstaller.ps1 -Area live-studio -Version $package.shortVersion -Title 'MischWerk Live Studio' -Installer 'build/live-studio/ci-release/MischWerk-Live-Studio-Setup.exe' -Notes 'project/live-studio/project/docs/RELEASE_NOTES.md'

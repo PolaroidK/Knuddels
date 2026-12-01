@@ -29,23 +29,12 @@ dotnet run --project project/MischWerk.Musikredaktion.Tests/MischWerk.Musikredak
 ```
 
 Die Tests erzeugen eigene Audiodaten, simulieren die Serverantworten und
-verwenden ein eigenes Profil unter `build/musikredaktion-regression`.
+verwenden ein eigenes Profil unter `build/musikredaktion/musikredaktion-regression` im Repository-Stamm.
 Sie benötigen keine Firebase-Zugangsdaten und ändern keine persönlichen
 Musikdateien. Der tatsächliche Abgleich mit dem freigegebenen Live-Bestand
 muss mit einem angemeldeten Konto separat geprüft werden.
 
-Die interaktive Funktionsvorschau mit simulierten Musikprofilen für Haupt- und Zweitkonto
-startet so:
-
-```powershell
-dotnet run --project project/MischWerk.Musikredaktion.Tests/MischWerk.Musikredaktion.Tests.csproj --configuration Release -- --vorschau
-```
-
-Ihre Steuerung öffnet die beiden Konten und einen Ordner mit erzeugten
-MP3-Testdateien. Die Vorschau verwendet einen eigenen In-Memory-Transport,
-ein separates Datenprofil und eine simulierte Autostart-Registrierung. Auch
-Kontoanlage, Passwort-E-Mails und Dateispeicher sind simuliert. Das Schließen
-der Vorschau-Steuerung beendet alle Vorschaufenster.
+Die interaktive Funktionsvorschau mit simulierten Musikprofilen beschreibt [Vorschau](VORSCHAU.md).
 
 Der gesonderte Live-Metadatentest verwendet ausschließlich öffentliche
 Beispielangaben, keine persönlichen Musikdateien:
@@ -55,14 +44,12 @@ dotnet run --project project/MischWerk.Musikredaktion.Tests/MischWerk.Musikredak
 ```
 
 Gezielte simulierte Prüfungen für Namen, Genre und Jahr laufen mit
-`--metadaten`. Der zusätzliche Online-Test `--katalog-online` prüft die öffentlich
-benannten Duett- und Diamant-Beispiele gegen MusicBrainz, Apple Music/iTunes und
-Deezer. Auch dieser Test liest und verändert keine persönlichen Musikdateien.
+`--metadaten`.
 
 Die Testton-Prüfungen für Gain und unveränderte MP3-Nutzdaten verwenden eine
 isolierte Kopie des versionierten synthetischen Testtons unter
 `project/MischWerk.Musikredaktion.Tests/Fixtures/testton.mp3`. Eine fehlende
 Fixture lässt den Lauf fehlschlagen. Persönliche lokale Prüfdateien werden
-nicht benötigt. Den gemeinsamen Build- und Prüfweg sowie die Aufnahme der
-README-Bilder beschreibt [Aufbau und Entwicklung](ENTWICKLUNG.md).
-Umfang und Grenzen stehen unter [Prüfungen](ENTWICKLUNG.md#prüfungen).
+nicht benötigt. Den gemeinsamen Build- und Prüfweg beschreibt
+[Entwicklung](ENTWICKLUNG.md), die Aufnahme der Bilder [Vorschau](VORSCHAU.md).
+Umfang und Grenzen stehen unter [Prüfen](ENTWICKLUNG.md#prüfen).

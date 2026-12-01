@@ -2,8 +2,8 @@
 
 Die Homepage läuft unter `https://radio-mischwerk.de/` als reine Firebase-Hosting-
 Bereitstellung aus `public/`. Weihnachtsoptik, Rechteaufteilung und Gestaltung
-sind im [Firebase-Vertrag](../../docs/FIREBASE_SHARED_PROJECT.md) und in
-[HOMEPAGE_LAYOUT.md](../../docs/HOMEPAGE_LAYOUT.md) beschrieben; die Kompatibilität
+sind im [Firebase-Vertrag](../../docs/GEMEINSAMES-FIREBASE.md) und in
+[HOMEPAGE-LAYOUT.md](../../docs/HOMEPAGE-LAYOUT.md) beschrieben; die Kompatibilität
 der Verwaltung steht in
 [INTEGRATION.md](../../../../verwaltung/project/docs/INTEGRATION.md). Welche
 Version tatsächlich live ist, belegt ausschließlich die Live-Prüfung nach einer
@@ -107,19 +107,19 @@ Hosting leitet `/api/publishKnuddelsState` an die Codebase `knuddels-relay` und
 Function `publishKnuddelsState` in `europe-west3` weiter. Die vorhandenen Lese-
 Rewrites `/api/station-state` und `/api/public-schedule?week=YYYY-MM-DD` bleiben
 erhalten. Der führende aktuelle Vertrag steht in
-[FIREBASE_ANDROID_SETUP.md](../../FIREBASE_ANDROID_SETUP.md), seine synthetischen
+[FIREBASE-ANDROID-EINRICHTUNG.md](../../docs/FIREBASE-ANDROID-EINRICHTUNG.md), seine synthetischen
 Gegenstellenprüfungen unter `functions-publish/test/`.
 
 Der Knuddels-Status-POST verwendet unverändert den HMAC-signierten Body
-`{payload, ts, nonce, sig}`. Seine Antwort kann offene Wünsche zurückgeben; der
-nächste Status-POST quittiert sie. Es gibt keine WebHook-Voraussetzung und keinen
+`{payload, ts, nonce, sig}`; Inhalt und Antwort folgen dem
+[Studiovertrag V2](../../docs/STUDIO-SENDUNGSVERTRAG.md). Es gibt keine WebHook-Voraussetzung und keinen
 zusätzlichen erfundenen Relay-Schlüssel. Direkte Firestore-Clientschreibrechte
 bleiben gesperrt. Geteilte Callables werden nicht durch eine Layoutpflege verändert.
 
 Kontopflege, Sendeplan, Team, gemeinsame Texte und Bewertungen sind in
-[Inhaltsvertrag](../../docs/HOMEPAGE_CONTENT.md),
-[Teamvertrag](../../docs/HOMEPAGE_TEAM.md) und
-[Chartsvertrag](../../docs/HOMEPAGE_CHARTS.md) beschrieben. Echter Login und
+[Inhaltsvertrag](../../docs/HOMEPAGE-INHALTE.md),
+[Teamvertrag](../../docs/HOMEPAGE-TEAM.md) und
+[Chartsvertrag](../../docs/HOMEPAGE-CHARTS.md) beschrieben. Echter Login und
 Schreibzugriffe werden von isolierten synthetischen Prüfungen unterschieden.
 
 ## Rücknahme und Nachweise
@@ -137,4 +137,4 @@ Eine Rücknahme ist ein eigenes Deployment und benötigt den passenden Auftrag:
 entweder die vorherige Version in Firebase Hosting wiederherstellen oder den
 gesicherten beziehungsweise einen älteren geprüften Commit erneut bereitstellen.
 Backend-/Datenänderungen lassen sich nicht durch einen Hosting-Rollback zurücknehmen.
-Aktuelle lokale Gesamtprüfungen: [Build und Release](../../docs/BUILD_RELEASE.md).
+Lokale Gesamtprüfungen: [Entwicklung und Release](../../docs/ENTWICKLUNG.md).

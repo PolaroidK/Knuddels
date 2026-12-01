@@ -71,4 +71,4 @@ Das lokale [Manifest](../musikredaktion/project/MischWerk.Musikredaktion/Service
 
 ## Rechte
 
-Empfang und Lesen haben alle aktiven Arbeitskonten. Gemeinsame Ramp-Änderungen verlangt das zentral vergebene Recht `musicMetadataEdit`; Grundlage ist der Rechtevertrag in [MUSIC_PERMISSIONS.md](../android-radio/project/docs/MUSIC_PERMISSIONS.md). Ohne passende Freigabe funktioniert die lokale Änderung normal und bleibt erhalten; die Oberfläche zeigt dafür keine Schalter oder Hinweise. Die technische Unterscheidung `shared`/`local` ist kein Bedienweg.
+Empfang und Lesen haben alle aktiven Arbeitskonten. Gemeinsame Ramp-Änderungen verlangt das zentral vergebene Recht `musicMetadataEdit`; Grundlage ist der Rechtevertrag in [MUSIKFREIGABEN.md](../android-radio/project/docs/MUSIKFREIGABEN.md). Ohne passende Freigabe funktioniert die lokale Änderung normal und bleibt erhalten; die Oberfläche zeigt dafür keine Schalter oder Hinweise. Die technische Unterscheidung `shared`/`local` ist kein Bedienweg.

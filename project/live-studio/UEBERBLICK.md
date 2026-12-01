@@ -1,4 +1,6 @@
-<p align="center"><img src="project/assets/readme-header.png" alt="MischWerk Live Studio – Musik, Moderation und Liveübertragung" width="100%" /></p>
+<p align="center"><img src="project/assets/readme-header.png" alt="MischWerk Live Studio – Musik, Moderation und Liveübertragung" width="820" /></p>
+
+# MischWerk Live Studio
 
 <p align="center">
   <img src="https://img.shields.io/badge/Windows-x64-4b6675" alt="Windows x64" />
@@ -6,21 +8,17 @@
   <img src="https://img.shields.io/badge/Electron-%2B%20.NET-665b75" alt="Electron und .NET" />
 </p>
 
-# MischWerk Live Studio
+Dein Radio-Studio für Windows: zwei Decks, Musikbibliothek, Warteschlange, Mikrofon und Hörerwünsche in einer gemeinsamen Oberfläche. Bereite deine Sendung vor, übernimm vom AutoDJ und sende mit persönlichen SPCast- oder Icecast-Zugängen. [Zurück zur gemeinsamen README](../../README.md)
 
-Dein Radio-Studio für Windows: zwei Decks, Musikbibliothek, Warteschlange, Mikrofon und Hörerwünsche in einer gemeinsamen Oberfläche. Bereite deine Sendung vor, übernimm vom AutoDJ und sende mit persönlichen SPCast- oder Icecast-Zugängen.
+**[Installer herunterladen](https://github.com/PolaroidK/Knuddels/releases/download/live-studio/v1.1/MischWerk-Live-Studio-Setup.exe)** · [Erste Schritte](#erste-schritte) · [Kurzanleitung](project/docs/ANLEITUNG.txt) · [Version 1.1](project/docs/RELEASE_NOTES.md)
 
-**[Installer herunterladen](https://github.com/PolaroidK/Knuddels/releases/download/live-studio/v1.1/MischWerk-Live-Studio-Setup.exe)** · [Schnellstart](#schnellstart) · [Kurzanleitung](project/docs/ANLEITUNG.txt) · [Version 1.1](project/docs/RELEASE.md)
+## Vorschau
 
-Das Repository ist privat. Für den Download benötigst du eine GitHub-Zugriffsberechtigung.
-
-## Ein Blick ins Studio
-
-![MischWerk Live Studio mit zentriertem Radio-Logo, zwei Decks, Musikbibliothek, Warteschlange und Wunschbox](project/docs/screenshots/live-studio-beispielbibliothek.png)
+<p align="center"><img src="project/docs/screenshots/live-studio-beispielbibliothek.png" alt="MischWerk Live Studio mit zentriertem Radio-Logo, zwei Decks, Musikbibliothek, Warteschlange und Wunschbox" width="820"></p>
 
 Echte Studiooberfläche mit synthetischen Beispieldaten aus der isolierten Funktionsvorschau. Die Anordnung passt sich an Fenstergröße und Zoom an; acht Farbwelten sowie Hell- und Dunkelmodus stehen zur Auswahl.
 
-## Was das Studio bietet
+## Funktionen
 
 | Bereich | Bedienung und Verhalten |
 | --- | --- |
@@ -39,9 +37,11 @@ Die lokale Deck- und Jingle-Abhöre verändert den Sendepegel nicht. Der Sendemi
 
 Wünsche behalten ihre bestätigte Ankunftsreihenfolge. Titel, Herkunft mit Wunschsteller und Bedienung stehen in getrennten Zeilen. Das Studio erkennt vertauschte Titel-/Interpretenreihenfolgen und übliche Schreibvarianten; bei Tippfehlern bietet es ähnliche Aufnahmen zur Prüfung an. Bereits eingeplante Aufnahmen zeigen Platz oder Deck, mehrere mögliche Fassungen eine Auswahl. Gemeinsame Änderungen werden erst nach Firebase-Bestätigung angezeigt.
 
-## Installation
+## Voraussetzungen und Installation
 
 Du benötigst **Windows x64 ab Build 19041**, ein bereitgestelltes Firebase-Konto und Internet für Anmeldung und Übertragung. Für Moderation und Abhöre sind passende Windows-Audiogeräte erforderlich. Electron, die .NET-Audiolaufzeit und FFmpeg werden mitgeliefert.
+
+Das Repository ist privat. Für den Download benötigst du eine GitHub-Zugriffsberechtigung.
 
 1. [MischWerk-Live-Studio-Setup.exe herunterladen](https://github.com/PolaroidK/Knuddels/releases/download/live-studio/v1.1/MischWerk-Live-Studio-Setup.exe).
 2. Installer starten und die Administratorabfrage bestätigen. Der feste Installationspfad lautet **`C:\Program Files\MischWerk`**.
@@ -49,7 +49,7 @@ Du benötigst **Windows x64 ab Build 19041**, ein bereitgestelltes Firebase-Kont
 
 Updates erfolgen mit dem neuen Installer. Persönliche Profile, Zugänge und Einstellungen bleiben erhalten. Auch die Deinstallation über die Windows-Einstellungen behält den Profilspeicher. Der Installer ist entsprechend der Projektentscheidung **nicht digital signiert**; ausgeliefert wird ausschließlich die Setup-EXE.
 
-## Schnellstart
+## Erste Schritte
 
 1. Mit dem bereitgestellten **Firebase-Konto anmelden** und die Einrichtung öffnen.
 2. Persönlichen Sendezugang prüfen. Host, Port, TLS, Moderator-ID und Mountpoint verwaltet die Kontoinhaberschaft zentral; jeder DJ verwendet seinen eigenen Benutzernamen und sein Sendepasswort.
@@ -59,9 +59,9 @@ Updates erfolgen mit dem neuen Installer. Persönliche Profile, Zugänge und Ein
 6. **Sendung starten**. Beim eingebauten SPCast-Profil wartet der Start auf das AutoDJ-Titelende; danach beginnen Verbindung, Intro und Mixpilot automatisch. Der vorgemerkte Start bleibt abbrechbar.
 7. **Sendung beenden** spielt das gewählte Outro aus und trennt danach. **Sofort beenden** bricht unmittelbar ab.
 
-Die persönliche DJ-Übergabe besitzt einen eigenen Ablauf mit altem Outro und neuem Intro. Zusätzliche manuelle Serverprofile verbinden unmittelbar. Details stehen in der [Entwicklungsanleitung](project/docs/BUILD.md).
+Die persönliche DJ-Übergabe besitzt einen eigenen Ablauf mit altem Outro und neuem Intro. Zusätzliche manuelle Serverprofile verbinden unmittelbar. Details stehen in der [Entwicklungsanleitung](project/docs/ENTWICKLUNG.md#sendeablauf).
 
-## Einstellungen und Daten
+## Konfiguration und Daten
 
 - **Zahnrad:** Darstellung, Mikrofon, Sendereinstellungen und Programmende.
 - **Initialen:** Kontoeinstellungen, Profilsicherung, Passwort zurücksetzen und Abmelden. Während einer Sendung fragt die Abmeldung vor dem sofortigen Trennen nach.
@@ -69,9 +69,11 @@ Die persönliche DJ-Übergabe besitzt einen eigenen Ablauf mit altem Outro und n
 - **Firebase:** Anmeldung, Cloudprofile, zentrale Sendezugänge und bestätigte Wunschregie. Öffentliche Sendungen setzen **Live Studio nutzen** und einen gültigen persönlichen DJ-Zugang voraus.
 - **Liveinfos:** Öffentliche Abrufe nur bei geöffnetem Fenster. Wetter: DWD ICON über Open-Meteo. Nachrichten: Tagesschau und Deutschlandfunk, ausschließlich kurze Feedmeldungen.
 
-Datenwege und Berechtigungen: [BUILD.md](project/docs/BUILD.md#daten-und-schnittstellen), [WISH_SYNC.md](project/docs/WISH_SYNC.md).
+Datenwege und Berechtigungen: [ENTWICKLUNG.md](project/docs/ENTWICKLUNG.md#daten-und-schnittstellen), [WUNSCHREGIE.md](project/docs/WUNSCHREGIE.md).
 
-## Entwicklung und Prüfung
+## Entwicklung
+
+Einrichtung, Aufbau, Build, Prüfungen und Release beschreibt die [Entwicklungsanleitung](project/docs/ENTWICKLUNG.md).
 
 Voraussetzungen: Windows x64, Git, PowerShell 7, Node.js 24, .NET SDK 10 und JDK 21.
 
@@ -96,16 +98,16 @@ Version **1.1** verwendet den annotierten Tag **`live-studio/v1.1`**; ein solche
 
 | Dokumentation | Inhalt |
 | --- | --- |
-| [Build und Entwicklung](project/docs/BUILD.md) | Einrichtung, Quellstart, Tests, Paketierung und Datenwege |
-| [Version 1.1](project/docs/RELEASE.md) | Aktuelle Änderungen und Auslieferungsumfang |
-| [Technischer Stand](project/docs/PROJECT_STATUS.md) | Aktueller Prüfstand und Grenzen |
-| [Audio und Metadaten](project/docs/AUDIO_PIPELINE.md) | Signalweg, Streamtitel und kontrollierte Anbieterprüfung |
+| [Entwicklung](project/docs/ENTWICKLUNG.md) | Einrichtung, Quellstart, Tests, Paketierung und Datenwege |
+| [Version 1.1](project/docs/RELEASE_NOTES.md) | Aktuelle Änderungen und Auslieferungsumfang |
+| [Vorschau](project/docs/VORSCHAU.md) | Interaktive Vorschau, Aufnahmen, Kopfbanner und Symbol |
+| [Prüfgrenzen](project/docs/ENTWICKLUNG.md#grenzen-der-prüfungen) | Umfang und Grenzen der Prüfungen |
+| [Audio und Metadaten](project/docs/AUDIO-PIPELINE.md) | Signalweg, Streamtitel und kontrollierte Anbieterprüfung |
 | [Playlists](project/docs/PLAYLISTS.md) | Freie Genres und Regel-Playlists |
 | [Ramp-Datenvertrag](../docs/RAMP-DATENVERTRAG.md) | Zeitbasis, Revisionen und Aufnahmebindung |
-| [Wunschregie](project/docs/WISH_SYNC.md) | Zustände, Bestätigungen und Synchronisierung |
-| [Gemeinsames Firebase](project/docs/FIREBASE_SHARED_PROJECT.md) | Zuständigkeiten und gemeinsam genutzte Dienste |
-
-Der README-Header wird mit `pwsh -File project/scripts/New-ReadmeHeader.ps1` aus dem bestehenden Radio-Emblem erzeugt. Das versionierte Windows-Symbol `project/assets/radio.ico` entsteht zur Ressourcenpflege mit `python project/scripts/prepare-app-icon.py` (Pillow 12.3.0) aus demselben Emblem; reguläre Builds verwenden die versionierte Datei. Die [Screenshot-Anleitung](project/docs/BUILD.md#readme-vorschau-erneuern) beschreibt die echte Studioaufnahme.
+| [Ramp im Studio](project/docs/RAMP-STUDIO.md) | Leser und Deckanzeige |
+| [Wunschregie](project/docs/WUNSCHREGIE.md) | Zustände, Bestätigungen und Synchronisierung |
+| [Gemeinsames Firebase](project/docs/GEMEINSAMES-FIREBASE.md) | Zuständigkeiten und gemeinsam genutzte Dienste |
 
 ## Hilfe und Mitwirken
 
@@ -113,8 +115,6 @@ Das **?** im Studio öffnet die interaktive Hilfe. Die [Kurzanleitung](project/d
 
 [Probleme melden oder Änderungen vorschlagen](https://github.com/PolaroidK/Knuddels/issues): Version, Windows-Version, Schritte und erwartetes Verhalten angeben. Zugangsdaten und persönliche Dateipfade vorher entfernen. Änderungen mit dem Maintainer abstimmen; es gelten die [Repository-Regeln](../../AGENTS.md).
 
-## Lizenz und Verantwortung
+## Lizenz und Verantwortliche
 
-Verantwortlich ist [PolaroidK](https://github.com/PolaroidK). Das Projekt wird als **UNLICENSED** geführt; eine eigene Projektlizenz ist nicht festgelegt. Drittkomponenten behalten ihre Lizenzen. FFmpeg, Electron/Chromium, NAudio, WebRTC und .NET werden mit den erforderlichen Hinweisen ausgeliefert. Details: [Drittanbieterhinweise](project/docs/THIRD_PARTY_NOTICES.md).
-
-[Zurück zur gemeinsamen README](../../README.md)
+Verantwortlich ist [PolaroidK](https://github.com/PolaroidK). Das Projekt wird als **UNLICENSED** geführt; eine eigene Projektlizenz ist nicht festgelegt. Drittkomponenten behalten ihre Lizenzen. FFmpeg, Electron/Chromium, NAudio, WebRTC und .NET werden mit den erforderlichen Hinweisen ausgeliefert. Details: [Drittanbieterhinweise](THIRD_PARTY_NOTICES.md).

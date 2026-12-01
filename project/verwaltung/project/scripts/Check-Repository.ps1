@@ -24,7 +24,7 @@ foreach ($file in $jsonFiles) {
     $document = [System.Text.Json.JsonDocument]::Parse([IO.File]::ReadAllText($file.FullName))
     try { Assert-UniqueJsonKeys $document.RootElement } finally { $document.Dispose() }
 }
-$documents = @(Get-Item -LiteralPath (Join-Path $repositoryRoot 'UEBERBLICK.md')) + @(Get-ChildItem -LiteralPath (Join-Path $repositoryRoot 'project/docs') -Recurse -File -Filter '*.md')
+$documents = @(Get-Item -LiteralPath (Join-Path $repositoryRoot 'UEBERBLICK.md'), (Join-Path $repositoryRoot 'CHANGELOG.md'), (Join-Path $repositoryRoot 'THIRD_PARTY_NOTICES.md')) + @(Get-ChildItem -LiteralPath (Join-Path $repositoryRoot 'project/docs') -Recurse -File -Filter '*.md')
 foreach ($file in $documents) {
     $text = [IO.File]::ReadAllText($file.FullName)
     foreach ($match in [regex]::Matches($text, '\]\(([^)]+)\)')) {

@@ -7,7 +7,8 @@ $repository=[IO.Path]::GetFullPath((Join-Path $emulator '../../../..'))
 $buildRoot=[IO.Path]::GetFullPath((Join-Path $repository 'build/emulator'))
 $target=[IO.Path]::GetFullPath((Join-Path $buildRoot ('installation-test-'+[guid]::NewGuid().ToString('N'))))
 if(-not $target.StartsWith($buildRoot+[IO.Path]::DirectorySeparatorChar,[StringComparison]::OrdinalIgnoreCase)){throw 'Ungültiger Testpfad.'}
-$version=(Get-Content -LiteralPath (Join-Path $emulator 'package.json') -Raw | ConvertFrom-Json).displayVersion
+$package=Get-Content -LiteralPath (Join-Path $emulator 'package.json') -Raw | ConvertFrom-Json
+$version=$package.displayVersion
 function Find-Installation {
     foreach($location in @('HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*','HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*')){
         Get-ItemProperty -Path $location -ErrorAction SilentlyContinue | Where-Object { $_.PSObject.Properties['DisplayName'] -and $_.DisplayName -match 'Knuddels.*Emulator|K-UserAppEmulator' }
@@ -29,7 +30,7 @@ try {
     $metadata=[Diagnostics.FileVersionInfo]::GetVersionInfo($exe)
     if($metadata.ProductName -ne 'K-UserAppEmulator' -or $metadata.ProductVersion -ne $version){throw 'Installierte Produktmetadaten stimmen nicht.'}
     $entries=@(Find-Installation)
-    if($entries.Count -ne 1 -or $entries[0].DisplayName -ne 'K-UserAppEmulator' -or $entries[0].DisplayVersion -ne $version){throw 'Windows-Deinstallationseintrag stimmt nicht.'}
+    if($entries.Count -ne 1 -or $entries[0].DisplayName -ne 'K-UserAppEmulator' -or $entries[0].DisplayVersion -ne $version -or $entries[0].PSChildName -ne $package.build.nsis.guid){throw 'Windows-Deinstallationseintrag stimmt nicht.'}
     $entryPath=$entries[0].PSPath
     foreach($shortcut in $shortcutPaths){
         if(-not (Test-Path -LiteralPath $shortcut)){throw 'Programmverknüpfung fehlt.'}

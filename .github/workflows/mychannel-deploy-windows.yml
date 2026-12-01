@@ -119,5 +119,5 @@ jobs:
           New-Item -ItemType Directory -Path build/mychannel-deploy/release -Force > $null
           Copy-Item -LiteralPath 'build/mychannel-deploy/dist/MyChannel Deploy Setup.exe' -Destination 'build/mychannel-deploy/release/MyChannel-Deploy-Setup.exe'
           if ((Get-FileHash 'build/mychannel-deploy/release/MyChannel-Deploy-Setup.exe' -Algorithm SHA256).Hash.ToLowerInvariant() -ne $manifest.sha256) { throw 'Auslieferung wurde verändert.' }
-          gh release create $env:RELEASE_TAG 'build/mychannel-deploy/release/MyChannel-Deploy-Setup.exe' --verify-tag --title "MyChannel Deploy $($manifest.version)" --notes-file project/mychannel-deploy/project/RELEASE_NOTES.md
+          gh release create $env:RELEASE_TAG 'build/mychannel-deploy/release/MyChannel-Deploy-Setup.exe' --verify-tag --title "MyChannel Deploy $($manifest.version)" --notes-file project/mychannel-deploy/project/docs/RELEASE_NOTES.md
           if ($LASTEXITCODE -ne 0) { throw 'Veröffentlichung fehlgeschlagen; bestehende Releases werden nicht überschrieben.' }

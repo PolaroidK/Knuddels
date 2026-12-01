@@ -14,7 +14,7 @@
     <None Remove="Assets/verwaltung.ico" />
     <None Include="Assets/verwaltung.ico" Link="MischWerk-Verwaltung.ico" CopyToPublishDirectory="PreserveNewest" />
     <None Include="../../../../build/verwaltung/config/firebase-client.json" Link="Einrichtung/firebase-client.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" Condition="Exists('../../../../build/verwaltung/config/firebase-client.json')" />
-    <None Include="../docs/DRITTKOMPONENTEN.md" Link="Lizenzen/DRITTKOMPONENTEN.md" CopyToPublishDirectory="PreserveNewest" />
+    <None Include="../../THIRD_PARTY_NOTICES.md" Link="Lizenzen/DRITTKOMPONENTEN.md" CopyToPublishDirectory="PreserveNewest" />
   </ItemGroup>
   <Target Name="IncludeRuntimeLicenses" AfterTargets="Publish" Condition="'$(SelfContained)' == 'true' And '$(RuntimeIdentifier)' == 'win-x64'">
     <PropertyGroup>

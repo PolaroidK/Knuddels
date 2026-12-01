@@ -148,6 +148,39 @@ for (const area of areas) {
   }
 }
 
+// Einheitliche Dokumentnamen, Ablageorte und Überblicke je Bereich (project_directory_standard.document_names)
+const DOC_NAME = /^(?:[A-Z0-9]+(?:-[A-Z0-9]+)*|RELEASE_NOTES)\.md$/;
+const FORBIDDEN_DOCS = /^(?:build|build[-_]release|build[-_]dependencies|development|usage|verwendung|preview|architecture|release|release-[0-9.]+|reference|installation-und-nutzung)\.md$/i;
+const OVERVIEW = ['Vorschau', 'Funktionen', 'Voraussetzungen und Installation', 'Erste Schritte', 'Konfiguration und Daten', 'Entwicklung',
+  'Hilfe und Mitwirken', 'Lizenz und Verantwortliche'];
+// Technisch benötigter Abschnitt: Der Gradle-Task generateDescriptionAsset liest ihn als Store-Beschreibung.
+const OVERVIEW_EXTRA = { 'android-radio': ['Beschreibung'] };
+// Fachdokumente je Objekt mit stabiler Kennung.
+const DOC_FOLDERS = new Set(['screenshots', 'games', 'game-prompts']);
+for (const area of areas) {
+  const docs = `project/${area}/project/docs/`;
+  if (!tracked.has(`${docs}ENTWICKLUNG.md`)) fail(`${docs}ENTWICKLUNG.md fehlt oder ist nicht im Bestand.`);
+  for (const file of own.filter(entry => entry.startsWith(`project/${area}/`) && exists(entry))) {
+    const name = path.posix.basename(file);
+    if (FORBIDDEN_DOCS.test(name)) fail(`Uneinheitlicher Dokumentname: ${file}`);
+    if (name === 'CHANGELOG.md' && file !== `project/${area}/CHANGELOG.md`) fail(`CHANGELOG.md gehört in die Bereichswurzel: ${file}`);
+    if (name === 'RELEASE_NOTES.md' && file !== `${docs}RELEASE_NOTES.md`) fail(`RELEASE_NOTES.md gehört nach project/docs/: ${file}`);
+    if (!file.startsWith(docs)) continue;
+    const rest = file.slice(docs.length).split('/');
+    if (rest.length > 1 && !DOC_FOLDERS.has(rest[0])) fail(`Unterordner in project/docs/ ist nicht vorgesehen: ${file}`);
+    if (rest.length === 1 && name.endsWith('.md') && !DOC_NAME.test(name) && !name.endsWith('.example.md')) fail(`Dokumentname entspricht nicht dem Schema: ${file}`);
+  }
+  if (!exists(`project/${area}/UEBERBLICK.md`)) continue;
+  const overview = read(`project/${area}/UEBERBLICK.md`).replace(/```[\s\S]*?```/g, '');
+  const headings = [...overview.matchAll(/^## (.+?)\s*$/gm)].map(match => match[1]);
+  const allowed = headings.filter(heading => !(OVERVIEW_EXTRA[area] ?? []).includes(heading));
+  for (const heading of allowed) if (!OVERVIEW.includes(heading)) fail(`project/${area}/UEBERBLICK.md: Abschnitt „${heading}“ ist nicht vorgesehen.`);
+  const order = allowed.map(heading => OVERVIEW.indexOf(heading)).filter(index => index >= 0);
+  if (order.some((value, index) => index && value <= order[index - 1])) fail(`project/${area}/UEBERBLICK.md: Abschnittsfolge weicht vom Standard ab.`);
+  const titles = (overview.match(/^# /gm) || []).length + (overview.match(/<h1[ >]/g) || []).length;
+  if (titles !== 1) fail(`project/${area}/UEBERBLICK.md: genau eine Hauptüberschrift erwartet, gefunden: ${titles}.`);
+}
+
 // Submodule
 for (const sub of declaredSubmodules) {
   if (!gitlinks.has(sub)) fail(`Submodul ${sub} ist in .gitmodules eingetragen, aber weder Gitlink im Index noch geklonte Arbeitskopie.`);

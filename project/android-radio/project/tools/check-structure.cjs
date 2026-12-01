@@ -6,7 +6,7 @@ const { execFileSync } = require('node:child_process');
 const locations = [
   ['project', ['.idea', '.gradle', 'android', 'wear', 'core', 'data', 'feature', 'firebase', 'gradle', 'signing', 'tools', 'docs', 'assets', 'build-logic'],
     ['build.gradle.kts', 'settings.gradle.kts', 'gradle.properties', 'gradlew', 'gradlew.bat',
-      'local.properties', 'keystore.properties', 'keystore.properties.example', 'release-export.properties', 'FIREBASE_ANDROID_SETUP.md']],
+      'local.properties', 'keystore.properties', 'keystore.properties.example', 'release-export.properties']],
   ['project/firebase', ['.firebase', 'functions', 'functions-read', 'functions-publish', 'functions-desktop', 'hosting',
     'rules-tests', 'test-support'], ['.firebaserc', 'firebase.json', 'firestore.rules',
       'firestore.indexes.json', 'storage.rules', 'storage-cors.json', 'ANDROID-RELAY-SHARED-STATE.json', 'LIVE-STUDIO-WUNSCHWEITERLEITUNG.md']],

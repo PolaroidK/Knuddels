@@ -12,7 +12,8 @@ ALLOWED_ROOT_ENTRIES = {
     "CHANGELOG.md", "LICENSE", "THIRD_PARTY_NOTICES.md", "SECURITY.md",
 }
 REQUIRED_FILES = [
-    "UEBERBLICK.md", "project/Directory.Build.props", "project/RELEASE_NOTES.md", "project/docs/CHANGELOG.md",
+    "UEBERBLICK.md", "project/Directory.Build.props", "CHANGELOG.md", "project/docs/RELEASE_NOTES.md",
+    "project/docs/ENTWICKLUNG.md", "project/docs/BEDIENUNG.md", "project/docs/ARCHITEKTUR.md", "project/docs/VORSCHAU.md",
     "project/src/MyChannelDeploy.csproj", "project/tests/MyChannelDeploy.Core.Tests.csproj",
     "project/tools/build_exe.py", "project/tools/mychannel_deploy.iss", "project/tools/ci/verified-candidate.py",
 ]

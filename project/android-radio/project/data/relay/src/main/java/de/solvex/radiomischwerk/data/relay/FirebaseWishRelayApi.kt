@@ -33,7 +33,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeout
 import kotlinx.coroutines.CancellationException
 
-/** Android client for the Firebase callable-function contract documented in FIREBASE_ANDROID_SETUP.md. */
+/** Android client for the Firebase callable-function contract documented in FIREBASE-ANDROID-EINRICHTUNG.md. */
 class FirebaseWishRelayApi(
     app: FirebaseApp,
     region: String,
