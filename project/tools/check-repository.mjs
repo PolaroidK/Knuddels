@@ -152,6 +152,7 @@ function versionOf(area) {
     'hall-of-games': () => /^appVersion\s*=\s*(\S+)/m.exec(read('project/hall-of-games/project/src/backend/app.config'))?.[1],
     'michasecke': () => /^appVersion\s*=\s*(\S+)/m.exec(read('project/michasecke/project/config/app.config'))?.[1],
     'only-men': () => /^appVersion\s*=\s*(\S+)/m.exec(read('project/only-men/project/src/backend/app.config'))?.[1],
+    'mischwerk': () => JSON.parse(read('project/mischwerk/project/userapp/package.json')).version,
     'emulator': () => JSON.parse(read('project/emulator/project/Emulator/package.json')).displayVersion,
     'mychannel-deploy': () => /<Version>([^<]+)<\/Version>/.exec(read('project/mychannel-deploy/project/Directory.Build.props'))?.[1],
     'kcode-studio': () => /<Version>([^<]+)<\/Version>/.exec(read('project/kcode-studio/project/KCodeStudio.csproj'))?.[1],

@@ -1,0 +1,114 @@
+/* X-Mas-Tafel wie im Web: Ebenen von unten nach oben Fläche mit Schneeschicht, Schneefall, Kabel,
+   Birnen, Inhalt (1), Girlanden/Zweige/Geschenke (2) und Samtschleifen (3). */
+.radio-xmas-lights,.radio-xmas-floor { display:none; }
+.theme-xmas .radio-xmas-lights { display:contents; }
+/* Genietete Metalltafel; kompakt als nietenfreier Ausschnitt mit Goldkante. */
+.theme-xmas .radio-bar .radio-program-face,
+.theme-xmas .playing .radio-program-face {
+  inset:0; overflow:hidden; animation:none; border:1px solid #81613d; border-radius:24px;
+  background:#141210 url(../../img/xmas-tafel-kompakt.png) center / cover no-repeat;
+  box-shadow:0 10px 28px #0007;
+}
+.theme-xmas .radio-program-face::before,.theme-xmas .radio-program-face::after { display:none; }
+/* Die Schneeschicht liegt in der Fläche; die untersten 24 % des Bildes sind Schattenauslauf. */
+.theme-xmas .radio-xmas-floor {
+  --floor:clamp(14px,1.6vw,24px); display:block; position:absolute;
+  left:var(--xmas-floor-inset,0px); right:var(--xmas-floor-inset,0px);
+  bottom:calc(var(--xmas-floor-inset,0px) - var(--floor) * .24); height:var(--floor);
+  border-radius:0 0 23px 23px; background:url(../../img/xmas-snow.png) left bottom / auto 100% repeat-x;
+  filter:drop-shadow(0 -1px 2px #0006); pointer-events:none;
+}
+.theme-xmas .radio-xmas-snow,.theme-xmas .radio-xmas-wire,.theme-xmas .radio-xmas-bulbs { position:absolute; z-index:0; pointer-events:none; }
+.theme-xmas .radio-xmas-snow { inset:0; width:100%; height:100%; border-radius:24px; }
+.theme-xmas .radio-xmas-wire { filter:drop-shadow(0 1px 1px #000b); }
+/* Die Birnen hängen über die Kanten hinaus; der Container schneidet daher nicht. */
+.theme-xmas .radio-xmas-bulbs { inset:0; overflow:visible; }
+.radio-xmas-bulb { position:absolute; background:center / 100% 100% no-repeat; filter:drop-shadow(0 1px 1px #000c); }
+.radio-xmas-glow { position:absolute; inset:0; opacity:0; background:center / 100% 100% no-repeat; }
+/* Fünf Glasfarben im Wechsel; der Lichthof nimmt die Farbe der Birne an. */
+.radio-xmas-bulb[data-color=warmweiss] { background-image:url(../../img/xmas-birne-warmweiss-aus.png); }
+.radio-xmas-bulb[data-color=warmweiss] .radio-xmas-glow { --halo-core:rgba(255,207,138,.42); --halo-soft:rgba(255,207,138,.17); background-image:url(../../img/xmas-birne-warmweiss-an.png); }
+.radio-xmas-bulb[data-color=rot] { background-image:url(../../img/xmas-birne-rot-aus.png); }
+.radio-xmas-bulb[data-color=rot] .radio-xmas-glow { --halo-core:rgba(255,74,61,.42); --halo-soft:rgba(255,74,61,.17); background-image:url(../../img/xmas-birne-rot-an.png); }
+.radio-xmas-bulb[data-color=gruen] { background-image:url(../../img/xmas-birne-gruen-aus.png); }
+.radio-xmas-bulb[data-color=gruen] .radio-xmas-glow { --halo-core:rgba(77,255,110,.42); --halo-soft:rgba(77,255,110,.17); background-image:url(../../img/xmas-birne-gruen-an.png); }
+.radio-xmas-bulb[data-color=bernstein] { background-image:url(../../img/xmas-birne-bernstein-aus.png); }
+.radio-xmas-bulb[data-color=bernstein] .radio-xmas-glow { --halo-core:rgba(255,171,61,.42); --halo-soft:rgba(255,171,61,.17); background-image:url(../../img/xmas-birne-bernstein-an.png); }
+.radio-xmas-bulb[data-color=eisblau] { background-image:url(../../img/xmas-birne-eisblau-aus.png); }
+.radio-xmas-bulb[data-color=eisblau] .radio-xmas-glow { --halo-core:rgba(143,220,255,.42); --halo-soft:rgba(143,220,255,.17); background-image:url(../../img/xmas-birne-eisblau-an.png); }
+/* Lichthof: Mitte bei 67 % der Birnenhöhe, Durchmesser 4,2 × Birnenbreite. */
+.radio-xmas-glow::before {
+  content:""; position:absolute; left:50%; top:67%; width:420%; height:0; padding-bottom:420%;
+  transform:translate(-50%,-50%); border-radius:50%; mix-blend-mode:screen; pointer-events:none;
+  background:radial-gradient(circle,var(--halo-core) 0,var(--halo-soft) 34%,transparent 68%);
+}
+/* Nur bestätigte Wiedergabe lässt die Birnen leuchten; Puffern, Fehler und Stopp bleiben dunkel. */
+.theme-xmas .playing .radio-xmas-glow { opacity:.82; }
+@media (prefers-reduced-motion:no-preference) {
+  .theme-xmas .playing .radio-xmas-glow {
+    animation:mw-xmas-twinkle var(--twinkle-period,8000ms) cubic-bezier(.42,0,.58,1) infinite;
+    animation-delay:var(--twinkle-delay,0ms);
+  }
+}
+@keyframes mw-xmas-twinkle {
+  0%,40%,100% { opacity:0; }
+  13% { opacity:.9; }
+  20% { opacity:1; }
+  29% { opacity:.7; }
+}
+/* Eckmotive liegen bündig und vollständig auf der Tafel. */
+.theme-xmas .radio-xmas-corner {
+  display:block; position:absolute; z-index:2; pointer-events:none;
+  background:left top / contain no-repeat; filter:drop-shadow(0 2px 2px #0009);
+}
+.theme-xmas .radio-xmas-garland {
+  top:0; width:var(--xmas-g); height:calc(var(--xmas-g) * 887 / 1381);
+  background-image:url(../../img/xmas-eckgirlande.png);
+}
+.theme-xmas .radio-xmas-garland.radio-xmas-left,.theme-xmas .radio-xmas-sprig.radio-xmas-left { left:0; }
+.theme-xmas .radio-xmas-garland.radio-xmas-right,.theme-xmas .radio-xmas-sprig.radio-xmas-right { right:0; }
+.theme-xmas .radio-xmas-garland.radio-xmas-right { transform:scaleX(-1); }
+/* Gleiche Nadellänge wie die Girlanden: 64 % ihrer Breite, je Seite ein eigenes Motiv. */
+.theme-xmas .radio-xmas-sprig { bottom:0; width:calc(var(--xmas-g) * .64); height:calc(var(--xmas-g) * .64 * 472 / 817); }
+.theme-xmas .radio-xmas-sprig.radio-xmas-left { background-image:url(../../img/xmas-zweig-unten-links.png); }
+.theme-xmas .radio-xmas-sprig.radio-xmas-right { background-image:url(../../img/xmas-zweig-unten-rechts.png); }
+.theme-xmas .radio-xmas-bow {
+  top:0; z-index:3; width:calc(var(--xmas-g) * .3); height:calc(var(--xmas-g) * .3);
+  background-image:url(../../img/xmas-schleife.png);
+}
+.theme-xmas .radio-xmas-bow.radio-xmas-left { left:calc(var(--xmas-g) * .24); }
+.theme-xmas .radio-xmas-bow.radio-xmas-right { right:calc(var(--xmas-g) * .24); }
+/* Zwei kleine Szenen aus Geschenken im Schnee, nur im breiten Profil. */
+.radio-xmas-vignette { display:none; }
+@media (min-width:1220px) {
+  .theme-xmas .radio-xmas-vignette {
+    --u:clamp(44px,4vw,70px); display:block; position:absolute; z-index:2;
+    bottom:var(--xmas-floor-inset,0px); height:calc(var(--u) * 1.2); pointer-events:none;
+  }
+  .theme-xmas .radio-xmas-vignette.radio-xmas-left { left:16.5%; width:calc(var(--u) * 1.55); }
+  .theme-xmas .radio-xmas-vignette.radio-xmas-right { --u:calc(clamp(44px,4vw,70px) * .8); right:15.5%; width:calc(var(--u) * 2.3); }
+  .theme-xmas .radio-xmas-vignette::before {
+    content:""; position:absolute; left:4%; right:4%; bottom:calc(var(--u) * .04); height:calc(var(--u) * .26);
+    border-radius:50%; background:radial-gradient(closest-side,#000a,#0000);
+  }
+  /* Schneekante vor den Füßen: die Geschenke stehen im Schnee, nicht darauf. */
+  .theme-xmas .radio-xmas-vignette::after {
+    content:""; position:absolute; z-index:4; left:-6%; right:-6%; bottom:calc(var(--u) * -.05); height:calc(var(--u) * .3);
+    background:url(../../img/xmas-snow.png) center bottom / auto 100% repeat-x;
+    -webkit-mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent);
+    mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent);
+  }
+  .theme-xmas .radio-xmas-gift { bottom:0; filter:drop-shadow(0 2px 3px #0009); }
+  .theme-xmas .radio-xmas-gift-schneeflocken { left:0; z-index:2; height:calc(var(--u) * 1.02); width:calc(var(--u) * 1.02 * 407 / 472); background-image:url(../../img/xmas-geschenk-schneeflocken.png); }
+  .theme-xmas .radio-xmas-gift-sterne { left:50%; z-index:3; height:calc(var(--u) * .7); width:calc(var(--u) * .7 * 228 / 292); background-image:url(../../img/xmas-geschenk-sterne.png); }
+  .theme-xmas .radio-xmas-gift-tannen { left:26%; z-index:1; height:calc(var(--u) * 1.12); width:calc(var(--u) * 1.12 * 388 / 422); background-image:url(../../img/xmas-geschenk-tannen.png); }
+  .theme-xmas .radio-xmas-gift-goldstreifen { left:0; z-index:2; height:calc(var(--u) * .82); width:calc(var(--u) * .82 * 312 / 379); background-image:url(../../img/xmas-geschenk-goldstreifen.png); }
+  .theme-xmas .radio-xmas-gift-creme { left:62%; z-index:3; height:calc(var(--u) * .66); width:calc(var(--u) * .66 * 286 / 327); background-image:url(../../img/xmas-geschenk-creme.png); }
+  /* Breit: 9-Slice der genieteten Tafel, Nieten in den Ecken bleiben unverzerrt. */
+  .theme-xmas .radio-bar .radio-program-face,
+  .theme-xmas .playing .radio-program-face {
+    border:0; border-radius:0; background:none; box-shadow:none;
+    border-image:url(../../img/xmas-tafel.png) 44 fill / var(--xmas-rim) stretch;
+    filter:drop-shadow(0 10px 18px #0008);
+  }
+}

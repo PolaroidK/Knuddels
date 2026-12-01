@@ -1,0 +1,43 @@
+name: MischWerk prüfen
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'project/mischwerk/**'
+      - 'project/emulator/**'
+      - 'agent-rules.json'
+      - '.github/workflows/mischwerk-ci.yml'
+  pull_request:
+    paths:
+      - 'project/mischwerk/**'
+      - 'project/emulator/**'
+      - 'agent-rules.json'
+      - '.github/workflows/mischwerk-ci.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  pruefung:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - name: Reproduzierbare Zeilenenden verwenden
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: 24
+      - name: Festgelegtes pnpm installieren
+        run: npm install --global pnpm@11.25.0
+      - name: App-Abhängigkeiten installieren
+        run: pnpm --dir project/mischwerk/project/userapp install --frozen-lockfile --ignore-scripts
+      - name: Gemeinsame Emulator-Laufzeit installieren
+        run: npm ci --ignore-scripts --prefix project/emulator/project/Emulator
+      - name: Struktur, Syntax, API-Signaturen und Inventar
+        run: pnpm --dir project/mischwerk/project/userapp run check
+      - name: Node-Suite
+        run: pnpm --dir project/mischwerk/project/userapp test
+      - name: Unveränderten Bereichsstand bestätigen
+        run: git diff --exit-code -- project/mischwerk

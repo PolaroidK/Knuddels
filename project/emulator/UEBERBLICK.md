@@ -3,7 +3,7 @@
 # K-UserAppEmulator
 ![Windows 11](https://img.shields.io/badge/Platform-Windows%2011-0078D6?logo=windows&logoColor=white) ![Electron](https://img.shields.io/badge/Desktop-Electron-47848F?logo=electron&logoColor=white) ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black) [![K-UserAppEmulator CI](https://github.com/PolaroidK/Knuddels/actions/workflows/emulator-ci.yml/badge.svg)](https://github.com/PolaroidK/Knuddels/actions/workflows/emulator-ci.yml)
 
-K-UserAppEmulator führt Knuddels-UserApps lokal auf einem Windows-PC aus. Du kannst Testnutzer in einen Channel schicken, App-Ansichten öffnen und Nachrichten, Berechtigungen sowie Client-/Server-Ereignisse prüfen. Verwendet wird der gebaute App-Ordner einer UserApp, meist `dist`. Der Emulator ist ein eigener Bereich des Knuddels-Monorepos (`project/emulator`); die UserApps Hall of Games, Michasecke und OnlyMen liegen als Nachbarbereiche daneben und nutzen ihn direkt über den relativen Pfad.
+K-UserAppEmulator führt Knuddels-UserApps lokal auf einem Windows-PC aus. Du kannst Testnutzer in einen Channel schicken, App-Ansichten öffnen und Nachrichten, Berechtigungen sowie Client-/Server-Ereignisse prüfen. Verwendet wird der App-Ordner einer UserApp. Der Emulator ist ein eigener Bereich des Knuddels-Monorepos (`project/emulator`); Hall of Games, Michasecke, OnlyMen und MischWerk liegen als Nachbarbereiche daneben und nutzen ihn direkt.
 
 Dieser Bereich gehört zum gemeinsamen Repository [Knuddels](../../README.md).
 
@@ -17,7 +17,7 @@ Die [Vorschauanleitung](project/docs/VORSCHAU.md) beschreibt die unsichtbare, wi
 
 ## Funktionen
 
-- Mehrere lokale Apps registrieren und zwischen ihnen wechseln; die drei UserApps des Monorepos sind vorregistriert.
+- Mehrere lokale Apps registrieren und zwischen ihnen wechseln; die vier UserApps des Monorepos sind vorregistriert.
 - Synthetische Nutzer, Rollen, Altersverifizierung und verschiedene Knuddels-Clienttypen testen.
 - Headerbar, Popups, Overlays und die Kommunikation zwischen App-Backend und HTML-Ansichten prüfen.
 - Persistenz, mehrere Instanzen, Testguthaben, Käufe, Quests und Ranglisten ausprobieren.
@@ -54,7 +54,7 @@ Der Emulator veröffentlicht keine App auf Knuddels und lädt nichts per FTP hoc
 
 ## Entwicklung
 
-Die UserApps nutzen die Laufzeit ohne Submodul und ohne Kopie direkt aus diesem Bereich: `project/emulator/project/Emulator/server.js`, von einer App-Bereichswurzel `project/<app>/` aus also `../emulator/project/Emulator/server.js`. Die eingebaute Registry `project/Emulator/emulator.apps.json` kennt `hall-of-games`, `michasecke` und `onlymen` mit ihren gebauten Kandidaten unter `build/<bereich>/dist`. Baue die jeweilige App vor dem Start. Vom Repository-Stamm aus:
+Die UserApps nutzen die Laufzeit ohne Submodul und ohne Kopie direkt aus diesem Bereich: `project/emulator/project/Emulator/server.js`. Die eingebaute Registry `project/Emulator/emulator.apps.json` kennt `hall-of-games`, `michasecke` und `onlymen` mit ihren gebauten Kandidaten unter `build/<bereich>/dist` sowie `mischwerk` mit seinem App-Arbeitsbestand. Baue die jeweilige App vor dem Start. Vom Repository-Stamm aus:
 
 ```powershell
 npm ci --ignore-scripts --prefix project/emulator/project/Emulator

@@ -1,0 +1,79 @@
+/* Gemeinsame Formularbasis; native Gestaltung am Ende, Versand und 300-Zeichen-Vertrag bleiben erhalten. */
+.wish-compose { margin:0; padding:0; border:0; border-radius:0; background:transparent; }
+.wish-label-row { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:8px; }
+.wish-label-row label { color:#e9eaec; font-size:13px; font-weight:600; }
+.wish-note { width:19px; height:19px; color:#b9bdc3; }
+.wish-editor { border:1px solid #4a4a4a; border-radius:12px; background:#101010; }
+html:is([data-view=wishes],[data-view=radio]) #wish-text { margin:0; padding:12px 14px; min-height:96px; border:0; border-radius:11px 11px 0 0; outline:none; background:transparent; color:var(--text); font-size:16px; line-height:1.5; letter-spacing:normal; text-transform:none; }
+.wish-editor-footer { display:flex; justify-content:flex-end; padding:0 12px 6px; }
+html:is([data-view=wishes],[data-view=radio]) #wish-text-count { margin:0; padding:0; border:0; border-radius:0; background:transparent; color:var(--muted); font-size:12px; line-height:1.4; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.wish-rules { margin:8px 0 14px; color:var(--muted); font-size:13px; line-height:1.5; }
+.wish-send { display:flex; justify-content:center; gap:9px; width:100%; min-height:52px; font-size:15px; border-radius:15px; }
+.wish-send svg { width:20px; height:20px; }
+html:not([data-view=radio]) .wish-feedback { position:relative; padding-left:40px; }
+.wish-feedback::before { content:"✓"; position:absolute; left:12px; top:10px; width:18px; height:18px; display:grid; place-items:center; border-radius:50%; background:#cfd2d6; color:#141414; font-size:12px; font-weight:700; }
+.wish-feedback.pending::before { content:"…"; background:#45494e; color:var(--text); }
+.wish-feedback.error::before { content:"!"; background:#ff9a8f; }
+html[data-view=wishes] #wish-hint { padding:10px 12px; margin-top:10px; border:1px solid var(--line); border-radius:12px; color:var(--muted); font-size:13px; }
+.wish-drawer { width:100%; height:auto; margin:0; padding:0; border:1px solid var(--line); border-radius:24px; background:#141414; color:var(--text); }
+.wish-drawer-heading { margin:0; }
+.wish-drawer .dialog-heading h2 { min-width:0; margin:5px 0 0; font-family:Fraunces,Georgia,serif; font-size:var(--dialog-title); font-weight:700; line-height:1.15; letter-spacing:-.65px; text-align:center; overflow-wrap:anywhere; }
+.wish-drawer #close-wishes { flex:none; }
+.wish-drawer .wish-compose { padding:24px; }
+.wish-drawer > .wish-feedback,.wish-drawer > #wish-hint { margin:16px 24px 0; }
+.wish-drawer #wish-compose-open { display:block; width:calc(100% - 48px); min-height:48px; margin:20px 24px 24px; }
+html[data-wish-surface],html[data-wish-surface] body { height:100%; min-height:0; overflow:hidden; }
+html[data-wish-surface] body { overflow-y:auto; scrollbar-width:thin; }
+html[data-wish-surface] .dialog-shell,html[data-wish-surface] .dialog-content { display:contents; }
+html[data-wish-surface].mw-ready .dialog-shell > .dialog-header { display:none; }
+@media (max-width:640px) {
+ .wish-drawer { border-radius:20px; }
+ .wish-drawer .wish-compose { padding:20px 15px; }
+ .wish-drawer > .wish-feedback,.wish-drawer > #wish-hint { margin:14px 15px 0; }
+ .wish-drawer #wish-compose-open { width:calc(100% - 30px); margin:17px 15px 19px; }
+}
+/* Die bestehende native Anfangshöhe bleibt bei wenig Platz vollständig bedienbar. */
+@media (max-height:380px) {
+ .wish-drawer .dialog-header { --dialog-logo:64px; --dialog-title:22px; --dialog-gap:8px; --brand-padding:8px; min-height:76px; padding:5px 12px; }
+ .wish-drawer .dialog-heading > .eyebrow { display:none; }
+ .wish-drawer .wish-compose { padding:12px 14px; }
+ .wish-drawer .wish-label-row { margin-bottom:6px; }
+ .wish-drawer .wish-rules { margin:4px 0 8px; }
+ .wish-drawer .wish-send { min-height:48px; }
+ .wish-drawer > .wish-feedback,.wish-drawer > #wish-hint { margin:12px 14px 0; }
+ .wish-drawer #wish-compose-open { width:calc(100% - 28px); margin:12px 14px 14px; }
+}
+/* Native Wunschbox im flachen Moderationsstil; Radioformular und Website bleiben getrennt. */
+html[data-view=wishes] { --surface:#17191c; --input:#111316; --line:#33373d; --text:#f1f2f3; --muted:#a6adb6; --gold:#e6c77b; --gold-ink:#e6c77b; }
+html[data-view=wishes] :is(.dialog-shell,.wish-drawer) { border-radius:12px; background:var(--surface); }
+html[data-view=wishes] .dialog-header { border-radius:11px 11px 0 0; background:var(--surface); }
+html[data-view=wishes] .dialog-header::before { display:none; }
+html[data-view=wishes] :is(.dialog-header h1,.wish-drawer .dialog-heading h2) { margin:0; font-family:Outfit,"Segoe UI",system-ui,sans-serif; font-size:23px; font-weight:600; letter-spacing:0; }
+html[data-view=wishes] .wish-drawer .wish-compose { padding:16px 20px; }
+html[data-view=wishes] .wish-label-row { margin-bottom:8px; }
+html[data-view=wishes] .wish-label-row label { color:var(--text); font-size:14px; font-weight:500; }
+html[data-view=wishes] .wish-note { color:var(--gold); }
+html[data-view=wishes] .wish-editor { border-radius:6px; border-color:#424851; background:var(--input); }
+html[data-view=wishes] #wish-text { min-height:80px; border-radius:5px 5px 0 0; padding:10px 12px; font-size:16px; }
+html[data-view=wishes] .wish-rules { margin:8px 0 12px; font-size:12px; line-height:1.5; }
+html[data-view=wishes] :is(.primary-button,.secondary-button,.icon-button) { min-height:44px; border-radius:6px; box-shadow:none; text-shadow:none; font-size:13px; }
+html[data-view=wishes] .primary-button { background:var(--gold); color:#191b1e; border-color:var(--gold); font-weight:600; }
+html[data-view=wishes] .primary-button:hover:enabled { background:#f2d997; border-color:#f2d997; }
+html[data-view=wishes] .primary-button:active:enabled { background:#cfad60; border-color:#cfad60; }
+html[data-view=wishes] .secondary-button { background:transparent; border-color:#424851; font-weight:500; }
+html[data-view=wishes] :is(button,input,textarea):focus-visible { outline:3px solid var(--gold); outline-offset:-3px; }
+html[data-view=wishes] .wish-drawer > :is(.wish-feedback,#wish-hint) { margin:12px 20px 0; border-radius:6px; }
+html[data-view=wishes] .wish-feedback::before { background:var(--gold); }
+html[data-view=wishes] .wish-feedback.pending::before { background:#41464e; }
+html[data-view=wishes] .wish-feedback.error::before { background:var(--error); }
+html[data-view=wishes] .wish-drawer #wish-compose-open { width:calc(100% - 40px); min-height:44px; margin:12px 20px 16px; }
+@media (max-width:420px) {
+ html[data-view=wishes] .wish-drawer .wish-compose { padding:14px 16px; }
+ html[data-view=wishes] .wish-drawer > :is(.wish-feedback,#wish-hint) { margin-inline:16px; }
+ html[data-view=wishes] .wish-drawer #wish-compose-open { width:calc(100% - 32px); margin-inline:16px; margin-bottom:14px; }
+}
+
+/* Kurzer Einstieg ins Wunschformular. */
+.wish-intro{margin:0 0 18px;color:var(--muted);font-size:13px;line-height:1.5}
+.wish-intro strong{display:block;color:var(--gold);font-size:17px;line-height:1.35;margin-bottom:6px}
+.wish-intro p{margin:0}

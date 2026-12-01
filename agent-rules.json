@@ -813,18 +813,19 @@
    {
     "title": "Produkte und Bereiche",
     "content": [
-     "PolaroidK/Knuddels ist das gemeinsame Repository von neun eigenständig versionierten Produktbereichen nach common_standard.prompt.multi_product_repositories. Jeder Bereich besitzt genau einen area_rules-Eintrag mit seiner Bereichswurzel project/<bereich> als scope.",
+     "PolaroidK/Knuddels ist das gemeinsame Repository von zehn eigenständig versionierten Produktbereichen nach common_standard.prompt.multi_product_repositories. Jeder Bereich besitzt genau einen area_rules-Eintrag mit seiner Bereichswurzel project/<bereich> als scope.",
      "project/hall-of-games: Knuddels-UserApp HOG für den Channel Hall of Games (Servercode für die Knuddels-Laufzeit, HTML-Oberfläche, Node.js-Werkzeuge).",
      "project/michasecke: Knuddels-UserApp Michasecke, digitales Wohnzimmer für den Channel michasecke.",
      "project/only-men: Knuddels-UserApp OnlyMen, Kontaktlounge für altersverifizierte Männer ab 18.",
-     "project/emulator: K-UserAppEmulator, lokaler Windows-Emulator (Electron, Node.js) für die drei UserApps.",
+     "project/emulator: K-UserAppEmulator, lokaler Windows-Emulator (Electron, Node.js) für die vier UserApps.",
      "project/mychannel-deploy: MyChannel Deploy, Windows-Programm (C#/WPF, .NET 10, Python-Werkzeuge) für den geprüften FTP-Upload freigegebener UserApp-Stände.",
      "project/kcode-studio: KCode Studio, Windows-Editor für Knuddels-KCode (C#/WPF, .NET 10).",
      "project/quickkeys: Knuddels QuickKeys, Windows-Tastenhilfe für die Moderation (C#/WPF, .NET 10).",
      "project/browser-scripts: BrowserScripts, installierbare Browser-Userscripts für Knuddels (Node.js-Build, Playwright-Prüfungen).",
      "project/anti-extremismus-tool: AntiExtremismusTool (AET), Windows-Programm (C#/WPF, .NET 10) zur lokalen Einordnung von Chattexten nach dem Moderationskatalog; führt keine Sanktionen aus.",
      "Gemeinsame Orte außerhalb der Bereiche: project/api (die externen Knuddels-Repositories UserApps und UserApps.wiki als Submodule, nur Lesereferenz, werden hier nicht verändert), project/assets (gemeinsame Ressourcen des Stamms: knuddels-header.html als Quelle und knuddels-header.png als gerendertes Kopfbild der README) und project/tools (bereichsübergreifende Werkzeuge: check-repository.mjs, cleanup-artifacts.cjs mit Test, render-header.mjs). Das Kopfbild wird mit node project/tools/render-header.mjs aus den Logos der Bereiche neu erzeugt (Playwright-Stand des Bereichs browser-scripts, Microsoft Edge headless); bei geänderten Logos neu rendern.",
-     "Die frühere UserApp K-UA-HartundHerzlich existiert nicht mehr und wird nirgends mehr referenziert. Das fremde Repository MischWerk (YvesBerlin1990) ist seit dem 30. November 2026 vom Emulator abgekoppelt und wird später auf eigenen Auftrag neu eingehängt."
+     "Die frühere UserApp K-UA-HartundHerzlich existiert nicht mehr und wird nirgends mehr referenziert. Das fremde Repository MischWerk (YvesBerlin1990) ist seit dem 30. November 2026 vom Emulator abgekoppelt und wird später auf eigenen Auftrag neu eingehängt.",
+     "MischWerk ist eine vierte Knuddels-UserApp. Entwurf und Entwicklung stammen von YvesBerlin1990; die Rechte liegen bei Radio MischWerk (YvesBerlin1990). Die geltenden Projekt- und Lizenzregeln stehen im Bereich project/mischwerk."
     ],
     "sections": []
    },
@@ -840,10 +841,10 @@
    {
     "title": "Struktur und dokumentierte Abweichung",
     "content": [
-     "Alle neun Bereichswurzeln enthalten noch die innere project/-Ebene ihres früheren Einzel-Repositorys, etwa project/hall-of-games/project/. Das ist eine vorübergehende dokumentierte Abweichung von der flachen Zielstruktur; die area_rules nennen je Bereich das Arbeitsverzeichnis (bei den npm- und .NET-Bereichen project/<bereich>/project, beim Emulator project/emulator/project/Emulator). Die Abflachung erfolgt nur auf eigenen Auftrag je Bereich zusammen mit allen Build-, Workflow-, Skript- und Dokumentationspfaden.",
+     "Alle zehn Bereichswurzeln enthalten noch die innere project/-Ebene ihres früheren Einzel-Repositorys, etwa project/hall-of-games/project/. Das ist eine vorübergehende dokumentierte Abweichung von der flachen Zielstruktur; die area_rules nennen je Bereich das Arbeitsverzeichnis, bei MischWerk project/mischwerk/project/userapp und beim Emulator project/emulator/project/Emulator. Die Abflachung erfolgt nur auf eigenen Auftrag je Bereich zusammen mit allen Build-, Workflow-, Skript- und Dokumentationspfaden.",
      "Temporäre Ausgaben liegen ausschließlich unter build/<bereich>/ im Repository-Stamm (ignoriert). Werkzeuge bilden diesen Pfad relativ zur eigenen Skript- oder Bereichswurzel, nie relativ zum Aufrufverzeichnis. Werkzeugeigene, ignorierte Ausgabeorte innerhalb der Bereiche sind in den area_rules benannt (node_modules/, __pycache__/, project/emulator/project/Emulator/data/ und reports/, .local/ für lokale Konfiguration).",
-     "Die drei UserApps erzeugen ihre FTP-Kandidaten ausschließlich unter build/<bereich>/dist; diese Kandidaten sind nicht versioniert. Fertige geprüfte persönliche Uploadstände und Freigaben liegen unter <Dokumente>\\Releases\\Knuddels User Apps. BrowserScripts behalten ihre versionierten installierbaren Userscripts unter dist/. Die anderen Bereiche besitzen keine versionierte dist/.",
-     "Die Emulator-Laufzeit project/emulator/project/Emulator/ (server.js, package.json, runtime/) ist die gemeinsame Laufzeit der drei UserApps. Die Apps nutzen sie über den relativen Pfad ../emulator/project/Emulator von ihrer Bereichswurzel aus; kein Submodul, keine Kopie, keine Verteilmaschinerie. Die Testsuite des Emulators läuft nur in dessen eigenem Workflow; die App-Workflows installieren die Laufzeit mit npm ci --ignore-scripts --prefix project/emulator/project/Emulator.",
+     "Hall of Games, Michasecke und OnlyMen erzeugen ihre FTP-Kandidaten ausschließlich unter build/<bereich>/dist; diese Kandidaten sind nicht versioniert. MischWerk behält seinen versionierten App-Arbeitsbestand und den bereichseigenen Paketbau. Fertige geprüfte persönliche Uploadstände und Freigaben liegen unter <Dokumente>\\Releases\\Knuddels User Apps. BrowserScripts behalten ihre versionierten installierbaren Userscripts unter dist/. Die anderen Bereiche besitzen keine versionierte dist/.",
+     "Die Emulator-Laufzeit project/emulator/project/Emulator/ (server.js, package.json, runtime/) ist die gemeinsame Laufzeit der vier UserApps. Die Apps nutzen sie über relative Pfade aus ihrem Bereich; kein Submodul, keine Kopie, keine Verteilmaschinerie. Die Testsuite des Emulators läuft nur in dessen eigenem Workflow; die App-Workflows installieren die Laufzeit mit npm ci --ignore-scripts --prefix project/emulator/project/Emulator.",
      "In der Bereichswurzel sind erlaubt: UEBERBLICK.md, project/, dist/ (nur mit Vertrag), CHANGELOG.md, LICENSE, THIRD_PARTY_NOTICES.md, SECURITY.md, Start-.cmd, .gitignore, .gitattributes, .editorconfig, global.json, NuGet.Config. Bereichs-.gitignore enthalten nur bereichseigene Ergänzungen; Bereichs-.gitattributes dürfen nur LF oder Binärdateien festlegen, keine CRLF-Umstellung (Stamm: * text=auto eol=lf, nur *.cmd und *.bat CRLF)."
     ],
     "sections": []
@@ -857,7 +858,8 @@
      "Release-Titel: Knuddels-UserApp HOG <Version>, Knuddels-UserApp Michasecke <Version>, Knuddels-UserApp OnlyMen <Version>, K-UserAppEmulator <Version>, MyChannel Deploy <Version>, KCode Studio <Version>, Knuddels QuickKeys <Version>, BrowserScripts <Version>, AntiExtremismusTool <Version>. Die drei UserApps legen ihren Release ohne Datei-Assets an (der Quellstand am Tag ist die Grundlage für den lokalen FTP-Build); Emulator und die vier Windows-Programme veröffentlichen genau eine unsignierte Setup-EXE; BrowserScripts veröffentlicht die vier dist-Dateien. Download-Links: https://github.com/PolaroidK/Knuddels/releases/download/<bereich>/v<Version>/<Datei>.",
      "MyChannel Deploy übernimmt den Installer aus dem Lauf auf main, dessen Commit der Tag trägt; Tag und main werden deshalb gemeinsam gepusht (oder der Main-Workflow nach dem Tag per workflow_dispatch erneut gestartet).",
      "Fertige persönliche Auslieferungen bei beauftragter Auslieferung unter <Dokumente>\\Releases: Windows\\K-UserAppEmulator, Windows\\MyChannel Deploy, Windows\\KCode Studio, Windows\\Knuddels QuickKeys, Windows\\AntiExtremismusTool sowie Knuddels User Apps\\Hall of Games, Knuddels User Apps\\Michasecke und Knuddels User Apps\\OnlyMen mit Freigabedatei unter Knuddels User Apps\\.freigaben\\<Appname>.json nach common_standard.prompt.release_and_delivery.personal_knuddels_userapps. BrowserScripts haben auf Nutzerentscheid vom 15. November 2026 keine Releases-Ablage. <Dokumente> wird über den Windows Known Folder MyDocuments aufgelöst, nie über einen festen Benutzerpfad.",
-     "Keine Windows-Codesignierung eingerichtet: alle Setups sind unsigniert. Ein Build, Tag oder Release löst keinen FTP-Upload, keinen Knuddels-Neustart und keine produktive Bereitstellung aus."
+     "Keine Windows-Codesignierung eingerichtet: alle Setups sind unsigniert. Ein Build, Tag oder Release löst keinen FTP-Upload, keinen Knuddels-Neustart und keine produktive Bereitstellung aus.",
+     "MischWerk führt Version 0.1.473 und Build 473 in project/mischwerk/project/userapp/package.json. Der vorgesehene Tag ist mischwerk/v0.1.473; ein Release und eine produktive Freigabe benötigen einen eigenen Auftrag."
     ],
     "sections": []
    },
@@ -868,7 +870,8 @@
      "Prüfjobs laufen nur ohne Tag mit permissions contents: read; Release-Jobs nur bei Tag <bereich>/v* mit contents: write und wiederholen die vollständige Prüfung. Jeder Checkout setzt persist-credentials: false. Externe Actions sind repositoryweit einheitlich an überprüfte Commit-SHAs gebunden (checkout 3d3c42e5…, setup-node 949feb24…, setup-dotnet 26b0ec14…, setup-python ece7cb06…, upload-artifact b7c566a7…, download-artifact 37930b1c…); Uploads verwenden retention-days: 1.",
      "Die Artefaktbereinigung project/tools/cleanup-artifacts.cjs behält je Produktbereich höchstens den neuesten vollständig erfolgreichen Lauf innerhalb eines Tages. Die Bereiche liest sie aus den area_rules dieser Datei, die Zuordnung eines Laufs aus dem Präfix seiner Workflow-Datei; ohne eindeutige Zuordnung löscht sie nichts. Neue Workflows mit Artefakten müssen daher ein gültiges Bereichspräfix tragen. Derzeit lädt nur mychannel-deploy-windows.yml Artefakte hoch (Übergabe des Installers an den Release-Job).",
      "Die Stammprüfung project/tools/check-repository.mjs (lokal und in repository-structure.yml) prüft AGENTS.md-Inhalt, genau eine README.md und AGENTS.md, Aufbau und Bereichsliste der agent-rules.json, erlaubte Stammdateien, Submodule, Workflow-Präfixe, Pins, Rechte und retention-days, die Versionsangaben je Bereich gegenüber README und repository_rules sowie die README-Verweise. Die Bereiche prüfen ihre Bereichswurzel selbst (UEBERBLICK.md mit Linkzielen, erlaubte Einträge, dist/-Vertrag, keine Ausgaben außerhalb build/<bereich>/) und enthalten keine Stammprüfungen mehr.",
-     "Der gemeinsame Emulator-Stand wird vor den App-Tests aus der Lockdatei installiert; electron@45 besitzt kein Postinstall, der Emulator-Workflow lädt das Binary deshalb mit node project/emulator/project/Emulator/node_modules/electron/install.js nach."
+     "Der gemeinsame Emulator-Stand wird vor den App-Tests aus der Lockdatei installiert; electron@45 besitzt kein Postinstall, der Emulator-Workflow lädt das Binary deshalb mit node project/emulator/project/Emulator/node_modules/electron/install.js nach.",
+     "mischwerk-ci.yml prüft den MischWerk-Bereich mit der gemeinsamen Emulator-Laufzeit; ein grüner Lauf belegt die ausgeführten Prüfungen, nicht die native Plattformabnahme."
     ],
     "sections": []
    },
@@ -2640,7 +2643,7 @@
      "title": "Kopplung mit den UserApps",
      "content": [
       "Die UserApp-Bereiche hall-of-games, michasecke und only-men nutzen den Emulator ohne Submodul und ohne Kopie über den relativen Pfad project/emulator/project/Emulator/server.js (von einer App-Bereichswurzel project/<app>/ aus ../emulator/project/Emulator/server.js). In der CI der Apps genügt npm ci --ignore-scripts --prefix project/emulator/project/Emulator vor den App-Tests; die eigene Testsuite des Emulators läuft nur in emulator-ci.yml.",
-      "Die eingebaute Registry project/emulator/project/Emulator/emulator.apps.json kennt genau die drei UserApps des Monorepos mit den erzeugten Kandidaten unter den Pfaden ../../../../build/hall-of-games/dist (Port 3101), ../../../../build/michasecke/dist (Port 3103) und ../../../../build/only-men/dist (Port 3104), relativ zum Paketordner; die Strukturprüfung verlangt die jeweiligen Pfade unter build/<bereich>/dist. K-UA-HartundHerzlich existiert nicht mehr; MischWerk (fremdes Repo) wird erst mit einem eigenen Auftrag neu eingehängt und dann ausdrücklich konfiguriert.",
+      "Die eingebaute Registry project/emulator/project/Emulator/emulator.apps.json kennt vier UserApps: ../../../../build/hall-of-games/dist (Port 3101), ../../../../build/michasecke/dist (Port 3103), ../../../../build/only-men/dist (Port 3104) und ../../../mischwerk/project/userapp/app (Port 3105), jeweils relativ zum Paketordner. Die Strukturprüfung verlangt diese tatsächlichen Apppfade. K-UA-HartundHerzlich existiert nicht mehr.",
       "Änderungen an der Laufzeit mit der eigenen Testsuite absichern und bei Bedarf gegen die aus den Quellen gebauten FTP-Kandidaten der drei Apps prüfen, ohne deren Versionen, FTP-Dateien oder dist/-Inhalte zu ändern. Die Ordnerbeobachtung des Desktop-Emulators ist eine lokale Entwicklerfunktion; sie hebt die produktiven appVersion-/Build-Sperren der UserApps nicht auf.",
       "Die offiziellen Knuddels-API-Referenzen liegen genau einmal als Submodule project/api/UserApps und project/api/UserApps.wiki (von der Bereichswurzel aus ../api/UserApps); der Emulator hält keine eigenen Kopien."
      ],
@@ -3162,6 +3165,1092 @@
         "Analyse, Wissensspeicher, Desktop-Integration, Oberflächendarstellung und Paketierung bleiben fachlich getrennt. Bei Strukturänderungen Katalog und Auswertungsregeln inhaltlich unverändert erhalten und durch die Regressionstests prüfen.",
         "Auslieferung nur nach vollständiger Prüfung bereitstellen. Bestehende eigene Installer über den Windows-Papierkorb ersetzen; fremde Dateien erhalten. Aktuelle lokale Auslieferung und veröffentlichter GitHub-Release werden bei beauftragter Veröffentlichung bytegleich abgeglichen.",
         "Actions-Artefakte verfallen nach einem Tag; die automatische Bereinigung muss jüngsten vollständigen Erfolg, laufende Übergaben und Release-Dateien schützen. Ein nur lokal vorbereiteter Workflow ist noch kein erfolgreich ausgeführter GitHub-Lauf."
+       ],
+       "sections": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scope": "project/mischwerk",
+   "includes_descendants": true,
+   "sections": [
+    {
+     "title": "Bereich, Struktur und Auslieferung",
+     "content": [
+      "MischWerk ist die von YvesBerlin1990 entworfene und entwickelte Knuddels-Radio-UserApp; die Rechte liegen bei Radio MischWerk (YvesBerlin1990).",
+      "Quellen, Tests, Medien und Dokumentation liegen unter project/mischwerk/project; die gemeinsame Emulator-Laufzeit liegt unter project/emulator. Version und Build stehen in project/userapp/package.json innerhalb des Bereichs.",
+      "Die bestehende persönliche Uploadablage und das gesonderte Freigabeverfahren bleiben erhalten; ein Repo-Umzug ist keine Freigabe für produktive Übertragungen."
+     ],
+     "sections": []
+    },
+    {
+     "title": "MischWerk – verbindliche Projektregeln",
+     "content": [
+      "Diese Regeln gelten für den Bereich project/mischwerk und ergänzen den gemeinsamen Standard und die Repository-Regeln.",
+      "Version und Build stehen ausschließlich in project/mischwerk/project/userapp/package.json.",
+      "Neuere ausdrückliche Nutzeraufträge gehen vor; App-Berechtigungen, Originalmedien und lokale Auslieferung bleiben geschützt."
+     ],
+     "sections": [
+      {
+       "title": "Zuständigkeit und Lizenz",
+       "content": [
+        "- Otterchen ist Yves (YvesBerlin1990): tatsächlicher Channelinhaber und verantwortlich für die Knuddels-App.",
+        "- Polaroid ist Alex (PolaroidK): freigegebener Verwaltungsnutzer und verantwortlich für Website, Android-App, Live Studio, Musikredaktion und Verwaltung.",
+        "- Rechteinhaber ist Radio MischWerk (YvesBerlin1990). Es gelten alle Rechte vorbehalten nach `LICENSE`; Paketlizenz `UNLICENSED`.",
+        "- Eigene Bilder und Medien sind selbst gestaltet oder mit KI-Unterstützung erstellt und dürfen nicht von Dritten genutzt werden.",
+        "- Fremde Bestandteile samt Lizenz vollständig in `THIRD_PARTY_NOTICES.md` führen und bei jeder neuen Schrift, Bibliothek oder Fremdmedie mitpflegen."
+       ],
+       "sections": []
+      },
+      {
+       "title": "Struktur und Freigabe",
+       "content": [
+        "Bereich project/mischwerk mit UEBERBLICK.md, LICENSE, THIRD_PARTY_NOTICES.md und project/. Fachpfade beziehen sich auf project/mischwerk/project/userapp, soweit nicht anders angegeben.",
+        "Gepflegte ES5-Backendquellen liegen unter src/backend; reproduzierbar erzeugte Laufzeitkopien bleiben versioniert in app/server und app/main.js. Die Browseroberfläche und Laufzeitmedien liegen in app/www.",
+        "project/assets enthält die Originalmedien; project/docs die Dokumentation; deployment die Zielkonfiguration und fünf Auslieferungsmanifeste. Tests und Referenzen werden nicht ausgeliefert.",
+        "Entwurf und Entwicklung der UserApp stammen von YvesBerlin1990. LICENSE und Drittanbieterhinweise bleiben erhalten.",
+        "Lokale Builds und Prüfungen sind keine Freigabe für FTP, echte Knuddels-Updates, Neustarts, Nachrichten oder externe Veröffentlichungen. Diese Aktionen benötigen einen passenden Nutzerauftrag.",
+        "Private Konfiguration, Zugangsdaten, node_modules und persönliche Uploadordner bleiben von Git ausgeschlossen."
+       ],
+       "sections": []
+      },
+      {
+       "title": "Architektur",
+       "content": [
+        "- Kleine fachliche ES5-Module mit klaren Zuständigkeiten; keine zyklischen Abhängigkeiten, doppelten Controller, Timer oder Persistenzwege.",
+        "- Module vor der Zeichengrenze sinnvoll teilen; keine künstliche Minifizierung.",
+        "- `main.js` enthält ausschließlich den kurzen Lade- und Erzeugungsaufruf; der Composition Root `core/composition` verbindet die vorhandenen Dienste.",
+        "- Allgemeine Appzustände atomar über den bestehenden Persistenzadapter speichern. Bot-Einstellungen, offene Musikwünsche und der private Sendeplan-Altbestand besitzen getrennte Speicheradapter.",
+        "- Native Sitzungen und Entwürfe bleiben flüchtig. Die Sendungsautorität liegt ausschließlich in Firebase.",
+        "- Der Zustandsvertrag (Snapshot) enthält keine Moderations-, Queue- oder Handover-Felder; der Verwaltungszustand enthält keine Wunschqueue.",
+        "- Jede ausgelieferte Textdatei und jedes der fünf Manifeste bleibt **strikt unter 9500 Zeichen**, einschließlich tatsächlicher UTF-16-Länge.",
+        "- Ganze benachbarte Module dürfen ausschließlich für die Auslieferung reproduzierbar gebündelt werden; Quellen bleiben modular und lesbar.",
+        "- `Client.includeJS`/`includeCSS` nur im dokumentierten Parserweg verwenden. Einmalige Initialisierung, feste Reihenfolge und ansichtsabhängige Ladepläne erhalten.",
+        "- Gemeinsame Dialogausnahmen explizit behandeln. Optionale Module dürfen fehlen, ohne leere Ersatzcontroller oder versteckte Hintergrundabfragen.",
+        "- Kritisches frühes CSS, Header und Bereitschaftsmarkierung erhalten. `mw-ready` erst nach vollständigem Markup und erforderlichen Ressourcen setzen.",
+        "- Ein langsames Logo blockiert den Start nicht; fehlende Pflichtressourcen sichtbar melden.",
+        "- Den 15-Sekunden-Watchdog erhalten; keine SDK-Hacks und keine unkontrollierten Nachlade- oder Neustartschleifen.",
+        "- Nicht beauftragte Verträge, Rechte, Daten, Originalmedien und Bedienabläufe erhalten. Gemeinsame Helfer nutzen, statt dieselbe Funktion parallel aufzubauen."
+       ],
+       "sections": []
+      },
+      {
+       "title": "Knuddels und K3",
+       "content": [
+        "- Betroffene Signaturen vor API-Änderungen gegen `references/api/` und die aktuelle offizielle Knuddels-UserApps-/K3-/HTMLUI-Dokumentation prüfen.",
+        "- Die beiden Stubs weder ausführen noch im Client laden.",
+        "- Keine erfundenen Plattformmethoden, privaten APIs oder Zugriffe auf fremdes Host-/Parent-DOM.",
+        "- Das Backend bleibt ES5/Rhino ohne Node-, Browser- oder DOM-Abhängigkeiten, mit globalem `App` und dokumentierten Hooks.",
+        "- Kommunikation ausschließlich über dokumentierte Client-/App-Ereignisse. Serialisierte Pakete einschließlich JSON-Hülle bleiben unter 10000 Zeichen und werden nötigenfalls seitenweise übertragen.",
+        "- Identität, Channelanwesenheit und Rechte bei jeder geschützten Lese- oder Schreibaktion aus authentifizierten User-/Session-Objekten bestimmen. Behauptete Namen, IDs und Rollen aus Clientdaten genügen nie.",
+        "- Plattformwerte vor Vergleich oder Persistenz zentral in echte JavaScript-Primitiven umwandeln.",
+        "- Sitzungen mit dokumentiertem `getSessions`/`getOpenTimestamp` und frischen Wrappern abgleichen. Benutzerseitig geschlossene und veraltete Sitzungen erkennen; Schließen idempotent behandeln, ohne doppeltes Entfernen und ohne erfundene `isClosed`-Methode.",
+        "- Begrenzte Wiederholungssperre für 32 erfolgreiche UI-Anfragen: gleiche ID/Aktion nur einmal ausführen, Rechte trotzdem erneut prüfen; fehlgeschlagene Aktionen nicht als Erfolg zwischenspeichern.",
+        "- Eingabeänderungen über die 400-ms-Bündelung übertragen, die lokale Darstellung sofort aktualisieren.",
+        "- Vor Absenden, Schließen oder Bereichswechsel letzte Änderungen senden; nur geänderte Spiegelwerte übertragen und notwendige Quittungen erhalten.",
+        "- Beobachtete Plattformraten sind kein zugesichertes Kontingent.",
+        "- Zustands- und Fehlerdaten begrenzen; keine Zugangsdaten, privaten Ausnahmeobjekte oder Stacktraces an Nutzer übertragen."
+       ],
+       "sections": []
+      },
+      {
+       "title": "Rechte und Verwaltung",
+       "content": [
+        "- Registriert sind ausschließlich `/mw`, `/settopic` und `/update`. Alte Clientaktionen ohne Fachmutation abweisen; keine Ersatzcontroller oder Aliase.",
+        "- `/mw` und `/mw hilfe` zeigen ausschließlich die verfügbaren normalen Aktionen nach tatsächlicher Rolle, ohne Fenster-, HTTP-, Speicher- oder Audioaktion.",
+        "- `/mw admin` öffnet die Verwaltung über den getrennten `canUseAdministration`-Nachweis für authentifizierte, anwesende menschliche Nutzer: Otterchen als tatsächlicher Channelinhaber oder der ausdrücklich freigegebene Polaroid. Polaroid benötigt dafür weder Inhaber- noch Firebase-DJ-Rechte.",
+        "- `canAdminister` ist ausschließlich der Nachweis des echten Inhabers Otterchen. Die Konsolenfreigabe erlaubt zusätzlich `/settopic`, erweitert aber weder `/update` noch andere unabhängige Rechte.",
+        "- Appmanager-, CM- oder Entwicklerrolle allein genügt nicht für `/mw admin`. Appmanager erhalten ausschließlich den Wartungsweg `/update`.",
+        "- Kein Verwaltungsbutton in der Appleiste. Rechte vor verspätetem Öffnen und vor jeder privaten Aktion erneut prüfen; Rechteverlust schließt die geschützte Ansicht.",
+        "- `/mw admin` hat die Reiter Anzeige, Bot-Texte und Verbindung.",
+        "- Anzeige enthält: Design Normal/X-Mas (Feld `theme` mit `normal` oder `xmas`), Lauftext (Text, Ein/Aus, Tempo 32/48/72, Schrift), drei getrennte Optionen für MW-Teamzeichen, Mikrofon und Kopfhörer sowie die öffentlichen Sendungsmeldungen.",
+        "- Fehlende Mikrofon- oder Kopfhörerwerte bedeuten jeweils eingeschaltet; die Teamoption bleibt davon unberührt. Speicheranfragen ohne diese Felder behalten deren aktuelle Werte.",
+        "- Freigegebene Nicks aus Firebase erscheinen ausschließlich lesend mit Mitgliederzahl, Aktualisieren, Pagination und Nickzeilen; keine native Nickeingabe, Ernennung oder Löschbestätigung.",
+        "- Verbindung nutzt den vorhandenen privaten Einstellungscontroller und Speicher. Änderungen nur bei aktueller nativer Teamansicht, authentifiziertem Konsolenberechtigten, passender Sitzung, Revision, Frist und begrenzter Wiederholungssperre.",
+        "- Öffnen, Wechseln, Aktualisieren und Schließen verändern weder Publisher noch Schlüssel oder Freigaben.",
+        "- Schlüssel ausschließlich als Vorhandenseinsflag zurückgeben; vor Versand sowie bei Reiterwechsel, Übernahme und Seitenende löschen, nie in Entwürfen behalten.",
+        "- Ohne neue Eingabe kein Speichern. Explizites Speichern schaltet aus; Aktivieren und Ausschalten sind ausdrückliche Aktionen.",
+        "- Die Verbindung existiert ausschließlich als Reiter in `/mw admin`; Diagnose und Statuslesen regelt der Abschnitt „Zentrale Anbindung“.",
+        "- Die zentrale Firebase-Berechtigung `djBroadcast` und die eindeutige Knuddels-Nickzuordnung bestimmen die lesenden DJ-/Teamprojektionen.",
+        "- Channelanwesenheit des DJs, laufende Knuddels-App und lokale Altrollen sind weder Voraussetzung noch Sendungsautorität. Der tatsächliche Inhaber erhält keine automatische Firebase-Rolle.",
+        "- Gespeicherte PIN-, Profil-, Team-, Kalender- und Original-Wunschdaten aus Altbeständen bleiben privat unangetastet: keine Neuanlage, keine pauschale Löschung, keine Wiederaktivierung. Sie dürfen den Start nicht blockieren."
+       ],
+       "sections": []
+      },
+      {
+       "title": "Native Nicklisten-Icons",
+       "content": [
+        "- Die drei eigenen transparenten PNGs unter `app/www/img/nicklist/` bytegleich erhalten: `team.png` (Team, 32 × 24 px), `listener.png` (Kopfhörer, 24 × 24 px) und `moderator.png` (Mikrofon, 24 × 24 px).",
+        "- `getFullImagePath` löst ausschließlich eigene Bilder auf. Einzige Iconoperationen sind `User.addNicklistIcon(path, imageWidth)` mit Breite 32 für Team und 24 für beide Statusbilder sowie `removeNicklistIcon(path)`.",
+        "- Das Teamzeichen ausschließlich aus einem vollständigen frischen Firebase-Freigabesnapshot und eingeschalteter lokaler Teamzeichenanzeige ableiten. Inhaberstatus allein genügt nicht.",
+        "- Das Mikrofon verlangt den Nick der frischen zentral bestätigten Studio-Sendung.",
+        "- Mikrofon und Kopfhörer besitzen jeweils eine eigene lokale Anzeigeoption; die Teamzeichenoption verändert beide nicht.",
+        "- Das eingeschaltete bestätigte Mikrofon ersetzt den Kopfhörer; bei ausgeschaltetem Mikrofon ist der Kopfhörer nur bei tatsächlich bestätigtem Hören zulässig. Höchstens zwei eigene möglicherweise sichtbare Icons je Nutzer.",
+        "- Der Kopfhörer verlangt fortschreitende Playerwiedergabe ohne Mute bei Lautstärke über null.",
+        "- Keine Option erfindet DJ-Freigabe, Sendung oder Hörstatus. Keine Rechte oder Belohnungen aus Icons oder Hörermeldungen ableiten.",
+        "- `radio/listener` nutzt den vorhandenen Sekundentakt und zwei aufeinanderfolgende plausible Fortschrittsmessungen; kein weiterer Clienttimer, Providerabruf oder Audioweg; die Aktivitätsbestätigung bleibt erhalten.",
+        "- Stop, Mute, Lautstärke null, Medienfehler/Nachladen, unplausibler oder fehlender Fortschritt, Offline und Seitenende melden sofort inaktiv. Ausblenden bei weiterlaufendem Audio ist erlaubt.",
+        "- `mw:listenerPresence` enthält nur `active` und eine strikt steigende positive ganzzahlige `sequence`. Erneuerung ausschließlich als optionales Objekt im 20-Sekunden-Radiorefresh.",
+        "- Nur die eigene aktuelle authentifizierte Radiositzung akzeptieren; Overlays, fremde, ersetzte oder geschlossene Sitzungen und alte Sequenzen abweisen.",
+        "- Serverfrist 45 Sekunden ab Empfang, ausschließlich in flüchtigen Sitzungsdaten; nach Neustart neue Meldungen verlangen.",
+        "- `users/nicklist` beobachtet bestätigte Zustandsänderungen und Radioende und bindet Start, Beitritt, Verlassen, Nutzerlöschung und beide Shutdown-Hooks an. Bekannte Moderatorwechsel sofort abgleichen.",
+        "- Ein gemeinsamer Timeout übernimmt Rechte-/Anwesenheitsprüfung spätestens alle 20 Sekunden, Hörerablauf und Fehlerwiederholung mit 1/2/5/15/30, danach 30 Sekunden. Jede Wiederholung berechnet den aktuellen Sollzustand neu; Shutdown stoppt den Timeout.",
+        "- `users/nicklist-storage` vermerkt je Nutzer höchstens zwei ausschließlich eigene absolute Bildpfade samt Status unter `mischwerk.nicklist-icons.v1` in der bestehenden UserPersistence.",
+        "- Vor jedem add dauerhaft vormerken; fehlgeschlagenes Vormerken verhindert add. Vor Ersatzbildern ungewisse oder unnötige Pfade entfernen. Fehler niemals als erledigte Bereinigung speichern.",
+        "- Start und Wiederbeitritt bereinigen zuerst vorgemerkte Altpfade.",
+        "- Fremde Icons, Sendungszustand und Audio bleiben unberührt; ein Iconfehler rollt keinen bestätigten Fachcommit zurück."
+       ],
+       "sections": []
+      },
+      {
+       "title": "Natives Channel-Thema",
+       "content": [
+        "- `/settopic TEXT` ändert ausschließlich das native Channel-Thema.",
+        "- Bei jedem Aufruf Channelanwesenheit und `canUseAdministration` prüfen: Otterchen als echter Channelinhaber und Polaroid als Mensch dürfen `/settopic` nutzen; Radio-Team-, MCM-, Entwickler- oder Appmanagerrechte allein genügen nicht. Während des Shutdowns ablehnen.",
+        "- Nichtleerer Text mit höchstens 2500 UTF-16-Zeichen einschließlich KCode; fehlenden oder längeren Text ohne Änderung ablehnen.",
+        "- Plattformwerte in einen echten JavaScript-String umwandeln, Inhalt und KCode danach unverändert erhalten. Keine Kürzung und keine Wiederverwendung der Bereinigung des Sendungsthemas.",
+        "- Reserviert sind ausschließlich die Optionen `--buttons` und `--pruefen`; unbekannte mit `--` beginnende Optionen ohne Themenänderung abweisen.",
+        "- Native Buttonfolgen in freien Texten nach der dokumentierten Syntax `°>{button}Beschriftung|ID|call|/befehl<°` einschließlich mehrerer Buttons, IDs und Parameter unverändert weitergeben.",
+        "- Keine lokale KCode-Auswertung, zusätzlichen Botnachrichten oder automatischen Befehlsausführungen beim Setzen.",
+        "- Laut offizieller KCode-Dokumentation sind grafische Buttons auf die PC-App beschränkt.",
+        "- Ausschließlich `KnuddelsServer.getChannel().getChannelConfiguration().getChannelInformation()` mit dokumentiertem `getTopic`/`setTopic(text, true)` verwenden. Gleiches Thema ohne erneute öffentliche Änderung quittieren.",
+        "- Native Plattformpersistenz verwenden; keine zweite App-Persistenz, keine Timer und keine automatischen Schreibvorgänge bei Start oder Neustart.",
+        "- Erst nach erfolgreichem Setzaufruf neutral privat bestätigen; Themeninhalt und native Fehlerdetails weder in die Quittung noch ins Protokoll übernehmen. Eine fehlgeschlagene Privatantwort löst keinen zweiten Setzversuch aus.",
+        "- Radio, Sendungsthema, Lauftext, Audio und bestehende Entwürfe bleiben unabhängig."
+       ],
+       "sections": [
+        {
+         "title": "Themenvorlage `--buttons`",
+         "content": [
+          "- `/settopic --buttons` baut serverseitig die Radio-MischWerk-Vorlage mit genau drei Buttons: Lieblings-MyChannel (`/edit setlmc`), Homepage und Channelinfo (`/info`). Die Chat-Eingabe enthält damit selbst keinen Button-KCode.",
+          "- Drei vorhandene Bildbuttons aus `app/www/img/welcome/` über `KnuddelsServer.getFullImagePath` auflösen, vor KCode-Einbettung validieren und mit nativen Bildlinks verknüpfen.",
+          "- Der Homepage-Bildbutton öffnet nach Nutzerklick `https://www.radio-mischwerk.de`; keine automatische Navigation.",
+          "- Die drei Bildbuttons behalten ihre vorhandene Gestaltung und ihre Originalmaße von 170 × 44.",
+          "- Ausschließlich native Bildlinks verwenden; keine erfundenen CSS- oder Textfarbenparameter und keine zusätzlichen Symbole.",
+          "- Sendername in Appleisten-Gold `230,199,123` (Gold bleibt der Akzent am Sendernamen), Spruch in neutralem Hellgrau `232,232,232`. Fettschrift ohne zusätzliche Unterstrich-Umschaltung.",
+          "- Die gesamte Vorlage einschließlich der Buttons mit `°>CENTER<°` mittig ausrichten.",
+          "- Nach dem Sendertext mit `°#r°°#r°` eine leere Abstandszeile einfügen und die Buttonzeile erneut mit `°>CENTER<°` beginnen.",
+          "- Nach dem sichtbaren Inhalt die Abschlussfolge `°#r°°>LEFT<°` verwenden (Zeilenumbruch, Farbreset, Links-Reset).",
+          "- Weder nacktes `#` noch JavaScript-LF ersetzen die native KCode-Anweisung `°#r°`.",
+          "- Diese Formatierung gilt nur für die erzeugte Vorlage; freie `/settopic TEXT`-Eingaben bleiben unverändert. Keine Ausrichtung oder Styles an Appleiste, Lauftext oder umgebendem Chat ändern.",
+          "- Bestehende Themen werden ausschließlich durch erneutes `/settopic --buttons` aktualisiert, nicht automatisch bei Start oder Update.",
+          "- Nach dem Setzen das Thema direkt zurücklesen und unveränderten Text oder Abweichung einschließlich ursprünglicher und gespeicherter Buttonzahl neutral melden.",
+          "- Abweichendes oder fehlgeschlagenes Rücklesen nie als bestätigte unveränderte Speicherung ausgeben; nach dem Setzen weder erneut schreiben noch zurückrollen."
+         ],
+         "sections": []
+        },
+        {
+         "title": "Prüfoption `--pruefen`",
+         "content": [
+          "- `/settopic --pruefen` liest ausschließlich Zeichen- und Buttonzahl des aktuellen nativen Themas: kein Setzen, keine Rohtext- oder KCode-Ausgabe."
+         ],
+         "sections": []
+        }
+       ]
+      },
+      {
+       "title": "Native Ansichten und Entwürfe",
+       "content": [
+        "`ui/content` erzeugt und versendet native Inhalte; `ui/sessions` besitzt deren Zuordnung und Schließen. Radio ist eine eigene Headerbar; Wunschbox, Verwaltung und Sendeplan sind jeweils frische native Overlays.",
+        "",
+        "| Ansicht | Native Vorgabe |",
+        "| --- | --- |",
+        "| Radio | Erzeugung mit 176 px ohne bzw. 220 px mit Lauftext; danach misst `radio/viewport` die tatsächliche Fläche (Größenweg und Raster im Abschnitt „Oberfläche“) |",
+        "| Sendeplan | 640 × 320 px Anfangsgröße; natürliche Inhaltshöhe bis höchstens 600 px über `HostFrame.setSize`, danach eine Listen-Scrollfläche |",
+        "| Wunschbox | 480 × 340 px Anfangsmaß; natürliche Höhe ab Öffnen, bei Eingabe und Bestätigung über `wishes/window` |",
+        "| Verwaltung | 500 × 560 px, feste Größe, ein Inhalts-Scrollbereich für Bot-Texte |",
+        "",
+        "- Die Radioleiste öffnet beim Start und Channelbeitritt automatisch; es gibt keinen manuellen Radio-Öffnungsbefehl. Doppelte Autostart-Hooks starten Audio nicht neu.",
+        "- Radio ist für alle Rollen unmittelbar zugänglich: keine Sperrfläche, Werbung oder zusätzliche MP3-/Audioinstanz.",
+        "- Das Altflag `curtainClosed` beim Normalisieren entfernen und erst beim nächsten regulären Commit bereinigt speichern; keine zusätzliche Startschreibaktion.",
+        "- SDK-Ersetzung und die tatsächlich zurückgegebene Sitzung verwenden. Keine zusätzliche manuelle Schließkaskade, gemeinsame versteckte `switchView`-Oberfläche oder Vorladung aller Ansichten.",
+        "- Öffnen über die Prepare-/Token-/Ready-Quittung mit Sequenz, Revision, Busy-Zustand und begrenztem Timeout absichern. Frühes Ready und Wiederholung derselben Anfrage erzeugen kein zweites Fenster.",
+        "- Nach erfolgreichem Versand macht ein Benachrichtigungsfehler den bestätigten Zustand nicht rückgängig.",
+        "- Den Wunschcontroller in Radio und Oberfläche gepaart erhalten.",
+        "- Private Ansichts-Caches beim Verlassen, bei Rechte-, Nutzer- oder Quellwechsel und beim Schließen bereinigen; kein fremder Entwurf oder Zustand im nächsten Fenster.",
+        "- Entwürfe, Fokus und Auswahl über die vorhandenen Wege erhalten; verspätete Zustände überschreiben keine jüngeren Eingaben.",
+        "- Transportgrenzen für Entwürfe: Verwaltung bis 4100 JSON-Zeichen, alle übrigen Entwürfe (Wunschbox, Sendeplan) bis 2500.",
+        "- Die native Ladeabdeckung der Overlays verwendet `#0f1114`; frühe und fertige HTML-Menüflächen folgen dem Abschnitt „Oberfläche“ (Menüs). Radio nutzt seinen eigenen Headerweg.",
+        "- Optionale Hosteigenschaften dürfen fehlen oder werfen. Keine pauschale Zusage, dass native Plattformfenster nie flackern.",
+        "- Alle Menüs bleiben Overlays. Kleine Ausgangsflächen durch natürliche Höhe, vorhandene Inhaltsseiten und Scrollwege ergänzen.",
+        "- Frühen und fertigen Kopf gleich vermessen; Overlayinhalt und Fensterhöhe erst nach geladenem CSS und abgeschlossenem lokalem Schriftladen freigeben.",
+        "- Fehlende Schrift-API oder fehlgeschlagene Schriftdateien erlauben lesbare Rückfallebenen; langsame Logos blockieren nicht.",
+        "- Die beiden gemeinsamen lokalen Schriftdateien dürfen per regulärem Font-Preload früh laden; dessen Fehlschlag ist kein Pflichtmodulfehler.",
+        "- Bestehenden Bereitschaftstimer und Watchdog verwenden; keine zusätzliche Startschleife.",
+        "- Vorhandene HostFrame-/Größenwege und stabile Fähigkeiten nutzen. Headerbars ignorieren laut offizieller setSize-Referenz die Breite und dürfen 0 verwenden; andere Ansichten verwenden Breite 0 nur im vorgesehenen STAPP-Weg.",
+        "- Gleiche Zielgröße nicht erneut anfordern; keine Wiederholungsschleifen, Min-/Max-/Resizable-Timer oder Schrumpfkaskaden.",
+        "- Themenfeld und Rückmeldungen mit reserviertem Platz stabil halten. Fehler erhalten Eingaben; Fokus nur auf vorhandene sichtbare Elemente zurückgeben."
+       ],
+       "sections": []
+      },
+      {
+       "title": "Wiedergabe (STREAMPANEL)",
+       "content": [
+        "- Einziger aktiver Anbieter ist STREAMPANEL/SPCast. Nur bestätigte eigene HTTPS-Audio-/Datenadressen, erlaubte Hosts und explizite Format-, Feld- und Statuszuordnungen verwenden.",
+        "- Keine Encoder- oder Managerdaten im Frontend. Öffentliche Datenquellen brauchen passende CORS-Freigaben.",
+        "- Der Live-Metadatenweg vom eingerichteten DJ-Encoder über den verwendeten Mountpoint ist eingerichtet. Keinen erneuten Betriebsnachweis oder zusätzliche Firebase-/Webhook-Anbindung voraussetzen; daraus keine allgemeine Encoder-Kompatibilitätszusage ableiten."
+       ],
+       "sections": [
+        {
+         "title": "Audioverbindung",
+         "content": [
+          "- `radio/connection` besitzt allein Audioelement, Quelle, Hörwunsch, Media-Ereignisse und höchstens einen Wiederverbindungstimer.",
+          "- Metadaten, Status, Studio und Channelzustand stoppen oder verzögern Audio nicht. Nur ein tatsächlicher Wechsel oder Entfall der Audioadresse verwirft den Hörwunsch.",
+          "- Audio beginnt ausschließlich nach bewusstem Play-Klick. Vorher keine Quelle setzen; im HTML keine `preload=none`-Vorgabe am Audioelement.",
+          "- Jeder Startversuch (`connect`) setzt synchron im Klickablauf `preload=auto`, die Quelle und `load()` und ruft danach `play()` auf; kein verzögertes `load()` nach `play()`.",
+          "- Startwege je Verbindungsversuch zyklisch 4, 1, 2, 3: Der erste Versuch nach bewusstem Play verwendet Variante 4, jede weitere Verbindung desselben Hörwunschs die nächste Variante. Den Versuchszähler ohne Diagnosehelfer direkt im Verbindungscontroller halten und bei bewusstem Stop zurücksetzen.",
+          "- Variante 1 (Standardablauf) ruft `audio.play()` direkt auf.",
+          "- Variante 2 setzt vor `play()` vorübergehend `muted=true` und stellt den vorherigen Wert bei `playing` oder beim Aufräumen wieder her.",
+          "- Variante 3 startet erst nach `canplay`, auch nicht vorher über das Drei-Sekunden-Fortsetzen.",
+          "- Variante 4 ruft die Play-Prototypmethode aus genau einem eigenen unsichtbaren `about:blank`-iframe über `np.call(audio)` auf demselben Audioelement auf.",
+          "- `radio/realm` besitzt ausschließlich diesen lokalen Realm; Audioaufrufe bleiben allein in `radio/connection`. Das iframe bei Bedarf einmal anlegen, über Stop, Retry und erneuten Play-Klick wiederverwenden und bei `pagehide` über die eigene Referenz entfernen.",
+          "- Unverfügbarkeit des Realms über den PLAY_FAILED-/Retryweg behandeln. Kein fremdes Host-/Parent-DOM, kein zweiter Stream, kein zusätzlicher Timer.",
+          "- Dieses Startverhalten gilt für alle Nutzer im Channel und ist vollständig zu erhalten.",
+          "- START_TIMEOUT beträgt 30000 ms ab `connect` bis zum ersten nachgewiesenen Fortschritt.",
+          "- `playing`, `canplay` und `loadeddata` verkürzen die Frist ohne Fortschritt weder auf 15 Sekunden noch beginnen sie sie neu; sie räumen den vorhandenen Timeout auf und führen denselben einzelnen Beobachter weiter.",
+          "- Erst nach Fortschritt gilt der 15-Sekunden-Stillstandsschutz.",
+          "- `NotAllowedError` beendet Hörwunsch und Timer und zeigt „Tippen zum Starten“ im zugänglichen Wiedergabestatus; ohne neuen Klick kein automatischer Versuch und kein START_TIMEOUT.",
+          "- Buffering und kurze Engpässe erhalten Quelle und Puffer.",
+          "- Bei unbeabsichtigter Pause, echtem Ende, Fehler oder Stillstand mit bestehendem Hörwunsch über den begrenzten Backoff bis 30 Sekunden erneut verbinden; höchstens ein Versuch ausstehend.",
+          "- Fortsetzen innerhalb von `radio/connection` und dessen Sekundentakt: Bei Hörwunsch, ohne ausstehenden Retry und mit durchgehend `audio.paused` sowie `readyState >= 3` länger als drei Sekunden `play()` auf derselben Quelle versuchen.",
+          "- Höchstens drei zusätzliche Fortsetzungsaufrufe je `connect`, jeweils erneut nach dieser Wartezeit; erst nach ausgeschöpftem Budget und weiterer Wartezeit `retry(PLAYBACK_INTERRUPTED)` auslösen.",
+          "- Ende, Medienfehler und `NotAllowedError` behalten ihren eigenen Abbruchweg.",
+          "- Die Fortsetzungsbeobachtung bei weggefallener Voraussetzung zurücksetzen; das Budget erst beim nächsten `connect` erneuern. Pauseereignisse dürfen es nicht umgehen.",
+          "- Fehlergründe intern aus festen Medien- und Play-Fehlerklassen bestimmen und vor `pause`/`load` erhalten. Erfolgreiche Wiedergabe, bewusster Stop und Quellenwechsel löschen den Grund.",
+          "- Unter Appleiste und Lauftext keine Fehler-, Buffering- oder Diagnosezeile und keine dafür reservierte Fläche. Fehler oder Wiederverbindungen lösen keinen Größenauftrag aus.",
+          "- Stop, Quellenwechsel und Seitenende räumen Versuche auf; alte Promises per Generation verwerfen. Überholte Play-Promises brechen keinen neueren Aufruf ab.",
+          "- Keine Wiedergabefehler- oder Erholungslogs beim Nutzer: keine Datensammlung, Methoden-/Umgebungsproben, Medienverläufe, Resolve-Nachmessungen oder Clientübertragung; kein Ersatzlogger und kein zweiter Diagnosemechanismus.",
+          "- Veraltete `mw:playback.error`-Ereignisse ohne Auswertung, Antwort oder Fachänderung verwerfen. Reguläre datensparsame Backendwarnungen und App-Lifecycle-Logs bleiben erhalten."
+         ],
+         "sections": []
+        },
+        {
+         "title": "Lautstärke",
+         "content": [
+          "- Ein bewusster neuer Start beginnt standardmäßig und höchstens mit 30 %; geringere gespeicherte Werte und Mute respektieren.",
+          "- Innerhalb desselben Hörwunschs bleiben manuelle Werte bis 100 % auch bei Mute, Retry und Wiederherstellung erhalten.",
+          "- Neutrale goldene Anzeige bis 100 %; keine rote Warnzone, Warnklasse oder Warnsymbole.",
+          "- Keine erfundene dB-SPL-Sicherheit, AudioContext-/FFT-Steuerung oder Lautstärkeregler im Server."
+         ],
+         "sections": []
+        },
+        {
+         "title": "Titel, Modus und Status",
+         "content": [
+          "- Titel, AutoDJ-/Live-Modus und Übertragungsstatus mit getrennten Abrufzyklen führen: Titel zwei Sekunden nach Abschluss, Modus fünf Sekunden, Status bei laufender oder unklarer Übertragung 30 Sekunden, bei bestätigter Sendepause zwei Sekunden bis zur Rückkehr.",
+          "- Den ersten Titel sofort parallel zum Status lesen; gelieferte Titel sofort darstellen.",
+          "- Titelfehler mit 2/4/8/16/30 Sekunden begrenzt zurücknehmen und nach Erfolg zurücksetzen; Modus- und Statusfehler behalten 30 Sekunden.",
+          "- `radio/requests` besitzt je URL genau einen Auftrag mit Cacheparameter, 10-Sekunden-Timeout und echtem Fetch-/XHR-Abbruch.",
+          "- Vor Quellenwechsel, Hintergrund oder Seitenende alle alten Aufträge abbrechen und Timer löschen; bei Sendepause nur Titel und Modus beenden.",
+          "- Neue Antworten durch Generation und Revision schützen; ein später Altabschluss löscht keinen neuen Auftrag.",
+          "- Neue Titel erneuern keine Modusprüfzeiten; boolesche Modusfelder aus Titelmetadaten haben Vorrang.",
+          "- Nur die sichtbare Radioansicht liest Daten; die Rückkehr beginnt frisch. Fetch mit `no-store`/`omit` und XHR-Fallback. Keine Providerabfragen oder Audioproben in Overlays.",
+          "- Einzige Titelquelle ist `https://mischwerk.sp.radio.fm/currentsong?sid=1` mit `metadataFormat` `spcast-shoutcast-song`, bestätigtem CORS und genau einer Songzeile.",
+          "- Nur `text/plain` oder `text/html` zusammen mit strenger Zeilenprüfung akzeptieren. HTML-Markup, JSON-Antworttypen, überlange, mehrzeilige, leere und Unknown-Zeilen abweisen; bei Fehlern die letzte gültige Anzeige erhalten.",
+          "- Kein paralleler Ersatzabruf und kein SSE-Probeabruf im Betrieb.",
+          "- Jeder Titelabruf erhält einen eindeutigen `_mw`-Zeit-/Zählparameter unter Erhalt von `sid=1`, auch bei XHR. Die Statistik bleibt exakt `/statistics?json=1` ohne Zusatzparameter.",
+          "- Optionale Anbieterzusätze ab `|` abschneiden und am ersten exakten ` - ` in Interpret und vollständigen Resttitel trennen; ohne zwei vollständige Teile den Originaltitel erhalten.",
+          "- Nur `textContent` verwenden; Titel über Interpret darstellen; deren Gestaltung bleibt unverändert. `radio/metadata` bleibt reiner Parser; andere explizite JSON-Feldzuordnungen bleiben unterstützt.",
+          "- SPCast-Streamidentität, bestätigte Status-/Moduszuordnung und 90-Sekunden-Frische prüfen; unbekannt bleibt unbekannt."
+         ],
+         "sections": []
+        },
+        {
+         "title": "Aktivitätsbestätigung",
+         "content": [
+          "- 1-Sekunden-Heartbeat mit 3-Minuten-Fälligkeit: Nur echter endlicher Audiofortschritt ohne Pause, Ende, Seek oder Fehler, eine passende frische akzeptierte `mw:refresh`-Antwort und anschließender weiterer Fortschritt erlauben `Client.executeSlashCommand('/confirm')`.",
+          "- Bei tatsächlich fortschreitender Medienzeit genügt `readyState` 2; Pufferreserve allein ist kein Wiedergabenachweis.",
+          "- Alle Aktivitätsfristen verwenden dieselbe monotone Uhr wie `radio/connection`, einschließlich Rücksprungschutz ohne Performance-API. Buffering setzt den Termin nicht zurück.",
+          "- Stop, Quellenwechsel und Seitenende löschen die Voraussetzungen; eine verlorene oder fremde Quittung ist kein Nachweis.",
+          "- Erst ein tatsächlich ausgeführtes `/confirm` setzt die nächste 3-Minuten-Frist.",
+          "- Eine verlorene Leseantwort frühestens nach 10 Sekunden über den vorhandenen Weg erneut lesen; kein Extratimer und kein ungeprüfter Slashaufruf.",
+          "- Eine fehlende API bricht Audio nicht ab. Keine `ui.active`-Tricks, künstlichen Klicks oder sichtbaren Chatnachrichten."
+         ],
+         "sections": []
+        }
+       ]
+      },
+      {
+       "title": "Wünsche und Sendungsanzeige",
+       "content": [],
+       "sections": [
+        {
+         "title": "Sendungsanzeige",
+         "content": [
+          "- Web, Android und Knuddels verwenden dieselbe frische zentrale Studio-Projektion für Thema, Moderator und Wunschbox.",
+          "- MischWerk Live Studio steuert Sendung und Übergabe. Maßgeblich ist ausschließlich die zentral bestätigte `live`/`onAir`-Projektion; reserviert, Kandidat, suspendiert, unterbrochen oder unklar ist keine Live-Sendung. Bei einer Übergabe wird die neue Quelle erst nach dem alten Outro und bestätigter Trennung vor dem neuen Intro maßgeblich; eine stumme Kandidatenüberlappung begründet keine Moderation.",
+          "- Keine lokale Ersatzautorität und keine automatische Endmeldung aus Lease- oder Transportablauf.",
+          "- Bestätigte Moderation zeigt „Es moderiert“ und den echten Nick.",
+          "- Ein Anbieter-Live-Modus allein ersetzt keine bestätigte Moderation. Ohne gültige Projektion lautet die Anzeige wie im Web „Moderation derzeit nicht verfügbar“.",
+          "- Unabhängig bestätigter AutoDJ zeigt „MischWerk am Pult“; dessen Anzeigenachweis gilt höchstens 45 Sekunden.",
+          "- Die Studio- und Themenanzeige bleibt vom Providerstatus unabhängig. Nach Verbindungsverlust keinen alten Nick als aktuell behaupten.",
+          "- Öffentlicher Sendername ist `Radio MischWerk`.",
+          "- Das Sendungsthema kommt nur aus der frischen zentralen Projektion, höchstens 80 Zeichen; leeres Thema ist zulässig. Die sichtbare Ersatzbeschriftung ist kein gespeicherter Themenwert.",
+          "- Das native Channel-Thema über `/settopic` bleibt unabhängig."
+         ],
+         "sections": []
+        },
+        {
+         "title": "Wunschabgabe",
+         "content": [
+          "- Ein freies Pflichtfeld bis 300 Zeichen; keine getrennten Interpret-, Titel- oder Grußfelder, keine Historie, Namensanzeige oder künstliche Gesamt-, Nutzer- oder Zeitbegrenzung.",
+          "- Links ohne Auflösen fremder URLs prüfen. Unicode sowie führende und innere Zeichen nach dem bestehenden Eingabevertrag erhalten.",
+          "- Native Abgabe über `mw:wish.submit`/`mw:wish.receipt` aus der tatsächlichen aktuellen Sitzung.",
+          "- Zuerst einen stabilen Eintrag in der paginierten `mischwerk.wishes.v3`-Outbox speichern. Dieser lokale Commit meldet ausschließlich ausstehende Übertragung.",
+          "- Erst die passende individuelle Firebase-Commitquittung bestätigt Annahme, Status und absoluten globalen Platz; globales HTTP-accepted genügt nicht.",
+          "- Die clientseitige Bestätigungsfrist beträgt 25 Sekunden (zehn Sekunden Versandwartezeit, zehn Sekunden HTTP-Frist und Channelantwort); sie verzögert keinen Versand.",
+          "- Fehler und verlorene Quittungen erhalten Text und identische Wiederholungskennung über erneutes Senden und Neustart.",
+          "- Die Wunsch-ID `knuddels:<appNamespace>-<id>` bleibt dauerhaft stabil. Besitzer als HMAC-SHA256 des bestehenden Sync-Secrets über `mw-owner-v2:<appNamespace>:<nativeUserId>` pseudonymisieren.",
+          "- Keine native Nutzer-ID, fremden Texte oder vollständige Queue an HTMLUI übertragen.",
+          "- Eigene Statusabfragen ausschließlich gegen tatsächlich gesendete ID und Besitzerbindung übernehmen; Einzelrevisionen beachten. Nach 45 Sekunden ohne passende Einzelbestätigung keinen alten Platz oder Regieschritt bestätigen.",
+          "- Firebase führt Queue, Thema, Wunschbox und die drei Regieaktionen `accept`/`prepare`/`done`. Keine Umsortierung.",
+          "- Historische Zustände und Wiederholungsbelege erhalten; alte `playing`-/`discarded`-Belege sind keine neuen Regieaktionen.",
+          "- Die native UI besitzt weder Vollqueue noch Empfangs-, Vorbereitungs- oder Abschlussrechte.",
+          "- Wunschboxbutton und Abgabe verlangen eine frische zentrale Studio-Sendung mit bestätigter Freigabe; kein Inhaber-Sonderbetrieb.",
+          "- Ende, unbekannter oder ausgelaufener Zustand und Transportstillstand sperren Anzeige und Abgabe konservativ; Radioaudio läuft unabhängig weiter.",
+          "- Eigener Wunschstatus zeigt Angenommen, In Vorbereitung und Gespielt. Historisches `playing` erscheint als In Vorbereitung; alte Endbelege und `discarded` bestätigen kein Abspielen.",
+          "- Nur ein frischer ausdrücklicher `done`-Beleg für einen neuen eigenen V2-Wunsch darf Gespielt melden."
+         ],
+         "sections": []
+        },
+        {
+         "title": "Speicherung und Löschung",
+         "content": [
+          "- Snapshot-Seitensätze bis 10000 UTF-16-Zeichen und unter 90000 JSON-Bytes je Objekt verwenden; den Index zuletzt atomar umschalten.",
+          "- Vor dem Commit keine RAM- oder Erfolgsmutation. Fehlende oder ungültige bestätigte Seiten niemals als leere Queue überschreiben; nicht referenzierte Seiten gezielt bereinigen.",
+          "- Kein zweiter Speicheradapter und keine feste Gesamtzahlgrenze.",
+          "- Eindeutig bestätigte Endzustände und Abweisungen entfernen Texte und Nicks der V2-Outbox; ausschließlich die erforderliche technische Wiederholungskennung samt Textdigest bleibt.",
+          "- Nutzerlöschung vermerkt zuerst einen dauerhaften zentralen Besitzer-Löschauftrag und sperrt erneute Abgabe; erst die passende Einzelquittung markiert ihn als übernommen.",
+          "- Löschmarker bleiben dauerhaft und haben Vorrang vor späterem Retry.",
+          "- Ein Wunsch-Purgefehler verhindert die übrige Nutzerbereinigung nicht.",
+          "- Lokale Legacy-Wunschoriginale bleiben privat gespeichert, ohne Fachautorität. Ihre Bereinigung erfolgt nur nach ausdrücklichem Auftrag, nie allein aus `station.authority` `studio` abgeleitet."
+         ],
+         "sections": []
+        },
+        {
+         "title": "Wunschanzeige",
+         "content": [
+          "- Eigener Wunschtext, Platz, Status und Anzahl weiterer eigener Wünsche stehen ausschließlich im privaten Wunschbereich der Radioleiste (Platzierung im Abschnitt „Oberfläche“).",
+          "- Die Wunschbox zeigt nach bestätigter Abgabe nur die kurze Fünfsekunden-Versandquittung und „Weiteren Wunsch eingeben“.",
+          "- Beim erneuten Öffnen keine alte Quittung, keine Live-Statusansicht und keine Zurück-zum-Radio-Taste. Ausstehende Übertragung und Fehler bleiben sichtbar.",
+          "- Entwurf, Fokus, weitere Eingabe, Schließen, 400-ms-Bündelung und derselbe Radio-Wunschcontroller bleiben erhalten."
+         ],
+         "sections": []
+        }
+       ]
+      },
+      {
+       "title": "Öffentliche Studio-Meldungen",
+       "content": [
+        "Nur explizite frische zentrale Start-, Ende- und Übergabeereignisse nach dauerhaftem lokalem Vorabbeleg über `sendPublicMessage` des Standardbots höchstens einmal versuchen, mit korrekt maskierten zentral bestätigten Nicks:",
+        "",
+        "- Beginn: 🎙️ {Nick} betritt das Studio – ab jetzt live ON AIR bei Radio MischWerk!",
+        "- Ende: 🎙️ {Nick} verlässt das Studio – danke fürs Zuhören und bis zum nächsten Mal bei Radio MischWerk!",
+        "- Übergabe: 🎙️ {Bisheriger Nick} macht Platz im Studio – {Neuer Nick} ist jetzt live ON AIR bei Radio MischWerk!",
+        "",
+        "- Eine Übergabe verwendet nur die kombinierte Meldung.",
+        "- Das erste Snapshotlesen bleibt still. Cursor, Sequenz und Epoche vor dem Botversuch im vorhandenen Adapter speichern.",
+        "- Refresh, Neustart, Timeout, Leaseablauf und unbekannter Zustand erzeugen keine Ersatz- oder Endmeldung.",
+        "- Bei ausgeschalteten Meldungen (Option unter `/mw admin` → Anzeige) Ereignisse ebenfalls quittieren, ohne späteres Nachholen.",
+        "- Speicher- und Botfehler steuern keine Sendung und lösen keine doppelten Botversuche aus."
+       ],
+       "sections": []
+      },
+      {
+       "title": "Begrüßung",
+       "content": [
+        "Das Backendmodul `users/greetings` begrüßt echte menschliche Channelbeitritte öffentlich mit Text und Profilfoto. Eine private Button-Nachricht wird nicht gesendet."
+       ],
+       "sections": [
+        {
+         "title": "Ablauf",
+         "content": [
+          "- Den öffentlichen Begrüßungsweg unmittelbar zu Beginn von `runtime.userJoined` vor Nicklistenabgleich und Radioöffnung ausführen.",
+          "- Den bestehenden Beitrittsschutz verwenden und den öffentlichen Versand gegen Fehler absichern.",
+          "- Keine künstliche Wartezeit und kein zweiter Versand der öffentlichen Begrüßung; separat konfigurierte private Beitrittsnachrichten sind möglich. Die Aufrufreihenfolge kontrolliert keine fremden Bot- oder Systemmeldungen und keine clientseitigen Bildladezeiten.",
+          "- Beim Appstart bereits Anwesende nur flüchtig merken und nicht nachträglich begrüßen.",
+          "- Doppelte Beitrittshooks, Refresh, Ansichtsöffnung und Rollenänderung bleiben ohne Zusatzmeldung; nach echtem Verlassen wieder begrüßen.",
+          "- Keine Timer, Persistenz, Foto- oder Besucherhistorie und keine neuen öffentlichen API- oder UI-Daten.",
+          "- Versandversuch vorab merken; Botfehler datensparsam protokollieren, niemals ungewiss wiederholen und Radio oder Wünsche nicht beeinträchtigen.",
+          "- Flüchtige Marker bei Verlassen, Nutzerlöschung und beiden Shutdown-Hooks bereinigen.",
+          "- Apprechte, automatische Inhaberrechte und Studioansagen bleiben unberührt; aus der Begrüßung keine Studioanmeldung oder LIVE-Bestätigung ableiten."
+         ],
+         "sections": []
+        },
+        {
+         "title": "Öffentliche Begrüßung",
+         "content": [
+          "- Standardbegrüßung für alle Rollen: „Willkommen bei Radio MischWerk, {Nick}. Viel Spaß beim Zuhören.“ Bis zu drei aktivierbare Varianten sind in der Verwaltung pflegbar.",
+          "- Keine rollenabhängige Textwahl; bei mehreren aktiven Varianten wählt die App zufällig eine aus.",
+          "- In der unveränderten Standardvorlage den ersten Satz „Willkommen bei Radio MischWerk, {Nick}.“ mit dem dokumentierten Schriftschnitt `°>{font}RobotoBold<°`, KCode `°16°` und Appleisten-Gold #e6c77b (`°[230,199,123]°`) hervorheben; keine eigene `_`-Fettschrift um Satz oder Nick.",
+          "- In der Standardvorlage nach dem ersten Punkt mit `§` die Formatierung und anschließend mit `°r°` Farbe und Größe zurücksetzen; danach genau ein Leerzeichen und „Viel Spaß beim Zuhören.“ in normaler Channelschrift in derselben Nachricht.",
+          "- Die Standardvorlage verwendet keinen festen Zeilenumbruch (`°#°`, CR, LF); die Zeilenaufteilung bleibt dem Client überlassen.",
+          "- Den Nick über `User.getProfileLink(displayText)` desselben authentifizierten Users mit seinem Profil verknüpfen; das Ziel nie aus Clientdaten oder Slashtext konstruieren.",
+          "- Den sichtbaren Nick mit `escapeKCode` und einem genau einmal maskierten Linktrenner einsetzen; Dollarzeichen und Vorlagenmarker bleiben wörtlich.",
+          "- Kein HTML/CSS, keine externe Schrift und kein zusätzliches Symbol.",
+          "- Ein vorhandenes Profilfoto aus `User.hasProfilePhoto`/`getProfilePhoto(24,24)` genau einmal ganz ans Ende setzen, nach dem letzten Punkt mit genau einem trennenden Leerzeichen.",
+          "- 24 × 24 ist der Größenwunsch; keine erfundene KCode- oder CDN-Skalierung ergänzen.",
+          "- Ausschließlich die authentifizierte Plattformadresse in einen eigenständigen dokumentierten KCode-Bildtag setzen.",
+          "- Für das Foto `getProfileLink` nur mit dem Anzeigetext „Profil öffnen“ aufrufen, aus dem begrenzten gültigen Link das unveränderte Profilziel übernehmen und erst danach den Bild-Linktrenner `<>--<>` einsetzen.",
+          "- Foto-URL und Bild-Steuerzeichen niemals als `displayText` übergeben, damit Formatierung oder Maskierung der Profilfunktion den Bildtag nicht verändert.",
+          "- Keine selbst erfundenen Profilziele, verschachtelten Linktags, Fotoablage oder Clientdaten.",
+          "- Fehlendes oder fehlerhaftes Foto lässt den Text bestehen; unsichere Bildtags auslassen.",
+          "- Fehlerhafte, leere oder überlange native Links: Nick bzw. Foto unverlinkt als Rückfallebene."
+         ],
+         "sections": []
+        }
+       ]
+      },
+      {
+       "title": "Lauftext",
+       "content": [],
+       "sections": [
+        {
+         "title": "Bearbeitung und Speicher",
+         "content": [
+          "- Den Lauftext ausschließlich unter `/mw admin` → Anzeige durch den berechtigten Konsolennutzer bearbeiten: Text, Ein/Aus, Tempo 32/48/72 und Schrift; die bestehende Laufrichtung erhalten.",
+          "- Vor jedem Commit Ansichtsrevision, Fachrevision, Request-ID und begrenzten Wiederholungsschutz prüfen. Fehler erhalten bestätigten Stand und Eingabe.",
+          "- Den atomaren `radio/ticker`-Speicher verwenden; keine zweite Lauftextquelle und kein Timer.",
+          "- 300-Zeichen-Grenze und Android-Vertrag erhalten.",
+          "- Reine Plusdekoration ablehnen und Randfolgen normalisieren; innere Pluszeichen und C++ erhalten.",
+          "- Die Anzeige ergänzt genau einmal `+++ Text +++`. Plusfolgen ab drei Zeichen nur an beiden Rändern für die Anzeige zusammenfassen; reine Randdekoration erzeugt keine leere Laufzeile.",
+          "- Das optionale Feld `font` nimmt ausschließlich `petit-formal-script`, `josefin-sans` oder `rajdhani` an. Unbekannte Werte abweisen bzw. beim Lesen auf den Standard zurücksetzen; Anfragen ohne Feld behalten die aktuelle Schrift.",
+          "- Der Lauftext bleibt ausschließlich lokal: kein `nativeConfig` und kein Lauftext-Schreibauftrag im V2-Publisher. Die zentral bestätigte Sendungsdarstellung bleibt von Lauftext und Audio unabhängig."
+         ],
+         "sections": []
+        },
+        {
+         "title": "Darstellung",
+         "content": [
+          "- Appleiste und eingeschalteter Lauftext bilden eine unmittelbar verbundene sichtbare Einheit mit gleicher seitlicher Begrenzung.",
+          "- Die Appleiste behält Deckfläche #141414, eigenes Muster, sichtbaren Rahmen, Maße und Tastenpositionen. Die Deckfläche ist nicht transparent: Sie ist der Mischhintergrund des Logos.",
+          "- Bei aktivem Lauftext die unteren Innenecken der Appleiste gerade fortführen, ohne doppelte Rundungen oder Eckkeile. Die gemeinsame Außenkontur bleibt oben und unten gerundet; ohne Lauftext behält die Appleiste ihre unteren Rundungen.",
+          "- Die Laufleiste schließt ohne Zwischenstreifen unmittelbar am sichtbaren unteren Rahmen an. Sie nutzt nur den unteren Außenabstand von 18 bzw. 8 px; dessen Glowraum und Schlussfade liegen unter der Laufzeile.",
+          "- Die Laufleiste ist eine 44-px-Zeile, vollständig einfarbig #141414 ohne Rillen, Linien oder Muster; auch im oberen Überlappungsbereich scheint kein Appleistenmuster durch.",
+          "- Farben: neutrale Trennung #3a3a3a, Text #f5f5f2, dezenter Goldakzent #e6c77b. Kein grüngrauer Untergrund und kein goldener Trennstrich.",
+          "- Laufschrift 20 px, bis einschließlich 700 px Breite 18 px; Zeilenhöhe 1,3 und vertikale Zentrierung.",
+          "- Am Anfang steht die feste Kennzeichnung „Information:“ in Outfit, 16 px (bis einschließlich 700 px Breite 14 px).",
+          "- Schriften des bewegten Texts, lokal ausgeliefert und samt OFL inventarisiert: Petit Formal Script (400, Standard ohne gespeicherte Auswahl), Josefin Sans (600) oder Rajdhani Medium (500).",
+          "- Die echte Textbreite nach dem Schriftladen erneut messen; bei Ladefehler die Rückfallschrift zulassen.",
+          "- Den Textbereich zwischen „Information:“ und Pause-Taste links und rechts mit je einer dezenten grauen Linie und einem 16-px-Übergang auf die Deckgrundfarbe begrenzen und den Text darin abschneiden; Beschriftung und Taste bleiben außerhalb.",
+          "- Die Randverläufe sind rein dekorativ, ohne Zeigerereignisse und symmetrisch für beide Laufrichtungen.",
+          "- Der an echte Wiedergabe gebundene RGB-Glow umfasst Appleiste und Laufleiste und läuft unterhalb der Laufleiste aus; keine leuchtende Trennung dazwischen. Ohne Lauftext liegt der Glow an der Appleiste.",
+          "- Der Glow verwendet denselben 42-Sekunden-Farbzyklus und statischen Reduced-Motion-Halo, ohne neue Zustandsquelle oder Timer.",
+          "- Bewegung ausschließlich per CSS; keine zusätzlichen Audio- oder Providerwege, Abfragen oder Servertimer.",
+          "- Text ausschließlich mit `textContent` einsetzen; keine HTML- oder KCode-Auswertung.",
+          "- Die doppelte Kopie vor Screenreadern verbergen; der vollständige Text ohne Randdekoration ist genau einmal zugänglich.",
+          "- Der Tooltip zeigt ausschließlich „Informationen von Radio MischWerk“.",
+          "- Die lokale Pause-Taste (44 × 44 px) zeigt ein echtes 24-px-SVG mit zwei gefüllten senkrechten Balken im Goldton, angehalten ein Play-Dreieck; keine Schriftzeichen als Symbol.",
+          "- Lokales Anhalten gilt pro Hörer und verändert keine Sendereinstellung.",
+          "- Reduzierte Bewegung zeigt den vollständigen Text statisch umgebrochen und lesbar; beide Randverläufe sind dann ausgeblendet.",
+          "- Aus oder leer blendet die Zeile ohne Reserve aus.",
+          "- Größen nur über `radio/viewport` und dokumentiertes `HostFrame.setSize` ändern; das Anfangsmaß im einzigen `ui/content`-Erzeugungsweg setzen.",
+          "- Beim Ändern bleiben Audioknoten, Quelle, Lautstärke und Hörwunsch erhalten."
+         ],
+         "sections": []
+        }
+       ]
+      },
+      {
+       "title": "Sendeplan",
+       "content": [],
+       "sections": [
+        {
+         "title": "Overlay",
+         "content": [
+          "- Die Tagesansicht ist ein eigenes natives Overlay (Maße im Abschnitt „Native Ansichten und Entwürfe“), rein lesend, in ruhigem Anthrazit/Gold.",
+          "- Je Eintrag Thema vorrangig, Moderation darunter, Uhrzeit rechts. Aktuelle geplante Sendung sowie Davor und Danach kennzeichnen; den restlichen Tag scrollbar halten.",
+          "- Die Höhe erst nach geladenem CSS und Schriften aus tatsächlicher Kopf-, Navigations-, Meldungs- und Zeilenhöhe ableiten.",
+          "- Ragen Fehlermeldung und Wiederholen-Aktion aus dem kompakten Fenster, den tatsächlichen Shellüberlauf einschließlich Rahmen berücksichtigen.",
+          "- Ignorierte, begrenzte und verspätete Größenantworten erzeugen weder Wiederholungsschleifen noch abgeschnittene Inhalte.",
+          "- Tagweise Navigation mit Datum in der Mitte und Heute; kein Wochenraster und kein Editor. Lange Texte vollständig, Ziele mindestens 44 px.",
+          "- Der Sendeplan-Button öffnet für alle verbundenen Rollen einschließlich Hörer über den quittierten Overlayweg; der Fokus kehrt nach dem Schließen zurück.",
+          "- Den Button nur offline oder während eines bestätigten Fensterwechsels deaktivieren."
+         ],
+         "sections": []
+        },
+        {
+         "title": "Datenquelle",
+         "content": [
+          "- Die App liest den öffentlichen Plan ausschließlich per GET von `https://radio-mischwerk.web.app/api/public-schedule?week=<Montag>`.",
+          "- Nur serverseitiges dokumentiertes `ExternalServerAccess.getURL` mit `canAccessURL`: feste HTTPS-Adresse, validierter Wochenmontag, keine frei wählbare URL und keine Schlüssel.",
+          "- `schedule/public-data` prüft vollständige Wochenantwort, Anzeigefelder sowie `revision`/`previousRevision`/`boundaryRevision`.",
+          "- `schedule/public` führt den gemeinsamen flüchtigen Wochenbestand, ausschließlich vorige, aktuelle und nächste Berliner Kalenderwoche. Außenwochen vor einem GET abweisen.",
+          "- Identische Aufträge zusammenfassen; 10-Sekunden-Timeout.",
+          "- Inhalt plus Revisionsbezüge bestimmen die Signatur; Revision 0 allein beweist keine unveränderten Inhalte.",
+          "- Der Bestand gilt höchstens 60 Sekunden; danach liest die nächste Anfrage die Woche erneut vollständig.",
+          "- Der öffentliche Endpunkt besitzt keinen schlanken Revisionsabruf, kein ETag und keinen Unverändert-Vertrag; Frische entsteht nur über begrenzte vollständige Wochenantworten. Keine erfundene Gegenschnittstelle oder Quote.",
+          "- Aktive Wunschregietakte lösen keine Sendeplanabfragen aus.",
+          "- Kein Import, kein zweiter dauerhafter Kalender und kein Rückfall auf native Altdaten.",
+          "- Beide Shutdown-Hooks bereinigen Cache, Aufträge und wartende Sitzungsbezüge. Schließen entfernt die eigene Zustellung; späte oder fremde Antworten bleiben wirkungslos."
+         ],
+         "sections": []
+        },
+        {
+         "title": "Einträge",
+         "content": [
+          "- AutoDJ-Zeilen ausschließlich aus dem tatsächlich empfangenen öffentlichen JSON anzeigen, mit dessen `topic` und `moderator` unverändert innerhalb der Grenzen. Keine eigenen Lückenzeilen oder Sendungen; keine Umbenennung von AutoDJ und keine Mit-Zusätze.",
+          "- Leere Anzeigefelder wie auf der Homepage beschriften: „Live-Sendung“ bzw. „Moderation“.",
+          "- Ein erfolgreich geladener leerer Tag meldet „Für diesen Tag sind keine Sendungen eingetragen.“",
+          "- Ganztags als „Ganztägig“, Tagesende als 00:00 und Open End anhand des vom Endpunkt aufgelösten `until` darstellen; ohne `until` am Ende des Starttags begrenzen wie der Homepage-Renderer.",
+          "- Überlappende Intervalle nach derselben Start-/Endsortierung an bereits belegten Zeiten abschneiden.",
+          "- Fehler sichtbar mit Wiederholen melden, den bekannten Stand erhalten und Fehler nie als leeren bestätigten Tag ausgeben.",
+          "- Die Planungsanzeige behauptet keinen Audio- oder Encoderstatus."
+         ],
+         "sections": []
+        },
+        {
+         "title": "Protokoll und Cache",
+         "content": [
+          "- Die Tagesansicht nutzt ausschließlich `mw:schedule.day` mit der bestehenden Sitzungsprüfung und Antwortpaketierung.",
+          "- Anfragekennung, Datum, Seitenfolge und Revisionssignatur prüfen; verspätete oder wechselnde Pakete nicht mischen.",
+          "- Die optionale bekannte Tagessignatur erlaubt eine kleine bestätigte `unchanged`-Antwort ohne `entries`; ohne passenden vollständig gespeicherten Tag diese nie als Datenbestand übernehmen.",
+          "- Zuerst den gewählten Tag anzeigen, danach die übrigen 20 Tage der drei Berliner Kalenderwochen sequenziell vorladen; mindestens sieben Tage zurück und vor stehen auch montags und sonntags bereit.",
+          "- `schedule/cache` ist der eine flüchtige öffentliche Tagesbestand der jeweiligen Oberfläche, kein privater Kalender.",
+          "- Navigierbar ist genau das 21-Tage-Fenster vom Montag der Vorwoche bis Sonntag der Folgewoche. Am Rand die jeweilige Pfeiltaste deaktivieren; Datum und Wochenzugriff auch serverseitig begrenzen.",
+          "- Bei Wochenwechsel gültige Wochen wiederverwenden, den alten Rand verwerfen und nur den neuen Rand nachladen; verspätete Randantworten nicht übernehmen.",
+          "- Eine ausgeschlossene offene oder gespeicherte Tagesauswahl auf Heute mit zurückgesetzter Leseposition setzen.",
+          "- Bestätigte Inhalte beim Wechsel sofort zeigen, bei Hintergrundprüfung stehen lassen und bei Fehlern ausdrücklich als nicht aktuell kennzeichnen.",
+          "- Gleiche Inhalte nicht neu zeichnen und Scrollposition und Fokus erhalten. Jetzt/Davor/Danach aus der Berliner Zeit einschließlich Zeitumstellung fortschreiben.",
+          "- Offene Tagesansichten prüfen im vorhandenen 20-Sekunden-Lifecycle; kein eigener Polltimer.",
+          "- Ein begrenzter vollständiger Tag aus dem warmen gemeinsamen Serverbestand darf im Anfangspaket die Wiederöffnung beschleunigen; Paketgrenzen erhalten.",
+          "- Seitenende, Kontowechsel und Shutdown bereinigen die Oberfläche; Identität und Rechte bleiben serverseitig.",
+          "- Leseposition und Datum über den bestehenden Overlaycache erhalten.",
+          "- Schreibaufträge aus dem Overlay abweisen und auf die Homepage verweisen."
+         ],
+         "sections": []
+        },
+        {
+         "title": "Privater Altbestand",
+         "content": [
+          "- Der native Wochenbestand (`mischwerk.schedule.v1.<Montag>`, Index `mischwerk.schedule.v1.weeks`) mit Relayzuordnungen, Relay-Webtexten und Studioaufzeichnungen bleibt privat gespeichert, getrennt von allgemeinem Zustand und Queue.",
+          "- Für diesen Bestand gibt es keinen Lese- oder Schreibweg; er begründet keine Sendungsautorität und ist nie Quelle des öffentlichen Plans.",
+          "- Nutzerlöschung bereinigt ihn über `SCHEDULE_PURGE`; ein Fehler dort verhindert die übrige private Löschung nicht."
+         ],
+         "sections": []
+        }
+       ]
+      },
+      {
+       "title": "Bot-Texte",
+       "content": [],
+       "sections": [
+        {
+         "title": "Einstellungen und Versand",
+         "content": [
+          "- Bot-Einstellungen nur für aktuell berechtigte Konsolennutzer, privat und getrennt mit Revision speichern. Jede Aktion und Sitzung erneut berechtigen; keine Entwürfe oder privaten Daten öffentlich ausgeben.",
+          "- Standard aus mit zwei leeren Feldern; höchstens sechs öffentliche Nachrichten mit jeweils bis zu drei individuell aktivierbaren Varianten zu je 300 Zeichen. Alte gespeicherte Texte bleiben als erste Variante erhalten.",
+          "- Intervalle ausschließlich 20/30/40/50 Minuten; aktive Nachrichten zyklisch senden und je Nachricht eine aktive Variante zufällig auswählen.",
+          "- Ein globaler Timeout mit Generation, Wiederholungsschutz und Shutdown-Bereinigung. Änderungen starten ein volles Intervall neu; nach verspäteter Ausführung keine mehrfach nachgeholten Nachrichten.",
+          "- Nächsten Index und Zeitpunkt vor dem Sendeversuch speichern; ein Speicherfehler verhindert den Versand, ein unsicherer Versand wird nicht wiederholt.",
+          "- Beim öffentlichen Versand gelernte Kürzel und einfache geprüfte Knuddels-Bildtags gezielt erhalten, native Tauschbörsenlinks entfernen. Unbekannte Kürzel bleiben lesbar; übrigen Text und KCode mit `escapeKCode` maskieren.",
+          "- Bei sehr vielen langen Grafiken überzählige Kürzel als Text belassen, sodass die ganze Nachricht unter 9500 Zeichen bleibt.",
+          "- Eigene private Nachrichten können beim echten Beitritt, über `/mw bot NAME` oder manuell an einen für die App erreichbaren Online-Nutzer ausgelöst werden. Vorlagen und eigene Nachrichten sind getrennt und revisionsgeschützt gespeichert; manuelle Anfragen werden gegen Wiederholung geschützt."
+         ],
+         "sections": []
+        },
+        {
+         "title": "Smiley-Import",
+         "content": [
+          "- Eigene benannte Knuddels-Smileys einmalig über die native Privatnachricht `smiley CODE` an den Bot übernehmen.",
+          "- `App.onPrivateMessage` mit `Message.getAuthor`/`getRawText`/`getText` verwenden; nur authentifizierte, menschliche, anwesende Konsolenberechtigte über `canUseAdministration`, nicht während des Shutdowns.",
+          "- Ausschließlich eine bereits von Knuddels aufgelöste GIF- oder PNG-Grafik zu genau einem `:(name):`-Kürzel akzeptieren. Keine geratenen Dateinamen, privaten Parser-APIs oder unaufgelösten Kürzel.",
+          "- Höchstens 32 Zuordnungen im privaten Bot-Einstellungsobjekt speichern; Objekte ohne Zuordnungen bleiben gültig.",
+          "- Wiederholung idempotent behandeln; Einstellungen, Revision, Rotationszeiger und Versandtermin erhalten. Fehler nicht als Erfolg quittieren, Privatantwortfehler nicht wiederholen.",
+          "- Bildformatprüfung und Smileybesitz strikt unterscheiden: Ein nicht erkanntes `getText`-Format ist kein Besitz- oder Aktivierungsnachweis.",
+          "- Dokumentierte Bildlink-Trenner, äußere native Textformatierung, sichere relative Unterordner und begrenzte URL-Parameter bei Knuddels-Hosts berücksichtigen; nur den geprüften Bildpfad speichern.",
+          "- Punktfolgen innerhalb eines Bildnamens unverändert erhalten, z. B. `happy...b.w_35.h_39.mx_1.pw_33.ph_39.gif`. Kein pauschales Verbot von `..` im Bildpfad; Pfadwechsel ausschließlich als eigenständige `.`- oder `..`-Segmente sperren.",
+          "- Dateityp-, Host-, Längen- und KCode-Prüfung erhalten.",
+          "- Bei unbekanntem Format ausschließlich dem authentifizierten berechtigten Absender eine begrenzte, mit `escapeKCode` maskierte Formatangabe aus seiner eigenen Importnachricht zurückgeben; keine Persistenz, öffentlichen Daten oder Logs dafür.",
+          "- Ohne tatsächlich empfangene Serverzeichenfolge keine konkrete native Fehlerursache oder erfolgreiche Reparatur behaupten; ein Client-Screenshot belegt `getText` nicht.",
+          "- Zuordnungen nicht in Frontend- oder Zentralzustände (Firebase), öffentliche Daten oder Logs übernehmen. Das Eingabefeld behält den ursprünglichen Text; reguläres Speichern erhält die serverseitigen Zuordnungen und vertraut keiner vom Client gelieferten Grafik."
+         ],
+         "sections": []
+        },
+        {
+         "title": "Bearbeitung",
+         "content": [
+          "- Bot-Nachrichten in den Reitern „Bot-Öffentlich“ und „Bot Privat“ bearbeiten. Bis zu sechs eigene Texte je Bereich bleiben in Reihenfolge erhalten; jede Nachricht und jede ihrer höchstens drei Varianten ist einzeln aktivierbar.",
+          "- Die Auswahl gemeinsam mit dem privaten Entwurf über die Overlayübergabe erhalten. Smileyhilfe kurz aufklappbar. Öffentliche Begrüßung, drei Sendungsmeldungen und der private Neustarthinweis sind als bestehende Vorlagen pflegbar; technische Befehls- und Fehlerantworten bleiben unverändert.",
+          "- Kopf, Reiter, Aktionen und Rückmeldungen fest; genau ein Inhalts-Scrollbereich ausschließlich bei tatsächlichem Überlauf, keine erzwungene Scrollleiste.",
+          "- Textfelder wachsen automatisch ohne eigene Scrollleisten oder manuelle Größenänderung. Das Mausrad bewegt genau eine Ebene, ohne Ereignis-Durchreichen.",
+          "- Fehler und Revisionskonflikte erhalten Entwürfe; erreichbare Ziele mindestens 44 px."
+         ],
+         "sections": []
+        }
+       ]
+      },
+      {
+       "title": "Oberfläche",
+       "content": [
+        "- Tooltips kurz, neutral und auf Feld oder Aktion bezogen. Keine vollständigen Musiktitel, Interpreten, Sendungsthemen, Moderationsnamen, Wunsch- oder Lauftexte in `title`-Attributen.",
+        "- Volltexte in DOM, Leseflächen und zugänglichen Beschriftungen erhalten. Nötige kurze Zustands- und Fehlerhinweise sowie Handlungsvoraussetzungen beibehalten.",
+        "- Ausdrückliches Aktualisieren nur mit passender bestätigter `refreshRequestId` positiv quittieren; automatische Pushs sind keine manuelle Quittung. Aktualisierungstasten nach Abschluss wieder mit ihrem Aktionsnamen beschriften.",
+        "- Erwartete Fehler und der 15-Sekunden-Timeout sind sichtbar; keine neuen Anbieterabfragen oder zusätzlichen Statusbereiche.",
+        "- Keine externen Fonts, keine gemeinsame Zoomskalierung und keine unbeauftragte Neugestaltung."
+       ],
+       "sections": [
+        {
+         "title": "Material",
+         "content": [
+          "- Studio-Werkhalle mit runder Metall-Bedientaste und lokalen Outfit-/Fraunces-Schriften samt OFL.",
+          "- Die Radio-Außenfläche rings um die Appleiste ist einfarbig `#000000`, passend zum schwarzen MyChannel-Hintergrund. Sie steht bereits im kritischen Start-CSS und dient dem Glow-Auslauf mit und ohne Lauftext.",
+          "- Die Deckgrundfarbe ist #141414.",
+          "- Das Werkhallenmaterial kommt aus der einmaligen CSS-Variable `--workshop-material` im kritischen Stil von `index.html` und gilt ausschließlich für Radioleiste und Menüköpfe.",
+          "- Sechs Verlaufsebenen bilden auf #141414 feines mattes Graphit mit versetzten Paneelen, feinen abgeschrägten Fugen, matten Linien, weichen Schatten und sehr zurückhaltendem warmem und kühlem Licht. Hinter Texten bleiben die Tonwerte ruhig.",
+          "- Prozentuale Flächen und Lichtzentren füllen die tatsächliche Fenstergröße.",
+          "- `--workshop-angle` passt die Paneelneigung per Seitenverhältnis von 98 bis 128 Grad an, einschließlich veränderter Höhe und Browserzoom und bereits im ersten HTML-Anstrich; keine physischen Bildschirmpixel, keine JavaScript-Größenmessung.",
+          "- Keine Materialanimation, weitere Hintergrundanimation, zusätzlichen Timer oder neuen Medien.",
+          "- Außenrand und Lauftext bleiben musterfrei. Die goldenen Lichtreflexe und der RGB-Rand gehören ausschließlich zur Radioleiste.",
+          "- Innere Bereichstrenner sind durchgehend 1 px breit in #2b2b2b; Außenrahmen, Lauftexttrennung und Goldfugen behalten ihre Farben.",
+          "- Originalmedien proportional und bytegleich nutzen; den dunklen Logohintergrund über CSS einpassen, das Motiv nicht verändern. Bildmedien der Radioleiste bleiben bytegleich."
+         ],
+         "sections": []
+        },
+        {
+         "title": "Goldlinien der Radioleiste",
+         "content": [
+          "- Höchstens zwei einzeln platzierte diagonale 45-Grad-Goldlinien, jede vollständig vom unteren zum oberen Innenrand; keine Kachelung und keine angeschnittenen Teilstücke.",
+          "- Schmale bronzefarbene Schattenkante und Champagnergold-Lichtkante geben den Linien eine Metallfassung.",
+          "- Auf jeder durchgehenden Linie wandert ein länglicher, lokal eingebetteter Vektorreflex mit weichem Goldnachlauf ausschließlich per CSS in einer 18-Sekunden-Schleife von unten links nach oben rechts; Schleifenwechsel außerhalb der sichtbaren Fläche.",
+          "- Beide Reflexe laufen um einen halben Durchlauf versetzt, ohne Timer oder Medienabrufe.",
+          "- Freiflächen: `radio/workshop` ermittelt bevorzugt freie senkrechte Korridore. Passt im breiten Deck keiner, prüft es die tatsächliche 45-Grad-Diagonale einschließlich Lichtsaum gegen alle zweidimensionalen Text-, Logo- und Bedienrechtecke.",
+          "- `radio/viewport` aktualisiert die Begrenzung im vorhandenen Größen- und Layoutweg und nach dem Schriftladen.",
+          "- Keine Linien hinter Funktionen, Buttons oder Texten; ohne Freifläche oder Clip-Unterstützung keine Linien.",
+          "- Bei reduzierter Bewegung bleibt das Motiv statisch."
+         ],
+         "sections": []
+        },
+        {
+         "title": "MyChannel- und Originalmedien",
+         "content": [
+          "Alle Dateien unter `project/assets/mychannel/` dauerhaft erhalten und nie überschreiben; neue Varianten getrennt ablegen.",
+          "",
+          "| Datei | Variante |",
+          "| --- | --- |",
+          "| `Hintergrund Channel.png` | Standard: dunkle Werkhalle mit Stahlträgern und dezenten Goldakzenten, ohne Logo und Schriftzug |",
+          "| `willkommen-*` | Originale der drei Bildbuttons für das Channelthema und Button-SVG |",
+          "",
+          "- Standard: wenige dunkle Säulen und Stahlträger, eine ruhige Wand und Bodenfläche; sparsame Architektur ohne Geräte, Personen, helle Lichtquellen oder unruhige Kleinteile.",
+          "- Neutrale Grautöne auf schwarzem Grund mit dezenten Goldakzenten. Weiße Chatschrift hat überall Vorrang; Außenkanten laufen auf Schwarz aus.",
+          "- Logos liegen unter `project/assets/logos/` (`MischWerk-Logo-1254x1254.png`, `MischWerk-Logo-Freigestellt.png`), X-Mas-Originale unter `project/assets/xmas/`."
+         ],
+         "sections": []
+        },
+        {
+         "title": "Radioraster",
+         "content": [
+          "- Den gesamten verfügbaren Rahmen von 320 bis 3840 px nutzen; keine künstlichen breiten Maximalflächen, leeren Reserven, Mehr-/Zurück-Menüs oder versteckten Klickebenen.",
+          "- Das Raster funktioniert ohne CSS-`:has()`, insbesondere in älteren Android-WebViews, und nutzt den Anzeigezustand `has-own-wish`. Selektorlisten dürfen die schmalen Rasterregeln nicht wegen einer optionalen Browserfunktion verlieren.",
+          "- Alle Rollen verwenden dieselbe Höreranordnung; keine zusätzliche Rechtequelle.",
+          "- Die Aufteilung „Musik im Fokus“ umfasst Musik, Thema/Moderation samt Lautstärke und den optionalen eigenen Wunsch.",
+          "- Texte innerhalb der Bereiche horizontal mittig; kurze Inhaltsgruppen vertikal zentriert. Die Themenüberschrift bleibt bei bestätigter Moderation sichtbar.",
+          "- Thema/Moderation hält mindestens 6 px Abstand zur Play-/Vinylfläche und erhält oben 2 px Innenpadding. Ersatzschriften erzeugen keine Textüberlappung.",
+          "- Die Lautstärke steht auf allen Breiten waagerecht und mittig unter Thema und Moderation; ihre gemeinsame DOM-Struktur mit dem waagerechten Regler der Homepage bleibt erhalten."
+         ],
+         "sections": [
+          {
+           "title": "Ab 1200 px",
+           "content": [
+            "- Das mittige Raster in `css/radio/center-layout.css` zeigt außen die beiden gleich großen, auf gleicher Höhe ausgerichteten Originalgrafiken. Beide Randspalten entsprechen der Logogröße plus 144 px.",
+            "- Play steht exakt in der horizontalen Mitte in einer Spalte von Tastengröße plus 64 px. Musik und die rechte Informationsseite einschließlich optionalem Wunsch sind gleich breit.",
+            "- Zwischenräume wachsen mit `clamp(16px,1vw,24px)`; Musik und Thema nutzen je 12 px seitliche Innenabstände.",
+            "- Thema/Moderation und die darunterliegende Reglergruppe stehen rechts. Die natürliche Informationshöhe beträgt mindestens 124 px; ein 16-px-Polster hält Raum für die Lautstärke frei und zählt nicht zur Logogröße. Musik nutzt die volle Informationshöhe.",
+            "- Die vertikalen Mitten beider Überschriften liegen auf derselben Höhe, mit der Musiküberschrift als Bezugslinie. Bei langen Themen die gemeinsame Linie so begrenzen, dass Thema, Moderation und Lautstärke mit mindestens 8 px Innenabstand vollständig darunter passen.",
+            "- Eine senkrechte, mittig ausgerichtete 128-px-Aktionsgruppe steht zwischen rechter Informationsseite und Radio-Grafik: Tasten über die ganze Gruppenbreite, 52 px hoch, 16 px Radius, Outfit 15 px Gewicht 500, 24-px-Symbole, 8 px Abstand.",
+            "- Sendeplan steht oberhalb der freigegebenen Wunschbox; ist nur der Sendeplan sichtbar, steht er auf derselben vertikalen Mittelachse. Keine zusätzliche Aktionszeile oder Höhenreserve unter den Informationen.",
+            "- Die Appleiste verwendet 12 px Innenabstand oben und unten, einen Rahmen mit 6 px Inset und 12 px oberen Außenabstand (zusammen 18 px Glowraum) sowie 16 px Zusatzreserve im Informationsraster. Der Lauftextanschluss nutzt dieselbe `deck-top`-Variable.",
+            "- Mindesthöhe 192 px plus 16 px Glowraum. Kurze Leisten bleiben bei höchstens 238 px (ohne Lauftext und Glow, ab 1920 px Breite); längere Inhalte wachsen nur nach tatsächlichem Platzbedarf, kurze lassen die Leiste wieder schrumpfen.",
+            "- Ab 1800 px steht der eigene Wunsch bei tatsächlichem Inhalt rechts neben Thema und Lautstärke mit dezenter neutraler Trennkante: Wunschplatz 18–20 px Gewicht 500, Wunschtext 16–18 px mit bis zu drei sichtbaren Zeilen, Überschrift und Status 14–16 px, Zusatzanzahl 12–14 px.",
+            "- Bei 1200–1799 px mit eigenem Wunsch steht er unter Thema und Lautstärke in der rechten Informationsspalte: höchstens zwei sichtbare Wunschtextzeilen mit 16 px, Musiktitel und Thema 20/24 px, goldene Überschriften gemeinsam 20 px.",
+            "- Ohne Wunsch gehört die Fläche den sichtbaren Informationen."
+           ],
+           "sections": []
+          },
+          {
+           "title": "701–1199 px",
+           "content": [
+            "- Original-Logo links, Play daneben, Musik und Thema nebeneinander; Logo, Play und Musik teilen den vertikalen Mittelpunkt. Lautstärke unter Thema/Moderation, Aktionen darunter.",
+            "- Musik nutzt mindestens 112 px Höhe; Thema und Regler stehen rechts.",
+            "- Die dezente 1-px-Logotrennlinie sitzt an der zweiten Spalte und ersten Zeile. Die durchgehende 1-px-Kante der Musikspalte in #2b2b2b reicht bis unter die Lautstärke und endet oberhalb der Aktionen.",
+            "- Beide Trenner entfallen im breiten Raster und bis 700 px.",
+            "- Play und Metallkreise stehen gemeinsam in der natürlichen Musikzeile oberhalb der Aktionen vertikal zentriert."
+           ],
+           "sections": []
+          },
+          {
+           "title": "Bis 700 px",
+           "content": [
+            "- Das Logo entfällt. Play steht im Rasterfluss neben der mindestens 100 px hohen Musikgruppe.",
+            "- Das vollständige Thema samt Moderation und Lautstärke folgt über die volle Breite mit mindestens 6 px Abstand zur Vinylfläche."
+           ],
+           "sections": []
+          },
+          {
+           "title": "Unter 1200 px",
+           "content": [
+            "- Die Aktionen folgen unter den Informationsgruppen. Innere Gruppenabstände 4 px, vor den Aktionen 6 px, außen oben/unten 8/12 px; die Zeilen wachsen mit dem Inhalt.",
+            "- Keine innere Informationsscrollfläche, keine Wunschplatzierung und keine Platzreserve für eigene Wünsche."
+           ],
+           "sections": []
+          },
+          {
+           "title": "Logo und Größenweg",
+           "content": [
+            "- Das bytegleiche Originallogo folgt proportional der natürlichen Informationshöhe: breit 160–220 px, bei 1200–1599 px 144–160 px, bei 701–1199 px 96–128 px.",
+            "- `radio/viewport` misst `metadata` ohne Lauftext und Glow, gleicht Logogröße, Textumbruch und Überschriften höchstens viermal gemeinsam ab und lässt die Leiste bei kurzem Thema wieder schrumpfen. Keine zusätzlichen Timer oder Beobachter.",
+            "- Der absolut zentrierte Bildkasten vergrößert die Messhöhe nicht und hält Abstand zu Text und Bedienung.",
+            "- Derselbe Größenweg misst alle Breiten einschließlich Lauftext und Glow und fordert höchstens 500 px an, auch bei K3. Er erhält Fokus und Audio und fordert identische Zielhöhen nur einmal an.",
+            "- Thema, Moderation und Lautstärke bleiben ohne innere Scrollfläche vollständig erreichbar; keine feste Höhenkappung und keine Schriftverkleinerung.",
+            "- Ignorierte Hostmaße bleiben über den nativen Seitenscrollweg erreichbar.",
+            "- Bei höchstens 175 px Rahmenhöhe den Fade von 16 px breit bzw. 8 px kompakt erhalten; keine neue Scrollleiste."
+           ],
+           "sections": []
+          }
+         ]
+        },
+        {
+         "title": "Typografie",
+         "content": [
+          "- Texte in Radio und Menüs verwenden Outfit. Die Lauftextschriften Petit Formal Script, Josefin Sans und Rajdhani bleiben dem Lauftext vorbehalten.",
+          "- Breites Raster: Musiktitel 30 px, Gewicht 600, Zeilenhöhe 1,1; Interpret 19 px, Gewicht 500, #d2d2cc, 8 px Abstand. Zwei Titelzeilen samt Interpret bleiben vollständig erreichbar.",
+          "- Sendungsthema regulär 20/24 px Gewicht 500, bei zentral bestätigter Live-Sendung 22/26 px Gewicht 600.",
+          "- Die Live-Zeile zeigt Mikrofon, „Es moderiert“ in 12 px und den goldenen Nick in 16 px; die übrige Moderationszeile verwendet 15 px.",
+          "- Unter 1200 px: Musiktitel 22/26 px, Interpret 16/21 px mit 5 px Abstand, Thema 18/22 px, übrige Moderationszeile 14/18 px; die Rollen der Live-Zeile bleiben gleich.",
+          "- Im Normalbetrieb Texte nicht wegen ihrer Länge verkleinern.",
+          "- Die goldenen Überschriften „Jetzt läuft“ und „Thema:“ verwenden Arial, Helvetica, sans-serif, Gewicht 700 und 1,4 px Buchstabenabstand über eine gemeinsame CSS-Variable.",
+          "- Deren Größe nach Deckhöhe: breit 20–24 px, bei 701–1199 px 16–18 px, bis 700 px 14–16 px; vier Pixel zusätzliche Zeilenhöhe und zum Inhalt breit 6 px bzw. kompakt 4 px Abstand.",
+          "- Sonstige kleine Radiolabels 11 px."
+         ],
+         "sections": []
+        },
+        {
+         "title": "Bedienelemente",
+         "content": [
+          "- Play abgestimmt auf die Informationshöhe: breit 96–120 px, mittel 80–96 px, mobil 72 px; Symbol 40 Prozent der Taste, mobil 28 px. Runde Form, plastisches Goldmaterial und Bedienung erhalten.",
+          "- Die Metallkreise passen sich der Leistenhöhe an: breit 128–152 px, bei 701–1199 px 108–124 px, bis 700 px 96 px. Alle Kreise liegen vollständig innerhalb der Leiste; Taste und Einfassung sind gemeinsam zentriert.",
+          "- Die Einfassung zeigt dunklen Sitz (proportional zur Taste), feine Bronze-/Goldkanten und ruhigen Metallverlauf statt wiederholter Vinylrillen.",
+          "- Bei Wiedergabe hellen Taste und Ring wärmer auf; der Goldschein bündelt sich mit 10/20 px Schattenradius direkt an Taste und Symbol. Stop, Buffering und Fehler löschen ihn über denselben Wiedergabestatus.",
+          "- Wiedergabelicht und RGB-Halo nur bei tatsächlicher Wiedergabe, sonst dunkel. Die Farblogik liegt in `css/radio/halo.css`.",
+          "- RGB-Zyklus 42 Sekunden mit zwölf Farbstationen und 16 px Auslauf: die sechs Grundstationen mit unveränderten Schattenmaßen und Deckkräften, dazwischen Indigo, Magenta, Koralle, Limettengrün, Mint und Azurblau. Reduced Motion verwendet den statischen Halo.",
+          "- Radioaktionen sind Sendeplan und, bei bestätigter Freigabe, Wunschbox; ohne Freigabe fällt die Wunschbox aus dem Aktionsraster.",
+          "- Die Aktionstasten haben gleiche Maße, ruhige flache Flächen in #24231f, einen Goldrahmen in #ad9360 und dezente Hover-/Druckfarben. Hover und Druck verschieben oder skalieren keine Taste; Tastaturfokus bleibt sichtbar.",
+          "- Unter 1200 px natürliche Anordnung mit mindestens 44 px hohen Zielen und Outfit 12–13 px. Bei gestapeltem Symbol und Text hält eine gemeinsame 16-px-Hinweisfläche die Hauptbeschriftungen auf gleicher Höhe; waagerecht stehen Symbol und Beschriftung mittig auf einer Zeile ohne Hinweisreserve.",
+          "- Lautstärkeregler: waagerecht, mindestens 44 px Bedienhöhe, sichtbare Bedienelemente zusammen höchstens 240 px breit (die Rasterfläche mit Trenner darf breiter sein), Prozentfeld stabil 52 px einschließlich „100 %“.",
+          "- Sichtbare Spur 6 px Gold auf dunkler Restspur, breitenabhängig bis 136 px; 16-px-Griff mit Champagnerverlauf, Bronzerand und dezenter Kontur; Prozentanzeige 13 px Gewicht 600 mit dunkler Goldfassung.",
+          "- Speaker als 28-px-Scheibe mit 18-px-Zeichen und mindestens 44 px Bedienfläche; Gold im Normalzustand, Mute neutralgrau mit Kreuz. Keine roten Warnfarben oder Warnhinweise.",
+          "- Kein neuer Lautstärke- oder Audioweg.",
+          "- Den browserseitigen Touch-Hintergrund mit einer gemeinsamen Regel an allen Buttons innerhalb von `.radio-deck` transparent halten (Play, Sendeplan, Wunschbox, Lauftextpause); Dialoge außerhalb der Appleiste nicht global überschreiben.",
+          "- Eigene Druckzustände, Stummmarkierung und goldenen Tastaturfokus erhalten."
+         ],
+         "sections": []
+        },
+        {
+         "title": "Menüs",
+         "content": [
+          "- Alle Menüs und Reiter verwenden gemeinsam `css/shared/workshop-menus.css`.",
+          "- Die Menüflächen entsprechen vom ersten HTML-Anstrich an dem fertigen Kopf und Inhalt.",
+          "- Menükopf: Werkhallenmaterial auf #141414, mindestens 76 px hoch, symmetrische 44-px-Randspalten, direkt bedienbarer runder Schließen-Button.",
+          "- Im Kopf steht der Schriftzug „MischWerk“ (Arial 12/14 px, 2 px Buchstabenabstand) über dem mittigen Menütitel (Outfit 24/28 px, Gold); der kritische erste Anstrich ist damit identisch.",
+          "- Alle Inhaltsflächen unterhalb der Köpfe, einschließlich Reitern, Listen, Lade-, Fehler- und Leerzuständen und Fußbereichen, sind ab dem ersten Anstrich einfarbig #141414 ohne Hintergrundbild, Paneele oder Textur.",
+          "- Transparente Reiterleisten, Tagesnavigation und Bot-Text-Fußleiste lassen diese Fläche durchscheinen. Eingaben sind neutral #101010, Trenner #2b2b2b.",
+          "- Keine umschließenden Karten oder Ringe für gewöhnliche Formulare, Leerzustände oder Listen; dezente Trennlinien.",
+          "- Gold #e6c77b für Hauptaktionen, aktive Reiter, wichtige Zeitangaben sowie Haupt- und Abschnittsüberschriften einschließlich Sendeplanthemen.",
+          "- Schriftgrößen (Outfit): Menütitel 24/28 px, große Bereichstitel 20/26–28 px, Abschnittsüberschriften 16/22 px, Feldbeschriftungen und Haupttasten 14 px, Hinweise 13 px, Eingaben 16 px. Lokale Fraunces ergänzt Outfit.",
+          "- Relevante weitere Texte mindestens 12 px, Bedienziele mindestens 44 px. Hinweise, Zähler und Fehler behalten ihren Rang und ihre Zustandsfarben.",
+          "- Steuerelemente mit 6-px-Radien. Fokus an Tasten und Auswahlfeldern liegt gut sichtbar innen.",
+          "- Textfelder (Wunschtext, Lauftext, Bot-Texte, Passworteingaben) erhalten bei Fokus keine farbige Outline, zusätzliche Umrandung oder Fokus-Schatten und keine alternative Fokusfarbe; neutrale Feldkanten, Größe, Inhalt, Zähler und Entwürfe bleiben. Tasten, Auswahlfelder, Schalter und Radiolautstärke behalten sichtbare Fokusmarkierungen.",
+          "- Menütexte kurz, direkt und nicht technisch. Fenstertitel mittig, Abschnittstitel an ihrer Inhaltskante.",
+          "- Verwaltung: vollständig flach, Outfit auch im Titel; Anzeige, Verbindung und Bot-Texte vollständig gestaltet; die drei lokalen Iconoptionen separat.",
+          "- Kompakte Wunschboxzustände und Innenabstände im Bot-Text-Reiter halten die Geometrie bei 320 px.",
+          "- Wunschbox: freies 300-Zeichen-Feld, Versandcontroller, Entwürfe, Fehler, Quittungen und „Weiteren Wunsch eingeben“ bleiben erhalten.",
+          "- `wishes/window` passt beim Öffnen und bei jeder sichtbaren Inhaltsänderung die natürliche Höhe an: nach bestätigtem Versand verkleinern, bei erneuter Eingabe wachsen.",
+          "- Dafür den positiven aktuellen Breitenwert, höchstens 1000 px Höhe und deduplizierte Aufträge je Animationsframe verwenden; nach dem Schließen keine späten Größenaufträge."
+         ],
+         "sections": []
+        }
+       ]
+      },
+      {
+       "title": "X-Mas-Optik",
+       "content": [
+        "Das Design wird unter `/mw admin` → Anzeige geschaltet (Feld `theme`: `normal` oder `xmas`). Die X-Mas-Radioleiste gleicht vollständig der Web-Weihnachtsoptik (Szenendatei `project/assets/xmas/xmas-player.json`). Für X-Mas gelten diese Ausnahmen zu den Abschnitten Oberfläche, Lauftext und Native Ansichten:",
+        "",
+        "- Alle X-Mas-Bilder liegen bytegleich unter `app/www/img/` (SHA-256 in `tests/node/xmas.test.cjs`); die Szenendatei bleibt unverändert.",
+        "- Die Fotofreisteller `birne-an.png`, `birne-aus.png` und `deko-kabel.png` unter `project/assets/xmas/` sind Originalmedien und werden nicht ausgeliefert.",
+        "- Die Szenenwerte stehen gleichlautend in `radio/xmas-lights` (`lights`) und `radio/xmas-snow` (`playerSnow`); kein Laufzeitabruf der JSON.",
+        "- Links zeigt X-Mas wie im Web das freigestellte Logo `mischwerk-logo-freigestellt.png` (1303 × 1207, bytegleich zum Web); der Normalbetrieb behält sein Logo.",
+        "- Profile nach Fensterbreite: ab **1220 px** breit, darunter kompakt (der Normalbetrieb wechselt bei 1200 px).",
+        "- Breit: genietete Metalltafel als 9-Slice (`xmas-tafel.png`, Rand `clamp(18px,1.9vw,30px)`), fünf Webspalten 14/26/20/26/14fr (Logo, Jetzt läuft, Kranz, Thema + Lautstärke, Radio-Logo), dazu die 128-px-Aktionsgruppe zwischen Informationsseite und Radio-Grafik und eine gleich breite Leerspalte links, damit der Kranz exakt mittig bleibt.",
+        "- Kompakt: eine mittige Spalte bis 470 px mit nietenfreier Tafel, Kranz, Jetzt läuft, Thema, Lautstärke und darunter die Aktionszeile.",
+        "- Die Web-Maße (Girlandenbreite, Kranz 84 px bzw. `clamp(118px,11.4vw,178px)`, Innenabstände, Schriftgrößen, Lautstärkeregler) gelten mit `vw` statt `cqw`, weil die Leiste die volle Hostbreite nutzt; keine Container Queries.",
+        "- Sendeplan und Wunschbox behalten ihren Platz: im breiten Profil (ab 1220 px) senkrecht in der 128-px-Gruppe (Sendeplan oben, 52 px hoch), im kompakten Profil als Zeile gleich breiter Tasten unter den Informationen. Rechte, Freigabe, Fokus und Overlaywege bleiben unverändert.",
+        "- Eckmotive bündig und vollständig auf der Tafel: Girlande oben links/rechts (gespiegelt) mit Samtschleife (nicht gespiegelt), eigene Zweige unten links/rechts, breit zwei Geschenk-Szenen im Schnee. Schneeschicht in der Tafel mit 24 % Schattenauslauf.",
+        "- Lichterkette exakt nach Referenz: Bahn mit seitlichem Abstand `max(2, b/2 + 1)`, Abdeckzonen nur unter den oberen Girlanden, freie Strecken mit Birnen an beiden Enden, Kabel mit 4,5 px Durchhang.",
+        "- Fünf Farben in fester Folge, Birnen 18/14 px mit Seitenverhältnis 1,4. Takt Mulberry32 (1225 + Index × 7919, 6,2–11,4 s); Leuchtkurve 0/0,9/1/0,7/0, inaktive Birnen ganz dunkel.",
+        "- Nur bestätigte Wiedergabe lässt die Birnen leuchten; reduzierte Bewegung zeigt sie statisch mit 0,82.",
+        "- Die unteren Birnen hängen unter die Tafel und bei eingeschaltetem Lauftext unter dessen Leiste. Der Lauftext schließt ohne Zwischenraum an die Tafel an; seitlich am Lauftext bleiben Birnen ausgespart.",
+        "- Für Birnen und vollständigen unteren Lichthof zählt ein Raum von 56 px breit bzw. 44 px kompakt über `--radio-glow-space` zum Größenweg.",
+        "- X-Mas fordert die volle natürliche Höhe ohne 500-px-Grenze an; gewährte kleinere Hostflächen bleiben über den Scrollweg erreichbar.",
+        "- `radio/xmas-snow` zeichnet wie im Web leisen Schnee (Profil `playerSnow`) in genau einer `requestAnimationFrame`-Schleife, nur bei aktivem X-Mas und sichtbarer Seite. Seitenende und Normalbetrieb beenden sie; reduzierte Bewegung zeigt ein stehendes Bild ohne Vordergrundflocken.",
+        "- Diese Schleife ist die einzige Ausnahme von „keine zusätzlichen Timer“.",
+        "- Breit werden zu lange Titel und Interpreten wie im Web bis 18 px eingepasst; der Rest bleibt per Fokus und Scrollen lesbar.",
+        "- `radio/xmas-frame` setzt Ebenen, Abdeckzonen, Kabel und Birnen ausschließlich im vorhandenen viewport-Größenweg, ohne Abrufe oder Größenaufträge; keine waagerechte Scrollbarkeit.",
+        "- Keine Birne, kein Motiv und keine Taste verdeckt Texte, Play, Lautstärke oder Aktionen.",
+        "- Sendeplan- und Wunschbox-Overlays tragen im X-Mas-Design neutral schwarzes Metall, Goldrahmen sowie Schnee und Tannenschmuck im Kopf. Die aktuelle Sendung markiert ausschließlich der goldene Strich, ohne Flächenfärbung."
+       ],
+       "sections": []
+      },
+      {
+       "title": "Zentrale Anbindung",
+       "content": [
+        "- Firebase/MischWerk Live Studio ist die einzige Sendungs- und Queueautorität.",
+        "- Die Website von Radio MischWerk ist ausschließlich die Firebase-Website (www.radio-mischwerk.de = https://radio-mischwerk.web.app) und nicht Teil dieses Repositorys.",
+        "- Die App spricht sie nur über die dokumentierten Endpunkte `/api/public-schedule` (GET, Abschnitt „Sendeplan“) und `/api/publishKnuddelsState` (signierter V2-POST) an.",
+        "- Der führende gemeinsame V2-Vertrag liegt im Android-Repository (separates Repository) unter `project/docs/STUDIO_BROADCAST_CONTRACT.md`."
+       ],
+       "sections": [
+        {
+         "title": "Vertrag und Projektion",
+         "content": [
+          "- Öffentliche `authority` (`legacy`/`studio`) und `protocolEpoch` dienen dem kontrollierten Übergang. Private `authorityEpoch`, Studio-Sitzungs-ID, UID und Geheimnisse niemals nach Knuddels oder HTMLUI übernehmen.",
+          "- Eine gültige V2-Autorität `legacy` ist ein erlaubter inaktiver Übergangsstand; eine fehlende oder andere Vertragsversion bestätigt V2 nicht.",
+          "- Nur `authority` `studio` plus `broadcastState` `live`/`onAir` begründet DJ, Thema und Wunschbox.",
+          "- Eine empfangene Studio-Sendung gilt höchstens 45 Sekunden ab zentralem `validUntil`, abzüglich Transportdauer; die Channelverbindung gilt separat 65 Sekunden.",
+          "- Beendete und unbekannte Projektionen mit `topic`/`moderatorNick` null und `validUntil` 0 korrekt übernehmen; `unknown.updatedAt` 0 ist zulässig.",
+          "- Revisionen nur innerhalb derselben öffentlichen Epoche vergleichen. Nichts lokal aktivieren oder fortschreiben.",
+          "- Freigegebene Nicks als vollständigen konsistenten paginierten Snapshot übernehmen: `revision` ist ein 64-Hex-Digest, Seiten bis 50, feste `snapshotId`/`snapshotAt`/`validUntil`, keine Mischung und keine partielle Ersatzliste.",
+          "- Der eigene Ablauf des Nicksnapshots beträgt höchstens 45 Sekunden; alte Teilantworten verlängern nichts.",
+          "- Unbekannte und abgelaufene Nickfreigaben bleiben ausdrücklich unbestätigt, mit unbekannter Gesamtzahl. Nur eine vollständig bestätigte leere Liste zeigt null Freigaben. Die Oberfläche berücksichtigt den Ablauf im vorhandenen Aktualisierungsweg."
+         ],
+         "sections": []
+        },
+        {
+         "title": "Transport",
+         "content": [
+          "- Einziger Weg ist der native `ExternalServerAccess.postURL`-Port an `https://radio-mischwerk.web.app/api/publishKnuddelsState` mit dem vorhandenen Sync-Secret und der Vier-String-Hülle `payload`/`ts`/`nonce`/`sig`.",
+          "- Signatur: HMAC-SHA256 über exakt `v1.ts.nonce.payload`, UTF-8, lowercase 64-Hex; dokumentierte RandomOperations verwenden.",
+          "- Keine weiteren URL-, WebHook-, Callable-SDK-, Browser-fetch- oder Pushwege. Gespeicherte Relaywerte unverändert erhalten.",
+          "- Der innere Vertrag 2 enthält `transportId`/`requestId`, bis zehn `wishSubmissions`, zwanzig `ownWishQueries`, zehn `ownerDeletions` sowie `eventCursor`/`nickAccessCursor`. Keine native Konfigurationsmutation.",
+          "- Antworten streng korrelieren und nur innerhalb von zehn Sekunden bei HTTP 200/accepted, plausiblem `serverTime`, passendem Ziel und passender Generation sowie höchstens 32768 UTF-16-Zeichen und UTF-8-Bytes übernehmen.",
+          "- Einzel- und Löschquittungen bleiben bei nachfolgendem Cursorreset gültig.",
+          "- Kein vollständiger fremder Wunschbestand in Knuddels."
+         ],
+         "sections": []
+        },
+        {
+         "title": "Publisher und HTTP-Budget",
+         "content": [
+          "- Genau ein Publisher-Timer: zentraler Abgleich unabhängig von einer bestätigten Sendung alle 10 Sekunden, gemeinsam für alle Hörer; Backoff 10/20/40/60 Sekunden ohne Unterschreiten des Grundtakts. Fristablauf im selben Timer berücksichtigen.",
+          "- Keine rekursiven Folgeposts aus HTTP-Callbacks; höchstens ein physisch offener `postURL`-Aufruf. Logisches Cancel gibt ihn erst nach dem nativen Callback frei.",
+          "- Ein nach Timeout physisch noch offener POST bleibt gesperrt.",
+          "- Native Wünsche dürfen den Port kontrolliert anstoßen: Ein während eines laufenden Aufrufs eingegangener Wunsch merkt Dringlichkeit vor; nach erfolgreichem Callback stößt derselbe Timer den nächsten zulässigen Post an.",
+          "- Mindestens zehn Sekunden zwischen tatsächlichen POST-Starts, auch bei Dringlichkeit; Fehlerbackoff und Einzelquittungen bleiben verbindlich. Fehlende Quittungen allein erzeugen keine schnelle Wiederholungsschleife.",
+          "- `core/http-budget` begrenzt appweit innerhalb einer Laufzeit rollend auf 60 Status-, Wunsch- und Prüf-POSTs und 30 öffentliche Sendeplan-GETs je zehn Minuten; gegenüber den dokumentierten 100 externen Requests bleiben zehn frei.",
+          "- Vor dem nativen Aufruf reservieren. Offene Aufrufe halten ihren Platz bis zehn Minuten nach dem tatsächlichen Callback, auch nach logischem Timeout oder Cancel. Synchrone Sendefehler konservativ mitzählen.",
+          "- Aus-/Einschalten, neue Adapter und Cursor- oder Cacheinvalidierung setzen die Reserven nicht zurück; rückwärts laufende Uhren geben nichts vorzeitig frei. Kein eigener Timer, keine Persistenz.",
+          "- Der Publisher wartet über seinen Timer; eine erschöpfte Sendeplanreserve meldet den Ladefehler und erhält bekannte Inhalte. Kein Umgehen durch Wiederholen oder zusätzliche Transportwege.",
+          "- Kein weiterer Audio- oder Providerweg."
+         ],
+         "sections": []
+        },
+        {
+         "title": "Verbindung in `/mw admin`",
+         "content": [
+          "- Einrichtung, Aktivieren und Ausschalten ausschließlich im Reiter Verbindung durch berechtigte Konsolennutzer mit aktueller Sitzung, mit Schema-, Revisions- und Anfrageschutz.",
+          "- Speichern schaltet aus; Startfehler bereinigen Timer und Freigaben. Statuslesen schreibt nichts.",
+          "- HTTP 200 ist kein unabhängiger Firestore-Beleg.",
+          "- HTTP-Adapterfehler genau einmal melden und ihre feste Ursprungsstufe samt begrenztem HTTP-Code erhalten; nicht anschließend als allgemeinen Vertragsfehler überschreiben.",
+          "- Die Diagnose unterscheidet HTTP, Antwortadresse und -größe, JSON, Vertragsversion, Pflichtfelder, Quittungen, Projektion und Ereignisse sowie die Blockade durch einen offenen POST vom ursprünglichen Timeout.",
+          "- Die Verbindung zeigt diese begrenzte Diagnose und den aktuellen Bestätigungszustand; keine Rohantworten, Geheimnisse oder Stacktraces."
+         ],
+         "sections": []
+        }
+       ]
+      },
+      {
+       "title": "Wartung und Bereitstellung",
+       "content": [],
+       "sections": [
+        {
+         "title": "`/update`",
+         "content": [
+          "- Wartung nur für authentifizierte anwesende Appmanager.",
+          "- Die eigene RootApp über dokumentiertes `updateAppFiles` aktualisieren, danach `invalidateCache` auch bei leerer Änderungsmenge, anschließend nur bei neuen oder ausstehend fehlerhaften Dateien `update`. Cacheinvalidierung beim Appstart und Fehlerbehandlung erhalten.",
+          "- Vor jedem angeforderten Neustart den nach der Dateiübernahme sichtbaren Runtime-Bestand über dokumentiertes `KnuddelsServer.listFiles` mit dem Dateibedarf des Zielbuilds vergleichen.",
+          "- Dieser Bedarf entsteht reproduzierbar im selben `server/app.js` wie dessen Ladeplan, modular für `app/` und gebündelt für UPLOAD.",
+          "- Der reine Prüfzweig liefert nur Schema, Version, Build und gruppierte Dateinamen; er initialisiert keine Fachmodule, Instanzen, Timer oder Hooks. `core/composition` enthält die Appverdrahtung.",
+          "- Laufende globale Module, Konfiguration und temporäre Prüffunktion nach jeder Probe einschließlich Fehler wiederherstellen. Kein Ersatz durch alten Dateibedarf oder einen zwischengespeicherten erfolgreichen Prüfstand.",
+          "- Fehlende Pflichtdateien, unvollständiger oder ungültiger Zielvertrag sowie nicht verfügbare oder fehlgeschlagene Dateiprüfung verhindern `updateApp` und erzeugen eine begrenzte private Meldung mit „Kein Neustart“.",
+          "- Nur validierte relative fehlende Pfade nennen, höchstens fünf plus Restanzahl; keine nativen Fehlerdetails oder absoluten Serverpfade.",
+          "- Bereits übernommene Änderungsdateien flüchtig für einen erneuten ausdrücklichen Versuch behalten; Nachliefern ist auch bei anschließend leerer Änderungsmenge möglich.",
+          "- Ohne Änderungen und ohne vorgemerkte Dateien keinen Neustart anfordern; eine leere Dateiliste allein rechtfertigt keinen Neustart.",
+          "- Die Prüfung belegt Dateinamen zum Prüfzeitpunkt, weder Dateiinhalt noch Hash noch einen atomaren FTP-Stand; vollständiger Upload bleibt Voraussetzung. Sie gilt erst im tatsächlich installierten Build mit geschütztem Handler und ersetzt keine manuell ausgelösten Plattformneustarts.",
+          "- Kein automatisches Update. Busy und Shutdown absichern; eine ausstehende Aktualisierung nur im bestehenden Speicherzustand halten.",
+          "- Offene Wünsche bleiben auch bei tatsächlichem Shutdown gespeichert. Eine kurze private Antwort nennt die Wartezeit und bestätigt den Erhalt offener Musikwünsche."
+         ],
+         "sections": []
+        },
+        {
+         "title": "Auslieferungsziel",
+         "content": [
+          "- Standardziel ist **Desktop des aktuell ausführenden Nutzers/MischWerk/UPLOAD/MischWerk/**, unabhängig von Nutzername, Checkout oder Worktree.",
+          "- Ausschließlich die lokale Datei `%LOCALAPPDATA%/MischWerk/build.json` darf mit `schemaVersion: 1` und absolutem `uploadDirectory` einen persönlichen direkten Appordner festlegen. Sie bleibt außerhalb von Git; ohne sie gilt das Desktopziel.",
+          "- Im direkten Ziel liegen `main.js`, `app.config`, `server` und `www` ohne weitere MischWerk-Ebene.",
+          "- Keine fest eingetragenen Nutzer- oder Rechnernamen im Werkzeugcode. `deployment/live.json` enthält `desktop:MischWerk/UPLOAD`; Paketbau und Prüfung lösen Standard und lokale Abweichung über denselben Helfer auf.",
+          "- Unter Windows den tatsächlichen Desktop über `Environment.GetFolderPath(DesktopDirectory)` ermitteln, einschließlich Umleitung und OneDrive.",
+          "- Die Manifeste belegen den tatsächlich aufgelösten absoluten Pfad.",
+          "- Das Paket enthält genau Laufzeiteinstieg, Laufzeitkonfiguration, Server und `www`; keine Quellen, Tests, Referenzen, Website, Werkzeuge, ZIPs oder zweite Uploadkopie."
+         ],
+         "sections": []
+        },
+        {
+         "title": "Paketbau",
+         "content": [
+          "- `prepare:upload` baut ausschließlich die Auslieferung und bündelt ganze unveränderte benachbarte Module mit gleicher Ansichtszuordnung und Reihenfolge.",
+          "- Bündel überschreiten keine Fachordnergrenzen, weder bei Server noch bei Browser-JavaScript oder CSS.",
+          "- Servermodule nach der bestehenden execute-Reihenfolge bündeln. `server/config.js` und `server/core/composition.js` bleiben eigenständige Dateien; `server/app.js` bleibt Kompositionsmodul.",
+          "- Ausschließlich im ausgelieferten Kompositionsmodul die vollständig gebündelten execute-Aufrufe entfernen; die private Android-/Verwaltungszuordnung im Manifest erhalten.",
+          "- Vollständig gebündelte Einzeldateien nur im UPLOAD weglassen und dort bekannte alte Kopien samt dadurch leerer Ordner gezielt entfernen; alle Quell- und Arbeitsmodule unter `src/backend` und `app` erhalten.",
+          "- App-Arbeitsbestand und kompaktes Auslieferungsinventar getrennt vollständig prüfen; HTTP-Abgleiche nur gegen das tatsächlich benötigte Auslieferungsinventar.",
+          "- SDK-Cacheweg, lesbare Quellen und Zeichengrenzen erhalten.",
+          "- Die fünf Manifeste belegen Quellen, tatsächliche Auslieferungsbytes und Hashwerte konsistent.",
+          "- Eine externe MyChannel-Deploy-Freigabe nur nach ausdrücklichem Auftrag mit `prepare-upload.cjs --approve` und nach vollständigem Paketbau einschließlich beider Rhino-Prüfungen erzeugen; normale lokale Builds erzeugen keine Freigabe.",
+          "- Dabei den direkten Uploadordner erneut mit sämtlichen reproduzierten Paketbytes abgleichen und dann `schemaVersion` 1, `appName`, `appVersion`, `buildNumber`, eindeutige `releaseId` und sortierte relative Pfade, Größen und SHA-256 außerhalb des Appordners unter `.freigaben/<Appordner>.json` atomar schreiben.",
+          "- Eine ausdrücklich lokal konfigurierte zweiteilige `approvalAppVersion` darf ausschließlich diese Übergabemetadaten an das Freigabewerkzeug anpassen; tatsächliche Appversion und Build bleiben unverändert. Diese Kompatibilitätsangabe offen dokumentieren.",
+          "- Freigabe und Quelldaten niemals ausliefern.",
+          "- Die Auslieferungsprüfung (`check:delivery`) liest nur eine ausdrücklich gewählte öffentliche Basisadresse und vergleicht echte HTTP-Inhalte per SHA-256; Status 200 allein beweist weder richtiges Paket noch laufendes Backend.",
+          "- Tatsächliche native Installation und LIVE-Abnahme getrennt nachweisen."
+         ],
+         "sections": []
+        }
+       ]
+      },
+      {
+       "title": "Emulator",
+       "content": [
+        "Die UserApp verwendet ausschließlich die gemeinsame Laufzeit project/emulator/project/Emulator des Monorepos. Das frühere Git-Submodul und sein automatischer Consumer-Abgleich entfallen.",
+        "Abhängigkeiten der App mit pnpm --dir project/mischwerk/project/userapp install --frozen-lockfile und der gemeinsamen Laufzeit mit npm ci --ignore-scripts --prefix project/emulator/project/Emulator installieren.",
+        "pnpm --dir project/mischwerk/project/userapp run emulator startet den Emulator mit dem App-Arbeitsbestand; emulator:setup prüft die Laufzeit. Es wird keine Windows-Aufgabe eingerichtet.",
+        "Adresse standardmäßig http://127.0.0.1:3105. Testdaten und Berichte bleiben isoliert; keine echten Nutzer- oder Knuddels-Daten für Tests verwenden.",
+        "K3-/STAPP-Modelle, Browser und echte Rhino-Engine klar von nativer Plattformausführung unterscheiden."
+       ],
+       "sections": []
+      },
+      {
+       "title": "Nativ separat abzunehmen",
+       "content": [
+        "Lokale Modelle, Emulator, Browser- und Rhino-Prüfungen sowie modellierte API-Erfolge belegen folgende Punkte nicht; sie werden nach Installation gesondert nativ abgenommen und bis dahin als offen geführt:",
+        "",
+        "- Tatsächliche Größe, Erkennbarkeit und Entfernung der Nicklisten-Icons.",
+        "- Physische Schallausgabe und dauerhafter nativer Betrieb der Aktivitätsbestätigung (`/confirm`).",
+        "- KCode- und Buttondarstellung im Channel-Thema einschließlich Schrift- und Farbwirkung, Zentrierung, normaler Formatierung der nächsten Chatzeile und Klickwirkung.",
+        "- Darstellung, Bildskalierung und Klickwirkung der öffentlichen Begrüßung (Profilfoto 24 × 24, Profillinks) und der drei Bildbuttons im Channelthema.",
+        "- Native Smiley-Auflösung, tatsächliche Smiley-Anzeige und Clientkompatibilität der Bot-Texte; Testfixtures belegen nur Transport und Ersetzung.",
+        "- Tatsächlich gewährte Hosthöhen und -breiten der Radioleiste und Overlays.",
+        "- Native Schriftdarstellung.",
+        "- Produktive Synchronisation mit Firebase und tatsächliche Plattformlimits.",
+        "",
+        "Eine erhaltene Zeichenfolge oder ein erfolgreiches Rücklesen ist kein Darstellungsnachweis."
+       ],
+       "sections": []
+      },
+      {
+       "title": "Entfernt – nicht wieder einführen",
+       "content": [
+        "- Befehle `/lauftext`, `/mw homepage`, `/mw verbindung` sowie eine separate Verbindungsdiagnose (`androidRelayCommand`, `relay-settings.html`), Einzeltest und Authprobe.",
+        "- Native Moderation: PIN-Anmeldung, PIN-Code und bcrypt, Anmeldung/Abmeldung, Übergabe, Notizen, Regieaktionen, DJ-Ernennungen, Studio-Overlay, Moderationstaste und Moderationseditor.",
+        "- Lokales Node-Website-Paket (`project/website/`) samt Node-Server und -Player, Lesekalender, Formularen, Mailadapter, Arbeitsbereich, Diagnoseadapter und Website-Prüfbericht.",
+        "- App-WebHook `website` (`registerWebHook('website')`, `src/backend/website/`).",
+        "- Originalmigration und Exportweg (`migrationChunk`, `migrationPreparation`, `migrationReceipt`, Start/Anhalten, Einfrieren neuer Abgaben) sowie die private Quellenvorprüfung.",
+        "- Alter Sendeplan-Schreib- und Leseweg (`mw:schedule.get`/`save`/`delete`, Nachtragen, AutoDJ-Ableitung und Sichtbarkeitsfilter des Wochenvertrags), Relay-Sendeplan und Sendeplan-Änderungshinweise (`mw:schedule.changed`).",
+        "- Anbieterhistorie „Heute gespielt“ samt Controller, Parser, Styles, Markup, Ladeplänen, Polling, Adresse, Jinglefilter und Port-9000-Ausnahme; keine Historienfelder oder versteckten Ersatzabfragen.",
+        "- `currentSong.txt` und ihr Format, RadioKing-Fallbacks, JSONP und geratene Demoquellen.",
+        "- Öffentliche Anbieterwerbung und Hörerzahl; Vorhang/Vorhangbefehl, Sperrfläche und Werbe-MP3.",
+        "- Tanzfiguren neben Titel und Interpret samt Controller, Markup, CSS, Animation, Platzmessung, Messkopien, Bildanfragen und ausgeblendeten Ersatzknoten.",
+        "- Wiedergabefehler- und Erholungslogs beim Nutzer und jeder Ersatzlogger.",
+        "- Alte Begrüßungskataloge und rollenabhängige Begrüßungstexte.",
+        "- Readme-Button in der Themenvorlage.",
+        "- GEMA-/GVL-PDFs.",
+        "- Automatische Updates über AppInfo, freie Nutzereingaben oder FTP.",
+        "- Schrift Inter und die manuellen Einmalprüfungen des Knuddels-Laders und der Wunschlatenz.",
+        "- Moderations-, Queue- und Handover-Felder im Zustandsvertrag.",
+        "",
+        "Alte Clientaktionen dieser Wege werden ohne Fachmutation abgewiesen."
+       ],
+       "sections": []
+      },
+      {
+       "title": "Prüfung und Pflege",
+       "content": [],
+       "sections": [
+        {
+         "title": "Grundsätze",
+         "content": [
+          "- Bei Codeänderungen zuerst Quellen bauen und passende vorhandene Prüfungen ausführen. Architektur-, API-, Quellen-/Laufzeit- und Längenprüfungen erhalten.",
+          "- Fehlerkorrekturen durch einen passenden Gegenfall am alten Stand belegen; keine Tests abschwächen und keine unnötigen parallelen Prüfsysteme aufbauen.",
+          "- Ladeoptimierung muss echte Abläufe verbessern, nicht nur Warnungen verstecken.",
+          "- Bei reinen Dokumentationsänderungen keine App-, Browser- oder Emulatorläufe: Änderungen eingrenzen, relative Dateiverweise und Abschnittsanker prüfen und unveränderte Runtime-, UPLOAD- und Manifestbytes nachweisen.",
+          "- Ergebnisse im Abschlussbericht im Chat und in CI-Läufen festhalten. Lokale Modelle, beschleunigte Tests, öffentliche HTTP-Prüfung und vom Nutzer bestätigte native Ausführung unterscheiden.",
+          "- Offene Abnahmen ausdrücklich erhalten; eine unbewiesene Fehlerursache oder Produktionstauglichkeit nicht behaupten."
+         ],
+         "sections": []
+        },
+        {
+         "title": "Befehle",
+         "content": [
+                "Aus `project/mischwerk/project/userapp/`:",
+          "",
+          "- `pnpm test`: genau eine gemeinsame Liste der Node-Tests im `package.json`-Skript `test`, die `prepare:upload` mitverwendet.",
+          "- `pnpm run test:browser` mit Edge.",
+          "- `pnpm run check`: Architektur-, Quellen- und Längenprüfungen.",
+          "- `pnpm run check:rhino`: führt über `tests/rhino/run.js` mit dem gemeinsamen Plattformmodell `tests/rhino/harness.js` alle aktuellen Rhino-Suiten unter `tests/rhino/` mit den echten Engines **1.7.7.2 und 1.9.1** aus; Java 11+, Pfad bei Bedarf über `MISCHWERK_JAVA`. Verifizierte JARs nur im System-Tempverzeichnis, nie ausliefern.",
+          "- `pnpm run test:emulator` für integrierte Emulatortests.",
+          "- `pnpm run prepare:upload` umfasst Backend-, Node-, Rhino- und Integritätsprüfungen, jedoch keine Browserrunde. Beide Rhino-Engines laufen zusätzlich am tatsächlichen gebündelten UPLOAD.",
+          "- `pnpm run check:upload` vergleicht den konfigurierten lokalen Bestand mit Quellen und allen fünf Manifesten; Dateizahlen aus dem tatsächlichen Inventar bestimmen.",
+          "- `MISCHWERK_TEST_UPLOAD` wählt für Rhino, Node-Appharness, integrierte Emulatortests und Browserprüfungen denselben fertigen Appordner; ausdrücklich gewählte Testfixtures behalten ihren Pfad.",
+          "- Beide Rhino-Engines vor jedem Paketabschluss prüfen; beauftragte Paketabschlüsse enden mit vollständigem konfiguriertem UPLOAD, fünf Manifesten und allen Prüfungen."
+         ],
+         "sections": []
+        },
+        {
+         "title": "Prüfmatrix",
+         "content": [
+          "- Oberfläche, Laden und Größen: alle betroffenen Ansichten beim ersten und erneuten Öffnen, mit langsamen oder fehlenden Ressourcen und genau einmaliger Initialisierung; K3/STAPP, ignorierte und späte Hostgrößen, 320–3840 px, passende Pixeldichten und Rollen, lange Texte, Tastatur und Fokus, Fehler und erhaltene Entwürfe. Tatsächliche Textabschneidung und Klicktreffer messen; Audio über Ansichtswechsel erhalten.",
+          "- Nicklisten-Icons: Node, Browser, Emulator und beide Rhino-Engines für Matrix, Sitzungsschutz, Moderatorwechsel, gescheiterte Commits, API- und Speicherfehler, Wiederholungen und Lifecycle.",
+          "- Begrüßung: API gegen die unveränderten Referenzstubs; gleiche Vorlagenauswahl für alle Rollen, fehlender privater Buttonversand, Bild- und Fotofehler, KCode, Bots, Doppelereignisse, Start/Neustart, Wiederbeitritt, Fehler und Audio in Node, beiden Rhino-Engines und K3-/STAPP-/Android-Emulatormodellen.",
+          "- Lauftext: Rollen, Befehle, Speicherfehler, Neustart, Audio, schmale, breite und begrenzte Hosts in Node, beiden Rhino-Engines und K3-/STAPP-Emulator.",
+          "- Wünsche: mindestens 260 Unicodeoriginale über 100 kB vollständig speichern und prüfen.",
+          "- Bot-Texte: Bildnamen mit Punktfolgen, darunter die 111-Zeichen-Importnachricht mit `happy...b.w_35`-Smiley, als Gegenfall für Import, Neustart und unveränderten Versand."
+         ],
+         "sections": []
+        },
+        {
+         "title": "GitHub-Prüfung",
+         "content": [
+          ".github/workflows/mischwerk-ci.yml prüft Pushes und Pull Requests unter Windows mit Node.js 24 und pnpm 11.25.0: reproduzierbare Installation, Struktur, Syntax, API-Signaturen und vollständige Node-Suite einschließlich gemeinsamer Emulator-Integration.",
+          "Browser-, Rhino- und Paketprüfungen bleiben lokale Pflichtprüfungen; ein grüner GitHub-Lauf belegt nur die ausgeführten Prüfungen. Keine Zugangsdaten oder Uploadordner übertragen."
+         ],
+         "sections": []
+        },
+        {
+         "title": "Weiterführend",
+         "content": [
+          "[Entwicklung](project/docs/ENTWICKLUNG.md), [Architektur](project/docs/architektur/ARCHITEKTUR.md), [Schnittstellen](project/docs/api/API-NACHWEIS.md), [Installation und Betrieb](project/docs/betrieb/INBETRIEBNAHME.md), [LIVE-Abnahme](project/docs/betrieb/LIVE-ABNAHME.md)."
+         ],
+         "sections": []
+        }
+       ]
+      },
+      {
+       "title": "Abweichungen vom gemeinsamen Standard",
+       "content": [
+        "MischWerk behält das Modul project/userapp mit assets und docs innerhalb von project/mischwerk/project; die Backendlaufzeit ist unter userapp/app/server reproduzierbar versioniert.",
+        "Das Paket entsteht nach bestätigtem Vertrag im konfigurierten Uploadordner. Yves nutzt das Desktop-Standardziel; Alex verwendet den persönlichen, ausschließlich lokal konfigurierten direkten Ordner unter Dokumente/Releases/Knuddels User Apps/MischWerk.",
+        "Eine externe Freigabe entsteht ausschließlich bei ausdrücklichem Auftrag mit --approve. Die lokal konfigurierte approvalAppVersion kann ausschließlich die Freigabemetadaten anpassen; App-Version und Build bleiben unverändert.",
+        "Versionsführung über package.json mit version und buildNumber; der vorgesehene Monorepo-Tag lautet mischwerk/v0.1.473."
        ],
        "sections": []
       }

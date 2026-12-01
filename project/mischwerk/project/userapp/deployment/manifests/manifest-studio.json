@@ -1,0 +1,106 @@
+{
+  "version": "0.1.473",
+  "buildNumber": 473,
+  "files": [
+    {
+      "path": "MischWerk/server/android/signing.js",
+      "bytes": 5795,
+      "sha256": "202A44516719CA3FFC11AAAB071CD4545AE0AF8F32D19A22879F61ADAD6A8E3B"
+    },
+    {
+      "path": "MischWerk/server/android/broadcast.js",
+      "bytes": 7041,
+      "sha256": "6A1141ACBF8F34944110AD5E76F094800BE4AF218949142822ADED19F66AECBB"
+    },
+    {
+      "path": "MischWerk/server/android/native-state.js",
+      "bytes": 6990,
+      "sha256": "971D1D89EA85212DBB212513586B3E75BB6E2ABB5DE58B3D821897109910D44B"
+    },
+    {
+      "path": "MischWerk/server/android/native-positions.js",
+      "bytes": 6768,
+      "sha256": "CB77214D105A59E9883A7F16E164A43969F6709C8001D1FAE2649D0B407EE670"
+    },
+    {
+      "path": "MischWerk/server/android/connection.js",
+      "bytes": 5441,
+      "sha256": "26F64EA3FC06A077F7BBD6AC18FCE54A0705A931AE703D4788ABFCD8E8698B23"
+    },
+    {
+      "path": "MischWerk/server/android/settings.js",
+      "bytes": 6819,
+      "sha256": "E569D61DC5C4D94502B5884AA280D2DB64E7236391FFB48F3D7746E551C4EA0C"
+    },
+    {
+      "path": "MischWerk/server/android/incoming.js",
+      "bytes": 7059,
+      "sha256": "7885E4F7264F1DC66E03009FAAA0599354E61A907C5E427B5506E118EABE6EFF"
+    },
+    {
+      "path": "MischWerk/server/android/publisher.js",
+      "bytes": 9252,
+      "sha256": "7BC446C7BD22E263507448F7B68FFA50CFA4EAA79B08885AC802DB7AEB186D67"
+    },
+    {
+      "path": "MischWerk/server/android/operation.js",
+      "bytes": 3222,
+      "sha256": "DE5BFB57E6D07FC3AB920D88A4E1210BA8B5DFA9FCA65D8DF7DA6B04AFAE3E8F"
+    },
+    {
+      "path": "MischWerk/www/js/team/markup.js",
+      "bytes": 5850,
+      "sha256": "5A2DD64ECBF57EB19424F0A73B40B11FB49AE409BFD4D1C26BBF85D9FF3ABF6B"
+    },
+    {
+      "path": "MischWerk/www/js/team/channel-texts-markup.js",
+      "bytes": 6955,
+      "sha256": "6AED5C1D31E1FC5AB8CAA6E9A080A94E3E22DB0B4BB548374D5ED38FCDD020AB"
+    },
+    {
+      "path": "MischWerk/www/js/team/management.js",
+      "bytes": 7846,
+      "sha256": "BF77BE7BCAD4B3D7165660C1E6231E911A4CF72417996E5CD8F65C495CCCC555"
+    },
+    {
+      "path": "MischWerk/www/js/team/public-bot-variants.js",
+      "bytes": 2924,
+      "sha256": "DDE5FC7B902419F2CB6B0947FE2F830DE0A00290347C16D571314071DA812335"
+    },
+    {
+      "path": "MischWerk/www/js/team/channel-texts.js",
+      "bytes": 9095,
+      "sha256": "7071F5318BBF8F9B30E4570080F078407DB55E61B5541F0E123FE1EDA8268307"
+    },
+    {
+      "path": "MischWerk/www/js/team/bot-templates.js",
+      "bytes": 6305,
+      "sha256": "8E752CE425000A750C2B33D12C57C39EEAAFFA7ED0E22A624B84C2E44A59C291"
+    },
+    {
+      "path": "MischWerk/www/js/team/private-bot-texts.js",
+      "bytes": 9494,
+      "sha256": "5EB345678AE4D8EDD84F296C8029999B3AC770FD005DC5F760807A0CEE57D9F6"
+    },
+    {
+      "path": "MischWerk/www/js/team/connection-diagnosis.js",
+      "bytes": 1654,
+      "sha256": "6959062D8D3DEED9275CB80D42F99513BD7FC0B4B7AB1D9FC23AD6979A950E52"
+    },
+    {
+      "path": "MischWerk/www/js/operator/relay-settings.js",
+      "bytes": 6746,
+      "sha256": "73468DB22E892D21AF00A167A85C32F6E5D1852B82828334D1D1C8A765382019"
+    },
+    {
+      "path": "MischWerk/www/js/team/navigation.js",
+      "bytes": 1996,
+      "sha256": "56AC93BE6802870042827B4CD939B7AF411BC35F7C229F6DB5CE0AB225B47985"
+    },
+    {
+      "path": "MischWerk/www/css/team/team.css",
+      "bytes": 8893,
+      "sha256": "D3861128A657F8CD892D1ADF360A6395DC78D9F2F18AD8A5142879FF16E1A9DF"
+    }
+  ]
+}

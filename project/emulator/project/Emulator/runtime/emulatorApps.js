@@ -16,7 +16,7 @@ function loadAppRegistry(registryPath = DEFAULT_REGISTRY_PATH) {
     }
 
     // Relative Pfade gelten ab der Registry-Datei; im Monorepo zeigen die eingebauten
-    // Einträge auf build/<app>/dist. Ein Host-/Submodul-Abgleich findet nicht mehr statt.
+    // Einträge auf die jeweiligen Appstände. Ein Host-/Submodul-Abgleich findet nicht mehr statt.
     const registryDir = path.dirname(absolutePath);
     const aliases = new Map();
     const apps = parsed.apps.map(function(app) {

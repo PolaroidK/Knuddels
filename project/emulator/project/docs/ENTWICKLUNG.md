@@ -15,7 +15,7 @@ Die Bereichswurzel `project/emulator/` enthält noch die innere `project/`-Ebene
 | `project/Emulator/assets` | Logo, Windows-ICO und Installer-Eingaben |
 | `project/Emulator/test` | Laufzeit-, Netzwerk-, Projektlayout- und Desktop-Tests |
 | `project/Emulator/launcher` | PowerShell-Starter und isolierter Installationstest |
-| `project/Emulator/emulator.apps.json` | Eingebaute Registry der UserApps des Monorepos (`../../../<app>/dist`) |
+| `project/Emulator/emulator.apps.json` | Eingebaute Registry der UserApps des Monorepos und ihrer jeweiligen Apppfade |
 | `project/tools` | Abhängigkeitsprüfung und Release-Veröffentlichung |
 | `project/docs` | Fachanleitungen und die versionierte Vorschau |
 

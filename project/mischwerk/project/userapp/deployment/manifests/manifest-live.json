@@ -1,0 +1,43 @@
+{
+  "environment": "live",
+  "appId": "knuddelsDEV.30807196.MischWerk",
+  "installId": "30807196.MischWerk",
+  "channel": "MischWerk",
+  "version": "0.1.473",
+  "buildNumber": 473,
+  "remotePath": "/ftp/MischWerk",
+  "stationConfigured": true,
+  "ftpHost": "appupload.knuddels.de",
+  "ftpUser": "30807196",
+  "delivery": "upload-directory",
+  "bundled": true,
+  "localUploadRoot": "C:\\Users\\alexk\\Documents\\Releases\\Knuddels User Apps\\MischWerk",
+  "fileCount": 151,
+  "fileManifests": [
+    {
+      "path": "manifest-server.json",
+      "fileCount": 36,
+      "bytes": 6147,
+      "sha256": "1F215EF8C9770D2820C462F76BE8B44301CB016DE39561A44DEAC022BFAC2997"
+    },
+    {
+      "path": "manifest-www.json",
+      "fileCount": 48,
+      "bytes": 8230,
+      "sha256": "E8F6056ABC9E4B4C85D5A288AADF8DF12281A2FE507C0AE30FF09AE7ED3ECE88"
+    },
+    {
+      "path": "manifest-studio.json",
+      "fileCount": 20,
+      "bytes": 3533,
+      "sha256": "6FD9ED3F0263C54CC0497AFB60673ECECE2D42D161DB38F9938CBC9878705D89"
+    },
+    {
+      "path": "manifest-media.json",
+      "fileCount": 47,
+      "bytes": 7767,
+      "sha256": "28720DEDEBFBBF29194D4472D50CDF5F23D843D8465CB50355E9CDA229786CA9"
+    }
+  ],
+  "localUploadDirectory": "C:\\Users\\alexk\\Documents\\Releases\\Knuddels User Apps\\MischWerk"
+}

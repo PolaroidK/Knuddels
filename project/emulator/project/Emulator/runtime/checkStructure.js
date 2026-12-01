@@ -82,15 +82,17 @@ assert.equal(path.resolve(source, metadata.build.directories.output), paths.outp
 assert.equal(paths.output, path.join(repositoryRoot, 'build', 'emulator', 'desktop-package'));
 for (const script of Object.values(metadata.scripts)) assert(!/consumer|delivery|submodule/i.test(script), 'Verteilskript entfernt: ' + script);
 
-// Registrierte Apps verwenden die temporären Buildstände im Repository-Stamm.
+// Registrierte Apps verwenden die jeweiligen Appstände im Repository.
 const registry = JSON.parse(fs.readFileSync(path.join(source, 'emulator.apps.json'), 'utf8'));
 const expectedApps = { 'hall-of-games': 'hall-of-games', 'michasecke': 'michasecke', 'onlymen': 'only-men' };
 for (const app of registry.apps) {
     const resolved = path.resolve(source, app.path);
-    assert(expectedApps[app.alias], 'Unbekannte vorregistrierte App: ' + app.alias);
-    assert.equal(resolved, path.join(repositoryRoot, 'build', expectedApps[app.alias], 'dist'), 'Ungültiger Buildpfad: ' + app.alias);
+    const expected = app.alias === 'mischwerk' ? path.join(repositoryRoot, 'project', 'mischwerk', 'project', 'userapp', 'app') :
+        expectedApps[app.alias] && path.join(repositoryRoot, 'build', expectedApps[app.alias], 'dist');
+    assert(expected, 'Unbekannte vorregistrierte App: ' + app.alias);
+    assert.equal(resolved, expected, 'Ungültiger Apppfad: ' + app.alias);
 }
-assert.equal(registry.apps.length, 3, 'Genau drei UserApps sind vorregistriert.');
+assert.equal(registry.apps.length, 4, 'Genau vier UserApps sind vorregistriert.');
 
 // Version: genau eine maßgebliche Stelle (package.json displayVersion), konsistent mit npm-Version und Installer.
 assert.match(metadata.displayVersion, /^\d+\.\d+$/);

@@ -1,0 +1,13 @@
+# Entwicklungsabhängigkeiten und erzeugte Prüfergebnisse
+node_modules/
+dist/
+coverage/
+*.log
+
+# Lokale Konfiguration; Beispieldateien bleiben sichtbar
+.env
+.env.*
+!*.example
+
+# Lokal erzeugte Auslieferungen
+/UPLOAD/

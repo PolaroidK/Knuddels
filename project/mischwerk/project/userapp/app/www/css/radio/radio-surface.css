@@ -1,0 +1,66 @@
+/* Dunkle Deckfläche, Vinyl-Bedientaste und an echte Wiedergabe gebundene Kontur. */
+html[data-view=radio] { --canvas:#000000; }
+html[data-view=radio],html[data-view=radio] body,.radio-bar { background:var(--canvas); }
+html[data-view=radio] body { display:flex; flex-direction:column; }
+/* Eigene Hintergrundfläche unter der unverändert großen Bedienleiste.
+   Der Verlauf blendet nur den äußeren Lichtsaum in die Canvas-Grundfarbe aus. */
+html[data-view=radio] body::after {
+  content:"";
+  display:block;
+  position:relative;
+  z-index:1;
+  height:16px;
+  flex:1 1 0;
+  min-height:0;
+  max-height:16px;
+  pointer-events:none;
+  background:linear-gradient(to bottom,transparent,var(--canvas) calc(100% - 1px));
+}
+/* Begrenzte/ignorierte Hosthöhen behalten ihre vollständige Bedienfläche.
+   Innerhalb des verbleibenden Randes weich auf die Grundfarbe auslaufen. */
+@media (max-height:175px) {
+  html[data-view=radio] body::after { position:fixed; inset:auto 0 0; height:16px; }
+  html[data-view=radio].radio-constrained body::after { height:8px; }
+}
+.radio-bar { flex-shrink:0; }
+/* Eigene Druck- und Fokuszustände für alle Leistentasten, einschließlich Lauftext. */
+.radio-deck button { -webkit-tap-highlight-color:transparent; }
+.radio-program-face { overflow:hidden; border:1px solid #3a3a3a; border-radius:24px; background:#141414; box-shadow:none; }
+.radio-program-face::before { content:""; position:absolute; left:calc(var(--pair-offset) + var(--brand-width) + var(--pair-gap) + (var(--transport-width) - var(--vinyl-size)) / 2 - 1px); top:50%; width:var(--vinyl-size); height:var(--vinyl-size); transform:translateY(-50%); border:1px solid #746344; border-radius:50%; background:radial-gradient(circle,#0d0f10 0 calc(var(--play-size) / 2 + 6px),transparent calc(var(--play-size) / 2 + 7px)),linear-gradient(145deg,#736446,#302a20 24%,#101214 50%,#51432d 78%,#95815a); box-shadow:inset 0 0 0 3px #111315,inset 0 0 0 4px #3f382a,0 1px 2px #0006; }
+/* Gedrehte Metallfassung, dunkler Sitz und eine klar abgegrenzte Bedientaste. */
+.play-button {
+  position:relative; border:1px solid #ad9360; color:#e6c77b; background:
+    radial-gradient(ellipse at 35% 20%,rgba(255,223,147,.12),transparent 60%),
+    linear-gradient(155deg,#3b3527,#171a1b 65%,#24231f);
+  box-shadow:0 0 0 4px #0b0d0e,0 0 0 5px #6b5838,inset 0 1px 0 #fff2,inset 0 -2px 5px #0009;
+}
+.play-button:hover:enabled { border-color:#ffe2a1; color:#ffe2a1; box-shadow:0 0 0 4px #101211,0 0 0 5px #ad9360,inset 0 1px 0 #fff4; }
+.play-button:active:enabled { border-color:#ad9360; color:#e6c77b; box-shadow:0 0 0 4px #0b0d0e,0 0 0 5px #6b5838,inset 0 3px 8px #000b; }
+.play-button:focus-visible { outline:2px solid #ffe2a1; outline-offset:-5px; }
+.play-button:disabled { opacity:1; border-color:#5a5c57; color:#b4b4b0; background:#252525; box-shadow:0 0 0 4px #141414,0 0 0 5px #454740; }
+.play-button.is-offline:disabled { background:#555; transition:none; }
+#play-icon { filter:none; }
+/* Der vorhandene echte Wiedergabestatus schaltet den warmen Goldschein direkt. */
+.playing .radio-program-face::before { border-color:#ac8c4f; box-shadow:inset 0 0 0 3px #111315,inset 0 0 0 4px #77603a,0 1px 2px #0006; }
+.playing .play-button:enabled { border-color:#ffe1a0; color:#fff2c9; background:radial-gradient(circle at 38% 24%,rgba(255,226,161,.26),transparent 65%),linear-gradient(145deg,#58472b,#24221c 70%,#332b1e); }
+.playing .play-button:enabled::after {
+  content:""; position:absolute; inset:-5px; border-radius:50%; pointer-events:none;
+  box-shadow:0 0 0 1px rgba(255,222,153,.52),0 0 10px 2px rgba(230,199,123,.45),0 0 20px 3px rgba(230,199,123,.18);
+}
+.playing .play-button:enabled #play-icon { filter:drop-shadow(0 0 4px rgba(255,222,153,.55)); }
+#radio-panel svg { stroke-width:1.8; }
+/* Kleine sichtbare Scheibe mit Abstand zum Leistenrand; Bedienfläche bleibt 44 px. */
+.volume-control #mute-button { position:relative; border:0; border-radius:50%; background:transparent; color:#e6c77b; box-shadow:none; }
+.volume-control #mute-button::before {
+  content:""; position:absolute; inset:8px; border:1px solid #827354; border-radius:50%;
+  background:radial-gradient(circle at 40% 25%,#302d25,#181818 75%); pointer-events:none;
+}
+.volume-control #mute-button svg { position:relative; width:18px; height:18px; }
+.volume-control #mute-button:hover:enabled { color:#fff0c6; }
+.volume-control #mute-button:hover:enabled::before { border-color:#e6c77b; background:#302b21; }
+.volume-control #mute-button:active:enabled::before { background:#141414; }
+.volume-control #mute-button:focus-visible { outline:2px solid #e6c77b; outline-offset:-3px; }
+.volume-control #mute-button[aria-pressed=true] { color:#96968f; }
+.volume-control #mute-button[aria-pressed=true]::before { border-color:#555; background:#181818; }
+
+.volume-control input:focus-visible { outline:2px solid #e6c77b; outline-offset:-8px; border-radius:12px; }

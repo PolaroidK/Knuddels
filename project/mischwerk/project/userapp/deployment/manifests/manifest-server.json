@@ -1,0 +1,186 @@
+{
+  "version": "0.1.473",
+  "buildNumber": 473,
+  "files": [
+    {
+      "path": "MischWerk/main.js",
+      "bytes": 175,
+      "sha256": "650A9F7F07BD203258CDBB3C489AFA03DB58D1477C2CB4ACE187E89ABD32B901"
+    },
+    {
+      "path": "MischWerk/app.config",
+      "bytes": 511,
+      "sha256": "5DA6324C35584369D3EB72168B4C14F46B14ABD36032338D23477C5010AE1108"
+    },
+    {
+      "path": "MischWerk/server/config.js",
+      "bytes": 1282,
+      "sha256": "E636304FE311E48561B91B3D043E1318DA6068D11F7920D6700E5369C334A083"
+    },
+    {
+      "path": "MischWerk/server/core/runtime.js",
+      "bytes": 5559,
+      "sha256": "BD90BDB6159053EFD9E2B0FA586ED2B14000819239CC45A0462B30DE29CE646C"
+    },
+    {
+      "path": "MischWerk/server/users/identity.js",
+      "bytes": 1263,
+      "sha256": "884748D164EA4A21C130FA1C72900EECDAEC1AF6B6101F756E0BEC45E8AFA3B7"
+    },
+    {
+      "path": "MischWerk/server/core/validation.js",
+      "bytes": 1653,
+      "sha256": "713619DB2058AC27FB715481A5C8D9A0862F186ACF30E394A28DB9F94280F23B"
+    },
+    {
+      "path": "MischWerk/server/state/persistence.js",
+      "bytes": 5053,
+      "sha256": "33B8D1F94C11094BB4733B1757239A9798D039031D8058FDEA464E2F4DCFC49A"
+    },
+    {
+      "path": "MischWerk/server/radio/station.js",
+      "bytes": 8373,
+      "sha256": "B4368985D21995E8E905AEC91419BB3489A11BAF23747A0C04893E07FACBB4E1"
+    },
+    {
+      "path": "MischWerk/server/radio/ticker.js",
+      "bytes": 7237,
+      "sha256": "EE20ACBF3A3420D26599F95B8D23DB9CAF15353E28A9B2DBB143DB1279AD0905"
+    },
+    {
+      "path": "MischWerk/server/users/greetings.js",
+      "bytes": 3718,
+      "sha256": "B264079C458F1B428916DB4E1C67D613AD28E5379B684ED87E08ECF2DCF5F682"
+    },
+    {
+      "path": "MischWerk/server/channel-texts/format.js",
+      "bytes": 8942,
+      "sha256": "79214A13C9317752E7FF996DB5B0260C60760971E74CBAB1D655BB60CE12780E"
+    },
+    {
+      "path": "MischWerk/server/channel-texts/templates.js",
+      "bytes": 5808,
+      "sha256": "699F47FB33B52ACA01CCEB490900F15C6236F869D5F7CB5BAD295863B7C561F1"
+    },
+    {
+      "path": "MischWerk/server/channel-texts/private.js",
+      "bytes": 6142,
+      "sha256": "48C1DA3352B9D2B73D45F879C49C02FA985E3EDD301A0616374FBB1BACABA55F"
+    },
+    {
+      "path": "MischWerk/server/channel-texts/smileys.js",
+      "bytes": 9004,
+      "sha256": "0C4C93B825248579FAF9DEE74CCBFEDDCA0DD737A542EE3EF61C85BE74EEAEC0"
+    },
+    {
+      "path": "MischWerk/server/state/initialization.js",
+      "bytes": 298,
+      "sha256": "C5E4969719BA814191110FB25239045E61718FAE1E9904A645104EE346F7D8F3"
+    },
+    {
+      "path": "MischWerk/server/wishes/export-state.js",
+      "bytes": 9341,
+      "sha256": "DD094380E9DA82BDEF2B44A2A6DD215513EF1E1510A6CFCFB45D1EB4C8DF4DBF"
+    },
+    {
+      "path": "MischWerk/server/wishes/storage.js",
+      "bytes": 8240,
+      "sha256": "FE25A245E85509F51A4167E3E89F33C81477D6C54926BBA0E9FD2DD993016400"
+    },
+    {
+      "path": "MischWerk/server/wishes/queue.js",
+      "bytes": 3013,
+      "sha256": "07F9E4B5D6067267487A8B88D14ADBB94E6E55A4D64D0326BC8EEB1541415593"
+    },
+    {
+      "path": "MischWerk/server/schedule/calendar.js",
+      "bytes": 6635,
+      "sha256": "7162140A297ADF3DEB5A15EA1A965B31CC3213F816B3BF4E082782ADE25D44B1"
+    },
+    {
+      "path": "MischWerk/server/schedule/public.js",
+      "bytes": 7917,
+      "sha256": "0038D2728184C8946FC92B8FEB3E6932B9BF4ECA3ACA2FA26A0307DAC1BC5BAF"
+    },
+    {
+      "path": "MischWerk/server/schedule/transport.js",
+      "bytes": 2684,
+      "sha256": "7D805048A6EFFF5457B08AC4AA9D99D00B35A1BD81B86CFA070E5F1408B32F31"
+    },
+    {
+      "path": "MischWerk/server/ui/snapshot.js",
+      "bytes": 2740,
+      "sha256": "0676625ED952EAE7473A4DA2E9D0804A87C96CB1F369A0824EF127EA1564F8A8"
+    },
+    {
+      "path": "MischWerk/server/transport/views.js",
+      "bytes": 3353,
+      "sha256": "5CB25B2D5E645B99EA9C77F3DDCA934DB9F173493BFF31F5F56D9D4BFA018A51"
+    },
+    {
+      "path": "MischWerk/server/ui/loading.js",
+      "bytes": 2048,
+      "sha256": "FA08BCB52DA746693920017B36439E607DBDBD33F1617B1A5ADF0BAE0BDE9752"
+    },
+    {
+      "path": "MischWerk/server/ui/sessions.js",
+      "bytes": 8478,
+      "sha256": "E78C0E325E477F8BD14C1F4D976E8F79F88A59841121D22CE3F724EDC1221F9B"
+    },
+    {
+      "path": "MischWerk/server/users/nicklist-storage.js",
+      "bytes": 4791,
+      "sha256": "A3E211A9BBDF8A1A87D3938C7512FF9888BB841728CB5DCCF1A191CDDDF66A75"
+    },
+    {
+      "path": "MischWerk/server/users/nicklist.js",
+      "bytes": 6381,
+      "sha256": "97AA076EEC901EF0D470361747B641EB00CA0586AC71DD62D28ED4E6E4594341"
+    },
+    {
+      "path": "MischWerk/server/ui/wish-surface.js",
+      "bytes": 3464,
+      "sha256": "EB850A3A20D9B86AABAE58BC69CDBE3CB4B28776A5539973C474C11513780238"
+    },
+    {
+      "path": "MischWerk/server/ui/overlays.js",
+      "bytes": 8377,
+      "sha256": "4AB8C9DED7F09F6A5C1CAFFE0C5D90FD451B4056941B54FF60A77F51EB7FBB8D"
+    },
+    {
+      "path": "MischWerk/server/ui/administration.js",
+      "bytes": 3876,
+      "sha256": "CB7003715C1ACF4884D50370CA54EFD0721C663DFC373E3B23C8C9660E5A4572"
+    },
+    {
+      "path": "MischWerk/server/maintenance.js",
+      "bytes": 7782,
+      "sha256": "61FC5D24B4A2F7B5741829ACF3CFD293E77990ACD562BEF5245F149AC1A366BA"
+    },
+    {
+      "path": "MischWerk/server/channel-texts/settings.js",
+      "bytes": 7160,
+      "sha256": "E07083019FE045B80A76BA9E192FEA06E379B5E712D5ED693BFB543CD8E7BF3C"
+    },
+    {
+      "path": "MischWerk/server/lifecycle.js",
+      "bytes": 4140,
+      "sha256": "EAF05CCE341E6396D1902E73B7FE11A8000CD2B00BE7184518F33AA685522A6E"
+    },
+    {
+      "path": "MischWerk/server/transport/events.js",
+      "bytes": 4177,
+      "sha256": "C972DAC4459B5F1955FEEEAC22B27E75FD4AF46FE12A98F052C2DD3105DEF1E1"
+    },
+    {
+      "path": "MischWerk/server/core/composition.js",
+      "bytes": 4019,
+      "sha256": "0626C1D5EEFC04751E03759C1A4C12E547443A802CB8E0A5F941FC8E21E74FA5"
+    },
+    {
+      "path": "MischWerk/server/app.js",
+      "bytes": 6564,
+      "sha256": "4F55D6ECC765A6D248452861645255620107437031D69E563E56F9D462C5683D"
+    }
+  ]
+}

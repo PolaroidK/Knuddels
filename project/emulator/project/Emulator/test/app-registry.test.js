@@ -24,7 +24,8 @@ const buildRoot = path.resolve(__dirname, '..', '..', '..', '..', '..', 'build')
 for (const [alias, area] of [['hall-of-games', 'hall-of-games'], ['michasecke', 'michasecke'], ['onlymen', 'only-men']]) {
     assert.strictEqual(findRegisteredApp(builtIn, alias).path, path.join(buildRoot, area, 'dist'), 'Die App ' + alias + ' muss über den relativen Pfad erreichbar sein.');
 }
-assert.strictEqual(builtIn.apps.length, 3, 'Nur die drei im Monorepo gepflegten UserApps sind eingebaut.');
+assert.strictEqual(findRegisteredApp(builtIn, 'mischwerk').path, path.resolve(__dirname, '../../../../mischwerk/project/userapp/app'));
+assert.strictEqual(builtIn.apps.length, 4, 'Die vier im Monorepo gepflegten UserApps sind eingebaut.');
 
 const temporaryLocalAppData = fs.mkdtempSync(path.join(os.tmpdir(), 'knuddels-emulator-registry-'));
 const userRegistryPath = getUserRegistryPath(temporaryLocalAppData);

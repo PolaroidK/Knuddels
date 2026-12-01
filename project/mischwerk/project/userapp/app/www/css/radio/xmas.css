@@ -1,0 +1,96 @@
+/* X-Mas-Raster wie im Web: kompakt (< 1220 px) eine mittige Spalte bis 470 px, breit fünf Spalten
+   Logo | Jetzt läuft | Kranz | Thema + Lautstärke | Radio-Logo. Sendeplan und Wunschbox stehen wie im Normalbetrieb. */
+.theme-xmas .radio-deck { --xmas-hang:44px; --radio-glow-space:var(--xmas-hang); margin:4px 0 0; overflow:hidden; }
+/* Der untere Abstand enthält Birnen und ihren vollständigen Lichthof. */
+.theme-xmas .radio-deck { padding-bottom:var(--xmas-hang); }
+.theme-xmas .radio-deck .radio-bar {
+  --xmas-g:clamp(110px,34vw,150px); --xmas-wreath:84px; --play-size:var(--xmas-wreath); --play-symbol-size:calc(var(--xmas-wreath) * .4);
+  --text:#fff0d6; --muted:#d8c8b4; --gold:#ffd37f;
+  display:grid; width:100%; max-width:470px; height:auto; min-height:0; margin:0 auto;
+  grid-template-columns:minmax(0,1fr); grid-template-rows:none; grid-auto-rows:auto; gap:9px 0;
+  align-content:center; align-items:center; padding:calc(var(--xmas-g) * .3) calc(var(--xmas-g) * .24);
+  /* Die Aktionszeile reicht über die volle Breite; unten genug Platz, damit die Zweige keine Taste berühren. */
+  padding-bottom:calc(var(--xmas-g) * .42);
+  background:transparent;
+}
+.theme-xmas .radio-deck .radio-bar::after,.theme-xmas .radio-deck .radio-bar .radio-brand,
+.theme-xmas .radio-deck .radio-bar .radio-listener-brand,.theme-xmas .radio-deck .radio-bar .own-wish-position { display:none; }
+.theme-xmas .radio-deck .radio-bar .radio-brand,.theme-xmas .radio-deck .radio-bar .transport,
+.theme-xmas .radio-deck .radio-bar .radio-metadata,.theme-xmas .radio-deck .radio-bar .radio-actions-panel,
+.theme-xmas .radio-deck .radio-bar .radio-listener-brand { position:relative; z-index:1; }
+/* Logos mischen sich wie im Normalbetrieb (lighten) mit der Tafel; ihre Spalte isoliert daher nicht. */
+.theme-xmas .radio-deck .radio-bar .radio-brand,.theme-xmas .radio-deck .radio-bar .radio-listener-brand { z-index:auto; }
+.theme-xmas .radio-deck .radio-bar .transport { grid-column:1; grid-row:1; justify-self:center; align-self:center; width:var(--xmas-wreath); margin:0; }
+/* Die Textfläche überspannt die Kranzspalte; nur ihre Inhalte nehmen Zeiger an. */
+.theme-xmas .radio-deck .radio-bar .radio-metadata {
+  grid-column:1; grid-row:2; display:grid; grid-template-columns:minmax(0,1fr); grid-template-rows:none; gap:9px 0;
+  min-height:0; max-height:none; margin:0; padding:0; text-align:center; pointer-events:none;
+}
+.theme-xmas .radio-deck .radio-metadata > *,.theme-xmas .radio-deck .radio-information > * { pointer-events:auto; }
+.theme-xmas .radio-deck .radio-bar .radio-metadata .now-playing { grid-column:1; grid-row:1; min-height:0; margin:0; padding:0; border:0; }
+.theme-xmas .radio-deck .radio-bar .radio-metadata .radio-context { grid-column:1; grid-row:2; min-height:0; padding:0; border:0; align-self:center; }
+.theme-xmas .radio-deck .radio-bar .radio-metadata .volume-control { grid-column:1; grid-row:3; justify-self:center; width:min(100%,18rem); max-width:none; height:auto; gap:5px; }
+.theme-xmas .radio-deck .radio-metadata .track-copy,.theme-xmas .radio-deck .radio-metadata .radio-context,
+.theme-xmas .radio-deck .radio-metadata .volume-control { transform:none; }
+.theme-xmas .radio-deck .radio-bar .radio-actions-panel { grid-column:1; grid-row:3; align-self:center; justify-self:stretch; width:auto; min-height:0; margin:0; padding:0; }
+/* Wie im Normalbetrieb: unter 1200 px eine Zeile gleich breiter Tasten unter den Informationen. */
+.theme-xmas .radio-deck .radio-bar .bar-actions { display:grid; grid-auto-flow:column; grid-auto-columns:minmax(0,1fr); flex-direction:row; width:100%; gap:6px; }
+.theme-xmas .radio-deck .radio-bar .wish-button {
+  --action-font:15px; --action-icon:22px; min-height:52px; padding:6px; gap:8px; border-radius:12px; flex-direction:row;
+}
+.theme-xmas .radio-deck .radio-bar #wish-button-caption,.theme-xmas .radio-deck .radio-bar #schedule-button-caption { display:none; }
+/* Schmaler Tannenkranz direkt auf der Tafel, ohne dunkle Innenscheibe. */
+.theme-xmas .radio-deck .radio-bar .play-button {
+  width:var(--play-size); height:var(--play-size); border:0; background:none; box-shadow:none; color:#ffe8b1;
+}
+.theme-xmas .radio-deck .radio-bar .play-button::after {
+  content:""; display:block; position:absolute; inset:0; width:100%; height:100%; border-radius:0; box-shadow:none;
+  pointer-events:none; background:url(../../img/xmas-kranz-schmal.png) center / contain no-repeat;
+}
+.theme-xmas .radio-deck .radio-bar .play-button::before { display:none; }
+.theme-xmas .radio-deck .radio-bar .play-button:hover:enabled { color:#fff4d5; filter:brightness(1.12); }
+.theme-xmas .radio-deck .radio-bar .play-button:active:enabled { filter:brightness(.89); }
+.theme-xmas .radio-deck .radio-bar .play-button:disabled { color:#a88d64; }
+.theme-xmas .radio-deck .radio-bar #play-icon { filter:drop-shadow(0 2px 4px #000c); }
+.theme-xmas .radio-deck .playing .play-button #play-icon { filter:drop-shadow(0 0 3px #ffcb72); }
+/* Texte in warmem Creme, goldene Überschriften. */
+.theme-xmas .radio-deck .radio-bar .radio-metadata .track-eyebrow,.theme-xmas .radio-deck .radio-bar .radio-metadata .topic-label {
+  margin:0 0 4px; color:var(--gold); font:700 clamp(.78rem,1.14vw,1rem)/1.2 Outfit,sans-serif; letter-spacing:.025em; text-shadow:none;
+}
+.theme-xmas .radio-deck .radio-bar #track-title,.theme-xmas .radio-deck .radio-bar #track-artist,
+.theme-xmas .radio-deck .radio-bar #show-topic,.theme-xmas .radio-deck .radio-bar .presenter { margin:0; color:var(--text); overflow-wrap:anywhere; }
+.theme-xmas .radio-deck .radio-bar #track-title { font-size:clamp(1.16rem,2.23vw,2.1rem); font-weight:700; line-height:1.2; letter-spacing:0; }
+.theme-xmas .radio-deck .radio-bar #track-artist { font-size:clamp(.95rem,1.22vw,1.25rem); font-weight:400; line-height:1.25; color:var(--muted); }
+.theme-xmas .radio-deck .radio-bar .artist-copy { margin-top:2px; }
+.theme-xmas .radio-deck .radio-bar .track-copy { gap:0; }
+.theme-xmas .radio-deck .radio-bar #show-topic { font-size:clamp(1rem,1.51vw,1.4rem); font-weight:650; line-height:1.2; }
+.theme-xmas .radio-deck .radio-bar .radio-status-row { padding-top:3px; }
+.theme-xmas .radio-deck .radio-bar .presenter { justify-content:center; font-size:clamp(.875rem,1.24vw,1.35rem); font-style:italic; line-height:1.25; }
+.theme-xmas .radio-deck .radio-bar .presenter[data-mode=mix] .on-air-sign::before { color:var(--gold); }
+.theme-xmas .radio-deck .radio-bar #host-name { color:#ff9a8f; }
+/* Lautstärke: 48-px-Trefferflächen, Reglergriff aus dem Web. */
+.theme-xmas .radio-deck .volume-control #mute-button { width:48px; height:48px; min-width:48px; color:var(--gold); }
+.theme-xmas .radio-deck .volume-control #mute-button::before { inset:5px; border-color:#81613d; background:#101010; }
+.theme-xmas .radio-deck .volume-control #mute-button[aria-pressed=true] { color:#ff9a8f; }
+.theme-xmas .radio-deck .radio-metadata .volume-control output {
+  width:auto; min-width:3em; height:auto; padding:3px 6px; border:1px solid #bd8039; border-radius:7px;
+  background:#1b130c; color:var(--gold); font-size:.875rem;
+}
+.theme-xmas .radio-deck .radio-metadata .volume-control input {
+  height:48px; min-width:48px; max-width:none; padding:21px 0;
+  background-image:linear-gradient(to right,#ffd779 0,#ffd779 var(--volume),#57422b var(--volume),#57422b 100%);
+}
+.theme-xmas .volume-control input::-webkit-slider-thumb { border:0; box-shadow:none; background:url(../../img/xmas-reglergriff.png) center / contain no-repeat; }
+.theme-xmas .volume-control input::-moz-range-thumb { border:0; box-shadow:none; background:url(../../img/xmas-reglergriff.png) center / contain no-repeat; }
+/* Warme Aktionstasten mit Weihnachtssymbolen; Funktionen und Rechte unverändert. */
+.theme-xmas .wish-button:enabled { color:#fff0d6; border-color:#9e7140; background:#1d1710; }
+.theme-xmas .wish-button:hover:enabled { border-color:#ffd17a; background:#302317; }
+.theme-xmas .wish-button:active:enabled { background:#24170d; }
+.theme-xmas .wish-button:enabled .public-action-icon { color:#ffcb75; }
+.radio-xmas-icon { display:none; }
+.theme-xmas .public-action-icon svg { display:none; }
+.theme-xmas .public-action-icon .radio-xmas-icon { display:block; }
+/* Der Lauftext schließt an die Tafel an; die untere Kette hängt darunter. */
+.theme-xmas.radio-has-ticker .radio-deck::before,.theme-xmas.radio-has-ticker .radio-deck::after { display:none; }
+.theme-xmas.radio-has-ticker .radio-ticker { --bg:#131313; width:min(100%,470px); margin:0 auto; border-radius:12px; background:#131313; }
+html[data-view=radio].theme-xmas body::after { visibility:hidden; }

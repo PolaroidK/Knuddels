@@ -1,0 +1,246 @@
+{
+  "version": "0.1.473",
+  "buildNumber": 473,
+  "files": [
+    {
+      "path": "MischWerk/www/index.html",
+      "bytes": 9033,
+      "sha256": "297E175AD9E0AEABABB48BF523DA63854E875938F4C038D29877347020FC7E80"
+    },
+    {
+      "path": "MischWerk/www/js/start.js",
+      "bytes": 4976,
+      "sha256": "0ED96507B0CF341753AC9F320B47D0DA2BD5729121E1926735396D017FF2D6B4"
+    },
+    {
+      "path": "MischWerk/www/js/ui/composition.js",
+      "bytes": 6936,
+      "sha256": "E46EB9AC2E2741AE830D1AD39F7213725755627EADFDF3092CD5044A1D767F9A"
+    },
+    {
+      "path": "MischWerk/www/js/core/dom.js",
+      "bytes": 5399,
+      "sha256": "0EA903EDDE72470C33254EEA554AC57F53BE810B064BCFCB6843A504E106E874"
+    },
+    {
+      "path": "MischWerk/www/js/radio/markup.js",
+      "bytes": 6630,
+      "sha256": "8429B92A6F49400BA579F725612E82B22D755DF6E7194CF539243F836CB4F92A"
+    },
+    {
+      "path": "MischWerk/www/js/radio/workshop.js",
+      "bytes": 4934,
+      "sha256": "A8D610D3A5848C9C0FF235194B1DE27DE7DAA0AB3B909418C719B4DDD85829F8"
+    },
+    {
+      "path": "MischWerk/www/js/radio/xmas-lights.js",
+      "bytes": 8147,
+      "sha256": "A143828892EC7642F9054DB7D90A2A5F8C9F9A55445C7AFAC4BF1483C71959B6"
+    },
+    {
+      "path": "MischWerk/www/js/radio/xmas-snow.js",
+      "bytes": 5063,
+      "sha256": "CFB48216AA6F6B1D2DCCB477470C1BA4C6FAB44719F35901FA500C5A53CD88EA"
+    },
+    {
+      "path": "MischWerk/www/js/radio/xmas-frame.js",
+      "bytes": 6275,
+      "sha256": "A47D362D79B059B3F2DE601E7887F7D2635A1996DF4F7BF9CF56B9CC562E5429"
+    },
+    {
+      "path": "MischWerk/www/js/radio/viewport.js",
+      "bytes": 7833,
+      "sha256": "A0B3D41690E2747E7BD48D2CAD63825FC8C21E4040FD0A2FA437EDD241764B39"
+    },
+    {
+      "path": "MischWerk/www/js/wishes/markup.js",
+      "bytes": 2338,
+      "sha256": "B7E258C9625532F71FDFDA5B7BC2674F30898C6498D66505943586B8F1874C6D"
+    },
+    {
+      "path": "MischWerk/www/js/ui/layout.js",
+      "bytes": 2080,
+      "sha256": "4A77F76D0023B15950D71A8B47C747314D5CC5ADCDCE0569F58DF646348AC8C6"
+    },
+    {
+      "path": "MischWerk/www/js/transport/commands.js",
+      "bytes": 6453,
+      "sha256": "1B7FD535835B44427FE655724A5865F077C26F8ADDD886C7962F766C94C09154"
+    },
+    {
+      "path": "MischWerk/www/js/radio/metadata.js",
+      "bytes": 3685,
+      "sha256": "FC1F60ABBE5FE85068252B513FD4EEBF2F78BDCF8728DD5BCC7831F52DACDE33"
+    },
+    {
+      "path": "MischWerk/www/js/radio/api.js",
+      "bytes": 7237,
+      "sha256": "A8CFF5EA4748DDB430F6266A504B9AE3533E39945F35B7E16E8FA6EB10925F87"
+    },
+    {
+      "path": "MischWerk/www/js/radio/presentation.js",
+      "bytes": 5798,
+      "sha256": "FF310433487D3632180F107DEEE516519E1697D8C574A1DB3139138BD16FB5BD"
+    },
+    {
+      "path": "MischWerk/www/js/radio/provider.js",
+      "bytes": 7902,
+      "sha256": "882CD3F70807A2ABEE038D213ECF6F7356594819CD0686B0916D2835EE45B555"
+    },
+    {
+      "path": "MischWerk/www/js/radio/volume.js",
+      "bytes": 3275,
+      "sha256": "50DA54BAE251C72C7E0641FF8AF2DDAF4548DFD4EA9B91F43A67854CD8078065"
+    },
+    {
+      "path": "MischWerk/www/js/radio/connection.js",
+      "bytes": 8468,
+      "sha256": "534778F0091B02970750E6DC75E288226CD2DC7938EC6E99A6B9AA5A7212BB9D"
+    },
+    {
+      "path": "MischWerk/www/js/radio/player.js",
+      "bytes": 5669,
+      "sha256": "97C680B2F52C0A3A8A07D2BC1F8FEA78947DEF3370240B8BDA2EE053D62A5382"
+    },
+    {
+      "path": "MischWerk/www/js/radio/ticker.js",
+      "bytes": 4725,
+      "sha256": "72711426BA51FAB056A5D71A480B1C96A2A56688E5838EC688EE97C926230481"
+    },
+    {
+      "path": "MischWerk/www/js/wishes/wishbox.js",
+      "bytes": 7146,
+      "sha256": "FBDFB73F46C64F98184CA02D9598B0701B0C2A4A8A8A7C0A9BE63E9126427128"
+    },
+    {
+      "path": "MischWerk/www/js/wishes/relay.js",
+      "bytes": 3537,
+      "sha256": "6CB7A2629F61F5167939DF8CAF00AC70A53D3F3D59C8808E39E1DDC42271F695"
+    },
+    {
+      "path": "MischWerk/www/js/wishes/drawer.js",
+      "bytes": 8939,
+      "sha256": "345F50F954E7C9D5E6DC53CDAA5915B890700E298C21C958EB387C9D1C8C63C4"
+    },
+    {
+      "path": "MischWerk/www/js/schedule/markup.js",
+      "bytes": 8221,
+      "sha256": "10173C874F35833413B7BFECF05CA44929626D8B176959CF0D9A49B461C6992F"
+    },
+    {
+      "path": "MischWerk/www/js/schedule/cache.js",
+      "bytes": 3345,
+      "sha256": "1C2BD953494B5BEB5F902F25F42AEDB9304B27B0C52356351D0E9026A3962286"
+    },
+    {
+      "path": "MischWerk/www/js/schedule/controller.js",
+      "bytes": 9040,
+      "sha256": "0327C2BC6AFA3D4BF0A4D8B4D3424D670C8433E63990BADD661E373DB5F015BD"
+    },
+    {
+      "path": "MischWerk/www/js/ui/overlays.js",
+      "bytes": 6586,
+      "sha256": "BF17639798437378290540B7C803197E92E46042B68A95D714D0518DF38CBC78"
+    },
+    {
+      "path": "MischWerk/www/js/ui/updates.js",
+      "bytes": 3034,
+      "sha256": "D3DCDB21CC6DC61A644EFA66DACB8E8B14E61259934AE255BD3DAB4695EE6070"
+    },
+    {
+      "path": "MischWerk/www/js/transport/lifecycle.js",
+      "bytes": 7449,
+      "sha256": "2E6E9E6C417A42152D868E1934D907ED48CC9C4DB5FFFF1C1046384358A89FC6"
+    },
+    {
+      "path": "MischWerk/www/css/radio/ticker.css",
+      "bytes": 5026,
+      "sha256": "FE99B85AC370F13D0B3C6150ED60CFE218FFCC4D367D9DD8C1B41DF44E07932E"
+    },
+    {
+      "path": "MischWerk/www/css/shared/foundation.css",
+      "bytes": 2115,
+      "sha256": "3CD3E1EB0ECB2E30F6F19B0F180D620A93F6C8CA4C5A3F46A59D6C001598FAE0"
+    },
+    {
+      "path": "MischWerk/www/css/radio/radio.css",
+      "bytes": 8745,
+      "sha256": "8B69DC2FB90C0ED48A0D9EDFA0C05AE83976F421B374EE834327099A70421EC6"
+    },
+    {
+      "path": "MischWerk/www/css/shared/dialogs.css",
+      "bytes": 5673,
+      "sha256": "973B45046ABE1BEAFD0CDC8AA4BC870981B181C87C100ECBFC20FF4353D0AC2A"
+    },
+    {
+      "path": "MischWerk/www/css/shared/feedback.css",
+      "bytes": 1503,
+      "sha256": "80B6D51E30ACDFFCBB4A733BA05737A447FC0CA2BD1913AB3F2DA5C067E0E216"
+    },
+    {
+      "path": "MischWerk/www/css/shared/dialogs-responsive.css",
+      "bytes": 2334,
+      "sha256": "69253F51BF9705621D5FC385521762064CA0A03BF679B646B822485EB2E1D978"
+    },
+    {
+      "path": "MischWerk/www/css/wishes/wishbox.css",
+      "bytes": 7203,
+      "sha256": "DB30EFE90A8C82F19712E76AB28E69AC8B629DC57EA21BD8221CE9965433D198"
+    },
+    {
+      "path": "MischWerk/www/css/radio/radio-surface.css",
+      "bytes": 4902,
+      "sha256": "C9415537711EC8C64E07518EEFD0B0EDCB95ABD480DE9F6F7A660450D371C041"
+    },
+    {
+      "path": "MischWerk/www/css/radio/halo.css",
+      "bytes": 9039,
+      "sha256": "456151E8A13585EA070BD13D65F9737AF77488FE4B9E6B91853EB568027BCED1"
+    },
+    {
+      "path": "MischWerk/www/css/radio/metadata-layout.css",
+      "bytes": 4829,
+      "sha256": "789450F8A003F9C21FED99011E6645784A932D7A4817B825B7029571A145D34F"
+    },
+    {
+      "path": "MischWerk/www/css/radio/radio-responsive.css",
+      "bytes": 5019,
+      "sha256": "8729814D8D20E0C602DC91052921DCEDC6AE084B4057CC345CA044939563F785"
+    },
+    {
+      "path": "MischWerk/www/css/radio/center-layout.css",
+      "bytes": 6172,
+      "sha256": "1ACF32560203CD23A8515E0F039066C8E07D78CF5321561846DF836A452B0FA4"
+    },
+    {
+      "path": "MischWerk/www/css/radio/xmas-frame.css",
+      "bytes": 8584,
+      "sha256": "A82AEBA37F5F2372C73A1F17120E801A9A3044F8F1B3F811A8DAAD577AE96B23"
+    },
+    {
+      "path": "MischWerk/www/css/radio/xmas.css",
+      "bytes": 8634,
+      "sha256": "A0040EBAF6C9540286BDFC45E5CF235D99D81F789838B73C5D8045982FDC4B3B"
+    },
+    {
+      "path": "MischWerk/www/css/radio/xmas-layout.css",
+      "bytes": 4876,
+      "sha256": "E1836401D525A714706D522623877B95FD4828AEEAC543A807EBA3C73DE85334"
+    },
+    {
+      "path": "MischWerk/www/css/schedule/day.css",
+      "bytes": 3581,
+      "sha256": "B44BC4925ADFAFE3F325A5FD327044DD91DF56FDD4BC073E5A9D9102025CA123"
+    },
+    {
+      "path": "MischWerk/www/css/shared/workshop-menus.css",
+      "bytes": 5112,
+      "sha256": "4CE0757AF01B6E43E26E4321B80159337BF244984FF26206109CA91AD7E9B38F"
+    },
+    {
+      "path": "MischWerk/www/css/shared/xmas-overlays.css",
+      "bytes": 2914,
+      "sha256": "80638C1C44044122528658EB5BC83544028842B858B38959CB875CFCF0257721"
+    }
+  ]
+}

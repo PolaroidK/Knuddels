@@ -20,6 +20,12 @@
       "aliases": ["only-men"],
       "path": "../../../../build/only-men/dist",
       "port": 3104
+    },
+    {
+      "name": "MischWerk",
+      "alias": "mischwerk",
+      "path": "../../../mischwerk/project/userapp/app",
+      "port": 3105
     }
   ]
 }

@@ -1,0 +1,54 @@
+/* X-Mas breites Profil ab 1220 px: fünf Webspalten plus die gewohnte 128-px-Aktionsgruppe rechts
+   und eine gleich breite Leerspalte links, damit der Kranz exakt mittig bleibt. */
+@media (min-width:1220px) {
+  .theme-xmas .radio-deck { --xmas-hang:56px; }
+  .theme-xmas.radio-has-ticker .radio-ticker { width:100%; }
+  .theme-xmas .radio-deck .radio-bar {
+    --xmas-g:clamp(150px,13vw,280px); --xmas-rim:clamp(18px,1.9vw,30px); --xmas-floor-inset:calc(var(--xmas-rim) * .2);
+    --xmas-wreath:clamp(118px,11.4vw,178px); max-width:none; min-height:clamp(176px,14vw,260px);
+    grid-template-columns:minmax(0,14fr) 128px minmax(0,26fr) minmax(0,20fr) minmax(0,26fr) 128px minmax(0,14fr);
+    grid-template-rows:1fr auto 1fr; gap:0 8px; padding:clamp(22px,2.6vw,36px) clamp(30px,3.6vw,52px);
+  }
+  .theme-xmas .radio-deck .radio-bar .radio-brand,.theme-xmas .radio-deck .radio-bar .radio-listener-brand {
+    display:block; grid-row:1 / -1; align-self:center; justify-self:stretch; width:100%; height:auto; padding:0; aspect-ratio:auto;
+  }
+  .theme-xmas .radio-deck .radio-bar .radio-brand { grid-column:1; }
+  .theme-xmas .radio-deck .radio-bar .radio-listener-brand { grid-column:7; }
+  .theme-xmas .radio-deck .radio-bar .bar-logo,.theme-xmas .radio-deck .radio-bar .radio-listener-logo {
+    position:relative; z-index:1; left:auto; top:auto; transform:none; width:100%; height:clamp(100px,10.6vw,160px); object-fit:contain;
+  }
+  /* Die Logos rücken innerhalb ihrer Spalte von den Eckmotiven weg zur Mitte. */
+  /* Links das allgemein freigestellte Logo wie im Web; es braucht keine Lighten-Mischung. */
+  .theme-xmas .radio-deck .radio-bar .bar-logo { content:url(../../img/mischwerk-logo-freigestellt.png); object-position:85% 50%; mix-blend-mode:normal; }
+  .theme-xmas .radio-deck .radio-bar .radio-listener-logo { object-position:15% 50%; }
+  .theme-xmas .radio-deck .radio-bar .transport { grid-column:4; grid-row:2; }
+  /* Wie im Normalbetrieb ab 1200 px: senkrechte 128-px-Aktionsgruppe zwischen Informationsseite und Radio-Grafik;
+     die gleich breite leere Spalte links hält den Kranz exakt mittig. */
+  .theme-xmas .radio-deck .radio-bar .radio-actions-panel { display:flex; grid-column:6; grid-row:1 / -1; align-self:center; justify-self:stretch; width:128px; }
+  .theme-xmas .radio-deck .radio-bar .bar-actions { display:flex; flex-direction:column; gap:8px; }
+  .theme-xmas .radio-deck .radio-bar .wish-button { --action-font:15px; --action-icon:24px; min-height:52px; padding:8px 6px; gap:8px; border-radius:16px; }
+  .theme-xmas .radio-deck .radio-bar .radio-metadata {
+    grid-column:3 / 6; grid-row:1 / -1; grid-template-columns:minmax(0,26fr) minmax(0,20fr) minmax(0,26fr);
+    grid-template-rows:1fr auto auto auto 1fr; gap:0 8px; align-self:stretch;
+  }
+  .theme-xmas .radio-deck .radio-bar .radio-metadata .now-playing { grid-column:1; grid-row:1 / -1; align-self:center; padding:0 6px; }
+  .theme-xmas .radio-deck .radio-bar .radio-metadata .radio-context { grid-column:3; grid-row:2; padding:0 4px; }
+  .theme-xmas .radio-deck .radio-bar .radio-metadata .volume-control { grid-column:3; grid-row:3; width:min(100%,15rem); gap:2px; }
+  .has-own-wish.theme-xmas .radio-deck .radio-bar .radio-metadata .own-wish-position,
+  .theme-xmas .has-own-wish .radio-deck .radio-bar .radio-metadata .own-wish-position {
+    display:flex; grid-column:3; grid-row:4; min-height:0; margin:4px 0 0; padding:4px 0 0; border:0; border-top:1px solid #81613d99;
+  }
+  .theme-xmas .radio-deck .radio-bar .radio-metadata .own-wish-title { -webkit-line-clamp:2; }
+  /* Titel und Interpret mit festen Höchsthöhen; radio/xmas-frame verkleinert bis 18 px. */
+  .theme-xmas .radio-deck .radio-bar #track-title { box-sizing:border-box; max-height:3.8vw; padding:.06em 0; overflow:hidden; }
+  .theme-xmas .radio-deck .radio-bar #track-artist { max-height:max(1.7vw,20px); overflow:hidden; }
+  .theme-xmas .radio-deck .radio-bar #track-title[data-fit-overflow],.theme-xmas .radio-deck .radio-bar #track-artist[data-fit-overflow] { overflow-y:auto; scrollbar-width:none; }
+  .theme-xmas .radio-deck .radio-bar .radio-metadata .topic-label { font-size:clamp(.78rem,1.04vw,.875rem); line-height:1.05; margin-bottom:2px; }
+  .theme-xmas .radio-deck .radio-bar #show-topic { line-height:1.08; }
+  .theme-xmas .radio-deck .radio-bar .presenter { font-size:clamp(.8rem,1.11vw,.9375rem); line-height:1.09; }
+  .theme-xmas .radio-deck .radio-bar .radio-status-row { padding-top:2px; }
+  .theme-xmas .radio-deck .volume-control #mute-button::before { inset:10px; }
+  .theme-xmas .radio-deck .volume-control #mute-button svg { width:15px; height:15px; }
+  .theme-xmas .radio-deck .radio-metadata .volume-control input { padding:22px 0; }
+  .theme-xmas .radio-deck .radio-metadata .volume-control output { min-width:2.6em; padding:1px 4px; border-radius:5px; font-size:.75rem; }
+}

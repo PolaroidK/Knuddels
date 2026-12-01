@@ -2,12 +2,13 @@
 
 # Knuddels
 
-Alles, was rund um Knuddels selbst gepflegt wird: drei Knuddels-UserApps für die Channels Hall of Games, Michasecke und OnlyMen, der lokale Emulator zum Entwickeln und Prüfen dieser Apps, das Upload-Programm MyChannel Deploy, der KCode-Editor KCode Studio, die Tastenhilfe Knuddels QuickKeys, die Moderationshilfe AntiExtremismusTool und eine Sammlung von Browser-Userscripts. Channelbetreiber, Moderation und Entwickler finden hier je Bereich Einstieg, Download und Entwicklungsweg.
+Alles, was rund um Knuddels selbst gepflegt wird: vier Knuddels-UserApps für die Channels Hall of Games, Michasecke, OnlyMen und MischWerk, der lokale Emulator zum Entwickeln und Prüfen dieser Apps, das Upload-Programm MyChannel Deploy, der KCode-Editor KCode Studio, die Tastenhilfe Knuddels QuickKeys, die Moderationshilfe AntiExtremismusTool und eine Sammlung von Browser-Userscripts. Channelbetreiber, Moderation und Entwickler finden hier je Bereich Einstieg, Download und Entwicklungsweg.
 
 <p>
   <img src="https://img.shields.io/badge/Hall_of_Games-1.0-0079D3" alt="Hall of Games Version 1.0">
   <img src="https://img.shields.io/badge/Michasecke-1.0-0079D3" alt="Michasecke Version 1.0">
   <img src="https://img.shields.io/badge/OnlyMen-1.0-0079D3" alt="OnlyMen Version 1.0">
+  <img src="https://img.shields.io/badge/MischWerk-0.1.473-0079D3" alt="MischWerk Version 0.1.473">
   <img src="https://img.shields.io/badge/K--UserAppEmulator-1.0-47848F" alt="K-UserAppEmulator Version 1.0">
   <img src="https://img.shields.io/badge/MyChannel_Deploy-1.0-512BD4" alt="MyChannel Deploy Version 1.0">
   <img src="https://img.shields.io/badge/KCode_Studio-1.0-512BD4" alt="KCode Studio Version 1.0">
@@ -16,7 +17,7 @@ Alles, was rund um Knuddels selbst gepflegt wird: drei Knuddels-UserApps für di
   <img src="https://img.shields.io/badge/AntiExtremismusTool-1.0-512BD4" alt="AntiExtremismusTool Version 1.0">
 </p>
 
-Die Badges nennen die Produktversion je Bereich. Das Repository ist bis zum Abschluss der ersten CI-Läufe öffentlich und wird danach privat gestellt; Downloads, Release-Seiten und der Issue-Tracker benötigen dann ein freigeschaltetes GitHub-Konto. Die Download-Links zeigen auf die Releases der aktuellen Versionen; sie entstehen mit dem jeweiligen Versionstag.
+Die Badges nennen die Produktversion je Bereich. Das Repository ist privat; Downloads, Release-Seiten und der Issue-Tracker benötigen ein freigeschaltetes GitHub-Konto. Die Download-Links zeigen auf die Releases der aktuellen Versionen; sie entstehen mit dem jeweiligen Versionstag.
 
 ## Bereiche auf einen Blick
 
@@ -25,7 +26,8 @@ Die Badges nennen die Produktversion je Bereich. Das Repository ist bis zum Absc
 | [Hall of Games](project/hall-of-games/UEBERBLICK.md) | Knuddels-UserApp mit Brett-, Karten-, Würfel- und Geschicklichkeitsspielen für den Channel Hall of Games | Channelbesucher und Betreiber | 1.0 / Build 1 · [Release `hall-of-games/v1.0`](https://github.com/PolaroidK/Knuddels/releases/tag/hall-of-games/v1.0) |
 | [Michasecke](project/michasecke/UEBERBLICK.md) | Knuddels-UserApp als digitales Wohnzimmer mit Wohnzimmeraktionen, MichasCat, Gästebuch, Momenten und Erfolgen | Channelbesucher und Betreiber | 1.0 / Build 1 · [Release `michasecke/v1.0`](https://github.com/PolaroidK/Knuddels/releases/tag/michasecke/v1.0) |
 | [OnlyMen](project/only-men/UEBERBLICK.md) | Knuddels-UserApp als Kontaktlounge für altersverifizierte Männer ab 18 | Channelbesucher und Betreiber | 1.0 / Build 1 · [Release `only-men/v1.0`](https://github.com/PolaroidK/Knuddels/releases/tag/only-men/v1.0) |
-| [K-UserAppEmulator](project/emulator/UEBERBLICK.md) | Lokaler Windows-Emulator (Electron), der die drei UserApps zum Entwickeln und Prüfen ausführt | Entwickler | 1.0 · [Windows-Installer](https://github.com/PolaroidK/Knuddels/releases/download/emulator/v1.0/K-UserAppEmulator-Setup-1.0.exe) |
+| [MischWerk](project/mischwerk/UEBERBLICK.md) | Radio-UserApp mit Musikwünschen und Sendeplan für den Channel MischWerk | Hörer und Betreiber | 0.1.473 / Build 473 · vorgesehener Tag `mischwerk/v0.1.473` |
+| [K-UserAppEmulator](project/emulator/UEBERBLICK.md) | Lokaler Windows-Emulator (Electron), der die vier UserApps zum Entwickeln und Prüfen ausführt | Entwickler | 1.0 · [Windows-Installer](https://github.com/PolaroidK/Knuddels/releases/download/emulator/v1.0/K-UserAppEmulator-Setup-1.0.exe) |
 | [MyChannel Deploy](project/mychannel-deploy/UEBERBLICK.md) | Windows-Programm, das freigegebene UserApp-Stände nach vollständiger Freigabeprüfung per FTP hochlädt | Betreiber | 1.0 · [Windows-Installer](https://github.com/PolaroidK/Knuddels/releases/download/mychannel-deploy/v1.0/MyChannel-Deploy-Setup.exe) |
 | [KCode Studio](project/kcode-studio/UEBERBLICK.md) | Windows-Editor für Knuddels-KCode mit Live-Vorschau und Zielprofilen | Moderation und Betreiber | 1.0 · [Windows-Installer](https://github.com/PolaroidK/Knuddels/releases/download/kcode-studio/v1.0/KCode-Studio-Setup.exe) |
 | [Knuddels QuickKeys](project/quickkeys/UEBERBLICK.md) | Globale Tastenkombinationen fügen vordefinierte Texte in das aktive Fenster ein; Merkhilfe, Teamleiter-Menü und Makrotaste | Moderation | 1.0 · [Windows-Installer](https://github.com/PolaroidK/Knuddels/releases/download/quickkeys/v1.0/KnuddelsQuickKeys-Setup.exe) |
@@ -58,11 +60,17 @@ Die persönliche Auslieferung samt Freigabe wird aus dem Repository-Stamm mit `n
 - [Michasecke](project/michasecke/UEBERBLICK.md): Im Channel das Wohnzimmer über `/wohnzimmer` öffnen und gemeinsame Aktionen nutzen. Der Überblick erklärt auch die geschützte Verwaltung und den FTP-Stand.
 - [OnlyMen](project/only-men/UEBERBLICK.md): Nach Altersverifizierung und freiwilliger Einwilligung eine Anzeige gestalten und Kontakte entdecken. Die Dokumentation beschreibt Datenschutz, Verwaltung und die derzeit nicht nachgewiesene iOS-Freigabe.
 
+## MischWerk
+
+![MischWerk-Radioleiste mit synthetischen Beispieldaten](project/mischwerk/project/docs/vorschau/radio-harmonie-breit.png)
+
+Die [MischWerk-UserApp](project/mischwerk/UEBERBLICK.md) wurde von **Yves ([YvesBerlin1990](https://github.com/YvesBerlin1990)) entworfen und entwickelt**. Die Rechte liegen bei Radio MischWerk (YvesBerlin1990). Sie verbindet Radio, Musikwünsche und Sendeplan im Channel. Das MischWerk Live Studio und Firebase bleiben die Quelle für Sendungsdaten. Die App behält ihre eigene Paketierung, Version und Channelberechtigungen; eine FTP-Freigabe erfolgt gesondert.
+
 ## K-UserAppEmulator
 
 ![K-UserAppEmulator mit Beispielchannel, synthetischem Testnutzer und bestätigtem Client-/Server-Ereignis](project/emulator/project/docs/screenshots/k-userapp-emulator-beispielchannel.png)
 
-- Führt die UserApp-Builds der Bereiche Hall of Games, Michasecke und OnlyMen lokal aus
+- Führt Hall of Games, Michasecke, OnlyMen und MischWerk lokal aus
 - Beispielchannel mit synthetischen Nutzern, Rollen, Persistenz und Client-/Server-Ereignissen
 - Desktop-Fenster (Electron) oder reiner Server für automatisierte Prüfungen
 
@@ -131,7 +139,7 @@ Chattexte und Ergebnisse werden nicht gespeichert oder übertragen; ausdrücklic
 
 ## Wie alles zusammenhängt
 
-- Die drei UserApps nutzen den K-UserAppEmulator als gemeinsame Laufzeit für Tests und lokalen Start über den relativen Pfad `project/emulator/project/Emulator`; es gibt kein Submodul und keine Kopie.
+- Die vier UserApps nutzen den K-UserAppEmulator als gemeinsame Laufzeit für Tests und lokalen Start über den relativen Pfad `project/emulator/project/Emulator`; es gibt kein Submodul und keine Kopie.
 - Die offiziellen Knuddels-API-Referenzen liegen genau einmal als Submodule unter [project/api](project/api) (UserApps und UserApps.wiki) und dienen allen Bereichen als Nachschlagewerk.
 - MyChannel Deploy liest die Freigabedateien, die bei einer beauftragten Auslieferung einer UserApp unter `<Dokumente>\Releases\Knuddels User Apps\.freigaben` entstehen, und lädt den freigegebenen Stand hoch.
 - Knuddels QuickKeys und die BrowserScripts sind nur über die Zwischenablage gekoppelt; es gibt keine Build- oder Codeabhängigkeit.
@@ -154,6 +162,7 @@ Die folgenden Befehle starten im Repository-Stamm. Sie benötigen weder Release-
 | Hall of Games | Node.js 24, npm 11 | [BUILD.md](project/hall-of-games/project/docs/BUILD.md) | `build/hall-of-games` |
 | Michasecke | Node.js 24, npm 11, Python 3.14, PowerShell 7 | [UEBERBLICK.md](project/michasecke/UEBERBLICK.md), [release.md](project/michasecke/project/docs/release.md) | `build/michasecke` |
 | OnlyMen | Node.js 24, npm 11, Microsoft Edge für Playwright | [BUILD.md](project/only-men/project/docs/BUILD.md) | `build/only-men` |
+| MischWerk | Node.js 24, pnpm 11.25.0, Java 11+, Microsoft Edge | [ENTWICKLUNG.md](project/mischwerk/project/docs/ENTWICKLUNG.md) | `project/mischwerk/project/userapp/app` als versionierter Arbeitsstand |
 | K-UserAppEmulator | Windows x64, Node.js 24, npm 11 | [ENTWICKLUNG.md](project/emulator/project/docs/ENTWICKLUNG.md) | `build/emulator` |
 | MyChannel Deploy | Windows x64, .NET SDK 10, Python 3.14, Inno Setup 6 | [entwicklung.md](project/mychannel-deploy/project/docs/entwicklung.md) | `build/mychannel-deploy` |
 | KCode Studio | Windows x64, .NET SDK 10, PowerShell 7, Inno Setup 6 | [BUILD.md](project/kcode-studio/project/docs/BUILD.md) | `build/kcode-studio` |
@@ -162,7 +171,7 @@ Die folgenden Befehle starten im Repository-Stamm. Sie benötigen weder Release-
 | AntiExtremismusTool | Windows x64, .NET SDK 10, PowerShell 7, Inno Setup 6 | [BUILD.md](project/anti-extremismus-tool/project/docs/BUILD.md) | `build/anti-extremismus-tool` |
 
 ```powershell
-# Gemeinsame Emulator-Laufzeit (für die drei UserApps)
+# Gemeinsame Emulator-Laufzeit (für die vier UserApps)
 npm ci --ignore-scripts --prefix project/emulator/project/Emulator
 
 # UserApps: Struktur und Tests prüfen (hier Hall of Games; der FTP-Stand wird gebaut)
