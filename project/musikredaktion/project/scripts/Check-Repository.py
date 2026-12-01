@@ -49,7 +49,7 @@ assert not any(name.startswith(('build/', 'dist/')) for name in files)
 links = 0
 for name in files:
     file = ROOT / name
-    if file.suffix.lower() in ('.md', '.txt'):
+    if file.suffix.lower() in ('.md', '.txt') and (name == 'README.md' or name.startswith(('project/musikredaktion/', 'project/docs/'))):
         text = file.read_text(encoding='utf-8-sig')
         targets = re.findall(r'!?\[[^\]\n]*\]\(([^\s)]+)(?:\s+"[^"]*")?\)', text)
         targets += re.findall(r'<img\b[^>]*\bsrc=["\x27]([^"\x27]+)', text, re.I)

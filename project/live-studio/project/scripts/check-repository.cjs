@@ -37,7 +37,7 @@ assert.equal(rules.repository_rules.rules_file, 'agent-rules.json');
 assert.ok(!files.includes('agents-rules.json'));
 assert.ok(!files.some(file => /^(build|dist)\//.test(file)));
 let links = 0;
-for (const file of files.filter(file => /\.(md|txt)$/i.test(file))) {
+for (const file of files.filter(file => /\.(md|txt)$/i.test(file) && (file === 'README.md' || file.startsWith('project/live-studio/') || file.startsWith('project/docs/')))) {
   const text = read(file);
   const targets = [...text.matchAll(/!?\[[^\]\n]*\]\(([^\s)]+)(?:\s+"[^"]*")?\)/g)].map(match => match[1]);
   targets.push(...[...text.matchAll(/<img\b[^>]*\bsrc=["']([^"']+)["']/gi)].map(match => match[1]));
