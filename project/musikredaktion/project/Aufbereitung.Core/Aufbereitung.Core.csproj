@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <AssemblyName>Aufbereitung</AssemblyName>
+    <RootNamespace>Aufbereitung</RootNamespace>
+    <Version>1.0</Version>
+    <Description>MP3-Prüfung und redaktionelle Aufbereitung</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="..\Aufbereitung\*.cs" />
+    <EmbeddedResource Include="..\Aufbereitung\Unicode\emoji-data.txt" LogicalName="Aufbereitung.Unicode.emoji-data.txt" />
+    <EmbeddedResource Include="..\Aufbereitung\Unicode\LICENSE.txt" LogicalName="Aufbereitung.Unicode.LICENSE.txt" />
+    <EmbeddedResource Include="..\Aufbereitung\Hinweise.txt" LogicalName="Aufbereitung.Hinweise.txt" />
+    <EmbeddedResource Include="..\Aufbereitung\Drittanbieter.txt" LogicalName="Aufbereitung.Drittanbieter.txt" />
+    <EmbeddedResource Include="..\Aufbereitung\COPYING.AcoustID.txt" LogicalName="Aufbereitung.COPYING.AcoustID.txt" />
+    <EmbeddedResource Include="..\Aufbereitung\COPYING.TagLibSharp.txt" LogicalName="Aufbereitung.COPYING.TagLibSharp.txt" />
+    <EmbeddedResource Include="..\Aufbereitung\LICENSE.txt" LogicalName="Aufbereitung.LICENSE.txt" />
+    <EmbeddedResource Include="..\Aufbereitung\ThirdPartyNotices.txt" LogicalName="Aufbereitung.ThirdPartyNotices.txt" />
+    <EmbeddedResource Include="..\Aufbereitung\COPYING.Audio.txt" LogicalName="Aufbereitung.COPYING.Audio.txt" />
+    <EmbeddedResource Include="..\Aufbereitung\LICENSE.NLayer.txt" LogicalName="Aufbereitung.LICENSE.NLayer.txt" />
+    <PackageReference Include="TagLibSharp" Version="2.3.0" />
+    <PackageReference Include="AcoustID.NET" Version="1.3.3" />
+    <PackageReference Include="System.Security.Cryptography.ProtectedData" Version="10.0.0" />
+    <ProjectReference Include="..\Aufbereitung.Audio\Aufbereitung.Audio.csproj" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,263 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Bestehende Radio-Verträge bleiben unverändert; Desktop-Rechte sind separat zugewiesen.
+
+    // Nur dieses bekannte öffentliche Änderungssignal; private Inhalte bleiben Callable-gebunden.
+    match /publicContent/revisions {
+      allow get: if true;
+      allow list, write: if false;
+    }
+    // Gemeinsamer Sichtbarkeitsschalter. Clients lesen nur dieses bekannte Dokument.
+    match /listenerChartSettings/homepage {
+      allow get: if true;
+      allow list, write: if false;
+    }
+    match /appearanceSettings/current {
+      allow get: if true;
+      allow list, write: if false;
+    }
+    match /station/current {
+      allow get: if true;
+      allow list, write: if false;
+    }
+
+    // Kompatibler öffentlicher Titel-Lesevertrag; Clients dürfen ihn nicht schreiben.
+    match /currentTrack/current {
+      allow get: if true;
+      allow list, write: if false;
+    }
+
+    match /users/{userId}/wishStatuses/{submissionId} {
+      allow read: if request.auth != null && request.auth.uid == userId;
+      allow write: if false;
+    }
+
+    // Ownership mappings are private to trusted server code.
+    match /wishOwners/{submissionId} {
+      allow read, write: if false;
+    }
+
+    // Bewertungen, anonyme Stimmzuordnung und Auswertung sind ausschließlich über die Callables erreichbar.
+    match /listenerChartMonths/{document=**} {
+      allow read, write: if false;
+    }
+    match /listenerChartLimits/{document=**} {
+      allow read, write: if false;
+    }
+
+    match /users/{userId}/profiles/{profileId} {
+      function isOwner() {
+        return request.auth != null && request.auth.uid == userId;
+      }
+
+      function validProfile() {
+        return request.resource.data.keys().hasOnly(['payload', 'updatedAt'])
+          && request.resource.data.payload is string
+          && request.resource.data.payload.size() <= 900000
+          && request.resource.data.updatedAt is timestamp;
+      }
+
+      allow get: if isOwner();
+      allow list: if false;
+      allow create, update: if isOwner() && validProfile();
+      allow delete: if false;
+    }
+
+    // Der DJ-Zugang liegt getrennt vom übrigen Sendetool-Profil.
+    // Eine zentrale, ausschließlich serverseitig gepflegte Berechtigungszuordnung.
+    function permissionFor(userId, capability) {
+      let path = /databases/$(database)/documents/accountPermissions/$(userId);
+      return request.auth != null && exists(path)
+        && get(path).data.version == 1 && get(path).data.revision is int && get(path).data.revision > 0
+        && get(path).data.enabled == true
+        && (get(path).data.get('ownerProtected', false) == true
+          || capability == 'musicUse'
+          || (!(capability in ['musicManage', 'libraryAuthority']) && get(path).data.permissions[capability] == true));
+    }
+    function isMusikredaktionRequester() { return permissionFor(request.auth.uid, 'musicUse'); }
+    function isMusikredaktionMember() { return permissionFor(request.auth.uid, 'musicUse'); }
+    function isMusikredaktionEditor() { return permissionFor(request.auth.uid, 'musicManage'); }
+
+    match /accountPermissions/{userId} {
+      allow get: if request.auth != null && request.auth.uid == userId;
+      allow list, write: if false;
+      match /history/{entryId} { allow read, write: if false; }
+    }
+    match /permissionManagement/{document=**} { allow read, write: if false; }
+
+    match /users/{userId}/profiles/account/djAccess/{accessId} {
+      function isOwner() {
+        return request.auth != null && request.auth.uid == userId;
+      }
+
+      function validDjAccess() {
+        return accessId == 'server'
+          && request.resource.data.keys().hasOnly([
+            'host', 'port', 'mountpoint', 'moderatorId', 'username', 'password', 'tls', 'isPublic', 'updatedAt'
+          ])
+          && request.resource.data.keys().hasAll([
+            'host', 'port', 'mountpoint', 'moderatorId', 'username', 'password', 'tls', 'isPublic', 'updatedAt'
+          ])
+          && request.resource.data.host is string
+          && request.resource.data.host.matches('^[A-Za-z0-9.-]{1,253}$')
+          && request.resource.data.port is int
+          && request.resource.data.port >= 1 && request.resource.data.port <= 65535
+          && request.resource.data.mountpoint is string
+          && request.resource.data.mountpoint.matches('^/dj[0-9]{2,15}$')
+          && request.resource.data.moderatorId is string
+          && request.resource.data.moderatorId.matches('^[0-9]{1,15}$')
+          && request.resource.data.username is string
+          && request.resource.data.username.size() > 0 && request.resource.data.username.size() <= 128
+          && request.resource.data.password is string
+          && request.resource.data.password.size() > 0 && request.resource.data.password.size() <= 1024
+          && request.resource.data.tls is bool
+          && request.resource.data.isPublic is bool
+          && request.resource.data.updatedAt is timestamp;
+      }
+
+      allow get: if (isOwner() && permissionFor(userId, 'djBroadcast')) || isMusikredaktionEditor();
+      allow list: if false;
+      allow create: if validDjAccess() && isMusikredaktionEditor();
+      allow update: if validDjAccess() && (isMusikredaktionEditor()
+        || (isOwner() && permissionFor(userId, 'djBroadcast')
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['username', 'password', 'isPublic', 'updatedAt'])));
+      allow delete: if false;
+    }
+
+    function hasDjAccess(userId) {
+      return request.auth != null && userId is string && permissionFor(userId, 'djBroadcast')
+        && exists(/databases/$(database)/documents/users/$(userId)/profiles/account/djAccess/server);
+    }
+
+    function studioAuthority() {
+      return exists(/databases/$(database)/documents/studioProtocol/current)
+        && get(/databases/$(database)/documents/studioProtocol/current).data.authority == 'studio';
+    }
+
+    // Die eindeutige Knuddels-Zuordnung wird ausschließlich atomar durch das Backend gepflegt.
+    match /djKnuddelsLinks/{userId} {
+      allow get: if isMusikredaktionEditor()
+        || (request.auth != null && request.auth.uid == userId && hasDjAccess(userId));
+      allow list, write: if false;
+    }
+    match /djKnuddelsNickIndex/{nickKey} {
+      allow read, write: if false;
+    }
+
+    // Ausschließlich die vertrauenswürdige Backend-Projektion schreibt diesen Wunschstand.
+    match /liveStudioWishes/{wishId} {
+      allow read: if !studioAuthority() && request.auth != null && hasDjAccess(request.auth.uid)
+        && resource.data.active == true;
+      allow write: if false;
+    }
+
+    match /liveStudioWishSync/{syncId} {
+      allow get: if syncId == 'current' && request.auth != null && hasDjAccess(request.auth.uid);
+      allow list, write: if false;
+    }
+
+    function validDjHandover() {
+      return request.resource.data.keys().hasOnly([
+          'requestId', 'status', 'fromUid', 'fromName', 'toUid', 'toName', 'createdAt', 'updatedAt', 'expiresAt'
+        ])
+        && request.resource.data.keys().hasAll([
+          'requestId', 'status', 'fromUid', 'fromName', 'toUid', 'toName', 'createdAt', 'updatedAt', 'expiresAt'
+        ])
+        && request.resource.data.requestId is string
+        && request.resource.data.requestId.matches('^[A-Za-z0-9-]{20,64}$')
+        && request.resource.data.status in [
+          'offered', 'accepted', 'ready', 'outro', 'outro-complete', 'intro', 'complete', 'declined', 'cancelled'
+        ]
+        && request.resource.data.fromUid is string
+        && request.resource.data.fromName is string
+        && request.resource.data.fromName.size() <= 128
+        && (request.resource.data.toUid == null || request.resource.data.toUid is string)
+        && request.resource.data.toName is string
+        && request.resource.data.toName.size() <= 128
+        && request.resource.data.createdAt is timestamp
+        && request.resource.data.updatedAt is timestamp
+        && request.resource.data.expiresAt is timestamp;
+    }
+
+    match /djHandovers/{handoverId} {
+      function isSender() {
+        return request.auth != null && resource.data.fromUid == request.auth.uid;
+      }
+
+      function isTarget() {
+        return request.auth != null && resource.data.toUid == request.auth.uid;
+      }
+
+      function validOffer() {
+        return handoverId == 'current'
+          && validDjHandover()
+          && request.resource.data.status == 'offered'
+          && request.resource.data.fromUid == request.auth.uid
+          && request.resource.data.fromName == get(/databases/$(database)/documents/users/$(request.auth.uid)/profiles/account/djAccess/server).data.username
+          && request.resource.data.toUid is string
+          && request.resource.data.toUid != request.auth.uid
+          && hasDjAccess(request.resource.data.toUid)
+          && request.resource.data.toName == get(/databases/$(database)/documents/users/$(request.resource.data.toUid)/profiles/account/djAccess/server).data.username
+          && request.resource.data.expiresAt > request.time
+          && request.resource.data.expiresAt <= request.time + duration.value(10, 'm');
+      }
+
+      function allowedTransition() {
+        return request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'updatedAt'])
+          && request.resource.data.requestId == resource.data.requestId
+          && request.resource.data.fromUid == resource.data.fromUid
+          && request.resource.data.fromName == resource.data.fromName
+          && request.resource.data.toUid == resource.data.toUid
+          && request.resource.data.toName == resource.data.toName
+          && request.resource.data.createdAt == resource.data.createdAt
+          && request.resource.data.expiresAt == resource.data.expiresAt
+          && (
+            (resource.data.status == 'offered' && request.resource.data.status == 'accepted'
+              && isTarget() && request.time < resource.data.expiresAt)
+            || (resource.data.status == 'offered' && request.resource.data.status == 'declined' && isTarget())
+            || (resource.data.status in ['offered', 'accepted', 'ready', 'outro', 'outro-complete', 'intro']
+              && request.resource.data.status == 'cancelled' && (isSender() || isTarget()))
+            || (resource.data.status == 'accepted' && request.resource.data.status == 'ready' && isTarget()
+              && request.time < resource.data.expiresAt)
+            || (resource.data.status == 'ready' && request.resource.data.status == 'outro' && isSender())
+            || (resource.data.status == 'outro' && request.resource.data.status == 'outro-complete' && isSender())
+            || (resource.data.status == 'outro-complete' && request.resource.data.status == 'intro' && isTarget())
+            || (resource.data.status == 'intro' && request.resource.data.status == 'complete' && isTarget())
+          );
+      }
+
+      allow get: if request.auth != null && hasDjAccess(request.auth.uid);
+      allow list: if false;
+      allow create: if !studioAuthority() && request.auth != null && hasDjAccess(request.auth.uid) && validOffer();
+      allow update: if !studioAuthority() && request.auth != null && hasDjAccess(request.auth.uid)
+        && validDjHandover()
+        && (allowedTransition() || (validOffer()
+          && (resource.data.status in ['complete', 'declined', 'cancelled'] || resource.data.expiresAt <= request.time)));
+      allow delete: if false;
+    }
+
+    match /musikredaktion_catalog/{titleId} {
+      allow read: if isMusikredaktionMember();
+      // JSON-Tagdaten und Audiospurrechte werden getrennt im transaktionalen
+      // syncSharedMusic geprüft. Direkte Clientschreibvorgänge umgehen diese Prüfung nicht.
+      allow write: if false;
+    }
+
+    match /musikredaktion_wishes/{wishId} {
+      allow read: if isMusikredaktionEditor();
+      allow create: if isMusikredaktionRequester()
+        && request.resource.data.keys().hasOnly([
+          'requesterUid', 'title', 'artist', 'status', 'createdAt'
+        ])
+        && request.resource.data.requesterUid == request.auth.uid
+        && request.resource.data.title is string
+        && request.resource.data.title.size() > 0
+        && request.resource.data.artist is string
+        && request.resource.data.artist.size() > 0
+        && request.resource.data.status == 'open';
+      allow update, delete: if isMusikredaktionEditor();
+    }
+  }
+}

@@ -1,0 +1,20 @@
+    <section class="page-view wrap" id="page-wunschbox" data-page-view="wunschbox" aria-labelledby="wunschbox-title" hidden>
+      <div class="wishbox-layout">
+      <header class="wishbox-heading"><h2 id="wunschbox-title">Welcher Song darf’s für dich sein?</h2>
+      <p>Dein Musikwunsch direkt ins Studio.</p></header>
+      <div class="wishbox-card">
+        <form class="wishbox-form" id="wishbox-form">
+          <label>Interpret und Titel<input id="wish-text" name="text" maxlength="300" autocomplete="off" required disabled></label>
+          <div class="wishbox-count" id="wishbox-count">0 / 300</div>
+          <label>Dein Name (optional)<input id="wish-display-name" name="displayName" maxlength="50" autocomplete="nickname" disabled></label>
+          <p class="wishbox-rules">Bitte nur Interpret und Titel angeben. Keine Links. Dein Name ist freiwillig.</p>
+          <button class="wishbox-submit" id="wishbox-submit" type="submit" disabled>Wunsch senden</button>
+        </form>
+        <aside class="wishbox-status" aria-live="polite">
+          <p id="wishbox-availability" class="wishbox-feedback">Wunschbox-Status wird geladen …</p>
+          <p id="wishbox-feedback" class="wishbox-feedback">Die Wunschbox wird vorbereitet.</p>
+          <p id="wishbox-status-detail">Dein Status erscheint hier, sobald du einen Wunsch gesendet hast.</p>
+        </aside>
+      </div>
+      </div>
+    </section>

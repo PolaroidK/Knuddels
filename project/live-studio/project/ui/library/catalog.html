@@ -1,0 +1,67 @@
+<article class="panel library-panel">
+            <div class="panel-heading">
+              <div>
+                <h2 class="collection-heading" id="library-heading" tabindex="-1"><svg class="panel-heading-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h9M3 10h9M3 14h5M3 18h5"/><path d="M17 16V5l4-1v10"/><circle cx="14.5" cy="17" r="2.5"/></svg><span id="collection-title">Musikbibliothek</span><span class="subtle-count visually-hidden" id="collection-count">0 Titel</span></h2>
+              </div>
+              <div class="collection-actions">
+                <div class="collection-tabs" role="tablist" aria-label="Sammlungsbereich">
+                  <button type="button" class="collection-tab is-active" data-collection="music" role="tab" aria-selected="true">Musik</button>
+                  <button type="button" class="collection-tab" data-collection="jingles" role="tab" aria-selected="false">Jingles</button>
+                  <button type="button" class="collection-tab" data-collection="playlists" role="tab" aria-selected="false">Playlist</button>
+                </div>
+                <button class="outline-button" id="add-folder" type="button">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M12 11v6m-3-3h6"/></svg> Ordner hinzufügen
+                </button>
+              </div>
+            </div>
+            <div class="search-row">
+              <label class="search-box">
+                <span aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg></span>
+                <input
+                  id="search"
+                  type="search"
+                  placeholder="In der Bibliothek suchen …"
+                />
+                <kbd>Strg + K</kbd>
+              </label>
+              <label class="genre-filter-wrap">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16l-6.2 7.1v5.1l-3.6 1.8v-6.9z"/></svg>
+                <select class="filter-button" id="genre-filter" aria-label="Nach Genre filtern">
+                  <option value="">Alle Titel</option>
+                </select>
+              </label>
+            </div>
+            <div class="preview-strip" id="preview-strip" hidden>
+              <span class="preview-indicator"></span>
+              <div class="preview-copy">
+                <span>VORHÖREN</span>
+                <strong id="preview-title">—</strong>
+              </div>
+              <span class="preview-time" id="preview-time">00:00</span>
+              <button class="preview-stop" id="preview-stop" type="button" aria-label="Vorhören beenden">■</button>
+            </div>
+            <div class="jingle-now-playing" id="jingle-now-playing" hidden>
+              <span class="jingle-playing-dot"></span>
+              <span class="eyebrow">JINGLE LÄUFT</span>
+              <strong id="jingle-playing-title">—</strong>
+              <button class="preview-stop" id="jingle-stop" type="button" aria-label="Jingle beenden">■</button>
+            </div>
+            <div class="table-head">
+              <span role="columnheader" aria-sort="none"><button class="table-sort" type="button" data-sort="title">Titel</button></span>
+              <span role="columnheader" aria-sort="none"><button class="table-sort" type="button" data-sort="artist">Interpret</button></span>
+              <span role="columnheader" aria-sort="none"><button class="table-sort" type="button" data-sort="year">Jahr</button></span>
+              <span role="columnheader" aria-sort="none"><button class="table-sort" type="button" data-sort="genre">Genre</button></span>
+              <span role="columnheader" aria-sort="none"><button class="table-sort" type="button" data-sort="duration">Dauer</button></span>
+              <span></span>
+            </div>
+            <div class="empty-state" id="library-empty">
+              <div class="empty-icon">♫</div>
+              <strong>Deine Bibliothek ist noch leer</strong>
+            </div>
+            <div class="track-list" id="track-list" role="list" aria-label="Musikbibliothek" hidden></div>
+            <div class="playlist-list" id="playlist-list" role="list" aria-label="Playlists" hidden></div>
+            <div class="panel-footer library-footer">
+              <span class="library-summary"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v7c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12v7c0 1.7 3.6 3 8 3s8-1.3 8-3v-7"/></svg><span><strong id="library-total">0 Titel in der Bibliothek</strong><small id="library-location" hidden>Noch kein Musikordner ausgewählt</small></span></span
+              ><span class="library-status-group"><span class="footer-status" id="library-status" hidden><i></i> Bereit</span><span class="library-duration" id="library-duration">Gesamtdauer: 0 Std. 0 Min. 0 Sek.</span><button class="library-details-button" id="library-issues-details" type="button" hidden>Details</button></span>
+            </div>
+          </article>

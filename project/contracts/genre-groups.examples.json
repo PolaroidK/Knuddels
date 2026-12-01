@@ -1,0 +1,143 @@
+{
+  "schema": 1,
+  "groups": {
+    "Pop": [
+      "Pop",
+      "Dance-Pop",
+      "Synthpop",
+      "Electropop",
+      "Europop",
+      "Teen Pop",
+      "Deutschpop",
+      "Indie Pop",
+      "K-Pop",
+      "Chanson",
+      "Easy Listening"
+    ],
+    "Rock": [
+      "Rock",
+      "Pop-Rock",
+      "Soft Rock",
+      "Hardrock",
+      "Alternative",
+      "Alternative Rock",
+      "Indie",
+      "Grunge",
+      "New Wave",
+      "Neue Deutsche Welle",
+      "Deutschrock",
+      "Country Rock",
+      "Blues Rock",
+      "Folk Rock",
+      "Emo",
+      "Industrial Rock"
+    ],
+    "Metal": [
+      "Metal",
+      "Metalcore",
+      "Nu Metal",
+      "Folk Metal",
+      "Rap-Metal",
+      "Neue Deutsche Härte"
+    ],
+    "Punk": [
+      "Punk",
+      "Pop-Punk",
+      "Punk Rock",
+      "Post-Punk"
+    ],
+    "Hip-Hop": [
+      "Hip-Hop",
+      "Hip Hop",
+      "Rap",
+      "Pop-Rap",
+      "Rap-Rock",
+      "Trap",
+      "Gangsta Rap",
+      "Crunk",
+      "Hardcore Hip-Hop"
+    ],
+    "R&B & Soul": [
+      "R&B",
+      "Soul",
+      "Blue-Eyed Soul",
+      "Motown",
+      "New Jack Swing",
+      "Contemporary R&B",
+      "Doo-Wop"
+    ],
+    "Dance & Electronic": [
+      "Dance",
+      "Electronic",
+      "EDM",
+      "House",
+      "Tropical House",
+      "Eurodance",
+      "Trance",
+      "Techno",
+      "Hi-NRG",
+      "Downtempo",
+      "Trip-Hop",
+      "Big Beat",
+      "Drum and Bass",
+      "Electro",
+      "EBM",
+      "Hands Up",
+      "Moombahton",
+      "Future Bass",
+      "Happy Hardcore",
+      "Industrial"
+    ],
+    "Disco & Funk": [
+      "Disco",
+      "Italo Disco",
+      "Funk",
+      "Boogie",
+      "Minneapolis Sound"
+    ],
+    "Schlager": [
+      "Schlager",
+      "Popschlager",
+      "Volksmusik",
+      "Discofox-Schlager"
+    ],
+    "Country & Folk": [
+      "Country",
+      "Country Pop",
+      "Folk",
+      "Singer-Songwriter",
+      "Bluegrass"
+    ],
+    "Reggae": [
+      "Reggae",
+      "Dancehall",
+      "Ska",
+      "Dub"
+    ],
+    "Latin": [
+      "Latin",
+      "Reggaeton",
+      "Mambo",
+      "Salsa",
+      "Latin Pop",
+      "Sertanejo"
+    ],
+    "Jazz & Blues": [
+      "Jazz",
+      "Blues",
+      "Big Band",
+      "Swing"
+    ],
+    "Klassik": [
+      "Klassik",
+      "Oper"
+    ],
+    "": [
+      "Jingle",
+      "Therapie",
+      "日本の音楽",
+      "Comedy",
+      "Musical"
+    ]
+  }
+}

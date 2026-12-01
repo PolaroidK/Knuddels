@@ -1,0 +1,44 @@
+    <section class="page-view wrap" id="page-team" data-page-view="team" aria-labelledby="team-title" hidden>
+      <div class="team-layout">
+      <header class="team-heading"><h2 id="team-title">Wir sind das Team hinter dem Sound.</h2><p>Mit Leidenschaft für Musik und einem offenen Ohr für euch.</p></header>
+      <div class="team-selection">
+      <button id="team-edit-new" class="panel-button panel-button-secondary direct-editor-action" type="button" hidden>Mitglied hinzufügen</button>
+      <div class="team-members" id="team-members" aria-busy="true"></div>
+      <div class="data-feedback"><p class="team-status" id="team-status" aria-live="polite"></p><button id="team-retry" class="data-retry" type="button" hidden>Erneut versuchen</button></div>
+<section id="local-team-editor" class="team-local-editor" aria-labelledby="team-editor-title" hidden>
+          <div class="workspace-top"><h3 id="team-editor-title">Profil bearbeiten</h3><button id="team-editor-close" class="panel-button panel-button-secondary" type="button">Zur Teamauswahl</button></div>
+          <p id="team-editor-storage-note">Lokale Vorschau · Änderungen bleiben in diesem Browser.</p>
+          <select id="team-edit-member" hidden aria-hidden="true"></select>
+          <form id="team-profile-form">
+            <div class="team-editor-grid">
+              <label>Name<input id="team-edit-name" maxlength="50" required autocomplete="off"></label>
+              <label>Geschlecht<select id="team-edit-gender"><option value="unspecified">Nicht angegeben</option><option value="female">Weiblich</option><option value="male">Männlich</option></select></label>
+            </div>
+            <fieldset class="team-editor-functions"><legend>Funktionen</legend>
+              <ul id="team-edit-functions" class="team-function-list"></ul>
+              <div class="team-function-add"><input id="team-edit-function" list="team-function-suggestions" maxlength="40" aria-label="Funktion ergänzen" placeholder="Funktion ergänzen"><button id="team-function-add" class="panel-button panel-button-secondary" type="button">Hinzufügen</button></div>
+              <datalist id="team-function-suggestions"><option value="Inhaber"></option><option value="Moderator"></option><option value="Redakteur"></option></datalist>
+            </fieldset>
+            <div class="rich-field"><span>Über mich</span><div id="team-edit-about" aria-label="Über mich"></div></div>
+            <div class="rich-field"><span>Meine Musik</span><div id="team-edit-music" aria-label="Meine Musik"></div></div>
+            <div class="team-editor-photo"><img id="team-edit-photo-preview" src="assets/team-profile-placeholder.png" alt="Bildvorschau" width="120" height="80"><div><label>Eigenes Bild (PNG, JPG oder WebP, bis 20 MB)<input id="team-edit-photo" type="file" accept="image/png,image/jpeg,image/webp"></label><button id="team-edit-photo-remove" class="panel-button panel-button-secondary" type="button">Eigenes Bild entfernen</button></div></div>
+            <details id="team-photo-adjust" class="team-photo-adjust" hidden>
+              <summary>Bild ausrichten</summary>
+              <p>Standardmäßig bleibt das ganze Foto sichtbar. Passe Größe und Position bei Bedarf an. Die übernommene Ausrichtung gilt für Karte und geöffnetes Profil.</p>
+              <canvas id="team-photo-canvas" width="1200" height="800" role="img" aria-label="Vorschau der Bildausrichtung"></canvas>
+              <div class="team-photo-controls">
+                <label>Größe <output id="team-photo-zoom-value" for="team-photo-zoom">100 %</output><input id="team-photo-zoom" type="range" min="100" max="300" step="1" value="100" disabled></label>
+                <label>Links / rechts<input id="team-photo-x" type="range" min="-100" max="100" step="1" value="0" disabled></label>
+                <label>Oben / unten<input id="team-photo-y" type="range" min="-100" max="100" step="1" value="0" disabled></label>
+              </div>
+              <div class="editor-actions"><button id="team-photo-fit" class="panel-button panel-button-secondary" type="button" disabled>Ganzes Bild</button><button id="team-photo-apply" class="panel-button" type="button" disabled>Ausrichtung übernehmen</button></div>
+              <p id="team-photo-feedback" role="status"></p>
+            </details>
+            <div class="team-editor-actions"><button id="team-edit-save" class="panel-button" type="submit">Profil speichern</button><button id="team-edit-preview" class="panel-button panel-button-secondary" type="button">Profilvorschau</button><button id="team-edit-cancel" class="panel-button panel-button-secondary" type="button">Änderungen verwerfen</button><button id="team-edit-remove" class="panel-button panel-button-secondary" type="button">Mitglied entfernen</button></div>
+            <div id="team-edit-confirm" class="team-editor-confirm" hidden><p id="team-edit-confirm-text"></p><div class="team-editor-actions"><button id="team-edit-confirm-remove" class="panel-button" type="button">Entfernen bestätigen</button><button id="team-edit-confirm-cancel" class="panel-button panel-button-secondary" type="button">Abbrechen</button></div></div>
+            <p id="team-edit-feedback" class="auth-message" role="status"></p>
+          </form>
+        </section>
+      </div>
+      </div>
+    </section>

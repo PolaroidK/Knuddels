@@ -1,0 +1,10 @@
+{
+  "name": "@mischwerk/node-gyp-glob",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Begrenzter Dateileser für die zwei festen Buildmuster von node-gyp",
+  "main": "index.cjs",
+  "exports": { ".": "./index.cjs", "./package.json": "./package.json" },
+  "engines": { "node": ">=24" },
+  "license": "UNLICENSED"
+}

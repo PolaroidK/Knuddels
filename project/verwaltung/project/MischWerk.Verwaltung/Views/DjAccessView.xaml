@@ -1,0 +1,33 @@
+<UserControl x:Class="MischWerk.Verwaltung.Views.DjAccessView" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+ <Grid Margin="20"><Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /><RowDefinition Height="*" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
+  <TextBlock Text="KONTO AUSWÄHLEN" Style="{StaticResource SectionLabel}" Margin="0,0,0,8" />
+  <DockPanel Grid.Row="1" Margin="0,0,0,18"><Button x:Name="ReloadButton" DockPanel.Dock="Right" Content="Neu laden" Style="{StaticResource QuietButton}" Click="Reload_Click" Margin="12,0,0,0" /><ComboBox x:Name="AccountSelector" Style="{StaticResource BrandComboBox}" SelectionChanged="Account_Changed" MinHeight="40" AutomationProperties.Name="DJ-Konto auswählen"><ComboBox.ItemTemplate><DataTemplate><TextBlock Text="{Binding Label}" TextTrimming="CharacterEllipsis" ToolTip="{Binding Label}" /></DataTemplate></ComboBox.ItemTemplate></ComboBox></DockPanel>
+  <TabControl x:Name="EditorPanel" Grid.Row="2" IsEnabled="False">
+   <TabItem Header="Sendeserver"><ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"><StackPanel Margin="0,16,12,0">
+    <TextBlock x:Name="AccountHint" TextWrapping="Wrap" Foreground="{StaticResource BrandMuted}" Margin="0,0,0,14" />
+    <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="18" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+     <StackPanel><TextBlock Text="SERVERADRESSE" Style="{StaticResource InputCaption}" Margin="0,0,0,6" /><TextBox x:Name="HostInput" Style="{StaticResource BrandTextBox}" MaxLength="253" TextChanged="Input_Changed" AutomationProperties.Name="Serveradresse" /></StackPanel>
+     <StackPanel Grid.Column="2"><TextBlock Text="PORT" Style="{StaticResource InputCaption}" Margin="0,0,0,6" /><TextBox x:Name="PortInput" Style="{StaticResource BrandTextBox}" MaxLength="5" TextChanged="Input_Changed" AutomationProperties.Name="Serverport" /></StackPanel>
+    </Grid>
+    <Grid Margin="0,16,0,0"><Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="18" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+     <StackPanel><TextBlock Text="MODERATOR-ID" Style="{StaticResource InputCaption}" Margin="0,0,0,6" /><TextBox x:Name="ModeratorInput" Style="{StaticResource BrandTextBox}" MaxLength="15" TextChanged="Moderator_Changed" AutomationProperties.Name="Moderator-ID" /></StackPanel>
+     <StackPanel Grid.Column="2"><TextBlock Text="MOUNTPOINT · AUS MODERATOR-ID" Style="{StaticResource InputCaption}" Margin="0,0,0,6" /><TextBox x:Name="MountInput" Style="{StaticResource BrandTextBox}" IsReadOnly="True" AutomationProperties.Name="Mountpoint" /></StackPanel>
+    </Grid>
+    <Grid Margin="0,16,0,0"><Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="18" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+     <StackPanel><TextBlock Text="BENUTZERNAME" Style="{StaticResource InputCaption}" Margin="0,0,0,6" /><TextBox x:Name="UsernameInput" Style="{StaticResource BrandTextBox}" MaxLength="128" TextChanged="Input_Changed" AutomationProperties.Name="DJ-Benutzername" /></StackPanel>
+     <StackPanel Grid.Column="2"><TextBlock Text="DJ-PASSWORT" Style="{StaticResource InputCaption}" Margin="0,0,0,6" />
+      <DockPanel><Button x:Name="EyeButton" DockPanel.Dock="Right" Style="{StaticResource QuietButton}" Click="Eye_Click" Content="&#xE890;" FontFamily="Segoe MDL2 Assets" ToolTip="Passwort anzeigen" AutomationProperties.Name="Passwort anzeigen" Margin="10,0,0,0" /><Grid><PasswordBox x:Name="PasswordInput" Style="{StaticResource BrandPasswordBox}" PasswordChanged="Password_Changed" MaxLength="1024" AutomationProperties.Name="DJ-Passwort" /><TextBox x:Name="VisiblePasswordInput" Style="{StaticResource BrandTextBox}" Visibility="Collapsed" MaxLength="1024" TextChanged="VisiblePassword_Changed" AutomationProperties.Name="Sichtbares DJ-Passwort" /></Grid></DockPanel>
+     </StackPanel>
+    </Grid>
+    <WrapPanel Margin="0,16,0,18"><CheckBox x:Name="TlsInput" Content="TLS verwenden" Foreground="{StaticResource BrandCream}" Checked="Input_Changed" Unchecked="Input_Changed" Margin="0,0,24,0" /><CheckBox x:Name="PublicInput" Content="Stream öffentlich" Foreground="{StaticResource BrandCream}" Checked="Input_Changed" Unchecked="Input_Changed" /></WrapPanel>
+    <Button x:Name="SaveButton" Content="DJ-Zugang speichern" HorizontalAlignment="Left" Style="{StaticResource PrimaryButton}" Click="Save_Click" />
+   </StackPanel></ScrollViewer></TabItem>
+   <TabItem Header="Wunschregie"><Border Padding="0,22,12,0"><StackPanel x:Name="NickPanel">
+     <TextBlock Text="KNUDDELS-NICK" Style="{StaticResource InputCaption}" />
+     <DockPanel><Button Content="Nick speichern" DockPanel.Dock="Right" Style="{StaticResource QuietButton}" Margin="10,0,0,0" Click="SaveNick_Click" /><TextBox x:Name="NickInput" Style="{StaticResource BrandTextBox}" MaxLength="50" TextChanged="Nick_Changed" AutomationProperties.Name="Knuddels-Nick für die Wunschregie" /></DockPanel>
+     <TextBlock x:Name="NickStatus" Style="{StaticResource TransientStatus}" Foreground="{StaticResource BrandMuted}" TextWrapping="Wrap" Margin="0,10,0,0" />
+    </StackPanel></Border></TabItem>
+  </TabControl>
+  <TextBlock x:Name="StatusText" Style="{StaticResource TransientStatus}" Grid.Row="3" TextWrapping="Wrap" Foreground="{StaticResource BrandMuted}" Margin="0,16,0,0" AutomationProperties.LiveSetting="Polite" />
+ </Grid>
+</UserControl>

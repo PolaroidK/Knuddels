@@ -1,0 +1,54 @@
+name: Android CI
+
+on:
+  push:
+    branches: [main]
+    tags: ['android-radio/v*']
+    paths:
+      - 'project/android-radio/**'
+      - 'project/docs/**'
+      - 'agent-rules.json'
+      - '.github/workflows/**'
+  pull_request:
+    paths:
+      - 'project/android-radio/**'
+      - 'project/docs/**'
+      - 'agent-rules.json'
+      - '.github/workflows/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: project/android-radio/project
+    steps:
+      - name: Repository auschecken
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: JDK 21 einrichten
+        uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5.7.0
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Gradle und Wrapperprüfung einrichten
+        uses: gradle/actions/setup-gradle@4c125117fe7c5aed11272ec4213f602f012f89f2 # v5
+      - name: Android-Plattform und Build Tools bereitstellen
+        run: |
+          sdk_managers=("$ANDROID_HOME"/cmdline-tools/*/bin/sdkmanager)
+          test -x "${sdk_managers[0]}"
+          "${sdk_managers[0]}" 'platforms;android-36.1' 'build-tools;36.0.0'
+      - name: Unit-Tests, Lint, Modulgrenzen und beide Debug-Apps prüfen
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon :build-logic:test :core:model:test testDebugUnitTest lintDebug verifyModuleDependencies :android:assembleDebug :wear:assembleDebug :android:assembleDebugAndroidTest :feature:player-ui:assembleDebugAndroidTest :feature:player-wear-ui:assembleDebugAndroidTest
+          python3 -m unittest discover -s tools -p test_store_apk.py
+          python3 -m unittest discover -s tools -p test_r8_apk.py
+          python3 tools/verify_store_apk.py --module android ../../../build/android-radio/android/outputs/apk/debug/android-debug.apk
+          python3 tools/verify_store_apk.py --module wear ../../../build/android-radio/wear/outputs/apk/debug/wear-debug.apk

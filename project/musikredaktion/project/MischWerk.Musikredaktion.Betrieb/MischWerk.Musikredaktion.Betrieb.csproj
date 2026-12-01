@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Betreiberwerkzeug: ausdrücklich aufzurufende Diagnosen mit vorhandener persönlicher
+       Anmeldung beziehungsweise installiertem Programm. Nicht Teil des synthetischen Prüfwegs
+       und nicht Teil des Programmpakets. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\MischWerk.Musikredaktion\MischWerk.Musikredaktion.csproj" />
+  </ItemGroup>
+</Project>

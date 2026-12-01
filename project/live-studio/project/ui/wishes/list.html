@@ -1,0 +1,28 @@
+<aside class="wishes-panel panel" aria-label="Musikwünsche">
+  <div class="public-broadcast-notice" id="public-broadcast-notice" hidden>
+    <p id="public-broadcast-status" role="status" aria-live="polite" hidden></p>
+    <div class="public-broadcast-notice-actions">
+      <button class="subtle-button" id="public-broadcast-retry" type="button" hidden>Bestätigung prüfen</button>
+      <button class="subtle-button" id="public-broadcast-reserve" type="button" hidden>Öffentlich neu reservieren</button>
+    </div>
+  </div>
+
+  <section class="wishbox-control" aria-labelledby="public-wishbox-heading">
+    <div class="wishbox-control-row">
+      <strong id="public-wishbox-heading">Wunschbox</strong>
+      <button class="crossfade-toggle" id="public-wishbox-toggle" type="button" aria-label="Wunschboxstatus nicht bestätigt" aria-pressed="mixed" aria-describedby="public-wishbox-note" disabled><span aria-hidden="true"></span></button>
+      <span id="public-wishbox-state" hidden>Nicht bestätigt</span>
+    </div>
+    <p id="public-wishbox-note" class="visually-hidden" role="status" aria-live="polite">Wunschbox wird mit dem Sendestart bestätigt.</p>
+  </section>
+            <section class="wish-section" aria-labelledby="wishes-heading">
+              <div class="wish-heading-row"><h2 id="wishes-heading"><svg class="panel-heading-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13M9 8l11-2"/><ellipse cx="6" cy="18" rx="3" ry="2"/><ellipse cx="17" cy="16" rx="3" ry="2"/></svg><span>Musikwünsche</span><span id="wishes-count" class="subtle-count">0</span></h2></div>
+              <p id="wishes-status" role="status" hidden></p>
+              <div id="wishes-list" class="wish-list" role="list" aria-label="Alle offenen Wünsche"></div>
+              <p id="wish-actions-status" class="wish-hint" role="status" hidden></p>
+            </section>
+            <section class="wish-section" aria-labelledby="missing-wishes-heading">
+              <h2 id="missing-wishes-heading"><svg class="panel-heading-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v16H4zM10 4h5v16h-5M18 5l3 14M17 10l3-1"/></svg><span>Nicht in der Bibliothek</span><span id="missing-wishes-count" class="subtle-count">0</span></h2>
+              <div id="missing-wishes-list" class="wish-list" role="list" aria-label="Wünsche ohne Bibliothekstreffer"></div>
+            </section>
+          </aside>

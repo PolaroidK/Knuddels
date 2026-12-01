@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="de" data-mode="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'" />
+  <title>MischWerk Live Studio – Liveinfos</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./styles/live-info.css" />
+</head>
+<body class="live-info-page">
+  <header class="live-info-heading"><h1>Liveinfos</h1><p id="live-info-status" role="status">Wird geladen …</p><button id="live-info-refresh" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5M6 7a7 7 0 0 1 12-1l2 3M4 15l2 3a7 7 0 0 0 12-1"/></svg>Aktualisieren</button></header>
+  <main class="live-info-grid">
+    <section class="live-info-card" aria-labelledby="weather-heading"><div class="live-info-card-heading"><h2 id="weather-heading">Deutschlandwetter</h2><div class="weather-days" role="group" aria-label="Vorhersagetag"><button type="button" data-weather-day="0" aria-pressed="true">Heute</button><button type="button" data-weather-day="1" aria-pressed="false">Morgen</button></div></div><div id="live-info-weather"></div><p class="live-info-source"><a href="https://open-meteo.com/en/docs/dwd-api" target="_blank" rel="noopener noreferrer">DWD ICON · Open-Meteo</a> · Städteübersicht</p></section>
+    <section class="live-info-card live-info-news-card" aria-labelledby="news-heading"><h2 id="news-heading">Aktuelle Nachrichten</h2><div class="live-info-tabs news-filter" role="group" aria-label="Nachrichtenbereich"><button type="button" data-news-scope="de" aria-pressed="true">Deutschland</button><button type="button" data-news-scope="world" aria-pressed="false">Welt</button></div><div id="live-info-news"></div></section>
+  </main>
+  <script src="./color-themes.js"></script><script src="./live-info.js"></script>
+</body>
+</html>

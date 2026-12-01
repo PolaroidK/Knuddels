@@ -1,0 +1,98 @@
+name: Firebase und Web prüfen
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'project/android-radio/**'
+      - 'project/docs/**'
+      - 'agent-rules.json'
+      - '.github/workflows/**'
+  pull_request:
+    paths:
+      - 'project/android-radio/**'
+      - 'project/docs/**'
+      - 'agent-rules.json'
+      - '.github/workflows/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: project/android-radio
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: |
+            project/android-radio/project/tools/package-lock.json
+            project/android-radio/project/firebase/functions/package-lock.json
+            project/android-radio/project/firebase/functions-read/package-lock.json
+            project/android-radio/project/firebase/functions-publish/package-lock.json
+            project/android-radio/project/firebase/functions-desktop/package-lock.json
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5.7.0
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Abhängigkeiten aus Lockdateien installieren
+        run: |
+          set -euo pipefail
+          for directory in project/tools project/firebase/functions project/firebase/functions-read project/firebase/functions-publish project/firebase/functions-desktop; do
+            npm ci --prefix "$directory" --ignore-scripts --no-audit --no-fund
+          done
+      - name: Syntax und alle vier Functions-Codebases prüfen
+        run: |
+          set -euo pipefail
+          npm --prefix project/tools run check
+          for directory in project/firebase/functions project/firebase/functions-read project/firebase/functions-publish project/firebase/functions-desktop; do
+            npm test --prefix "$directory"
+          done
+      - name: Firestore-Regeln und Wunschübermittlung isoliert prüfen
+        run: npm --prefix project/tools run test:rules
+      - name: Studio-Vertrag und paginierte Wunschqueue isoliert prüfen
+        run: npm --prefix project/tools run test:studio-v2
+      - name: Drei Wunschaktionen und kleine Queueabfragen prüfen
+        run: node project/tools/test-studio-wishes.cjs
+      - name: Betreiberfreigaben und private Originalablage isoliert prüfen
+        run: |
+          node project/tools/test-studio-operator.cjs
+          node --test project/tools/studio-operator-private.test.cjs
+      - name: Privaten lokalen Firebase-Konfigurationszugang prüfen
+        run: npm --prefix project/tools run test:local-firebase
+      - name: Release-Konfiguration ohne private Daten prüfen
+        run: npm --prefix project/tools run test:release
+      - name: Signierarchive und temporäre Geheimnisbereinigung synthetisch prüfen
+        run: npm --prefix project/tools run test:signing
+      - name: Inhaltsrevisionen und verspätete Antworten prüfen
+        run: npm --prefix project/tools run test:content
+      - name: Wiederverwendbare Hörerkennungen ohne Startanmeldung prüfen
+        run: npm --prefix project/tools run test:listener-session
+      - name: Lokale Stimmen und automatische Monatsabschlüsse prüfen
+        run: npm --prefix project/tools run test:charts
+      - name: Headless-Browser bereitstellen
+        working-directory: project/android-radio/project/tools
+        run: npx --no-install playwright install --with-deps chromium
+      - name: Homepage-Vorschau mit synthetischen Daten prüfen
+        run: npm --prefix project/tools run test:web
+      - name: Gemeinsamen Firebase-Startstand ohne produktive Zugriffe prüfen
+        run: npm --prefix project/tools run test:preview-data
+      - name: Teamprofile mit Auth, Functions, Firestore und Storage isoliert prüfen
+        run: npm --prefix project/tools run test:team-firebase
+      - name: Gemeinsame Hörercharts-Schnittstelle mit Firebase-Emulatoren prüfen
+        run: npm --prefix project/tools run test:charts-firebase
+      - name: Abhängigkeiten auf bekannte Probleme prüfen
+        run: |
+          set -euo pipefail
+          for directory in project/tools project/firebase/functions project/firebase/functions-read project/firebase/functions-publish project/firebase/functions-desktop; do
+            npm audit --prefix "$directory" --audit-level=high
+          done

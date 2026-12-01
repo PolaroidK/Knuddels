@@ -1,0 +1,51 @@
+# Abhängigkeiten und erzeugte Dateien
+node_modules/
+**/bin/
+**/obj/
+/project/.build/
+**/.build/preview-userdata/
+/project/build-local/
+/project/firebase/firebase-config.json
+/work/
+/out/
+/artifacts/
+/coverage/
+*.log
+/logs/
+
+# Lokale Einstellungen und Zugangsdaten
+.env
+.env.*
+!.env.example
+/user-data/
+/local-settings/
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+*.db
+*.pfx
+*.p12
+*.pem
+*.key
+*.jks
+*.keystore
+session.bin
+
+# Persönliche Musikdateien und Installationspakete
+*.mp3
+*.flac
+*.wav
+*.m4a
+*.aac
+*.ogg
+*.opus
+*.wma
+*.exe
+*.msi
+*.zip
+
+# Lokale Editor- und Betriebssystemdateien
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.user

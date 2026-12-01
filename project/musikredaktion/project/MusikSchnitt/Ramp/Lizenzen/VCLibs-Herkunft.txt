@@ -1,0 +1,24 @@
+Microsoft Visual C++ Runtime
+
+Herausgeber: Microsoft Corporation
+Paket: Microsoft.VCLibs.140.00.UWPDesktop, x64, 14.0.33321.0
+SHA-256 des unveränderten Herstellerpakets:
+b56a9101f706f9d95f815f5b7fa6efbac972e86573d378b96a07cff5540c5961
+Bezugsquelle:
+https://download.microsoft.com/download/4/7/c/47c6134b-d61f-4024-83bd-b9c9ea951c25/Microsoft.VCLibs.x64.14.00.Desktop.appx
+
+Die benötigten msvcp140*, concrt140 und vcomp140 werden unverändert aus dem
+Herstellerpaket neben dem privaten Python-Interpreter bereitgestellt.
+VCLibs-AppxManifest.xml erhält die originale Herausgeber-/Versionsangabe.
+Die vcruntime140-Bibliotheken stammen unverändert aus dem offiziellen
+Python-Embedded-Paket; dessen vollständige LICENSE.txt bleibt enthalten.
+
+Microsoft-Lizenzseite:
+https://visualstudio.microsoft.com/license-terms/vs2022-cruntime/
+Originaldokument (mitgeliefert, daneben Textfassung):
+https://visualstudio.microsoft.com/wp-content/uploads/2021/09/Visual-C-Runtime-2015-2022-License-1.docx
+Herstellerbedingungen zur Weitergabe einzelner Bibliotheken:
+https://learn.microsoft.com/en-us/cpp/windows/redistributing-visual-cpp-files
+
+Für Microsoft-Komponenten gelten die Herstellerbedingungen einschließlich
+der Voraussetzungen zur Weitergabe; keine MIT-/Open-Source-Umlizenzierung.

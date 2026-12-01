@@ -1,0 +1,190 @@
+{
+  "schemaVersion": 1,
+  "revision": 3,
+  "updatedAt": "2026-11-05",
+  "purpose": "ABGELÖST. Nur als historischer Snapshot behalten. Der verbindliche gemeinsame Stand ist /Familienbereich/MischWerk-Brückenstand.json.",
+  "overallStatus": "prepared_blocked_on_operator_and_runtime_facts",
+  "architecture": {
+    "sourceOfTruth": "Knuddels bleibt Quelle der Wahrheit für Wunschboxschalter, echte Moderationswarteschlange, Reihenfolge und Wunschstatus.",
+    "flows": {
+      "stationAndWishStatus": "Knuddels AppServer -> HTTPS POST über Firebase Hosting -> Cloud Function publishKnuddelsState -> Firestore -> Android liest nur Senderstatus und eigenen Wunschstatus.",
+      "wishSubmission": "Android Callable submitWish -> Firebase Cloud Function -> Knuddels-WebHook /v1/wishes -> echte Knuddels-Queue.",
+      "wearable": "Wear liest und steuert ausschließlich den Smartphone-Player; keine eigene Wiedergabe und kein eigener Firebase-Zugriff."
+    },
+    "noSelfHostedPc": true,
+    "noSecondQueue": true
+  },
+  "firebase": {
+    "projectId": "radio-mischwerk",
+    "region": "europe-west3",
+    "hosting": {
+      "siteExists": true,
+      "siteId": "radio-mischwerk",
+      "siteUrl": "https://radio-mischwerk.web.app",
+      "localConfigPrepared": true,
+      "published": true,
+      "publishedAt": "2026-11-05T18:39:28Z",
+      "landingPage": "Hosting-Startseite ist live und zeigt, dass das Relay noch nicht freigeschaltet ist.",
+      "relayPath": "https://radio-mischwerk.web.app/api/publishKnuddelsState",
+      "rewriteTarget": "publishKnuddelsState in europe-west3",
+      "rewritePublished": true,
+      "rewriteTargetFunctionDeployed": false,
+      "publicKnuddelsAccessFilePath": "/knuddelsAccess.txt",
+      "publicKnuddelsAccessFileCreated": false,
+      "blocker": "FTP-User-ID des Knuddels-Entwicklers fehlt; sie wird für die von Knuddels verlangte öffentliche knuddelsAccess.txt benötigt. Die FTP-ID-Datei kann später ergänzt und mit einem erneuten Hosting-Deployment veröffentlicht werden."
+    },
+    "functions": {
+      "sourcePrepared": true,
+      "deployed": false,
+      "names": [
+        "getWishboxStatus",
+        "submitWish",
+        "getWishStatus",
+        "publishKnuddelsState"
+      ],
+      "publishKnuddelsStateAccepts": [
+        "direktes JSON {station,wishUpdates}",
+        "Knuddels postURL data wrapper {payload: JSON.stringify({station,wishUpdates})}"
+      ],
+      "httpAuth": "Authorization: Bearer <KNUDDELS_SYNC_SECRET>"
+    },
+    "firestore": {
+      "created": true,
+      "location": "europe-west3",
+      "rulesDeployed": true,
+      "clientWritesAllowed": false,
+      "androidReads": [
+        "station/current",
+        "users/{uid}/wishStatuses/{submissionId} nur für eigene UID"
+      ],
+      "privateServerMapping": "wishOwners/{submissionId}; nur Admin SDK",
+      "terminalRetentionDays": 7
+    },
+    "secrets": {
+      "KNUDDELS_WEBHOOK_URL": {
+        "set": false,
+        "neededFor": "Firebase submitWish ruft Knuddels-WebHook auf"
+      },
+      "KNUDDELS_RELAY_SECRET": {
+        "set": false,
+        "sharedWith": "Knuddels-WebHook"
+      },
+      "KNUDDELS_SYNC_SECRET": {
+        "set": false,
+        "sharedWith": "Knuddels-AppServer"
+      },
+      "valuesStored": false,
+      "note": "Ein früherer CLI-Anlegeversuch wurde durch automatische Sicherheitsprüfung blockiert. Kein Umgehungsweg verwendet; Secret-Einrichtung muss über den unterstützten Betreiberweg erfolgen."
+    }
+  },
+  "knuddels": {
+    "latestReportedStatus": "partial",
+    "localImplementationReported": true,
+    "realAppServerVersion": null,
+    "webhook": {
+      "registrationCodePresent": true,
+      "realUrlCreated": false,
+      "route": "POST /v1/wishes"
+    },
+    "externalHttps": {
+      "runtimeVerified": false,
+      "domainAccessVerified": false,
+      "postUrlDataWrapperCandidate": "data:{payload:JSON.stringify(contract)}",
+      "headerParameter": "API-Referenz dokumentiert header (Singular); reales Verhalten/AppServer-Version noch unbestätigt."
+    },
+    "secureSecretProvisioning": {
+      "verified": false,
+      "candidatePersistence": "KnuddelsServer.getPersistence().getObject(mischwerk.android.private.v1, null)",
+      "warning": "Server-Persistenz ist kein belegter Secret-Vault oder bestätigter geschützter Betreiberweg."
+    },
+    "appServerDomainRequirement": "API-Nachweis nennt knuddelsAccess.txt mit FTP-User-ID auf dem externen Zielhost. Firebase Hosting soll die Datei am Site-Root ausliefern; Knuddels muss die Domain zusätzlich tatsächlich erreichen/freigeben.",
+    "reportedTests": "Der andere Codex meldet umfangreiche lokale Tests als bestanden; kein realer AppServer-Request, kein echter Firebase-Ende-zu-Ende-Test."
+  },
+  "sharedContract": {
+    "knuddelsToFirebase": {
+      "method": "POST",
+      "urlAfterDeployment": "https://radio-mischwerk.web.app/api/publishKnuddelsState",
+      "header": "Authorization: Bearer <KNUDDELS_SYNC_SECRET>",
+      "outerData": {
+        "payload": "JSON.stringify(contract); alle postURL-data-Werte bleiben Strings"
+      },
+      "contract": {
+        "station": {
+          "wishboxOpen": "boolean aus requestsEnabled",
+          "onAir": "boolean",
+          "moderatorNick": "string|null",
+          "topic": "string|null",
+          "updatedAt": "Unix-Millisekunden"
+        },
+        "wishUpdates": [
+          {
+            "submissionId": "1-80 Zeichen: A-Z, a-z, 0-9, _ oder -",
+            "state": "pending|received|queued|preparing|playing|done|discarded",
+            "position": "positive integer|null"
+          }
+        ]
+      },
+      "limits": "Maximal 100 wishUpdates; Zustandsänderungen sofort und Heartbeat höchstens alle 20 Sekunden; Firebase verwirft Status älter als 45 Sekunden.",
+      "success": "HTTP 200 JSON {accepted:true,serverTime:number}"
+    },
+    "androidToKnuddels": {
+      "method": "POST",
+      "path": "/v1/wishes",
+      "authorization": "Authorization: Bearer <KNUDDELS_RELAY_SECRET>",
+      "body": {
+        "action": "submitWish",
+        "submissionId": "opaque ID",
+        "text": "Interpret und Titel, max. 300 Zeichen, keine Links",
+        "displayName": "string|null"
+      },
+      "success": "{accepted:true,position:positive integer|null}",
+      "rejected": "{accepted:false,relayCode:CLOSED|INVALID|RATE_LIMITED,retryAfterSeconds?:number}",
+      "requirement": "Idempotent; Einreihung in dieselbe echte Knuddels-Queue erst nach Bestätigung erfolgreich quittieren."
+    }
+  },
+  "optionsReviewed": [
+    {
+      "name": "Firebase Hosting + Cloud Functions + Firestore",
+      "assessment": "Bevorzugt: bereits vorhandene Firebase Hosting-Domain, statische knuddelsAccess.txt am Root, Rewrite an Function, gemeinsame Firestore-Statusbrücke; kein eigener PC-Server."
+    },
+    {
+      "name": "Drittanbieter-Free-Tier-Relay",
+      "assessment": "Möglich, aber nicht automatisch kostenfrei oder domainzugelassen; erzeugt weiteren Betreiber, Secret-Ort und Datenschutz-/Verfügbarkeitsabhängigkeit. Nur erwägen, falls Knuddels Firebase-Hosting-Domain nicht freigibt."
+    },
+    {
+      "name": "Lokaler Rechner/Emulator",
+      "assessment": "Nicht produktionsgeeignet für DJs über mehrere Bundesländer; nur lokale Entwicklungstests."
+    }
+  ],
+  "outstanding": [
+    "Knuddels FTP-User-ID für die öffentliche Hosting-Datei sicher ermitteln und eintragen; nicht in Git committen.",
+    "Im echten Knuddels-AppServer-Version/API-Kontext ExternalServerAccess.postURL mit data:{payload:JSON.stringify(contract)} und header (Singular) verifizieren.",
+    "Knuddels-seitige Freigabe/Erreichbarkeit von radio-mischwerk.web.app mit canAccessURL/getAllAccessibleDomains prüfen.",
+    "Geschützten, unterstützten Weg zur Konfiguration von relaySecret, syncSecret, syncUrl und enabled in der Knuddels-User-App bestätigen.",
+    "Echte Knuddels-WebHook-URL nach Registrierung erzeugen und geschützt an Android/Firebase-Betreiber übergeben.",
+    "Gemeinsame Secrets sicher auf beiden Seiten bereitstellen; Secret-Werte niemals in dieser Datei eintragen.",
+    "Firebase Functions deployen, sobald WebHook-URL und Function-Secrets eingerichtet sind; danach sicheren End-to-End-Test mit Testwunsch und Statusänderungen ausführen.",
+    "App Check Enforcement aktivieren und tatsächliche Kosten/Traffic nach gemeinsamer Nutzung beobachten."
+  ],
+  "coordination": {
+    "androidCodexOwns": [
+      "Firebase Hosting/Rewrite",
+      "Cloud Functions",
+      "Firestore Rules/Schema",
+      "Android-Client",
+      "Firebase Secret Manager und Deployment nach Operatorwerten"
+    ],
+    "knuddelsCodexOwns": [
+      "Knuddels-WebHook",
+      "Queueintegration",
+      "Status-/Positions-Heartbeat",
+      "Knuddels-API-Laufzeitprüfung",
+      "lokale Knuddels-Tests"
+    ],
+    "handoff": "Beide Codexe lesen diese JSON; der jeweils aktive Codex aktualisiert nur seine Zuständigkeit, erhöht revision um 1 und gibt die vollständige JSON zurück. Keine parallelen Schreibvorgänge. Secret-Werte und reale WebHook-URL getrennt über geschützten Betreiberkanal übergeben.",
+    "sharedFile": "/Familienbereich/ANDROID-RELAY-SHARED-STATE.json",
+    "sharedAccess": "Beide Codex-Seiten lesen diese Datei vor Änderungen und halten sie über den gemeinsamen Dropbox-Ordner für beide Arbeitsplätze erreichbar. Der aktive Codex aktualisiert nach seiner Arbeit nur den eigenen Zuständigkeitsbereich, erhöht revision und gibt die vollständige aktuelle JSON zurück. Der andere Codex übernimmt diese Revision, statt einen parallelen oder abweichenden Stand aufzubauen."
+  },
+  "supersededBy": "/Familienbereich/MischWerk-Brückenstand.json",
+  "doNotUpdate": true
+}

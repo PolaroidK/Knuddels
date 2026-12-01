@@ -1,0 +1,17 @@
+{
+  "name": "mischwerk-firebase-test-tools",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Gesperrte Firebase-Werkzeuge für lokale Demo-Emulatoren",
+  "dependencies": {
+    "firebase-tools": "15.36.0",
+    "tinyglobby": "file:../node-gyp-glob"
+  },
+  "overrides": {
+    "glob@>=9 <=14.0.5": "14.0.7",
+    "minimatch@>=7 <11.0.1": "11.0.4",
+    "uuid@<11.1.1": "11.1.1",
+    "@opentelemetry/core@<2.8.0": "2.8.0",
+    "node-gyp": { "tinyglobby": "$tinyglobby" }
+  }
+}

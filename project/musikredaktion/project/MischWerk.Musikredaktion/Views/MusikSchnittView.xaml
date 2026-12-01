@@ -1,0 +1,97 @@
+<UserControl x:Class="MischWerk.Musikredaktion.Views.MusikSchnittView"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ xmlns:local="clr-namespace:MischWerk.Musikredaktion.Views"
+ Background="Transparent" AllowDrop="True" PreviewDragEnter="Files_DragOver" PreviewDragOver="Files_DragOver" PreviewDrop="Files_Drop" Unloaded="View_Unloaded">
+ <UserControl.Resources>
+  <Style x:Key="SchnittCheckBox" TargetType="CheckBox">
+   <Setter Property="Foreground" Value="{StaticResource BrandCream}" />
+   <Setter Property="VerticalContentAlignment" Value="Center" />
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="CheckBox">
+    <StackPanel Orientation="Horizontal">
+     <Border Width="18" Height="18" Background="{StaticResource BrandBlack}" BorderBrush="{StaticResource BrandGold}" BorderThickness="1" CornerRadius="4" VerticalAlignment="Center">
+      <TextBlock x:Name="Mark" Text="✓" Foreground="{StaticResource BrandGold}" HorizontalAlignment="Center" Visibility="Collapsed" />
+     </Border>
+     <ContentPresenter Margin="8,0,0,0" VerticalAlignment="Center" />
+    </StackPanel>
+    <ControlTemplate.Triggers><Trigger Property="IsChecked" Value="True"><Setter TargetName="Mark" Property="Visibility" Value="Visible" /></Trigger><Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value="0.45" /></Trigger></ControlTemplate.Triggers>
+   </ControlTemplate></Setter.Value></Setter>
+  </Style>
+ </UserControl.Resources>
+ <Grid>
+  <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="*" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
+  <StackPanel Margin="0,0,0,8">
+   <WrapPanel IsEnabled="{Binding CanEdit}">
+    <Button Content="Prüfliste öffnen" IsEnabled="{Binding CanEdit}" Style="{StaticResource QuietButton}" Margin="0,0,8,6" Click="Open_Click" />
+    <Button Content="Prüfliste speichern" IsEnabled="{Binding CanEdit}" Style="{StaticResource QuietButton}" Margin="0,0,0,6" Click="Save_Click" />
+   </WrapPanel>
+   <WrapPanel>
+    <Button Content="Liste analysieren" Style="{StaticResource PrimaryButton}" Margin="0,0,8,4" IsEnabled="{Binding CanAnalyze}" Click="AnalyzeAll_Click" />
+    <Button Content="Auswahl analysieren" Style="{StaticResource QuietButton}" Margin="0,0,12,4" IsEnabled="{Binding CanAnalyze}" Click="AnalyzeSelection_Click" />
+    <CheckBox Content="Sprachtext erkennen" IsChecked="{Binding RecognizeSpeech}" IsEnabled="{Binding CanEdit}" Style="{StaticResource SchnittCheckBox}" Margin="0,0,12,4" />
+    <CheckBox Content="Empfindlicher prüfen" IsChecked="{Binding Sensitive}" IsEnabled="{Binding CanEdit}" Style="{StaticResource SchnittCheckBox}" Margin="0,0,0,4" />
+   </WrapPanel>
+  </StackPanel>
+  <Grid Grid.Row="1">
+   <Grid.ColumnDefinitions><ColumnDefinition Width="0.8*" MinWidth="180" /><ColumnDefinition Width="12" /><ColumnDefinition Width="2*" /></Grid.ColumnDefinitions>
+   <Border Background="{StaticResource BrandCharcoal}" BorderBrush="{StaticResource BrandLine}" BorderThickness="1" CornerRadius="14" Padding="10">
+    <Grid><Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="*" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
+     <TextBlock Text="DEINE SCHNITTLISTE" Foreground="{StaticResource BrandGold}" FontSize="11" FontWeight="Bold" Margin="4,2,0,10" />
+     <DataGrid x:Name="TracksGrid" Grid.Row="1" Style="{StaticResource BrandDataGrid}"  IsReadOnly="True" SelectionMode="Extended" RowHeight="60" ScrollViewer.VerticalScrollBarVisibility="Auto" ScrollViewer.HorizontalScrollBarVisibility="Disabled" HeadersVisibility="None" IsEnabled="{Binding CanEdit}" SelectionChanged="Tracks_SelectionChanged" MouseDoubleClick="Tracks_DoubleClick">
+      <DataGrid.Columns><DataGridTemplateColumn Width="*"><DataGridTemplateColumn.CellTemplate><DataTemplate>
+       <StackPanel VerticalAlignment="Center"><TextBlock Text="{Binding Name}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" ToolTip="{Binding FilePath}" /><TextBlock Text="{Binding DurationText}" FontSize="11" Opacity="0.8" /><TextBlock Text="{Binding Summary}" FontSize="11" TextTrimming="CharacterEllipsis" ToolTip="{Binding Error}" /></StackPanel>
+      </DataTemplate></DataGridTemplateColumn.CellTemplate></DataGridTemplateColumn></DataGrid.Columns>
+     </DataGrid>
+     <TextBlock Grid.Row="1" Text="Audiodateien oder Ordner hier ablegen" Foreground="{StaticResource BrandMuted}" TextWrapping="Wrap" TextAlignment="Center" Margin="14" VerticalAlignment="Center" IsHitTestVisible="False">
+      <TextBlock.Style><Style TargetType="TextBlock"><Setter Property="Visibility" Value="Collapsed" /><Style.Triggers><DataTrigger Binding="{Binding Tracks.Count}" Value="0"><Setter Property="Visibility" Value="Visible" /></DataTrigger></Style.Triggers></Style></TextBlock.Style>
+     </TextBlock>
+     <StackPanel Grid.Row="2"><Grid Margin="0,6,0,0"><Grid.ColumnDefinitions><ColumnDefinition Width="Auto" /><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions><TextBlock x:Name="TrackPageText" Grid.Column="1" Foreground="{StaticResource BrandMuted}" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="11" /></Grid><Button x:Name="RemoveTracksButton" Content="Aus Liste entfernen" Style="{StaticResource QuietButton}" Margin="0,8,0,0" IsEnabled="{Binding CanEdit}" Click="RemoveTracks_Click" /></StackPanel>
+    </Grid>
+   </Border>
+   <Border Grid.Column="2" Background="{StaticResource BrandCharcoal}" BorderBrush="{StaticResource BrandLine}" BorderThickness="1" CornerRadius="14" Padding="14">
+    <TabControl>
+      <TabItem Header="Anhören"><Grid Margin="0,8,0,0"><Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="*" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>      <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions><TextBlock x:Name="TrackTitle" Text="Musik schneiden" FontSize="18" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" /><Border Grid.Column="1" Background="{StaticResource BrandSurface}" CornerRadius="6" Padding="8,5" Margin="8,0,0,0"><TextBlock Text="Nur Anfang &amp; Ende" Foreground="{StaticResource BrandGold}" FontSize="11" /></Border></Grid>
+      <local:SchnittWaveform Grid.Row="1" x:Name="Waveform" Height="Auto" VerticalAlignment="Stretch" IsEnabled="{Binding CanEdit}" ToolTip="Vom linken oder rechten Rand ziehen. Die innere Schnittkante lässt sich verschieben." />
+      <WrapPanel Grid.Row="2" Margin="0,6,0,0" IsEnabled="{Binding CanEdit}">
+       <Button x:Name="PlayTrackButton" Content="Titel anhören" Style="{StaticResource QuietButton}" Margin="0,0,6,4" Click="PlayTrack_Click" />
+       <Button x:Name="PlayRemovedButton" Content="Wegfall anhören" Style="{StaticResource QuietButton}" Margin="0,0,6,4" Click="PlayRemoved_Click" />
+       <Button x:Name="PlayAfterButton" Content="Schnittprobe" Style="{StaticResource QuietButton}" Margin="0,0,6,4" Click="PlayAfter_Click" />
+       <Button x:Name="StopPlaybackButton" Content="Stopp" Style="{StaticResource QuietButton}" Margin="0,0,0,4" Click="Stop_Click" />
+      </WrapPanel>
+</Grid></TabItem>
+      <TabItem Header="Schnittmarken"><Grid Margin="0,8,0,0"><Grid.RowDefinitions><RowDefinition Height="*" /><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>      <DataGrid x:Name="CutsGrid" Style="{StaticResource BrandDataGrid}" RowHeight="26" ColumnHeaderHeight="36" ScrollViewer.VerticalScrollBarVisibility="Auto" ScrollViewer.HorizontalScrollBarVisibility="Disabled" IsReadOnly="True" IsEnabled="{Binding CanEdit}" SelectionChanged="Cuts_SelectionChanged">
+       <DataGrid.Columns>
+        <DataGridTemplateColumn Header="Schnitt" Width="64" CellStyle="{StaticResource BrandDataGridSelectionCell}"><DataGridTemplateColumn.CellTemplate><DataTemplate><CheckBox HorizontalAlignment="Center" VerticalAlignment="Center" Style="{StaticResource SchnittCheckBox}" IsChecked="{Binding Enabled, UpdateSourceTrigger=PropertyChanged}" /></DataTemplate></DataGridTemplateColumn.CellTemplate></DataGridTemplateColumn>
+        <DataGridTextColumn EditingElementStyle="{StaticResource BrandDataGridEditor}" ElementStyle="{StaticResource BrandDataGridText}" Header="Rand" Binding="{Binding Position}" Width="*" />
+        <DataGridTextColumn EditingElementStyle="{StaticResource BrandDataGridEditor}" ElementStyle="{StaticResource BrandDataGridText}" Header="Bereich" Binding="{Binding TimeRange}" Width="1.4*" />
+        <DataGridTextColumn EditingElementStyle="{StaticResource BrandDataGridEditor}" ElementStyle="{StaticResource BrandDataGridText}" Header="Erkannt" Binding="{Binding Category}" Width="*" />
+       </DataGrid.Columns>
+      </DataGrid>
+      <WrapPanel Grid.Row="1" Margin="0,6,0,0" IsEnabled="{Binding CanEdit}">
+       <TextBlock Text="Von (s)" VerticalAlignment="Center" Margin="0,0,6,4" Foreground="{StaticResource BrandMuted}" />
+       <TextBox x:Name="FromInput" Style="{StaticResource BrandTextBox}" Width="76" Padding="7,4" Margin="0,0,8,4" />
+       <TextBlock Text="Bis (s)" VerticalAlignment="Center" Margin="0,0,6,4" Foreground="{StaticResource BrandMuted}" />
+       <TextBox x:Name="ToInput" Style="{StaticResource BrandTextBox}" Width="76" Padding="7,4" Margin="0,0,8,4" />
+       <Button x:Name="ApplyCutButton" Content="Übernehmen" Style="{StaticResource QuietButton}" Margin="0,0,0,4" Padding="10,5" Click="ApplyTimes_Click" />
+      </WrapPanel>
+      <WrapPanel Grid.Row="2" IsEnabled="{Binding CanEdit}">
+       <Button x:Name="AddStartButton" Content="Anfang" Style="{StaticResource QuietButton}" Margin="0,0,6,4" Padding="10,5" Click="AddStart_Click" />
+       <Button x:Name="AddEndButton" Content="Ende" Style="{StaticResource QuietButton}" Margin="0,0,6,4" Padding="10,5" Click="AddEnd_Click" />
+       <Button x:Name="RemoveCutButton" Content="Entfernen" Style="{StaticResource QuietButton}" Margin="0,0,0,4" Padding="10,5" Click="RemoveCut_Click" />
+      </WrapPanel>
+</Grid></TabItem>
+      <TabItem Header="Erkennung"><Grid Margin="0,8,0,0">      <TextBlock x:Name="Details" Foreground="{StaticResource BrandMuted}" FontSize="12" TextWrapping="Wrap" TextTrimming="CharacterEllipsis" Margin="0,6,0,0" />
+</Grid></TabItem>
+    </TabControl>
+   </Border>
+  </Grid>
+  <StackPanel Grid.Row="2" Margin="0,12,0,0">
+   <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="Auto" /><ColumnDefinition Width="Auto" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+    <Button x:Name="ExportCutsButton" Content="Schnittfassungen speichern" Style="{StaticResource PrimaryButton}" Click="Export_Click" />
+    <Button x:Name="CancelSchnittButton" Grid.Column="1" Content="Abbrechen" Style="{StaticResource QuietButton}" Margin="8,0,0,0" IsEnabled="{Binding IsBusy}" Click="Cancel_Click" />
+    <TextBlock Grid.Column="2" Text="{Binding Status}" Foreground="{StaticResource BrandMuted}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" ToolTip="{Binding Status}" Margin="12,0,0,0" />
+   </Grid>
+   <TextBlock Text="Lokal auf deinem PC · MP3-Ausgabe · Gleichnamige Dateien im Zielordner werden ersetzt, auch Quelldateien." Foreground="{StaticResource BrandMuted}" FontSize="11" TextWrapping="Wrap" Margin="2,8,0,0" />
+  </StackPanel>
+ </Grid>
+</UserControl>

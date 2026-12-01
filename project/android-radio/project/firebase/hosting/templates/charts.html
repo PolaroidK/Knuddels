@@ -1,0 +1,31 @@
+    <section class="page-view wrap" id="page-hoerercharts" data-page-view="hoerercharts" aria-labelledby="charts-title" hidden>
+      <div class="charts-layout">
+          <header class="charts-heading"><h2 id="charts-title">Ab in die Charts</h2><p>Manche Songs bleiben hängen, andere werden zu echten Lieblingsliedern. Hier gebt ihr den Ton an und bringt die Musik nach oben, die euch begeistert.
+
+Aus euren Favoriten werden Monat für Monat unsere Hörercharts. Ob geliebter Klassiker oder frische Entdeckung – jede Stimme mischt mit.
+
+Wie gefallen dir die zuletzt gespielten Songs?</p></header>
+      <div class="charts-content">
+      <div class="charts-meta"><span id="charts-month"></span></div>
+      <div class="charts-loading"><p id="charts-feedback" role="status">Songs werden geladen …</p><button class="panel-button" id="charts-retry" type="button" hidden>Erneut versuchen</button></div>
+      <div class="charts-songs" id="charts-songs"></div>
+      </div>
+      </div>
+    </section>
+    <section class="page-view wrap" id="page-auswertung" data-page-view="auswertung" aria-labelledby="charts-admin-title" hidden>
+      <div class="charts-layout">
+      <header class="charts-heading"><h2 id="charts-admin-title">Monatsauswertung</h2><p>Die Favoriten eurer Hörer – Monat für Monat.</p></header>
+      <section class="charts-admin" id="charts-admin" aria-labelledby="charts-admin-title" hidden>
+        <div id="charts-report-content">
+        <header class="charts-admin-heading"><div class="charts-admin-actions"><label>Monat<select id="charts-report-month"></select></label><button class="panel-button" id="charts-export" type="button" disabled>CSV exportieren</button></div></header>
+        <p id="charts-report-status" role="status"></p>
+        <div class="charts-report-wrap"><table class="charts-report" aria-label="Monatliche Chartstürmer"><thead><tr><th scope="col">Platz</th><th scope="col">Interpret</th><th scope="col">Titel</th><th scope="col">Ø Sterne</th><th scope="col">Stimmen</th></tr></thead><tbody id="charts-report-rows"></tbody></table></div>
+        </div>
+        <section class="charts-visibility-controls" id="charts-visibility" hidden>
+          <label><input id="charts-visible" type="checkbox" checked disabled>Chartstürmer anzeigen</label>
+          <p id="charts-visibility-status" role="status"></p>
+          <button class="panel-button" id="charts-visibility-retry" type="button" hidden>Erneut laden</button>
+        </section>
+      </section>
+      </div>
+    </section>

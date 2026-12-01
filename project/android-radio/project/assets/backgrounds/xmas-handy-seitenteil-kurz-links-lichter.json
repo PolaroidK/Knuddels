@@ -1,0 +1,25 @@
+{
+  "width": 465,
+  "height": 665,
+  "patchRadiusPx": 62,
+  "lamps": [
+    [
+      0.533333,
+      0.215038
+    ],
+    [
+      0.55914,
+      0.482707
+    ],
+    [
+      0.572043,
+      0.75188
+    ]
+  ],
+  "pixelCheck": {
+    "changed": 21039,
+    "alphaChanged": 0,
+    "outside": 0,
+    "positive": 19302
+  }
+}

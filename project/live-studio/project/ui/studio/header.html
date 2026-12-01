@@ -1,0 +1,82 @@
+<header class="topbar">
+          <div class="header-audio">
+          <div class="studio-controls" aria-label="Überblendung">
+            <div class="header-crossfade">
+              <div class="crossfade-adjustment">
+              <label class="crossfade-label" for="crossfade-duration">Crossfade</label>
+              <div class="header-crossfade-row">
+                <div class="crossfade-time">
+                <input
+                  id="crossfade-duration"
+                  type="number"
+                  min="0"
+                  max="20"
+                  step="0.1"
+                  value="3.0"
+                  aria-label="Maximale automatische Überblendungsdauer in Sekunden"
+                /><span aria-hidden="true">s</span></div>
+              </div>
+              </div>
+              <div class="crossfade-activation">
+                <button
+                  class="crossfade-toggle is-on"
+                  id="crossfade-toggle"
+                  type="button"
+                  aria-label="Überblendung ausschalten"
+                  aria-pressed="true"
+                ><span aria-hidden="true"></span></button>
+                <span class="crossfade-state" id="crossfade-state">Aktiv</span>
+              </div>
+            </div>
+          </div>
+          <div class="mic-block">
+
+            <div>
+              <span class="mic-heading">Mikrofon</span>
+              <strong id="microphone-device-status">Kein Gerät ausgewählt</strong>
+            </div>
+
+            <button class="talk-button" id="talk-button" type="button" disabled><span class="talk-indicator" aria-hidden="true"></span>            <span class="mic-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4m-4 0h8"/></svg></span><b class="header-button-label">Sprechen</b></button>
+
+          </div>
+            <button class="outline-button jingle-monitor-button" id="jingle-monitor-mute" type="button" aria-pressed="false" title="Jingles lokal stummschalten" aria-label="Jingles lokal stummschalten">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14v-3a8 8 0 0 1 16 0v3M4 12h3v8H4zM17 12h3v8h-3z"/><path class="jingle-monitor-strike" d="M3 3l18 18"/></svg>
+              <span class="header-button-label">Jingles</span>
+            </button>
+            <button class="clock" id="live-info-open" type="button" aria-label="Liveinfos zu Wetter und Nachrichten öffnen" title="Liveinfos öffnen">
+              <strong id="clock">--:--</strong>
+            </button>
+          </div>
+          <div class="topbar-leading">
+            <div class="brand topbar-brand">
+              <span class="brand-symbol" aria-hidden="true"><img class="brand-mark" src="./assets/mischwerk-radio.png" alt="" /></span>
+              <span class="brand-copy"><strong>MischWerk<span>Live Studio</span></strong><small id="monitor-status" role="status" hidden title="Wiedergabe und Stream laufen unabhängig vom Abhörgerät weiter.">Abhöre wird verbunden …</small></span>
+          </div>
+          </div>
+          <div class="topbar-right">
+            <div class="station-status" role="status" aria-label="Sendestatus" aria-atomic="true">
+              <span class="live-dot" aria-hidden="true"></span>
+              <span id="broadcast-status" hidden>Bereit zum Verbinden</span>
+              <strong id="station-state-label">OFFLINE</strong>
+            </div>
+              <button class="broadcast-button" id="broadcast-button" type="button" disabled>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h3"/></svg><span class="broadcast-button-label">Sendung vorbereiten</span>
+              </button>
+            <button class="topbar-settings-button account-chip is-hidden" id="account-chip" type="button" popovertarget="account-menu" aria-label="Kontomenü öffnen" title="Kontomenü öffnen" aria-haspopup="menu" aria-controls="account-menu" aria-expanded="false" aria-hidden="true" disabled>
+              <span class="account-initials" id="account-initials"></span>
+            </button>
+            <div class="account-menu" id="account-menu" popover role="menu" aria-label="MischWerk-Konto">
+              <div class="account-menu-identity" role="presentation"><strong id="account-menu-name"></strong><span id="account-menu-email"></span></div>
+              <button id="account-settings-open" type="button" role="menuitem" autofocus>Kontoeinstellungen</button>
+              <button id="cloud-sign-out" type="button" role="menuitem">Abmelden</button>
+            </div>
+            <button class="topbar-settings-button topbar-help-button" id="help-open" type="button" aria-label="Hilfe öffnen" title="Hilfe öffnen" aria-controls="settings-dialog" aria-expanded="false">
+              <svg class="settings-icon help-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M9.8 9a2.3 2.3 0 1 1 3.6 1.9c-.9.6-1.4 1.1-1.4 2.3" /><path d="M12 16.5v.1" /></svg>
+            </button>
+            <button class="topbar-settings-button" id="theme-settings" type="button" aria-label="Einstellungen" title="Einstellungen" aria-controls="settings-dialog" aria-expanded="false">
+              <svg class="settings-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M19.14 12.94c.04-.3.06-.61.06-.94s-.02-.64-.07-.94l2.03-1.58a.5.5 0 0 0 .12-.63l-1.92-3.32a.5.5 0 0 0-.61-.22l-2.39.96a7.3 7.3 0 0 0-1.63-.94l-.36-2.54A.5.5 0 0 0 13.88 2h-3.76a.5.5 0 0 0-.49.42L9.27 4.96c-.59.24-1.13.55-1.63.94l-2.39-.96a.5.5 0 0 0-.61.22L2.72 8.48a.5.5 0 0 0 .12.63l2.03 1.58a6.2 6.2 0 0 0 0 1.88l-2.03 1.58a.5.5 0 0 0-.12.63l1.92 3.32a.5.5 0 0 0 .61.22l2.39-.96c.5.39 1.04.7 1.63.94l.36 2.54a.5.5 0 0 0 .49.42h3.76a.5.5 0 0 0 .49-.42l.36-2.54c.59-.24 1.13-.55 1.63-.94l2.39.96a.5.5 0 0 0 .61-.22l1.92-3.32a.5.5 0 0 0-.12-.63l-2.03-1.58ZM12 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Z" />
+              </svg>
+            </button>
+          </div>
+        </header>

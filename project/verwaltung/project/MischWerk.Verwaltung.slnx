@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="MischWerk.Verwaltung.Core/MischWerk.Verwaltung.Core.csproj" />
+  <Project Path="MischWerk.Verwaltung/MischWerk.Verwaltung.csproj" />
+  <Project Path="MischWerk.Verwaltung.Tests/MischWerk.Verwaltung.Tests.csproj" />
+</Solution>

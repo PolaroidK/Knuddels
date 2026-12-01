@@ -1,0 +1,27 @@
+    <section class="page-view wrap" id="page-sendeplan" data-page-view="sendeplan" aria-labelledby="sendeplan-title" hidden>
+      <div class="schedule-layout">
+      <div class="schedule-head">
+        <div><h2 id="sendeplan-title">Dein Sendeplan für die ganze Woche.</h2><p>Die Mischung macht’s – entdecke dein Programm.</p></div>
+      </div>
+      <div id="schedule-editor-content">
+        <div class="schedule-plan-layout">
+        <button id="schedule-add" class="panel-button panel-button-secondary direct-editor-action" type="button" hidden>Sendung hinzufügen</button>
+        <div class="schedule-selectors">
+          <div class="week-switch" aria-label="Sendeplanwoche wechseln">
+            <button id="week-previous" type="button" aria-label="Vorherige Woche">‹</button>
+            <div class="week-label"><strong id="week-title">Aktuelle Woche</strong><span id="week-range"></span></div>
+            <button id="week-next" type="button" aria-label="Nächste Woche">›</button>
+          </div>
+          <div class="week-switch day-switch" aria-label="Sendeplantag wechseln">
+            <button id="day-previous" type="button" aria-label="Vorheriger Tag">‹</button>
+            <div class="week-label"><strong id="day-title">Samstag, 07.11.2026</strong></div>
+            <button id="day-next" type="button" aria-label="Nächster Tag">›</button>
+          </div>
+        </div>
+        <div class="schedule-days" id="schedule-days"></div>
+        </div>
+        <div class="data-feedback"><p class="schedule-status" id="schedule-status" aria-live="polite"></p><button id="schedule-retry" class="data-retry" type="button" hidden>Erneut versuchen</button></div>
+        <div class="schedule-edit-form" id="schedule-edit-form" hidden></div>
+      </div>
+      </div>
+    </section>

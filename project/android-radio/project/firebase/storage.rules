@@ -1,0 +1,82 @@
+rules_version = '2';
+
+service firebase.storage {
+  match /b/{bucket}/o {
+    // Bestehende Radio-Verträge bleiben unverändert; Desktop-Rechte sind separat zugewiesen.
+
+    // Nur die serverseitig autorisierte Profilpflege schreibt Bilder.
+    // Öffentliche Bilder werden über ihren einzelnen Downloadlink ausgeliefert.
+    match /{object=**} {
+      allow read, write: if false;
+    }
+
+    function permission(capability) {
+      let path = /databases/(default)/documents/accountPermissions/$(request.auth.uid);
+      return request.auth != null && firestore.exists(path)
+        && firestore.get(path).data.version == 1 && firestore.get(path).data.revision is int
+        && firestore.get(path).data.revision > 0 && firestore.get(path).data.enabled == true
+        && (firestore.get(path).data.get('ownerProtected', false) == true
+          || capability == 'musicUse'
+          || (!(capability in ['musicManage', 'libraryAuthority']) && firestore.get(path).data.permissions[capability] == true));
+    }
+    function isRequester() { return permission('musicUse'); }
+    function isEditor() { return permission('musicManage'); }
+    function isMember() { return permission('musicUse'); }
+    function isMusicLibraryOwner() { return permission('libraryAuthority'); }
+
+    function isRemoved(documentId) {
+      return firestore.exists(/databases/(default)/documents/musikredaktion_catalog/$(documentId))
+        && 'removed' in firestore.get(/databases/(default)/documents/musikredaktion_catalog/$(documentId)).data
+        && firestore.get(/databases/(default)/documents/musikredaktion_catalog/$(documentId)).data.removed == true;
+    }
+
+    // Die Auflistung benötigt einen rekursiven Ordner-Match; sie bleibt auf das Hauptkonto beschränkt.
+    match /musikredaktion_downloads/{documentId}/{objectName=**} {
+      allow list: if isMember() && isMusicLibraryOwner();
+    }
+
+    match /musikredaktion_downloads/{documentId} {
+      allow get: if isMember() && (isMusicLibraryOwner() || (!isRemoved(documentId)
+        && firestore.exists(/databases/(default)/documents/musikredaktion_catalog/$(documentId))
+        && firestore.get(/databases/(default)/documents/musikredaktion_catalog/$(documentId)).data.downloadObject == 'musikredaktion_downloads/' + documentId));
+      // Nur entfernte Titel dürfen durch die maßgebliche Bibliothek aufgeräumt werden.
+      allow create, update: if false;
+      allow delete: if isMember() && isMusicLibraryOwner() && firestore.exists(/databases/(default)/documents/musikredaktion_catalog/$(documentId))
+        && ((isMusicLibraryOwner() && isRemoved(documentId))
+          || firestore.get(/databases/(default)/documents/musikredaktion_catalog/$(documentId)).data.downloadObject != 'musikredaktion_downloads/' + documentId);
+    }
+
+    match /musikredaktion_downloads/{documentId}/{versionHash} {
+      // Erst die bestätigte Katalogfassung wird an andere aktive Konten ausgeliefert.
+      allow get: if isMember() && (isMusicLibraryOwner() || (!isRemoved(documentId)
+        && firestore.exists(/databases/(default)/documents/musikredaktion_catalog/$(documentId))
+        && firestore.get(/databases/(default)/documents/musikredaktion_catalog/$(documentId)).data.downloadObject == 'musikredaktion_downloads/' + documentId + '/' + versionHash));
+      // Hashpfade sind unveränderlich; lokale Tagänderungen benötigen keinen Audioupload.
+      allow update: if false;
+      allow create: if resource == null && isMember() && documentId.matches('^[A-Za-z0-9_-]{1,128}$')
+        && (isMusicLibraryOwner() || (!isRemoved(documentId)
+          && ((!firestore.exists(/databases/(default)/documents/musikredaktion_catalog/$(documentId)) && permission('musicPublish'))
+            || (firestore.exists(/databases/(default)/documents/musikredaktion_catalog/$(documentId)) && permission('musicAudioEdit')))))
+        && versionHash.matches('^[a-f0-9]{64}$')
+        && request.resource.size > 0 && request.resource.size <= 5368709120
+        && request.resource.contentType.matches('audio/.*|application/octet-stream')
+        && request.resource.metadata.sha256 == versionHash;
+      allow delete: if isMember() && isMusicLibraryOwner() && firestore.exists(/databases/(default)/documents/musikredaktion_catalog/$(documentId))
+        && ((isMusicLibraryOwner() && isRemoved(documentId))
+          || firestore.get(/databases/(default)/documents/musikredaktion_catalog/$(documentId)).data.downloadSha256 != versionHash);
+    }
+
+    match /musikredaktion_incoming/{requesterUid}/{submissionId} {
+      allow read: if isEditor();
+      allow create: if isRequester() && permission('musicPublish')
+        && request.auth.uid == requesterUid
+        && resource == null
+        && submissionId.matches('^[a-f0-9]{32}$')
+        && request.resource.size > 0
+        && request.resource.size <= 262144000
+        && request.resource.contentType.matches('audio/.*|application/octet-stream')
+        && request.resource.metadata.sha256.matches('^[a-f0-9]{64}$');
+      allow update, delete: if isEditor();
+    }
+  }
+}

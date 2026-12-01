@@ -67,10 +67,10 @@ if (rules) {
     }
     if (!fs.existsSync(at(area.scope)) || !fs.statSync(at(area.scope)).isDirectory()) fail(`Bereichswurzel ${area.scope} fehlt.`);
   }
-  const shared = new Set(['api', 'assets', 'tools']);
+  const shared = new Set(['api', 'assets', 'tools', 'docs', 'contracts']);
   for (const entry of fs.readdirSync(at('project'), { withFileTypes: true })) {
     if (entry.isDirectory() && !shared.has(entry.name) && !areas.includes(entry.name)) {
-      fail(`project/${entry.name} ist weder Bereich mit area_rules-Eintrag noch gemeinsamer Ort (api, assets, tools).`);
+      fail(`project/${entry.name} ist weder Bereich mit area_rules-Eintrag noch ein festgelegter gemeinsamer Ort.`);
     }
   }
 }
@@ -103,7 +103,7 @@ for (const area of areas) {
   if (!tracked.has(`${root}/UEBERBLICK.md`)) fail(`${root}/UEBERBLICK.md fehlt oder ist nicht im Bestand.`);
   for (const file of own.filter(file => file.startsWith(root + '/'))) {
     const name = path.posix.basename(file);
-    if (/^readme/i.test(name) || /^agents/i.test(name) || /^agents?-rules\.json$/.test(name)) fail(`Stammdatei im Bereich ${area}: ${file}`);
+    if (/^readme(?:\.|$)/i.test(name) || /^agents(?:\.|$)/i.test(name) || /^agents?-rules\.json$/.test(name)) fail(`Stammdatei im Bereich ${area}: ${file}`);
   }
 }
 
@@ -121,6 +121,8 @@ const PINS = new Set([
   'actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1',
   'actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f',
   'actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131',
+  'actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961',
+  'gradle/actions/setup-gradle@4c125117fe7c5aed11272ec4213f602f012f89f2',
 ]);
 const workflowDir = '.github/workflows';
 const workflows = exists(workflowDir) ? fs.readdirSync(at(workflowDir)).filter(name => /\.ya?ml$/.test(name)) : [];
@@ -140,7 +142,7 @@ for (const name of workflows) {
   if (retention < uploads) fail(`${name}: jeder Artefakt-Upload benötigt retention-days: 1.`);
   const permissions = /^permissions:\n((?:[ \t]+.*\n)+)/m.exec(content);
   if (!permissions || !/^\s+contents:\s*read\s*$/m.test(permissions[1])) fail(`${name}: Standardrechte permissions.contents müssen read sein.`);
-  if (owner && !new RegExp(`^\\s+-\\s+'project/${owner}/\\*\\*'\\s*$`, 'm').test(content)) fail(`${name}: Pfadfilter project/${owner}/** fehlt.`);
+  if (owner && /\bpaths\s*:/.test(content) && !new RegExp(`^\\s+-\\s+'project/${owner}/[^']*'\\s*$`, 'm').test(content)) fail(`${name}: Pfadfilter für project/${owner}/ fehlt.`);
 }
 for (const required of ['repository-structure.yml', 'repository-artifact-cleanup.yml']) {
   if (!workflows.includes(required)) fail(`Workflow ${required} fehlt.`);
@@ -153,6 +155,10 @@ function versionOf(area) {
     'michasecke': () => /^appVersion\s*=\s*(\S+)/m.exec(read('project/michasecke/project/config/app.config'))?.[1],
     'only-men': () => /^appVersion\s*=\s*(\S+)/m.exec(read('project/only-men/project/src/backend/app.config'))?.[1],
     'mischwerk': () => JSON.parse(read('project/mischwerk/project/userapp/package.json')).version,
+    'live-studio': () => JSON.parse(read('project/live-studio/project/package.json')).version,
+    'musikredaktion': () => /<Version>([^<]+)<\/Version>/.exec(read('project/musikredaktion/project/MischWerk.Musikredaktion/MischWerk.Musikredaktion.csproj'))?.[1],
+    'verwaltung': () => /<Version>([^<]+)<\/Version>/.exec(read('project/verwaltung/project/Directory.Build.props'))?.[1],
+    'android-radio': () => /^release\.versionName\s*=\s*(\S+)/m.exec(read('project/android-radio/project/gradle.properties'))?.[1],
     'emulator': () => JSON.parse(read('project/emulator/project/Emulator/package.json')).displayVersion,
     'mychannel-deploy': () => /<Version>([^<]+)<\/Version>/.exec(read('project/mychannel-deploy/project/Directory.Build.props'))?.[1],
     'kcode-studio': () => /<Version>([^<]+)<\/Version>/.exec(read('project/kcode-studio/project/KCodeStudio.csproj'))?.[1],

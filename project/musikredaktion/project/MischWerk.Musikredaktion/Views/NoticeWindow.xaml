@@ -1,0 +1,36 @@
+<Window x:Class="MischWerk.Musikredaktion.Views.NoticeWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:shell="clr-namespace:System.Windows.Shell;assembly=PresentationFramework"
+        Title="MischWerk Musikredaktion" Width="420" SizeToContent="Height"
+        Icon="/MischWerk.Musikredaktion;component/Assets/MischWerk-Freigestellt.ico" WindowStyle="None" ResizeMode="NoResize"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
+        Background="{StaticResource BrandCharcoal}" Foreground="{StaticResource BrandCream}"
+        FontFamily="Bahnschrift">
+  <shell:WindowChrome.WindowChrome>
+    <shell:WindowChrome CaptionHeight="42" ResizeBorderThickness="0" CornerRadius="0" GlassFrameThickness="0" />
+  </shell:WindowChrome.WindowChrome>
+  <Grid>
+    <Grid.RowDefinitions><RowDefinition Height="42" /><RowDefinition Height="*" /></Grid.RowDefinitions>
+    <Grid Grid.Row="0" Background="{StaticResource BrandBlack}">
+      <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="12,0,0,0" IsHitTestVisible="False">
+        <Image Source="/MischWerk.Musikredaktion;component/Assets/MischWerk-Logo-Freigestellt.png" Width="24" Height="24" Stretch="Uniform" />
+        <TextBlock x:Name="DialogTitle" Foreground="{StaticResource BrandCream}" FontSize="12" VerticalAlignment="Center" Margin="10,0,0,0" />
+      </StackPanel>
+      <Button Content="×" Style="{StaticResource WindowCloseButton}" HorizontalAlignment="Right" Click="Close_Click" AutomationProperties.Name="Schließen" />
+    </Grid>
+    <Grid Grid.Row="1" Margin="24,20,24,20">
+      <Grid.ColumnDefinitions><ColumnDefinition Width="46" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+      <Border Width="34" Height="34" CornerRadius="17" Background="{StaticResource BrandGold}" VerticalAlignment="Top">
+        <TextBlock Text="i" Foreground="{StaticResource BrandBlack}" FontSize="21" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,-1,0,0" />
+      </Border>
+      <Grid Grid.Column="1" Margin="10,2,0,0">
+        <Grid.RowDefinitions><RowDefinition Height="*" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
+        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+          <TextBlock x:Name="MessageText" TextWrapping="Wrap" FontSize="15" Foreground="{StaticResource BrandCream}" />
+        </ScrollViewer>
+        <Button Grid.Row="1" Content="Verstanden" Style="{StaticResource PrimaryButton}" HorizontalAlignment="Right" Margin="0,20,0,0" MinWidth="116" IsDefault="True" IsCancel="True" Click="Close_Click" />
+      </Grid>
+    </Grid>
+  </Grid>
+</Window>

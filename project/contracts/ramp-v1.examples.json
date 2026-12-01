@@ -1,0 +1,134 @@
+[
+  {
+    "id": "known-18400",
+    "payload": {
+      "schema": 1,
+      "scope": "shared",
+      "catalogId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "audioHashAlgorithm": "mp3-audiobounds-sha256-v1",
+      "audioSha256": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+      "state": "estimated",
+      "rampMs": 18400,
+      "durationMs": 180000,
+      "analyzedUntilMs": 120000,
+      "uncertaintyMs": 960,
+      "method": "contract-fixture",
+      "modelSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "analysisVersion": "contract-fixture-v1",
+      "origin": "automatic",
+      "revision": 1,
+      "updatedUtc": "2026-11-15T20:00:00.000Z"
+    },
+    "expectedDisplay": "approximate-countdown"
+  },
+  {
+    "id": "immediate",
+    "payload": {
+      "schema": 1,
+      "scope": "shared",
+      "catalogId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "audioHashAlgorithm": "mp3-audiobounds-sha256-v1",
+      "audioSha256": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+      "state": "estimated",
+      "rampMs": 0,
+      "durationMs": 180000,
+      "analyzedUntilMs": 120000,
+      "uncertaintyMs": 960,
+      "method": "contract-fixture",
+      "modelSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "analysisVersion": "contract-fixture-v1",
+      "origin": "automatic",
+      "revision": 1,
+      "updatedUtc": "2026-11-15T20:00:00.000Z"
+    },
+    "expectedDisplay": "voice-from-start"
+  },
+  {
+    "id": "unknown",
+    "payload": {
+      "schema": 1,
+      "scope": "shared",
+      "catalogId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "audioHashAlgorithm": "mp3-audiobounds-sha256-v1",
+      "audioSha256": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+      "state": "unavailable",
+      "rampMs": null,
+      "durationMs": 180000,
+      "analyzedUntilMs": 0,
+      "uncertaintyMs": null,
+      "method": null,
+      "modelSha256": null,
+      "analysisVersion": null,
+      "origin": "automatic",
+      "revision": 1,
+      "updatedUtc": "2026-11-15T20:00:00.000Z"
+    },
+    "expectedDisplay": "unknown"
+  },
+  {
+    "id": "uncertain",
+    "payload": {
+      "schema": 1,
+      "scope": "shared",
+      "catalogId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "audioHashAlgorithm": "mp3-audiobounds-sha256-v1",
+      "audioSha256": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+      "state": "uncertain",
+      "rampMs": 18400,
+      "durationMs": 180000,
+      "analyzedUntilMs": 120000,
+      "uncertaintyMs": 960,
+      "method": "contract-fixture",
+      "modelSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "analysisVersion": "contract-fixture-v1",
+      "origin": "automatic",
+      "revision": 1,
+      "updatedUtc": "2026-11-15T20:00:00.000Z"
+    },
+    "expectedDisplay": "uncertain"
+  },
+  {
+    "id": "no-voice-in-scan",
+    "payload": {
+      "schema": 1,
+      "scope": "shared",
+      "catalogId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "audioHashAlgorithm": "mp3-audiobounds-sha256-v1",
+      "audioSha256": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+      "state": "not-detected-in-scan",
+      "rampMs": null,
+      "durationMs": 180000,
+      "analyzedUntilMs": 120000,
+      "uncertaintyMs": null,
+      "method": "contract-fixture",
+      "modelSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "analysisVersion": "contract-fixture-v1",
+      "origin": "automatic",
+      "revision": 1,
+      "updatedUtc": "2026-11-15T20:00:00.000Z"
+    },
+    "expectedDisplay": "unknown"
+  },
+  {
+    "id": "manual-correction",
+    "payload": {
+      "schema": 1,
+      "scope": "shared",
+      "catalogId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "audioHashAlgorithm": "mp3-audiobounds-sha256-v1",
+      "audioSha256": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+      "state": "corrected",
+      "rampMs": 18400,
+      "durationMs": 180000,
+      "analyzedUntilMs": 120000,
+      "uncertaintyMs": 0,
+      "method": "manual",
+      "modelSha256": null,
+      "analysisVersion": "manual-v1",
+      "origin": "manual",
+      "revision": 2,
+      "updatedUtc": "2026-11-15T20:00:00.000Z"
+    },
+    "expectedDisplay": "corrected-countdown"
+  }
+]

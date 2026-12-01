@@ -1,0 +1,37 @@
+<dialog class="settings-dialog playlist-dialog" id="playlist-dialog" aria-labelledby="playlist-dialog-title">
+        <div class="settings-modal">
+          <header class="settings-heading">
+            <div>
+              <div class="eyebrow">PLAYLIST</div>
+              <h2 id="playlist-dialog-title">Neue Playlist</h2>
+            </div>
+            <button class="settings-close" id="playlist-dialog-close" type="button" aria-label="Playlist-Erstellung schließen">×</button>
+          </header>
+          <form class="playlist-form" id="playlist-form">
+            <label class="settings-field">
+              <span>Name</span>
+              <input id="playlist-name" name="name" type="text" maxlength="48" placeholder="Zum Beispiel: 80er Rock" required />
+            </label>
+            <label class="settings-field">
+              <span class="playlist-auto-label">Automatisch zusammenstellen nach</span>
+              <select id="playlist-type" name="type">
+                <option value="genre">Genre</option>
+                <option value="decade">Jahrzehnt</option>
+                <option value="manual">Eigene Titelauswahl</option>
+              </select>
+            </label>
+            <label class="settings-field" for="playlist-value">
+              <span id="playlist-value-label">Genre</span>
+              <select id="playlist-value" name="value" aria-labelledby="playlist-value-label" required></select>
+              <input id="playlist-genre-value" name="genreValue" type="text" list="playlist-genre-values" aria-labelledby="playlist-value-label" placeholder="Genre eingeben oder Vorschlag wählen" hidden disabled />
+              <datalist id="playlist-genre-values"></datalist>
+              <small id="playlist-value-hint"></small>
+            </label>
+            <div class="playlist-form-status" id="playlist-form-status" role="status"></div>
+            <div class="settings-footer playlist-form-actions">
+              <button class="secondary-button" id="playlist-cancel" type="button">Abbrechen</button>
+              <button class="primary-button" id="playlist-submit" type="submit">Playlist erstellen</button>
+            </div>
+          </form>
+        </div>
+      </dialog>

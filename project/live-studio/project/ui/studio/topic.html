@@ -1,0 +1,16 @@
+<section class="public-broadcast panel" id="public-broadcast" aria-labelledby="public-broadcast-topic-heading" hidden>
+  <div class="public-topic-heading">
+    <h2 id="public-broadcast-topic-heading">Sendethema</h2>
+    <button class="small-settings" id="topic-edit" type="button" aria-label="Sendethema bearbeiten" title="Sendethema bearbeiten" aria-controls="topic-editor" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5 4 4M4 20l4-1L20 7a2.8 2.8 0 0 0-4-4L4 15Z"/></svg></button>
+  </div>
+  <p id="public-broadcast-topic"></p>
+  <form id="topic-editor" hidden>
+    <label class="visually-hidden" for="show-topic">Sendethema</label>
+    <textarea id="show-topic" maxlength="80" rows="3" autocomplete="off"></textarea>
+    <p id="topic-editor-status" role="status"></p>
+    <div class="topic-editor-actions">
+      <button class="subtle-button" type="button" value="cancel">Abbrechen</button>
+      <button class="primary-button" type="submit" value="save">Übernehmen</button>
+    </div>
+  </form>
+</section>

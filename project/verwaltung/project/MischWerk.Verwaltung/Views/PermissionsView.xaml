@@ -1,0 +1,36 @@
+<UserControl x:Class="MischWerk.Verwaltung.Views.PermissionsView"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+ <Grid Margin="20"><Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="*" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
+  <StackPanel Margin="0,0,0,18">
+   <TextBlock Text="KONTO AUSWÄHLEN" Style="{StaticResource SectionLabel}" Margin="0,0,0,8" />
+   <DockPanel><Button x:Name="ReloadButton" Content="Neu laden" DockPanel.Dock="Right" Style="{StaticResource QuietButton}" Margin="10,0,0,0" Click="Reload_Click" /><ComboBox x:Name="AccountSelector" MinHeight="40" Style="{StaticResource BrandComboBox}" DisplayMemberPath="Label" ToolTip="{Binding SelectedItem.Label, RelativeSource={RelativeSource Self}}" SelectionChanged="Account_Changed" AutomationProperties.Name="Konto für Berechtigungen auswählen" /></DockPanel>
+  </StackPanel>
+  <Grid x:Name="EditorPanel" Grid.Row="1" IsEnabled="False"><Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="*" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
+   <Grid Margin="0,0,0,16"><Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /></Grid.RowDefinitions><Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+    <StackPanel><TextBlock Text="PRIVATER INTERNER KONTONAME" Style="{StaticResource InputCaption}" /><TextBox x:Name="AccountNameInput" Style="{StaticResource BrandTextBox}" MaxLength="80" TextChanged="Input_Changed" AutomationProperties.Name="Privater interner Kontoname" ToolTip="Nur für dich sichtbar, auf deinen anderen PCs verfügbar." /></StackPanel>
+    <CheckBox x:Name="EnabledInput" Grid.Column="1" Content="Arbeitszugang aktiv" VerticalAlignment="Center" Margin="20,18,0,0" Checked="Input_Changed" Unchecked="Input_Changed" />
+    <TextBlock x:Name="OwnerHintText" Grid.Row="1" Grid.ColumnSpan="2" TextWrapping="Wrap" Foreground="{StaticResource BrandMuted}" FontSize="12" Margin="0,10,0,0" />
+   </Grid>
+   <TabControl x:Name="PermissionTabs" Grid.Row="1" SelectionChanged="PermissionTab_Changed">
+    <TabItem Header="Arbeitsfreigaben"><ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Margin="0,16,0,0"><ItemsControl x:Name="PermissionItems" VerticalAlignment="Top">
+     <ItemsControl.ItemsPanel><ItemsPanelTemplate><UniformGrid Columns="2" /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+     <ItemsControl.ItemTemplate><DataTemplate>
+      <CheckBox x:Name="PermissionToggle" Style="{StaticResource PermissionCard}" IsChecked="{Binding IsGranted, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Checked="Permission_Changed" Unchecked="Permission_Changed" AutomationProperties.Name="{Binding Label}" AutomationProperties.HelpText="{Binding Description}" ToolTip="{Binding Description}" ToolTipService.ShowOnDisabled="True">
+       <StackPanel><TextBlock Text="{Binding Label}" FontSize="14" FontWeight="SemiBold" TextWrapping="Wrap" /></StackPanel>
+      </CheckBox>
+     </DataTemplate></ItemsControl.ItemTemplate>
+    </ItemsControl></ScrollViewer></TabItem>
+    <TabItem Header="Letzte Änderungen"><ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"><TextBlock x:Name="HistoryText" TextWrapping="Wrap" Foreground="{StaticResource BrandMuted}" FontSize="13" Margin="0,18,12,0" /></ScrollViewer></TabItem>
+    <TabItem x:Name="BindingTab" Header="Profilzuordnung"><StackPanel Margin="0,18,0,0">
+     <TextBlock Text="Teamprofil" Style="{StaticResource InputCaption}" />
+     <ComboBox x:Name="ProfileSelector" Style="{StaticResource BrandComboBox}" DisplayMemberPath="Nick" MinHeight="40" SelectionChanged="BindingSelection_Changed" />
+     <TextBlock x:Name="BindingNick" TextWrapping="Wrap" Margin="0,12,0,0" />
+     <Button x:Name="BindingSaveButton" Content="Zuordnung speichern" Style="{StaticResource PrimaryButton}" HorizontalAlignment="Left" Margin="0,16,0,0" Click="BindingSave_Click" IsEnabled="False" />
+     <TextBlock x:Name="BindingStatus" TextWrapping="Wrap" Margin="0,10,0,0" AutomationProperties.LiveSetting="Polite" />
+    </StackPanel></TabItem>
+   </TabControl>
+   <WrapPanel x:Name="RightsActions" Grid.Row="2" Margin="0,18,0,0"><Button x:Name="SaveButton" Content="Berechtigungen speichern" Style="{StaticResource PrimaryButton}" Click="Save_Click" IsEnabled="False" /><Button Content="Änderungen verwerfen" Style="{StaticResource QuietButton}" Margin="10,0,0,0" Click="Discard_Click" /></WrapPanel>
+  </Grid>
+  <TextBlock x:Name="StatusText" Style="{StaticResource TransientStatus}" Grid.Row="2" TextWrapping="Wrap" Foreground="{StaticResource BrandMuted}" FontSize="12" Margin="0,14,0,0" AutomationProperties.LiveSetting="Polite" />
+ </Grid>
+</UserControl>

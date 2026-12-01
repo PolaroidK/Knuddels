@@ -1,0 +1,5 @@
+# Unveränderter Drittanbieter-Lizenztext enthält Leerzeichen am Zeilenende.
+project/MusikDownload/Lizenzen/yt-dlp-THIRD_PARTY_LICENSES.txt whitespace=-blank-at-eol
+project/MusikSchnitt/Ramp/Lizenzen/Microsoft-Visual-C-Runtime-License.txt whitespace=-blank-at-eol
+project/MusikSchnitt/Lizenzen/NAudio-LICENSE.txt whitespace=-blank-at-eof
+project/licenses/Apache-2.0.txt whitespace=-blank-at-eof

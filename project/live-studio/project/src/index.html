@@ -1,0 +1,981 @@
+<!-- Erzeugt mit npm run ui:build aus project/ui/. Diese Ausgabe nicht von Hand bearbeiten. -->
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0b0f12" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'"
+    />
+    <title>MischWerk Live Studio – Radio DJ</title>
+    <link rel="icon" href="./assets/mischwerk-mark.png" type="image/png" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <section class="auth-gate" id="auth-gate" aria-labelledby="auth-gate-title" aria-live="polite">
+      <div class="auth-gate-card">
+        <img src="./assets/mischwerk-mark.png" alt="" class="auth-gate-mark" />
+        <div class="eyebrow">MISCHWERK LIVE STUDIO</div>
+        <h1 id="auth-gate-title">Bitte anmelden</h1>
+        <p id="auth-gate-status" role="status" tabindex="-1">Prüfe die Firebase-Anmeldung …</p>
+        <button class="subtle-button" id="auth-gate-retry" type="button" hidden>Erneut prüfen</button>
+        <form id="auth-gate-form" class="auth-gate-form" hidden>
+          <label class="settings-field" for="auth-gate-email"><span>E-Mail-Adresse</span>
+            <input id="auth-gate-email" name="email" type="email" maxlength="254" autocomplete="username" placeholder="name@beispiel.de" required />
+          </label>
+          <label class="settings-field" for="auth-gate-password"><span>Passwort</span>
+            <input id="auth-gate-password" name="password" type="password" minlength="6" maxlength="1024" autocomplete="current-password" placeholder="Passwort" required />
+          </label>
+          <button class="primary-button" id="auth-gate-sign-in" type="submit">Anmelden</button>
+          <button class="text-button" id="auth-gate-password-reset" type="button">Passwort vergessen?</button>
+        </form>
+      </div>
+    </section>
+
+    <div class="app-shell" id="app-shell" hidden inert>
+      <dialog class="settings-dialog wish-plan-dialog" id="wish-plan-dialog" aria-labelledby="wish-plan-title">
+        <form class="settings-modal" id="wish-plan-form">
+          <header class="settings-heading"><div><div class="eyebrow">Musikwunsch</div><h2 id="wish-plan-title">Aufnahme übernehmen</h2></div>
+            <button class="settings-close" id="wish-plan-close" type="button" aria-label="Wunschplanung schließen">×</button></header>
+          <p id="wish-plan-description"></p>
+          <label class="settings-field"><span>Aufnahme</span><select id="wish-plan-version" required></select></label>
+          <p id="wish-plan-note" class="wish-hint" role="status"></p>
+          <div class="confirmation-actions"><button class="subtle-button" id="wish-plan-cancel" type="button">Abbrechen</button>
+            <button class="primary-button" id="wish-plan-confirm" type="submit">Annehmen und übernehmen</button></div>
+        </form>
+      </dialog>
+      <dialog class="settings-dialog confirmation-dialog" id="confirmation-dialog" aria-labelledby="confirmation-title" aria-describedby="confirmation-message">
+        <div class="settings-modal confirmation-modal">
+          <header class="settings-heading confirmation-heading">
+            <div class="confirmation-brand">
+              <img src="./assets/mischwerk-mark.png" alt="" />
+              <div>
+                <div class="eyebrow">MischWerk Live Studio</div>
+                <h2 id="confirmation-title">Aktion bestätigen</h2>
+              </div>
+            </div>
+            <button class="settings-close" id="confirmation-close" type="button" aria-label="Dialog schließen">×</button>
+          </header>
+          <p id="confirmation-message"></p>
+          <div class="confirmation-actions">
+            <button class="subtle-button" id="confirmation-cancel" type="button">Abbrechen</button>
+            <button class="primary-button" id="confirmation-accept" type="button">Bestätigen</button>
+          </div>
+        </div>
+      </dialog>
+      <dialog class="settings-dialog account-dialog" id="account-dialog" aria-labelledby="account-settings-title">
+        <div class="settings-modal">
+          <header class="settings-heading">
+            <div><div class="eyebrow">MischWerk Live Studio</div><h2 id="account-settings-title">Kontoeinstellungen</h2></div>
+            <button class="settings-close" id="account-close" type="button" aria-label="Kontoeinstellungen schließen">×</button>
+          </header>
+          <section class="cloud-account" aria-labelledby="cloud-account-title">
+            <div class="cloud-account-heading">
+              <h3 id="cloud-account-title">MischWerk-Konto</h3>
+              <span class="cloud-provider">Kontoabgleich</span>
+            </div>
+            <p class="cloud-account-status" id="cloud-account-status" role="status">Cloudkonto wird geprüft …</p>
+            <form class="cloud-name-form" id="cloud-name-form" hidden>
+              <label class="settings-field" for="cloud-first-name"><span>Vorname</span><input id="cloud-first-name" name="given-name" type="text" maxlength="80" autocomplete="given-name" placeholder="Max" required /></label>
+              <label class="settings-field" for="cloud-last-name"><span>Nachname</span><input id="cloud-last-name" name="family-name" type="text" maxlength="80" autocomplete="family-name" placeholder="Mustermann" required /></label>
+              <button class="secondary-button" id="cloud-name-save" type="submit">Namen speichern</button>
+            </form>
+            <form class="cloud-auth-form" id="cloud-auth-form">
+              <label class="settings-field" for="cloud-email"><span>E-Mail-Adresse</span>
+                <input id="cloud-email" name="email" type="email" maxlength="254" autocomplete="email" placeholder="name@beispiel.de" required />
+              </label>
+              <label class="settings-field" for="cloud-password"><span>Passwort</span>
+                <input id="cloud-password" name="password" type="password" minlength="6" maxlength="1024" autocomplete="current-password" placeholder="Mindestens 6 Zeichen" required />
+              </label>
+              <div class="cloud-auth-actions">
+                <button class="primary-button" id="cloud-sign-in" type="submit">Anmelden</button>
+              </div>
+
+            </form>
+            <div class="cloud-profile-actions" id="cloud-profile-actions" hidden>
+              <button class="primary-button" id="cloud-save-profile" type="button">Firebase-Profil jetzt sichern</button>
+              <button class="secondary-button" id="cloud-password-reset" type="button">Passwort zurücksetzen</button>
+            </div>
+          </section>
+        </div>
+      </dialog>
+
+      <dialog class="settings-dialog" id="settings-dialog" aria-labelledby="settings-title">
+        <div class="settings-modal">
+          <header class="settings-heading">
+            <div>
+              <div class="eyebrow">MischWerk Live Studio</div>
+              <h2 id="settings-title">Einstellungen</h2>
+            </div>
+            <button class="settings-close" id="settings-close" type="button" aria-label="Einstellungen schließen">×</button>
+          </header>
+          <nav class="settings-tabs" role="tablist" aria-label="Einstellungsbereiche">
+            <button id="settings-tab-appearance" type="button" role="tab" data-settings-tab="appearance" aria-controls="settings-panel-appearance" aria-selected="true">Optik</button>
+            <button id="settings-tab-server" type="button" role="tab" data-settings-tab="server" aria-controls="settings-panel-server" aria-selected="false" tabindex="-1">Servereinstellungen</button>
+            <button id="microphone-settings" type="button" role="tab" data-settings-tab="microphone" aria-controls="settings-panel-microphone" aria-selected="false" tabindex="-1">Mikrofon</button>
+          </nav>
+          <div class="settings-panel" id="settings-panel-appearance" role="tabpanel" aria-labelledby="settings-tab-appearance">
+          <div class="settings-appearance">
+            <section class="settings-section mode-section">
+              <div class="settings-section-heading">
+                <div><h3>Darstellung</h3></div>
+              </div>
+              <div class="mode-options" role="group" aria-label="Darstellung auswählen">
+                <button class="mode-option" type="button" data-mode-choice="dark" aria-pressed="true"><span class="mode-preview dark-preview"></span><span>Dunkel</span><span class="mode-check">✓</span></button>
+                <button class="mode-option" type="button" data-mode-choice="light" aria-pressed="false"><span class="mode-preview light-preview"></span><span>Hell</span><span class="mode-check">✓</span></button>
+              </div>
+            </section>
+            <section class="settings-section theme-section">
+              <div class="settings-section-heading">
+                <div><h3>Farbwelt</h3></div>
+              </div>
+              <div class="theme-options" id="theme-options" role="group" aria-label="Farbwelt auswählen"></div>
+            </section>
+          </div>
+          </div>
+          <div class="settings-panel" id="settings-panel-server" role="tabpanel" aria-labelledby="settings-tab-server" hidden>
+          <form class="settings-section server-section" id="server-settings-form">
+            <div class="settings-section-heading">
+              <div><h3>Sendeserver &amp; Moderatorenzugang</h3></div>
+              <span class="server-profile-badge">ICECAST</span>
+            </div>
+            <div class="server-profile-tools">
+              <label class="settings-field" for="server-profile-select"><span>Gespeicherter Server</span>
+                <select id="server-profile-select" aria-label="Sendeserver auswählen"></select>
+              </label>
+              <button class="secondary-button" id="server-profile-new" type="button">+ Neuer Server</button>
+            </div>
+            <div class="server-profile-summary" id="server-profile-summary" hidden>
+              <div class="server-profile-summary-copy">
+                <strong id="server-profile-summary-main"></strong>
+                <span id="server-profile-summary-meta"></span>
+              </div>
+              <button class="secondary-button" id="server-profile-action" type="button" aria-controls="server-fields" aria-expanded="false">Bearbeiten</button>
+            </div>
+            <div class="server-fields" id="server-fields" hidden>
+              <label class="settings-field field-moderator-id" hidden>
+                <span>Moderator-ID</span>
+                <input id="server-moderator-id" name="moderatorId" type="text" inputmode="numeric" pattern="[0-9]+" maxlength="15" placeholder="Deine Moderator-ID" autocomplete="off" aria-describedby="server-mount-preview" />
+                <small id="server-mount-preview" aria-live="polite">Ziel und Moderator-ID werden aus deinem zentralen DJ-Zugang geladen.</small>
+              </label>
+              <label class="settings-field field-user">
+                <span>Benutzername</span>
+                <input id="server-username" name="username" type="text" maxlength="128" placeholder="Dein Moderator-Benutzername" autocomplete="username" required />
+              </label>
+              <div class="settings-field field-password">
+                <label for="server-password">Passwort</label>
+                <span class="password-input-wrap">
+                  <input id="server-password" name="password" type="password" maxlength="1024" placeholder="Dein Moderator-Passwort" autocomplete="new-password" />
+                  <button class="password-visibility" id="server-password-visibility" type="button" aria-label="Passwort anzeigen" title="Passwort anzeigen" aria-pressed="false" aria-controls="server-password">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/><path id="server-password-eye-slash" d="m3 3 18 18" hidden/></svg>
+                  </button>
+                </span>
+                <small id="saved-password-hint">Ein leeres Feld lässt ein gespeichertes Passwort bestehen.</small>
+              </div>
+              <button class="secondary-button server-connection-toggle" id="server-connection-toggle" type="button" aria-expanded="false">Verbindungsdaten anpassen</button>
+              <label class="settings-field field-server-name">
+                <span>Name</span>
+                <input id="server-name" name="name" type="text" maxlength="48" placeholder="Mein Sendeserver" autocomplete="off" required />
+              </label>
+              <label class="settings-field field-host">
+                <span>Serveradresse</span>
+                <input id="server-host" name="host" type="text" maxlength="255" placeholder="stream.beispiel.de" autocomplete="url" required />
+              </label>
+              <label class="settings-field field-port">
+                <span>Port</span>
+                <input id="server-port" name="port" type="number" min="1" max="65535" value="8000" inputmode="numeric" required />
+              </label>
+              <label class="settings-field field-mount">
+                <span>Mountpoint</span>
+                <input id="server-mount" name="mountpoint" type="text" maxlength="255" placeholder="/live" autocomplete="off" required />
+              </label>
+              <label class="settings-check field-tls">
+                <input id="server-tls" name="tls" type="checkbox" />
+                <span><strong>TLS verwenden</strong></span>
+              </label>
+              <label class="settings-check field-public">
+                <input id="server-public" name="public" type="checkbox" />
+                <span><strong>Öffentlich sichtbar</strong><small>Stream im Icecast-Verzeichnis listen</small></span>
+              </label>
+              <label class="settings-check field-clear-password">
+                <input id="server-clear-password" name="clearPassword" type="checkbox" />
+                <span><strong>Gespeichertes Passwort löschen</strong></span>
+              </label>
+            </div>
+            <div class="settings-footer" id="server-settings-footer" hidden>
+              <div class="settings-save-status" id="server-settings-status" role="status">Passwörter werden geschützt auf diesem PC gespeichert.</div>
+              <button class="primary-button settings-save" type="submit">Serverdaten speichern</button>
+            </div>
+          </form>
+          </div>
+          <div class="settings-panel microphone-dialog" id="settings-panel-microphone" role="tabpanel" aria-labelledby="microphone-settings" hidden>
+          <nav class="settings-tabs" role="tablist" aria-label="Mikrofoneinstellungen">
+            <button id="microphone-tab-device" type="button" role="tab" data-microphone-tab="device" aria-controls="microphone-panel-device" aria-selected="true">1. Mikrofon &amp; Pegel</button>
+            <button id="microphone-tab-sound" type="button" role="tab" data-microphone-tab="sound" aria-controls="microphone-panel-sound" aria-selected="false" tabindex="-1">2. Klang</button>
+            <button id="microphone-tab-talk" type="button" role="tab" data-microphone-tab="talk" aria-controls="microphone-panel-talk" aria-selected="false" tabindex="-1">3. Sprechen</button>
+          </nav>
+          <form class="microphone-settings-form" id="microphone-settings-form">
+            <div class="microphone-tab-panel" id="microphone-panel-device" role="tabpanel" aria-labelledby="microphone-tab-device">
+            <label class="settings-field">
+              <span>Eingabegerät</span>
+              <select id="microphone-device" name="deviceId">
+                <option value="">Mikrofon wird gesucht …</option>
+              </select>
+            </label>
+            <label class="settings-field mic-range-field">
+              <span>Mikrofon-Feinabstimmung <output id="microphone-volume-value">100 %</output></span>
+              <input id="microphone-volume" name="volume" type="range" min="50" max="200" step="5" value="100" />
+            </label>
+            <div class="settings-field microphone-levels" aria-label="Mikrofonpegel">
+              <span>Eingangspegel</span>
+              <div class="microphone-meter" role="meter" aria-label="Mikrofon vor Sprachverarbeitung" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="microphone-input-meter"></span></div>
+              <small id="microphone-input-rms">— dBFS RMS</small>
+              <span>Sendesignal</span>
+              <div class="microphone-meter microphone-meter-output" role="meter" aria-label="Mikrofon nach Sprachverarbeitung" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="microphone-output-meter"></span></div>
+              <small id="microphone-output-lufs">— LUFS · kurzzeitig</small>
+            </div>
+            </div>
+            <div class="microphone-tab-panel" id="microphone-panel-sound" role="tabpanel" aria-labelledby="microphone-tab-sound" hidden>
+            <label class="settings-field">
+              <span>Sprachverarbeitung</span>
+              <select id="microphone-voice-profile" name="voiceProfile">
+                <option value="radio">Sendestimme · empfohlen</option>
+                <option value="natural">Natürlich</option>
+              </select>
+            </label>
+            <label class="settings-field">
+              <span>Geräuschunterdrückung</span>
+              <select id="microphone-noise-reduction" name="noiseReduction">
+                <option value="off">Aus</option>
+                <option value="medium" selected>Mittel</option>
+                <option value="strong">Stark</option>
+              </select>
+            </label>
+            </div>
+            <div class="microphone-tab-panel" id="microphone-panel-talk" role="tabpanel" aria-labelledby="microphone-tab-talk" hidden>
+            <label class="settings-field mic-range-field">
+              <span>Musikabsenkung beim Sprechen <output id="microphone-ducking-value">−14 dB</output></span>
+              <input id="microphone-ducking" name="duckingDb" type="range" min="0" max="30" value="14" />
+            </label>
+            <div class="settings-field hotkey-field">
+              <span>Sprechtasten-Hotkey</span>
+              <div class="hotkey-control">
+                <button class="hotkey-record" id="microphone-hotkey-record" type="button">Hotkey festlegen</button>
+                <output id="microphone-hotkey-value">Nicht festgelegt</output>
+                <button class="hotkey-clear" id="microphone-hotkey-clear" type="button">Löschen</button>
+              </div>
+              <small id="microphone-hotkey-hint"></small>
+            </div>
+            </div>
+            <div class="settings-footer">
+              <div class="settings-save-status" id="microphone-settings-status" role="status">Mikrofoneinstellungen werden geladen …</div>
+              <button class="primary-button" type="submit">Einstellungen speichern</button>
+            </div>
+          </form>
+          </div>
+          <footer class="application-settings-footer">
+            <button class="secondary-button quit-application-button" id="quit-application" type="button" title="MischWerk Live Studio beenden" aria-label="Programm beenden">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v9m6.36-5.36a9 9 0 1 1-12.72 0" /></svg><span>Programm beenden</span>
+            </button>
+          </footer>
+        </div>
+      </dialog>
+
+
+      <dialog class="settings-dialog help-dialog" id="help-dialog" aria-labelledby="help-title">
+        <div class="settings-modal">
+          <header class="settings-heading">
+            <div>
+              <div class="eyebrow">MISCHWERK</div>
+              <h2 id="help-title">Hilfe</h2>
+            </div>
+            <button class="settings-close" id="help-close" type="button" aria-label="Hilfe schließen">×</button>
+          </header>
+          <section class="settings-section guided-tour-launch" aria-labelledby="guided-tour-launch-title">
+            <div class="settings-section-heading">
+              <div>
+                <span class="eyebrow">INTERAKTIVE FÜHRUNG</span>
+                <h3 id="guided-tour-launch-title">MischWerk Live Studio kennenlernen</h3>
+                <p>Gehen wir die wichtigsten Bereiche direkt in der Oberfläche Schritt für Schritt durch.</p>
+              </div>
+              <button class="primary-button guided-tour-start" id="guided-tour-start" type="button">
+                Führung starten <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </section>
+
+        </div>
+      </dialog>
+
+      <dialog class="guided-tour-dialog" id="guided-tour-dialog" aria-labelledby="guided-tour-title" aria-describedby="guided-tour-description">
+        <svg class="guided-tour-overlay" id="guided-tour-overlay" aria-hidden="true">
+          <defs>
+            <mask id="guided-tour-mask" maskUnits="userSpaceOnUse">
+              <rect id="guided-tour-mask-base" x="0" y="0" width="0" height="0" fill="white" />
+              <rect id="guided-tour-mask-hole" x="0" y="0" width="0" height="0" rx="10" fill="black" />
+            </mask>
+          </defs>
+          <rect class="guided-tour-dim" id="guided-tour-dim" x="0" y="0" width="0" height="0" mask="url(#guided-tour-mask)" />
+          <rect class="guided-tour-frame" id="guided-tour-frame" x="0" y="0" width="0" height="0" rx="10" />
+        </svg>
+        <section class="guided-tour-card" id="guided-tour-card">
+          <header class="guided-tour-card-heading">
+          <span class="eyebrow" id="guided-tour-progress">Interaktive Führung</span>
+            <button class="settings-close guided-tour-close" id="guided-tour-close" type="button" aria-label="Führung beenden">×</button>
+          </header>
+          <h2 id="guided-tour-title"></h2>
+          <p id="guided-tour-description"></p>
+          <footer class="guided-tour-actions">
+            <button class="text-button guided-tour-exit" id="guided-tour-exit" type="button">Führung beenden</button>
+            <div>
+              <button class="secondary-button" id="guided-tour-previous" type="button">Zurück</button>
+              <button class="primary-button" id="guided-tour-next" type="button">Weiter</button>
+            </div>
+          </footer>
+        </section>
+      </dialog>
+
+
+      <dialog class="settings-dialog" id="library-issues-dialog" aria-labelledby="library-issues-title">
+        <div class="settings-modal">
+          <header class="settings-heading">
+            <h2 id="library-issues-title">Übersprungene Dateien &amp; Ordner</h2>
+            <button class="settings-close" id="library-issues-close" type="button" aria-label="Dateihinweise schließen">×</button>
+          </header>
+          <p class="settings-panel-hint" id="library-issues-summary"></p>
+          <ul class="library-issues-list" id="library-issues-list"></ul>
+          <p class="settings-panel-hint">MischWerk Live Studio versucht das Einlesen im Hintergrund erneut. Bereits geladene Titel bleiben verfügbar.</p>
+        </div>
+      </dialog>
+      <dialog class="settings-dialog broadcast-start-dialog" id="broadcast-start-dialog" aria-labelledby="broadcast-start-title">
+        <form method="dialog" class="settings-modal">
+          <header class="settings-heading">
+            <h2 id="broadcast-start-title">Sendung vorbereiten</h2>
+          </header>
+          <label class="settings-field" id="show-intro-field"><span>Intro zum Sendestart</span><select id="show-intro"><option value="">Kein Intro</option></select></label>
+          <label class="settings-field"><span>Outro zum Sendungsende</span><select id="show-outro"><option value="">Kein Outro</option></select></label>
+          <p class="settings-panel-hint" id="show-empty-queue" hidden>Die Warteschlange ist leer. Ohne Musik oder ein eingeschaltetes Mikrofon sendest du nach einem möglichen Intro Stille. Mixpilot wartet auf neu hinzugefügte Titel oder Playlists.</p>
+          <p class="settings-panel-hint" id="show-preparation-status" role="status"></p>
+          <div class="broadcast-start-actions">
+            <button class="subtle-button" type="submit" value="cancel" autofocus>Abbrechen</button>
+            <button class="primary-button" type="submit" value="start">Vorbereitung übernehmen</button>
+          </div>
+        </form>
+      </dialog>
+
+      <dialog class="settings-dialog dj-handover-dialog" id="dj-handover-dialog" aria-labelledby="dj-handover-title">
+        <div class="settings-modal">
+          <header class="settings-heading">
+            <div>
+              <div class="eyebrow">SENDUNGSÜBERGABE</div>
+              <h2 id="dj-handover-title">DJ auswählen</h2>
+            </div>
+            <button class="settings-close" id="dj-handover-close" type="button" aria-label="Übergabe schließen">×</button>
+          </header>
+          <label class="settings-field" for="dj-handover-recipient"><span>Benutzername</span>
+            <select id="dj-handover-recipient" required><option value="">DJ-Liste wird geladen …</option></select>
+          </label>
+          <p class="settings-panel-hint" id="dj-handover-dialog-status" role="status"></p>
+          <div class="broadcast-start-actions">
+            <button class="subtle-button" id="dj-handover-cancel" type="button" autofocus>Abbrechen</button>
+            <button class="subtle-button" id="dj-handover-retry" type="button" hidden>Erneut laden</button>
+            <button class="primary-button" id="dj-handover-offer" type="button" disabled>Übergabe anbieten</button>
+          </div>
+        </div>
+      </dialog>
+
+      <dialog class="settings-dialog playlist-dialog" id="playlist-dialog" aria-labelledby="playlist-dialog-title">
+        <div class="settings-modal">
+          <header class="settings-heading">
+            <div>
+              <div class="eyebrow">PLAYLIST</div>
+              <h2 id="playlist-dialog-title">Neue Playlist</h2>
+            </div>
+            <button class="settings-close" id="playlist-dialog-close" type="button" aria-label="Playlist-Erstellung schließen">×</button>
+          </header>
+          <form class="playlist-form" id="playlist-form">
+            <label class="settings-field">
+              <span>Name</span>
+              <input id="playlist-name" name="name" type="text" maxlength="48" placeholder="Zum Beispiel: 80er Rock" required />
+            </label>
+            <label class="settings-field">
+              <span class="playlist-auto-label">Automatisch zusammenstellen nach</span>
+              <select id="playlist-type" name="type">
+                <option value="genre">Genre</option>
+                <option value="decade">Jahrzehnt</option>
+                <option value="manual">Eigene Titelauswahl</option>
+              </select>
+            </label>
+            <label class="settings-field" for="playlist-value">
+              <span id="playlist-value-label">Genre</span>
+              <select id="playlist-value" name="value" aria-labelledby="playlist-value-label" required></select>
+              <input id="playlist-genre-value" name="genreValue" type="text" list="playlist-genre-values" aria-labelledby="playlist-value-label" placeholder="Genre eingeben oder Vorschlag wählen" hidden disabled />
+              <datalist id="playlist-genre-values"></datalist>
+              <small id="playlist-value-hint"></small>
+            </label>
+            <div class="playlist-form-status" id="playlist-form-status" role="status"></div>
+            <div class="settings-footer playlist-form-actions">
+              <button class="secondary-button" id="playlist-cancel" type="button">Abbrechen</button>
+              <button class="primary-button" id="playlist-submit" type="submit">Playlist erstellen</button>
+            </div>
+          </form>
+        </div>
+      </dialog>
+
+
+      <dialog class="settings-dialog playlist-dialog" id="playlist-track-dialog" aria-labelledby="playlist-track-title">
+        <div class="settings-modal playlist-track-modal">
+          <header class="settings-heading">
+            <div>
+              <div class="eyebrow">EIGENE PLAYLIST</div>
+              <h2 id="playlist-track-title">Titel auswählen</h2>
+            </div>
+            <button class="settings-close" id="playlist-track-dialog-close" type="button" aria-label="Titelauswahl schließen">×</button>
+          </header>
+          <label class="search-box playlist-track-search">
+            <span>⌕</span><input id="playlist-track-search" type="search" placeholder="Titel oder Interpret suchen …" />
+          </label>
+          <div class="playlist-track-options" id="playlist-track-options" role="list" aria-label="Musiktitel"></div>
+          <div class="playlist-form-status" id="playlist-track-status" role="status"></div>
+          <div class="settings-footer playlist-form-actions">
+            <button class="secondary-button" id="playlist-track-cancel" type="button">Abbrechen</button>
+            <button class="primary-button" id="playlist-track-save" type="button">Auswahl speichern</button>
+          </div>
+        </div>
+      </dialog>
+
+      <main class="main-area">
+        <header class="topbar">
+          <div class="header-audio">
+          <div class="studio-controls" aria-label="Überblendung">
+            <div class="header-crossfade">
+              <div class="crossfade-adjustment">
+              <label class="crossfade-label" for="crossfade-duration">Crossfade</label>
+              <div class="header-crossfade-row">
+                <div class="crossfade-time">
+                <input
+                  id="crossfade-duration"
+                  type="number"
+                  min="0"
+                  max="20"
+                  step="0.1"
+                  value="3.0"
+                  aria-label="Maximale automatische Überblendungsdauer in Sekunden"
+                /><span aria-hidden="true">s</span></div>
+              </div>
+              </div>
+              <div class="crossfade-activation">
+                <button
+                  class="crossfade-toggle is-on"
+                  id="crossfade-toggle"
+                  type="button"
+                  aria-label="Überblendung ausschalten"
+                  aria-pressed="true"
+                ><span aria-hidden="true"></span></button>
+                <span class="crossfade-state" id="crossfade-state">Aktiv</span>
+              </div>
+            </div>
+          </div>
+          <div class="mic-block">
+
+            <div>
+              <span class="mic-heading">Mikrofon</span>
+              <strong id="microphone-device-status">Kein Gerät ausgewählt</strong>
+            </div>
+
+            <button class="talk-button" id="talk-button" type="button" disabled><span class="talk-indicator" aria-hidden="true"></span>            <span class="mic-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4m-4 0h8"/></svg></span><b class="header-button-label">Sprechen</b></button>
+
+          </div>
+            <button class="outline-button jingle-monitor-button" id="jingle-monitor-mute" type="button" aria-pressed="false" title="Jingles lokal stummschalten" aria-label="Jingles lokal stummschalten">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14v-3a8 8 0 0 1 16 0v3M4 12h3v8H4zM17 12h3v8h-3z"/><path class="jingle-monitor-strike" d="M3 3l18 18"/></svg>
+              <span class="header-button-label">Jingles</span>
+            </button>
+            <button class="clock" id="live-info-open" type="button" aria-label="Liveinfos zu Wetter und Nachrichten öffnen" title="Liveinfos öffnen">
+              <strong id="clock">--:--</strong>
+            </button>
+          </div>
+          <div class="topbar-leading">
+            <div class="brand topbar-brand">
+              <span class="brand-symbol" aria-hidden="true"><img class="brand-mark" src="./assets/mischwerk-radio.png" alt="" /></span>
+              <span class="brand-copy"><strong>MischWerk<span>Live Studio</span></strong><small id="monitor-status" role="status" hidden title="Wiedergabe und Stream laufen unabhängig vom Abhörgerät weiter.">Abhöre wird verbunden …</small></span>
+          </div>
+          </div>
+          <div class="topbar-right">
+            <div class="station-status" role="status" aria-label="Sendestatus" aria-atomic="true">
+              <span class="live-dot" aria-hidden="true"></span>
+              <span id="broadcast-status" hidden>Bereit zum Verbinden</span>
+              <strong id="station-state-label">OFFLINE</strong>
+            </div>
+              <button class="broadcast-button" id="broadcast-button" type="button" disabled>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h3"/></svg><span class="broadcast-button-label">Sendung vorbereiten</span>
+              </button>
+            <button class="topbar-settings-button account-chip is-hidden" id="account-chip" type="button" popovertarget="account-menu" aria-label="Kontomenü öffnen" title="Kontomenü öffnen" aria-haspopup="menu" aria-controls="account-menu" aria-expanded="false" aria-hidden="true" disabled>
+              <span class="account-initials" id="account-initials"></span>
+            </button>
+            <div class="account-menu" id="account-menu" popover role="menu" aria-label="MischWerk-Konto">
+              <div class="account-menu-identity" role="presentation"><strong id="account-menu-name"></strong><span id="account-menu-email"></span></div>
+              <button id="account-settings-open" type="button" role="menuitem" autofocus>Kontoeinstellungen</button>
+              <button id="cloud-sign-out" type="button" role="menuitem">Abmelden</button>
+            </div>
+            <button class="topbar-settings-button topbar-help-button" id="help-open" type="button" aria-label="Hilfe öffnen" title="Hilfe öffnen" aria-controls="settings-dialog" aria-expanded="false">
+              <svg class="settings-icon help-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M9.8 9a2.3 2.3 0 1 1 3.6 1.9c-.9.6-1.4 1.1-1.4 2.3" /><path d="M12 16.5v.1" /></svg>
+            </button>
+            <button class="topbar-settings-button" id="theme-settings" type="button" aria-label="Einstellungen" title="Einstellungen" aria-controls="settings-dialog" aria-expanded="false">
+              <svg class="settings-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M19.14 12.94c.04-.3.06-.61.06-.94s-.02-.64-.07-.94l2.03-1.58a.5.5 0 0 0 .12-.63l-1.92-3.32a.5.5 0 0 0-.61-.22l-2.39.96a7.3 7.3 0 0 0-1.63-.94l-.36-2.54A.5.5 0 0 0 13.88 2h-3.76a.5.5 0 0 0-.49.42L9.27 4.96c-.59.24-1.13.55-1.63.94l-2.39-.96a.5.5 0 0 0-.61.22L2.72 8.48a.5.5 0 0 0 .12.63l2.03 1.58a6.2 6.2 0 0 0 0 1.88l-2.03 1.58a.5.5 0 0 0-.12.63l1.92 3.32a.5.5 0 0 0 .61.22l2.39-.96c.5.39 1.04.7 1.63.94l.36 2.54a.5.5 0 0 0 .49.42h3.76a.5.5 0 0 0 .49-.42l.36-2.54c.59-.24 1.13-.55 1.63-.94l2.39.96a.5.5 0 0 0 .61-.22l1.92-3.32a.5.5 0 0 0-.12-.63l-2.03-1.58ZM12 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Z" />
+              </svg>
+            </button>
+          </div>
+        </header>
+
+
+        <section class="bottom-strip" aria-label="Studiosteuerung">
+          <div class="studio-secondary-actions">
+            <div class="broadcast-actions">
+              <button class="subtle-button" id="dj-handover-button" type="button" hidden>DJ übergeben</button>
+              <button class="subtle-button" id="show-edit" type="button" hidden>Vorbereitung ändern</button>
+            </div>
+
+          </div>
+          <div class="broadcast-start-notice" id="broadcast-start-notice" hidden>
+            <span id="broadcast-start-track" role="status" aria-live="polite"></span>
+            <strong id="broadcast-start-countdown" role="timer" aria-live="off"></strong>
+          </div>
+          <div class="broadcast-metadata-notice" id="broadcast-metadata-notice" role="status" aria-live="polite" hidden></div>
+          <div class="dj-handover-notice" id="dj-handover-notice" role="status" aria-live="polite" hidden>
+            <span id="dj-handover-notice-text"></span>
+            <div class="dj-handover-notice-actions">
+              <button class="subtle-button" id="dj-handover-decline" type="button" hidden>Ablehnen</button>
+              <button class="primary-button" id="dj-handover-accept" type="button" hidden>Übernahme annehmen</button>
+              <button class="subtle-button" id="dj-handover-cancel-active" type="button" hidden>Abbrechen</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="deck-grid" aria-label="Decks">
+          <article class="deck deck-a">
+            <div class="deck-top">
+              <div class="deck-label">
+                <div>
+                  <span class="eyebrow">Deck A</span>
+                </div>
+              </div>
+              <div class="deck-ramp" id="deck-a-ramp" data-state="empty" aria-label="Ramp Deck A: Kein Titel geladen">
+                <span class="deck-ramp-label">Ramp</span><output aria-live="off">—</output><span class="deck-ramp-source"></span>
+              </div>
+              <span class="deck-ready is-preparing" id="deck-a-status"><i></i> VORBEREITUNG</span>
+            </div>
+            <div class="record-wrap">
+              <div class="record-platter" aria-hidden="true"></div>
+              <div class="record">
+                <div class="record-groove"></div>
+                <div class="record-label"><span>MW</span></div>
+              </div>
+              <svg class="tonearm-rest" viewBox="0 0 190 140" aria-hidden="true">
+                <path class="tonearm-rest-shadow" d="M151 111v8a7 7 0 0 0 7 7h2a7 7 0 0 0 7-7v-8" />
+                <path class="tonearm-rest-metal" d="M151 111v8a7 7 0 0 0 7 7h2a7 7 0 0 0 7-7v-8" />
+              </svg>
+              <svg class="record-arm" viewBox="0 0 190 140" aria-hidden="true">
+                <defs>
+                  <linearGradient id="tonearm-metal-a" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0" stop-color="#596762" />
+                    <stop offset=".3" stop-color="#dce5df" />
+                    <stop offset=".58" stop-color="#87948e" />
+                    <stop offset=".8" stop-color="#f0f4f1" />
+                    <stop offset="1" stop-color="#68756f" />
+                  </linearGradient>
+                </defs>
+                <circle class="tonearm-base-shadow" cx="148" cy="24" r="14" />
+                <circle class="tonearm-base" cx="148" cy="24" r="11" />
+                <circle class="tonearm-bearing" cx="148" cy="24" r="5" />
+                <g class="tonearm-moving">
+                  <path class="tonearm-counterweight-stem" d="M148 24h18" />
+                  <rect class="tonearm-counterweight" x="162" y="17" width="17" height="14" rx="6" />
+                  <path class="tonearm-outline" d="M148 24 C155 32 151 43 141 56 C129 72 115 88 97 103" />
+                  <path class="tonearm-tube" d="M148 24 C155 32 151 43 141 56 C129 72 115 88 97 103" />
+                  <path class="tonearm-highlight" d="M146 28 C151 34 148 44 138 57 C126 73 113 88 96 101" />
+                  <g class="tonearm-head" transform="translate(96 101) rotate(35)">
+                    <rect class="tonearm-head-shell" x="-5" y="-4" width="24" height="10" rx="3" />
+                    <rect class="tonearm-cartridge" x="13" y="-2.5" width="8" height="7" rx="1.5" />
+                    <path class="tonearm-stylus" d="M18 4.5 21 12" />
+                  </g>
+                </g>
+              </svg>
+            </div>
+            <div class="track-info">
+              <div class="track-title" id="deck-a-title">Noch kein Titel geladen</div>
+              <div class="track-artist" id="deck-a-artist"></div>
+            </div>
+            <div class="playback-bar">
+              <div class="transport-controls">
+                <button
+                  class="round-control"
+                  id="deck-a-prev"
+                  aria-label="Vorheriger Titel"
+                  disabled
+                >
+                  ‹
+                </button>
+                <button
+                  class="play-button"
+                  id="deck-a-play"
+                  aria-label="Wiedergabe starten"
+                  disabled
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path transform="translate(-1 0)" d="M7 5.1v13.8c0 1.1 1.2 1.7 2.1 1.1l10.1-6.9a1.3 1.3 0 000-2.1L9.1 4C8.2 3.4 7 4 7 5.1z"></path></svg>
+                </button>
+                <button
+                  class="round-control"
+                  id="deck-a-next"
+                  aria-label="Nächster Titel"
+                  disabled
+                >
+                  ›
+                </button>
+                <button class="round-control deck-eject-button" id="deck-a-eject" type="button" aria-label="Titel aus Deck A entladen" disabled>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 14 7-8 7 8H5Z"></path><path d="M5 18h14"></path></svg>
+                </button>
+              </div>
+              <div class="timeline">
+                <span id="deck-a-elapsed">--:--</span>
+                <input
+                  class="timeline-track"
+                  id="deck-a-seek"
+                  type="range"
+                  min="0"
+                  max="1000"
+                  value="0"
+                  aria-label="Wiedergabeposition Deck A"
+                  disabled
+                />
+                <span id="deck-a-remaining">--:--</span>
+              </div>
+              <div class="volume-control">
+                <button class="mute-button" id="deck-a-mute" type="button" aria-label="Deck A stummschalten" aria-pressed="false">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path class="speaker-body" d="M4 9v6h4l5 4V5L8 9H4Z"/><path class="speaker-wave" d="M16 9a4 4 0 0 1 0 6m2-9a8 8 0 0 1 0 12"/><path class="speaker-mute" d="m16 9 5 6m0-6-5 6"/></svg>
+                </button>
+                <input
+                  class="volume-track"
+                  id="deck-a-volume"
+                  type="range"
+                  min="0"
+                  max="100"
+                  value="100"
+                  aria-label="Lautstärke Deck A"
+                />
+                <span id="deck-a-volume-value">100%</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="deck deck-b">
+            <div class="deck-top">
+              <div class="deck-label">
+                <div>
+                  <span class="eyebrow">Deck B</span>
+                </div>
+              </div>
+              <div class="deck-ramp" id="deck-b-ramp" data-state="empty" aria-label="Ramp Deck B: Kein Titel geladen">
+                <span class="deck-ramp-label">Ramp</span><output aria-live="off">—</output><span class="deck-ramp-source"></span>
+              </div>
+              <span class="deck-ready is-preparing" id="deck-b-status"><i></i> VORBEREITUNG</span>
+            </div>
+            <div class="record-wrap">
+              <div class="record-platter" aria-hidden="true"></div>
+              <div class="record record-b">
+                <div class="record-groove"></div>
+                <div class="record-label"><span>MW</span></div>
+              </div>
+              <svg class="tonearm-rest" viewBox="0 0 190 140" aria-hidden="true">
+                <path class="tonearm-rest-shadow" d="M151 111v8a7 7 0 0 0 7 7h2a7 7 0 0 0 7-7v-8" />
+                <path class="tonearm-rest-metal" d="M151 111v8a7 7 0 0 0 7 7h2a7 7 0 0 0 7-7v-8" />
+              </svg>
+              <svg class="record-arm" viewBox="0 0 190 140" aria-hidden="true">
+                <defs>
+                  <linearGradient id="tonearm-metal-b" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0" stop-color="#596762" />
+                    <stop offset=".3" stop-color="#dce5df" />
+                    <stop offset=".58" stop-color="#87948e" />
+                    <stop offset=".8" stop-color="#f0f4f1" />
+                    <stop offset="1" stop-color="#68756f" />
+                  </linearGradient>
+                </defs>
+                <circle class="tonearm-base-shadow" cx="148" cy="24" r="14" />
+                <circle class="tonearm-base" cx="148" cy="24" r="11" />
+                <circle class="tonearm-bearing" cx="148" cy="24" r="5" />
+                <g class="tonearm-moving">
+                  <path class="tonearm-counterweight-stem" d="M148 24h18" />
+                  <rect class="tonearm-counterweight" x="162" y="17" width="17" height="14" rx="6" />
+                  <path class="tonearm-outline" d="M148 24 C155 32 151 43 141 56 C129 72 115 88 97 103" />
+                  <path class="tonearm-tube" d="M148 24 C155 32 151 43 141 56 C129 72 115 88 97 103" />
+                  <path class="tonearm-highlight" d="M146 28 C151 34 148 44 138 57 C126 73 113 88 96 101" />
+                  <g class="tonearm-head" transform="translate(96 101) rotate(35)">
+                    <rect class="tonearm-head-shell" x="-5" y="-4" width="24" height="10" rx="3" />
+                    <rect class="tonearm-cartridge" x="13" y="-2.5" width="8" height="7" rx="1.5" />
+                    <path class="tonearm-stylus" d="M18 4.5 21 12" />
+                  </g>
+                </g>
+              </svg>
+            </div>
+            <div class="track-info">
+              <div class="track-title" id="deck-b-title">Noch kein Titel geladen</div>
+              <div class="track-artist" id="deck-b-artist"></div>
+            </div>
+            <div class="playback-bar">
+              <div class="transport-controls">
+                <button
+                  class="round-control"
+                  id="deck-b-prev"
+                  aria-label="Vorheriger Titel"
+                  disabled
+                >
+                  ‹
+                </button>
+                <button
+                  class="play-button"
+                  id="deck-b-play"
+                  aria-label="Wiedergabe starten"
+                  disabled
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path transform="translate(-1 0)" d="M7 5.1v13.8c0 1.1 1.2 1.7 2.1 1.1l10.1-6.9a1.3 1.3 0 000-2.1L9.1 4C8.2 3.4 7 4 7 5.1z"></path></svg>
+                </button>
+                <button
+                  class="round-control"
+                  id="deck-b-next"
+                  aria-label="Nächster Titel"
+                  disabled
+                >
+                  ›
+                </button>
+                <button class="round-control deck-eject-button" id="deck-b-eject" type="button" aria-label="Titel aus Deck B entladen" disabled>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 14 7-8 7 8H5Z"></path><path d="M5 18h14"></path></svg>
+                </button>
+              </div>
+              <div class="timeline">
+                <span id="deck-b-elapsed">--:--</span>
+                <input
+                  class="timeline-track"
+                  id="deck-b-seek"
+                  type="range"
+                  min="0"
+                  max="1000"
+                  value="0"
+                  aria-label="Wiedergabeposition Deck B"
+                  disabled
+                />
+                <span id="deck-b-remaining">--:--</span>
+              </div>
+              <div class="volume-control">
+                <button class="mute-button" id="deck-b-mute" type="button" aria-label="Deck B stummschalten" aria-pressed="false">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path class="speaker-body" d="M4 9v6h4l5 4V5L8 9H4Z"/><path class="speaker-wave" d="M16 9a4 4 0 0 1 0 6m2-9a8 8 0 0 1 0 12"/><path class="speaker-mute" d="m16 9 5 6m0-6-5 6"/></svg>
+                </button>
+                <input
+                  class="volume-track"
+                  id="deck-b-volume"
+                  type="range"
+                  min="0"
+                  max="100"
+                  value="100"
+                  aria-label="Lautstärke Deck B"
+                />
+                <span id="deck-b-volume-value">100%</span>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <section class="public-broadcast panel" id="public-broadcast" aria-labelledby="public-broadcast-topic-heading" hidden>
+  <div class="public-topic-heading">
+    <h2 id="public-broadcast-topic-heading">Sendethema</h2>
+    <button class="small-settings" id="topic-edit" type="button" aria-label="Sendethema bearbeiten" title="Sendethema bearbeiten" aria-controls="topic-editor" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5 4 4M4 20l4-1L20 7a2.8 2.8 0 0 0-4-4L4 15Z"/></svg></button>
+  </div>
+  <p id="public-broadcast-topic"></p>
+  <form id="topic-editor" hidden>
+    <label class="visually-hidden" for="show-topic">Sendethema</label>
+    <textarea id="show-topic" maxlength="80" rows="3" autocomplete="off"></textarea>
+    <p id="topic-editor-status" role="status"></p>
+    <div class="topic-editor-actions">
+      <button class="subtle-button" type="button" value="cancel">Abbrechen</button>
+      <button class="primary-button" type="submit" value="save">Übernehmen</button>
+    </div>
+  </form>
+</section>
+
+
+        <section class="work-area">
+          <article class="panel library-panel">
+            <div class="panel-heading">
+              <div>
+                <h2 class="collection-heading" id="library-heading" tabindex="-1"><svg class="panel-heading-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h9M3 10h9M3 14h5M3 18h5"/><path d="M17 16V5l4-1v10"/><circle cx="14.5" cy="17" r="2.5"/></svg><span id="collection-title">Musikbibliothek</span><span class="subtle-count visually-hidden" id="collection-count">0 Titel</span></h2>
+              </div>
+              <div class="collection-actions">
+                <div class="collection-tabs" role="tablist" aria-label="Sammlungsbereich">
+                  <button type="button" class="collection-tab is-active" data-collection="music" role="tab" aria-selected="true">Musik</button>
+                  <button type="button" class="collection-tab" data-collection="jingles" role="tab" aria-selected="false">Jingles</button>
+                  <button type="button" class="collection-tab" data-collection="playlists" role="tab" aria-selected="false">Playlist</button>
+                </div>
+                <button class="outline-button" id="add-folder" type="button">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M12 11v6m-3-3h6"/></svg> Ordner hinzufügen
+                </button>
+              </div>
+            </div>
+            <div class="search-row">
+              <label class="search-box">
+                <span aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg></span>
+                <input
+                  id="search"
+                  type="search"
+                  placeholder="In der Bibliothek suchen …"
+                />
+                <kbd>Strg + K</kbd>
+              </label>
+              <label class="genre-filter-wrap">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16l-6.2 7.1v5.1l-3.6 1.8v-6.9z"/></svg>
+                <select class="filter-button" id="genre-filter" aria-label="Nach Genre filtern">
+                  <option value="">Alle Titel</option>
+                </select>
+              </label>
+            </div>
+            <div class="preview-strip" id="preview-strip" hidden>
+              <span class="preview-indicator"></span>
+              <div class="preview-copy">
+                <span>VORHÖREN</span>
+                <strong id="preview-title">—</strong>
+              </div>
+              <span class="preview-time" id="preview-time">00:00</span>
+              <button class="preview-stop" id="preview-stop" type="button" aria-label="Vorhören beenden">■</button>
+            </div>
+            <div class="jingle-now-playing" id="jingle-now-playing" hidden>
+              <span class="jingle-playing-dot"></span>
+              <span class="eyebrow">JINGLE LÄUFT</span>
+              <strong id="jingle-playing-title">—</strong>
+              <button class="preview-stop" id="jingle-stop" type="button" aria-label="Jingle beenden">■</button>
+            </div>
+            <div class="table-head">
+              <span role="columnheader" aria-sort="none"><button class="table-sort" type="button" data-sort="title">Titel</button></span>
+              <span role="columnheader" aria-sort="none"><button class="table-sort" type="button" data-sort="artist">Interpret</button></span>
+              <span role="columnheader" aria-sort="none"><button class="table-sort" type="button" data-sort="year">Jahr</button></span>
+              <span role="columnheader" aria-sort="none"><button class="table-sort" type="button" data-sort="genre">Genre</button></span>
+              <span role="columnheader" aria-sort="none"><button class="table-sort" type="button" data-sort="duration">Dauer</button></span>
+              <span></span>
+            </div>
+            <div class="empty-state" id="library-empty">
+              <div class="empty-icon">♫</div>
+              <strong>Deine Bibliothek ist noch leer</strong>
+            </div>
+            <div class="track-list" id="track-list" role="list" aria-label="Musikbibliothek" hidden></div>
+            <div class="playlist-list" id="playlist-list" role="list" aria-label="Playlists" hidden></div>
+            <div class="panel-footer library-footer">
+              <span class="library-summary"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v7c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12v7c0 1.7 3.6 3 8 3s8-1.3 8-3v-7"/></svg><span><strong id="library-total">0 Titel in der Bibliothek</strong><small id="library-location" hidden>Noch kein Musikordner ausgewählt</small></span></span
+              ><span class="library-status-group"><span class="footer-status" id="library-status" hidden><i></i> Bereit</span><span class="library-duration" id="library-duration">Gesamtdauer: 0 Std. 0 Min. 0 Sek.</span><button class="library-details-button" id="library-issues-details" type="button" hidden>Details</button></span>
+            </div>
+          </article>
+
+
+          <article class="panel queue-panel">
+            <div class="panel-heading">
+              <div>
+                <h2 class="collection-heading" id="queue-heading" tabindex="-1"><svg class="panel-heading-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="2" cy="6" r="1"/><circle cx="2" cy="12" r="1"/><circle cx="2" cy="18" r="1"/></svg><span>Warteschlange</span><span class="subtle-count visually-hidden" id="queue-count">0 Titel</span></h2>
+              </div>
+              <button class="queue-clear-button" id="clear-queue" type="button" disabled>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6m4-6v6M6 7l1 14h10l1-14M9 7V4h6v3"/></svg><span>Liste leeren</span>
+              </button>
+            </div>
+            <div class="queue-toolbar" aria-hidden="true"></div>
+            <div class="queue-header-scroll"><div class="queue-table-head" aria-hidden="true"><span>#</span><span>Titel</span><span>Interpret</span><span>Genre</span><span>Dauer</span><span></span></div></div>
+            <div class="queue-list" id="queue-list">
+              <div class="queue-empty">
+                <strong>Titel über die Musikbibliothek hinzufügen</strong>
+              </div>
+            </div>
+            <div class="queue-actions">
+              <span class="queue-summary"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span id="queue-summary">0 Titel · Gesamtdauer: 0:00</span></span>
+              <span class="autodj-status" id="autodj-status" role="status" title="Startet bei Sendebeginn automatisch und übernimmt die Titelwechsel.">Mixpilot bereit</span>
+            </div>
+          </article>
+
+          <aside class="wishes-panel panel" aria-label="Musikwünsche">
+  <div class="public-broadcast-notice" id="public-broadcast-notice" hidden>
+    <p id="public-broadcast-status" role="status" aria-live="polite" hidden></p>
+    <div class="public-broadcast-notice-actions">
+      <button class="subtle-button" id="public-broadcast-retry" type="button" hidden>Bestätigung prüfen</button>
+      <button class="subtle-button" id="public-broadcast-reserve" type="button" hidden>Öffentlich neu reservieren</button>
+    </div>
+  </div>
+
+  <section class="wishbox-control" aria-labelledby="public-wishbox-heading">
+    <div class="wishbox-control-row">
+      <strong id="public-wishbox-heading">Wunschbox</strong>
+      <button class="crossfade-toggle" id="public-wishbox-toggle" type="button" aria-label="Wunschboxstatus nicht bestätigt" aria-pressed="mixed" aria-describedby="public-wishbox-note" disabled><span aria-hidden="true"></span></button>
+      <span id="public-wishbox-state" hidden>Nicht bestätigt</span>
+    </div>
+    <p id="public-wishbox-note" class="visually-hidden" role="status" aria-live="polite">Wunschbox wird mit dem Sendestart bestätigt.</p>
+  </section>
+            <section class="wish-section" aria-labelledby="wishes-heading">
+              <div class="wish-heading-row"><h2 id="wishes-heading"><svg class="panel-heading-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13M9 8l11-2"/><ellipse cx="6" cy="18" rx="3" ry="2"/><ellipse cx="17" cy="16" rx="3" ry="2"/></svg><span>Musikwünsche</span><span id="wishes-count" class="subtle-count">0</span></h2></div>
+              <p id="wishes-status" role="status" hidden></p>
+              <div id="wishes-list" class="wish-list" role="list" aria-label="Alle offenen Wünsche"></div>
+              <p id="wish-actions-status" class="wish-hint" role="status" hidden></p>
+            </section>
+            <section class="wish-section" aria-labelledby="missing-wishes-heading">
+              <h2 id="missing-wishes-heading"><svg class="panel-heading-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v16H4zM10 4h5v16h-5M18 5l3 14M17 10l3-1"/></svg><span>Nicht in der Bibliothek</span><span id="missing-wishes-count" class="subtle-count">0</span></h2>
+              <div id="missing-wishes-list" class="wish-list" role="list" aria-label="Wünsche ohne Bibliothekstreffer"></div>
+            </section>
+          </aside>
+
+        </section>
+      </main>
+    </div>
+    <script src="./virtual-list.js"></script>
+    <script src="./library-search.js"></script>
+    <script src="./playlist-rules.js"></script>
+    <script src="./auto-dj-scheduler.js"></script>
+    <script src="./auto-dj-state.js"></script>
+    <script src="./auto-dj-controller.js"></script>
+    <script src="./smart-crossfade.js"></script>
+    <script src="./microphone-settings.js"></script>
+    <script src="./microphone-hotkey.js"></script>
+    <script src="./cloud-queue-resolution.js"></script>
+    <script src="./broadcast-metadata.js"></script>
+    <script src="./spcast-access.js"></script>
+    <script src="./topic-editor.js"></script>
+    <script src="./broadcast-flow-controller.js"></script>
+    <script src="./broadcast-ui.js"></script>
+    <script src="./broadcast-public-ui.js"></script>
+    <script src="./dj-handover-controller.js"></script>
+    <script src="./show-audio.js"></script>
+    <script src="./microphone-ui.js"></script>
+    <script src="./color-themes.js"></script>
+    <script src="./table-columns.js"></script>
+    <script src="./wish-recording-match.js"></script>
+    <script src="./live-studio-wishes.js"></script>
+    <script src="./wish-schedule.js"></script>
+    <script src="./wish-automation.js"></script>
+    <script src="./wish-queue.js"></script>
+    <script src="./studio-wish-actions.js"></script>
+    <script src="./audio-events.js"></script>
+    <script src="./crossfade-settings.js"></script>
+    <script src="./ramp-contract.js"></script>
+    <script src="./ramp-ui.js"></script>
+    <script src="./ui-accounts.js"></script>
+    <script src="./ui-appearance.js"></script>
+    <script src="./ui-crossfade.js"></script>
+    <script src="./help-content.js"></script>
+    <script src="./ui-help.js"></script>
+    <script src="./ui-jingles.js"></script>
+    <script src="./ui-library.js"></script>
+    <script src="./ui-microphone.js"></script>
+    <script src="./ui-playback.js"></script>
+    <script src="./ui-playlists.js"></script>
+    <script src="./ui-preview.js"></script>
+    <script src="./ui-queue.js"></script>
+    <script src="./ui-settings.js"></script>
+    <script src="./ui-show-control.js"></script>
+    <script src="./ui-shell.js"></script>
+    <script src="./ui-wishes.js"></script>
+    <script src="./studio-session.js"></script>
+    <script src="./renderer.js"></script>
+  </body>
+</html>

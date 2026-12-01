@@ -1,0 +1,42 @@
+{
+  "contractVersion": 2,
+  "description": "Synthetischer bereits nativ angewandter alter Auftrag mit verlorener Studioantwort",
+  "uid": "studio-v2-source",
+  "requestId": "eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee",
+  "commandId": "9a7f6bf9309d98fc0a78c5c28b8336962da631a6d67341ae05c0c2ddfcdf9687",
+  "submissionId": "knuddels:legacy-unclear",
+  "action": "accept",
+  "pending": {
+    "input": {
+      "operation": "submit",
+      "requestId": "eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee",
+      "submissionId": "knuddels:legacy-unclear",
+      "action": "accept",
+      "expectedState": "queued",
+      "expectedPosition": 1,
+      "expectedSourceUpdatedAt": 1794930000000,
+      "issuedAt": 1794930000000,
+      "beforeSubmissionId": null
+    }
+  },
+  "command": {
+    "uid": "studio-v2-source",
+    "requestId": "eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee",
+    "submissionId": "knuddels:legacy-unclear",
+    "action": "accept",
+    "state": "applied",
+    "reason": null,
+    "confirmedSourceUpdatedAt": 1794930000010,
+    "sessionId": "synthetic-old-native-session"
+  },
+  "wish": {
+    "submissionId": "knuddels:legacy-unclear",
+    "state": "received",
+    "received": true,
+    "text": "Prüfband – Alte unklare Annahme",
+    "origin": "knuddels",
+    "displayName": "Prüfhörer",
+    "wishRevision": 7,
+    "sourceUpdatedAt": 1794930000010
+  }
+}

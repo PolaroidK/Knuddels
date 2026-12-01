@@ -1,0 +1,178 @@
+{
+  "contractVersion": 2,
+  "description": "Ausschließlich synthetische Vertragsbeispiele",
+  "wishActions": ["accept", "prepare", "done"],
+  "wishActionLabels": ["Annehmen", "Vorbereitung", "Gespielt"],
+  "queuePageCheck": {
+    "contractVersion": 2,
+    "operation": "queuePage",
+    "cursor": null,
+    "knownQueueToken": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "queueUnchangedResponse": {
+    "contractVersion": 2,
+    "serverTime": 1800000000000,
+    "queueRevision": 12,
+    "queueToken": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "unchanged": true,
+    "items": [],
+    "nextCursor": null,
+    "complete": true
+  },
+  "retiredActionError": { "contractVersion": 2, "error": { "code": "action_retired" } },
+  "acquire": {
+    "contractVersion": 2,
+    "operation": "acquire",
+    "requestId": "11111111-1111-4111-8111-111111111111",
+    "expectedRevision": 0
+  },
+  "heartbeat": {
+    "contractVersion": 2,
+    "operation": "heartbeat",
+    "requestId": "22222222-2222-4222-8222-222222222222",
+    "sessionId": "33333333-3333-4333-8333-333333333333",
+    "authorityEpoch": "44444444-4444-4444-8444-444444444444",
+    "targetBindingRevision": "1800000000:123000000",
+    "connectionGeneration": "55555555-5555-4555-8555-555555555555",
+    "evidence": {
+      "confirmationSeq": 2,
+      "pcmFrames": 960000,
+      "sourceAudioBytes": 80000,
+      "progressAgeMs": 100
+    }
+  },
+  "relay": {
+    "contractVersion": 2,
+    "transportId": "synthetic-native",
+    "requestId": "66666666-6666-4666-8666-666666666666",
+    "wishSubmissions": [
+      {
+        "submissionId": "knuddels:synthetic-1",
+        "ownerKey": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "text": "Prüfband – Abendlicht",
+        "displayName": "Prüfhörer"
+      }
+    ],
+    "ownWishQueries": [],
+    "ownerDeletions": [],
+    "eventCursor": null,
+    "nickAccessCursor": null
+  },
+  "wishAction": {
+    "contractVersion": 2,
+    "operation": "submit",
+    "requestId": "77777777-7777-4777-8777-777777777777",
+    "sessionId": "33333333-3333-4333-8333-333333333333",
+    "authorityEpoch": "44444444-4444-4444-8444-444444444444",
+    "submissionId": "knuddels:synthetic-1",
+    "action": "accept",
+    "expectedWishRevision": 1
+  },
+  "import": {
+    "contractVersion": 2,
+    "migrationId": "synthetic-migration",
+    "sourceNamespace": "synthetic-native",
+    "sourceRevision": "snapshot-1",
+    "chunkIndex": 0,
+    "finalChunk": true,
+    "wishes": [
+      {
+        "submissionId": "knuddels:synthetic-1",
+        "ownerKey": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "origin": "knuddels",
+        "text": "Prüfband – Abendlicht",
+        "displayName": "Prüfhörer",
+        "state": "queued",
+        "position": 1,
+        "received": false,
+        "arrivalSequence": 1,
+        "wishRevision": 1
+      }
+    ],
+    "aliases": [],
+    "receipts": [],
+    "approvedTargetBindings": []
+  },
+  "suspend": {
+    "expectedRevision": 2,
+    "authorityEpoch": "44444444-4444-4444-8444-444444444444",
+    "requestId": "88888888-8888-4888-8888-888888888888",
+    "contractVersion": 2,
+    "operation": "suspend",
+    "sessionId": "33333333-3333-4333-8333-333333333333",
+    "connectionGeneration": "55555555-5555-4555-8555-555555555555"
+  },
+  "handoverAccept": {
+    "expectedRevision": 4,
+    "requestId": "99999999-9999-4999-8999-999999999999",
+    "contractVersion": 2,
+    "operation": "handoverAccept",
+    "topic": "Die nächste Mischung",
+    "handoverId": "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb"
+  },
+  "renewReservation": {
+    "contractVersion": 2,
+    "authorityEpoch": "44444444-4444-4444-8444-444444444444",
+    "sessionId": "33333333-3333-4333-8333-333333333333",
+    "requestId": "cccccccc-cccc-4ccc-8ccc-cccccccccccc",
+    "targetBindingRevision": "1800000000:123000000",
+    "operation": "renewReservation"
+  },
+  "migrationRelay": {
+    "requestId": "dddddddd-dddd-4ddd-8ddd-dddddddddddd",
+    "ownerDeletions": [],
+    "transportId": "synthetic-native",
+    "ownWishQueries": [],
+    "migrationChunk": {
+      "contractVersion": 2,
+      "migrationId": "synthetic-migration",
+      "sourceNamespace": "synthetic-native",
+      "sourceRevision": "snapshot-1",
+      "chunkIndex": 0,
+      "finalChunk": true,
+      "wishes": [
+        {
+          "submissionId": "knuddels:synthetic-1",
+          "ownerKey": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "origin": "knuddels",
+          "text": "Prüfband – Abendlicht",
+          "displayName": "Prüfhörer",
+          "state": "queued",
+          "position": 1,
+          "received": false,
+          "arrivalSequence": 1,
+          "wishRevision": 1
+        }
+      ],
+      "aliases": [],
+      "receipts": [],
+      "approvedTargetBindings": []
+    },
+    "nickAccessCursor": null,
+    "contractVersion": 2,
+    "wishSubmissions": [],
+    "eventCursor": null
+  },
+  "rosterResponse": {
+    "snapshotId": "ea8ebe97-1773-49c9-937f-e5e46457802e",
+    "revision": "6bec6ea90609be8501977721b4660ba5c419addacb9fe321c24c9b8ea26c9991",
+    "snapshotAt": 1795541513405,
+    "validUntil": 1795541558405,
+    "items": [
+      {
+        "nick": "Prüf-DJ admin"
+      },
+      {
+        "nick": "Prüf-DJ other"
+      },
+      {
+        "nick": "Prüf-DJ source"
+      },
+      {
+        "nick": "Prüf-DJ target"
+      }
+    ],
+    "nextCursor": null,
+    "complete": true
+  }
+}

@@ -1,0 +1,27 @@
+<dialog class="guided-tour-dialog" id="guided-tour-dialog" aria-labelledby="guided-tour-title" aria-describedby="guided-tour-description">
+        <svg class="guided-tour-overlay" id="guided-tour-overlay" aria-hidden="true">
+          <defs>
+            <mask id="guided-tour-mask" maskUnits="userSpaceOnUse">
+              <rect id="guided-tour-mask-base" x="0" y="0" width="0" height="0" fill="white" />
+              <rect id="guided-tour-mask-hole" x="0" y="0" width="0" height="0" rx="10" fill="black" />
+            </mask>
+          </defs>
+          <rect class="guided-tour-dim" id="guided-tour-dim" x="0" y="0" width="0" height="0" mask="url(#guided-tour-mask)" />
+          <rect class="guided-tour-frame" id="guided-tour-frame" x="0" y="0" width="0" height="0" rx="10" />
+        </svg>
+        <section class="guided-tour-card" id="guided-tour-card">
+          <header class="guided-tour-card-heading">
+          <span class="eyebrow" id="guided-tour-progress">Interaktive Führung</span>
+            <button class="settings-close guided-tour-close" id="guided-tour-close" type="button" aria-label="Führung beenden">×</button>
+          </header>
+          <h2 id="guided-tour-title"></h2>
+          <p id="guided-tour-description"></p>
+          <footer class="guided-tour-actions">
+            <button class="text-button guided-tour-exit" id="guided-tour-exit" type="button">Führung beenden</button>
+            <div>
+              <button class="secondary-button" id="guided-tour-previous" type="button">Zurück</button>
+              <button class="primary-button" id="guided-tour-next" type="button">Weiter</button>
+            </div>
+          </footer>
+        </section>
+      </dialog>

@@ -2,6 +2,7 @@ name: MischWerk prüfen
 on:
   push:
     branches: [main]
+    tags: ['mischwerk/v*']
     paths:
       - 'project/mischwerk/**'
       - 'project/emulator/**'
@@ -41,3 +42,31 @@ jobs:
         run: pnpm --dir project/mischwerk/project/userapp test
       - name: Unveränderten Bereichsstand bestätigen
         run: git diff --exit-code -- project/mischwerk
+  release:
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/mischwerk/v')
+    needs: pruefung
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: 24
+      - name: Versionstag und Release prüfen
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version="${GITHUB_REF_NAME#mischwerk/v}"
+          actual="$(node -p "require('./project/mischwerk/project/userapp/package.json').version")"
+          test "$version" = "$actual" || { echo 'Versionstag und Appversion stimmen nicht überein.'; exit 1; }
+          if gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo 'Der Release existiert bereits.'
+            exit 0
+          fi
+          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag \
+            --title "MischWerk-UserApp $version" \
+            --notes 'Der Release verweist auf die geprüften Quellen. Der persönliche Uploadstand wird gesondert gebaut und freigegeben.'

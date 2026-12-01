@@ -1,0 +1,19 @@
+<section class="auth-gate" id="auth-gate" aria-labelledby="auth-gate-title" aria-live="polite">
+      <div class="auth-gate-card">
+        <img src="./assets/mischwerk-mark.png" alt="" class="auth-gate-mark" />
+        <div class="eyebrow">MISCHWERK LIVE STUDIO</div>
+        <h1 id="auth-gate-title">Bitte anmelden</h1>
+        <p id="auth-gate-status" role="status" tabindex="-1">Prüfe die Firebase-Anmeldung …</p>
+        <button class="subtle-button" id="auth-gate-retry" type="button" hidden>Erneut prüfen</button>
+        <form id="auth-gate-form" class="auth-gate-form" hidden>
+          <label class="settings-field" for="auth-gate-email"><span>E-Mail-Adresse</span>
+            <input id="auth-gate-email" name="email" type="email" maxlength="254" autocomplete="username" placeholder="name@beispiel.de" required />
+          </label>
+          <label class="settings-field" for="auth-gate-password"><span>Passwort</span>
+            <input id="auth-gate-password" name="password" type="password" minlength="6" maxlength="1024" autocomplete="current-password" placeholder="Passwort" required />
+          </label>
+          <button class="primary-button" id="auth-gate-sign-in" type="submit">Anmelden</button>
+          <button class="text-button" id="auth-gate-password-reset" type="button">Passwort vergessen?</button>
+        </form>
+      </div>
+    </section>

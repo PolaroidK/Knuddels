@@ -1,0 +1,36 @@
+<dialog class="settings-dialog account-dialog" id="account-dialog" aria-labelledby="account-settings-title">
+        <div class="settings-modal">
+          <header class="settings-heading">
+            <div><div class="eyebrow">MischWerk Live Studio</div><h2 id="account-settings-title">Kontoeinstellungen</h2></div>
+            <button class="settings-close" id="account-close" type="button" aria-label="Kontoeinstellungen schließen">×</button>
+          </header>
+          <section class="cloud-account" aria-labelledby="cloud-account-title">
+            <div class="cloud-account-heading">
+              <h3 id="cloud-account-title">MischWerk-Konto</h3>
+              <span class="cloud-provider">Kontoabgleich</span>
+            </div>
+            <p class="cloud-account-status" id="cloud-account-status" role="status">Cloudkonto wird geprüft …</p>
+            <form class="cloud-name-form" id="cloud-name-form" hidden>
+              <label class="settings-field" for="cloud-first-name"><span>Vorname</span><input id="cloud-first-name" name="given-name" type="text" maxlength="80" autocomplete="given-name" placeholder="Max" required /></label>
+              <label class="settings-field" for="cloud-last-name"><span>Nachname</span><input id="cloud-last-name" name="family-name" type="text" maxlength="80" autocomplete="family-name" placeholder="Mustermann" required /></label>
+              <button class="secondary-button" id="cloud-name-save" type="submit">Namen speichern</button>
+            </form>
+            <form class="cloud-auth-form" id="cloud-auth-form">
+              <label class="settings-field" for="cloud-email"><span>E-Mail-Adresse</span>
+                <input id="cloud-email" name="email" type="email" maxlength="254" autocomplete="email" placeholder="name@beispiel.de" required />
+              </label>
+              <label class="settings-field" for="cloud-password"><span>Passwort</span>
+                <input id="cloud-password" name="password" type="password" minlength="6" maxlength="1024" autocomplete="current-password" placeholder="Mindestens 6 Zeichen" required />
+              </label>
+              <div class="cloud-auth-actions">
+                <button class="primary-button" id="cloud-sign-in" type="submit">Anmelden</button>
+              </div>
+
+            </form>
+            <div class="cloud-profile-actions" id="cloud-profile-actions" hidden>
+              <button class="primary-button" id="cloud-save-profile" type="button">Firebase-Profil jetzt sichern</button>
+              <button class="secondary-button" id="cloud-password-reset" type="button">Passwort zurücksetzen</button>
+            </div>
+          </section>
+        </div>
+      </dialog>

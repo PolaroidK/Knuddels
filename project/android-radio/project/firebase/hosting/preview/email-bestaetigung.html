@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://www.gstatic.com; style-src 'self'; font-src 'self'; connect-src https://*.googleapis.com https://*.firebaseapp.com; form-action 'none'; base-uri 'none'">
+  <title>E-Mail bestätigen · MischWerk</title>
+  <link rel="stylesheet" href="email-confirmation.css">
+</head>
+<body>
+  <main aria-labelledby="title">
+    <h1 id="title">E-Mail bestätigen</h1>
+    <form id="confirmation-login">
+      <label for="email">E-Mail-Adresse</label>
+      <input id="email" name="email" type="email" autocomplete="username" inputmode="email" required>
+      <label for="password">Passwort</label>
+      <input id="password" name="password" type="password" autocomplete="current-password" required>
+      <button id="login" type="submit" disabled>Anmelden &amp; Mail senden</button>
+    </form>
+    <section id="account" aria-label="Angemeldetes Konto" hidden>
+      <p id="account-email"></p>
+      <div class="actions">
+        <button id="check" type="button">Bestätigung prüfen</button>
+        <button id="resend" class="secondary" type="button">Mail erneut senden</button>
+        <button id="signout" class="secondary" type="button">Anderes Konto</button>
+      </div>
+    </section>
+    <p id="message" role="status" aria-live="polite" aria-atomic="true">Wird geladen …</p>
+    <noscript>Bitte aktiviere JavaScript, um die Bestätigungsmail anzufordern.</noscript>
+  </main>
+  <script type="module" src="email-confirmation.js"></script>
+</body>
+</html>

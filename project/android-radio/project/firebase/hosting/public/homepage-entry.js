@@ -1,0 +1,21 @@
+import * as environment from "./homepage-environment.js";
+import { initSchedule } from "./schedule-controller.js";
+import { initHistory } from "./history-controller.js";
+import { initNavigation } from "./navigation.js";
+import { initEditorPanel } from "./editor-panel.js";
+import { initAudioPlayer } from "./audio-player.js";
+import { initTicker } from "./ticker.js";
+import { initListenerCharts } from "./listener-charts.js";
+import { initTeamPage } from "./team-page.js";
+import { initStationContext } from "./station-context.js?v=28e3641f0473";
+
+const schedule = initSchedule(environment);
+const historyView = initHistory();
+initEditorPanel(environment);
+initAudioPlayer();
+const ticker = initTicker();
+initNavigation({ schedule, historyView });
+initStationContext(ticker);
+historyView.start();
+initTeamPage();
+initListenerCharts();

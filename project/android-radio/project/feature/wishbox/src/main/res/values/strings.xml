@@ -1,0 +1,34 @@
+<resources>
+    <string name="wishbox_title">Wunschbox</string>
+    <string name="wishbox_christmas_title">Wünsch dir was...</string>
+    <string name="wishbox_disabled">WUNSCHBOX DEAKTIVIERT</string>
+    <string name="wishbox_disabled_hint">Die Wunschbox ist gerade geschlossen. Du kannst später wieder einen Musikwunsch senden.</string>
+    <string name="wishbox_on_air">Live mit %1$s</string>
+    <string name="wishbox_live">der Moderation</string>
+    <string name="wishbox_field_label">Interpret und Titel</string>
+    <string name="wishbox_placeholder">z. B. a-ha – Take On Me</string>
+    <string name="wishbox_rules">Nur Interpret + Titel. Keine Links.</string>
+    <string name="wishbox_counter">%1$d / 300</string>
+    <string name="wishbox_name">Dein Name (optional)</string>
+    <string name="wishbox_send">Wunsch senden</string>
+    <string name="wishbox_sending">Wird gesendet …</string>
+    <string name="wishbox_retry">Erneut prüfen</string>
+    <string name="wishbox_wait">Bitte warte noch %1$d Sekunden.</string>
+    <string name="wishbox_no_links">Nur Interpret + Titel. Keine Links.</string>
+    <string name="wishbox_no_confirmation">Noch keine Bestätigung. Bitte erneut prüfen.</string>
+    <string name="wishbox_not_confirmed">Senden nicht bestätigt. Bitte erneut prüfen.</string>
+    <string name="wishbox_wait_retry">Bitte warte, bevor du erneut sendest.</string>
+    <string name="wishbox_sending_feedback">Wunsch wird gesendet …</string>
+    <string name="wishbox_status_unavailable">Der Status der Wunschbox ist gerade nicht erreichbar.</string>
+    <string name="wishbox_back">Zurück zum Player</string>
+    <string name="wish_status_pending">Wird übermittelt</string>
+    <string name="wish_status_received">Beim Sender angekommen</string>
+    <string name="wish_status_queued">In der Wunschliste</string>
+    <string name="wish_status_queued_position">In der Wunschliste · Platz %1$d</string>
+    <string name="wish_status_preparing">Dein Wunsch wird vorbereitet.</string>
+    <string name="wish_status_playing">Dein Wunsch wird vorbereitet.</string>
+    <string name="wish_status_done">Dein Wunsch wurde gespielt.</string>
+    <string name="wish_status_discarded">Dein Wunsch konnte nicht übernommen werden oder wurde verworfen. Bitte versuche es erneut.</string>
+    <string name="wish_receipt_heading">Dein Wunsch</string>
+    <string name="wish_receipt_arrived_confirmed">✓ Beim Sender angekommen</string>
+</resources>

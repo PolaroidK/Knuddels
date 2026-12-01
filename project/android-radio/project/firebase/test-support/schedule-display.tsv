@@ -1,0 +1,68 @@
+# Gemeinsame Darstellung, Version 1. Kalender-Minuten auf der UTC-Datumsachse, keine Unix-Sendezeit.
+CASE	empty	2026-11-11
+EXPECT	0	1440	-	-	Ganztägig
+END
+CASE	all-day	2026-11-11
+ENTRY	all	2026-11-11	00:00	00:00	autodj	allDay	-
+EXPECT	0	1440	all	allDay	Ganztägig
+END
+CASE	zero-fixed-not-all-day	2026-11-11
+ENTRY	zero	2026-11-11	00:00	00:00	live	fixed	-
+EXPECT	0	1440	-	-	Ganztägig
+END
+CASE	minutes	2026-11-11
+ENTRY	minutes	2026-11-11	08:15	10:45	live	fixed	-
+EXPECT	0	495	-	-	00:00 – 08:15 Uhr
+EXPECT	495	645	minutes	fixed	08:15 – 10:45 Uhr
+EXPECT	645	1440	-	-	10:45 – 00:00 Uhr
+END
+CASE	to-midnight	2026-11-11
+ENTRY	night	2026-11-11	22:30	00:00	live	fixed	-
+EXPECT	0	1350	-	-	00:00 – 22:30 Uhr
+EXPECT	1350	1440	night	fixed	22:30 – 00:00 Uhr
+END
+CASE	overnight-first	2026-11-11
+ENTRY	night	2026-11-11	23:30	02:15	live	fixed	-
+EXPECT	0	1410	-	-	00:00 – 23:30 Uhr
+EXPECT	1410	1440	night	fixed	23:30 – 00:00 Uhr
+END
+CASE	overnight-next	2026-11-11
+ENTRY	night	2026-11-10	23:30	02:15	live	fixed	-
+EXPECT	0	135	night	fixed	00:00 – 02:15 Uhr
+EXPECT	135	1440	-	-	02:15 – 00:00 Uhr
+END
+CASE	open-until	2026-11-11
+ENTRY	open	2026-11-11	08:45	00:00	live	openEnd	29907030
+EXPECT	0	525	-	-	00:00 – 08:45 Uhr
+EXPECT	525	1110	open	openEnd	08:45 – 18:30 Uhr
+EXPECT	1110	1440	-	-	18:30 – 00:00 Uhr
+END
+CASE	open-without-until	2026-11-11
+ENTRY	open	2026-11-11	08:45	00:00	live	openEnd	-
+EXPECT	0	525	-	-	00:00 – 08:45 Uhr
+EXPECT	525	1440	open	openEnd	08:45 – 00:00 Uhr
+END
+CASE	open-full-day-is-range	2026-11-11
+ENTRY	open	2026-11-11	00:00	00:00	live	openEnd	-
+EXPECT	0	1440	open	openEnd	00:00 – 00:00 Uhr
+END
+CASE	overlap	2026-11-11
+ENTRY	a	2026-11-11	08:00	11:00	live	fixed	-
+ENTRY	b	2026-11-11	10:30	12:00	live	fixed	-
+EXPECT	0	480	-	-	00:00 – 08:00 Uhr
+EXPECT	480	660	a	fixed	08:00 – 11:00 Uhr
+EXPECT	660	720	b	fixed	11:00 – 12:00 Uhr
+EXPECT	720	1440	-	-	12:00 – 00:00 Uhr
+END
+CASE	berlin-calendar-2026-03-29	2026-03-29
+ENTRY	dst	2026-03-29	01:15	04:45	live	fixed	-
+EXPECT	0	75	-	-	00:00 – 01:15 Uhr
+EXPECT	75	285	dst	fixed	01:15 – 04:45 Uhr
+EXPECT	285	1440	-	-	04:45 – 00:00 Uhr
+END
+CASE	berlin-calendar-2026-10-25	2026-10-25
+ENTRY	dst	2026-10-25	01:15	04:45	live	fixed	-
+EXPECT	0	75	-	-	00:00 – 01:15 Uhr
+EXPECT	75	285	dst	fixed	01:15 – 04:45 Uhr
+EXPECT	285	1440	-	-	04:45 – 00:00 Uhr
+END

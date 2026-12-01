@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AssemblyName>Mischwerk.AudioEngine</AssemblyName>
+    <AssemblyTitle>MischWerk</AssemblyTitle>
+    <Product>MischWerk</Product>
+    <Description>MischWerk</Description>
+    <ApplicationIcon>../assets/radio.ico</ApplicationIcon>
+    <RootNamespace>Mischwerk.AudioEngine</RootNamespace>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="NAudio" Version="3.3.0" />
+    <PackageReference Include="SoundFlow.Extensions.WebRtc.Apm" Version="1.4.2" />
+  </ItemGroup>
+</Project>

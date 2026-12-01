@@ -1,0 +1,148 @@
+<UserControl x:Class="MischWerk.Musikredaktion.Views.AufbereitungView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:prep="clr-namespace:Aufbereitung;assembly=Aufbereitung"
+             xmlns:primitives="clr-namespace:System.Windows.Controls.Primitives;assembly=PresentationFramework"
+             Loaded="AufbereitungView_Loaded"
+             Background="Transparent" AllowDrop="True"
+             PreviewDragEnter="AufbereitungView_DragEnter" PreviewDragOver="AufbereitungView_DragEnter"
+             PreviewDrop="AufbereitungView_Drop">
+  <Grid>
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+
+    <StackPanel Grid.Row="0" Margin="0,0,0,8">
+    <WrapPanel>
+      <TextBlock Text="Zu prüfende Titel" FontSize="17" FontWeight="SemiBold" Foreground="{StaticResource BrandCream}" VerticalAlignment="Center" Margin="0,0,10,6" />
+      <Button x:Name="AddPreparationButton" Content="+" Style="{StaticResource PrimaryButton}" FontSize="20" MinWidth="40" Padding="10,3" Margin="0,0,16,6" IsEnabled="{Binding CanStart}" Click="AddPreparation_Click" AutomationProperties.Name="Titel gezielt zur Aufbereitung hinzufügen" ToolTip="Im Musikbestand nach Titel oder Künstler suchen und gezielt hinzufügen" />
+
+      <TextBlock x:Name="TrackPageText" Foreground="{StaticResource BrandMuted}" VerticalAlignment="Center" Margin="0,0,8,6" />
+
+    </WrapPanel>
+    <WrapPanel>
+      <TextBlock Text="Prüfgrund" Foreground="{StaticResource BrandCream}" VerticalAlignment="Center" Margin="0,0,8,4" />
+      <ComboBox x:Name="PreparationFilter" Width="330" MinHeight="34" Style="{StaticResource BrandComboBox}" ItemsSource="{x:Static prep:PreparationReviewGroups.Choices}" SelectedValuePath="Group" SelectedIndex="0" SelectionChanged="PreparationFilter_Changed" AutomationProperties.Name="Aufbereitung nach Prüfgrund filtern" Margin="0,0,16,4">
+        <ComboBox.ItemTemplate><DataTemplate><TextBlock Text="{Binding Label}" TextTrimming="CharacterEllipsis" ToolTip="{Binding Label}" /></DataTemplate></ComboBox.ItemTemplate>
+      </ComboBox>
+      <CheckBox x:Name="SelectAllPreparationCheckBox" Content="Alle auswählen" IsThreeState="True" Foreground="{StaticResource BrandCream}" VerticalAlignment="Center" Margin="0,0,12,4" Click="SelectAllPreparation_Click" AutomationProperties.Name="Alle Titel der angezeigten Gruppe zur Bestätigung auswählen" ToolTip="Alle Titel dieser Gruppe auswählen oder abwählen, einschließlich nicht sichtbarer Scrollzeilen" />
+      <TextBlock x:Name="PreparationSelectionText" Foreground="{StaticResource BrandMuted}" VerticalAlignment="Center" Margin="0,0,0,4" />
+    </WrapPanel>
+    </StackPanel>
+
+    <Border Grid.Row="1" Background="{StaticResource BrandCharcoal}" BorderBrush="{StaticResource BrandLine}" BorderThickness="1" CornerRadius="14" Padding="16">
+      <Grid>
+        <Grid.RowDefinitions>
+          <RowDefinition Height="Auto" />
+          <RowDefinition Height="*" />
+          <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <Grid Margin="0,0,0,12">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="Auto" />
+          </Grid.ColumnDefinitions>
+          <Border Background="{StaticResource BrandSurface}" CornerRadius="8" Padding="11,7" Margin="0,0,12,0">
+            <TextBlock Text="Gain-Standard · 89,0 dB" Foreground="{StaticResource BrandGold}" VerticalAlignment="Center" />
+          </Border>
+          <Border Grid.Column="1" Background="{StaticResource BrandSurface}" CornerRadius="8" Padding="11,7" Margin="0,0,12,0">
+            <TextBlock Text="Online-Recherche · aktiv" Foreground="{StaticResource BrandCream}" VerticalAlignment="Center" />
+          </Border>
+          <Button x:Name="CleanPreparationButton" Grid.Column="2" Content="{Binding CleanButtonText}" Style="{StaticResource PrimaryButton}" MinWidth="150" MinHeight="40" IsEnabled="{Binding CanClean}" Click="Clean_Click" />
+        </Grid>
+
+        <Grid Grid.Row="1">
+          <DataGrid x:Name="TracksGrid" Style="{StaticResource BrandDataGrid}" ScrollViewer.VerticalScrollBarVisibility="Auto" ScrollViewer.HorizontalScrollBarVisibility="Auto" CanUserResizeColumns="True"
+                    AutoGenerateColumns="False" CanUserAddRows="False" IsReadOnly="{Binding IsBusy}" SelectionMode="Single"
+                    SelectionUnit="FullRow" CellEditEnding="TracksGrid_CellEditEnding" SelectionChanged="TracksGrid_SelectionChanged">
+            <DataGrid.Columns>
+              <DataGridTemplateColumn Header="✓" Width="44" MinWidth="40" CanUserSort="False" CellStyle="{StaticResource BrandDataGridSelectionCell}">
+                <DataGridTemplateColumn.CellTemplate><DataTemplate>
+                  <CheckBox IsChecked="{Binding ConfirmationSelected, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" IsEnabled="{Binding DataContext.CanStart, RelativeSource={RelativeSource AncestorType=DataGrid}}" HorizontalAlignment="Center" VerticalAlignment="Center" Click="PreparationSelection_Click" AutomationProperties.Name="Titel zur Bestätigung auswählen" ToolTip="Die angezeigten Angaben dieses Titels bestätigen" />
+                </DataTemplate></DataGridTemplateColumn.CellTemplate>
+              </DataGridTemplateColumn>
+              <DataGridTemplateColumn Header="Titel" SortMemberPath="Title" Width="1.8*" MinWidth="110">
+                <DataGridTemplateColumn.CellTemplate><DataTemplate><TextBlock><TextBlock.Style><Style TargetType="TextBlock" BasedOn="{StaticResource BrandDataGridText}">
+                  <Setter Property="Text" Value="{Binding TitleSelection}" />
+                  <Style.Triggers><DataTrigger Binding="{Binding TitleMissing}" Value="True"><Setter Property="Text" Value="Fehlt" /><Setter Property="Foreground" Value="{StaticResource BrandError}" /></DataTrigger></Style.Triggers>
+                </Style></TextBlock.Style></TextBlock></DataTemplate></DataGridTemplateColumn.CellTemplate>
+                <DataGridTemplateColumn.CellEditingTemplate><DataTemplate><TextBox Style="{StaticResource BrandDataGridEditor}" Text="{Binding TitleSelection, UpdateSourceTrigger=LostFocus}" /></DataTemplate></DataGridTemplateColumn.CellEditingTemplate>
+              </DataGridTemplateColumn>
+              <DataGridTemplateColumn Header="Interpret" SortMemberPath="Artist" Width="1.8*" MinWidth="110">
+                <DataGridTemplateColumn.CellTemplate><DataTemplate><TextBlock><TextBlock.Style><Style TargetType="TextBlock" BasedOn="{StaticResource BrandDataGridText}">
+                  <Setter Property="Text" Value="{Binding ArtistSelection}" />
+                  <Style.Triggers><DataTrigger Binding="{Binding ArtistMissing}" Value="True"><Setter Property="Text" Value="Fehlt" /><Setter Property="Foreground" Value="{StaticResource BrandError}" /></DataTrigger></Style.Triggers>
+                </Style></TextBlock.Style></TextBlock></DataTemplate></DataGridTemplateColumn.CellTemplate>
+                <DataGridTemplateColumn.CellEditingTemplate><DataTemplate><TextBox Style="{StaticResource BrandDataGridEditor}" Text="{Binding ArtistSelection, UpdateSourceTrigger=LostFocus}" /></DataTemplate></DataGridTemplateColumn.CellEditingTemplate>
+              </DataGridTemplateColumn>
+              <DataGridTemplateColumn Header="Genre" Width="160" MinWidth="150">
+                <DataGridTemplateColumn.CellTemplate><DataTemplate><TextBlock Text="{Binding GenreDisplay}"><TextBlock.Style><Style TargetType="TextBlock" BasedOn="{StaticResource BrandDataGridText}"><Style.Triggers>
+                  <DataTrigger Binding="{Binding Genre.Length}" Value="0"><Setter Property="Foreground" Value="{StaticResource BrandError}" /></DataTrigger>
+                </Style.Triggers></Style></TextBlock.Style></TextBlock></DataTemplate></DataGridTemplateColumn.CellTemplate>
+                <DataGridTemplateColumn.CellEditingTemplate><DataTemplate><TextBox Style="{StaticResource BrandDataGridEditor}" Text="{Binding GenreSelection, UpdateSourceTrigger=LostFocus}" MaxLength="4096" AutomationProperties.Name="Genre frei eingeben" /></DataTemplate></DataGridTemplateColumn.CellEditingTemplate>
+              </DataGridTemplateColumn>
+              <DataGridTemplateColumn Header="Jahr" Width="64" MinWidth="56">
+                <DataGridTemplateColumn.CellTemplate><DataTemplate><TextBlock Text="{Binding YearDisplay}"><TextBlock.Style><Style TargetType="TextBlock" BasedOn="{StaticResource BrandDataGridText}"><Style.Triggers>
+                  <DataTrigger Binding="{Binding YearSelection}" Value="{x:Null}"><Setter Property="Foreground" Value="{StaticResource BrandError}" /></DataTrigger>
+                </Style.Triggers></Style></TextBlock.Style></TextBlock></DataTemplate></DataGridTemplateColumn.CellTemplate>
+                <DataGridTemplateColumn.CellEditingTemplate><DataTemplate><ComboBox Style="{StaticResource BrandDataGridComboBox}" ItemsSource="{x:Static prep:AufbereitungWorkspace.Years}" SelectedItem="{Binding YearSelection, UpdateSourceTrigger=PropertyChanged}" /></DataTemplate></DataGridTemplateColumn.CellEditingTemplate>
+              </DataGridTemplateColumn>
+              <DataGridTextColumn EditingElementStyle="{StaticResource BrandDataGridEditor}" Header="Status" Binding="{Binding State}" IsReadOnly="True" Width="2.2*" MinWidth="160" ElementStyle="{StaticResource BrandDataGridText}" />
+            </DataGrid.Columns>
+          </DataGrid>
+
+          <Border Background="{StaticResource BrandCharcoal}" CornerRadius="8" Margin="2">
+            <Border.Style>
+              <Style TargetType="Border">
+                <Setter Property="Visibility" Value="Collapsed" />
+                <Style.Triggers>
+                  <DataTrigger Binding="{Binding Items.Count, ElementName=TracksGrid}" Value="0">
+                    <Setter Property="Visibility" Value="Visible" />
+                  </DataTrigger>
+                </Style.Triggers>
+              </Style>
+            </Border.Style>
+            <Grid>
+              <primitives:UniformGrid Rows="4" Columns="8" IsHitTestVisible="False" Opacity="0.28">
+                <Border BorderBrush="{StaticResource BrandLine}" BorderThickness="0,0,1,1" /><Border BorderBrush="{StaticResource BrandLine}" BorderThickness="0,0,1,1" /><Border BorderBrush="{StaticResource BrandLine}" BorderThickness="0,0,1,1" /><Border BorderBrush="{StaticResource BrandLine}" BorderThickness="0,0,1,1" /><Border BorderBrush="{StaticResource BrandLine}" BorderThickness="0,0,1,1" /><Border BorderBrush="{StaticResource BrandLine}" BorderThickness="0,0,1,1" /><Border BorderBrush="{StaticResource BrandLine}" BorderThickness="0,0,1,1" /><Border BorderBrush="{StaticResource BrandLine}" BorderThickness="0,0,0,1" />
+                <Border BorderBrush="{StaticResource BrandLine}" BorderThickness="0,0,1,1" /><Border BorderBrush="{StaticResource BrandLine}" BorderThickness="0,0,1,1" /><Border BorderBrush="{StaticResource BrandLine}" BorderThickness="0,0,1,1" /><Border BorderBrush="{StaticResource BrandLine}" BorderThickness="0,0,1,1" /><Border BorderBrush="{StaticResource BrandLine}" BorderThickness="0,0,1,1" /><Border BorderBrush="{StaticResource BrandLine}" BorderThickness="0,0,1,1" /><Border BorderBrush="{StaticResource BrandLine}" BorderThickness="0,0,1,1" /><Border BorderBrush="{StaticResource BrandLine}" BorderThickness="0,0,0,1" />
+                <Border BorderBrush="{StaticResource BrandLine}" BorderThickness="0,0,1,1" /><Border BorderBrush="{StaticResource BrandLine}" BorderThickness="0,0,1,1" /><Border BorderBrush="{StaticResource BrandLine}" BorderThickness="0,0,1,1" /><Border BorderBrush="{StaticResource BrandLine}" BorderThickness="0,0,1,1" /><Border BorderBrush="{StaticResource BrandLine}" BorderThickness="0,0,1,1" /><Border BorderBrush="{StaticResource BrandLine}" BorderThickness="0,0,1,1" /><Border BorderBrush="{StaticResource BrandLine}" BorderThickness="0,0,1,1" /><Border BorderBrush="{StaticResource BrandLine}" BorderThickness="0,0,0,1" />
+                <Border BorderBrush="{StaticResource BrandLine}" BorderThickness="0,0,1,0" /><Border BorderBrush="{StaticResource BrandLine}" BorderThickness="0,0,1,0" /><Border BorderBrush="{StaticResource BrandLine}" BorderThickness="0,0,1,0" /><Border BorderBrush="{StaticResource BrandLine}" BorderThickness="0,0,1,0" /><Border BorderBrush="{StaticResource BrandLine}" BorderThickness="0,0,1,0" /><Border BorderBrush="{StaticResource BrandLine}" BorderThickness="0,0,1,0" /><Border BorderBrush="{StaticResource BrandLine}" BorderThickness="0,0,1,0" /><Border BorderBrush="{StaticResource BrandLine}" BorderThickness="0" />
+              </primitives:UniformGrid>
+              <Rectangle Margin="10" RadiusX="8" RadiusY="8" Stroke="{StaticResource BrandGold}" StrokeThickness="1.5" StrokeDashArray="6,4" />
+              <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" IsHitTestVisible="False">
+                <TextBlock Text="♫" FontSize="34" Foreground="{StaticResource BrandGold}" HorizontalAlignment="Center" />
+                <TextBlock x:Name="PreparationEmptyTitle" Text="Keine ungeprüften Titel" FontSize="18" FontWeight="SemiBold" Foreground="{StaticResource BrandCream}" HorizontalAlignment="Center" />
+                <TextBlock x:Name="PreparationEmptyHint" Text="MP3 hier ablegen, um sie gezielt erneut hinzuzufügen" Margin="0,5,0,0" Foreground="{StaticResource BrandMuted}" HorizontalAlignment="Center" />
+              </StackPanel>
+            </Grid>
+          </Border>
+        </Grid>
+
+        <Grid Grid.Row="2" Margin="0,12,0,0">
+          <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="*" />
+          </Grid.ColumnDefinitions>
+          <StackPanel Orientation="Horizontal">
+            <Button x:Name="ConfirmMetadataButton" Content="Angaben bestätigen" Style="{StaticResource PrimaryButton}" MinHeight="40" IsEnabled="False" Click="ConfirmMetadata_Click" ToolTip="Die markierten Titel dieser Gruppe gemeinsam bestätigen. Ohne Häkchen wird der gerade ausgewählte Titel bestätigt. Keine neue Recherche und kein Gain." />
+            <Button x:Name="RetryPreparationButton" Content="Erneut versuchen" Style="{StaticResource PrimaryButton}" Margin="8,0,0,0" MinHeight="40" IsEnabled="{Binding CanRetry}" Click="RetryFailed_Click" />
+          </StackPanel>
+          <TextBlock x:Name="PreparationStatusText" Grid.Column="1" Margin="16,0,0,0" VerticalAlignment="Center" Text="{Binding Status}" Foreground="{StaticResource BrandMuted}" TextTrimming="CharacterEllipsis" />
+          <TextBlock x:Name="SelectedTrackDetails" Grid.Row="1" Grid.ColumnSpan="2" TextTrimming="CharacterEllipsis" Foreground="{StaticResource BrandMuted}" Margin="0,6,0,0">
+            <TextBlock.Style><Style TargetType="TextBlock"><Style.Triggers><Trigger Property="Text" Value=""><Setter Property="Visibility" Value="Collapsed" /></Trigger></Style.Triggers></Style></TextBlock.Style>
+          </TextBlock>
+          <TextBlock x:Name="SelectedResearchDetails" Grid.Row="2" Grid.ColumnSpan="2" Text="{Binding SelectedItem.MetadataLookupStatus, ElementName=TracksGrid}" TextWrapping="Wrap" Foreground="{StaticResource BrandMuted}" Margin="0,4,0,0">
+            <TextBlock.Style><Style TargetType="TextBlock"><Style.Triggers><Trigger Property="Text" Value=""><Setter Property="Visibility" Value="Collapsed" /></Trigger><Trigger Property="Text" Value="{x:Null}"><Setter Property="Visibility" Value="Collapsed" /></Trigger></Style.Triggers></Style></TextBlock.Style>
+          </TextBlock>
+        </Grid>
+      </Grid>
+    </Border>
+
+    <TextBlock Grid.Row="2" Text="Bereinigen speichert Änderungen direkt in den Musikdateien." Foreground="{StaticResource BrandMuted}" FontSize="11" TextWrapping="Wrap" Margin="2,12,2,0" />
+  </Grid>
+</UserControl>

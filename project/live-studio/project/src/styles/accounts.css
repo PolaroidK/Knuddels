@@ -1,0 +1,299 @@
+.auth-gate {
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+  padding: 28px;
+  background: radial-gradient(
+    ellipse at 50% 0%,
+    var(--ambient) 0%,
+    var(--canvas) 58%
+  );
+}
+
+.auth-gate[hidden] {
+  display: none;
+}
+
+.auth-gate-card {
+  display: grid;
+  width: min(100%, 390px);
+  gap: 14px;
+  padding: 32px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--panel);
+  box-shadow: 0 24px 80px #0008;
+}
+
+.auth-gate-mark {
+  width: 58px;
+  height: 58px;
+  object-fit: contain;
+}
+
+.auth-gate-card h1 {
+  margin: 0;
+  color: var(--text);
+  font: 700 27px var(--display);
+}
+
+.auth-gate-card > p {
+  min-height: 20px;
+  margin: 0;
+  color: var(--soft);
+  line-height: 1.5;
+}
+
+.auth-gate-card > p[data-error="true"] {
+  color: #ffaaa0;
+}
+
+.auth-gate-form {
+  display: grid;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.auth-gate-form[hidden] {
+  display: none;
+}
+
+.auth-gate-form .primary-button {
+  min-height: 40px;
+}
+
+.auth-gate-form .text-button {
+  justify-self: start;
+}
+
+.cloud-account {
+  margin-bottom: 12px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--panel) 84%, transparent);
+}
+
+.cloud-account-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.cloud-account-heading h3 {
+  margin: 0;
+  color: var(--soft);
+  font: 600 15px var(--display);
+}
+
+.cloud-provider {
+  color: var(--accent-soft);
+  font: 9px var(--mono);
+  letter-spacing: 0.12em;
+}
+
+.cloud-account-status {
+  min-height: 18px;
+  margin: 6px 0 8px;
+  color: var(--soft);
+  font-size: 12px;
+}
+
+.cloud-auth-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: end;
+  gap: 8px 10px;
+}
+
+.cloud-name-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 8px 10px;
+  margin-bottom: 10px;
+}
+
+.cloud-name-form[hidden] {
+  display: none;
+}
+
+.cloud-name-form .settings-field > span,
+.cloud-auth-form .settings-field > span {
+  font-size: 11px;
+}
+
+.cloud-name-form .settings-field input,
+.cloud-auth-form .settings-field > span {
+  font-size: 11px;
+}
+
+.cloud-name-form .settings-field input {
+  height: 36px;
+  font-size: 13px;
+}
+
+.cloud-auth-form .settings-field input {
+  height: 36px;
+  font-size: 13px;
+}
+
+.cloud-auth-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cloud-auth-actions button {
+  min-height: 34px;
+}
+
+.cloud-profile-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.cloud-profile-actions[hidden],
+.cloud-auth-form[hidden] {
+  display: none;
+}
+
+.cloud-profile-actions .primary-button,
+.cloud-profile-actions .secondary-button {
+  min-height: 34px;
+}
+
+:root[data-mode="light"]
+  :is(.crossfade-time span, .server-profile-badge, .cloud-provider) {
+  font-size: 11px;
+  font-weight: 700;
+}
+
+:root[data-mode="light"]
+  :is(
+    .collection-tab,
+    .table-sort,
+    .autodj-status,
+    .track-row button,
+    .queue-row > span,
+    .cloud-provider,
+    .server-profile-badge,
+    .hotkey-control output,
+    .mic-range-field output
+  ) {
+  color: #000000;
+}
+
+:root[data-mode="light"] .cloud-account {
+  background: var(--panel);
+}
+
+:root[data-mode="light"] .cloud-account-heading h3 {
+  color: #000000;
+}
+
+:root[data-mode="light"] .cloud-account-status {
+  color: #000000;
+}
+
+.account-chip {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-self: center;
+  gap: 9px;
+  color: var(--text);
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}
+
+.account-chip.is-hidden {
+  visibility: hidden;
+}
+.account-chip[aria-expanded="true"] .account-initials  {
+  border-color: var(--accent-bright);
+  background: var(--surface-hover);
+}
+
+.account-menu {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  padding: 8px;
+  max-height: calc(100vh - 32px);
+  overflow: auto;
+  border: 1px solid var(--accent-border);
+  border-radius: 12px;
+  background: var(--panel-raised);
+  color: var(--text);
+  box-shadow: 0 12px 36px #0007;
+}
+
+.account-menu-identity {
+  display: grid;
+  gap: 5px;
+  padding: 8px 10px 13px;
+  margin-bottom: 5px;
+  border-bottom: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+
+.account-menu-identity span {
+  color: var(--soft);
+  font-size: 12px;
+}
+
+.account-menu [role="menuitem"] {
+  display: block;
+  width: 100%;
+  min-height: 42px;
+  padding: 10px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--text);
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+}
+
+.account-dialog {
+  width: min(620px, calc(100vw - 32px));
+}
+
+.account-initials {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  flex: none;
+  border: 1px solid var(--accent-border);
+  border-radius: 50%;
+  background: var(--accent-surface);
+  color: var(--accent-bright);
+  font: 700 18px var(--mono);
+}
+
+@media (max-width: 1654px) {
+  .account-chip {
+    gap: 6px;
+  }
+}
+
+@media (max-width: 1384px) {
+  .account-chip {
+    display: none;
+  }
+}
+
+@media (max-width: 1384px) {
+  .account-chip {
+    display: flex;
+  }
+}

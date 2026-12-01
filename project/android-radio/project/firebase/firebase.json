@@ -1,0 +1,90 @@
+{
+  "functions": [
+    {
+      "source": "functions",
+      "codebase": "default",
+      "ignore": [
+        "node_modules",
+        "test",
+        ".git",
+        "firebase-debug.log",
+        "firebase-debug.*.log"
+      ]
+    },
+    {
+      "source": "functions-read",
+      "codebase": "station-read",
+      "ignore": ["node_modules", "test", ".git", "firebase-debug.log", "firebase-debug.*.log"]
+    },
+    {
+      "source": "functions-publish",
+      "codebase": "knuddels-relay",
+      "ignore": [
+        "node_modules",
+        "test",
+        ".git",
+        "firebase-debug.log",
+        "firebase-debug.*.log"
+      ]
+    },
+    {
+      "source": "functions-desktop",
+      "codebase": "desktop-admin",
+      "ignore": ["node_modules", "test", ".git", "firebase-debug.log", "firebase-debug.*.log", ".secret.local", ".env", ".env.*"]
+    }
+  ],
+  "firestore": {
+    "rules": "firestore.rules",
+    "indexes": "firestore.indexes.json"
+  },
+  "storage": { "rules": "storage.rules" },
+  "hosting": {
+    "public": "hosting/public",
+    "headers": [
+      {
+        "source": "/",
+        "headers": [{ "key": "Cache-Control", "value": "no-cache" }]
+      },
+      {
+        "source": "**/*.@(html|js|mjs|css)",
+        "headers": [{ "key": "Cache-Control", "value": "no-cache" }]
+      }
+    ],
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**"
+    ],
+    "rewrites": [
+      {
+        "source": "/api/station-state",
+        "function": {
+          "functionId": "getPublicStationState",
+          "region": "europe-west3"
+        }
+      },
+      {
+        "source": "/api/public-schedule",
+        "function": {
+          "functionId": "getPublicScheduleHttp",
+          "region": "europe-west3"
+        }
+      },
+      {
+        "source": "/api/publishKnuddelsState",
+        "function": {
+          "functionId": "publishKnuddelsState",
+          "region": "europe-west3"
+        }
+      }
+    ]
+  },
+  "emulators": {
+    "auth": { "port": 9099 },
+    "functions": { "port": 5001 },
+    "firestore": { "port": 8080 },
+    "storage": { "port": 9199 },
+    "hosting": { "port": 5000 },
+    "ui": { "enabled": true, "port": 4000 }
+  }
+}

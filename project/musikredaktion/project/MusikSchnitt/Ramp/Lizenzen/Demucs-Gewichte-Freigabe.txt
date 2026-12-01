@@ -1,0 +1,21 @@
+Demucs: Quellcode und Modellgewichte
+
+Der Demucs-Quellcode 4.0.1 besitzt eine MIT-Lizenz. Der vollständige
+Herstellertext liegt daneben als Demucs-MIT.txt.
+
+Diese Quellcodelizenz wird nicht pauschal auf Modellgewichte übertragen.
+Das konkrete HTDemucs-Artefakt ist 955717e8-8726e21a.th, SHA-256:
+8726e21a993978c7ba086d3872e7608d7d5bfca646ca4aca459ffda844faa8b4
+Bezugsquelle:
+https://dl.fbaipublicfiles.com/demucs/hybrid_transformer/955717e8-8726e21a.th
+
+Der Betreiber hat nach eigener Recherche am 16. November 2026 die erlaubte
+Mitlieferung bestätigt. Auf die ausdrückliche Frage, ob seine Bestätigung
+auch für das bisherige Demucs-Modell oder nur für Spleeter gilt, antwortete
+er: „Auch für Demucs“.
+
+Diese konkrete Betreiberbestätigung ist die Grundlage der Auslieferungs-
+freigabe für MischWerk. Dieser Hinweis erteilt keine neue Modelllizenz und
+behauptet keine unabhängig nachgewiesene pauschale MIT-Lizenz der Gewichte.
+Der historische öffentliche Hinweis des Herstellers bleibt nachvollziehbar:
+https://github.com/facebookresearch/demucs/issues/327#issuecomment-1134828611

@@ -1,0 +1,23 @@
+<Window x:Class="MischWerk.Verwaltung.Views.LoginWindow"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ xmlns:shell="clr-namespace:System.Windows.Shell;assembly=PresentationFramework" xmlns:views="clr-namespace:MischWerk.Verwaltung.Views"
+ Title="Anmeldung – MischWerk Verwaltung" Width="460" SizeToContent="Height" WindowStyle="None" ResizeMode="NoResize"
+ FontFamily="Bahnschrift" FontSize="14" UseLayoutRounding="True" TextOptions.TextFormattingMode="Display" WindowStartupLocation="CenterScreen"
+ Background="{StaticResource BrandCharcoal}" Foreground="{StaticResource BrandCream}" Icon="/MischWerk.Verwaltung;component/Assets/verwaltung.ico">
+ <shell:WindowChrome.WindowChrome><shell:WindowChrome CaptionHeight="42" ResizeBorderThickness="0" CornerRadius="0" GlassFrameThickness="0" /></shell:WindowChrome.WindowChrome>
+ <Grid Background="{StaticResource BrandCharcoal}"><Grid.RowDefinitions><RowDefinition Height="42" /><RowDefinition Height="*" /></Grid.RowDefinitions>
+  <views:WindowTitleBar Caption="MischWerk Verwaltung" ShowMinimize="False" ShowMaximize="False" />
+  <StackPanel Grid.Row="1" Margin="28,26,28,28">
+   <Grid Margin="0,0,0,24"><Grid.ColumnDefinitions><ColumnDefinition Width="76" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+    <Image Source="/MischWerk.Verwaltung;component/Assets/verwaltung.png" Width="62" Height="62" HorizontalAlignment="Left" />
+    <StackPanel Grid.Column="1" VerticalAlignment="Center"><TextBlock Text="Anmeldung" FontSize="26" FontWeight="SemiBold" /><TextBlock Text="MischWerk Verwaltung" Foreground="{StaticResource BrandGold}" FontSize="12" Margin="0,5,0,0" /></StackPanel>
+   </Grid>
+   <Label Content="E-MAIL-ADRESSE" Style="{StaticResource FieldLabel}" Target="{Binding ElementName=EmailInput}" />
+   <TextBox x:Name="EmailInput" Style="{StaticResource BrandTextBox}" MaxLength="254" AutomationProperties.Name="E-Mail-Adresse" />
+   <Label Content="PASSWORT" Style="{StaticResource FieldLabel}" Target="{Binding ElementName=PasswordInput}" Margin="0,18,0,0" />
+   <PasswordBox x:Name="PasswordInput" Style="{StaticResource BrandPasswordBox}" MaxLength="4096" AutomationProperties.Name="Passwort" />
+   <TextBlock x:Name="StatusText" Text="" Style="{StaticResource TransientStatus}" Foreground="{StaticResource BrandMuted}" FontSize="12" TextWrapping="Wrap" Margin="0,16,0,0" AutomationProperties.LiveSetting="Polite" />
+   <Button x:Name="SignInButton" Content="Anmelden" Style="{StaticResource PrimaryButton}" HorizontalAlignment="Right" MinWidth="132" IsDefault="True" Margin="0,24,0,0" Click="SignIn_Click" />
+  </StackPanel>
+ </Grid>
+</Window>

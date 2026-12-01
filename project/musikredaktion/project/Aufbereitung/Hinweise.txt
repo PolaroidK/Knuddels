@@ -1,0 +1,24 @@
+Aufbereitung
+
+MP3-Dateien oder Ordner in den Bereich ziehen und „Bereinigen“ wählen.
+Die Recherche korrigiert eindeutig belegte Schreibweisen und vertauschte
+Titel-/Künstlerfelder. Lokaler Chromaprint-Fingerabdruck, der zentrale
+AcoustID-Zugang und MusicBrainz liefern passende Angaben; ohne sicheren
+Treffer bleiben offene Felder offen. Audiodateien werden nicht übertragen.
+Vorhandene gültige Genres und manuell bestätigte Jahre bleiben erhalten.
+Ein belegtes Erstveröffentlichungsjahr aus MusicBrainz kann ein anderes Tagjahr
+korrigieren. Unterschiedliche mögliche Veröffentlichungsjahre bleiben offen.
+
+Gain mit Zielpegel 89,0 dB gehört fest zur Bereinigung. Titel, Interpret,
+freie Genrewerte und Jahr werden ohne Neukodierung in die MP3 geschrieben.
+Vorhandene Mehrfachgenres, Cover, Album und weitere Tags bleiben erhalten.
+Die Quelldatei wird am selben Ort überschrieben; sichere Dateinamen folgen dem
+Muster Titel - Interpret.mp3. Es werden keine Originalsicherungen angelegt.
+Die gemeinsame Verteilung folgt den zentralen Musikfreigaben automatisch.
+
+„Bibliothek neu prüfen“ untersucht auch frühere Bestätigungen erneut,
+mit Fortschritt, Pause und Wiederaufnahme. Dieser Lauf verändert keinen
+Gain und erhält die Audiospur. Unsichere und manuelle Werte bleiben erhalten.
+
+Verarbeitungsstand und Diagnosen liegen unter
+%LOCALAPPDATA%\MischWerk\Musikredaktion\Aufbereitung.

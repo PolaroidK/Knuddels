@@ -1,0 +1,64 @@
+Aufbereitung verwendet:
+
+AcoustID.NET 1.3.3
+Copyright © Christian Woltering 2016–2019. C#-Übertragung von Chromaprint, ursprünglich von Lukáš Lalinský; Resampler aus FFmpeg unter LGPL 2.1.
+Die separat austauschbare Bibliothek berechnet Klangfingerabdrücke innerhalb von Aufbereitung. Kein externes Programm und kein Mikrofon nötig.
+Vollständiger Quellcode der veröffentlichten Version: Lizenzen\Quellen\AcoustID-Quellcode.zip, Stand 3ef2e55 vom 17.11.2019.
+Lizenztext: COPYING.AcoustID.txt; Urheberhinweise und ursprüngliche Lizenzverweise bleiben im Quellarchiv erhalten.
+Projekt: https://github.com/wo80/AcoustID.NET
+AcoustID-Dienst: https://acoustid.org/webservice – kostenlos für nicht kommerzielle Nutzung, eigener Anwendungsschlüssel erforderlich.
+Reverse Engineering zur Fehlersuche an eigenen Änderungen der LGPL-Bibliothek ist gestattet.
+
+Unicode Emoji Data 17.0
+Copyright © 1991–2025 Unicode, Inc. Unicode License V3.
+Die eingebetteten Emoji-Daten dienen ausschließlich der lokalen Zeichenbereinigung.
+Daten: https://www.unicode.org/Public/17.0.0/ucd/emoji/emoji-data.txt
+Vollständiger Lizenztext: Unicode\LICENSE.txt. Urheberhinweise sind zusätzlich in den eingebetteten Daten enthalten.
+
+Aufbereitung.Audio.dll
+Interne Audio-Bibliothek mit einer C#-Übertragung des klassischen ReplayGain-Verfahrens und verlustfreier Anpassung der MPEG-Layer-III-Pegelfelder.
+Filterwerte und Referenzverfahren: David Robinson und Glen Sawyer, Copyright 2001–2009; Optimierungen von Frank Klemm und Marcel Müller.
+Lizenz der abgeleiteten Audio-Bibliothek: LGPL 2.1 oder neuer.
+Lizenztext: COPYING.Audio.txt. Vollständiger Quellcode der Bibliothek: Lizenzen\Quellen\Audio-Quellcode.zip.
+Referenzquellen: https://sources.debian.org/src/mp3gain/1.6.2-3/
+Projekt und Algorithmus: https://mp3gain.sourceforge.net/faq.php
+Aufbereitung.Audio.dll ist separat austauschbar. Reverse Engineering zur Fehlersuche an eigenen Änderungen dieser Bibliothek ist gestattet.
+Es wird kein externes MP3Gain- oder FFmpeg-Programm gestartet oder benötigt.
+
+NLayer 3.0.0
+MP3-Decodierung für die Analyse direkt im Prozess der Anwendung. MIT-Lizenz.
+Lizenztext: LICENSE.NLayer.txt.
+Projekt und Quellcode: https://github.com/naudio/NLayer
+Paket: https://www.nuget.org/packages/NLayer/3.0.0
+
+TagLibSharp 2.3.0
+Copyright der jeweiligen Autoren des TagLibSharp-Projekts.
+Lizenz: GNU Lesser General Public License, Version 2.1.
+Lizenztext: COPYING.TagLibSharp.txt.
+Quellcode: Lizenzen\Quellen\TagLibSharp-2.3.0.0-Source.zip und https://github.com/mono/taglib-sharp
+Paket: https://www.nuget.org/packages/TagLibSharp/2.3.0
+TagLibSharp.dll wird dynamisch geladen und darf durch eine kompatible eigene Version ersetzt werden. Reverse Engineering zur Fehlersuche an eigenen Änderungen dieser Bibliothek ist gestattet.
+
+Microsoft .NET 10 und Windows Forms
+Copyright Microsoft und .NET-Mitwirkende.
+Lizenzhinweise: LICENSE.txt und ThirdPartyNotices.txt.
+Quellcode: https://github.com/dotnet/runtime und https://github.com/dotnet/winforms
+
+Beim Bereinigen werden MusicBrainz, bei offenen Angaben Apple Music/iTunes und
+Deezer sowie mit vorhandenem Zugang AcoustID kontaktiert. Die Katalogabfragen
+übermitteln Titel und Künstler; Musikdateien und Kontozugänge werden dabei nicht
+übertragen. Vorhandene gültige Genres und manuell bestätigte Jahre bleiben erhalten.
+Öffentliche Katalogschnittstellen:
+https://performance-partners.apple.com/search-api
+https://developers.deezer.com/api
+Optionaler Google-Ausweichweg über einen eigenen Gemini-API-Suchzugang:
+https://ai.google.dev/gemini-api/docs/google-search
+Titel, Künstler und Laufzeit werden nur bei offener Datenbankrecherche und
+aktiviertem eigenen Zugang übertragen; keine Musikdateien oder Dateipfade.
+Der Schlüssel bleibt lokal verschlüsselt. Die Suche kann je nach Google-Tarif
+kostenpflichtig sein; die App aktiviert keine Abrechnung.
+Projekt und API: https://musicbrainz.org/doc/MusicBrainz_API
+
+Discogs-Auszug
+Genre- und Stilangaben aus den Monatsdaten „Masters“ vom 01.11.2026, CC0 1.0: https://data.discogs.com/
+MischWerk ist nicht mit Discogs verbunden. Wikidata-Angaben (CC0 1.0) werden bei der Suche online gelesen.

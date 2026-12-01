@@ -1,0 +1,32 @@
+<resources>
+    <string name="wear_play">Radio abspielen</string>
+    <string name="wear_stop">Radio stoppen</string>
+    <string name="wear_status_live">LIVE</string>
+    <string name="wear_status_paused">Sendepause</string>
+    <string name="wear_status_connecting">Verbinden …</string>
+    <string name="wear_status_checking">Prüfe …</string>
+    <string name="wear_status_error">Streamfehler</string>
+    <string name="wear_status_stopped">Gestoppt</string>
+    <string name="wear_status_unknown">Status unbekannt</string>
+    <string name="wear_status_ready">Bereit</string>
+    <string name="wear_heading_autodj">MischWerk am Pult</string>
+    <string name="wear_heading_live">MischWerk spielt live</string>
+    <string name="wear_heading_moderator">Es moderiert %1$s</string>
+    <string name="wear_heading_default">MischWerk Radio Show</string>
+    <string name="wear_wish_position">Platz %1$d</string>
+    <string name="wear_wish_pending">Wird übermittelt …</string>
+    <string name="wear_wish_received">Eingegangen</string>
+    <string name="wear_wish_queued">In der Warteschlange</string>
+    <string name="wear_wish_preparing">Wird vorbereitet</string>
+    <string name="wear_wish_playing">Wird vorbereitet</string>
+    <string name="wear_wish_done">Abgespielt</string>
+    <string name="wear_wish_unavailable">Fehlgeschlagen oder verworfen</string>
+    <string name="wear_phone_disconnected">Handy nicht verbunden</string>
+    <string name="wear_brand_name">MischWerk</string>
+    <string name="wear_phone_disconnected_short">Getrennt</string>
+    <string name="wear_status_unknown_short">Unbekannt</string>
+    <string name="wear_status_label">STATUS</string>
+    <string name="wear_program_label">PROGRAMM</string>
+    <string name="wear_wish_label">DEIN WUNSCH</string>
+    <string name="wear_page_position">Seite %1$d von %2$d</string>
+</resources>

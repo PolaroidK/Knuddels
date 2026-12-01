@@ -1,0 +1,20 @@
+.library-panel :is(.table-head, .track-row, .track-row.is-jingle) {
+  grid-template-columns: var(--library-columns, minmax(0, 1.2fr) minmax(0, 1.1fr) 46px minmax(0, .75fr) 58px 38px);
+}
+.library-panel .table-head { padding-right: calc(5px + var(--table-scrollbar-width, 0px)); }
+.library-panel .table-head > span { text-align: left; justify-self: stretch; }
+.library-panel .table-head .table-sort { display: block; text-align: left; }
+.library-panel .track-row > :is(.track-title-cell, .track-artist-cell, .track-year-cell, .track-genre-cell, .track-duration) { text-align: left; justify-self: stretch; }
+.table-head .table-sort { width: auto; max-width: 100%; padding: 0 2px 0 0; border: 0; background: transparent; box-shadow: none; border-radius: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.table-head .table-sort:enabled:is(:hover, :focus-visible) { background: transparent; box-shadow: none; border: 0; color: var(--accent-bright); outline: none; text-decoration: underline; text-underline-offset: 4px; }
+.resizable-column, .queue-table-head > .resizable-column { position: relative; min-width: 0; overflow: visible; }
+.column-resize-handle { position: absolute; z-index: 1; right: -5px; top: -3px; bottom: -3px; width: 10px; cursor: col-resize; touch-action: none; }
+.column-resize-handle::after { content: ""; position: absolute; left: 4px; top: 3px; bottom: 3px; width: 1px; background: var(--line-strong); opacity: .45; }
+.column-resize-handle:is(:hover, :focus-visible)::after { width: 2px; opacity: 1; background: var(--accent-bright); }
+.column-resize-handle:focus-visible { outline: 1px solid var(--accent-bright); outline-offset: 1px; border-radius: 3px; }
+.is-resizing-columns, .is-resizing-columns * { cursor: col-resize !important; user-select: none !important; }
+.queue-table-head { padding-right: calc(6px + var(--table-scrollbar-width, 0px)); }
+@container (min-width: 361px) {
+  .queue-table-head, .queue-row { grid-template-columns: var(--queue-columns, 24px minmax(0, 1.4fr) minmax(0, 1.1fr) minmax(0, .8fr) 44px 30px); }
+}
+@container (max-width: 360px) { .queue-panel .column-resize-handle { display: none; } }

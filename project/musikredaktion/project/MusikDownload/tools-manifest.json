@@ -1,0 +1,41 @@
+{
+  "tools": [
+    {
+      "name": "yt-dlp",
+      "repository": "yt-dlp/yt-dlp-nightly-builds",
+      "release": "2026.11.04.232659",
+      "release_url": "https://github.com/yt-dlp/yt-dlp-nightly-builds/releases/tag/2026.11.04.232659",
+      "download_url": "https://github.com/yt-dlp/yt-dlp-nightly-builds/releases/download/2026.11.04.232659/yt-dlp.exe",
+      "archive_sha256": "85c8d440422108bee7ecd11e584d56cc04fb3bd1a0b3200bdc8a66d5c5a985fc"
+    },
+    {
+      "name": "ffmpeg",
+      "repository": "yt-dlp/FFmpeg-Builds",
+      "release": "autobuild-2026-10-31-18-18",
+      "release_url": "https://github.com/yt-dlp/FFmpeg-Builds/releases/tag/autobuild-2026-10-31-18-18",
+      "download_url": "https://github.com/yt-dlp/FFmpeg-Builds/releases/download/autobuild-2026-10-31-18-18/ffmpeg-N-128251-g6d1bfd7609-win64-gpl-shared.zip",
+      "archive_sha256": "de0839788c3f9a649dfb49f6f800a58532c5055ad9af7a75c0aa02043b880591"
+    },
+    {
+      "name": "deno",
+      "repository": "denoland/deno",
+      "release": "v2.9.8",
+      "release_url": "https://github.com/denoland/deno/releases/tag/v2.9.8",
+      "download_url": "https://github.com/denoland/deno/releases/download/v2.9.8/deno-x86_64-pc-windows-msvc.zip",
+      "archive_sha256": "cba84b26e0df5ae7f74fc66b86a95b866872a86292ebd84fa1e959927edd93bf"
+    }
+  ],
+  "files": {
+    "avcodec-63.dll": "06b8d309bbbc2a9f4b6dfca93907f672150094db045c5a7f2731d58dd37c2ca1",
+    "avdevice-63.dll": "c4769b0951419c141034602b79c9f6957c00b2a0b54a49344cc9066e28dbe448",
+    "avfilter-12.dll": "364d4411ab74dd3100f53d7138b80f57e6528813bea0231ec4d907714ac96cd6",
+    "avformat-63.dll": "489a7f62570fb943f97f4da32d4d8b98c2bd2fdc7f4bf9e0332b76b8a72bc1e4",
+    "avutil-61.dll": "46ed1a2f9d94b5844ca34d216ed451e88f1490b331ad6324caa41120b826bf2f",
+    "deno.exe": "924397800533d3eb0ed0c889b20ad70e18b970d93acd8135bc043f425e528266",
+    "ffmpeg.exe": "63f5f680377a5dff76624993bb05471dc7bfe1da42732a3a9e66fcd41465cadc",
+    "ffprobe.exe": "c78236aaba33cb70d23ff3b81565b75a4fd597273b2ca4dd71f16eb8ef0b03e2",
+    "swresample-7.dll": "8329388c4bb6726f44244566903abe30e0ddd2781ccb4ae7389e9f8071c7dd92",
+    "swscale-10.dll": "ba4847a59b79edf2cf987600ade4d82442b64eecb077c3a9500101a7ebab045e",
+    "yt-dlp.exe": "85c8d440422108bee7ecd11e584d56cc04fb3bd1a0b3200bdc8a66d5c5a985fc"
+  }
+}

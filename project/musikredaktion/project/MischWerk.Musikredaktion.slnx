@@ -1,0 +1,9 @@
+<Solution>
+  <Project Path="MusikDownload/MusikDownload.csproj" />
+  <Project Path="MusikSchnitt/MusikSchnitt.csproj" />
+  <Project Path="Aufbereitung.Audio/Aufbereitung.Audio.csproj" />
+  <Project Path="Aufbereitung.Core/Aufbereitung.Core.csproj" />
+  <Project Path="MischWerk.Musikredaktion/MischWerk.Musikredaktion.csproj" />
+  <Project Path="MischWerk.Musikredaktion.Tests/MischWerk.Musikredaktion.Tests.csproj" />
+  <Project Path="MischWerk.Musikredaktion.Betrieb/MischWerk.Musikredaktion.Betrieb.csproj" />
+</Solution>

@@ -1,0 +1,6 @@
+{
+  "apiKey": "WEB_API_KEY_AUS_DEN_FIREBASE_PROJEKTEINSTELLUNGEN",
+  "projectId": "FIREBASE_PROJECT_ID_VOM_BETREIBER",
+  "databaseId": "(default)",
+  "storageBucket": "FIREBASE_STORAGE_BUCKET_VOM_BETREIBER"
+}

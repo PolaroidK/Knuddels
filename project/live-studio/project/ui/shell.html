@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0b0f12" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'"
+    />
+    <title>MischWerk Live Studio – Radio DJ</title>
+    <link rel="icon" href="./assets/mischwerk-mark.png" type="image/png" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    {{view:account/sign-in}}
+    <div class="app-shell" id="app-shell" hidden inert>
+      {{view:dialogs/wish-plan-dialog}}
+      {{view:dialogs/confirmation-dialog}}
+      {{view:dialogs/account-dialog}}
+      {{view:dialogs/settings-dialog}}
+
+      {{view:dialogs/help-dialog}}
+
+      {{view:dialogs/guided-tour-dialog}}
+
+
+      {{view:dialogs/library-issues-dialog}}
+      {{view:dialogs/broadcast-start-dialog}}
+      {{view:dialogs/dj-handover-dialog}}
+      {{view:dialogs/playlist-dialog}}
+
+      {{view:dialogs/playlist-track-dialog}}
+
+      <main class="main-area">
+        {{view:studio/header}}
+
+        <section class="bottom-strip" aria-label="Studiosteuerung">
+          <div class="studio-secondary-actions">
+            <div class="broadcast-actions">
+              <button class="subtle-button" id="dj-handover-button" type="button" hidden>DJ übergeben</button>
+              <button class="subtle-button" id="show-edit" type="button" hidden>Vorbereitung ändern</button>
+            </div>
+
+          </div>
+          <div class="broadcast-start-notice" id="broadcast-start-notice" hidden>
+            <span id="broadcast-start-track" role="status" aria-live="polite"></span>
+            <strong id="broadcast-start-countdown" role="timer" aria-live="off"></strong>
+          </div>
+          <div class="broadcast-metadata-notice" id="broadcast-metadata-notice" role="status" aria-live="polite" hidden></div>
+          <div class="dj-handover-notice" id="dj-handover-notice" role="status" aria-live="polite" hidden>
+            <span id="dj-handover-notice-text"></span>
+            <div class="dj-handover-notice-actions">
+              <button class="subtle-button" id="dj-handover-decline" type="button" hidden>Ablehnen</button>
+              <button class="primary-button" id="dj-handover-accept" type="button" hidden>Übernahme annehmen</button>
+              <button class="subtle-button" id="dj-handover-cancel-active" type="button" hidden>Abbrechen</button>
+            </div>
+          </div>
+        </section>
+
+        {{view:studio/decks}}
+
+        {{view:studio/topic}}
+
+        <section class="work-area">
+          {{view:library/catalog}}
+
+          {{view:queue/playlist}}
+          {{view:wishes/list}}
+        </section>
+      </main>
+    </div>
+    <script src="./virtual-list.js"></script>
+    <script src="./library-search.js"></script>
+    <script src="./playlist-rules.js"></script>
+    <script src="./auto-dj-scheduler.js"></script>
+    <script src="./auto-dj-state.js"></script>
+    <script src="./auto-dj-controller.js"></script>
+    <script src="./smart-crossfade.js"></script>
+    <script src="./microphone-settings.js"></script>
+    <script src="./microphone-hotkey.js"></script>
+    <script src="./cloud-queue-resolution.js"></script>
+    <script src="./broadcast-metadata.js"></script>
+    <script src="./spcast-access.js"></script>
+    <script src="./topic-editor.js"></script>
+    <script src="./broadcast-flow-controller.js"></script>
+    <script src="./broadcast-ui.js"></script>
+    <script src="./broadcast-public-ui.js"></script>
+    <script src="./dj-handover-controller.js"></script>
+    <script src="./show-audio.js"></script>
+    <script src="./microphone-ui.js"></script>
+    <script src="./color-themes.js"></script>
+    <script src="./table-columns.js"></script>
+    <script src="./wish-recording-match.js"></script>
+    <script src="./live-studio-wishes.js"></script>
+    <script src="./wish-schedule.js"></script>
+    <script src="./wish-automation.js"></script>
+    <script src="./wish-queue.js"></script>
+    <script src="./studio-wish-actions.js"></script>
+    <script src="./audio-events.js"></script>
+    <script src="./crossfade-settings.js"></script>
+    <script src="./ramp-contract.js"></script>
+    <script src="./ramp-ui.js"></script>
+    <script src="./ui-accounts.js"></script>
+    <script src="./ui-appearance.js"></script>
+    <script src="./ui-crossfade.js"></script>
+    <script src="./help-content.js"></script>
+    <script src="./ui-help.js"></script>
+    <script src="./ui-jingles.js"></script>
+    <script src="./ui-library.js"></script>
+    <script src="./ui-microphone.js"></script>
+    <script src="./ui-playback.js"></script>
+    <script src="./ui-playlists.js"></script>
+    <script src="./ui-preview.js"></script>
+    <script src="./ui-queue.js"></script>
+    <script src="./ui-settings.js"></script>
+    <script src="./ui-show-control.js"></script>
+    <script src="./ui-shell.js"></script>
+    <script src="./ui-wishes.js"></script>
+    <script src="./studio-session.js"></script>
+    <script src="./renderer.js"></script>
+  </body>
+</html>

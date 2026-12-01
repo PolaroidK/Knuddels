@@ -1,0 +1,24 @@
+MischWerk Musikdownload: Herkunft und Lizenzen
+
+Angepasste Anwendungslogik aus Tonspur (C) 2026 Tonspur contributors,
+MIT-Lizenz: LICENSE-Tonspur.txt. Gain-Verarbeitung nicht übernommen.
+
+Die unabhängigen Programme laufen als separate Unterprozesse:
+- yt-dlp 2026.11.04.232659: offizieller Nightly-Build von yt-dlp.
+  https://github.com/yt-dlp/yt-dlp-nightly-builds/releases/tag/2026.11.04.232659
+  Quellen und Hinweise: https://github.com/yt-dlp/yt-dlp
+  Lizenz und gebündelte Komponenten: yt-dlp-LICENSE.txt,
+  yt-dlp-THIRD_PARTY_LICENSES.txt. Die Lizenztexte der gebündelten
+  Komponenten gelten zusätzlich zur Unlicense des yt-dlp-Quellcodes.
+- FFmpeg N-128251-g6d1bfd7609, autobuild-2026-10-31-18-18:
+  https://github.com/yt-dlp/FFmpeg-Builds/releases/tag/autobuild-2026-10-31-18-18
+  Build-Rezepte: https://github.com/yt-dlp/FFmpeg-Builds
+  FFmpeg-Quellrevision: https://github.com/FFmpeg/FFmpeg/tree/6d1bfd7609
+  GPL-3.0; GPL-3.0.txt und ffmpeg-LICENSE.txt.
+- Deno 2.9.8: https://github.com/denoland/deno/releases/tag/v2.9.8
+  Quellen: https://github.com/denoland/deno/tree/v2.9.8
+  MIT-Lizenz und weitere Hinweise: deno-LICENSE.txt.
+
+Das tools-manifest.json unter Download/Werkzeuge enthält feste
+Bezugsadressen, Archivprüfsummen und SHA-256-Werte aller ausgelieferten
+Werkzeuge einschließlich der zu FFmpeg gehörenden DLLs.

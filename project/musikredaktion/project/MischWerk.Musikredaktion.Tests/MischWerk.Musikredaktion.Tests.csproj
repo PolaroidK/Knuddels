@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\MischWerk.Musikredaktion\MischWerk.Musikredaktion.csproj" />
+    <None Update="Fixtures\testton.mp3" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="Fixtures\schnitt-sprache.wav" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="Fixtures\ramp-clock-2000ms.mp3" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,6 @@
+{
+  "ApiKey": "DEIN_FIREBASE_WEB_API_KEY",
+  "ProjectId": "radio-mischwerk",
+  "DatabaseId": "(default)",
+  "StorageBucket": "radio-mischwerk.firebasestorage.app"
+}

@@ -1,0 +1,63 @@
+/* Ein gemeinsames Bediensystem. Komponenten regeln nur Größe und Anordnung. */
+:root {
+  --control-radius: 6px;
+  --active-control-bg: var(--accent-panel);
+  --active-control-foreground: var(--text);
+}
+:root[data-mode="dark"] {
+  --active-control-bg: color-mix(in srgb, var(--theme-color) 48%, #ffffff);
+  --active-control-foreground: #182026;
+}
+button {
+  --button-fill: var(--surface-control);
+  --button-ink: var(--text);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--control-radius);
+  background: var(--button-fill);
+  color: var(--button-ink);
+  box-shadow: none;
+  cursor: pointer;
+  transition: background 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
+}
+.primary-button, .play-button {
+  --button-fill: var(--accent-bright);
+  --button-ink: var(--accent-contrast);
+}
+button:not(.crossfade-toggle):not(.jingle-monitor-button):is([aria-pressed="true"], [aria-selected="true"], .is-active,
+  .is-speaking, .is-muted), .crossfade-toggle.is-on {
+  --button-fill: var(--active-control-bg);
+  --button-ink: var(--active-control-foreground);
+  border-color: var(--active-control-bg);
+  box-shadow: inset 0 0 0 1px var(--active-control-bg);
+}
+/* Schalter und Kontomenü besitzen eigene Formen, dieselbe Rückmeldung. */
+.crossfade-toggle, .toggle { border-radius: 999px; }
+.account-chip {
+  --button-fill: transparent;
+  border: 0;
+  border-radius: 50%;
+}
+.table-sort, [role="menuitem"], .row-action-menu button, .jingle-context-menu button {
+  --button-fill: transparent;
+  border-color: transparent;
+}
+:root[data-mode="dark"] :is(.crossfade-toggle.is-on span, .talk-button.is-speaking span) {
+  background: var(--active-control-foreground);
+  box-shadow: none;
+}
+:root[data-mode="dark"] :is(.theme-option[aria-pressed="true"] .theme-check,
+  .mode-option[aria-pressed="true"] .mode-check) { color: var(--active-control-foreground); }
+button:enabled:is(:hover, :focus-visible) {
+  background: color-mix(in srgb, var(--button-fill) 80%, #ffffff);
+  border-color: var(--line-strong);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--theme-color) 24%, transparent);
+  transform: none;
+}
+button:focus-visible {
+  outline: 2px solid var(--accent-bright);
+  outline-offset: 2px;
+}
+button:disabled { cursor: default; }
+@media (prefers-reduced-motion: reduce) {
+  button { transition: none; }
+}

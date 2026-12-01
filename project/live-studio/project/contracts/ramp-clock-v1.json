@@ -1,0 +1,9 @@
+{
+  "audioSha256": "612e5231e1f4a946bfcd48a715619c5aa94b04f9ea71d7d85a088e3b590fd45e",
+  "studioNativeOnsetMs": 2039.2290249433106,
+  "editorCanonical16kOnsetMs": 2039.3125,
+  "ffmpeg44100OnsetMs": 2000.0226757369614,
+  "decoder": "naudio-3.3.0-file-clock",
+  "canonicalToleranceMs": 1,
+  "fixture": "FFmpeg 9.0.2; 44,1 kHz Stereo; libmp3lame 192 kbit/s; 2 s Stille + 2 s Sinus"
+}

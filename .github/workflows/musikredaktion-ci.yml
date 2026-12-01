@@ -1,0 +1,142 @@
+name: Musikredaktion prüfen und paketieren
+
+on:
+  push:
+    branches: [main]
+    tags: ['musikredaktion/v*']
+    paths:
+      - 'project/musikredaktion/**'
+      - 'project/docs/**'
+      - 'project/contracts/**'
+      - 'project/tools/cleanup-artifacts*.cjs'
+      - 'project/android-radio/project/firebase/firestore.rules'
+      - 'project/android-radio/project/firebase/storage.rules'
+      - 'agent-rules.json'
+      - '.github/workflows/**'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'project/musikredaktion/**'
+      - 'project/docs/**'
+      - 'project/contracts/**'
+      - 'project/tools/cleanup-artifacts*.cjs'
+      - 'project/android-radio/project/firebase/firestore.rules'
+      - 'project/android-radio/project/firebase/storage.rules'
+      - 'agent-rules.json'
+      - '.github/workflows/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  artifact-policy:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: '24'
+      - run: node --test project/tools/cleanup-artifacts.test.cjs
+  build:
+    needs: artifact-policy
+    runs-on: windows-latest
+    timeout-minutes: 35
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - name: Quellcode laden
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: .NET 10 einrichten
+        uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5.4.0
+        with:
+          global-json-file: project/musikredaktion/global.json
+      - name: Bisher veröffentlichten Starter als Update-Referenz sichern
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          New-Item -ItemType Directory -Path build/musikredaktion/installer-reference -Force | Out-Null
+          $releases = gh release list --repo $env:GITHUB_REPOSITORY --limit 100 --json tagName | ConvertFrom-Json
+          if ($LASTEXITCODE -ne 0) { throw 'Die eigenen Releases konnten nicht gelesen werden.' }
+          if (!($releases | Where-Object tagName -CEQ 'musikredaktion/v1.0')) {
+            Write-Output 'Kein bisheriger Starter in diesem Repository; Erstinstallation und wiederholtes Update werden geprüft. Update vom ursprünglichen Starter bleibt separat offen.'
+            return
+          }
+          $release = gh api "repos/$env:GITHUB_REPOSITORY/releases/tags/musikredaktion%2Fv1.0" | ConvertFrom-Json
+          if ($LASTEXITCODE -ne 0) { throw 'Die veröffentlichte Update-Referenz konnte nicht gelesen werden.' }
+          $asset = @($release.assets | Where-Object name -CEQ 'MischWerk-Musikredaktion-Setup-1.0.exe')
+          if ($asset.Count -ne 1 -or $asset[0].digest -notmatch '^sha256:([0-9a-fA-F]{64})$') { throw 'Die Update-Referenz besitzt keinen eindeutigen GitHub-Prüfwert.' }
+          $expected = $Matches[1]
+          gh release download musikredaktion/v1.0 --repo $env:GITHUB_REPOSITORY --pattern MischWerk-Musikredaktion-Setup-1.0.exe --dir build/musikredaktion/installer-reference
+          if ($LASTEXITCODE -ne 0) { throw 'Der Referenz-Installer für die Aktualisierungsprüfung fehlt.' }
+          if ((Get-FileHash build/musikredaktion/installer-reference/MischWerk-Musikredaktion-Setup-1.0.exe).Hash -ne $expected) { throw 'Die heruntergeladene Update-Referenz weicht vom GitHub-Prüfwert ab.' }
+          $expected | Set-Content build/musikredaktion/installer-reference/sha256.txt -Encoding utf8
+      - name: Entwicklungsstand ohne Produktionsverbindung prüfen
+        if: ${{ !startsWith(github.ref, 'refs/tags/musikredaktion/v') }}
+        run: ./project/musikredaktion/project/scripts/Build-Release.ps1 -PreviewPackage -OutputDirectory "$PWD/build/musikredaktion/dist"
+      - name: Release mit direkter Anmeldung prüfen
+        if: startsWith(github.ref, 'refs/tags/musikredaktion/v')
+        env:
+          FIREBASE_CLIENT: ${{ secrets.MISCHWERK_FIREBASE_CLIENT }}
+        run: |
+          if ([string]::IsNullOrWhiteSpace($env:FIREBASE_CLIENT)) { throw 'MISCHWERK_FIREBASE_CLIENT fehlt; kein Release ohne direkte Anmeldung.' }
+          New-Item -ItemType Directory -Path build/musikredaktion -Force | Out-Null
+          $source = Join-Path $PWD 'build/musikredaktion/ci-client-source.json'
+          try {
+            $env:FIREBASE_CLIENT | Set-Content -LiteralPath $source -Encoding utf8
+            ./project/musikredaktion/project/scripts/Build-Release.ps1 -FirebaseConfigPath $source -OutputDirectory "$PWD/build/musikredaktion/dist"
+          } finally { Remove-Item -LiteralPath $source -ErrorAction SilentlyContinue }
+      - name: Gemeinsame Tags und Vorrang mit echten Firestore-Regeln prüfen
+        run: |
+          if (!$env:JAVA_HOME_21_X64) { throw 'Java 21 für den isolierten Firestore-Emulator fehlt.' }
+          ./project/musikredaktion/project/scripts/Test-SharedMetadataRules.ps1 -JavaPath (Join-Path $env:JAVA_HOME_21_X64 'bin/java.exe') -Realtime
+      - name: Ruhe ohne periodische Musikscans prüfen
+        working-directory: project/musikredaktion
+        run: dotnet run --project project/MischWerk.Musikredaktion.Tests/MischWerk.Musikredaktion.Tests.csproj --configuration Release --no-build --no-restore -- --realtime-idle
+      - name: Installation, Aktualisierung, Laufzeit und Deinstallation prüfen
+        run: |
+          $preview = !$env:GITHUB_REF.StartsWith('refs/tags/musikredaktion/v')
+          $parameters = @{ AllowPreview = $preview }
+          if (Test-Path -LiteralPath build/musikredaktion/installer-reference/sha256.txt) {
+            $parameters.PreviousInstaller = Join-Path $PWD 'build/musikredaktion/installer-reference/MischWerk-Musikredaktion-Setup-1.0.exe'
+            $parameters.PreviousInstallerSHA256 = (Get-Content build/musikredaktion/installer-reference/sha256.txt -Raw).Trim()
+          }
+          ./project/musikredaktion/project/scripts/Test-Installer.ps1 @parameters
+      - name: Installer für den Release bereitstellen
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        if: startsWith(github.ref, 'refs/tags/musikredaktion/v')
+        with:
+          name: MischWerk-Musikredaktion-Setup-1.1
+          path: build/musikredaktion/dist/MischWerk-Musikredaktion-Setup-1.1.exe
+          if-no-files-found: error
+          retention-days: 1
+
+  release:
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/musikredaktion/v')
+    runs-on: windows-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
+        with:
+          name: MischWerk-Musikredaktion-Setup-1.1
+          path: build/musikredaktion/release
+      - name: Geprüften Installer am GitHub-Release veröffentlichen
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $setup = 'build/musikredaktion/release/MischWerk-Musikredaktion-Setup-1.1.exe'
+          $version = [Diagnostics.FileVersionInfo]::GetVersionInfo((Resolve-Path -LiteralPath $setup).Path).ProductVersion.Trim()
+          ./project/tools/Publish-WindowsInstaller.ps1 -Area musikredaktion -Version $version -Title 'MischWerk Musikredaktion' -Installer $setup -Notes 'project/musikredaktion/project/docs/RELEASE.md'

@@ -1,0 +1,345 @@
+<!doctype html>
+<!-- Generiert aus hosting/templates/homepage.html; nur Vorlagen und Fachmodule bearbeiten. -->
+<html lang="de" data-navigation-ready="false">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090a0c">
+  <meta name="description" content="Radio MischWerk – die Mischung macht’s. Hör rein, entdecke unser Programm und finde deine Lieblingssongs.">
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/mischwerk-icon.png?v=2">
+  <title>Radio MischWerk</title>
+  <script src="./canonical-domain.js"></script>
+  <script src="./navigation-bootstrap.js?v=5adbc0b6c8f1"></script>
+  <link rel="preload" href="assets/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./homepage.css?v=95b038493bd9">
+  <link rel="stylesheet" href="./team-page.css?v=3dde6f243e1a">
+  <link rel="stylesheet" href="./listener-charts.css?v=4e33751903b0">
+  <link rel="stylesheet" href="./player-native.css?v=8d3f530fd6d9">
+  <link rel="stylesheet" href="./page-content.css">
+  <link rel="stylesheet" href="./viewport-layout.css?v=75f0bd152ba6">
+  <link rel="stylesheet" href="./workshop.css?v=c527f7d574c2">
+  <link rel="stylesheet" href="./workshop-layout.css?v=4d25c51a9f4d">
+  <link rel="stylesheet" href="./seasonal-appearance.css?v=4819b39d337f">
+  <script type="module" src="./player-workshop.js?v=6c30ae50aa1f"></script>
+</head>
+<body inert>
+  <canvas class="christmas-snowfall" aria-hidden="true"></canvas>
+  <header class="topbar wrap" data-menu-open="false">
+    <div class="topbar-brand">
+      <a class="wordmark" href="#start" data-page-link="start" aria-label="Radio MischWerk – Startseite">
+        <span class="wordmark-name">MischWerk</span>
+        <span class="wordmark-separator" aria-hidden="true"></span>
+        <span class="wordmark-radio-label">Radio</span>
+      </a>
+    <section id="editor-toolbar" class="editor-toolbar wrap" aria-label="Redaktion der aktuellen Seite" hidden>
+      <div class="editor-context"><span id="editor-greeting">Redaktion</span><strong id="editor-page-name"></strong></div>
+      <form id="page-content-form">
+        <div class="editor-actions">
+          <button id="editor-edit" class="panel-button panel-button-secondary" type="button">Bearbeiten</button>
+          <button id="editor-preview" class="panel-button panel-button-secondary" type="button" hidden>Vorschau</button>
+          <button id="editor-submissions" class="panel-button panel-button-secondary" type="button" hidden>Freigaben</button>
+          <span id="page-content-editor" class="editor-text-actions" hidden><button id="content-save" class="panel-button" type="submit">Speichern</button><button id="content-discard" class="panel-button panel-button-secondary" type="button">Verwerfen</button></span>
+        </div>
+        <p id="page-content-message" role="status"></p>
+      </form>
+    </section>
+    </div>
+    <button class="menu-button" id="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menü öffnen">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+    </button>
+    <nav class="nav" id="site-nav" aria-label="Hauptnavigation">
+      <a href="#start" data-page-link="start"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></span><span>Start</span></a>
+      <a href="#team" data-page-link="team"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="3"/><path d="M5.5 20v-2a6.5 6.5 0 0 1 13 0v2zM19 5a3 3 0 0 1 0 5.8M20 14a4.7 4.7 0 0 1 2 4v2"/></svg></span><span>Das Team</span></a>
+      <a href="#wunschbox" data-page-link="wunschbox" aria-disabled="true" tabindex="-1" title="Die Wunschbox ist gerade geschlossen."><span class="nav-icon" aria-hidden="true"><svg class="wish-icon-music" viewBox="0 0 24 24"><path d="M9 18V5l11-2v13M9 8l11-2M6 20a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm11-2a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"/></svg><svg class="wish-icon-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span><span>Wunschbox</span></a>
+      <a href="#sendeplan" data-page-link="sendeplan"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 5.5h14M5 12h9M5 18.5h14M17 9l3 3-3 3"/></svg></span><span>Sendeplan</span></a>
+      <a href="#historie" data-page-link="historie"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3.5 8A9 9 0 1 1 3 12"/><path d="M3 3.5V8h4.5"/><path d="M12 7v5l3 2"/></svg></span><span>Historie</span></a>
+      <a href="#hoerercharts" data-page-link="hoerercharts"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M16 7h6v6"/><path d="m22 7-8.5 8.5-5-5L2 17"/></svg></span><span>Chartstürmer</span></a>
+      <a id="charts-admin-link" href="#auswertung" data-page-link="auswertung" hidden><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20h16M6 16v-5M12 16V4M18 16V8"/></svg></span><span>Auswertung</span></a>
+      <a id="designs-link" href="#designs" data-page-link="designs" hidden><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5L12 3Z"/></svg></span><span>Designs</span></a>
+    </nav>
+  </header>
+  <main>
+    <section class="player-area wrap" id="player" aria-label="Radio-Player">
+      <div class="radio-shell">
+        <div class="radio-deck">
+          <div class="seasonal-player-face" aria-hidden="true"><div class="seasonal-player-floor"></div></div>
+          <canvas class="seasonal-player-snow" aria-hidden="true"></canvas>
+          <canvas class="seasonal-light-wire" data-light-map="./assets/xmas-player.json" data-cable="./assets/xmas-kabel.png" aria-hidden="true"></canvas>
+          <div class="seasonal-player-lights" aria-hidden="true"></div>
+          <div class="seasonal-corner seasonal-garland-corner" data-corner="top-left" aria-hidden="true"></div>
+          <div class="seasonal-corner seasonal-garland-corner" data-corner="top-right" aria-hidden="true"></div>
+          <div class="seasonal-corner seasonal-sprig" data-corner="bottom-left" aria-hidden="true"></div>
+          <div class="seasonal-corner seasonal-sprig" data-corner="bottom-right" aria-hidden="true"></div>
+          <div class="seasonal-vignette" data-side="left" aria-hidden="true">
+            <i class="seasonal-corner seasonal-figure" data-figure="geschenk-schneeflocken"></i>
+            <i class="seasonal-corner seasonal-figure" data-figure="geschenk-sterne"></i>
+          </div>
+          <div class="seasonal-vignette" data-side="right" aria-hidden="true">
+            <i class="seasonal-corner seasonal-figure" data-figure="geschenk-tannen"></i>
+            <i class="seasonal-corner seasonal-figure" data-figure="geschenk-goldstreifen"></i>
+            <i class="seasonal-corner seasonal-figure" data-figure="geschenk-creme"></i>
+          </div>
+          <div class="seasonal-corner seasonal-bow" data-corner="top-left" aria-hidden="true"></div>
+          <div class="seasonal-corner seasonal-bow" data-corner="top-right" aria-hidden="true"></div>
+          <div class="disc-zone">
+            <button class="play-button" type="button" aria-label="Radio abspielen" title="Radio abspielen" aria-pressed="false">
+              <svg viewBox="0 0 24 24"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg>
+            </button>
+          </div>
+          <div class="brand-mark"><img src="assets/mischwerk-logo-freigestellt.png" alt="MischWerk" width="1303" height="1207"></div>
+          <div class="radio-metadata" aria-label="Musik, Sendung und Lautstärke">
+          <div class="now-playing">
+            <p class="mini-label" id="playback-state">JETZT LÄUFT</p>
+            <p class="track-title" id="track-title" data-placeholder>Titel wird geladen …</p>
+            <p class="track-subtitle" id="track-artist">Interpret wird geladen …</p>
+          </div>
+          <div class="show-program">
+          <div class="show-context" data-mode="unknown" role="group" aria-label="Sendung und Moderation" tabindex="0">
+            <p class="mini-label">THEMA:</p>
+            <p class="show-title" id="station-topic">MischWerk Radio Show</p>
+            <p class="show-note"><span id="station-mode">Moderation wird geladen …</span></p>
+          </div>
+            <div class="volume-control volume-row">
+              <button class="volume-knob" id="volume-mute" type="button" aria-label="Ton ausschalten" aria-pressed="false" title="Ton ausschalten">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="volume-sound-waves" d="M16 9a5 5 0 0 1 0 6m2-10a9 9 0 0 1 0 14"/><path class="volume-mute-cross" d="m16 9 6 6m0-6-6 6"/></svg>
+              </button>
+              <input class="volume-range" id="volume-range" type="range" min="0" max="100" step="1" value="10" aria-label="Lautstärke" aria-valuetext="10 Prozent" title="Lautstärke: 10 %">
+              <output class="volume-value" id="volume-value" for="volume-range">10 %</output>
+            </div>
+          <div class="radio-controls">
+          <div class="own-wish-slot">
+            <section class="own-wish" id="own-wish" aria-label="Dein Musikwunsch" aria-live="polite" tabindex="0" hidden>
+              <p class="mini-label">DEIN WUNSCH:</p><strong id="own-wish-rank" hidden></strong>
+              <p id="own-wish-title" hidden></p><p id="own-wish-stage"></p>
+            </section>
+          </div>
+          </div>
+          </div>
+          </div>
+          <div class="radio-listener-brand" aria-hidden="true"><img src="assets/mischwerk-radio.png" alt="" width="100" height="100"></div>
+        </div>
+        <div class="ticker" aria-label="Information: Lauftext wird geladen" data-ticker-enabled="false" hidden>
+          <span class="ticker-label">Information:</span>
+          <div class="ticker-window" aria-hidden="true"><div class="ticker-track"><span id="ticker-text">Keine aktuelle Information.</span><span></span></div></div>
+          <button class="ticker-pause" type="button" aria-label="Lauftext anhalten" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><g class="ticker-symbol-pause"><rect x="6" y="3" width="4" height="18" rx="1"/><rect x="14" y="3" width="4" height="18" rx="1"/></g><path class="ticker-symbol-play" d="M7 4 21 12 7 20Z"/></svg></button>
+        </div>
+      </div>
+      <p class="radio-caption" id="player-status" aria-live="polite"></p>
+    </section>
+    <section class="hero wrap" id="start" data-page-view="start" aria-labelledby="hero-title">
+      <picture class="hero-stage" aria-hidden="true">
+        <source media="(max-width: 1239px)" srcset="assets/homepage-stage-readable.png">
+        <img class="stage-illustration" src="assets/homepage-stage-readable.png" alt="" width="1609" height="977" loading="lazy">
+      </picture>
+      <div class="hero-copy">
+        <h1 id="hero-title">Die Mischung <span>macht’s.</span></h1>
+        <p>Schön, dass du da bist. Mach’s dir bequem, entdecke unser Radio und schalte ein, wenn dir nach guter Musik ist.</p>
+      </div>
+    </section>
+
+    <section class="page-welcome wrap" id="page-welcome" aria-labelledby="welcome-heading" hidden><h2 id="welcome-heading"></h2><div id="welcome-body" class="rich-content"></div></section>
+    <section class="page-view wrap" id="page-sendeplan" data-page-view="sendeplan" aria-labelledby="sendeplan-title" hidden>
+      <div class="schedule-layout">
+      <div class="schedule-head">
+        <div><h2 id="sendeplan-title">Dein Sendeplan für die ganze Woche.</h2><p>Die Mischung macht’s – entdecke dein Programm.</p></div>
+      </div>
+      <div id="schedule-editor-content">
+        <div class="schedule-plan-layout">
+        <button id="schedule-add" class="panel-button panel-button-secondary direct-editor-action" type="button" hidden>Sendung hinzufügen</button>
+        <div class="schedule-selectors">
+          <div class="week-switch" aria-label="Sendeplanwoche wechseln">
+            <button id="week-previous" type="button" aria-label="Vorherige Woche">‹</button>
+            <div class="week-label"><strong id="week-title">Aktuelle Woche</strong><span id="week-range"></span></div>
+            <button id="week-next" type="button" aria-label="Nächste Woche">›</button>
+          </div>
+          <div class="week-switch day-switch" aria-label="Sendeplantag wechseln">
+            <button id="day-previous" type="button" aria-label="Vorheriger Tag">‹</button>
+            <div class="week-label"><strong id="day-title">Samstag, 07.11.2026</strong></div>
+            <button id="day-next" type="button" aria-label="Nächster Tag">›</button>
+          </div>
+        </div>
+        <div class="schedule-days" id="schedule-days"></div>
+        </div>
+        <div class="data-feedback"><p class="schedule-status" id="schedule-status" aria-live="polite"></p><button id="schedule-retry" class="data-retry" type="button" hidden>Erneut versuchen</button></div>
+        <div class="schedule-edit-form" id="schedule-edit-form" hidden></div>
+      </div>
+      </div>
+    </section>
+    <section class="page-view wrap" id="page-historie" data-page-view="historie" aria-labelledby="history-title" hidden>
+      <div class="history-layout">
+      <div class="history-head">
+        <h2 id="history-title">Welcher Song war das gerade?</h2>
+        <p>Die letzten Songs aus unserem Programm – zum Wiederfinden und Weiterentdecken.</p>
+      </div>
+      <div class="history-card">
+        <div class="history-table-scroll" id="history-table-scroll">
+          <table class="history-table" aria-label="Titelhistorie">
+            <colgroup><col><col class="history-time-column"></colgroup>
+            <thead class="history-columns"><tr><th scope="col">Zuletzt gespielt</th><th scope="col">Uhrzeit</th></tr></thead>
+            <tbody id="history-list"><tr><td class="history-empty" colspan="2">Titel werden geladen …</td></tr></tbody>
+          </table>
+        </div>
+        <div class="history-actions" id="history-actions"><button class="history-more" id="history-more" type="button" aria-controls="history-list" aria-expanded="false" hidden>Mehr sehen</button><p class="history-status" id="history-status" aria-live="polite">Titelhistorie wird geladen …</p></div>
+      </div>
+      </div>
+    </section>
+    <section class="page-view wrap" id="page-wunschbox" data-page-view="wunschbox" aria-labelledby="wunschbox-title" hidden>
+      <div class="wishbox-layout">
+      <header class="wishbox-heading"><h2 id="wunschbox-title">Welcher Song darf’s für dich sein?</h2>
+      <p>Dein Musikwunsch direkt ins Studio.</p></header>
+      <div class="wishbox-card">
+        <form class="wishbox-form" id="wishbox-form">
+          <label>Interpret und Titel<input id="wish-text" name="text" maxlength="300" autocomplete="off" required disabled></label>
+          <div class="wishbox-count" id="wishbox-count">0 / 300</div>
+          <label>Dein Name (optional)<input id="wish-display-name" name="displayName" maxlength="50" autocomplete="nickname" disabled></label>
+          <p class="wishbox-rules">Bitte nur Interpret und Titel angeben. Keine Links. Dein Name ist freiwillig.</p>
+          <button class="wishbox-submit" id="wishbox-submit" type="submit" disabled>Wunsch senden</button>
+        </form>
+        <aside class="wishbox-status" aria-live="polite">
+          <p id="wishbox-availability" class="wishbox-feedback">Wunschbox-Status wird geladen …</p>
+          <p id="wishbox-feedback" class="wishbox-feedback">Die Wunschbox wird vorbereitet.</p>
+          <p id="wishbox-status-detail">Dein Status erscheint hier, sobald du einen Wunsch gesendet hast.</p>
+        </aside>
+      </div>
+      </div>
+    </section>
+    <section class="page-view wrap" id="page-hoerercharts" data-page-view="hoerercharts" aria-labelledby="charts-title" hidden>
+      <div class="charts-layout">
+          <header class="charts-heading"><h2 id="charts-title">Ab in die Charts</h2><p>Manche Songs bleiben hängen, andere werden zu echten Lieblingsliedern. Hier gebt ihr den Ton an und bringt die Musik nach oben, die euch begeistert.
+
+Aus euren Favoriten werden Monat für Monat unsere Hörercharts. Ob geliebter Klassiker oder frische Entdeckung – jede Stimme mischt mit.
+
+Wie gefallen dir die zuletzt gespielten Songs?</p></header>
+      <div class="charts-content">
+      <div class="charts-meta"><span id="charts-month"></span></div>
+      <div class="charts-loading"><p id="charts-feedback" role="status">Songs werden geladen …</p><button class="panel-button" id="charts-retry" type="button" hidden>Erneut versuchen</button></div>
+      <div class="charts-songs" id="charts-songs"></div>
+      </div>
+      </div>
+    </section>
+    <section class="page-view wrap" id="page-auswertung" data-page-view="auswertung" aria-labelledby="charts-admin-title" hidden>
+      <div class="charts-layout">
+      <header class="charts-heading"><h2 id="charts-admin-title">Monatsauswertung</h2><p>Die Favoriten eurer Hörer – Monat für Monat.</p></header>
+      <section class="charts-admin" id="charts-admin" aria-labelledby="charts-admin-title" hidden>
+        <div id="charts-report-content">
+        <header class="charts-admin-heading"><div class="charts-admin-actions"><label>Monat<select id="charts-report-month"></select></label><button class="panel-button" id="charts-export" type="button" disabled>CSV exportieren</button></div></header>
+        <p id="charts-report-status" role="status"></p>
+        <div class="charts-report-wrap"><table class="charts-report" aria-label="Monatliche Chartstürmer"><thead><tr><th scope="col">Platz</th><th scope="col">Interpret</th><th scope="col">Titel</th><th scope="col">Ø Sterne</th><th scope="col">Stimmen</th></tr></thead><tbody id="charts-report-rows"></tbody></table></div>
+        </div>
+        <section class="charts-visibility-controls" id="charts-visibility" hidden>
+          <label><input id="charts-visible" type="checkbox" checked disabled>Chartstürmer anzeigen</label>
+          <p id="charts-visibility-status" role="status"></p>
+          <button class="panel-button" id="charts-visibility-retry" type="button" hidden>Erneut laden</button>
+        </section>
+      </section>
+      </div>
+    </section>
+    <section class="page-view wrap" id="page-designs" data-page-view="designs" aria-labelledby="designs-title" hidden>
+      <div class="designs-layout">
+        <header class="designs-heading">
+          <h2 id="designs-title">Designs</h2>
+          <p>Die passende Stimmung für MischWerk.</p>
+        </header>
+        <div class="designs-settings" id="seasonal-settings" hidden>
+          <div class="designs-option">
+            <div class="designs-art" aria-hidden="true"></div>
+            <div class="designs-details">
+              <p class="designs-eyebrow">SAISONALE GESTALTUNG</p>
+              <h3>Weihnachtsmodus</h3>
+              <p>Festliche Optik für Website und Android-App.</p>
+              <label class="designs-control" for="seasonal-appearance">
+                <span>Weihnachtsmodus</span>
+                <input type="checkbox" id="seasonal-appearance" role="switch">
+                <span class="designs-switch" aria-hidden="true"></span>
+              </label>
+            </div>
+          </div>
+          <p id="seasonal-feedback" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+    <section class="page-view wrap" id="page-team" data-page-view="team" aria-labelledby="team-title" hidden>
+      <div class="team-layout">
+      <header class="team-heading"><h2 id="team-title">Wir sind das Team hinter dem Sound.</h2><p>Mit Leidenschaft für Musik und einem offenen Ohr für euch.</p></header>
+      <div class="team-selection">
+      <button id="team-edit-new" class="panel-button panel-button-secondary direct-editor-action" type="button" hidden>Mitglied hinzufügen</button>
+      <div class="team-members" id="team-members" aria-busy="true"></div>
+      <div class="data-feedback"><p class="team-status" id="team-status" aria-live="polite"></p><button id="team-retry" class="data-retry" type="button" hidden>Erneut versuchen</button></div>
+<section id="local-team-editor" class="team-local-editor" aria-labelledby="team-editor-title" hidden>
+          <div class="workspace-top"><h3 id="team-editor-title">Profil bearbeiten</h3><button id="team-editor-close" class="panel-button panel-button-secondary" type="button">Zur Teamauswahl</button></div>
+          <p id="team-editor-storage-note">Lokale Vorschau · Änderungen bleiben in diesem Browser.</p>
+          <select id="team-edit-member" hidden aria-hidden="true"></select>
+          <form id="team-profile-form">
+            <div class="team-editor-grid">
+              <label>Name<input id="team-edit-name" maxlength="50" required autocomplete="off"></label>
+              <label>Geschlecht<select id="team-edit-gender"><option value="unspecified">Nicht angegeben</option><option value="female">Weiblich</option><option value="male">Männlich</option></select></label>
+            </div>
+            <fieldset class="team-editor-functions"><legend>Funktionen</legend>
+              <ul id="team-edit-functions" class="team-function-list"></ul>
+              <div class="team-function-add"><input id="team-edit-function" list="team-function-suggestions" maxlength="40" aria-label="Funktion ergänzen" placeholder="Funktion ergänzen"><button id="team-function-add" class="panel-button panel-button-secondary" type="button">Hinzufügen</button></div>
+              <datalist id="team-function-suggestions"><option value="Inhaber"></option><option value="Moderator"></option><option value="Redakteur"></option></datalist>
+            </fieldset>
+            <div class="rich-field"><span>Über mich</span><div id="team-edit-about" aria-label="Über mich"></div></div>
+            <div class="rich-field"><span>Meine Musik</span><div id="team-edit-music" aria-label="Meine Musik"></div></div>
+            <div class="team-editor-photo"><img id="team-edit-photo-preview" src="assets/team-profile-placeholder.png" alt="Bildvorschau" width="120" height="80"><div><label>Eigenes Bild (PNG, JPG oder WebP, bis 20 MB)<input id="team-edit-photo" type="file" accept="image/png,image/jpeg,image/webp"></label><button id="team-edit-photo-remove" class="panel-button panel-button-secondary" type="button">Eigenes Bild entfernen</button></div></div>
+            <details id="team-photo-adjust" class="team-photo-adjust" hidden>
+              <summary>Bild ausrichten</summary>
+              <p>Standardmäßig bleibt das ganze Foto sichtbar. Passe Größe und Position bei Bedarf an. Die übernommene Ausrichtung gilt für Karte und geöffnetes Profil.</p>
+              <canvas id="team-photo-canvas" width="1200" height="800" role="img" aria-label="Vorschau der Bildausrichtung"></canvas>
+              <div class="team-photo-controls">
+                <label>Größe <output id="team-photo-zoom-value" for="team-photo-zoom">100 %</output><input id="team-photo-zoom" type="range" min="100" max="300" step="1" value="100" disabled></label>
+                <label>Links / rechts<input id="team-photo-x" type="range" min="-100" max="100" step="1" value="0" disabled></label>
+                <label>Oben / unten<input id="team-photo-y" type="range" min="-100" max="100" step="1" value="0" disabled></label>
+              </div>
+              <div class="editor-actions"><button id="team-photo-fit" class="panel-button panel-button-secondary" type="button" disabled>Ganzes Bild</button><button id="team-photo-apply" class="panel-button" type="button" disabled>Ausrichtung übernehmen</button></div>
+              <p id="team-photo-feedback" role="status"></p>
+            </details>
+            <div class="team-editor-actions"><button id="team-edit-save" class="panel-button" type="submit">Profil speichern</button><button id="team-edit-preview" class="panel-button panel-button-secondary" type="button">Profilvorschau</button><button id="team-edit-cancel" class="panel-button panel-button-secondary" type="button">Änderungen verwerfen</button><button id="team-edit-remove" class="panel-button panel-button-secondary" type="button">Mitglied entfernen</button></div>
+            <div id="team-edit-confirm" class="team-editor-confirm" hidden><p id="team-edit-confirm-text"></p><div class="team-editor-actions"><button id="team-edit-confirm-remove" class="panel-button" type="button">Entfernen bestätigen</button><button id="team-edit-confirm-cancel" class="panel-button panel-button-secondary" type="button">Abbrechen</button></div></div>
+            <p id="team-edit-feedback" class="auth-message" role="status"></p>
+          </form>
+        </section>
+      </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="team-profile-dialog" class="team-profile-dialog" aria-labelledby="team-profile-name">
+    <div class="team-profile-toolbar"><button id="team-profile-close" class="team-profile-close" type="button" aria-label="Profil schließen" autofocus>×</button></div>
+    <div id="team-profile-content" class="team-profile-content" tabindex="0">
+      <img id="team-profile-image" class="team-profile-image" alt="" width="540" height="360">
+      <div class="team-profile-copy"><p id="team-profile-functions" class="team-functions"></p><h2 id="team-profile-name"></h2><div id="team-profile-sections"></div></div>
+    </div>
+  </dialog>
+  <div class="drawer-backdrop" id="drawer-backdrop" aria-hidden="true"></div>
+  <aside class="editor-drawer" id="editor-drawer" aria-label="Seitliches Konto-Panel" aria-hidden="true" inert>
+    <div class="drawer-top"><img src="assets/mischwerk-radio.png" alt="" width="1254" height="1254"><button class="drawer-close" id="editor-close" type="button" aria-label="Panel schließen">×</button></div>
+    <p class="drawer-kicker">Radio MischWerk</p><h2 id="drawer-title">Willkommen zurück.</h2>
+    <p class="drawer-description" id="drawer-description">Melde dich mit einem freigegebenen Konto an.</p>
+    <form class="auth-form" id="editor-login-form">
+      <label>E-Mail-Adresse<input id="editor-email" type="email" autocomplete="username" required></label>
+      <label>Passwort<input id="editor-password" type="password" autocomplete="current-password" required></label>
+      <button class="panel-button" type="submit">Anmelden</button>
+      <div class="auth-message" id="auth-message" aria-live="polite"></div>
+    </form>
+    <div class="drawer-account" id="drawer-account"><p id="drawer-role-label"></p><button class="panel-button" id="editor-signout" type="button">Abmelden</button></div>
+    <section class="preview-switch" aria-label="Vorschau der Rollen">
+      <p>Lokale Vorschau: Diese Schalter öffnen die Rollenansicht ohne Anmeldung. Teamprofile lassen sich hier nur im Browser bearbeiten.</p>
+      <div class="preview-roles"><button type="button" data-preview-role="scheduleEditor">Sendeplan-Redaktion ansehen</button><button type="button" data-preview-role="admin">Adminansicht ansehen</button><button type="button" data-preview-role="unauthorized">„Nicht berechtigt“ ansehen</button></div>
+    </section>
+  </aside>
+  <script type="module" src="./homepage-entry.js?v=5a51871d3299"></script>
+  <script type="module" src="./wishbox-firebase.js"></script>
+  <script type="module" src="./live-track-statistics.js"></script>
+  <script type="module" src="./player-title-fit.js?v=1f7bd5e2a919"></script>
+  <script type="module" src="./start-page-layout.js?v=589340e2015d"></script>
+  <script type="module" src="./own-wish.js"></script>
+  <script src="./wishbox-file-status.js?v=b2cad1108dff"></script>
+  <script type="module" src="./public-radio-data.js"></script>
+  <script type="module" src="./editor-firebase.js"></script>
+  <script type="module" src="./editorial-review.js"></script>
+  <script type="module" src="./page-content.js"></script>
+  <script type="module" src="./seasonal-appearance.js?v=c05d17590913"></script>
+</body>
+</html>

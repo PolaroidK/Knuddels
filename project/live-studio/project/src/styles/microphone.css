@@ -1,0 +1,316 @@
+.mic-block {
+  min-height: 68px;
+  border: 1px solid transparent;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  padding: 11px 14px;
+}
+
+.mic-icon {
+  width: 31px;
+  height: 31px;
+  border-radius: 8px;
+  background: var(--surface-control);
+  color: #9fac9e;
+  display: grid;
+  place-items: center;
+  margin-right: 10px;
+  font-size: 16px;
+}
+
+.mic-block > div:nth-child(2) {
+  min-width: 0;
+}
+
+.mic-block .eyebrow {
+  display: block;
+  font-size: 8px;
+}
+
+.mic-block strong {
+  display: block;
+  margin-top: 4px;
+  color: #aab5ae;
+  font: 500 10px var(--ui);
+}
+
+.talk-button {
+  margin-left: auto;
+  border: 1px solid var(--line-strong);
+  border-radius: 5px;
+  background: var(--surface-control);
+  color: #78837d;
+  padding: 8px 9px;
+  font: 9px var(--mono);
+  letter-spacing: 0.4px;
+}
+
+.talk-button span {
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  background: #727d77;
+  border-radius: 50%;
+  margin-right: 5px;
+}
+
+.mic-block .eyebrow {
+  color: #b4c0b8;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+.mic-block strong {
+  color: #d4ddd6;
+  font-size: 14px;
+}
+
+.mic-block.has-error strong {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.talk-button {
+  border-color: var(--accent-muted-border);
+  background: var(--accent-muted-surface);
+  color: #b8c5bc;
+  font-size: 11px;
+}
+
+.talk-button:disabled {
+  opacity: 1;
+  color: #b8c5bc;
+}
+
+@media (max-height: 980px) {
+  .mic-block {
+    min-height: 64px;
+  }
+}
+
+.microphone-dialog {
+  width: min(560px, calc(100vw - 32px));
+}
+
+.microphone-settings-form {
+  display: grid;
+  gap: 17px;
+}
+
+.microphone-tab-panel {
+  display: grid;
+  gap: 17px;
+}
+
+.mic-range-field > span {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.mic-range-field output {
+  color: var(--accent-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+.mic-range-field input {
+  accent-color: var(--mint);
+  cursor: pointer;
+}
+
+.microphone-levels {
+  display: grid;
+  gap: 7px;
+}
+
+.microphone-meter {
+  height: 9px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.microphone-meter > span {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #62c884 0 70%, #e8c35a 86%, #eb6c68 100%);
+  transition: width 90ms linear;
+}
+
+.microphone-meter-output > span {
+  background: linear-gradient(90deg, #65c9ad 0 70%, #e8c35a 86%, #eb6c68 100%);
+}
+
+.microphone-settings-form .settings-footer {
+  margin-top: 0;
+}
+
+.microphone-settings-form .settings-save-status {
+  max-width: 58%;
+}
+
+.talk-button {
+  cursor: pointer;
+}
+
+.talk-button:disabled {
+  cursor: default;
+}
+
+.talk-button.is-speaking {
+  border-color: var(--accent-border);
+  background: var(--accent-surface);
+  color: var(--accent-soft);
+}
+
+.talk-button.is-speaking span {
+  background: var(--accent-bright);
+  box-shadow: 0 0 8px var(--accent-bright);
+}
+
+:root[data-mode="light"]
+  :is(.outline-button, .filter-button, .secondary-button, .talk-button) {
+  font-size: 11px;
+}
+
+:root[data-mode="light"] :is(.hotkey-control output, .mic-range-field output) {
+  font-weight: 700;
+}
+
+:root[data-mode="light"] .track-title,
+:root[data-mode="light"] .panel-heading h2,
+:root[data-mode="light"] .queue-empty strong,
+:root[data-mode="light"] .queue-row strong,
+:root[data-mode="light"] .track-row,
+:root[data-mode="light"] .mic-block strong {
+  color: #000000;
+}
+
+:root[data-mode="light"] .track-artist,
+:root[data-mode="light"] .track-artist-cell,
+:root[data-mode="light"] .track-genre-cell,
+:root[data-mode="light"] .queue-row small,
+:root[data-mode="light"] .track-row small,
+:root[data-mode="light"] .mic-block .eyebrow {
+  color: #000000;
+}
+
+:root[data-mode="light"] .talk-button,
+:root[data-mode="light"] .mic-icon {
+  color: var(--soft);
+}
+
+:root[data-mode="light"] .talk-button.is-speaking {
+  color: #000000;
+}
+
+@media (max-height: 760px) {
+  .microphone-settings-form {
+    gap: 12px;
+  }
+}
+
+.mic-block {
+  min-height: 80px;
+  padding: 12px 18px;
+}
+
+.mic-block {
+  border-right: 1px solid var(--line);
+}
+
+.mic-icon {
+  width: 32px;
+  height: 32px;
+  margin-right: 12px;
+  color: var(--accent-bright);
+  background: transparent;
+}
+
+.mic-icon svg {
+  width: 25px;
+  height: 25px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.mic-block .eyebrow {
+  color: var(--soft);
+  font-size: 10px;
+}
+
+.mic-block strong {
+  color: var(--text);
+  font-size: 13px;
+}
+
+.talk-button {
+  min-height: 38px;
+  margin-left: auto;
+  padding: 0 14px;
+  border-radius: 6px;
+  color: var(--text);
+  font-size: 11px;
+}
+
+.mic-block {
+  min-width: 0;
+  min-height: 64px;
+  padding: 7px 10px;
+  border: 0;
+  background: transparent;
+}
+
+.mic-block {
+  border-right: 0;
+}
+
+.mic-icon {
+  background: transparent;
+}
+
+@media (max-height: 820px) {
+  .bottom-strip,
+  .mic-block {
+    min-height: 68px;
+  }
+}
+
+.mic-block {
+  min-height: 52px;
+  padding: 3px 10px;
+}
+
+.talk-button {
+  min-height: 34px;
+}
+
+.mic-block strong {
+  margin-top: 0;
+}
+
+.mic-block {
+  min-height: 52px;
+  padding-inline: 4px;
+}
+
+.mic-block {
+  min-height: 40px;
+  padding-block: 0;
+}
+
+.talk-button {
+  height: 32px;
+  min-height: 32px;
+  margin-left: auto;
+  padding: 0 11px;
+  line-height: 1;
+}

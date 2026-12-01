@@ -1,0 +1,20 @@
+<dialog class="settings-dialog dj-handover-dialog" id="dj-handover-dialog" aria-labelledby="dj-handover-title">
+        <div class="settings-modal">
+          <header class="settings-heading">
+            <div>
+              <div class="eyebrow">SENDUNGSÜBERGABE</div>
+              <h2 id="dj-handover-title">DJ auswählen</h2>
+            </div>
+            <button class="settings-close" id="dj-handover-close" type="button" aria-label="Übergabe schließen">×</button>
+          </header>
+          <label class="settings-field" for="dj-handover-recipient"><span>Benutzername</span>
+            <select id="dj-handover-recipient" required><option value="">DJ-Liste wird geladen …</option></select>
+          </label>
+          <p class="settings-panel-hint" id="dj-handover-dialog-status" role="status"></p>
+          <div class="broadcast-start-actions">
+            <button class="subtle-button" id="dj-handover-cancel" type="button" autofocus>Abbrechen</button>
+            <button class="subtle-button" id="dj-handover-retry" type="button" hidden>Erneut laden</button>
+            <button class="primary-button" id="dj-handover-offer" type="button" disabled>Übergabe anbieten</button>
+          </div>
+        </div>
+      </dialog>

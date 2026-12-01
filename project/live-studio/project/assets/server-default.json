@@ -1,0 +1,10 @@
+{
+  "presetId": "mischwerk-spcast",
+  "revision": 3,
+  "name": "Mischwerk · SPCast",
+  "host": "mischwerk.spcast.eu",
+  "port": 80,
+  "tls": false,
+  "isPublic": false,
+  "bitrateKbps": 320
+}

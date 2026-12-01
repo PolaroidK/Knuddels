@@ -1,0 +1,15 @@
+<dialog class="settings-dialog broadcast-start-dialog" id="broadcast-start-dialog" aria-labelledby="broadcast-start-title">
+        <form method="dialog" class="settings-modal">
+          <header class="settings-heading">
+            <h2 id="broadcast-start-title">Sendung vorbereiten</h2>
+          </header>
+          <label class="settings-field" id="show-intro-field"><span>Intro zum Sendestart</span><select id="show-intro"><option value="">Kein Intro</option></select></label>
+          <label class="settings-field"><span>Outro zum Sendungsende</span><select id="show-outro"><option value="">Kein Outro</option></select></label>
+          <p class="settings-panel-hint" id="show-empty-queue" hidden>Die Warteschlange ist leer. Ohne Musik oder ein eingeschaltetes Mikrofon sendest du nach einem möglichen Intro Stille. Mixpilot wartet auf neu hinzugefügte Titel oder Playlists.</p>
+          <p class="settings-panel-hint" id="show-preparation-status" role="status"></p>
+          <div class="broadcast-start-actions">
+            <button class="subtle-button" type="submit" value="cancel" autofocus>Abbrechen</button>
+            <button class="primary-button" type="submit" value="start">Vorbereitung übernehmen</button>
+          </div>
+        </form>
+      </dialog>

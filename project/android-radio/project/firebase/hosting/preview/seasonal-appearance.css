@@ -1,0 +1,692 @@
+/* Eckzweige, Birnen und Kabel dürfen seitlich überstehen, ohne die Seite verschiebbar zu machen. */
+[data-appearance="christmas"] .player-area { overflow-x: clip; overflow-clip-margin: 0; }
+[data-appearance="christmas"] .radio-shell {
+  --christmas-gold: var(--gold);
+  --christmas-cream: var(--text);
+  --christmas-radius: 24px;
+  container-type: inline-size;
+  border: 0;
+  border-radius: var(--christmas-radius);
+  background: none;
+  animation: none;
+  box-shadow: none;
+}
+.seasonal-player-face, .seasonal-player-snow, .seasonal-player-floor, .seasonal-light-wire, .seasonal-player-lights, .seasonal-corner { display: none; }
+[data-appearance="christmas"] .radio-shell .radio-deck {
+  --christmas-profile: compact;
+  --deck-width: min(100cqw, 470px);
+  --garland-width: clamp(110px, 34cqw, 150px);
+  --wreath-size: 84px;
+  --play-size: var(--wreath-size);
+  --u: 1px;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: var(--wreath-size) minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  width: var(--deck-width);
+  margin-inline: auto;
+  align-content: center;
+  border-radius: var(--christmas-radius);
+  gap: 9px 13px;
+  /* Oben Platz für die Eckzweige, rundum für die Lichterkette. */
+  padding: calc(var(--garland-width) * .3) calc(var(--garland-width) * .24) calc(var(--garland-width) * .3);
+  overflow: visible;
+  background: transparent;
+  box-shadow: none;
+}
+[data-appearance="christmas"] .radio-deck > .workshop-lighting { display: none; }
+[data-appearance="christmas"] :is(.seasonal-player-face, .seasonal-player-snow, .seasonal-light-wire, .seasonal-player-lights) {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+.seasonal-player-face {
+  /* Die Schneeschicht liegt in der Fläche und wird an Rand und Rundung beschnitten. */
+  overflow: hidden;
+  border: 1px solid var(--festive-edge);
+  border-radius: var(--christmas-radius);
+  /* Handy: nietenfreier Ausschnitt der genieteten Metalltafel. */
+  background: #141210 url('./assets/xmas-tafel-kompakt.png') center / cover no-repeat;
+  box-shadow: 0 10px 28px #0007;
+}
+/* Schneefall innerhalb der abgerundeten Player-Fläche. */
+.seasonal-player-snow { border-radius: var(--christmas-radius); }
+/* Leichte Schneeschicht auf dem Playerboden, unter Kabel und Birnen. */
+[data-appearance="christmas"] .seasonal-player-floor {
+  display: block;
+  position: absolute;
+  --floor-height: clamp(14px, 1.6cqw, 24px);
+  /* Die untersten 24 % des Schneebilds sind Schattenauslauf; die sichtbare Kante liegt darüber. */
+  inset: auto var(--floor-inset, 0px) calc(var(--floor-inset, 0px) - var(--floor-height) * .24);
+  z-index: 0;
+  height: var(--floor-height);
+  border-radius: 0 0 calc(var(--christmas-radius) - 1px) calc(var(--christmas-radius) - 1px);
+  background: url('./assets/xmas-snow.png') left bottom / auto 100% repeat-x;
+  filter: drop-shadow(0 -1px 2px #0006);
+  pointer-events: none;
+}
+.seasonal-light-wire { filter: drop-shadow(0 1px 1px #000b); }
+/* Die Birnen hängen über die Kanten hinaus; der Container schneidet daher nicht. */
+.seasonal-player-lights { overflow: visible; }
+.seasonal-bulb {
+  position: absolute;
+  background: center / 100% 100% no-repeat;
+  filter: drop-shadow(0 1px 1px #000c);
+}
+.seasonal-glow {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background: center / 100% 100% no-repeat;
+}
+/* Fünf Glasfarben im Wechsel; der Lichthof nimmt die Farbe der Birne an. */
+.seasonal-bulb[data-color="warmweiss"] { background-image: url('./assets/xmas-birne-warmweiss-aus.png'); }
+.seasonal-bulb[data-color="warmweiss"] .seasonal-glow { --halo: #ffcf8a; background-image: url('./assets/xmas-birne-warmweiss-an.png'); }
+.seasonal-bulb[data-color="rot"] { background-image: url('./assets/xmas-birne-rot-aus.png'); }
+.seasonal-bulb[data-color="rot"] .seasonal-glow { --halo: #ff4a3d; background-image: url('./assets/xmas-birne-rot-an.png'); }
+.seasonal-bulb[data-color="gruen"] { background-image: url('./assets/xmas-birne-gruen-aus.png'); }
+.seasonal-bulb[data-color="gruen"] .seasonal-glow { --halo: #4dff6e; background-image: url('./assets/xmas-birne-gruen-an.png'); }
+.seasonal-bulb[data-color="bernstein"] { background-image: url('./assets/xmas-birne-bernstein-aus.png'); }
+.seasonal-bulb[data-color="bernstein"] .seasonal-glow { --halo: #ffab3d; background-image: url('./assets/xmas-birne-bernstein-an.png'); }
+.seasonal-bulb[data-color="eisblau"] { background-image: url('./assets/xmas-birne-eisblau-aus.png'); }
+.seasonal-bulb[data-color="eisblau"] .seasonal-glow { --halo: #8fdcff; background-image: url('./assets/xmas-birne-eisblau-an.png'); }
+/* Weicher Lichthof um den Glaskolben. */
+.seasonal-glow::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 67%;
+  width: 420%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--halo, #ffcf8a) 42%, transparent) 0,
+    color-mix(in srgb, var(--halo, #ffcf8a) 17%, transparent) 34%, transparent 68%);
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+[data-appearance="christmas"] .radio-shell[data-playing="true"] .seasonal-glow { opacity: var(--bulb-rest, .82); }
+@media (prefers-reduced-motion: no-preference) {
+  /* Jede Birne glimmt schwach und leuchtet in ihrem eigenen, zufälligen Takt langsam auf. */
+  [data-appearance="christmas"] .radio-shell[data-playing="true"] .seasonal-glow {
+    animation: christmas-twinkle var(--twinkle-period, 8000ms) ease-in-out infinite;
+    animation-delay: var(--twinkle-delay, 0ms);
+  }
+}
+@keyframes christmas-twinkle {
+  0%, 40%, 100% { opacity: var(--bulb-dim, 0); }
+  13% { opacity: .9; }
+  20% { opacity: 1; }
+  29% { opacity: .7; }
+}
+/* Eckgirlanden oben links und oben rechts (gespiegelt), jeweils mit Samtschleife; unten eigene Zweige. */
+[data-appearance="christmas"] .seasonal-corner {
+  display: block;
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+  background: left top / contain no-repeat;
+  filter: drop-shadow(0 2px 2px #0009);
+}
+[data-appearance="christmas"] .seasonal-garland-corner {
+  width: var(--garland-width);
+  aspect-ratio: 1381 / 887;
+  background-image: url('./assets/xmas-eckgirlande.png');
+}
+/* Alle Eckmotive liegen vollständig auf dem Player und schließen bündig mit seinen Kanten ab. */
+[data-appearance="christmas"] .seasonal-garland-corner { top: 0; }
+/* Seitlich bündig an der Player-Kante: Bei schmalem Seitenrand wird nichts abgeschnitten. */
+[data-appearance="christmas"] .seasonal-garland-corner[data-corner$="left"] { left: 0; }
+[data-appearance="christmas"] .seasonal-garland-corner[data-corner$="right"] { right: 0; }
+[data-appearance="christmas"] .seasonal-garland-corner[data-corner="top-right"] { transform: scaleX(-1); }
+/* Tannenzweige mit Beeren auf den unteren Ecken; jede Seite hat ihr eigenes Motiv. */
+[data-appearance="christmas"] .seasonal-sprig {
+  /* Gleiche Nadellänge wie die oberen Girlanden (4,3 % zu 6,7 % der Bildbreite): 64 % ihrer Breite. */
+  bottom: 0;
+  width: calc(var(--garland-width) * .64);
+  aspect-ratio: 817 / 472;
+}
+[data-appearance="christmas"] .seasonal-sprig[data-corner="bottom-left"] {
+  left: 0;
+  background-image: url('./assets/xmas-zweig-unten-links.png');
+}
+[data-appearance="christmas"] .seasonal-sprig[data-corner="bottom-right"] {
+  right: 0;
+  background-image: url('./assets/xmas-zweig-unten-rechts.png');
+}
+[data-appearance="christmas"] .seasonal-bow {
+  /* Die Schleife liegt auf dem oberen Girlandenarm. */
+  top: 0;
+  z-index: 3;
+  width: calc(var(--garland-width) * .3);
+  aspect-ratio: 1;
+  background-image: url('./assets/xmas-schleife.png');
+}
+[data-appearance="christmas"] .seasonal-bow[data-corner="top-left"] { left: calc(var(--garland-width) * .24); }
+[data-appearance="christmas"] .seasonal-bow[data-corner="top-right"] { right: calc(var(--garland-width) * .24); }
+/* Zwei kleine Schaufensterszenen im Schnee: gestaffelte Geschenke links und rechts.
+   Die Maße sind Vielfache von --figure; vorne liegt eine Schneekante über den Füßen. */
+.seasonal-vignette { display: none; }
+[data-appearance="christmas"] .seasonal-vignette {
+  --figure: clamp(44px, 4cqw, 70px);
+  display: block;
+  position: absolute;
+  z-index: 2;
+  bottom: var(--floor-inset, 1px);
+  width: calc(var(--figure) * 2.3);
+  height: calc(var(--figure) * 1.2);
+  pointer-events: none;
+}
+[data-appearance="christmas"] .seasonal-vignette[data-side="left"] { left: 16.5%; width: calc(var(--figure) * 1.55); }
+[data-appearance="christmas"] .seasonal-vignette[data-side="right"] { right: 15.5%; --figure: calc(clamp(44px, 4cqw, 70px) * .8); }
+/* Rechts steht die Szene unter dem Lautstärkeregler und ist deshalb etwas kleiner. */
+/* Weicher Kontaktschatten unter der Szene. */
+[data-appearance="christmas"] .seasonal-vignette::before {
+  content: "";
+  position: absolute;
+  left: 4%;
+  right: 4%;
+  bottom: calc(var(--figure) * .04);
+  height: calc(var(--figure) * .26);
+  border-radius: 50%;
+  background: radial-gradient(closest-side, #000a, #0000);
+}
+/* Schneekante vor den Füßen: Die Figuren stehen im Schnee, nicht darauf. */
+[data-appearance="christmas"] .seasonal-vignette::after {
+  content: "";
+  position: absolute;
+  z-index: 4;
+  left: -6%;
+  right: -6%;
+  bottom: calc(var(--figure) * -.05);
+  height: calc(var(--figure) * .3);
+  background: url('./assets/xmas-snow.png') center bottom / auto 100% repeat-x;
+  /* Weich auslaufend, damit sie mit der Schneeschicht verschmilzt. */
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
+}
+[data-appearance="christmas"] .seasonal-vignette .seasonal-figure { bottom: 0; filter: drop-shadow(0 2px 3px #0009); }
+[data-appearance="christmas"] .seasonal-figure[data-figure="geschenk-schneeflocken"] { left: 0; height: calc(var(--figure) * 1.02); aspect-ratio: 407 / 472; z-index: 2; background-image: url('./assets/xmas-geschenk-schneeflocken.png'); }
+[data-appearance="christmas"] .seasonal-figure[data-figure="geschenk-sterne"] { left: 50%; height: calc(var(--figure) * .7); aspect-ratio: 228 / 292; z-index: 3; background-image: url('./assets/xmas-geschenk-sterne.png'); }
+[data-appearance="christmas"] .seasonal-figure[data-figure="geschenk-tannen"] { left: 26%; height: calc(var(--figure) * 1.12); aspect-ratio: 388 / 422; z-index: 1; background-image: url('./assets/xmas-geschenk-tannen.png'); }
+[data-appearance="christmas"] .seasonal-figure[data-figure="geschenk-goldstreifen"] { left: 0; height: calc(var(--figure) * .82); aspect-ratio: 312 / 379; z-index: 2; background-image: url('./assets/xmas-geschenk-goldstreifen.png'); }
+[data-appearance="christmas"] .seasonal-figure[data-figure="geschenk-creme"] { left: 62%; height: calc(var(--figure) * .66); aspect-ratio: 286 / 327; z-index: 3; background-image: url('./assets/xmas-geschenk-creme.png'); }
+@container (width < 76.25rem) {
+  /* Am Handy ist unter dem Lautstärkeregler kein Platz für die Szenen. */
+  [data-appearance="christmas"] .seasonal-vignette { display: none; }
+}
+[data-appearance="christmas"] .radio-deck :is(.brand-mark, .radio-listener-brand) { display: none; }
+[data-appearance="christmas"] .radio-deck :is(.now-playing, .show-program, .disc-zone) { position: relative; z-index: 1; }
+[data-appearance="christmas"] .radio-deck .disc-zone {
+  grid-area: 1 / 1;
+  width: 100%;
+  height: auto;
+  min-height: var(--wreath-size);
+  align-self: stretch;
+}
+[data-appearance="christmas"] .disc-zone::before { content: none; }
+[data-appearance="christmas"] .radio-shell .play-button {
+  color: #ffe8b1;
+  border: 0;
+  /* Der schmale Kranz liegt direkt auf der Metalltafel, ohne dunkle Innenscheibe. */
+  background: none;
+  box-shadow: none;
+}
+[data-appearance="christmas"] .radio-shell .play-button::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  background: url('./assets/xmas-kranz-schmal.png') center / contain no-repeat;
+  box-shadow: none;
+}
+[data-appearance="christmas"] .radio-shell .play-button::before { content: none; }
+[data-appearance="christmas"] .radio-shell .play-button:hover { color: #fff4d5; filter: brightness(1.12); }
+[data-appearance="christmas"] .radio-shell .play-button:active { filter: brightness(.89); }
+[data-appearance="christmas"] .radio-shell .play-button svg { width: 40%; height: 40%; filter: drop-shadow(0 2px 4px #000c); }
+[data-appearance="christmas"] .radio-shell[data-playing="true"] .play-button svg { filter: drop-shadow(0 0 3px #ffcb72); }
+[data-appearance="christmas"] .radio-shell .play-button:disabled { color: #a88d64; }
+[data-appearance="christmas"] .radio-deck .now-playing {
+  grid-area: 1 / 2;
+  align-self: center;
+  padding: 0;
+  text-align: center;
+}
+[data-appearance="christmas"] .radio-deck .show-program {
+  grid-area: 2 / 1 / auto / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto auto;
+  align-self: center;
+  gap: 0;
+  text-align: center;
+}
+[data-appearance="christmas"] .radio-deck .show-context {
+  grid-area: 1 / 1;
+  padding: 0;
+  max-height: none;
+}
+[data-appearance="christmas"] .radio-deck :is(.now-playing, .show-context) .mini-label {
+  color: var(--christmas-gold);
+  font: 700 clamp(.78rem, 1.14cqw, 1rem)/1.2 Outfit, sans-serif;
+  letter-spacing: .025em;
+  margin: 0 0 4px;
+}
+[data-appearance="christmas"] .radio-deck :is(.track-title, .track-subtitle, .show-title, .show-note) {
+  position: static;
+  display: block;
+  height: auto;
+  max-height: none;
+  margin: 0;
+  overflow: visible;
+  overflow-wrap: anywhere;
+  color: var(--christmas-cream);
+}
+[data-appearance="christmas"] .radio-deck .track-title { font-size: clamp(1.16rem, 2.23cqw, 2.1rem); font-weight: 700; }
+[data-appearance="christmas"] .radio-deck .track-subtitle { font-size: clamp(.95rem, 1.22cqw, 1.25rem); font-weight: 400; }
+/* Das kompakte Profil wächst mit dem Text und behält die volle Größe; nur das breite Profil
+   überlässt zu lange Angaben dem Einpassen durch player-title-fit.js. */
+@container (width < 76.25rem) {
+  [data-appearance="christmas"] .radio-deck .track-title { font-size: clamp(1.16rem, 2.23cqw, 2.1rem) !important; }
+  [data-appearance="christmas"] .radio-deck .track-subtitle { font-size: clamp(.95rem, 1.22cqw, 1.25rem) !important; }
+}
+[data-appearance="christmas"] .radio-deck .show-title { font-size: clamp(1rem, 1.51cqw, 1.4rem); font-weight: 650; }
+[data-appearance="christmas"] .radio-deck .show-note { font-size: clamp(.875rem, 1.24cqw, 1.35rem); font-style: italic; margin-top: 3px; }
+[data-appearance="christmas"] .radio-deck .show-note::before { content: '♪ '; color: var(--christmas-gold); }
+[data-appearance="christmas"] .radio-deck [data-mode="live"] .show-note { color: #ff9a8f; }
+[data-appearance="christmas"] .radio-deck .volume-control {
+  grid-area: 2 / 1;
+  width: min(100%, 18rem);
+  height: auto;
+  gap: 5px;
+}
+[data-appearance="christmas"] .radio-deck .volume-knob { width: 48px; height: 48px; color: var(--christmas-gold); }
+[data-appearance="christmas"] .radio-deck .volume-knob::before { inset: 5px; border-color: var(--festive-edge); background: #101010; }
+[data-appearance="christmas"] .radio-deck .volume-knob[aria-pressed="true"] { color: #ff9a8f; }
+[data-appearance="christmas"] .radio-deck .volume-value {
+  width: auto;
+  min-width: 3em;
+  padding: 3px 6px;
+  border: 1px solid #bd8039;
+  border-radius: 7px;
+  background: #1b130c;
+  color: var(--christmas-gold);
+  font-size: .875rem;
+}
+[data-appearance="christmas"] .radio-deck .volume-range {
+  height: 48px;
+  min-width: 48px;
+  max-width: none;
+  padding-block: 21px;
+  background-image: linear-gradient(90deg, #ffd779 0 var(--volume-low, 10%),
+    #57422b var(--volume-low, 10%) var(--volume-warning-start, 60%),
+    #ff8a7e var(--volume-warning-start, 60%) var(--volume-high, 60%), #57422b var(--volume-high, 60%));
+}
+[data-appearance="christmas"] .radio-deck .volume-range::-webkit-slider-thumb { border-color: transparent; background: url('./assets/xmas-reglergriff.png') center / contain no-repeat; }
+[data-appearance="christmas"] .radio-deck .volume-range::-moz-range-thumb { border-color: transparent; background: url('./assets/xmas-reglergriff.png') center / contain no-repeat; }
+[data-appearance="christmas"] .radio-deck .radio-controls {
+  grid-area: 3 / 1;
+  height: auto;
+  padding: 0;
+  border: 0;
+}
+[data-appearance="christmas"] .radio-controls:has(.own-wish[hidden]) { display: none; }
+[data-appearance="christmas"] .radio-shell .ticker { margin-top: 8px; border-radius: 12px; background-color: #131313; }
+@container (width < 76.25rem) {
+  /* Kompakt: Kranz, Titel, Thema und Lautstärke auf einer gemeinsamen Mittelachse untereinander. */
+  [data-appearance="christmas"] .radio-shell .radio-deck { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto auto; }
+  [data-appearance="christmas"] .radio-deck .disc-zone { grid-area: 1 / 1; }
+  [data-appearance="christmas"] .radio-deck .now-playing { grid-area: 2 / 1; }
+  [data-appearance="christmas"] .radio-deck .show-program { grid-area: 3 / 1; }
+}
+@container (50rem <= width < 76.25rem) {
+  /* Auf mittleren Desktopflächen nutzen Titel, Kranz und Sendung eine gemeinsame Zeile. */
+  [data-appearance="christmas"] .radio-shell .radio-deck {
+    --deck-width: 100cqw;
+    --garland-width: clamp(110px, 14cqw, 150px);
+    --wreath-size: clamp(84px, 10cqw, 110px);
+    grid-template-columns: minmax(0, 1fr) var(--wreath-size) minmax(0, 1fr);
+    grid-template-rows: minmax(var(--wreath-size), auto);
+    gap: 0 12px;
+    padding: 30px clamp(32px, 5cqw, 54px);
+  }
+  [data-appearance="christmas"] .radio-deck .now-playing { grid-area: 1 / 1; }
+  [data-appearance="christmas"] .radio-deck .disc-zone { grid-area: 1 / 2; }
+  [data-appearance="christmas"] .radio-deck .show-program { grid-area: 1 / 3; }
+}
+@container (max-width: 18rem) {
+  [data-appearance="christmas"] .radio-shell .radio-deck { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto auto; }
+  [data-appearance="christmas"] .radio-deck .disc-zone { grid-area: 1 / 1; }
+  [data-appearance="christmas"] .radio-deck .now-playing { grid-area: 2 / 1; }
+  [data-appearance="christmas"] .radio-deck .show-program { grid-area: 3 / 1; }
+}
+@container (min-width: 76.25rem) {
+  [data-appearance="christmas"] .radio-deck .track-title[data-placeholder] {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+    font-size: clamp(.875rem, 1.42cqw, 1.5rem) !important;
+  }
+  [data-appearance="christmas"] .radio-shell .radio-deck {
+    --christmas-profile: wide;
+    --deck-width: 100cqw;
+    --garland-width: clamp(150px, 13cqw, 280px);
+    --plate-rim: clamp(18px, 1.9cqw, 30px);
+    /* Die Innenkante des Tafelrands liegt bei 20 % der Randbreite; dort liegt der Schnee auf. */
+    --floor-inset: calc(var(--plate-rim) * .2);
+    --wreath-size: clamp(118px, 11.4cqw, 178px);
+    grid-template-columns: minmax(0, 14fr) minmax(0, 26fr) minmax(0, 20fr) minmax(0, 26fr) minmax(0, 14fr);
+    grid-template-rows: minmax(var(--wreath-size), auto);
+    gap: 0 8px;
+    min-height: clamp(176px, 14cqw, 260px);
+    padding: clamp(22px, 2.6cqw, 36px) clamp(30px, 3.6cqw, 52px);
+  }
+  [data-appearance="christmas"] .radio-deck :is(.brand-mark, .radio-listener-brand) {
+    position: relative;
+    display: block;
+    padding: 0;
+    grid-row: 1;
+    width: 100%;
+    z-index: 1;
+  }
+  [data-appearance="christmas"] .radio-deck .brand-mark { grid-column: 1; }
+  [data-appearance="christmas"] .radio-deck .radio-listener-brand { grid-column: 5; }
+  [data-appearance="christmas"] .radio-deck :is(.brand-mark, .radio-listener-brand) img { width: 100%; height: clamp(100px, 10.6cqw, 160px); object-fit: contain; }
+  /* Die Logos rücken innerhalb ihrer Spalte von den Eckmotiven weg zur Mitte. */
+  [data-appearance="christmas"] .radio-deck .brand-mark img { object-position: 85% 50%; }
+  [data-appearance="christmas"] .radio-deck .radio-listener-brand img { object-position: 15% 50%; }
+  /* Zierlicher Lautstärkeregler; die Trefferflächen bleiben 48 px groß. */
+  [data-appearance="christmas"] .radio-deck .volume-control { width: min(100%, 15rem); gap: 2px; }
+  [data-appearance="christmas"] .radio-deck .volume-knob::before { inset: 10px; }
+  [data-appearance="christmas"] .radio-deck .volume-knob svg { width: 15px; height: 15px; }
+  [data-appearance="christmas"] .radio-deck .volume-range { padding-block: 22px; }
+  [data-appearance="christmas"] .radio-deck .volume-value { min-width: 2.6em; padding: 1px 4px; border-radius: 5px; font-size: .75rem; }
+  [data-appearance="christmas"] .radio-deck .disc-zone { grid-area: 1 / 3; }
+  /* Breit: genietete Metalltafel als 9-Slice; Nieten in den Ecken bleiben unverzerrt. */
+  [data-appearance="christmas"] .radio-deck .seasonal-player-face {
+    border: 0;
+    border-radius: 0;
+    background: none;
+    border-image: url('./assets/xmas-tafel.png') 44 fill / var(--plate-rim) stretch;
+    box-shadow: none;
+    filter: drop-shadow(0 10px 18px #0008);
+  }
+  [data-appearance="christmas"] .radio-deck .now-playing { grid-area: 1 / 2; padding-inline: 6px; }
+  /* Titel und Interpret erhalten feste Höchsthöhen, damit die Leiste flach bleibt;
+     längere Angaben verkleinert player-title-fit.js. */
+  /* Der kleine Innenabstand nimmt den Glyphenüberhang der fetten Schrift auf, damit kurze Titel voll groß bleiben. */
+  [data-appearance="christmas"] .radio-deck .track-title:not([data-placeholder]) {
+    box-sizing: border-box; max-height: 3.8cqw; padding-block: .06em; overflow: hidden;
+  }
+  [data-appearance="christmas"] .radio-deck .track-subtitle { max-height: max(1.7cqw, 20px); overflow: hidden; }
+  [data-appearance="christmas"] .radio-deck :is(.track-title, .track-subtitle)[data-fit-overflow="true"] { overflow-y: auto; scrollbar-width: none; }
+  [data-appearance="christmas"] .radio-deck .show-program { grid-area: 1 / 4; padding-inline: 4px; }
+  [data-appearance="christmas"] .radio-deck .show-context .mini-label {
+    font-size: clamp(.78rem, 1.04cqw, .875rem); line-height: 1.05; margin-bottom: 2px;
+  }
+  [data-appearance="christmas"] .radio-deck .show-title { line-height: 1.08; }
+  [data-appearance="christmas"] .radio-deck .show-note {
+    font-size: clamp(.8rem, 1.11cqw, .9375rem); line-height: 1.09; margin-top: 2px;
+  }
+}
+
+@container (76.25rem <= width < 83.75rem) {
+  [data-appearance="christmas"] .radio-deck .show-context .mini-label { transform: translateY(3px); }
+}
+
+[data-appearance="christmas"] #start .hero-stage {
+  position: relative;
+  inset: auto;
+  aspect-ratio: 1672 / 941;
+  background: url('./assets/designs-weihnachten.webp') center / contain no-repeat;
+}
+[data-appearance="christmas"] #start .stage-illustration {
+  visibility: hidden;
+}
+.designs-layout {
+  display: grid;
+  grid-template-columns: minmax(220px, .65fr) minmax(0, 1.35fr);
+  align-items: start;
+  gap: clamp(24px, 4vw, 64px);
+}
+.designs-heading h2 {
+  margin: 0 0 20px;
+  color: var(--gold);
+  font: 600 max(36px, calc(var(--content-heading) * .82))/1.15 Outfit, "Segoe UI", sans-serif;
+}
+.designs-heading p {
+  margin: 0;
+  color: #bab8b2;
+  font-size: 17px;
+  line-height: 1.7;
+}
+.designs-settings { min-width: 0; max-width: 760px; }
+.designs-option {
+  display: grid;
+  grid-template-columns: minmax(140px, 38%) minmax(0, 1fr);
+  overflow: hidden;
+  border: 1px solid #6b5935;
+  border-radius: 18px;
+  background: linear-gradient(145deg, #1d1c1a, #111);
+  color: #f5ead5;
+  box-shadow: 0 16px 40px #0006;
+}
+.designs-art {
+  min-height: 200px;
+  background:
+    linear-gradient(90deg, transparent 68%, #171615),
+    url('./assets/designs-weihnachten.webp') center / cover no-repeat;
+}
+.designs-details { padding: clamp(20px, 3vw, 32px); }
+.designs-eyebrow { margin: 0 0 10px; color: var(--gold); font-size: 12px; font-weight: 700; letter-spacing: .12em; }
+.designs-details h3 { margin: 0 0 8px; color: #fff0d6; font-size: clamp(22px, 2vw, 28px); line-height: 1.2; }
+.designs-details > p:not(.designs-eyebrow) { margin: 0; color: #c9c3b8; line-height: 1.5; }
+.designs-control {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid #ffffff20;
+  font-weight: 600;
+  cursor: pointer;
+}
+.designs-control input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.designs-switch { position: relative; flex: 0 0 52px; height: 30px; border: 1px solid #82745c; border-radius: 999px; background: #37332c; transition: background .2s; }
+.designs-switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: #f5ead5; transition: transform .2s; }
+.designs-control input:checked + .designs-switch { background: #e4b75e; border-color: #e4b75e; }
+.designs-control input:checked + .designs-switch::after { transform: translateX(22px); background: #211b10; }
+.designs-control input:focus-visible + .designs-switch { outline: 2px solid var(--gold); outline-offset: 4px; }
+.designs-control input:disabled + .designs-switch { opacity: .5; }
+#seasonal-feedback:not(:empty) { margin-top: 8px; color: #bab8b2; }
+
+/* Gemeinsame Weihnachtsoptik für Kopf, Inhaltsseiten und redaktionelle Werkzeuge. */
+html[data-appearance="christmas"] {
+  --canvas: #101010;
+  --deck: #131313;
+  --text: #fff0d6;
+  --muted: #d8c8b4;
+  --gold: #ffd37f;
+  --line: #81613d99;
+  --festive-edge: #81613d;
+  --festive-surface: linear-gradient(155deg, #151515, #101010 65%, #131313);
+  --festive-button: linear-gradient(180deg, #fade9d, #eeb762);
+  --festive-rule: linear-gradient(90deg, transparent, #81613d 20%, #ffd37f 50%, #81613d 80%, transparent);
+  background-color: var(--canvas);
+}
+html[data-appearance="christmas"] body {
+  min-inline-size: 0;
+  isolation: isolate;
+  background-image:
+    radial-gradient(ellipse at 13% 100%, #ffd37f0b, transparent 32%),
+    radial-gradient(ellipse at 91% 100%, #ffd37f0b, transparent 32%);
+}
+.christmas-snowfall { display: none; }
+[data-appearance="christmas"] .christmas-snowfall {
+  display: block;
+  position: fixed;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  z-index: -1;
+  pointer-events: none;
+}
+[data-appearance="christmas"] .topbar {
+  position: relative;
+  border-color: var(--line);
+  border-image: var(--festive-rule) 1;
+}
+.topbar-brand { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; min-width: 0; max-width: 100%; padding-block: 6px; }
+@media (min-width: 1001px) {
+  .topbar:has(.editor-toolbar:not([hidden])) { flex-wrap: wrap; gap: 8px 24px; padding-block: 6px; }
+  .topbar:has(.editor-toolbar:not([hidden])) .topbar-brand { flex: 0 0 auto; }
+  .topbar:has(.editor-toolbar:not([hidden])) .nav { margin-left: auto; }
+}
+@media (max-width: 1000px) {
+  [data-appearance="christmas"] .topbar[data-menu-open="true"] {
+    row-gap: 10px;
+  }
+}
+@media (1000px < width <= 1200px) {
+  [data-appearance="christmas"] .topbar[data-editor-navigation="true"][data-menu-open="true"] { row-gap: 10px; }
+}
+[data-appearance="christmas"] :is(.nav a, .menu-button, .drawer-close, .week-switch button, .history-more) {
+  color: var(--text);
+  background: var(--festive-surface);
+  border-color: var(--festive-edge);
+}
+[data-appearance="christmas"] :is(.nav a, .menu-button, .drawer-close, .week-switch button, .history-more):hover:not(:disabled):not([aria-disabled="true"]) {
+  border-color: var(--gold);
+  box-shadow: inset 0 1px #ffd37f4d, 0 0 14px #ffd37f29;
+}
+[data-appearance="christmas"] .nav a[aria-current="page"],
+[data-appearance="christmas"] .nav a[aria-current="page"]:hover,
+[data-appearance="christmas"] :is(.panel-button:not(.panel-button-secondary), .wishbox-submit) {
+  color: #101010;
+  background: var(--festive-button);
+  border-color: var(--gold);
+}
+[data-appearance="christmas"] .nav a[aria-disabled="true"] { opacity: .59; }
+[data-appearance="christmas"] :is(.panel-button-secondary, .editor-draft-list button) {
+  background: var(--festive-surface) !important;
+  border-color: var(--festive-edge) !important;
+}
+[data-appearance="christmas"] :is(a, button, input, textarea, select, summary):focus-visible {
+  outline-color: var(--gold);
+}
+
+[data-appearance="christmas"] body[data-page]:not([data-page="start"]) main { position: relative; isolation: isolate; }
+[data-appearance="christmas"] body[data-page]:not([data-page="start"]) main::after {
+  --snow-corner-size: clamp(100px, min(26vw, 32svh), 330px);
+  content: "";
+  display: block;
+  position: absolute;
+  z-index: -1;
+  inset: auto 0 0;
+  inline-size: 100%;
+  block-size: var(--snow-corner-size);
+  /* Das 3:1-Motiv hat quadratische Enden. Nur das Schneefeld in der Mitte wächst mit der Seite. */
+  border-image: url('./assets/christmas-page-snow.png') 0 33.333333% fill / 0 var(--snow-corner-size) / 0 stretch;
+  pointer-events: none;
+}
+[data-appearance="christmas"] .history-card { background-color: var(--festive-surface); }
+[data-appearance="christmas"] :is(#page-team, #page-wunschbox, #page-sendeplan, #page-historie, #page-hoerercharts, #page-auswertung, #page-designs)
+  :is(.team-heading, .wishbox-heading, .schedule-head, .history-head, .charts-heading, .designs-heading) h2 {
+  color: var(--gold);
+  text-shadow: 0 2px 16px #ffd37f1f;
+}
+[data-appearance="christmas"] :is(.team-heading, .wishbox-heading, .schedule-head, .history-head, .charts-heading, .designs-heading)::after {
+  content: "";
+  display: block;
+  width: min(100%, 17rem);
+  height: 5px;
+  margin-top: 18px;
+  background:
+    radial-gradient(circle, #fff0d6 0 1px, #ffd37f 2px, transparent 4px) center / 8px 8px no-repeat,
+    var(--festive-rule) center / 100% 1px no-repeat;
+}
+[data-appearance="christmas"] .page-view :is(.team-heading, .wishbox-heading, .schedule-head, .history-head, .charts-heading) p {
+  color: var(--muted);
+}
+[data-appearance="christmas"] :is(.week-switch, .wishbox-card, .team-card, .team-local-editor, .schedule-edit-form,
+  .team-profile-dialog, .editor-drawer, .editor-toolbar, .charts-report, .designs-option, .page-welcome) {
+  background: var(--festive-surface);
+  border-color: var(--festive-edge);
+  color: var(--text);
+}
+[data-appearance="christmas"] :is(.wishbox-card, .schedule-plan-layout) {
+  --festive-card-padding: clamp(12px, 2vw, 24px);
+  padding: var(--festive-card-padding);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+[data-appearance="christmas"] .schedule-plan-layout { background: var(--festive-surface); }
+/* Gemeinsamer Kopfschmuck mit den Knuddels-Dialogen: Schleife, Tannenzweig und Schneekante. */
+[data-appearance="christmas"] :is(.wishbox-card, .schedule-plan-layout)::before {
+  --festive-bow-width: clamp(86px, 27vw, 134px);
+  content: "";
+  display: block;
+  block-size: calc(var(--festive-bow-width) * 425 / 620);
+  background:
+    url('./assets/xmas-corner-bow.png') left top / var(--festive-bow-width) auto no-repeat,
+    url('./assets/xmas-corner-fir.png') right top / clamp(76px, 24vw, 152px) auto no-repeat,
+    url('./assets/xmas-snow.png') center top / auto 8px repeat-x;
+  pointer-events: none;
+}
+[data-appearance="christmas"] :is(.wishbox-card, .schedule-plan-layout)::before {
+  margin: calc(-1 * var(--festive-card-padding)) calc(-1 * var(--festive-card-padding)) 0;
+  border-radius: 13px 13px 0 0;
+}
+[data-appearance="christmas"] :is(.page-view, .editor-drawer, .editor-toolbar, .team-profile-dialog)
+  :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), select, textarea) {
+  background-color: #101010;
+  border-color: var(--festive-edge);
+  color: var(--text);
+}
+[data-appearance="christmas"] :is(.page-view, .editor-drawer, .editor-toolbar) :is([type="checkbox"], [type="radio"]) {
+  accent-color: var(--gold);
+}
+[data-appearance="christmas"] :is(.schedule-columns, .schedule-entry, .history-table th, .history-table td,
+  .history-actions, .charts-songs, .chart-song, .charts-report-wrap, .charts-report td, .wishbox-status) {
+  border-color: var(--line);
+}
+[data-appearance="christmas"] :is(.schedule-entry, .history-row, .chart-song):nth-child(even) { background-color: #ffffff08; }
+[data-appearance="christmas"] :is(.schedule-topic:not(.schedule-topic-empty), .team-card-link, .chart-song h3) { color: var(--gold); }
+[data-appearance="christmas"] .charts-report th { background: #151515; }
+[data-appearance="christmas"] .chart-stars { background: var(--festive-surface); border-color: var(--festive-edge); }
+[data-appearance="christmas"] .chart-star-label svg { display: none; }
+[data-appearance="christmas"] .chart-star-label::before {
+  content: "";
+  display: block;
+  inline-size: 76%;
+  block-size: 76%;
+  background: url('./assets/xmas-kugel.png') center / contain no-repeat;
+  filter: saturate(.12) brightness(1.2);
+}
+[data-appearance="christmas"] .chart-star-label[data-active="true"]::before { filter: none; }
+[data-appearance="christmas"] .chart-stars[data-preview="true"] .chart-star-label[data-active="true"]::before { filter: brightness(1.16); }
+@container (max-width: 263px) {
+  [data-appearance="christmas"] .chart-song { padding-inline: 0; }
+  [data-appearance="christmas"] .chart-stars { padding-inline: 2px; }
+}
+[data-appearance="christmas"] .team-profile-dialog::backdrop { background: #000c; }
+@media (max-width:760px) {
+  [data-appearance="christmas"] .charts-report { background: transparent; }
+  [data-appearance="christmas"] .charts-report tbody tr { background: var(--festive-surface); border-color: var(--line); }
+}
+@media (max-width: 1000px) {
+  .designs-layout { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 480px) {
+  .designs-option { grid-template-columns: 1fr; }
+  .designs-art { min-height: 140px; }
+}

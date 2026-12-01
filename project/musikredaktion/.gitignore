@@ -1,0 +1,51 @@
+**/bin/
+**/obj/
+# Lokale Prüfdateien enthalten echte Audiodateien und persönliche Dateipfade.
+/project/Aufbereitung.Tests/
+# Private Übergabenotizen enthalten lokale Kontoinformationen.
+/FORTSETZUNGSPLAN.md
+*.user
+*.suo
+*.log
+*.mp3
+# Ausschließlich die dokumentierten selbst erzeugten Testtöne werden versioniert.
+!/project/MischWerk.Musikredaktion.Tests/Fixtures/testton.mp3
+!/project/MischWerk.Musikredaktion.Tests/Fixtures/ramp-clock-2000ms.mp3
+*.flac
+*.wav
+!/project/MischWerk.Musikredaktion.Tests/Fixtures/schnitt-sprache.wav
+*.m4a
+*.m4b
+*.m4p
+*.mp4
+*.aac
+*.ogg
+*.opus
+*.wma
+*.aif
+*.aiff
+*.ape
+*.mpc
+*.wv
+*.tta
+*.dsf
+*.dff
+*.mka
+*.db
+*.sqlite*
+.env
+.env.*
+!.env.example
+firebase-config.json
+appsettings.local.json
+session.bin
+*.credentials
+*.pfx
+*.p12
+*.pem
+*.key
+*.jks
+*.keystore
+# Python-Zwischenstände gehören nicht zu den Build-Eingaben.
+__pycache__/
+*.pyc

@@ -1,0 +1,62 @@
+name: Live Studio prüfen
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'project/live-studio/**'
+      - 'project/docs/**'
+      - 'project/android-radio/project/docs/STUDIO_BROADCAST_CONTRACT.md'
+      - 'project/android-radio/project/firebase/test-support/studio-v2*.json'
+      - 'project/contracts/**'
+      - 'project/android-radio/project/firebase/firestore.rules'
+      - 'project/android-radio/project/firebase/storage.rules'
+      - 'agent-rules.json'
+      - '.github/workflows/**'
+  pull_request:
+    paths:
+      - 'project/live-studio/**'
+      - 'project/docs/**'
+      - 'project/android-radio/project/docs/STUDIO_BROADCAST_CONTRACT.md'
+      - 'project/android-radio/project/firebase/test-support/studio-v2*.json'
+      - 'project/contracts/**'
+      - 'project/android-radio/project/firebase/firestore.rules'
+      - 'project/android-radio/project/firebase/storage.rules'
+      - 'agent-rules.json'
+      - '.github/workflows/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        shell: pwsh
+    env:
+      MISCHWERK_FIREBASE_CONFIG_JSON: '{"apiKey":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA","projectId":"radio-mischwerk"}'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: project/live-studio/project/package-lock.json
+      - uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5.4.0
+        with:
+          dotnet-version: '10.0.x'
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5.7.0
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Vollständig prüfen und Installer bauen
+        run: ./project/live-studio/project/build.ps1 -OutputDirectory "$PWD/build/live-studio/ci-release"
+      - name: Systeminstallation, App-Start, Update und Deinstallation isoliert prüfen
+        run: ./project/live-studio/project/scripts/Test-Installer.ps1
+      - name: Unveränderte Quelldateien bestätigen
+        run: |
+          $changes = git status --porcelain --untracked-files=normal
+          if ($LASTEXITCODE -ne 0) { throw 'Git-Status konnte nicht gelesen werden.' }
+          if ($changes) { throw "Der Build hat Quelldateien verändert oder neue Dateien erzeugt: $changes" }

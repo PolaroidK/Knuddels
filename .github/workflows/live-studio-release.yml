@@ -1,0 +1,72 @@
+name: MischWerk Live Studio – Release
+on:
+  push:
+    tags: ['live-studio/v*']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        shell: pwsh
+    env:
+      MISCHWERK_FIREBASE_CONFIG_JSON: ${{ secrets.MISCHWERK_FIREBASE_CONFIG_JSON }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: project/live-studio/project/package-lock.json
+      - uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5.4.0
+        with:
+          dotnet-version: '10.0.x'
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5.7.0
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Vollständig prüfen und Installer bauen
+        run: ./project/live-studio/project/build.ps1 -OutputDirectory "$PWD/build/live-studio/ci-release"
+      - name: Systeminstallation, App-Start, Update und Deinstallation isoliert prüfen
+        run: ./project/live-studio/project/scripts/Test-Installer.ps1
+      - name: Unveränderte Quelldateien bestätigen
+        run: |
+          $changes = git status --porcelain --untracked-files=normal
+          if ($LASTEXITCODE -ne 0) { throw 'Git-Status konnte nicht gelesen werden.' }
+          if ($changes) { throw "Der Build hat Quelldateien verändert oder neue Dateien erzeugt: $changes" }
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        with:
+          name: MischWerk-Live-Studio-Windows
+          path: build/live-studio/ci-release/MischWerk-Live-Studio-Setup.exe
+          if-no-files-found: error
+          retention-days: 1
+  publish:
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/live-studio/v')
+    needs: windows
+    runs-on: windows-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      actions: read
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
+        with:
+          name: MischWerk-Live-Studio-Windows
+          path: build/live-studio/ci-release
+      - name: Release veröffentlichen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $package=Get-Content project/live-studio/project/package.json -Raw | ConvertFrom-Json
+          ./project/tools/Publish-WindowsInstaller.ps1 -Area live-studio -Version $package.shortVersion -Title 'MischWerk Live Studio' -Installer 'build/live-studio/ci-release/MischWerk-Live-Studio-Setup.exe' -Notes 'project/live-studio/project/docs/RELEASE.md'

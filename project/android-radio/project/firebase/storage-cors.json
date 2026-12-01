@@ -1,0 +1,8 @@
+[
+  {
+    "origin": ["https://radio-mischwerk.de", "https://radio-mischwerk.web.app", "https://radio-mischwerk.firebaseapp.com", "http://127.0.0.1:18765", "http://localhost:18765"],
+    "method": ["GET", "HEAD"],
+    "responseHeader": ["Content-Type"],
+    "maxAgeSeconds": 3600
+  }
+]

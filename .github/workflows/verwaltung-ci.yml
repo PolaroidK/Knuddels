@@ -1,0 +1,71 @@
+name: Verwaltung prüfen und paketieren
+on:
+  push:
+    branches: [main]
+    tags: ['verwaltung/v*']
+    paths:
+      - 'project/verwaltung/**'
+      - 'project/docs/**'
+      - 'project/android-radio/project/firebase/functions/permissions.js'
+      - 'project/android-radio/project/firebase/functions-desktop/**'
+      - 'agent-rules.json'
+      - '.github/workflows/**'
+  pull_request:
+    paths:
+      - 'project/verwaltung/**'
+      - 'project/docs/**'
+      - 'project/android-radio/project/firebase/functions/permissions.js'
+      - 'project/android-radio/project/firebase/functions-desktop/**'
+      - 'agent-rules.json'
+      - '.github/workflows/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  windows:
+    if: ${{ !startsWith(github.ref, 'refs/tags/verwaltung/v') }}
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5.4.0
+        with:
+          global-json-file: project/verwaltung/global.json
+      - name: Release, Fachprüfungen, Oberfläche und Installer ohne Produktionsverbindung
+        shell: pwsh
+        run: ./project/verwaltung/project/scripts/Build-Release.ps1 -PreviewPackage
+  release:
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/verwaltung/v')
+    runs-on: windows-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5.4.0
+        with:
+          global-json-file: project/verwaltung/global.json
+      - name: Nutzbaren Installer mit freigegebener Clientverbindung vollständig prüfen
+        shell: pwsh
+        env:
+          FIREBASE_CLIENT: ${{ secrets.MISCHWERK_FIREBASE_CLIENT }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if ([string]::IsNullOrWhiteSpace($env:FIREBASE_CLIENT)) { throw 'MISCHWERK_FIREBASE_CLIENT fehlt.' }
+          New-Item -ItemType Directory -Path build/verwaltung -Force | Out-Null
+          $clientSource = Join-Path $PWD 'build/verwaltung/ci-client-source.json'
+          try {
+            $env:FIREBASE_CLIENT | Set-Content -LiteralPath $clientSource -Encoding utf8
+            ./project/verwaltung/project/scripts/Build-Release.ps1 -FirebaseConfigPath $clientSource
+          }
+          finally { Remove-Item -LiteralPath $clientSource -ErrorAction SilentlyContinue }
+      - name: Geprüfte Setup-EXE am passenden Versionstag veröffentlichen und herunterladen
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: ./project/verwaltung/project/scripts/Publish-GitHubRelease.ps1

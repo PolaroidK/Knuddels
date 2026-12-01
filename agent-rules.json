@@ -3,7 +3,8 @@
  "standard_source": {
   "file_name": "Standards für Github.json",
   "version": 3,
-  "sha256": "d7fb5830b3d9cc47af02f9acfa442c1f9ba1d919ab384e3f88c23d3589c64ff8"
+  "sha256": "d7fb5830b3d9cc47af02f9acfa442c1f9ba1d919ab384e3f88c23d3589c64ff8",
+  "common_standard_sha256": "2f38fa344159b809c7cce968603a389f8f21a04fa80d7ecbffe6fb5bca98c985"
  },
  "common_standard": {
   "name": "Verbindlicher vollständiger Repository-, Projekt-, Qualitäts-, Pflege- und Auslieferungsstandard",
@@ -808,12 +809,13 @@
  },
  "repository_rules": {
   "scope": ".",
+  "rules_file": "agent-rules.json",
   "includes_descendants": true,
   "sections": [
    {
     "title": "Produkte und Bereiche",
     "content": [
-     "PolaroidK/Knuddels ist das gemeinsame Repository von zehn eigenständig versionierten Produktbereichen nach common_standard.prompt.multi_product_repositories. Jeder Bereich besitzt genau einen area_rules-Eintrag mit seiner Bereichswurzel project/<bereich> als scope.",
+     "PolaroidK/Knuddels ist das gemeinsame Repository von vierzehn eigenständig versionierten Produktbereichen nach common_standard.prompt.multi_product_repositories. Jeder Bereich besitzt genau einen area_rules-Eintrag mit seiner Bereichswurzel project/<bereich> als scope.",
      "project/hall-of-games: Knuddels-UserApp HOG für den Channel Hall of Games (Servercode für die Knuddels-Laufzeit, HTML-Oberfläche, Node.js-Werkzeuge).",
      "project/michasecke: Knuddels-UserApp Michasecke, digitales Wohnzimmer für den Channel michasecke.",
      "project/only-men: Knuddels-UserApp OnlyMen, Kontaktlounge für altersverifizierte Männer ab 18.",
@@ -825,7 +827,8 @@
      "project/anti-extremismus-tool: AntiExtremismusTool (AET), Windows-Programm (C#/WPF, .NET 10) zur lokalen Einordnung von Chattexten nach dem Moderationskatalog; führt keine Sanktionen aus.",
      "Gemeinsame Orte außerhalb der Bereiche: project/api (die externen Knuddels-Repositories UserApps und UserApps.wiki als Submodule, nur Lesereferenz, werden hier nicht verändert), project/assets (gemeinsame Ressourcen des Stamms: knuddels-header.html als Quelle und knuddels-header.png als gerendertes Kopfbild der README) und project/tools (bereichsübergreifende Werkzeuge: check-repository.mjs, cleanup-artifacts.cjs mit Test, render-header.mjs). Das Kopfbild wird mit node project/tools/render-header.mjs aus den Logos der Bereiche neu erzeugt (Playwright-Stand des Bereichs browser-scripts, Microsoft Edge headless); bei geänderten Logos neu rendern.",
      "Die frühere UserApp K-UA-HartundHerzlich existiert nicht mehr und wird nirgends mehr referenziert. Das fremde Repository MischWerk (YvesBerlin1990) ist seit dem 30. November 2026 vom Emulator abgekoppelt und wird später auf eigenen Auftrag neu eingehängt.",
-     "MischWerk ist eine vierte Knuddels-UserApp. Entwurf und Entwicklung stammen von YvesBerlin1990; die Rechte liegen bei Radio MischWerk (YvesBerlin1990). Die geltenden Projekt- und Lizenzregeln stehen im Bereich project/mischwerk."
+     "MischWerk ist eine vierte Knuddels-UserApp. Entwurf und Entwicklung stammen von YvesBerlin1990; die Rechte liegen bei Radio MischWerk (YvesBerlin1990). Die geltenden Projekt- und Lizenzregeln stehen im Bereich project/mischwerk.",
+     "Die vier weiteren MischWerk-Bereiche sind project/live-studio, project/musikredaktion, project/verwaltung und project/android-radio mit Android/Wear, Homepage und gemeinsamem Firebase-Backend."
     ],
     "sections": []
    },
@@ -841,11 +844,12 @@
    {
     "title": "Struktur und dokumentierte Abweichung",
     "content": [
-     "Alle zehn Bereichswurzeln enthalten noch die innere project/-Ebene ihres früheren Einzel-Repositorys, etwa project/hall-of-games/project/. Das ist eine vorübergehende dokumentierte Abweichung von der flachen Zielstruktur; die area_rules nennen je Bereich das Arbeitsverzeichnis, bei MischWerk project/mischwerk/project/userapp und beim Emulator project/emulator/project/Emulator. Die Abflachung erfolgt nur auf eigenen Auftrag je Bereich zusammen mit allen Build-, Workflow-, Skript- und Dokumentationspfaden.",
+     "Alle vierzehn Bereichswurzeln enthalten noch die innere project/-Ebene ihres früheren Einzel-Repositorys, etwa project/hall-of-games/project/. Das ist eine vorübergehende dokumentierte Abweichung von der flachen Zielstruktur; die area_rules nennen je Bereich das Arbeitsverzeichnis, bei MischWerk project/mischwerk/project/userapp und beim Emulator project/emulator/project/Emulator. Die Abflachung erfolgt nur auf eigenen Auftrag je Bereich zusammen mit allen Build-, Workflow-, Skript- und Dokumentationspfaden.",
      "Temporäre Ausgaben liegen ausschließlich unter build/<bereich>/ im Repository-Stamm (ignoriert). Werkzeuge bilden diesen Pfad relativ zur eigenen Skript- oder Bereichswurzel, nie relativ zum Aufrufverzeichnis. Werkzeugeigene, ignorierte Ausgabeorte innerhalb der Bereiche sind in den area_rules benannt (node_modules/, __pycache__/, project/emulator/project/Emulator/data/ und reports/, .local/ für lokale Konfiguration).",
      "Hall of Games, Michasecke und OnlyMen erzeugen ihre FTP-Kandidaten ausschließlich unter build/<bereich>/dist; diese Kandidaten sind nicht versioniert. MischWerk behält seinen versionierten App-Arbeitsbestand und den bereichseigenen Paketbau. Fertige geprüfte persönliche Uploadstände und Freigaben liegen unter <Dokumente>\\Releases\\Knuddels User Apps. BrowserScripts behalten ihre versionierten installierbaren Userscripts unter dist/. Die anderen Bereiche besitzen keine versionierte dist/.",
      "Die Emulator-Laufzeit project/emulator/project/Emulator/ (server.js, package.json, runtime/) ist die gemeinsame Laufzeit der vier UserApps. Die Apps nutzen sie über relative Pfade aus ihrem Bereich; kein Submodul, keine Kopie, keine Verteilmaschinerie. Die Testsuite des Emulators läuft nur in dessen eigenem Workflow; die App-Workflows installieren die Laufzeit mit npm ci --ignore-scripts --prefix project/emulator/project/Emulator.",
-     "In der Bereichswurzel sind erlaubt: UEBERBLICK.md, project/, dist/ (nur mit Vertrag), CHANGELOG.md, LICENSE, THIRD_PARTY_NOTICES.md, SECURITY.md, Start-.cmd, .gitignore, .gitattributes, .editorconfig, global.json, NuGet.Config. Bereichs-.gitignore enthalten nur bereichseigene Ergänzungen; Bereichs-.gitattributes dürfen nur LF oder Binärdateien festlegen, keine CRLF-Umstellung (Stamm: * text=auto eol=lf, nur *.cmd und *.bat CRLF)."
+     "In der Bereichswurzel sind erlaubt: UEBERBLICK.md, project/, dist/ (nur mit Vertrag), CHANGELOG.md, LICENSE, THIRD_PARTY_NOTICES.md, SECURITY.md, Start-.cmd, .gitignore, .gitattributes, .editorconfig, global.json, NuGet.Config. Bereichs-.gitignore enthalten nur bereichseigene Ergänzungen; Bereichs-.gitattributes dürfen nur LF oder Binärdateien festlegen, keine CRLF-Umstellung (Stamm: * text=auto eol=lf, nur *.cmd und *.bat CRLF).",
+     "Gemeinsame MischWerk-Verträge und Fachanleitungen liegen in project/contracts und project/docs; Publish-Werkzeuge liegen in project/tools. Die führende Firebase-Quelle bleibt project/android-radio/project/firebase."
     ],
     "sections": []
    },
@@ -859,7 +863,8 @@
      "MyChannel Deploy übernimmt den Installer aus dem Lauf auf main, dessen Commit der Tag trägt; Tag und main werden deshalb gemeinsam gepusht (oder der Main-Workflow nach dem Tag per workflow_dispatch erneut gestartet).",
      "Fertige persönliche Auslieferungen bei beauftragter Auslieferung unter <Dokumente>\\Releases: Windows\\K-UserAppEmulator, Windows\\MyChannel Deploy, Windows\\KCode Studio, Windows\\Knuddels QuickKeys, Windows\\AntiExtremismusTool sowie Knuddels User Apps\\Hall of Games, Knuddels User Apps\\Michasecke und Knuddels User Apps\\OnlyMen mit Freigabedatei unter Knuddels User Apps\\.freigaben\\<Appname>.json nach common_standard.prompt.release_and_delivery.personal_knuddels_userapps. BrowserScripts haben auf Nutzerentscheid vom 15. November 2026 keine Releases-Ablage. <Dokumente> wird über den Windows Known Folder MyDocuments aufgelöst, nie über einen festen Benutzerpfad.",
      "Keine Windows-Codesignierung eingerichtet: alle Setups sind unsigniert. Ein Build, Tag oder Release löst keinen FTP-Upload, keinen Knuddels-Neustart und keine produktive Bereitstellung aus.",
-     "MischWerk führt Version 0.1.473 und Build 473 in project/mischwerk/project/userapp/package.json. Der vorgesehene Tag ist mischwerk/v0.1.473; ein Release und eine produktive Freigabe benötigen einen eigenen Auftrag."
+     "MischWerk führt Version 0.1.473 und Build 473 in project/mischwerk/project/userapp/package.json. Der vorgesehene Tag ist mischwerk/v0.1.473; ein Release und eine produktive Freigabe benötigen einen eigenen Auftrag.",
+     "Die MischWerk-Produkte führen getrennt Version 1.1; Android und Wear teilen Version und Build. Tags: live-studio/v1.1, musikredaktion/v1.1, verwaltung/v1.1 und android-radio/v1.1. Bestehende Releases bleiben bis zu einem gesondert geprüften Umzug unter ihrem bisherigen Repository erreichbar."
     ],
     "sections": []
    },
@@ -871,7 +876,8 @@
      "Die Artefaktbereinigung project/tools/cleanup-artifacts.cjs behält je Produktbereich höchstens den neuesten vollständig erfolgreichen Lauf innerhalb eines Tages. Die Bereiche liest sie aus den area_rules dieser Datei, die Zuordnung eines Laufs aus dem Präfix seiner Workflow-Datei; ohne eindeutige Zuordnung löscht sie nichts. Neue Workflows mit Artefakten müssen daher ein gültiges Bereichspräfix tragen. Derzeit lädt nur mychannel-deploy-windows.yml Artefakte hoch (Übergabe des Installers an den Release-Job).",
      "Die Stammprüfung project/tools/check-repository.mjs (lokal und in repository-structure.yml) prüft AGENTS.md-Inhalt, genau eine README.md und AGENTS.md, Aufbau und Bereichsliste der agent-rules.json, erlaubte Stammdateien, Submodule, Workflow-Präfixe, Pins, Rechte und retention-days, die Versionsangaben je Bereich gegenüber README und repository_rules sowie die README-Verweise. Die Bereiche prüfen ihre Bereichswurzel selbst (UEBERBLICK.md mit Linkzielen, erlaubte Einträge, dist/-Vertrag, keine Ausgaben außerhalb build/<bereich>/) und enthalten keine Stammprüfungen mehr.",
      "Der gemeinsame Emulator-Stand wird vor den App-Tests aus der Lockdatei installiert; electron@45 besitzt kein Postinstall, der Emulator-Workflow lädt das Binary deshalb mit node project/emulator/project/Emulator/node_modules/electron/install.js nach.",
-     "mischwerk-ci.yml prüft den MischWerk-Bereich mit der gemeinsamen Emulator-Laufzeit; ein grüner Lauf belegt die ausgeführten Prüfungen, nicht die native Plattformabnahme."
+     "mischwerk-ci.yml prüft den MischWerk-Bereich mit der gemeinsamen Emulator-Laufzeit; ein grüner Lauf belegt die ausgeführten Prüfungen, nicht die native Plattformabnahme.",
+     "MischWerk-Windows, Android, Wear und Firebase behalten die bereichsbezogenen Workflows und gemeinsam genutzten Verträge. Releases benötigen ihre bestätigten privaten Signier- und Firebase-Eingaben; Builds oder Tests lösen keine produktive Bereitstellung aus."
     ],
     "sections": []
    },
@@ -880,7 +886,8 @@
     "content": [
      "Zielzustand des Repositorys ist privat. Auf Nutzerentscheid vom 30. November 2026 ist es bis zum Abschluss der ersten CI-Läufe nach dem Starter-Push vorübergehend öffentlich und wird danach privat gestellt; README und diese Regel werden dann nachgeführt. Weitere Sichtbarkeitsänderungen nur auf ausdrücklichen Auftrag. Solange das Repository öffentlich ist, dürfen keine Geheimnisse, Zugangsdaten oder persönlichen Daten in einer veröffentlichten Git-Referenz liegen.",
      "HOG-CI nutzt ausschließlich die synthetische Beispielkonfiguration; produktive Empfängerdaten werden weder versioniert noch für öffentliche CI benötigt. Die übrigen Jobs verwenden nur das kurzlebige GITHUB_TOKEN. EMULATOR_READ_KEY, Deploy-Keys und Fork-Freischaltungen der früheren Repositories entfallen.",
-     "Lokale Zugangsdaten und Konfiguration liegen ignoriert im Stamm unter .local/<bereich>/ (etwa .local/michasecke/ftp/) oder in den in den area_rules benannten ignorierten Orten (ftp.md, ftp_profiles.json, *.v1, project/hall-of-games/.local/). Keine Klartextgeheimnisse, Sitzungstoken, Browserprofile oder produktiven Nutzerdaten im Bestand; persönliche Pfade nur als Platzhalter <Dokumente>."
+     "Lokale Zugangsdaten und Konfiguration liegen ignoriert im Stamm unter .local/<bereich>/ (etwa .local/michasecke/ftp/) oder in den in den area_rules benannten ignorierten Orten (ftp.md, ftp_profiles.json, *.v1, project/hall-of-games/.local/). Keine Klartextgeheimnisse, Sitzungstoken, Browserprofile oder produktiven Nutzerdaten im Bestand; persönliche Pfade nur als Platzhalter <Dokumente>.",
+     "Die passwortverschlüsselte Android-Signiersicherung gehört grundsätzlich in ein privates Repository. Nutzerentscheidung vom 1. Dezember 2026: Für die GitHub-Prüfung der Zusammenführung darf das Repository vorübergehend einschließlich der verschlüsselten Sicherung öffentlich sein und wird danach wieder privat gestellt. Keine produktiven Firebase-Secrets, Konten, Passwörter oder Klartextschlüssel übertragen."
     ],
     "sections": []
    },
@@ -890,6 +897,15 @@
      "Die neun früheren Einzel-Repositories (K-UA-HallOfGames, K-UA-Michasecke, K-UA-OnlyMen, Windows-K-UserAppEmulator, Windows-MyChannel-Deploy, Windows-KCode-Studio, Windows-Knuddels-QuickKeys, Windows-BrowserScripts, Windows-AntiExtremismusTool) sind in dieses Repository überführt. Es entsteht genau ein elternloser Starter-Commit; Commit, Push, Tags <bereich>/v1.0, Releases, das Hinterlegen von HOG_BUG_RECEIVER_JSON und das anschließende Löschen der alten Repositories sind getrennte ausdrückliche Aufträge nach grüner CI.",
      "Die Emulator-Verteilung an Fremdprojekte (Submodul-Zweig, emulator-delivery, Consumer-Workflows, lokale Verteilung) ist vollständig abgekoppelt; die eigenen UserApps nutzen die Laufzeit relativ im selben Repository.",
      "Vorbild für Layout, Workflows, Tags und area_rules ist das eigene Repository Windows-Web-App-MischWerk."
+    ],
+    "sections": []
+   },
+   {
+    "title": "Gemeinsames Firebase-Backend",
+    "content": [
+     "Alle Bereiche nutzen das Firebase-Projekt radio-mischwerk. Einzige führende Quelle für Firestore- und Storage-Regeln, Indizes, Functions und Hosting ist project/android-radio/project/firebase; nur von dort wird bereitgestellt, und jede Bereitstellung braucht einen eigenen Auftrag.",
+     "Live Studio, Musikredaktion und Verwaltung enthalten nur Clientcode und sichere Beispielkonfigurationen, keine Regel-, Index-, Functions- oder Bereitstellungskopien. Die Regeltests von Live Studio (scripts/test-firestore-rules.ps1) und Musikredaktion (scripts/Test-SharedMetadataRules.ps1, scripts/Test-FirebaseRules.ps1) lesen die führenden Regeldateien; deren Workflows reagieren auf Änderungen an diesen Dateien.",
+     "Änderungen an gemeinsamen Regeln oder Callable-Verträgen prüfen alle abhängigen Bereiche einschließlich älterer installierter Clients."
     ],
     "sections": []
    }
@@ -4201,7 +4217,7 @@
         {
          "title": "Befehle",
          "content": [
-                "Aus `project/mischwerk/project/userapp/`:",
+          "Aus `project/mischwerk/project/userapp/`:",
           "",
           "- `pnpm test`: genau eine gemeinsame Liste der Node-Tests im `package.json`-Skript `test`, die `prepare:upload` mitverwendet.",
           "- `pnpm run test:browser` mit Edge.",
@@ -4255,6 +4271,979 @@
        "sections": []
       }
      ]
+    }
+   ]
+  },
+  {
+   "scope": "project/live-studio",
+   "includes_descendants": true,
+   "sections": [
+    {
+     "title": "Bereich, Struktur und Auslieferung",
+     "content": [
+      "Produkt: MischWerk Live Studio. Bereichswurzel und Arbeitsverzeichnis für Bereichsbefehle ist project/live-studio im gemeinsamen privaten Repository; Befehle mit project/… beginnen dort. Gemeinsame README.md, AGENTS.md und agent-rules.json stehen ausschließlich im Repository-Stamm.",
+      "Die Bereichswurzel enthält noch die innere project/-Ebene aus dem früheren Einzel-Repo; führende Quellen, Tests, Assets und Fachanleitungen liegen unter project/live-studio/project. Das ist eine vorübergehende dokumentierte Abweichung vom Standard (Ziel: flache Bereichswurzel); Abflachung nur auf eigenen Auftrag.",
+      "Technik: Windows-Anwendung mit Electron, HTML/CSS/JavaScript und selbstständiger NAudio/.NET-Audioengine (project/audio-engine).",
+      "Quellstart: Start-Mischwerk.cmd in der Bereichswurzel (führt npm start in project/ aus). npm --prefix project run preview öffnet eine isolierte bedienbare Vorschau; für gestalterische Zwischenprüfungen keinen Installer bauen. project/ui enthält die gepflegten Vorlagen; npm --prefix project run ui:build erzeugt project/src/index.html, npm --prefix project run ui:check prüft den erzeugten Stand.",
+      "Tests: npm --prefix project run test:all führt die eingerichteten Fachsuiten aus. Installerbau: ./project/build.ps1 (gleichwertig npm --prefix project run dist:win); -OutputDirectory ermöglicht isolierte Prüf- und Fremdklon-Ausgaben.",
+      "Temporäre Ausgaben, Testwerkzeuge und Testarbeitsdateien liegen im Repository-Stamm unter build/live-studio/ (u. a. build/live-studio/test-tools und build/live-studio/test-work). Kein dist/-Ordner als Ablage, keine zweite dauerhafte Kopie, keine Desktop-Kopie und keine portable EXE.",
+      "Maßgebliche Versionsstelle: Feld version in project/package.json; aktuelle Produktversion 1.1 (beschrieben in project/docs/RELEASE.md). Nur die technische Paketierung verwendet 1.1.0.",
+      "Tagformat: live-studio/v<Produktversion>. Ein solcher Tag löst nur den Release dieses Bereichs über .github/workflows/live-studio-release.yml aus; keine unpräfixierten Tags.",
+      "Fertige persönliche Auslieferung nur bei beauftragter Auslieferung: <Dokumente>/Releases/Windows/MischWerk Live Studio/MischWerk-Live-Studio-Setup.exe; <Dokumente> wird über den Windows Known Folder MyDocuments aufgelöst, nicht über <Benutzerprofil>\\Documents.",
+      "Der Installer installiert für alle Benutzer fest unter C:\\Program Files\\MischWerk. Der Profilspeicher %APPDATA%\\mischwerk bleibt bei Update und Deinstallation erhalten.",
+      "Signierung: entsprechend der Projektentscheidung keine Authenticode-Signatur.",
+      "Aktuelle Einrichtung, Zuständigkeiten und Prüfgrenzen: project/docs/BUILD.md und project/docs/PROJECT_STATUS.md; Versionsbeschreibung: project/docs/RELEASE.md.",
+      "Genre-Playlists vergleichen unabhängig von Bindestrich, Leerraum und Großschreibung. Der Name einer Hauptgruppe (etwa Rock) umfasst in Playlists und Bibliotheksfilter alle ihre Untergenres, jedes andere Genre gilt genau (src/playlist-rules.js, gemeinsamer Vertrag project/contracts/genre-groups.examples.json). Titelangaben ändern sich dadurch nicht."
+     ],
+     "sections": []
+    },
+    {
+     "title": "Geschützte Daten und lokale Ordnung",
+     "content": [
+      "Anmeldung, Profile, Zugangsdaten, persönliche Musik, Titelkennungen und laufende Sendungen erhalten. Keine persönlichen Medien als Schreibtest; synthetische Dateien und isolierte Profile verwenden. Geheimnisse nicht in Git, Paket, Log oder Screenshot aufnehmen.",
+      "Geschützte Altprofile und private Caches unter project/.build, project/project/.build und project/build-local bleiben, falls vorhanden, ohne gesonderte Klärung unverändert. Keine pauschale Bereinigung fremder Verzeichnisse.",
+      "Überholte eigene Arbeitsdateien, Assets und Dokumente nach vorheriger Prüfung von aufgelöstem Ziel, Herkunft und Nutzung über den Windows-Papierkorb entfernen. Notwendige aktuelle Quellen, Konfiguration, Lizenzen, Vertragsdokumente und Auslieferungen erhalten."
+     ],
+     "sections": []
+    },
+    {
+     "title": "Oberfläche und Theming",
+     "content": [
+      "Die freigegebene Vorschau bestimmt die Darstellung. Bestehende Theme-Variablen für alle acht Farbwelten sowie Hell-/Dunkelmodus verwenden; keine zweite Theme-Verwaltung und keine überschriebenen Benutzereinstellungen. Hover, Fokus, aktive, ausgewählte und deaktivierte Zustände einheitlich thematisieren."
+     ],
+     "sections": [
+      {
+       "title": "Header und Ressourcen",
+       "content": [
+        "Im Header links Crossfade, Mikrofon/Sprechen, Jingles und Uhr; zentral ausschließlich das prominente Radio-Emblem und zwei mittig ausgerichtete Titelzeilen; rechts Sendestatus, Sendung vorbereiten, quadratische Initialen, Hilfe und Einstellungen. Crossfade-Dauer direkt eingeben; Aktiv-Schalter mittig darunter, keine Plus-/Minustasten. Die Headerfläche folgt dem Theme und läuft vor den Decks aus.",
+        "Radio-Emblem aus project/src/assets/mischwerk-radio.png mit oberem Emblem-Ausschnitt; Windows-Symbol project/assets/radio.ico. Aktuell verwendete Anmelde-/Dialogressourcen nicht als vermeintlich unbenutzte Dateien entfernen."
+       ],
+       "sections": []
+      },
+      {
+       "title": "Layout, Listen und Sendethema",
+       "content": [
+        "Bei ausreichender Breite oben Deck A, Deck B und Sendethema; darunter Bibliothek, Warteschlange und Wunschbox. Verfügbare Breite nutzen, kleinere Fenster und Zoom berücksichtigen. Titel, Interpret, Jahr, Genre und Dauer einheitlich ausrichten; Spaltenbreiten profilbezogen per Maus ändern und zurücksetzen.",
+        "Sendethema direkt über den Stift in seiner Card bearbeiten, nicht im Vorbereitungsdialog. Mehrzeilige und lange Texte zugänglich halten. OFFLINE/ON AIR ausschließlich oben; keine zusätzliche Liveübertragungsanzeige. Mikrofonkonfiguration und Programmende liegen in den allgemeinen Einstellungen."
+       ],
+       "sections": []
+      },
+      {
+       "title": "Wunschbox, Decktexte und Hilfe",
+       "content": [
+        "Wünsche dreizeilig darstellen: Titel, Herkunft samt Wunschsteller sowie Status und Bedienung in getrennten Zeilen; lange Texte umbrechen statt Herkunft abzuschneiden. Verfügbare Höhe vorrangig für offene Wünsche nutzen. Rückmeldungen stehen direkt beim betroffenen Wunsch und verwenden stabile Kennungen.",
+        "Decktitel und Interpret deutlich hervorheben. Sendebuttons verwenden genau ein klares Symbol ohne doppelte Textsymbole.",
+        "Keine separate Wunschhilfe oder zweite Führung. Erklärungen gehören in die gemeinsame interaktive Führung mit 23 Schritten; Tooltips knapp halten."
+       ],
+       "sections": []
+      }
+     ]
+    },
+    {
+     "title": "Audio, Decks, Mixpilot und Jingles",
+     "content": [
+      "Die native Engine plant die Übergänge; Sendemix und Encoder besitzen einen eigenen Audiotakt."
+     ],
+     "sections": [
+      {
+       "title": "Decks und Warteschlange",
+       "content": [
+        "Zwei gleichzeitig bedienbare Decks; Warteschlange und Bibliothek bleiben während der Wiedergabe verfügbar. Queue-Titel per Drag & Drop auf freie oder pausierte Decks laden. Stabile Queue-Kennung und zusätzliche native onlyIfIdle-Prüfung schützen laufende Decks; Wunschreihenfolge erhalten."
+       ],
+       "sections": []
+      },
+      {
+       "title": "Abhöre und Pegel",
+       "content": [
+        "Lokale Abhöre, deren Stummschaltung, Geräteausfall oder Wiederverbindung halten Decks und Stream nicht an. Deckregler und der Jingles-Schalter verändern nur die lokale Abhöre; Intro, Outro und direkte Jingles sind gleichermaßen abgedeckt. Rote durchgestrichene Kopfhörer kennzeichnen lokale Jingle-Stummschaltung.",
+        "Originalpegel 100 Prozent für Musik und Jingles, keine pauschale Halbierung oder automatische Lautheitsanpassung. Mikrofon-Musikabsenkung, Übergangsblenden und Übersteuerungsschutz bleiben wirksam. Natürliche Blenden nicht doppelt absenken, harte Enden und Jingles nicht unnötig vorzeitig ausblenden; Standardblende höchstens drei Sekunden."
+       ],
+       "sections": []
+      },
+      {
+       "title": "Mixpilot, Intro und Outro",
+       "content": [
+        "Jeder angenommene Sendestart aktiviert den Mixpilot; keine abschaltbare Live-Start-Einstellung. Ein optionales Intro spielt vollständig vor der Musik; Vorladen und Reconnect starten es nicht erneut. Ein leerer bestätigter Live-Start wartet auf nachträgliche Titel und bereitet das freie Deck vor; laufende Musik ohne Intro nicht neu starten.",
+        "Nur Sendung beenden löst das optionale Outro aus: Musik geordnet beenden, Outro mit Originalpegel vollständig spielen und PCM-/Encoder-/Socket-Puffer vor dem Trennen leeren. Ohne Outro unmittelbar trennen. Sofort beenden bleibt erreichbar und verhindert verspätete Neustarts."
+       ],
+       "sections": []
+      },
+      {
+       "title": "Jingle-Metadaten",
+       "content": [
+        "Jingle-Metadaten ausschließlich mit DJ-Name als Interpret und „Live bei Radio MischWerk“ als neutralem Titel. Keine Intro-/Outro-Bezeichnung, Dateinamen oder ursprünglichen Jingle-Tags veröffentlichen. Normale Musiktitel und unabhängige Streambeschreibung erhalten."
+       ],
+       "sections": []
+      },
+      {
+       "title": "Mikrofon und Sprechtaste",
+       "content": [
+        "Die Sprechtaste öffnet das Mikrofon unmittelbar. Die Musikabsenkung beginnt mit dem ersten tatsächlichen Mikrofonsignal, bleibt in Sprechpausen bis zum Loslassen aktiv und kehrt danach auf Originalpegel zurück. Stimme und Musik an derselben Audiozeit ausrichten; keine künstliche Stimmverzögerung. Frei belegbare Tasten einschließlich Umlauten und Kombinationen erhalten."
+       ],
+       "sections": []
+      }
+     ]
+    },
+    {
+     "title": "Anmeldung, Kontomenü und Sendezugänge",
+     "content": [
+      "Anmeldung und Cloudprofil unabhängig von lokalen Audio-/Mikrofonfehlern laden; Gerätevorbereitung erfolgt nach Freigabe der Oberfläche im Hintergrund. Tatsächliche Fehler auf Deutsch und ohne rohe IPC-Präfixe, Systempfade, Zugangsdaten oder fremde Antworten darstellen.",
+      "Initialen öffnen Kontoeinstellungen und Abmelden. Allgemeine Darstellung und Serverkonfiguration bleiben im Einstellungsdialog. Ein Konto ohne vollständigen Namen behält einen erreichbaren Kontobutton. Kontowechsel verwirft fremde verspätete Antworten und trennt Profile, Sendezugänge, Warteschlangen und Wunschfeedback.",
+      "Abmelden beendet Wiedergabe, Vorschau, Mikrofon und Senderverbindung. Während einer laufenden oder beginnenden Sendung vor sofortigem Trennen bestätigen lassen; Abbrechen erhält die Sitzung. Das reguläre Ende mit Outro bleibt über Sendung beenden erreichbar.",
+      "Der Installer enthält ausschließlich erlaubte öffentliche Felder aus project/assets/server-default.json; keine Moderator-ID, persönlichen Mountpoints, Benutzernamen oder Passwörter darin. Die ignorierte Altdatei project/build-local/server-default.json bleibt, falls vorhanden, unangetastet und wird nicht als Profilquelle verwendet.",
+      "Zentrales reguläres Encoderziel aus dem geschützten eigenen Firebase-DJ-Zugang mit echter Firestore-updateTime. Host, Port, TLS, Mountpoint und Moderator-ID verwaltet die Kontoinhaberschaft; Benutzernamen und Sendepasswort pflegt der DJ. Persönliche SPCast-Zugänge überstehen Updates; frühere RadioKing-Zugänge nicht als SPCast-Zugang übernehmen. Zusätzliche manuelle Serverprofile bleiben unabhängig."
+     ],
+     "sections": []
+    },
+    {
+     "title": "Firebase, Zuständigkeit und Rechte",
+     "content": [
+      "Gemeinsames Firebase-Zielprojekt radio-mischwerk. Führendes Backend und produktive Regeln ausschließlich unter project/android-radio/project/firebase; nur von dort wird bereitgestellt. Live Studio enthält nur Clientcode und sichere Beispielkonfiguration (project/firebase/firebase-config.example.json); keine zweite Functions-Bereitstellung und keine direkte Studio-Knuddels-Anbindung.",
+      "accountPermissions ist für Functions, Firestore und Storage maßgeblich. Keine clientseitig erfundenen Rollen und keine aus Namen oder fremden Konten abgeleiteten Rechte. ownerProtected ausschließlich serverseitig; Kontoinhaberschaft und Bibliotheksleitung bleiben geschützt.",
+      "Die Musikrechte musicPublish, musicMetadataEdit und musicAudioEdit sind unabhängig. Aktive Arbeitskonten empfangen gemeinsame Musik ohne zusätzliches Kästchen. Keine automatische Rechtevergabe aus alten Rollen; gemeinsame Löschung ausschließlich durch das geschützte Inhaberkonto. Lokale Arbeit bleibt ohne sichtbare lokale/gemeinsame Modi möglich.",
+      "Bestehende Kontenzuordnungen, Nick-Verknüpfungen, Musikdokumente und Musikobjekte erhalten. Knuddels-Endpunkte, Signaturen und Geheimnisse nicht verändern. publishCurrentTrack ist stillgelegt und darf nicht neu exportiert werden; aktuelle Metadatenwege erhalten.",
+      "Ohne ausdrücklichen Auftrag keine produktive Firebase- oder Knuddels-Änderung und keine echte Sendung auslösen."
+     ],
+     "sections": []
+    },
+    {
+     "title": "Öffentliche Sendung, Wiederverbindung und Wunschregie",
+     "content": [
+      "Führender Vertrag: project/android-radio/project/docs/STUDIO_BROADCAST_CONTRACT.md (vom Repository-Stamm); lokale Erläuterung project/docs/WISH_SYNC.md. Das Studio führt Sendung, Thema, Wunschbox und Übergabe; Firebase führt Verantwortung, Bestätigung und Wunschqueue."
+     ],
+     "sections": [
+      {
+       "title": "Öffentliche Bestätigung und Wiederverbindung",
+       "content": [
+        "Erst Source-Handshake plus aktueller PCM-/MP3-Fortschritt bestätigt öffentlich. Stille zählt; 100 Continue allein genügt nicht.",
+        "Lebenszeichen alle zehn Sekunden, Frist höchstens 45 Sekunden. Späterer Cloudverlust stoppt Audio nicht. Nach Internetverlust Audio und öffentliche Freigabe automatisch wiederherstellen, ohne fünf Versuche als Abbruchgrenze; Abstand höchstens 30 Sekunden.",
+        "Nach Ablauf derselben Audiositzung mit frischem Fortschritt, erneut geprüften Rechten und gültigem Ziel neu reservieren und bestätigen. Decks, Encoder und Intro nicht neu starten; keine andere gültige DJ-Sendung übernehmen."
+       ],
+       "sections": []
+      },
+      {
+       "title": "Wunschbox-Auswahl und Übergabe",
+       "content": [
+        "Vorbereitete Wunschboxauswahl im eigenen Profil erhalten und atomar mit erster öffentlicher Freigabe beziehungsweise Transfer übernehmen; auch kurzfristig nicht ungewollt öffnen. Ältere Dienste ohne nachgewiesene Unterstützung blockieren den Start vor dem Audioaufbau. Thema, bestätigter Zustand und offener Entwurf bleiben unterscheidbar; Übernahme, Neustart und Startabbruch erhalten die gespeicherte Auswahl.",
+        "Übergabe nach altem Outro und Trennen atomar bestätigen, bevor das neue Intro entstummt. Unklare Mutationen mit derselben Anfragekennung klären. Verspätete Antworten starten weder Intro noch alte Musik erneut. Öffentliche DJ-Kennung ausschließlich aus der geschützten Knuddels-Nickzuordnung; keine privaten Namen, E-Mails oder Streambenutzer veröffentlichen."
+       ],
+       "sections": []
+      },
+      {
+       "title": "Wunschaktionen und Wunschabgleich",
+       "content": [
+        "Normale Wunschaktionen ausschließlich accept, prepare und done. Historische Belege anderer Aktionen unverändert klären, niemals blind erneut senden oder entfernte Wünsche als gespielt umdeuten.",
+        "Aufnahme nur bei Eindeutigkeit zuordnen, sonst Auswahl anbieten. Vertauschte Titel-/Interpretenreihenfolge und übliche Schreibvarianten vergleichen. Tippfehler als mögliche vorhandene Aufnahmen anbieten, ohne sie als Fehlbestand oder automatisch sichere Bindung zu behandeln; Vorschläge vor Übernahme prüfen lassen. Originaltexte und Musikmetadaten erhalten.",
+        "Lokale Queueplätze und bestätigte Wunschreihenfolge getrennt zeigen; keine automatische Umsortierung.",
+        "Vorbereiten kann an jeder Position erfolgen; Vorladen allein meldet keine Wiedergabe. Gespielt ausschließlich aus tatsächlich aktiver Deckwiedergabe ableiten. Erst dauerhaftes Ergebnis und aktuelle Rückprojektion bestätigen eine gemeinsame Aktion; entfernte oder abgelaufene Wünsche nicht künstlich abschließen."
+       ],
+       "sections": []
+      },
+      {
+       "title": "Wunschbestand und Abgleichtakt",
+       "content": [
+        "Privaten Wunschbestand nur für eigene gültige Live-Verantwortung abrufen. Inaktive Konten und Kandidaten erhalten keine fremden Wünsche; eigene offene Belege bleiben klärbar.",
+        "Revisionsgebundene Seiten ohne Gesamtlimit vollständig übernehmen. Normaler asynchroner Abgleich alle fünf Sekunden; knownQueueToken nur auf der ersten Seite und erst nach vollständigem Lauf erneuern. Keine parallelen Routineabfragen; Cache bei Identitäts-/Freigabewechsel verwerfen."
+       ],
+       "sections": []
+      }
+     ]
+    },
+    {
+     "title": "Musikmetadaten und Ramp",
+     "content": [],
+     "sections": [
+      {
+       "title": "Genres, Jahre und Tags",
+       "content": [
+        "Alle gültigen Genrebezeichnungen zulassen; Vorschläge begrenzen weder Eingabe noch Filter oder Playlists. Mehrfachwerte und Unicode erhalten. Satzzeichen innerhalb eines Einzelwerts nicht nachträglich als Trennzeichen deuten. Offene Jahre und Genres bleiben möglich; keine Positivliste und keine Umbenennung in Sonstiges.",
+        "Backendwerte je Genre bis 4096 UTF-16-Zeichen, gesamtes Tagobjekt bis 16384 UTF-8-Bytes. Das Studio liest aktualisierte Tags über den vorhandenen Ordnerwächter und ergänzt Altcache-Angaben beim normalen Einlesen. Persönliche Musik nicht für Tests beschreiben, umbenennen, hochladen oder entfernen."
+       ],
+       "sections": []
+      },
+      {
+       "title": "Ramp-Datenvertrag",
+       "content": [
+        "Führender Ramp-Vertrag: project/docs/RAMP-DATENVERTRAG.md im Repository-Stamm mit den gemeinsamen Beispielen project/contracts/ramp-v1.examples.json; keine Kopien in den Bereichen. MISCHWERK_RAMP enthält vollständiges Schema-1-JSON; Millisekunden ab Originaldateianfang auf der NAudio-3.3-Dateiuhr vor Cue-In/Fades. Pegel-/Fadeanalyse ist keine Gesangserkennung.",
+        "Die Musikredaktion besitzt Analyse, Tags und Verteilung; das Studio besitzt Leser, Aufnahmebindung und Deckanzeige. Keine zweite Analyse-, Tag- oder Rechercheimplementierung. Native Position, Pause, Seek, Cue-In, Übergänge, Trackwechsel, Revision und Offline-Neustart berücksichtigen. Synthetische Vertragsprüfung, tatsächlichen Redaktionsabgleich und allgemeine Erkennungsqualität getrennt nachweisen."
+       ],
+       "sections": []
+      }
+     ]
+    },
+    {
+     "title": "Liveinfos",
+     "content": [
+      "Die Uhr öffnet ein separates wiederverwendbares Liveinfo-Fenster. Deutschlandübersicht mit DWD-ICON-Prognosen über Open-Meteo für acht feste Städte, Höchst-/Tiefstwerten und Heute/Morgen. Deutschland-/Welt-Schaltflächen für kurze Tagesschau-/Deutschlandfunk-Feedmeldungen; keine vollständigen Artikel und keine ungefragten Standortdaten.",
+      "Nur öffentliche feste Quellen bei geöffnetem Fenster abrufen; HTTPS-Links und Quellengrenzen prüfen. Wetter ohne inneres Scrollen darstellen, nur die Nachrichtenliste scrollt intern; beide Karten und der kompakte einzeilige Kopf passen in unterstützte Fenstergrößen. Das bestehende Theme unmittelbar übernehmen."
+     ],
+     "sections": []
+    },
+    {
+     "title": "Qualität und Abnahme",
+     "content": [
+      "Vollständige npm-Audits von Anwendung und Firebase-Testwerkzeug ohne Befunde. Keine omit-dev-Ersatzabnahme, Audit-Ausnahme oder gefälschte Upstreamversion. Der eigene begrenzte node-gyp-Dateileser, seine Herkunft und Verbraucherprüfung sind in project/docs/BUILD_DEPENDENCIES.md beschrieben.",
+      "Vor einer Auslieferung alle eingerichteten Fachsuiten und den tatsächlichen Pakettest ausführen. Mitgeliefertes FFmpeg samt DLLs und Lizenz anhand des Manifests bytegenau prüfen; Icecast bleibt ausschließlich isoliertes Loopback-Testwerkzeug. Gepackte Quellen müssen mit dem freigegebenen aktuellen Stand übereinstimmen. Lokal geprüfte Installer nicht als CI-Abnahme ausgeben.",
+      "Synthetische Audio-/Emulatorprüfungen nicht als persönliche Installation oder produktive Hörbarkeitsabnahme darstellen. Bei einer beauftragten persönlichen Installation installierte Quellen mit Paket und Quellstand vergleichen und vorhandene Profile erhalten.",
+      "npm --prefix project run check:repository prüft Regeln, eindeutige Einstiege, Dokumentationsziele und statische CI-Vorgaben. npm --prefix project run test:artifacts prüft die Bereinigungsplanung mit synthetischen Metadaten.",
+      "Actions-Artefakte dieses Bereichs höchstens einen Tag aufbewahren. Die gemeinsame Bereinigung (.github/workflows/repository-artifact-cleanup.yml mit project/tools/cleanup-artifacts.cjs) behält je Bereich nur den neuesten vollständigen Erfolg und löscht keine Artefakte anderer Bereiche; Workflows dieses Bereichs tragen deshalb das Präfix live-studio-. Release-Dateien sind keine temporären Actions-Artefakte."
+     ],
+     "sections": []
+    }
+   ]
+  },
+  {
+   "scope": "project/musikredaktion",
+   "includes_descendants": true,
+   "sections": [
+    {
+     "title": "Bereich, Struktur und Auslieferung",
+     "content": [
+      "Produkt: MischWerk Musikredaktion, ein eigenständiges Windows-Desktopprogramm in C# und WPF mit gemeinsamer Musik, Musikdownload, Bibliotheksprüfung, Aufbereitung, Ramp und lokalem Musikschnitt. Das .NET-SDK steht in project/musikredaktion/global.json, das als erforderlicher SDK-Einstieg in der Bereichswurzel bleibt.",
+      "Bereichswurzel ist project/musikredaktion; sie ist zugleich das Arbeitsverzeichnis für Bereichsbefehle. Befehle mit project/… beginnen dort. Gemeinsame README.md, AGENTS.md und agent-rules.json stehen ausschließlich im Repository-Stamm.",
+      "Übergangsabweichung: Anwendungscode, Build-Eingaben, Skripte, Installer, Lizenzen, Fachanleitungen (project/docs/) und Changelog (project/docs/CHANGELOG.md) liegen noch unter der inneren project/-Ebene aus dem früheren Einzel-Repo. Ziel ist eine flache Bereichswurzel; die Abflachung erfolgt nur auf eigenen Auftrag, weil danach Build und Prüfungen neu belegt werden müssen.",
+      "Lösung: project/MischWerk.Musikredaktion.slnx. Gemeinsamer Prüfweg für Entwicklung und CI: ./project/scripts/Test-Repository.ps1; mit -Publish zusätzlich selbstständiger Publish samt Paketprüfung; mit -Publish -PreviewPackage ein ausdrückliches Vorschaupaket ohne Verbindung. Auslieferungsbuild: ./project/scripts/Build-Release.ps1 (Parameter -FirebaseConfigPath, -PreviewPackage, -OutputDirectory). Lokale Vorschau nach dem Build: dotnet run --project project/MischWerk.Musikredaktion --configuration Release --no-build -- --vorschau. Weitere Prüfskripte: Test-Publish.ps1, Test-Installer.ps1, Test-FirebaseRules.ps1, Test-SharedMetadataRules.ps1 und Test-DeliveryGuards.ps1 unter project/scripts/.",
+      "Temporäre Ausgaben liegen ausschließlich unter build/musikredaktion/ im Repository-Stamm; project/Directory.Build.props leitet bin/ und obj/ dorthin. Die CI nutzt build/musikredaktion/dist und build/musikredaktion/release nur als kurzlebige Zwischenausgaben. Kein dist/-Ordner als Ablage und keine Desktop-Kopie.",
+      "Produktversion aktuell 1.1. Maßgeblich ist <Version> in project/MischWerk.Musikredaktion/MischWerk.Musikredaktion.csproj; synchron dazu stehen AppVersion in project/installer/MischWerk-Musikredaktion.iss sowie der Setup-Name MischWerk-Musikredaktion-Setup-1.1.exe in Skripten und Workflow. Version, Updatekennung (AppId), Installername, Firebase-Projektidentität, Sammlungsgrenzen sowie Produkt- und Datenkennungen bleiben ohne ausdrücklichen Auftrag unverändert.",
+      "Tagformat: musikredaktion/v<Produktversion>, aktuell musikredaktion/v1.1. Ein solcher Tag löst nur den Release dieses Bereichs über .github/workflows/musikredaktion-ci.yml aus; keine unpräfixierten Tags wie v1.0. Der Release enthält genau eine Setup-EXE aus der vollständig erfolgreichen Tag-CI desselben Commits.",
+      "CI: Alle Pflichtjobs einschließlich Artefakttests (gemeinsames project/tools/cleanup-artifacts.test.cjs im Repository-Stamm), Windows-Build, Paket- und Installerprüfung und gegebenenfalls Release-Übergabe bleiben in einem vollständigen Workflow-Lauf. Eine Aufteilung auf gekoppelte Workflows erfordert zuerst einen eindeutigen gemeinsamen Vollständigkeitsvertrag mit Tests. Die Artefaktbereinigung (project/tools/cleanup-artifacts.cjs im Repository-Stamm) behält den neuesten vollständig erfolgreichen Lauf dieses Bereichs, schützt laufende Übergaben und löscht keine Artefakte anderer Bereiche.",
+      "Fertige persönliche Auslieferung nur bei beauftragter Auslieferung: <Dokumente>/Releases/Windows/MischWerk Musikredaktion/MischWerk-Musikredaktion-Setup-1.1.exe; <Dokumente> wird über den Windows Known Folder MyDocuments aufgelöst, nicht über <Benutzerprofil>\\Documents. Build-Release.ps1 ohne -OutputDirectory schreibt dorthin. ./project/scripts/Copy-ReleaseToReleases.ps1 legt einen geprüften Installer in genau diese Ablage, gleicht SHA-256 ab und duldet dort keine weiteren Dateien. Ein lokaler Release aus einem fremden Klon benötigt diese Ablage nicht.",
+      "Signierung: Auf ausdrückliche Nutzerentscheidung besitzt die Setup-EXE keine Authenticode-Signatur. Keine Signieridentität behaupten oder neu anlegen.",
+      "Der Endnutzer-Installer liefert die Client-Verbindung für die direkte Anmeldung mit: ./project/scripts/Prepare-FirebaseClient.ps1 übernimmt ausschließlich die vier öffentlichen Client-Felder ApiKey, ProjectId, DatabaseId und StorageBucket aus einer externen Verbindung in die ignorierte Build-Ausgabe; installiert als Einrichtung/firebase-client.json. Keine Konten, Passwörter, Sitzungen oder Dienstkontoschlüssel ausliefern. Ein Vorschaupaket verwendet weder persönliche Konfiguration noch einen produktiven Transport.",
+      "Persönliche Installation oder Aktualisierung nur auf Auftrag: das laufende Programm geordnet beenden, laufende Aufbereitung oder Übertragungen nicht hart abbrechen; Anmeldung, Einstellungen, Musik, offene Arbeitsstände und den lokal verschlüsselten Google-Schlüssel erhalten. Installierter Installer, Releases-Ablage und gegebenenfalls GitHub-Download müssen bytegleich sein; ein fehlender Abgleich mit GitHub wird ausdrücklich offen ausgewiesen."
+     ],
+     "sections": [
+      {
+       "title": "Programmsymbol und Verknüpfungen",
+       "content": [
+        "Das Windows-Symbol zeigt vergrößert nur das vorhandene Plattenspieler-Emblem ohne Schriftzug; die versionierte ICO-Datei erzeugt bei Bedarf python project/scripts/prepare-app-icon.py.",
+        "Desktop- und Startmenüverknüpfungen verwenden ausdrücklich die mitinstallierte MischWerk-Musikredaktion.ico. Diese zusätzliche ICO-Kopie darf die eingebettete WPF-Ressource nicht als Content überlagern. Paket und erzeugte Verknüpfungen werden geprüft."
+       ],
+       "sections": []
+      }
+     ]
+    },
+    {
+     "title": "Abgrenzung und Zuständigkeiten",
+     "content": [
+      "Kontenanlage, private Kontonamen, fremde DJ-Zugänge und deren Passwörter, Knuddels-Nickzuordnungen, Berechtigungsvergabe und Verlauf gehören ausschließlich zur eigenständigen MischWerk Verwaltung (Nutzerentscheid 13.11.2026). AdministrationTab, PermissionsTab, ihre Ansichten und Verwaltungs-APIs bleiben aus der Musikredaktion entfernt; der Test MusicOnlyAudit sichert das ab. Keine lokale Namensmigration beim Musikstart.",
+      "Die Musikredaktion behält normale Anmeldung, die lesende eigene Freigabeauskunft, sämtliche Musikfunktionen, die Bibliotheksleitung und die serverseitigen Sicherheitsgrenzen. Bestehende Konten, zentrale Rechte, private Daten, Musik und Sitzungen werden nicht gelöscht oder migriert.",
+      "Wunschregie, Knuddels-Anbindung, Functions und Rechteprüfung des Backends liegen beim gemeinsamen Firebase-Backend im Bereich project/android-radio; dieser Bereich schreibt keine Knuddels-Quellen. Notwendige Anpassungen am Knuddels-Repository werden nach ausdrücklichem Nutzerauftrag als Markdown-Datei auf dem Desktop übergeben.",
+      "Tonspur bleibt ein unverändertes, nur lesendes Referenzprojekt für den Download. Das Live Studio wird bei Aufträgen für die Musikredaktion weder bearbeitet noch neu installiert oder veröffentlicht, sofern dies nicht ausdrücklich beauftragt ist.",
+      "Keine persönlichen Erinnerungsdateien wie MischWerk-Firebase-Funktionsbereinigung.json ohne ausdrücklichen Auftrag auf dem Desktop erzeugen; fachliche Ergebnisse gehören in die Repository-Dokumentation."
+     ],
+     "sections": []
+    },
+    {
+     "title": "Firebase und Schnittstellen",
+     "content": [
+      "Firebase-Projekt radio-mischwerk mit der Firestore-Datenbank (default). Musikredaktionsdaten liegen ausschließlich in den Sammlungen musikredaktion_* (unter anderem musikredaktion_catalog) und in den versionierten Storage-Dateien musikredaktion_downloads/{documentId}/{sha256}. Sendetool-Profile unter users/{uid}/profiles/{profileId} sowie Sendetool-, DJ- und Übergabebereiche bleiben unangetastet; neue Metadatenfelder nur im Musikredaktions-Katalog ergänzen.",
+      "Führende Quelle des gemeinsamen Backends ist ausschließlich project/android-radio/project/firebase; nur von dort wird bereitgestellt. Der geprüfte Musikschreibvertrag steht in project/android-radio/project/docs/MUSIC_PERMISSIONS.md. Keine eigene Backend-Gegenlösung, keine parallele Rechtevergabe und keine Bereitstellung aus diesem Bereich.",
+      "Dieser Bereich enthält nur Clientcode, die sichere Beispielkonfiguration project/firebase/firebase-config.example.json und die Anleitung project/firebase/ROLLENZUWEISUNG.md. Regel-, Index- und Bereitstellungskopien gibt es hier nicht mehr (entfernt am 28.11.2026). Test-FirebaseRules.ps1 und Test-SharedMetadataRules.ps1 lesen die führenden Regeln unter project/android-radio/project/firebase; der Workflow musikredaktion-ci.yml reagiert auf deren Änderungen.",
+      "project/docs/FIREBASE_SHARED_PROJECT.md beschreibt die gemeinsame Backendnutzung aus Clientsicht; maßgeblich ist die Fassung im Bereich android-radio.",
+      "Die lokale Verbindung liegt unter %LOCALAPPDATA%\\MischWerk\\Musikredaktion\\firebase-config.json und wird weder versioniert noch in Pakete kopiert.",
+      "Firestore-Ressourcennamen in JSON enthalten den unveränderten Datenbanknamen; URL-Kodierung bleibt ausschließlich im HTTP-Pfad. Firebase-Rohantworten und interne Datenbankpfade erscheinen nicht in der Oberfläche.",
+      "Storage-Regeln werten höchstens Berechtigungen, Rollenprofil und Katalogeintrag aus; dafür besitzt ausschließlich das Firebase-Storage-Dienstkonto die Firestore-Regeldienstrolle roles/firebaserules.firestoreServiceAgent (geprüft durch Test-FirebaseRules.ps1).",
+      "Die gemeinsame MP3-Prüfkennung mp3-audiobounds-sha256-v1 bleibt nach dem veröffentlichten Vertrag unverändert; verbesserte lokale Audioprüfgrenzen werden davon getrennt gehalten. Der gemeinsame Ramp-Datenvertrag steht im Repository-Stamm unter project/docs/RAMP-DATENVERTRAG.md mit Beispielen in project/contracts/ramp-v1.examples.json."
+     ],
+     "sections": [
+      {
+       "title": "Änderungsgesteuerter Abgleich",
+       "content": [
+        "Direkter Firestore-gRPC-Änderungsstream mit dem bestehenden Firebase-Nutzertoken und unveränderten Sicherheitsregeln; keine Dienstkonto-Schlüssel, keine neue Function und keine zusätzliche Firebase-Projektkopie.",
+        "Ohne tatsächliche Änderung keine periodischen vollständigen Musikscans und keine wechselnde Synchronisierungsanzeige; CPU-, Datei- und Netzlast auch auf schwächeren PCs niedrig halten. Der gemeinsame Katalog bleibt für Anzeige und Suche im Speicher; keine unbelegte pauschale RAM-Ersparnis behaupten. Nach dem Anfangsabgleich nur Kennungen und Versionsstempel zusätzlich halten; eigene bestätigte Versionen und der Anfangssnapshot lösen keinen Folgescan aus.",
+        "Lokale echte Datei- und Verzeichnisänderungen kurz bündeln und nur gemeldete Dateien inhaltlich vergleichen; eigene Schreibereignisse am bestätigten Stand erkennen, externe Änderungen mit erhaltenem Datum zuverlässig erfassen. Aufbereitung und Schnitt melden ihre Fertigstellung direkt, ohne Warteschleife im Minutentakt.",
+        "Wiederaufnahmekennung, Tokenerneuerung, begrenzte Wiederholungsabstände, Abmeldung, Programmende und echte Verbindungsfehler sauber behandeln. Nur Fehler, Wiederaufnahme, verlorene Ereignisse, Systemfortsetzung oder eine ausdrückliche Aktion lösen einen zusätzlichen Abgleich aus; nach Erfolg bleiben keine Wiederholungspläne aktiv."
+       ],
+       "sections": []
+      }
+     ]
+    },
+    {
+     "title": "Rechte und Bibliotheksleitung",
+     "content": [
+      "Getrennte Musikfreigaben (Nutzerentscheid 15.11.2026): musicPublish, musicMetadataEdit und musicAudioEdit werden ausschließlich über MischWerk Verwaltung einzeln vergeben. Alle aktiven Arbeitskonten empfangen und laden gemeinsame Musik ohne eigenes Kästchen. Keine automatische Vergabe aus musicUse, djBroadcast oder Altrollen; frühere pauschale Musik- und Metadatenbefugnisse sind ersetzt.",
+      "accountPermissions ist serverseitig maßgeblich; ownerProtected wird ausschließlich serverseitig angelegt, und Nichtowner erhalten durch frei gesendete Felder keine Verwaltungs- oder Bibliotheksbefugnisse. Neue Konten erhalten keine ungefragten Arbeitsrechte.",
+      "Jede tatsächliche lokale Änderung wird bei gesetztem zugehörigem Musikrecht gemeinsam übernommen und in vorhandene Bestände verteilt; ohne dieses Recht bleibt dieselbe Bearbeitung lokal (Nutzerentscheid 18.11.2026). Das gilt für neue Titel, Metadaten einschließlich Ramp und Audioänderungen gleichermaßen; keine zusätzliche lokale Freigabe verlangen.",
+      "Lokale Arbeit bleibt vollständig möglich. Keine Schalter, Dialoge, Berechtigungshinweise oder Nur-lokal-Markierungen beim DJ; private lokale Abweichungen bleiben erhalten. Fehlende gemeinsame Freigabe ist kein lokaler Arbeitsfehler; echte technische Fehler und Konflikte nicht als Erfolg ausgeben.",
+      "Bibliotheksleitung und gemeinsame Löschhoheit liegen ausschließlich beim unveränderlich serverseitig gebundenen Inhaberkonto (betreiberseitige Kennzeichnung libraryOwner, durch Clients nicht selbst vergebbar). Bei Tags gibt es keinen Inhabervorrang: Frisch schlägt alt – die jüngere berechtigte Tagänderung ersetzt ältere, gleich von welchem Konto (Nutzerentscheid 28.11.2026). Veraltete Stände erkennt der Server über Revision beziehungsweise updateTime als Konflikt; sie überschreiben keinen neueren gemeinsamen Stand.",
+      "Löschungen durch die Bibliotheksleitung gelten für alle synchronisierten Titel einschließlich Jingles und Unterordnern: Audiodateien werden aus der Cloud gelöscht und verwaltete Fassungen anderer Konten in deren Papierkorb verschoben; Dateien außerhalb des gewählten Ordners bleiben erhalten. Andere Konten entfernen nur lokal. Der technische Löschvermerk schützt vor Wiederveröffentlichung alter Kopien. Fehlende oder unvollständig lesbare Hauptordner, interne Verschiebungen und gleichzeitige Cloud-Änderungen dürfen keine gemeinsame Entfernung auslösen."
+     ],
+     "sections": []
+    },
+    {
+     "title": "Gemeinsame Musik und Synchronisierung",
+     "content": [
+      "Gemeinsame Musik wird automatisch in beide Richtungen mit dem lokalen Musikordner synchronisiert, standardmäßig %USERPROFILE%\\Music, in den Einstellungen wählbar. Nur der gewählte Ordner und seine echten Unterordner; keine automatische Übernahme früherer Desktop-Ordner. Lokale Dateipfade bleiben lokal; Musikpfade werden relativ zum Musikordner geführt. Aufbereitung und Musikschnitt beziehen ihre Eingaben aus diesem Ordner. Der persönliche Dropbox-AutoDJ-Ordner ist keine zweite Abgleichquelle.",
+      "Jeder Titel behält eine feste Titelkennung und denselben Cloud-Unterordner; neue geprüfte Fassungen ersetzen alte. Ein tatsächlicher MP3-Schnitt ersetzt seine Quelle im bisherigen Unterordner, die alte Storage-Fassung und die verwalteten Fassungen anderer Konten unter derselben Titelkennung.",
+      "Reine Tagänderungen, Umbenennungen, Unterordnerwechsel und Bestätigungen übertragen keine Audiodaten erneut; sie erhalten Titelkennung, Inhalt, Prüfbestätigung und Ramp. Umbenennungen werden anhand tatsächlicher Dateiidentität beziehungsweise eindeutiger Prüfsumme nachgeführt. Andere Konten schreiben die aktuelle Tag-Hülle lokal und prüfen die vollständige resultierende Datei vor dem Austausch. Bereits erfolgter Gain bleibt im gemeinsamen Bearbeitungsstand erhalten.",
+      "Tags und neu erstellte oder korrigierte Ramp-Marken werden bei zugehörigem Musikdatenrecht automatisch auch in bereits vorhandene Titel der anderen Musikredaktionen übernommen, ohne erneute Auswahl oder vollständige Audioübertragung. Der aktuelle bestätigte Cloudstand aktualisiert veraltete Angaben im lokalen Bestand anderer Konten, auch wenn diese früher geprüft waren. Unveränderte alte Kopien sind keine neue private Bearbeitung und dürfen keine alten Daten zurückschreiben. Frühere Originaldownloads auch ohne Manifest sicher am vollständigen Hash zuordnen.",
+      "Veraltete lokale Tag- oder Ramp-Zähler dürfen berechtigte Änderungen nicht als dauerhafte Privatkonflikte blockieren: auf dem frisch gelesenen gemeinsamen Stand schreiben und die bestätigte Revision lokal nachführen. Echte gleichzeitige Bearbeitungen über die Ausgangsversion schützen. Serverseitige Rechteprüfung, Audiohashbindung, Schutz manueller Ramp vor Automatik und Versionsschutz während eines Writes erhalten. Belegte Ziele, gesperrte oder zwischenzeitlich bearbeitete Dateien und echte private Bearbeitungen nicht überschreiben; keine allgemeinen lokalen Dateien ungeprüft überschreiben.",
+      "Bekannte dauerhafte Serverablehnungen und Fachkonflikte verständlich benennen und nicht in einer zeitgesteuerten Schleife wiederholen; vorübergehende technische Fehler behalten ihren Neuversuch. Lokale Bearbeitungen bleiben erhalten. Einen blockierten Windows-Dateiaustausch begrenzt erneut versuchen und dabei die gelesene Quelle schützen."
+     ],
+     "sections": [
+      {
+       "title": "Parallele Übertragung",
+       "content": [
+        "Bis zu drei unabhängige Uploads und Downloads gleichzeitig, ohne Titelverlust oder doppelte Titel und mit möglichst wenigen Serverabfragen. Gleiche Identitäten, Dateihashes und kollidierende Empfangsziele werden geordnet verarbeitet. Manifest und Dateiaustausch bleiben mit der Musikbearbeitung gesperrt.",
+        "Offene Veröffentlichungen speichern ihre Kennung vor dem ersten Netzwerkaufruf; Quellenänderung, Abbruch und Neustart erhalten diese Zuordnung und die lokalen Dateien. Neue Titel direkt vor der Katalogbestätigung unter ihrer deterministischen Storageadresse übertragen. Doppelte Bestätigungsabrufe innerhalb desselben Vorgangs vermeiden; die serverseitige Rechte- und Versionsprüfung bleibt maßgeblich. Dubletten-, Versions-, Prüfstands-, Gain- und Ramp-Schutz nicht abschwächen."
+       ],
+       "sections": []
+      },
+      {
+       "title": "Pause, Abbruch und gezieltes Wiederholen",
+       "content": [
+        "Pause, Fortsetzen und Abbrechen des gemeinsamen Cloudabgleichs: Pause und Abbrechen beginnen keine weiteren Titel; höchstens drei bereits laufende Titeltransaktionen werden vollständig einschließlich Tags, Ramp und Manifest abgeschlossen. Pause und offene ausdrückliche Übertragungswünsche werden konto- und ordnerbezogen gespeichert. Abbrechen verwirft nur offene Übertragungswünsche und hält den automatischen Abgleich bis zur ausdrücklichen Fortsetzung an; bestätigte Dateien und Cloud-Löschverträge bleiben erhalten.",
+        "Ausgewählte Downloads ohne vollständige Inhaltsprüfung unveränderter Nachbartitel. Eine dauerhaft erreichbare, gespeicherte Übersicht sämtlicher offener Titel bietet gezieltes Wiederholen; es bestätigt nur tatsächlich erledigte Vorgänge, ungewählte offene Fehler bleiben sichtbar."
+       ],
+       "sections": []
+      },
+      {
+       "title": "Lokal entfernte Titel wiederherstellen",
+       "content": [
+        "Lokal entfernte gemeinsame Titel lassen sich ausdrücklich wieder aus der Cloud herunterladen. Alle auswählen markiert sämtliche angezeigten Cloud-Titel einschließlich nicht sichtbarer Scrollzeilen; eine aktive Suche begrenzt die Auswahl auf ihre Treffer. Auswahl herunterladen erzeugt keine doppelten aktuellen Dateien.",
+        "Der bewusste Klick auf Synchronisieren stellt auch alle nur lokal entfernten Cloud-Titel wieder her; automatische Hintergrundläufe und Neustarts respektieren lokale Entfernungen weiterhin. Wiederhergestellte Dateien erhalten die aktuellen Cloud-Tags einschließlich Prüfbestätigungen. Gemeinsame Löschvermerke und die Löschhoheit der Bibliotheksleitung bleiben erhalten."
+       ],
+       "sections": []
+      },
+      {
+       "title": "Dublettenschutz",
+       "content": [
+        "Neu hineinkopierte Dubletten, die erst nach Bereinigung als identisch erkennbar werden, automatisch erkennen: sichere MP3-Nutzdatenvergleiche berücksichtigen Tags und Gain getrennt; abweichende Schnitte, Fassungen und manuelle Angaben bleiben erhalten. Der bestehende bestätigte Titel bleibt führend, zusätzliche eindeutige lokale Kopien kommen in den Papierkorb. Bereits veröffentlichte zusätzliche Kennungen werden über den bestehenden Inhaber- und Versionsvertrag gemeinsam entfernt; keine Erweiterung der Löschrechte."
+       ],
+       "sections": []
+      }
+     ]
+    },
+    {
+     "title": "Oberfläche",
+     "content": [
+      "Navigation in dieser Reihenfolge: Frisch hinzugefügt, Musikbestand, Musik herunterladen, Bibliotheksprüfung, Aufbereitung, Musik schneiden, Ramp, Einstellungen. Wunsch- und Redaktionsbereich entfallen. Das MischWerk-Emblem ist in der Seitenleiste mittig ausgerichtet.",
+      "Durchgängiges Scrollen in allen Musiklisten mit festen Bedienelementen und Überschriften sowie Zeilenvirtualisierung für mehrere Tausend Titel (Nutzerentscheid 16.11.2026; ersetzt frühere Seiten- und Scrollverbote). Hintergrundänderungen erhalten Auswahl und Scrollposition.",
+      "Angemeldete Ansichten zeigen bis zum Abgleich keine lokale Vorschau. Bestehende und neu übertragene Cloud-Titel sowie Fortschrittszähler erscheinen bereits während des Abgleichs. Lade- und Fehlerzustände sind sichtbar; die dunkle Auswahl bleibt lesbar. Die Oberfläche bleibt während Abgleich und Aufbereitung bedienbar.",
+      "Über einen Plus-Button im Musikbestand nach Titel oder Künstler suchen und gewünschte Titel gezielt erneut hinzufügen. Dateien von außerhalb lassen sich per Drag-and-drop in den Musikordner und die Arbeitsliste übernehmen; bestätigte Angaben und gemeinsame Titelkennungen bleiben erhalten.",
+      "Deutsche Oberflächentexte verwenden echte Umlaute und ß; Bezeichner bleiben ASCII."
+     ],
+     "sections": [
+      {
+       "title": "Bibliotheksprüfung",
+       "content": [
+        "Eigener Hauptbereich in der linken Navigation zwischen Musik herunterladen und Aufbereitung; kein separates Fenster und kein doppelter Button in der Aufbereitung. Offene Liste, Suche, Filter, Pause und Übergang in die Aufbereitung stehen direkt in der Hauptansicht. Nur bei tatsächlich offenen Titeln zeigt die zweite Navigationszeile „x offen“; bei null offenen Titeln bleibt ausschließlich der mittig ausgerichtete Reitername. Gemeinsames dunkles Farbdesign und eine erkennbare Suche.",
+        "Die Prüfung arbeitet inkrementell: bestehende hashgebundene Bestätigungen übernehmen, nur neue und unbestätigte Titel anbieten und die offene Anzahl bei Bestätigung herunterzählen. Fehlende Ramp blockiert keine Metadatenübertragung. Firebase-Daten und Bestätigungsstatus werden getrennt lesend abgeglichen. Eine frühere einmalige vollständige Neuprüfung oder Bestandsfreigabe ist keine fortlaufende Missachtung bestehender Bestätigungen und keine pauschale Bestätigung später hinzukommender Titel.",
+        "Bestätigungen sind hashgebunden, dauerhaft und kontoübergreifend; sie werden über den gemeinsamen Metadatenvertrag mitgeliefert. Kurze konkrete Prüfpunkte statt langer Statustexte."
+       ],
+       "sections": []
+      },
+      {
+       "title": "Sammelbestätigung und Prüfgründe",
+       "content": [
+        "Checkboxen für mehrere Bestätigungen und oben eine Auswahl nach Prüfgrund, insbesondere „Namen und Fassung prüfen“, wenn sonst alle Angaben enthalten sind. Fehlendes Genre oder Jahr, fehlende Titel oder Interpreten sowie Verarbeitungsfehler sind getrennt auswählbar.",
+        "Alle auswählen umfasst alle Titel der angezeigten Gruppe einschließlich nicht sichtbarer Scrollzeilen; der Bestätigungsknopf zeigt die Anzahl. Ein Gruppenwechsel nimmt keine unsichtbar markierten Titel mit.",
+        "Fehlende Angaben rot hervorheben; leere Namen mit sichtbarem Fehlt-Hinweis anzeigen. Fehlendes Genre und Jahr im Status ausdrücklich benennen, auch bei zusätzlich offener Namens- oder Fassungszuordnung.",
+        "Die Bestätigung übernimmt die angezeigten Werte ohne erneute Recherche, Gain oder erfundene Ergänzungen. Einzelne Fehler blockieren übrige Titel nicht; erfolgreiche Bestätigungen und offene Restarbeiten bleiben auch bei Abbruch erhalten."
+       ],
+       "sections": []
+      },
+      {
+       "title": "Aufbereitungstabelle",
+       "content": [
+        "Spalten ausschließlich Titel, Interpret, Genre, Jahr und Status. Dateiname und vollständiger Recherchehinweis stehen beim ausgewählten Titel unter der Tabelle.",
+        "Titel/Interpret und besonders Status erhalten flexible Breiten, Genre mehr Platz und Jahr eine kompakte Spalte. Nutzer ziehen die Breiten an den Spaltenüberschriften selbst; sichtbare Trennlinien kennzeichnen die Ziehgrenzen. Horizontales Scrollen nur bei manueller Überbreite.",
+        "Überschriften stehen auf gleicher Höhe und links bündig zu ihren Zelltexten. Einzeilige Kürzung mit … und vollständige Tooltips sind ausdrücklich gewünscht."
+       ],
+       "sections": []
+      }
+     ]
+    },
+    {
+     "title": "Musikdownload",
+     "content": [
+      "Download fest als MP3 mit 320 kbit/s in den eingestellten Musikordner, ohne Gain und ohne zusätzliche Aufbereitung im Download-Modul. Eindeutig gelesene Titel- und Künstlerangaben direkt als Tags setzen; Dateiname Titel - Künstler.mp3. Saubere deutsche Rechtschreibung und echte Umlaute; HTML und eindeutige Videozusätze bereinigen, echte Namen und Fassungen nicht durch unbelegte automatische Korrekturen verfälschen. Offene Angaben gehören in die Aufbereitung.",
+      "MediaHuman ist die lokale Referenz für verständliches Hinzufügen mehrerer URLs und zuverlässige Playlist-Verarbeitung. Links hinzufügen und Aus Zwischenablage hinzufügen übernehmen Aufträge beziehungsweise eine Titelauswahl; erst Downloads starten beginnt die Übertragung. Hinzufügen, Übernehmen und erneutes Einreihen starten keine Übertragung; auch während laufender Downloads neu hinzugefügte Titel warten auf einen weiteren ausdrücklichen Start.",
+      "Playlist-Titel einzeln verarbeiten, statt die gesamte Auswahl vor dem ersten Download vollständig zu prüfen. Einzelne Fehler blockieren übrige Aufträge nicht. YouTube-Radio-Mixe einschließlich Startvideo werden unterstützt; ausgewählte erreichbare Videos werden unabhängig von YouTube-Kategorien angenommen.",
+      "Statusanzeige und einzelnes Linkfeld sind mittig ausgerichtet; Doppelklick öffnet ein eigenes Mehrfachlinkfenster.",
+      "Fertige entfernen entfernt abgeschlossene Einträge dauerhaft auch nach Neustart, einschließlich gespeicherter fertiger Einträge früherer Fassungen. Ausgewählte Aufträge lassen sich aus der Liste entfernen. Dabei werden ausschließlich Listeneinträge entfernt; Musikdateien sowie offene, pausierte, fehlgeschlagene und abgebrochene Aufträge bleiben erhalten."
+     ],
+     "sections": []
+    },
+    {
+     "title": "Aufbereitung und Recherche",
+     "content": [
+      "Die Arbeitsliste Zu prüfende Titel enthält automatisch nur ungeprüfte MP3-Dateien. Bereits bestätigte Titel werden bei Einlesen, Synchronisieren oder Neustart nicht erneut angeboten oder automatisch bearbeitet.",
+      "Vollständig fertige Aufbereitung gilt automatisch als dauerhaft bestätigt. Bereits fertige, unveränderte Dateien werden anhand ihres hashgebundenen Bearbeitungsstands ohne erneute Recherche, Gain oder MP3-Änderung übernommen. Offene Angaben, unklare Zuordnungen und Fehler bleiben offen. Nach einer Korrektur ist der Titel wieder offen; erst erneutes erfolgreiches Bereinigen erzeugt wieder Fertig und die automatische Bestätigung. Eine abgeschlossene Dateibearbeitung allein ist keine vollständige Bestätigung.",
+      "Bereinigen korrigiert belegte Schreibfehler, vertauschte Titel-/Künstlerfelder und fehlende Angaben in Tags und Dateiname. Manuell eingegebene oder geänderte Tags bleiben gegenüber recherchierten Werten führend. Offene Tabelleneditoren vor dem Start übernehmen; Entwürfe beim erneuten Einlesen und Wiederholen je Feld erhalten. Bewusst geleertes Genre oder Jahr nicht online wieder einsetzen. Bereits bestätigte Titel, vorhandene gültige Genres und manuelle Jahre schützen.",
+      "Titel sind radiotauglich und einheitlich (Nutzerentscheid 29.11.2026: Technik weg, Remix bleibt): reine Ausgabe- und Sprachangaben wie Radio Edit, Single Version, Original Mix, Demo, Promo oder German New Version entfallen in Titel und Dateiname; benannte Remixe, Live, Unplugged, Akustik, Instrumental, Cover, Club-Fassungen und echte Titelteile bleiben. Ein Recherchetreffer ergänzt keine Klammerzusätze. Für die Zuordnung gilt weiterhin der ursprüngliche vollständige Titel, damit verschiedene Aufnahmen getrennt bleiben; manuell bearbeitete Titel bleiben unverändert.",
+      "Genre ist frei eingebbar, ohne Whitelist und ohne Umdeutung; die frühere Beschränkung auf 29 Genres ist aufgehoben (Nutzerentscheid 16.11.2026). Freie Bezeichnungen dürfen Bindestriche enthalten, etwa Pop-Rock oder Dance-Electro-Pop. Vorhandene echte Mehrfachwerte erhalten; HTML-Zeichenreferenzen dekodieren und äußeren Leerraum entfernen. Fehlendes Genre oder Jahr blockiert sichere Namen und eine ausdrückliche Bestätigung nicht. Jedes Genre hat genau eine Schreibweise (Nutzerentscheid 29.11.2026): Pop-Rock, pop rock und Rock-Pop sind ein Wert; unbekannte Genres bleiben möglich. Jeder Titel trägt genau ein Genre, das am besten belegte genaue (Nutzerentscheid 30.11.2026); bei Gleichstand entscheiden Interpret und Gewicht, für Genres gibt es keine offene Prüfliste. Eine einzelne Quelle zählt nur, wenn sie zur Hauptgruppe passt; Remixe behalten ihr Genre. Jedes Genre gehört zu höchstens einer Hauptgruppe nach project/contracts/genre-groups.examples.json, gemeinsam mit dem Studio. Ein Tanzgenre gilt nur, wenn es zum bisherigen Genre, zum Interpreten oder laut Wikidata zum Stück passt, weil Clubmixe in den Quellen das Genre des Remixers tragen; fragliche frühere Ergebnisse werden einmalig neu geprüft und nur ausdrücklich geschrieben (Nutzerentscheid 30.11.2026). Schreibfehler brauchen zwei Quellen. Frühere Angaben „von Hand“ sind in der Angleichung kein Schutz mehr (Nutzerentscheid 30.11.2026); die erste Übernahme erfolgt ausdrücklich aus der Vorher-/Nachher-Liste, danach werden sichere Änderungen automatisch übernommen (Nutzerentscheid 30.11.2026). Unsicheres bleibt zur Prüfung. Bestätigte Titel bleiben dabei bestätigt und kommen nicht zurück in die Aufbereitung; dies ist die einzige automatische Änderung an bestätigten Titeln.",
+      "Angaben bestätigen schreibt die überprüften Angaben in die MP3 und speichert die Bestätigung dauerhaft und kontoübergreifend. Cover, Album, nicht bearbeitete Tags und die Audiospur bleiben erhalten; kein erneuter Gain und kein unnötiger Audiotransfer.",
+      "Defekte Audiodateien: Das Programm darf unabhängig bestätigte Audiofehler beim Bereinigen automatisch aussortieren und in den Windows-Papierkorb verschieben. Fehlende Angaben, Tagfehler allein, Dateisperren oder fehlende Prüfwerkzeuge reichen dafür nicht. ID3-Endtags beim Audioschutz als Metadaten erkennen; echte Audioänderungen weiterhin zurückweisen."
+     ],
+     "sections": [
+      {
+       "title": "Recherchequellen",
+       "content": [
+        "Automatische Recherche ausschließlich über lokal berechnetes Chromaprint, den zentralen authentifizierten AcoustID-Zugang und passende MusicBrainz-Aufnahmen (Nutzerentscheid 16.11.2026). Apple/iTunes, Deezer und Google einschließlich stiller automatischer Ausweichwege sind entfernt und werden nicht wieder angebunden. Für die Angleichung von Genres und Schreibweisen sind zusätzlich Wikidata (reguläre Schnittstelle, ohne Konto) und der mitgelieferte Auszug der CC0-Monatsdaten von Discogs zugelassen (Nutzerentscheid 29.11.2026); keine Discogs-Online-Abfrage und kein Discogs-Schlüssel.",
+        "Google bleibt kostenlos und deaktiviert: keine Abrechnung und keine kostenpflichtige Google-Suche aktivieren. Der früher eingerichtete kostenlose Zugang und der lokal verschlüsselte Schlüssel bleiben als bestehende private Konfiguration geschützt; keine weitere persönliche Schlüsseldatei lesen oder kopieren.",
+        "Pro Titel gilt ein Recherchebudget von zwölf Sekunden; keine langen Anfrageketten an eine Quelle, eindeutige vollständige Treffer früh übernehmen, Ausweichwege und Detailabfragen begrenzen.",
+        "Allgemeine MusicBrainz-Tags sind keine Genrebelege, unterschiedliche mögliche Jahre keine Abstimmung. Katalogdaten und Erstveröffentlichungen unterscheiden; bei mehrdeutigen Treffern oder abweichenden Fassungen keine unbelegten Werte schreiben. Keine Jahreszahlen ohne tatsächlich abgerufenen passenden Beleg.",
+        "Vollständig neu bestätigte Titel als geprüft beziehungsweise korrigiert abschließen und auch bei fehlgeschlagenen Zusatzabfragen nicht erneut recherchieren. Teilerfolge mit kurzen konkreten Prüfpunkten anzeigen; erfolgreiche neue Genres und genaue Jahre erhalten. Eine vollständige Neuprüfung der Bibliothek bietet Fortschritt, Pause, Abbruch laufender Recherche und Wiederaufnahme und übernimmt sichere Korrekturen einzeln über den bestehenden Schreib- und Abgleichvertrag; unsichere und individuelle Angaben bleiben erhalten."
+       ],
+       "sections": []
+      }
+     ]
+    },
+    {
+     "title": "Musikschnitt und Ramp",
+     "content": [
+      "Beim Musikschnitt bleibt Sprache stehen. Randansagen, leisere Silben und Hintergrundmusik gesondert prüfen; musikalischen Kern, Gesang und Rap erhalten. Ein Vergleich mit offiziellen Titeln ist nur eine Idee zur Erkennungsverbesserung und keine Freigabe, allein anhand einer fremden Laufzeit zu schneiden. Lokale Erkennung und tatsächlich implementierten Referenzabgleich klar unterscheiden.",
+      "Ramp wird lokal automatisch mit verständlichem Fortschritt, Vorhören und geschützter manueller Korrektur fertiggestellt; unsichere Ergebnisse erzeugen keinen Countdown. Ramp-Marken erhalten Prüf-, Gain- und Jahresstand. Modellqualität, Datenvertrag und tatsächliche Studio-Gegenstelle werden getrennt belegt.",
+      "Die Ramp-Analyse verwendet ihre eigene isolierte mitgelieferte CPU-Runtime (Prepare-RampRuntime.ps1, fest gehasht); Benutzerprofil, PATH und globale Python-Pakete sind keine Laufzeitquelle. Der Nutzer hat nach eigener Recherche die Mitlieferung der Demucs-Gewichte ausdrücklich bestätigt; das ist eine Betreiberbestätigung, keine pauschale MIT-Lizenz der Gewichte."
+     ],
+     "sections": []
+    },
+    {
+     "title": "Bearbeitungsvertrag und Datenschutz",
+     "content": [
+      "Die Aufbereitung überschreibt ihre Quelldatei ohne Originalsicherung; der Musikschnitt kann gleichnamige MP3-Dateien einschließlich der Quelle ersetzen. Dieser bestätigte Produktvertrag wird in README und Bedienungsanleitungen ausdrücklich erläutert. Sicherungen, abweichende Exportwege oder eine Wiederherstellungsfunktion benötigen einen eigenen Produktauftrag.",
+      "Keine Zugangsdaten, API-Schlüssel, Firebase-Konfigurationen oder persönlichen Musikdateien versionieren. Eine private FORTSETZUNGSPLAN.md und lokales Testmaterial unter project/Aufbereitung.Tests/ bleiben ignoriert und außerhalb von Versionsbestand und Auslieferung; sie gelten nicht als Produktanweisung. Maßgeblich sind diese Regeln und project/docs/.",
+      "Persönliche Anmeldung, Einstellungen, Musik, laufende Übertragungen und offene Arbeitsstände sind bei jeder Arbeit geschützt; laufende persönliche Programme werden für Entwicklung oder Prüfungen nicht unterbrochen."
+     ],
+     "sections": []
+    },
+    {
+     "title": "Qualität und Abnahme",
+     "content": [
+      "Prüfungen verwenden ausschließlich isolierte synthetische Medien und synthetische Konten; echte Musikdateien dürfen für eine Diagnose nur gelesen und nie als versionierte Prüffälle verwendet werden. Versioniert sind nur die dokumentierten selbst erzeugten Testtöne unter project/MischWerk.Musikredaktion.Tests/Fixtures/.",
+      "Abgleichänderungen gründlich prüfen: parallele und gezielt überlappende Übertragungen, Fehler, Unterbrechung, Wiederaufnahme, Neustart, Dateisperren, Zielkonflikte, vorhandene Tag-/Ramp-Stände sowie Mehrkonten- und Berechtigungsfälle. Der Schreibvertrag wird mit strikten Simulationen und echten Firestore-Regeln im Emulator geprüft, der Änderungsstream mit Nutzertoken und Sicherheitsregeln einschließlich 65 Sekunden ohne Änderung (--realtime-idle).",
+      "Der lokale Publish-Prüfweg startet das tatsächliche Programmpaket vor dem Installer mit isolierter Anmeldeansicht und nativen Werkzeugen. Vor einer Auslieferung Fach-, UI-, Runtime-, Paket- und Installerprüfung abschließen.",
+      "Keine bestandene CI, Live-Abnahme, Signatur oder Bereitstellung behaupten, die nicht tatsächlich belegt ist.",
+      "LGPL-Quellbeigabe: project/licenses/sources/Audio-Quellcode.zip enthält stets den aktuellen Stand von Mp3Frames.cs, ReplayGain.cs, ReplayGain.Filters.cs und Aufbereitung.Audio.csproj; bei Änderungen dieser Quellen die Beigabe mit erneuern. Test-Publish.ps1 prüft das vor jeder Paketierung."
+     ],
+     "sections": []
+    }
+   ]
+  },
+  {
+   "scope": "project/verwaltung",
+   "includes_descendants": true,
+   "sections": [
+    {
+     "title": "Bereich, Struktur und Auslieferung",
+     "content": [
+      "Produkt: MischWerk Verwaltung, eigenständige C#-/WPF-Anwendung (.NET, SDK laut project/verwaltung/global.json) für Windows x64.",
+      "Bereichswurzel und Arbeitsverzeichnis für Bereichsbefehle ist project/verwaltung im gemeinsamen privaten Repository; Befehle mit project/… beginnen dort. Gemeinsame README.md, AGENTS.md und agent-rules.json stehen ausschließlich im Repository-Stamm.",
+      "Quellen, Ressourcen, Tests, Installerskript (project/installer/MischWerk-Verwaltung.iss), sichere Beispielkonfiguration (project/config/firebase-config.example.json) und Skripte liegen unter der inneren Ebene project/verwaltung/project/. Diese innere project/-Ebene stammt aus dem früheren Einzel-Repo und ist eine vorübergehende dokumentierte Abweichung vom Standard (Ziel: flache Bereichswurzel); Abflachung nur auf eigenen Auftrag.",
+      "Fachanleitungen liegen unter project/docs/ (unter anderem ENTWICKLUNG.md, INTEGRATION.md, CHANGELOG.md, DRITTKOMPONENTEN.md).",
+      "Build und Tests: ./project/scripts/Test-Repository.ps1. Installer: ./project/scripts/Build-Release.ps1 -FirebaseConfigPath <externe Clientdatei> für ein nutzbares Paket oder -PreviewPackage für ein getrenntes Prüfpaket ohne Produktionsverbindung; beide Schalter dürfen nicht kombiniert werden. Installerprüfung: ./project/scripts/Test-Installer.ps1.",
+      "Frischer Checkout benötigt Windows, PowerShell 7 und das SDK aus global.json; der festgelegte Inno-Setup-Compiler wird über ./project/scripts/Prepare-InstallerCompiler.ps1 mit SHA-256-Prüfung automatisch bezogen.",
+      "Temporäre Ausgaben einschließlich Paketstufe (build/verwaltung/release), Werkzeugen und Prüfnachweisen liegen ausschließlich unter build/verwaltung/ im Repository-Stamm. Kein dist/-Ordner als Ablage und keine Desktop-Kopie.",
+      "Maßgebliche Versionsstelle: <Version> in project/Directory.Build.props (AssemblyVersion und FileVersion passend vierstellig). Aktuelle Produktversion 1.1 im Format 1.1.",
+      "Tagformat verwaltung/v<Produktversion> (z. B. verwaltung/v1.1). Ein solcher Tag löst nur den Release dieses Bereichs über .github/workflows/verwaltung-ci.yml aus, der mit ./project/scripts/Publish-GitHubRelease.ps1 veröffentlicht. Keine unpräfixierten Tags wie v1.0.",
+      "Ein Release veröffentlicht genau eine unsignierte MischWerk-Verwaltung-Setup-<Version>.exe aus dem vollständig geprüften CI-Tag-Lauf desselben Commits; keine portable Ausgabe, Quellarchive, Prüfsummenbeilagen, Testprofile oder Actions-Artefakte als Release-Assets.",
+      "Die vier freigegebenen öffentlichen Firebase-Clientfelder stehen für den Release-Build als geschütztes Repository-Secret MISCHWERK_FIREBASE_CLIENT bereit. Keine Zugangsdaten, Sitzungen, Dienstkontoschlüssel oder neuen Backend-Rechte ins Repository oder in Secrets übernehmen.",
+      "Fertige persönliche Auslieferung (nur bei beauftragter Auslieferung): <Dokumente>/Releases/Windows/MischWerk Verwaltung/MischWerk-Verwaltung-Setup-1.1.exe, <Dokumente> über Windows Known Folder MyDocuments aufgelöst (nicht <Benutzerprofil>\\Documents); Abgleich per SHA-256.",
+      "Signierung: Keine private Signieridentität eingerichtet; lokale und veröffentlichte Pakete sind unsigniert.",
+      "Ein bereits passend geprüfter Installer wird bei unveränderten Anwendungs-, Ressourcen-, Runtime- und Installerquellen nicht allein für eine Freigabe oder Veröffentlichung erneut identisch gebaut oder installiert. Änderungen an reinem Build-Ablageweg und Dokumentation werden gesondert geprüft; ihr Nachweis ersetzt keinen Vergleich der tatsächlichen Produktquellen."
+     ],
+     "sections": []
+    },
+    {
+     "title": "Installation",
+     "content": [
+      "Ausschließlich feste Installation auf dem PC, keine portable Ausgabe (Nutzerkorrektur 13.11.2026). Installername MischWerk-Verwaltung-Setup-<Version>.exe, aktuell MischWerk-Verwaltung-Setup-1.1.exe.",
+      "Benutzerbezogene Installation unter %LOCALAPPDATA%\\Programs\\MischWerk Verwaltung mit Startmenü, optionaler Desktopverknüpfung und registrierter Deinstallation; keine Administratorrechte.",
+      "Vor einer persönlichen Installation Installer, Aktualisierung und Deinstallation isoliert prüfen; Nutzerdaten dürfen dabei nicht verändert werden. Eine bestehende persönliche Installation nicht ungefragt neu installieren oder beenden."
+     ],
+     "sections": []
+    },
+    {
+     "title": "Zugang, Sicherheit und Zuständigkeit",
+     "content": [
+      "Nur das serverseitig feste Inhaberkonto (Alex) darf die Verwaltung öffnen. Maßgeblich sind Firebase-Authentisierung und manageAccountPermissions/self mit canManagePermissions=true; keine E-Mail-Whitelist, lokale Administratorrolle oder fest eingebautes Passwort.",
+      "Jeder Programmstart verlangt eine Anmeldung. Passwörter und Tokens bleiben ausschließlich im Arbeitsspeicher. Die Verwaltung liest keine Sitzungen anderer MischWerk-Programme.",
+      "Keine neuen Konten, dauerhaften Testkonten, Datenmigrationen, Deployments, Installationen, Rechtezuweisungen oder GitHub-Veröffentlichungen als Nebenwirkung der Entwicklung; keine ungefragten Änderungen anderer Fachbereiche.",
+      "Der Bereich Verwaltung betreut Verwaltungsclient, Verwaltungsinstaller und dessen Installation. Musikredaktion (Client, Clienttests, persönliche Aktualisierung) und das führende Firebase-Backend werden in ihren eigenen Bereichen beziehungsweise Aufträgen betreut; hier keine parallelen Änderungen dort. Die Referenzprogramme Live Studio und Musikredaktion werden von der Verwaltung aus nicht verändert."
+     ],
+     "sections": []
+    },
+    {
+     "title": "Konten und Rechte",
+     "content": [
+      "Konten, private Namen, die einzeln zuweisbaren Fachrechte des zentralen Katalogs, DJ-Zugänge und Knuddels-Nicks verwenden die vorhandenen geschützten Verträge. Der private Kontoname wird ausschließlich über setName gespeichert.",
+      "Die Verwaltung zeigt genau die Kästchen des vom Server für Rechteschema 3 gelieferten Katalogs (Nutzerentscheid 28.11.2026: feinere Aufteilung bestätigt; derzeit 27 Rechte, festgelegt in ExpectedPermissionKeys in MischWerk.Verwaltung.Core/Services/AdministrationClient.Permissions.cs) und lehnt abweichende Kataloge ab. homepageEdit ist dort kein eigenes Kästchen, sondern ergibt sich aus allen sechs Seitentextrechten. Keine weiteren Rechtekästchen für Recherche, Genres, Ramp oder gemeinsame Löschung.",
+      "Auch bei Alex werden alle Fachfreigaben des Rechtekatalogs und der Arbeitszugang aus der bestätigten Kontenantwort angezeigt (Nutzerentscheid 18.11.2026). Eigene Inhaberbefugnisse bleiben unveränderlich und gegen Änderungen gesperrt.",
+      "DJ-Zugänge (Nutzerentscheid aus der Musikredaktion übernommen, umgesetzt in Views/DjAccessView): Die geschlossene und geöffnete Kontoauswahl zeigen ausschließlich verständliche Beschriftungen statt Datensatz- oder UID-Ausgaben. Das Passwortauge zeigt beziehungsweise verdeckt das DJ-Passwort und verdeckt es bei jedem Kontowechsel erneut."
+     ],
+     "sections": [
+      {
+       "title": "Musikfreigaben (Nutzerentscheid 15.11.2026)",
+       "content": [
+        "Jedes eingerichtete aktive Arbeitskonto darf gemeinsame Musik empfangen und herunterladen. musicUse ist dafür eine abgeleitete Grundfähigkeit und kein zuweisbares Kästchen. Aktives Arbeitskonto bedeutet eine gültige zentrale Zuordnung mit version=1, positiver revision und enabled=true; eine gewöhnliche Hörer- oder Gastanmeldung allein genügt nicht.",
+        "Drei unabhängige, einzeln zuweisbare Musikfreigaben: musicPublish für neue gemeinsame Titel, musicMetadataEdit für gemeinsame Titel-, Tag- und Ramp-Daten, musicAudioEdit für gemeinsame Audioänderungen wie Schnitt oder Gain.",
+        "musicMetadataEdit trägt den sichtbaren Namen „Gemeinsame Musikdaten und Ramp pflegen“ (Nutzerentscheid 18.11.2026). Es entsteht kein zusätzliches Ramp-Recht.",
+        "Keine Ableitung aus djBroadcast, alten Rollen oder dem früheren musicUse und keine automatische Vergabe fehlender neuer Rechte.",
+        "Lokale Musikarbeit bleibt unabhängig von diesen drei Freigaben möglich; nur die automatische gemeinsame Verteilung folgt den Rechten. Die Musikredaktion zeigt dafür keine Schalter, Dialoge, Berechtigungshinweise, Warnungen oder Nur-lokal-Markierungen. Fehlende gemeinsame Rechte sind kein lokaler Arbeitsfehler; echte technische Fehler und Konflikte dürfen nicht als erfolgreiche Cloudspeicherung ausgegeben werden.",
+        "Gemeinsame Löschvermerke und Audioentfernung bleiben ausschließlich beim serverseitig gebundenen Inhaberkonto. Keine zusätzliche E-Mail-Whitelist, keine Änderung seiner UID-Bindung und kein Kästchen für gemeinsame Löschung. Lokales Löschen eines anderen Kontos löst keine gemeinsame Entfernung aus."
+       ],
+       "sections": []
+      }
+     ]
+    },
+    {
+     "title": "Firebase-Backend und Schnittstellen",
+     "content": [
+      "Gemeinsames Firebase-Backend radio-mischwerk unverändert weiterverwenden. Führende Quelle ist ausschließlich project/android-radio/project/firebase; nur von dort wird bereitgestellt. Dieser Bereich enthält nur Clientcode und die sichere Beispielkonfiguration.",
+      "Getrennte Inhaltsrechte im bisherigen JSON-Tagformat werden über syncSharedMusic serverseitig transaktional geprüft; direkte Katalogschreibvorgänge dürfen diese Prüfung nicht umgehen. Bestehender Katalog, Titelkennungen und Daten bleiben erhalten. Vertrag zu API, Ramp-Patch und Einführung: project/android-radio/project/docs/MUSIC_PERMISSIONS.md.",
+      "Restriktive Katalogregeln erst aktivieren, wenn der passende Client freigegeben ist; Umschaltungen mit Backend- und Musikredaktionsbereich koordinieren. Vorhandene Musik, Anmeldung, Einstellungen, Datenkennungen und unabhängige Rechte bleiben erhalten."
+     ],
+     "sections": []
+    },
+    {
+     "title": "Laden, Zwischenspeicher und Schreiben",
+     "content": [
+      "Konten und Katalog aus der Anmeldung wiederverwenden. Verlauf des ersten aktiven Fremdkontos und anfänglichen DJ-Zugang/Nick parallel vorladen.",
+      "Lesestände ausschließlich im Arbeitsspeicher dieser Sitzung; Metadaten höchstens eine Minute und DJ-Details höchstens 30 Sekunden gültig. Identische laufende Abrufe teilen; Abmelden bricht sie ab. Keine pauschale Vorladung aller fremden Passwörter und kein periodischer Abruf.",
+      "Neu laden und Änderungen verwerfen Lesestände. Schreibvorgänge verwenden immer die echten serverseitigen Verwaltungsprüfungen sowie vorhandene Rechte-/Namensrevisionen; ein zwischengespeicherter Lesestand ist keine Schreibfreigabe."
+     ],
+     "sections": []
+    },
+    {
+     "title": "Oberfläche und Design",
+     "content": [
+      "Die Verwaltung orientiert sich an Live Studio und Musikredaktion (Designauftrag 13.11.2026): Bahnschrift, eigene 42-Pixel-Titelleiste, kompakte Anmeldung, 220-Pixel-Navigation, Vektorsymbole und die vorhandene dunkle Schwarz-/Gold-/Cremegestaltung.",
+      "Keine dauerhaften Erklärtexte, erklärenden Untertitel oder erläuternden Übersichtsspalten (Nutzerkorrektur 13.11.2026). Feldnamen, Aktionen sowie echte Lade-, Fehler- und Speicherzustände bleiben; zusätzliche Rechtebeschreibungen nur als Tooltip beziehungsweise zugänglicher Hilfetext.",
+      "Deutsche Oberflächentexte und Dokumentation mit echten Umlauten."
+     ],
+     "sections": []
+    }
+   ]
+  },
+  {
+   "scope": "project/android-radio",
+   "includes_descendants": true,
+   "sections": [
+    {
+     "title": "Bereich, Struktur und Auslieferung",
+     "content": [
+      "Radio MischWerk besteht aus der nativen Android-App für Smartphone und Tablet, der Wear-OS-Begleitapp, der Homepage und dem gemeinsamen Firebase-Backend. Alle liegen im gemeinsamen privaten Repository unter der Bereichswurzel project/android-radio.",
+      "Arbeitsverzeichnis für Bereichsbefehle ist project/android-radio; Befehle mit project/… beginnen dort. Die einzige README.md, die einzige AGENTS.md und die Regeldatei agent-rules.json liegen im Repository-Stamm. Fachanleitungen (zum Beispiel project/assets/ASSETS.md, project/signing/SIGNING.md, project/firebase/hosting/HOSTING.md, project/docs/*.md) sind keine zusätzlichen Agentenregeln; keine weiteren README-Dateien oder Agenteneinstiege anlegen.",
+      "Die Bereichswurzel enthält noch die innere project/-Ebene aus dem früheren Einzel-Repo. Das ist eine vorübergehende dokumentierte Abweichung vom Standard; Ziel ist eine flache Bereichswurzel. Die Abflachung erfolgt nur auf eigenen Auftrag, weil danach alle Komponenten neu gebaut und geprüft werden müssen."
+     ],
+     "sections": [
+      {
+       "title": "Ablageorte",
+       "content": [
+        "Smartphone-/Tablet-Anwendungsstart und Verdrahtung: project/android/. Wear-Anwendungsstart und Verdrahtung: project/wear/. Gemeinsame Modelle und Gestaltung: zuständiges Modul unter project/core/. Datenzugriff und Funktionsoberflächen: project/data/ beziehungsweise project/feature/.",
+        "Firebase Functions in getrennten Codebases: project/firebase/functions/ (default), functions-read/ (station-read), functions-publish/ (knuddels-relay) und functions-desktop/ (desktop-admin). Firestore-/Storage-Regeln, Indizes und Firebase-Konfiguration: project/firebase/. Firebase-Regeltests unter project/firebase/rules-tests/, gemeinsame Fixtures unter project/firebase/test-support/.",
+        "Lokale Homepage-Vorschau: project/firebase/hosting/preview/. Zur Bereitstellung bestimmte Hosting-Dateien: project/firebase/hosting/public/. Eine Änderung unter preview/ kopiert sich nicht still nach public/ und ist kein Deployment.",
+        "Führende Logos, Icons, Hintergründe, Schriften, Team-Platzhalter und Lizenzen liegen ausschließlich unter project/assets/, nach Art getrennt, mit Zuordnung in project/assets/manifest.json. Android erhält unveränderte Ressourcen-IDs aus generierten build/<Modul>/generated/shared-*-Verzeichnissen. Webkopien bleiben getrennt unter preview/assets und public/assets; nur node project/tools/prepare-assets.cjs --web gleicht diese lokalen Kopien ab und veröffentlicht nichts.",
+        "Gemeinsame Build-, Aufnahme- und Prüfwerkzeuge: project/tools/. Gradle-Wrapper und Versionskatalog: project/gradle/; Gradle-Einstieg und gemeinsame Konfiguration direkt unter project/. Der von App und Watch genutzte Included Build project/build-logic/ enthält die gemeinsamen Store-Task-Klassen und die öffentliche Variant-Einbindung; keine weiteren Produktmodule daraus ableiten. Android-Studio-Einstellungen gehören nach project/.idea/.",
+        "Paketdefinitionen und Lockdateien liegen beim zuständigen JavaScript-Paket. Paketbezogene node_modules/ bleiben beim Paket, sind für alle Module ignoriert und werden nie ausgeliefert. Lokale Rückstände wie .vscode/ und Eclipse-bin/-Ordner der Android-Module sind ignoriert. Werkzeuge schreiben temporäre Ausgaben ausschließlich nach build/android-radio/ im Repository-Stamm und bilden diesen Pfad relativ zu ihrer eigenen Skript- oder Bereichswurzel, nie relativ zum Aufrufverzeichnis; der npm-Cache für npm exec liegt unter build/android-radio/npm-cache. Gradle verwendet seinen Standard-Projektcache project/.gradle (ignoriert); org.gradle.projectcachedir wird nicht gesetzt, weil Gradle relative Werte gegen das Aufrufverzeichnis auflöst.",
+        "Verschlüsselte Signiersicherung und ihr Prüfwerkzeug: ausschließlich project/signing/. Ausführliche Dokumentation und versionierte Vorschauaufnahmen: project/docs/ beziehungsweise project/docs/screenshots/; nur aktuell notwendige Fachverträge und Nachweise behalten, ersetzte Übergangspläne und Prüfnotizen nach Inhaltsübernahme in den Papierkorb verschieben.",
+        "Die Firebase-Übergaben project/firebase/ANDROID-RELAY-SHARED-STATE.json und project/firebase/LIVE-STUDIO-WUNSCHWEITERLEITUNG.md behalten ihre Orte. Keine zweite Vertragskopie anlegen. Abgeschlossene historische Nachweise werden nicht im Repository archiviert; ihre Nachvollziehbarkeit sichert die Git-Historie.",
+        "project/tools/check-structure.cjs prüft erlaubte Ablageorte, die Zuordnung der Firebase-Codebases und den Ausschluss ignorierter Dateien aus dem Git-Index; npm --prefix project/tools run check führt es zusammen mit der Prüfung der Ressourcenquellen und der Bytegleichheit der Webkopien aus. Neue Zuständigkeiten zuerst hier begründen und dann Prüfung, Pfade und Dokumentation gemeinsam anpassen."
+       ],
+       "sections": []
+      },
+      {
+       "title": "Temporäre Ausgaben",
+       "content": [
+        "Temporäre Ausgaben, Gradle-Ausgaben, Berichte und Aufnahme-Zwischenstände liegen eindeutig zugeordnet im Repository-Stamm unter build/android-radio/ (zum Beispiel build/android-radio/<Modul>/, build/android-radio/build-logic/). Module dürfen einander nicht überschreiben. Es gibt keinen dist/-Ordner als Ablage und keine Desktop-Kopie; packageAndroidRelease und packageWearRelease legen die APKs nur als Zwischenausgabe unter build/android-radio/dist/android/ beziehungsweise build/android-radio/dist/wear/ ab.",
+        "Gewöhnliche entbehrliche lokale Prüfdateien und ersetzte Aufnahmen über project/tools/recycle_path.py in den Windows-Papierkorb verschieben; endgültiges Löschen nur für eigene build/-Dateien auf wegwerfbaren gehosteten GitHub-Runnern. Aktuelle benötigte Ausgaben, geprüfte APKs, notwendige Konfiguration und geforderte Nachweise erhalten."
+       ],
+       "sections": []
+      },
+      {
+       "title": "Build, Prüfung und Start",
+       "content": [
+        "Die vollständigen Prüfwege stehen in project/docs/BUILD_RELEASE.md. Voraussetzungen: Windows, PowerShell, Git, JDK 21, Node.js 22 mit npm, Python 3.11 oder neuer, Android SDK mit platforms;android-36.1 und build-tools;36.0.0; der Gradle-Wrapper lädt Gradle selbst. Normale Entwicklung benötigt weder Release-Schlüssel noch GitHub-Secrets.",
+        "Abhängigkeiten: npm ci --prefix project/tools, project/firebase/functions, project/firebase/functions-read und project/firebase/functions-publish (jeweils --ignore-scripts --no-audit --no-fund). Struktur- und Quellprüfung: npm --prefix project/tools run check.",
+        "Android und Wear: .\\project\\gradlew.bat -p project :core:model:test testDebugUnitTest lintDebug verifyModuleDependencies :android:assembleDebug :wear:assembleDebug. testDebugUnitTest allein deckt das reine JVM-Modul core:model nicht ab; Android-Tests allein decken Firebase und Web nicht ab.",
+        "Firebase und Web: npm --prefix project/tools run test:release, test:signing, test:local-firebase, test:preview-data, test:content, test:charts, test:rules, test:team-firebase, test:charts-firebase, test:web, test:studio-v2 sowie npm --prefix project/firebase/functions test, functions-read test und functions-publish test. Browserprüfungen benötigen Port 18765 exklusiv.",
+        "Homepage-Vorschau: project/tools/Open-HomepagePreview.ps1 (Standard ?firebase=live mit gemeinsamen Firebase-Daten bei ausschließlich lokaler Homepage; -Demo öffnet die isolierten Ansichtsbeispiele) oder node project/tools/serve-web.cjs unter http://127.0.0.1:18765/preview/. Android-Vorschau: project/tools/Open-AndroidPreview.ps1.",
+        "Für Smartphone-Funktions- und UI-Prüfungen steht das AVD Pixel_9_Pro_XL bereit. Store- und Layoutaufnahmen: captureStoreScreenshots (Gradle) mit project/tools/capture_screenshots.py im unsichtbaren Emulator."
+       ],
+       "sections": []
+      },
+      {
+       "title": "Version, Tag und Release",
+       "content": [
+        "Android und Wear haben eine gemeinsame Produktversion, maßgeblich in project/gradle.properties unter release.versionName und release.versionCode; aktuell 1.1 / Build (versionCode) 2. Änderungen nur auf ausdrücklichen Versionsauftrag; keine automatische Versionserhöhung.",
+        "Tagformat: android-radio/v<Produktversion> (zum Beispiel android-radio/v1.1). Ein solcher Tag löst über .github/workflows/android-radio-release-signing.yml ausschließlich den Release dieses Bereichs aus und braucht deshalb eine eigene Freigabe. Keine unpräfixierten Tags wie v1.0.",
+        "Android- und Wear-Release-APKs werden getrennt gebaut und signiert. Release-Aufgaben laufen nur mit vollständiger Release-Signierung; fehlende oder unvollständige Signierkonfiguration bricht ab, Debug-Signaturen sind keine Release-Signaturen. R8 und das Entfernen ungenutzter Ressourcen sind in beiden Release-Modulen aktiv; keine pauschalen Keep-Regeln.",
+        "Android-Release-Aufgaben prüfen über verifyReleaseConfiguration die projektgenaue Firebase-Konfiguration; fehlende oder fremde Konfiguration, Emulatorziele und eine andere Functions-Region als europe-west3 verhindern das Packen. Die Mindest-SDK-Prüfung unterstützt die aapt2-Ausgaben minSdkVersion und sdkVersion.",
+        "Fertige persönliche Auslieferung (nur bei beauftragter Auslieferung): <Dokumente>/Releases/Android/Radio MischWerk/App/Radio MischWerk_<Version>_APP.apk und <Dokumente>/Releases/Android/Radio MischWerk/Watch/Radio MischWerk_<Version>_WATCH.apk. <Dokumente> wird über den Windows Known Folder MyDocuments aufgelöst, nicht über <Benutzerprofil>\\Documents. publishAndroidRelease und publishWearRelease kopieren dorthin; release.exportDir beziehungsweise exportDir in der ignorierten project/release-export.properties oder --export-dir überschreiben das Ziel. Fremde Klone sind nicht an persönliche Releases-Pfade gebunden.",
+        "Öffentliche GitHub-Release-Assets heißen Radio-MischWerk_<Version>_APP.apk und Radio-MischWerk_<Version>_WATCH.apk und sind bytegleich mit den lokalen Dateien. Releases, persönliche Ablage und GitHub-Releases enthalten ausschließlich die zwei aktuellen signierten APKs, App und Watch getrennt; keine Release-Manifeste, Buildinfo-, Prüfsummen-, Quellcode- oder Iconarchive als Beilagen. R8-Mappings bleiben intern; Lizenztexte und benötigte Ressourcen bleiben in der APK.",
+        "Vor einem beauftragten Release Paketinhalt, Version, Signaturidentität, passende R8-Mapping-Kennung und Bytegleichheit beider APKs prüfen. project/tools/Build-Release.ps1 prüft Unit-Tests, Lint, Modulgrenzen sowie Signatur und Version beider APKs ohne zusätzliche Manifestdatei.",
+        "Die Homepage ist eine reine Firebase-Hosting-Bereitstellung aus project/firebase/hosting/public/ ohne Releases-Ablage; interne Nachweise gehören unter build/android-radio/. Hosting-Bereitstellungen umfassen nur den beauftragten Umfang (Hosting getrennt von Functions, Regeln und Daten) und werden live geprüft."
+       ],
+       "sections": []
+      },
+      {
+       "title": "Signierung und Geheimnisse",
+       "content": [
+        "Bestätigte Signieridentität (Solvex) mit Zertifikat-SHA-256 3b4a029b8aec50d3a35e12c80a85f7672d14c82edda374f4f72a7af9d53b2907. Die vollständige Signierkonfiguration wird auch bei direkten Gradle-Release-Aufgaben (verifyReleaseSigning) vor der Paketierung geprüft; fehlender Schlüssel, falsche Passwörter, fremdes Zertifikat und fehlender privater Alias führen ohne Ausgabe geheimer Werte zum Abbruch.",
+        "Nutzerentscheidung für alle Android-Repositories (12.11.2026): Lokale signierte Release-Builds verwenden die passwortgeschützte Sicherung project/signing/solvex-release-backup.tar.gpg (AES-256/GnuPG) mit Schlüsseldatei und vollständigen Signiermetadaten. Standardaufruf: python project/signing/build-signed-release.py; er ist der Einstieg in dieselbe geprüfte Implementierung build-from-backup.py, fragt das Archivpasswort verdeckt ab, prüft die Signieridentität, stellt Schlüssel und Properties nur kurzlebig über RADIO_SIGNING_PROPERTIES bereit und entfernt sie auch nach Fehlern ohne Papierkorb. Er prüft und paketiert beide Apps einschließlich Unit-Tests, Debug-/Release-Lint und Modulgrenzen. Fachanleitung: project/signing/SIGNING.md.",
+        "Das Archivpasswort liegt auf Nutzerwunsch für alle Android-Apps DPAPI-verschlüsselt und an das Windows-Konto gebunden unter %LOCALAPPDATA%\\Solvex\\android-signing-password.dpapi. Für signierte Builds wird es nur prozesslokal in RADIO_SIGNING_BACKUP_PASSWORD bereitgestellt; niemals im Chat, als Klartextargument, in Logs oder in Git ausgeben.",
+        "Die verschlüsselte Sicherung ist die einzige vereinbarte Schlüsselausnahme (Nutzerauftrag vom 5.11.2026). Keine unverschlüsselten Keystores, Passwörter oder Signaturkonfigurationen versionieren. Sicherung und Prüfwerkzeug bleiben außerhalb aller APKs, Releases und Release-Assets. Die Ausnahme erlaubt keine Änderung von Version, Identität oder Verhalten. .github/workflows/android-radio-signing-backup.yml prüft Entschlüsselung, CI-Secrets und eine echte Signierprobe ohne Ausgabe oder Upload entschlüsselter Inhalte.",
+        "Alternative lokale Konfiguration: project/keystore.properties anhand von project/keystore.properties.example; die Datei ist ignoriert. Die vorhandene Solvex-Signierkonfiguration unter ZZ-Privat-Datenarchiv/Android/Signierschlüssel darf für den ausdrücklich beauftragten Release nach Prüfung gegen die verschlüsselte Sicherung verwendet werden. Schlüsseldatei und Passwörter niemals ins Repository kopieren, protokollieren oder dokumentieren; APKs enthalten keine Zugangsdaten.",
+        "GitHub CI verwendet die Secrets ANDROID_KEYSTORE_BASE64, ANDROID_SIGNING_PROPERTIES_BASE64 und ANDROID_GOOGLE_SERVICES_JSON_BASE64; keine zusätzlichen ungenutzten Secret-Namen anlegen. Forks erhalten keine Secrets. Normale Debug-Builds benötigen kein Archivpasswort.",
+        "Ein vollständiger Release benötigt neben den Signierdaten die dokumentierte Radio-Firebase-Clientkonfiguration (project/android/google-services.json, lokal und ignoriert) und die SDK-Voraussetzungen; diese nicht durch fremde Konfiguration oder Fakewerte ersetzen. Keine Firebase-Projektkonfiguration einer anderen Solvex-App übernehmen. Die ignorierte knuddelsAccess.txt bleibt ebenfalls außerhalb von Git."
+       ],
+       "sections": []
+      }
+     ]
+    },
+    {
+     "title": "Komponenten, Referenz und Zuständigkeit",
+     "content": [
+      "Android-App, Wear-Begleitapp, Firebase-Dienste und Weboberfläche sind getrennte Komponenten. Zutreffend sind Android/Kotlin/JVM, JavaScript, Web/Functions/Regeln sowie Audio, Synchronisation und Signierung. Änderungen an Version, Release-Signierung und gemeinsamem Verhalten berücksichtigen App und Wear, soweit zutreffend.",
+      "Bestätigte Produkt- und Abnahmeverträge stehen in dieser Regeldatei; die technische Übersicht steht in project/docs/REFERENCE.md. Erledigte Phasenpläne sind kein Arbeitsauftrag. Vorrang haben Originalgestaltung und zuverlässige Wiedergabe.",
+      "Das Knuddels-Referenzrepository (YvesBerlin1990/MischWerk, lokal als separate Kopie) ist nur lesbar und wird nie verändert. Knuddels-Code pflegt ein anderer Chat; dieser Bereich führt keine Knuddels-Builds oder -Deployments aus und schreibt Knuddels-Schritte nur auf ausdrücklichen Auftrag als Übergabe (Vorgabe, Bilder, Referenzcode). Die Knuddels-JavaScriptdateien sind Verhaltens- und Designvorlage, kein Android-Code zum blinden Übernehmen.",
+      "Vor Änderungen an Verhalten, Oberfläche oder Wunschbox die entsprechende Knuddels-Implementierung abgleichen; übernehmbare Zustandslogik, Datenverträge und Validierung beibehalten, Android-Systemdienste nativ anbinden, Abweichungen konkret begründen.",
+      "Fachliche und gestalterische Vorgaben der Debug-Vorführung gelten ebenso für die ausgelieferte App (Nutzerklarstellung 11.11.2026). Korrekturen im gemeinsamen Produktcode umsetzen, nicht als Debug-Sonderlösung; isolierte Fakes und Testdaten bleiben Prüfmittel.",
+      "Zuständigkeit im gemeinsamen Backend (Nutzerkorrektur 15.11.2026): Dieser Bereich betreut führendes Backend, zentrale Rechtequellen, Regeln und koordinierte Bereitstellung. Verwaltung betreut Rechtevergabe und ihren Installer, Musikredaktion den Redaktionsclient und dessen Tests, Live Studio Datenübernahme und Countdown. Umschaltungen koordinieren; restriktive Katalogregeln erst mit freigegebenem passendem Client aktivieren. Vorhandene Musik, Anmeldung, Einstellungen, Datenkennungen und unabhängige Rechte erhalten."
+     ],
+     "sections": []
+    },
+    {
+     "title": "Module und Modulgrenzen",
+     "content": [
+      "project/android/ ist die Android-App für Smartphone und Tablet, project/wear/ die Wear-OS-Begleitapp zur Fernsteuerung und Statusanzeige des Smartphone-Players.",
+      "core:design: Farb- und Maßtokens, Typografie, Markenressourcen und fachneutrale Compose-Bausteine, keine Fachlogik. core:model: plattformneutrale Datenklassen und Verträge. data:station: Senderkonfiguration, Status-/Metadatenabrufe und Antwortvalidierung. data:relay: WishRelayApi, konfigurierbare HTTPS-Implementierung und steuerbarer Fake. feature:playback: Media3-Wiedergabedienst, Zustandsautomat, Audiofokus, Medienbenachrichtigung und MediaSession. feature:player-ui, feature:player-wear-ui und feature:wishbox: jeweilige Oberflächen und UI-Zustände.",
+      "android und wear enthalten nur Anwendungsstart, Manifest und Navigation/Verdrahtung; keine Fachlogik, Netzwerkaufrufe oder eigenen Farbwerte. feature:* hängt nicht von anderen feature:*-Modulen ab; gemeinsame Verträge gehören nach core:*. Öffentliche Modul-APIs klein halten, Implementierungsdetails internal.",
+      "verifyModuleDependencies prüft die erlaubten Modulabhängigkeiten im Build; die Allowlist steht in project/build.gradle.kts. feature:playback darf für das MediaSession-Artwork von :core:design abhängen; weitere Ausnahmen nur, wenn die Modulgrenze es verlangt.",
+      "Keine leeren Funktionsmodule für spätere Funktionen. Bestehende manuelle Verdrahtung über die Application-/Dependencies-Verträge erhalten; kein neues DI-Framework. Compose, Coroutines/Flow, Media3 und Gradle Version Catalog verwenden."
+     ],
+     "sections": []
+    },
+    {
+     "title": "Marke, Assets und Store-Inhalte",
+     "content": [
+      "Unveränderte Logoquelle: MischWerk/PROJEKT/medien/logos/MischWerk-Logo-1254x1254.png (Zahnrad, Vinyl, Mischpultregler, Schriftzug „MischWerk“ auf schwarzem Grund); die Quelldatei bleibt bytegleich. Für Splashscreen und MediaSession-Artwork liegt eine quadratische 512×512-Ableitung in core:design; Original und Ableitung nicht duplizieren.",
+      "Adaptive Launcher-Icons für Handy und Uhr verwenden nur das Emblem innerhalb der 66-%-Sicherheitszone, Hintergrund #050506, eigene einfarbige Monochromebene. Das vollständige Logo dient Splashscreen, Mediencover und einem späteren Über-Bereich. Benachrichtigungssymbole sind einfarbig mit eigenem Vinylsymbol.",
+      "Outfit und Fraunces lokal einbinden, keine Laufzeitschriften aus dem Netz; OFL-Lizenztexte mitführen. Bei variablen Schriften jeden Schnitt über FontVariation.weight zuordnen; Outfit hat im Original standardmäßig Stärke 100, eine reine FontWeight-Deklaration ersetzt die Achsenkonfiguration nicht.",
+      "Store-Inhalte: führender Vertrag project/docs/ANDROID_STORE_ASSETS.md. Smartphone mit Icon, sechs im unsichtbaren isolierten Emulator mit synthetischen Daten erzeugten WEBP-Aufnahmen, Beschreibung und aktuellem Changelog; Watch mit Changelog und gemeinsamem Store-Icon. Die führende 512er-Store-Icon-Ableitung liegt ausschließlich unter project/assets/icons/mischwerk-store.png. Die Store-Beschreibung und ihre Parserüberschrift bleiben unverändert. Keine Store-Bereitstellung ohne Auftrag."
+     ],
+     "sections": []
+    },
+    {
+     "title": "Sender, Netzwerk und Wiedergabe",
+     "content": [
+      "Einziger Audioendpunkt ist https://mischwerk.sp.radio.fm/stream (MP3, 320 kbit/s). Kein Klartext-HTTP, kein /stream256; usesCleartextTraffic bleibt aus.",
+      "Öffentliche Status-, Titel- und Sendemodusadressen und deren JSON-Vertrag stehen in project/docs/REFERENCE.md. Abrufe ohne Cookies und Cache, mit 10-Sekunden-Timeout, nie auf dem Main-Thread. Ungültige oder widersprüchliche Antworten bedeuten „unbekannt“, nicht Sendepause.",
+      "„Jetzt läuft“: getrennte Titel-/Interpretfelder. Öffentliche Titel-/Interpretfelder (currentSong, currentArtist, currentTrackOrigin, currentTrackUpdatedAt über getPublicStationState) und optionale Leser vorhandener Clients bleiben kompatibel; Android fällt bei fehlender Projektion auf die Streamstatistik zurück. Die Titelhistorie bleibt davon getrennt; die frühere Ableitung aus dem neuesten Historieneintrag ist kein führender Vertrag mehr.",
+      "Homepage (Nutzerwunsch): Titel und Interpret ausschließlich aus https://mischwerk.sp.radio.fm/statistics?json=1, sofort und alle 1000 Millisekunden, exakte URL ohne Zusatzparameter, no-store, keine Cookies, zehn Sekunden Timeout, keine überlappenden Abrufe. Stream-ID 1, Pfad /stream, Server https://mischwerk.spcast.eu, aktive und widerspruchsfreie Statusangaben prüfen. songtitle nur am ersten „ - “ trennen; ohne vollständige Aufteilung den ganzen Text als Titel und keinen Interpreten anzeigen. Ungültige Daten bedeuten unbekannt. DJ, Sendung, Wunschbox und Historie behalten ihre getrennten Quellen. Nachweis: project/docs/HOMEPAGE_LAYOUT.md.",
+      "Öffentliche Titelhistorie: gehört zu data:station, der Listenbaustein zur Playeroberfläche. Nur bei sichtbarer Playerseite alle 15 Sekunden laden, unabhängig von Wiedergabe/Metadaten; auf die zehn neuesten Meldungen begrenzt, neueste zuerst, nur Uhrzeit in Europe/Berlin, vollständige umbrechende Texte. Kein 24-Stunden-Archiv oder dauerhafte Sammlung.",
+      "Nur das Smartphone streamt über Media3 MediaSessionService und MediaSession. Die Uhr sendet Wiedergabebefehle an die Smartphone-App, zeigt deren synchronisierte Zustände, startet keine eigene Audiowiedergabe und ist im Manifest als nicht eigenständig gekennzeichnet. Der Data-Layer- und Fernsteuerungsvertrag bleibt unverändert.",
+      "Pause über MediaSession, Lockscreen oder Headset beendet die Verbindung vollständig. Suche ist für den Live-Stream deaktiviert; Fortsetzen bereitet den Stream frisch vor.",
+      "Nur der Wiedergabedienst veröffentlicht den Playback-Zustand. Der Controller sendet Befehle; Stop setzt vor dem Leeren auch playWhenReady = false. Synchrone Player-Callbacks werden nacheinander als Ereignisse verarbeitet, Netzwerk-Callbacks auf dem Main-Thread.",
+      "„LIVE“ gilt ausschließlich bei tatsächlicher Audiowiedergabe. Die Play-/Stopptaste folgt wie im Knuddels-Original dem Wiedergabewunsch (wantsPlayback), nicht dem momentanen Audiostatus; während Verbinden, Nachladen oder vorübergehender Unterdrückung bleibt die Stopptaste stehen. Halo/Glow ist bei Verbinden, Nachladen, Fehler und Stop sofort aus.",
+      "Benachrichtigungsberechtigung ab Android 13 sauber anfragen; bei Ablehnung läuft Audio weiter und der Player weist dezent auf fehlende Benachrichtigungen hin.",
+      "Der sichtbare Android-Lautstärkeregler und die Stummschalttaste entfallen (Nutzerauftrag 11.11.2026). PlaybackDefaults.initialVolume beträgt 100 Prozent; alte gespeicherte App-Absenkungen werden beim Dienststart nicht übernommen. Gerätelautstärke und die bestehende Timer-Ausblendung bleiben wirksam.",
+      "Wunsch-Relay: konfigurierbare HTTPS-Basis-URL über die Gradle-Eigenschaft wishRelay.baseUrl; leer bedeutet „nicht konfiguriert“ ohne Ersatzadresse. Debug-Builds verwenden standardmäßig den steuerbaren Fake (Box offen/geschlossen, live/AutoDJ, Verzögerungen, Fehler). Ohne passende Radio-Firebase-Konfiguration bleibt echter Android-Wunschversand deaktiviert; Einrichtung: project/FIREBASE_ANDROID_SETUP.md. publicRadio.usePreviewData=false wählt im Android-Debug den echten Datenweg. Keine Zugangsdaten oder privaten Nutzerdaten in Quellcode, Logs, Ressourcen oder Dokumentation."
+     ],
+     "sections": []
+    },
+    {
+     "title": "Oberfläche Android und Wear",
+     "content": [
+      "Zustände und Texte: Playerzustand, Sendemodusüberschrift und Statusdarstellung bleiben typisiert und außerhalb der Composables abbildbar; deutsche Oberflächentexte liegen in Ressourcen."
+     ],
+     "sections": [
+      {
+       "title": "Player und Glow",
+       "content": [
+        "Der native Android-Player ist kompakt und horizontal (Nutzerentscheidung 11.11.2026): bestehendes Vinyl links, antippbarer gemeinsamer Lauftext „Titel – Interpret“ in der Mitte, unveränderter Timer rechts. Das Chevron steht auf der gemeinsamen Mittelachse von Vinyl und Timer; Inhalte unter dem flacheren Player rücken nach oben.",
+        "Der Informationsdialog zeigt ausschließlich vollständigen Titel, Interpret, Sendung und Moderation mit ausgerichteten dezent goldenen Feldnamen Titel:, Interpret:, Sendung:, Moderation: (15 sp), hellen Werten (18 sp, Titel 20 sp), mehr Zeilenabstand, dezenter warmer Fläche und feiner Trennlinie zwischen Song und Sendung. Keine zusätzlichen Abschnittsüberschriften und kein langer Senderinformationstext.",
+        "Keine kurz eingeblendeten Verbindungs-, Nachlade- oder Wiederverbindungszeilen (etwa „Verbindung wird aufgebaut“, „Audio wird geladen“) in Debug und Release; echte behandelbare Fehlermeldungen bleiben.",
+        "Smartphone-Glow nach Knuddels-Design 0.1.324 (Nutzerentscheidung 10.11.2026): kontinuierlicher 42-Sekunden-RGB-Zyklus, 1-dp-Ringkante mit 43 Prozent Deckkraft plus Kern, nah, mittel und fern mit den CSS-Deckkräften, innerer Lichtschein (21 dp, 7,5 Prozent) und mitgefärbte Kartenkante. Playknopf und Symbol erhalten bei tatsächlicher Wiedergabe den goldenen CSS-Lichtschein. Keine pulsierende Helligkeitswelle, Ersatzmaske oder Farbfilter auf Karteninhalt oder Text. Animationswerte nur in der Zeichenphase lesen; bei deaktivierten Animationen und Energiesparmodus statisches Eisblau. Wear behält seinen eigenen gedämpften 48-Sekunden-Glow.",
+        "App-Fläche schwarz #000000; Playerkarte und Inhaltsflächen #141414; der Glow läuft in die schwarze Fläche aus. Native Schattengeometrie über Farbwechsel wiederverwenden und nur die Schatten beim Zeichnen einfärben; keinen neuen Schatten-Cache-Eintrag je Animationsfarbe.",
+        "Abnahmevorgabe Goldlinien (15.11.2026): Web und Android zeigen in jeder unterstützten Fenstergröße genau zwei vollständige sichtbare Goldlinien mit wanderndem Schimmer, auch bei gestopptem Audio und eigenem Wunsch. Länge und Lage passen sich an freie Materialflächen an; Text und Bedienung bleiben frei. Reduzierte Bewegung stellt beide Reflexe ruhig dar. Wear behält zwei sichere Goldreflexe."
+       ],
+       "sections": []
+      },
+      {
+       "title": "Gestaltung nach Knuddels-Vorlage",
+       "content": [
+        "Web, Android und Wear sind an die nur lesbare Knuddels-Vorlage K-UA-MischWerk/PROJEKT/app/www (Build 445) angeglichen. Datenquellen, Audio, Timer, Zugriffe und Revisionsverträge bleiben unverändert. Player, Überschriftenflächen und Inhaltsbereiche verwenden gemeinsame Außenkanten und einheitliche 12-dp-Innenabstände; übereinanderstehende Paneele behalten dieselben relativen Positionen und dieselbe Neigung.",
+        "Der Wunschboxreiter zeigt bei geschlossenem oder unbekanntem Status ein Schloss und bei frischem Öffnungsstatus das Notensymbol (Web und Android).",
+        "Wear: Graphit-/Metalloptik und dezente versetzte Goldreflexe innerhalb der runden sicheren Fläche; Ambient bleibt unverändert dunkel."
+       ],
+       "sections": []
+      },
+      {
+       "title": "Seiten, Bühne und Historie",
+       "content": [
+        "Android-Startszene und Startseite verwenden wie die Homepage die hellere Bühnenableitung project/assets/backgrounds/homepage-stage-mobile-readable.png als gemeinsame führende Quelle; dunkles Original und Logoidentität bleiben erhalten. Android übernimmt Seitentexte aus dem gemeinsamen Inhaltsvertrag. Die Bühne behält ihre natürliche Höhe; bei kurzen Texten steht sie ausgeglichen im verbleibenden Platz, lange Texte und Begrüßungen vergrößern den gemeinsamen Scrollbereich. Keine feste Texthöhe oder Kürzung.",
+        "Historie (Nutzerkorrektur 11.11.2026): Seitenkopf samt Einleitung, „Zuletzt gespielt“ (zentriert direkt über der Tabelle, ohne Zusatz zu Sortierung oder Zeitzone), Tabellenköpfe, Titelzeilen und Mehr-/Weniger-Aktion scrollen gemeinsam; keine eigene Höhenbegrenzung oder getrennten Scrollbereiche. Player und untere Navigation bleiben stehen. Nur Uhrzeit, Titel und Interpret zentriert; die DJ-Spalte und ihre Zuordnungslogik sind entfernt. Die Uhrzeit behält 58 dp Breite; alle drei Spaltenüberschriften sind in ihrer Spalte zentriert.",
+        "Homepage und Android zeigen beim frisch bestätigten AutoDJ automatisch „MischWerk am Pult“, auch ohne aktuelle Studio-Moderation. Bestätigte Studiomoderation bleibt führend; die Wunschboxfreigabe bleibt unabhängig."
+       ],
+       "sections": []
+      },
+      {
+       "title": "Wear-Abnahme",
+       "content": [
+        "Eine erreichbare, aber angeschnittene Wear-Ansicht ist nicht bestanden. Vinyl und Steuerung stehen auf der Hauptseite vollständig in der runden Fläche; Titel und Interpret darunter in einer sicheren mittigen Fläche. Status, Programm und eigener Wunsch stehen auf getrennten wischbaren Informationsseiten. Große Systemschrift darf Motiv und Beschriftungen nicht am Kreisrand anschneiden; Screenshots vor Abschluss visuell prüfen. Eine Wear-Layoutaufnahme im Handy-Emulator ist keine Uhrenabnahme."
+       ],
+       "sections": []
+      }
+     ]
+    },
+    {
+     "title": "Weihnachtsgestaltung (Web und Android)",
+     "content": [
+      "Der Weihnachtsplayer mit genieteter Metalltafel (Nutzerentscheidungen 27.11.2026, Version 1.1) ersetzt die frühere dezente Deko und die Rundum-Girlande: oben Girlanden mit Samtschleife, unten eigene Zweige, goldenes Kabel, fünf Birnenfarben, Schneefall und Schneeschicht, im breiten Profil zwei Geschenk-Szenen.",
+      "Alle Bilder stammen aus vom Nutzer bereitgestellten Fotos (project/assets/backgrounds/*-foto.png); project/tools/prepare-xmas-player.cjs und project/tools/prepare-xmas-cable.cjs erzeugen die verteilten Fassungen. Selbst gezeichnete Birnen hat der Nutzer als nicht hochwertig abgelehnt.",
+      "Vorgaben: Eckmotive bündig in ihren Ecken und vollständig auf dem Player; Player-Höhe im breiten Profil nicht erhöhen; inaktive Birnen ganz dunkel; unten laufen die Birnen unter den Zweigen durch; kein Nussknacker; kompakt alles mittig untereinander.",
+      "Beim Abspielen glimmen alle Birnen; jede leuchtet in eigenem, zufälligem und langsamem Takt kurz auf (Mulberry32, gemeinsame Parameter in project/assets/backgrounds/xmas-player.json). Web (xmas-frame.js) und Android (ChristmasLights.kt) rechnen identisch; Unit-Tests sichern die Gleichheit über Referenzwerte.",
+      "Lange Titel im breiten Weihnachtsprofil (Container ab 76,25 rem): Titel und Interpret haben feste Höchsthöhen, player-title-fit.js passt zu lange Angaben bis 18 px ein. Kurze Titel bleiben voll groß; extrem lange bleiben über Tooltip, Fokus und Scrollen vollständig lesbar. Das kompakte Profil behält feste Schriftgrößen. Die Schutzzonenprüfung verwendet synthetische Senderdaten mit festem langem Titel statt Live-Metadaten.",
+      "Kopfschmuck: Web und Android übernehmen bytegleich Schleife, Tannenzweig und Schneekante der Knuddels-Dialoge (xmas-corner-bow.png, xmas-corner-fir.png, xmas-snow.png aus X-Mas Build 464). Web zeigt sie im Weihnachtsmodus auf Wunschbox- und Sendeplan-Karte, Android im Seitenkopf von Wunschbox und Sendeplan. ChristmasHeaderLayoutTest prüft freie Überschriften und Bedienziele ab 48 dp bei 390 × 844 (480 dpi) und 1440 × 900 (160 dpi).",
+      "Vom Nutzer akzeptierte Einschränkung: Bei 390 dp Breite und 200 % Systemschrift füllt der Weihnachtsplayer den Bildschirm; Wunschbox und Sendeplan sind dann im Weihnachtsmodus nicht erreichbar (Standardmodus nicht betroffen). Maßstab ist 100 % Systemschrift. Eine kompakte Weihnachtsleiste bei großer Schrift ist eine gesondert zu beauftragende Verbesserung.",
+      "Knuddels erhält Vorgabe, Bilder und Referenzcode als Übergabepaket und behält bis zur eigenen Umsetzung seine bisherige Gestaltung."
+     ],
+     "sections": []
+    },
+    {
+     "title": "Homepage",
+     "content": [
+      "Die Homepage läuft unter https://radio-mischwerk.web.app (Firebase-Projekt radio-mischwerk). Sendeplan und redaktionelle Pflege verbleiben regulär auf www.radio-mischwerk.de.",
+      "Öffentlich sichtbare Texte aus Besuchersicht: knapp, markengerecht, ohne Erklärungen interner Abläufe oder Beispiel-/Entwurfshinweise."
+     ],
+     "sections": [
+      {
+       "title": "Aufbau und Navigation",
+       "content": [
+        "Mehrseitig wirkende Weboberfläche: Die obere Navigation wechselt den Inhaltsbereich ohne neuen Tab und ohne Neuladen; der Player bleibt derselbe und unterbricht die Wiedergabe nicht.",
+        "Sechs Navigationsziele: Start, Das Team, Wunschbox, Sendeplan, Historie und Chartstürmer. Der technische Schlüssel hoerercharts bleibt; die Überschrift lautet „Ab in die Charts“. Chartstürmer-Symbol: aufsteigende Linie mit Rücksetzer und offener Pfeilspitze (M16 7h6v6 und m22 7-8.5 8.5-5-5L2 17, viewBox 0 0 24 24, 18 Pixel, Strichstärke 1,7); keine Rakete und kein Stern.",
+        "Die Startseite behält den Bühnen-/Hero-Bereich „Die Mischung macht’s“ samt Hintergrundbild und Player. Entfernte Werbe-/Kartenbereiche und Hero-Buttons nicht wieder hinzufügen.",
+        "Browser-Tabtitel der Startseite genau „Radio MischWerk“; Unterseiten „<Seitenname> · Radio MischWerk“. Favicon ist das eng zugeschnittene MischWerk-Emblem in passender quadratischer Größe.",
+        "Gemeinsamer Gestaltungsstandard (Nutzerentscheidung 10.11.2026): Einleitung links mit längerer linksbündiger Fraunces-Überschrift und kurzem Untertitel, funktionaler Inhalt rechts; gilt für Team, Wunschbox, Sendeplan, Historie und Hörercharts. Unter 1001 Pixeln untereinander. Seitenbreite, schwarze Fläche, goldene Akzente und dezente Zeilentrenner erhalten; keine großen Außenkarten. Kurze Inhalte ohne unnötigen Seitenlauf, lange vollständig erreichbar. Einzelheiten: project/docs/HOMEPAGE_LAYOUT.md.",
+        "Startseite am PC senkrecht zentriert mit Text und Bühne auf gemeinsamer Mittelachse (Nutzerentscheid 29.11.2026). Inhaltseinstieg unter dem Player auf den übrigen fünf Seiten mit gemeinsamer Startkante: einheitlicher responsiver Abstand, abgestimmte Fraunces-Schriftwirkung mit ausgeglichenen Umbrüchen. Dauerhaft reservierter Scrollleistenraum verhindert seitliches Springen.",
+        "Der Web-Einstieg ist fachlich aufgeteilt: Navigation, Audio, Lauftext, Sendeplan, Titelhistorie, Konto-Panel und öffentliche Statusabrufe haben eigene Zuständigkeiten und klare Startschnittstellen; vorhandene Ereignisse und globale Adapter für Redaktion, Wunschstatus und Sendeplan bleiben."
+       ],
+       "sections": []
+      },
+      {
+       "title": "Player und Lauftext",
+       "content": [
+        "Webvorlage ist der aktuelle native Knuddels-Player unter app/www einschließlich 42-Sekunden-RGB-Glow, innerem Lichtschein und Goldschein der Playtaste; die separate Website und HostFrame-/K3-Sonderwege nicht portieren. Vinyl/Play links, Logo, zentrierte Outfit-Songtexte, Thema/Moderation mit Lautstärke, eigene Wunschfläche. Ab 1200 Pixeln Lautstärke vertikal, darunter horizontal; Bedienflächen mindestens 44 Pixel. Kein Moderationsbutton. Glow nur bei tatsächlicher Audiowiedergabe; reduziert statisches Eisblau. Keine sichtbare Verbindungs-/Nachladezeile, notwendige Fehler erhalten. Kopfzeile „JETZT LÄUFT“.",
+        "Im öffentlichen Player stehen keine zusätzlichen Sendeplan-/Wunschboxaktionen mehr (Designauftrag 15.11.2026); die Navigationsziele bleiben. Nicht öffentliche Knuddels-Aktionen wie Radioregie fallen ersatzlos weg.",
+        "Playerbuttons bleiben proportional zur verfügbaren Fläche; Schrift, Icon, Abstand und Höhe responsiv verkleinern.",
+        "Titelwechsel verändern weder Playerhöhe noch Position der Lautstärke. Titel und Interpret haben feste Textbereiche, die Schrift passt sich in lesbaren Grenzen an; extrem lange Texte bleiben für Bedienungshilfen und als Textvorschau vollständig.",
+        "Lauftext im Knuddels-Look: Rajdhani Medium, goldene „Information:“-Marke, dezente senkrechte Trenner mit weichen Textausläufen, „+++“ als Textgrenzen, nahtloser Umlauf ohne sichtbare Dopplung, 44-px-Pause-/Fortsetzen-Icon. Pause ist unabhängig von der Audiowiedergabe; bei reduzierter Bewegung statischer umbrechbarer Text.",
+        "Rote Webmoderation nur bei gemeinsam frischem Senderstatus, onAir, bestätigtem live-Sendemodus und echtem Namen mit „Es moderiert …“. AutoDJ bleibt neutral „MischWerk am Pult“. Wiedergabe allein oder unbekannte/veraltete Daten sind keine Live-Moderation."
+       ],
+       "sections": []
+      },
+      {
+       "title": "Wunschbox",
+       "content": [
+        "Überschrift „Welcher Song darf’s für dich sein?“, Untertitel „Dein Musikwunsch direkt ins Studio.“ links; kompaktes Formular mit höchstens 700 Pixeln Breite rechts. „Interpret und Titel“ und „Dein Name (optional)“ nebeneinander bei ausreichender Breite, auf Handys untereinander.",
+        "Bei geschlossener Wunschbox zeigt der Playerbutton ein Schloss und „Deaktiviert“, bei unbekanntem Status gesperrt mit „Status fehlt“. Die Wunschboxseite bleibt bis zum frischen Öffnungsstatus unzugänglich: Navigation und direkter Aufruf führen zur Startseite, Eingaben und Versand bleiben deaktiviert.",
+        "Die lokale Vorschau liest den Öffnungsstatus read-only über getPublicStationState alle zehn Sekunden und versendet keine Wünsche; nur die gehostete Homepage mit Auth und App Check verwendet submitWish.",
+        "Eigene Wunschdaten ausschließlich aus der authentifizierten eigenen wishStatuses-Sammlung; keine neue Queue, keine fremden Daten, keine erfundenen Titel/Positionen. Die Fläche bleibt beim Ein-/Ausblenden reserviert. Fehlender Songtext im bisherigen Vertrag bleibt eine offene Grenze."
+       ],
+       "sections": []
+      },
+      {
+       "title": "Sendeplan, Team und Charts",
+       "content": [
+        "Sendeplan: standardmäßig der aktuelle Tag; Wochen- und Tagesnavigation platzsparend neben dem Plan. Woche Montag bis Sonntag, zulässig vorherige, aktuelle und nächste; Tageswechsel über eine Wochengrenze passt die Woche an. Drei Wochen werden vorgeladen, Hintergrundabrufe mit 60 Sekunden Frist, nach eigener Speicherung sofortiges Nachladen.",
+        "Sendeplantabelle: stabile Spalten für Uhrzeit und „Wer spielt?“, nur die Themenspalte passt ihre Breite an und darf umbrechen. Überschriften größer, kräftiger, gold; Einträge hellweiß in gleicher Schriftstärke. Datum vollständig (etwa Samstag, 07.11.2026), Zeiträume mit Start und Ende. Keine unvollständigen Zeiträume oder doppelten Lauftexte. Ganztägige Einträge verständlich benennen.",
+        "Team und Sendeplan vorladen; bestätigte Daten bei Wiederöffnung und Hintergrundabrufen erhalten. Keine aufblitzenden Ladezeilen, unnötigen DOM-/Bildneubauten oder älteren Revisionen. Erster Abruf ohne Stand mit ruhigen Platzhaltern; Fehler behandelbar; Entwürfe und Tages-/Wochenauswahl bleiben.",
+        "Teamprofile: vorhandene männliche/weibliche/neutrale Silhouetten bleiben aktiv, bis ein eigenes normales Bild gespeichert ist; Entfernen stellt den passenden Platzhalter wieder her. Keine KI-Studiomontage. Die beiden Team-Platzhalter sind der bearbeitbare gemeinsame Startstand.",
+        "Charts: öffentliche Songnummern entfernt; ungewählte Sterne sichtbar bedienbar; Reihenfolge und Bewertungen erhalten."
+       ],
+       "sections": []
+      },
+      {
+       "title": "Konto-Panel",
+       "content": [
+        "Strg plus die deutsche ^-Taste öffnet und schließt das seitliche Konto-/Anmeldepanel (Nutzerentscheidung 11.11.2026). Die physische Taste Backquote erkennen, auch wenn key als Dead gemeldet wird; zusätzliche Alt-/Umschalt-/Meta-Tasten, Komposition und Tastenwiederholungen lösen nichts aus. Kein sichtbarer Login-Link; das frühere Radio-Symbol unten rechts entfällt dauerhaft, Logos in Player und Panel bleiben.",
+        "Nicht berechtigte Konten erhalten „Nicht berechtigt“. Nach Anmeldung sieht jedes Konto nur die Bereiche seiner zentralen Rechte; die Moderatoren-/Teampflege verändert nicht den Sendeplan. Lokale Rollenschalter bleiben auf die lokale Vorschau begrenzt und vergeben keine Firebase-Rechte."
+       ],
+       "sections": []
+      },
+      {
+       "title": "Vorschau und Live-Zugang",
+       "content": [
+        "Der normale Chrome-Vorschaustart verwendet ?firebase=live (Nutzerentscheidung 10.11.2026): gemeinsame Profile, Sendepläne, Bewertungen und Sichtbarkeit aus Firebase bei ausschließlich lokaler Homepage. -Demo öffnet die isolierten Ansichtsbeispiele; sie sind keine Quelle für Android. Echter lokaler Chartzugang: ?firebase=live#hoerercharts. Live-Redaktionsmodi können echte Daten schreiben und gehören nicht zum regulären Testlauf."
+       ],
+       "sections": []
+      }
+     ]
+    },
+    {
+     "title": "Firebase-Backend und Schnittstellen",
+     "content": [
+      "Gemeinsames Firebase-Backend radio-mischwerk, Functions-Region europe-west3. Führende Quelle ausschließlich project/android-radio/project/firebase; nur von dort wird bereitgestellt. Andere Bereiche enthalten nur Clientcode und sichere Beispielkonfiguration. Gemeinsame Übersicht über Functions, und Nutzung: project/docs/FIREBASE_SHARED_PROJECT.md.",
+      "Alle Desktop-Anwendungen nutzen ausschließlich radio-mischwerk.",
+      "Keine zusätzlichen Brücken, Webhooks, Callables oder Ersatzsysteme erfinden; festgelegte Datenwege und getrennte Funktionsnamen verwenden. Callables nicht zu einem generischen „update“ zusammenfassen und Namen nicht ohne Auftrag ändern. Callable-Namen, Rollenmodell, Dateneigentum und Nutzeroberfläche ändern sich nur auf ausdrücklichen Auftrag.",
+      "Clientseitige direkte Firestore- und Storage-Schreibrechte bleiben gesperrt; Änderungen laufen über Functions mit serverseitiger Berechtigungsprüfung. Fremde Eingaben serverseitig validieren und autorisieren.",
+      "Generierte Kopien führender Verträge (Rechte, Studiovertrag, Seiteninhalte, Listener-Charts) reproduzierbar mit den prepare-*-Werkzeugen unter project/tools/ erzeugen; check prüft deren Gleichheit."
+     ],
+     "sections": [
+      {
+       "title": "Wunsch-Callables (default)",
+       "content": [
+        "Alle Callables liegen in europe-west3 und erzwingen App Check.",
+        "getWishboxStatus({}): frischen Sender-/Wunschboxstatus lesen; fehlend oder älter als 45 Sekunden bedeutet geschlossen/unbekannt. submitWish({submissionId,text,displayName}): Wunsch nach Auth-, Boxstatus-, Inhalts- und Rate-Limit-Prüfung atomar annehmen; Web und Android liefern über submitWish mit unveränderter UID-Bindung direkt in die zentrale Studioqueue. getWishStatus({submissionId}): nur den eigenen Wunschstatus lesen.",
+        "Wunschtext ist ein einzelnes Feld für Interpret und Titel, höchstens 300 Zeichen, ohne Links. Der optionale Anzeigename heißt „Name“ und hat höchstens 50 Zeichen. Eine bestehende Wunsch-ID darf nur idempotent mit identischem Nutzer und Inhalt wiederholt werden."
+       ],
+       "sections": []
+      },
+      {
+       "title": "Öffentliche Lese-Schnittstellen (station-read)",
+       "content": [
+        "getPublicSchedule({week}): öffentlichen Firebase-Sendeplan einer Montagwoche lesen (aktuelle, vorherige oder nächste Woche). getPublicTeam({}): öffentliche Moderatorenliste ausschließlich aus editorialTeam/current, ergänzt um öffentliche Profile und Profilrevision bei unverändertem Nickvertrag.",
+        "HTTP-Functions (keine Callables, nicht mit httpsCallable aufrufen): getPublicStationState (station-read, GET /api/station-state, inklusive getrennter Felder currentSong, currentArtist, currentTrackOrigin, currentTrackUpdatedAt), getPublicScheduleHttp (station-read, GET /api/public-schedule?week=YYYY-MM-DD), publishKnuddelsState (knuddels-relay, signierter Knuddels-POST /api/publishKnuddelsState; aktualisiert Senderstatus und Quittungen und liefert offene Aufträge in der HTTP-200-Antwort).",
+        "publishCurrentTrack und sein Cloud-Run-Dienst sind seit 13.11.2026 auf ausdrücklichen Nutzerauftrag stillgelegt. Die führende Quelle darf den Endpunkt nicht erneut exportieren; keine alte Dienstkonto-Aufruferfreigabe wieder einführen."
+       ],
+       "sections": []
+      },
+      {
+       "title": "Sendeplan und Team (default)",
+       "content": [
+        "getScheduleEditorAccess({}), submitScheduleChange({commandId,operation,week,expectedRevision,id?,entry?}), getScheduleChangeStatus({commandId}), getModeratorEditorAccess({}), submitModeratorChange({commandId,operation,expectedRevision,nick?,profile?,profileId?}), getModeratorChangeStatus({commandId}). Zugriff folgt den zentralen Rechten; die E-Mail-Bestätigung bleibt erforderlich.",
+        "Eine bestätigte Sendeplan-Speicherung gilt unmittelbar als gültiger gemeinsamer Firebase-Stand (Nutzerentscheidung 11.11.2026): keine Knuddels-Revision, keine scheduleCommands, kein Warten auf Knuddels-Quittung. Sendeplanzeiten verwenden volle Stunden. Neue Speicherungen hinterlegen nur private idempotente Belege in scheduleChanges und deren Eigentümer in scheduleCommandOwners; diese gehen nicht an Knuddels. Der frühere Auftragsweg scheduleCommands ist entfernt; der Statusweg liefert das Feld unverändert als leere Liste.",
+        "Revisionen nur monoton übernehmen; null oder ältere Werte überschreiben keinen neueren Stand. Einmaliger Neuversuch nur bei reinem Revisionskonflikt. Verschieben in eine andere Woche löscht die alte Firebase-ID und legt mit neuer, nie wiederverwendeter ID an. Eine neue direkte Sendeplan-Speicherung beendet betroffene alte Sendeplanübermittlungen; verspätete Quittungen verändern den gültigen JSON-Plan nicht.",
+        "AutoDJ-Lücken ergänzt zentral functions-read/schedule-projection.js bei beiden Sendeplan-Leseschnittstellen: leere Tage ganztägig, sonst vor, zwischen und nach Einträgen „MischWerk am Pult“ / „MischWerk Radio Show“, auch ohne Wochendokument. Datenbankfehler und beschädigte Einträge bleiben Fehler. Erzeugte AutoDJ-Zeilen sind Leseprojektionen, keine gespeicherten Sendungen oder Knuddels-Aufträge. Native Knuddels-Inhaberaktionen und automatische Studioeinträge werden nicht in die Homepage-Projektion übernommen.",
+        "Moderatoren-Nickpflege behält ihren getrennten Revisions-/Auftragsweg: Aufträge enthalten nur commandId, operation (add oder remove), expectedRevision und nick; keine IDs, Rollen oder privaten Kontodaten. Firebase hält die Besitzerzuordnung in gesperrten Owner-Dokumenten. Offene alte Transport-/Moderatorenaufträge bleiben bis zu gültiger Quittung auslieferbar; endgültig abgelehnte nicht erneut.",
+        "Öffentliche Teamprofile liegen als profiles[] mit eigener profileRevision in editorialTeam/current, getrennt von moderators[] und deren revision. saveProfile verwendet profile, removeProfile profileId; expectedRevision ist dort die Profilrevision. Namen, freie Funktionen, Geschlecht, Vorstellung, Musik und Foto werden serverseitig geprüft. Profilpflege benötigt keine Knuddels-Verbindung. Fotos unter team-profiles/ im Storage-Bucket; einzelne Foto-Downloadlinks sind absichtlich öffentlich. Details: project/docs/HOMEPAGE_TEAM.md."
+       ],
+       "sections": []
+      },
+      {
+       "title": "Hörercharts (default)",
+       "content": [
+        "getRecentSongRatings({}), submitSongRating({commandId,month,songId,stars}), getSongRatingMonths({}), getMonthlySongRatings({month}), getSongRatingSettings({}) und setSongRatingVisibility({visible}) liegen in default und europe-west3 mit Auth und App Check. Öffentliche Bewertungen verwenden die Auth-Nutzerkennung; Monatslisten, Auswertungen und Sichtbarkeit verlangen die zuständigen zentralen Chartrechte. Web und Android schreiben dieselben Daten; Vertrag: project/docs/HOMEPAGE_CHARTS.md.",
+        "Je UID, Song und Berliner Monat zählt eine änderbare Stimme; quittierte Wiederholungen zählen nicht doppelt. Songs nur aus den letzten zehn gültigen Historienmeldungen. stars: 0 nimmt ausschließlich die eigene Stimme zurück; Zuordnung und Aggregate werden atomar angepasst, die letzte Stimme entfernt das leere Songaggregat, der Auftragsbeleg bleibt. Private Daten unter listenerChartMonths/ und listenerChartLimits/; direkte Zugriffe gesperrt.",
+        "Der Schalter „Hörercharts anzeigen“ steuert gemeinsam die Sichtbarkeit auf Homepage und Android; führend ist listenerChartSettings/homepage, fehlendes Dokument bedeutet sichtbar. Ausblenden löscht keine Stimmen und sperrt weder App-Schnittstelle noch Auswertung.",
+        "closeSongRatingMonths ist ein privater Scheduler-Endpunkt mit 0 0 1 * * und Europe/Berlin, idempotent, ohne geöffneten Browser."
+       ],
+       "sections": []
+      },
+      {
+       "title": "Seitentexte und Inhaltsrevisionen",
+       "content": [
+        "editorialContent/{pageId} mit start, team, wunschbox, sendeplan, historie und hoerercharts. getPublicPageContent liegt in station-read, savePageContent in default; beide europe-west3 mit App Check. Schreiben erfordert die zentralen Homepage-/Seitenrechte.",
+        "Überschriften Klartext bis 160 Zeichen, Einleitungen bis 500 Zeichen. Der Begrüßungsbereich unter der Bühne beginnt leer und unsichtbar; welcomeContent höchstens 6000 Zeichen. Formatierung über Buttons für Absätze, Fett, Kursiv, ungeordnete und nummerierte Listen; keine Markdown-Bedienung, kein HTML als gespeichertes Format.",
+        "Führender begrenzter JSON-Vertrag: project/firebase/functions/content-contract.js; project/tools/prepare-page-content.cjs erzeugt die Read- und Browserfassungen. aboutContent/musicContent sind optionale strukturierte Texte, about/music werden daraus abgeleitet; alte Klartextanfragen erhalten vorhandene Formatierung.",
+        "publicContent/revisions enthält nur schemaVersion, Seitenrevisionen und einen unabhängigen Teamzähler; nur dieses Dokument ist direkt öffentlich lesbar. Änderungen und Signal sind atomar. Web hört per Firestore-Listener zu, lädt über die Callables nach und gleicht bei Fehlern alle zehn Sekunden ab; nur neuere Revisionen übernehmen, bestätigte Inhalte und offene Entwürfe bei Fehlern erhalten. Keine automatische Dateninitialisierung; Vertrag: project/docs/HOMEPAGE_CONTENT.md."
+       ],
+       "sections": []
+      },
+      {
+       "title": "Knuddels-Statusweg",
+       "content": [
+        "Der verifizierte signierte Status-POST ist der Knuddels→Firebase-Weg: vier Strings payload/ts/nonce/sig, bestehende URL, HMAC-Format und Secret bleiben; keine SDK-Callable-, Header-, Webhook- oder Firestore-Ersatzanbindung. Die Knuddels-Webhook-Registrierung ist nicht Teil des Systems. Keine Signatur, Secretwerte oder vollständigen Wunschdaten protokollieren.",
+        "Knuddels→Firebase enthält station, wishUpdates sowie optionale scheduleResults, moderatorResults, scheduleRevisions und moderatorRevision. Unbekannte Revisionen weglassen, nie schätzen. scheduleUpdates oder teamUpdates sind keine Quelle. currentSong und currentArtist gehören nicht in den Knuddels-Vertrag und werden ignoriert. Lauftext und Sender-/Moderationskontext kommen aus dem signierten Senderstatus.",
+        "Interne Rollen, E-Mail-Adressen, UIDs, Konto- und Berechtigungsdaten gelangen nie in Knuddels-Befehle; Knuddels erfährt nicht, welcher Homepage-Nutzer eine Änderung ausgelöst hat.",
+        "API-Grenzen: ein 20-Sekunden-Publisher-Timer, eine Anfrage gleichzeitig, kein rekursiver Folge-POST aus der Antwort, vorhandene Größen-/Mengenlimits. 32768 UTF-16-Zeichen und UTF-8-Bytes sind ein eigener HTTP-Antwortschutz, keine behauptete Plattformquote."
+       ],
+       "sections": []
+      }
+     ]
+    },
+    {
+     "title": "Rechte und Konten",
+     "content": [
+      "Zentrale Berechtigungen (Nutzerentscheide 13.11. und 15.11.2026): accountPermissions ist für Functions, Firestore und Storage maßgeblich; führende Backendprüfung project/firebase/functions/permissions.js, generierte Kopien reproduzierbar erzeugen und prüfen.",
+      "Die feinere Rechteaufteilung ist bestätigt (Nutzerentscheid 28.11.2026). Maßgeblich ist ausschließlich CATALOG in project/firebase/functions/permissions.js; alle Rechte werden einzeln ohne Sammelrollen und ohne automatische Abhängigkeiten vergeben: Sendeplan (scheduleEdit, scheduleOwnEdit, scheduleDraft, scheduleOwnDraft), Seitentexte je Seite als Bearbeitungs- und Entwurfsrecht (pageStartEdit, pageTeamEdit, pageWishEdit, pageScheduleEdit, pageHistoryEdit, pageChartsEdit sowie die zugehörigen …Draft-Rechte), designManage, Teamprofile (teamProfilesEdit, teamOwnEdit, teamDraft, teamOwnDraft), chartsView, chartsManage, djBroadcast sowie die drei Musikfreigaben musicPublish, musicMetadataEdit und musicAudioEdit. homepageEdit bleibt als Sammelschlüssel für ältere Clients erhalten und entspricht allen sechs Seitentext-Bearbeitungsrechten; ab Rechteschema 3 ist er kein eigenes Kästchen. Alle accountPermissions-Datensätze enthalten jeden vergebbaren Schlüssel ausdrücklich (Umstellung 28.11.2026); ein fehlender Schlüssel bedeutet false, ohne Ableitung aus homepageEdit, scheduleEdit oder chartsManage. Katalogänderungen erfolgen gemeinsam in permissions.js, den erzeugten permissions.generated.js der Codebases, functions-desktop/account-permissions.js und den erwarteten Schlüsseln der Verwaltung. musicUse ist eine abgeleitete Grundfähigkeit jedes aktiven Arbeitskontos und kein Kästchen. Keine Ableitung aus djBroadcast, alten Rollen oder dem früheren musicUse; keine automatische Vergabe fehlender neuer Rechte.",
+      "Aktives Arbeitskonto bedeutet eine gültige zentrale Zuordnung mit version=1, positiver revision und enabled=true; eine Hörer- oder Gastanmeldung allein genügt nicht. Eine pausierte Arbeitsfreigabe lässt die gewöhnliche Höreranmeldung bestehen.",
+      "Nur die feste Kontoinhaberschaft vergibt Berechtigungen, legt Konten an, verwaltet fremde DJ-Zugänge und Knuddels-Nickzuordnungen und nimmt native Moderatoren auf oder entfernt sie. Bibliotheksleitung bleibt ihr unveränderlich vorbehalten. Eigene Befugnisse nicht als auswählbare oder pausierbare Kästchen darstellen. ownerProtected nur serverseitig anlegen; Nichtowner erhalten durch frei gesendete Felder keine Verwaltungs- oder Bibliotheksbefugnisse.",
+      "Alle Firebase-Konten mit E-Mail-Adresse zur Zuordnung aufführen, auch neue, gesperrte und unzugeordnete. Neue Konten erhalten keine ungefragten Arbeitsrechte. Private interne Namen nur für das Verwaltungskonto geräteübergreifend in geschützter Ablage, nicht öffentlich und nicht als Auth-Anzeigename. Rechte und private Namen mit getrennten Revisionen atomar schützen und nachvollziehbar ändern.",
+      "Keine ungefragten Rechtezuweisungen, dauerhaften Testkonten, Passwörter oder Secrets anlegen."
+     ],
+     "sections": []
+    },
+    {
+     "title": "Live Studio, Sendungsführung und Wunschqueue",
+     "content": [
+      "Führender Fachvertrag: project/docs/STUDIO_BROADCAST_CONTRACT.md, contractVersion 2. Sendungsverantwortung, Themen, Wunschbox und Übergabe liegen im Live Studio mit führendem Firebasezustand und kanonischer Wunschqueue. Die Originalmigration ist abgeschlossen (17.11.2026, authority=studio, Migrationsphase active); weitere Migrationen, Rollenänderungen, Originalbereinigungen oder Betreiberdelegationen nur auf eigene Freigabe.",
+      "Web, Android und Knuddels zeigen den frisch bestätigten zentralen Studio-DJ, sein Thema und seine Wunschboxauswahl; ein Anbieter-Live-Modus allein ersetzt keinen bestätigten DJ. Audio- und Titelwege bleiben getrennt.",
+      "Private authorityEpoch, Sitzungskennungen, Firebase-UIDs und Zugangsdaten nie öffentlich oder an Knuddels ausgeben; öffentliche protocolEpoch unabhängig erzeugen.",
+      "Identität bilden freigegebene Firebasekonten, aktuelle djBroadcast-Freigabe und gepflegte Nickzuordnung; keine zusätzliche Teamprofilverknüpfung. Zielfelder host/port/tls/mountpoint/moderatorId ändert nur der Inhaber; übrige eigene Zugangsdatenpflege und lokale Zusatzprofile bleiben möglich.",
+      "Neue Sendung erst nach erfolgreicher Reservierung. Ungestartete Reservierungen dürfen während bewusster Vorbereitung ohne öffentliche Aktivierung verlängert werden. Bestätigter PCM-/MP3-Nutzfortschritt nach Handshake (auch Stille und 100 Continue) ist die Hauptprozessevidenz; keine unabhängige Hörbarkeit behaupten. Zehn Sekunden Heartbeat; spätestens 45 Sekunden ohne gültigen Nachweis sperren Annahme und aktuelle DJ-/Themenanzeige, Audio bleibt unabhängig.",
+      "Automatische Erholung (Nutzerentscheid 20.11.2026, ersetzt ältere Vorgaben zur manuellen Neureservierung): Studio verbindet nach Internetverlust automatisch erneut und erneuert nach Ablauf der 45-Sekunden-Freigabe automatisch die Reservierung derselben laufenden Audiositzung, ohne menschliche Bestätigung. Weiterhin verlangt: frischer Nutzfortschritt, aktuelle Rechte, Sendeziel und atomarer Schutz einer anderen aktiven Sendung.",
+      "Stumm vorverbundene Übergabe ist zulässig, genau eine öffentliche Verantwortung. Transfer nach altem Outro/Trennen vor neuem Intro; Intro erst nach bestätigtem Transfer. Thema höchstens 80 Zeichen, leer zulässig. Suspendiert ist kein Ende; eine nie gestartete Reservierung endet ohne Channelmeldung.",
+      "Wunschbox bei Start und Übergabe (Studio-Freigabe 18.11.2026): studioBroadcastAction übernimmt optional wishboxOpen bei der ersten confirmConnection und beim handoverTransfer atomar in die erste öffentliche Freigabe. Ohne Feld bleibt für ältere Clients der bisherige Standard offen; Wiederverbindung erhält die laufende Auswahl. status bestätigt supportsWishboxPreparation=true; ohne diesen Nachweis startet Studio nicht mit deaktivierter Wunschbox. Kein kurzes Öffnen mit anschließendem Zurückschalten. Studio schaltet sonst manuell, Ende schließt. Führende Quelle functions/studio-broadcast.js und generierte functions-publish-Kopie gemeinsam prüfen.",
+      "Wunschaktionen (jüngster Nutzerentscheid 17.11.2026): regulär genau drei – Annehmen, Vorbereitung, Gespielt mit den Drahtaktionen accept, prepare, done. Neue aktive defer-, playing- und discard-Mutationen entfallen. Historische playing-Zustände bleiben offen und werden als Vorbereitung dargestellt. Technisches discarded, Löschungen, Ablehnungen und Replaybelege nie als gespielt umdeuten und Originale nie automatisch umschreiben.",
+      "Wunschdaten: IDs, Aliasse, Empfangsbelege, technische Replay-/Regie-/Abschlussbelege, Herkunft einschließlich unbekannt und Reihenfolge erhalten; keine Sortierung, kein move, keine feste Wunschanzahlgrenze. Queue und Originalimport paginieren. Eigene Hörerstatus und Aktionsbeleg atomar schützen; pseudonyme Eigentümer und dauerhafte Löschsperre gegen alte Pakete erhalten. Keine parallele Queue.",
+      "Web und Android lesen DJ, Thema und Box aus Firebase und liefern über submitWish direkt in dieselbe zentrale Studioqueue; keine Knuddels-Zustellwartezeit. 45 Sekunden sind die Ausfalllease, keine Queuewartezeit. Übernahmezeiten für alle drei Herkünfte getrennt und ehrlich messen.",
+      "Studio darf nicht einfrieren: regulärer kleiner revisionsgebundener Abgleich alle fünf Sekunden asynchron mit höchstens einer Anfrage; offene eigene Belege separat im Ein-Sekunden-Takt. Keine Sekunden- oder SLA-Zusage. Öffentliche private Queuezugriffe sind nicht erlaubt.",
+      "Knuddels ist Empfänger und Player; ausgehend nur Wunschabgaben, eigene Statusabfragen, Wunschlöschungen und erforderliche Original-/Empfangsbelege. Alte Anzeige-/nativeConfig-/Tickerfelder laufender älterer Pakete rückwärtskompatibel ignorieren, ohne zentrale Mutation, Fristverlängerung oder neue HTTP400-Schleife. Bestehende globale Daten nicht blind löschen. Native Anzeige-/Icon-/Verbindungseinstellungen bleiben lokal.",
+      "Alte native Moderatoren-Ernennung ist entfernt; Teamprofile, Audio, Titelmetadaten, Timer, Wear und private Kontonamen bleiben. Der MW-Teamzeichen-Schalter wirkt nur auf Teamzeichen; Mikrofon folgt bestätigter Sendung, Kopfhörer unabhängig.",
+      "Private Originaldaten, Freigaben, Manifest und Auditbelege des Studio-Operators bleiben ausschließlich in der geschützten ignorierten Jobablage build/android-radio/studio-operator-private/. Demoquellen und die bloße Cloudprojektion nie als vollständigen Produktionsbestand ausgeben. Isolierte Prüfungen (node project/tools/test-studio-v2.cjs --isolated) verwenden ein getrenntes Demo-Projekt; einen laufenden gemeinsamen Integrationsslot nie zurücksetzen oder neu seeden."
+     ],
+     "sections": [
+      {
+       "title": "Knuddels-Nick-Zuordnung",
+       "content": [
+        "Der authentifizierte Knuddels-Moderationsnick wird dauerhaft beim vorhandenen DJ-Konto zugeordnet; die Musikredaktion verwaltet das Feld Knuddels-Nick. Lokale interne Namen und Sendeserver-Zugangsdaten bleiben unabhängig.",
+        "djKnuddelsLinks und der eindeutige private Nickindex djKnuddelsNickIndex werden nur atomar über setDjKnuddelsLink am bereitgestellten studioWishAction geschrieben, nach Prüfung von Rolle, aktivem Zielkonto und DJ-Zugang. Clients schreiben keine Zuordnung selbst und leiten sie nicht aus Anzeigenamen ab.",
+        "Knuddels meldet nur version, nick und sessionId, keine Firebase-UID. Native Anwesenheits-, Moderations- und Rechteprüfung bleiben. Zuordnungsrevision bei Status, Einreichung und Zustellung prüfen; Umverknüpfung entzieht alte Freigaben und offene Aufträge.",
+        "Erst dauerhaftes natives Ergebnis und aktuelle Rückprojektion bestätigen einen Auftrag. Derselbe POST enthält den aktuellen Zielwunsch-Update auch bei idempotenten Aktionen. Keine alte angewandte Quittung einer neuen Sitzung zuschreiben. Der Abgleich sortiert lokale Musik nicht automatisch und schaltet laufende Decks nicht um."
+       ],
+       "sections": []
+      }
+     ]
+    },
+    {
+     "title": "Musikfreigaben, Genres und AcoustID",
+     "content": [
+      "Jedes aktive Arbeitskonto darf gemeinsame Musik empfangen und herunterladen. musicPublish gilt für neue gemeinsame Titel, musicMetadataEdit für gemeinsame Titel-, Tag- und Ramp-Daten, musicAudioEdit für gemeinsame Audioänderungen wie Schnitt oder Gain.",
+      "Lokale Musikarbeit bleibt unabhängig von diesen Freigaben; nur die automatische gemeinsame Verteilung folgt den Rechten. Die Musikredaktion zeigt dafür keine Schalter, Dialoge, Berechtigungshinweise, Warnungen oder Nur-lokal-Markierungen; fehlende Rechte sind kein lokaler Arbeitsfehler. Echte technische Fehler und Konflikte nie als erfolgreiche Cloudspeicherung ausgeben.",
+      "Gemeinsame Löschvermerke und Audioentfernung bleiben ausschließlich beim serverseitig gebundenen Inhaberkonto; keine E-Mail-Whitelist, keine Änderung seiner UID-Bindung, kein Kästchen für gemeinsame Löschung. Lokales Löschen eines anderen Kontos löst keine gemeinsame Entfernung aus.",
+      "Getrennte Inhaltsrechte im bisherigen JSON-Tagformat prüft syncSharedMusic serverseitig transaktional; direkte Katalogschreibvorgänge dürfen das nicht umgehen. Katalog, Titelkennungen und Daten bleiben. Vertrag: project/docs/MUSIC_PERMISSIONS.md.",
+      "Offene Genres (Nutzerentscheid 16.11.2026, die frühere Liste von genau 29 Genres ist aufgehoben): beliebige gültige Genrebezeichnungen aus Tags, manueller Eingabe und verlässlich zugeordneter Recherche erhalten, anzeigen und synchronisieren. Vorschlagslisten sind Eingabehilfen; unbekannte Werte weder verwerfen noch umbenennen oder durch Sonstiges ersetzen. Keine persönliche Audiodatei nur für die Anzeige umschreiben. Freie Genres erlauben keine ungeprüften Stimmungs- oder Werbetags als Genre.",
+      "Der Tag-Patch erlaubt ein leeres Genrearray zum Leeren oder nichtleere Stringwerte mit je höchstens 4096 UTF-16-Zeichen innerhalb der 16384-Byte-Grenze des gesamten Tagobjekts; mehrere Genres unverändert erhalten. Fehlendes oder unsicheres Jahr und Genre dürfen offen bleiben; eine sichere Titel-/Interpretenkorrektur braucht sie nicht. Bestätigte Werte und manuelle Korrekturen schützen.",
+      "AcoustID: gemeinsamer Anwendungszugang im Firebase-Projekt; der Anwendungsschlüssel liegt ausschließlich serverseitig in Secret Manager und wird nie in Chat, Befehlsargumenten, Quellen, Installern oder Berichten ausgegeben oder Clients bereitgestellt. Kein persönlicher Submit-/Benutzerschlüssel, kein Bezahlabo. Vertrag: project/docs/ACOUSTID_ACCESS.md.",
+      "lookupMusicFingerprint erlaubt aktiven Arbeitskonten die lokale Recherche unabhängig von den drei Musik-Schreibrechten, ohne neue Rolle. Clients senden nur lokal berechneten Chromaprint, volle Dateidauer und Anfragekennung; keine Audiodateien oder Fingerprint-Submits. Zentrale transaktionale Aufrufbegrenzung für alle DJs, Authentisierung mit Widerrufsprüfung, begrenzte Ein-/Ausgaben, Timeout und Abbruch. Ergebnisse an Anfrage und unveränderte lokale Aufnahme binden; unsichere oder mehrdeutige Kandidaten nicht als bestätigt darstellen. Kostenlose nichtkommerzielle Nutzung und höchstens drei Anbieteranfragen pro Sekunde beachten.",
+      "Geheimnisfreier Bereitstellungsexport der Desktop-Dienste (nur bei beauftragter Auslieferung): project/tools/export-firebase-desktop.cjs erstellt und prüft das Paket aus Desktop-Laufzeitdateien, Regeln und Indizes unter <Dokumente>\\Releases\\Dienste\\Radio MischWerk\\; die Cloudbereitstellung wird unabhängig davon per Quellarchiv- und Bestandsvergleich abgenommen."
+     ],
+     "sections": []
+    },
+    {
+     "title": "Hörerkennungen",
+     "content": [
+      "Web und Android erzeugen bei Start, Radiohören und öffentlichen Abrufen keine Gastkennung. Erst eigene Wünsche und Bewertungen benötigen eine wiederverwendbare Auth-Sitzung; bestehende E-Mail-Sitzungen nie automatisch ersetzen. Öffentliche Callables behalten App Check, private Daten ihre Eigentumsprüfung.",
+      "Führende Beschreibung: project/docs/LISTENER_IDENTITIES.md. Die private tägliche Bereinigung schützt E-Mail-Konten, Rechte, Profile, unbekannte Nutzer-Unterordner sowie Wunsch- und Bewertungsquittungen. Reine datenlose Gäste erst nach 30 Tagen ohne Anmeldung oder Token-Erneuerung entfernen; abgeschlossene abgelaufene Wunschzuordnungen transaktional prüfen. Keine pauschale Löschung anonymer Konten und keine Stimmen-/Aggregatlöschung."
+     ],
+     "sections": []
+    },
+    {
+     "title": "Android-Sendeplanredaktion",
+     "content": [
+      "5 × MischWerk, danach 5 × Radio schaltet das Konto-Symbol oben rechts frei. Anmeldung bleibt bis zum Abmelden; Abmelden versteckt das Symbol wieder. Bearbeitungsmodus separat beenden, ohne abzumelden; offene Änderungen vor Verlassen bestätigen.",
+      "Android bietet ausschließlich Sendeplanpflege mit eigener Formularansicht unter dem Player; Datum, volle Stunden, Moderation und Thema folgen der Homepage. Keine Team-, Moderatoren- oder Textpflege in Android.",
+      "Redaktion verwendet eine benannte Firebase-App mit gleicher Projektkonfiguration und getrennter Auth-Sitzung; die Standardinstanz für Wünsche und Stimmen ausdrücklich über FirebaseApp.getInstance wählen. App Check nutzt dieselbe Geräteattestierung. Bestehende Callables, serverseitige Rechte, Revisionsprüfung und öffentliche JSON-Quelle erhalten.",
+      "Unklare Speicherungen mit gleicher Kennung und gleichem Inhalt prüfen; private Belege über Repository-Neuaufbau erhalten. Keine Passwörter oder Sitzungstoken selbst speichern. Details: project/docs/ANDROID_SCHEDULE_EDITOR.md."
+     ],
+     "sections": []
+    },
+    {
+     "title": "Qualität, Prüfung und Abnahme",
+     "content": [
+      "Für jede betroffene Komponente vorhandene Build-, Test- und Analyseaufrufe nach ihren Definitionen wählen; JVM-Modelltests, Android, Firebase und Web getrennt nachweisen. Nicht ausgeführt bedeutet nicht bestanden; ein fehlendes Gerät macht eine anwendbare Prüfung nicht gegenstandslos.",
+      "Emulator, Layouttest, echte Audio-/Wear-Abnahme, physische Kopplung und produktive Zielprüfung ausdrücklich unterscheiden. Wear- oder Live-Audioprüfungen gelten nicht als durch den Handy-Emulator abgedeckt; für Relay-Fälle den Debug-Fake verwenden.",
+      "Neue oder sichtbar geänderte Oberflächen erhalten aktuelle echte Vorschauaufnahmen mit synthetischen Daten und dokumentiertem unsichtbarem Aufnahmeweg (project/docs/BUILD_RELEASE.md); alte Bildsätze erst nach vollständigem Aufnahmeerfolg ersetzen. Normale Tests nutzen synthetische Daten und isolierte Ziele; keine echten Konten, Wunschtexte oder Geheimnisse in Aufnahmen, Logs und Artefakten.",
+      "Erfolg, LIVE, Verbindung oder Speicherung nur nach tatsächlicher Bestätigung anzeigen. Leere, ladende, fehlerhafte und nicht berechtigte Zustände, Wiederholen, Abbrechen und Ressourcenfreigabe passend zum Umfang prüfen; Netz-/Dateiarbeit blockiert nicht die Oberfläche; Bedienung, Fokus, Umbruch, zugängliche Namen und reduzierte Bewegung auf den Zielgrößen prüfen.",
+      "Bestehende App-/Watch-/Firebase-/Knuddels-Verträge und ältere Clients erhalten; inkompatible Änderungen samt Einführung und Migration ausdrücklich benennen. Migrationen, Konflikte, Abbruch, Teilfehler und Wiederherstellung mit synthetischen Altständen prüfen.",
+      "Einen Test oder ein Deployment nur behaupten, wenn er in diesem Arbeitslauf tatsächlich ausgeführt und geprüft wurde; kein Deployment aus einer lokalen Vorschauänderung ableiten. Live-Status und Deployment gesondert prüfen. Betriebsstatus von APK, lokaler Vorschau, Firebase-Diensten und gehosteter Homepage getrennt angeben; eine Funktion nur als produktiv bezeichnen, wenn Bereitstellung und Ende-zu-Ende-Weg geprüft sind.",
+      "Abhängigkeiten je Paket mit npm audit --audit-level=high --prefix <Paketpfad> prüfen; keine ungeprüften Hauptversionssprünge oder npm audit fix --force. Starten private GitHub-Actions-Läufe nicht, sind lokale Prüfungen maßgeblich; ein Sichtbarkeitswechsel des Repositories ist nur auf eigenen Auftrag zulässig."
+     ],
+     "sections": []
+    },
+    {
+     "title": "README, CI und Veröffentlichung",
+     "content": [
+      "Der Radio-Abschnitt der gemeinsamen README nennt Zweck, tatsächliche Funktionen, Voraussetzungen, konkrete App-/Watch-Downloads der aktuellen Version, Installation und ersten Bedienweg vor Entwicklerbefehlen; private Downloads kennzeichnen. Lange Modul-, Marken-, Architektur- und Prüfdetails bleiben in project/docs/. Statt einer alleinigen Iconanzeige dient ein breiter echter MischWerk-Banner mit integriertem Markenmotiv als Kopf; aktuelle Emulatorbilder zeigen die App.",
+      "Eigene Projektlizenz offen kennzeichnen; Schriftenlizenzen und fremde Marken nicht als Projektlizenz ausgeben.",
+      "Die allgemeine CI (.github/workflows/android-radio-android-ci.yml, android-radio-firebase-web-ci.yml) arbeitet ohne Signierdaten und ohne produktive Radio-/Firebase-Aufrufe. android-radio-release-signing.yml baut App und Watch mit den Repository-Secrets, prüft beide Signaturen und veröffentlicht bei neuen android-radio/v*-Tags ausschließlich die zwei APKs; ein manueller Prüflauf veröffentlicht keinen Release. Keine Firebase-/Knuddels-Bereitstellung mit diesem Ablauf verbinden.",
+      "Actions-Artefakte nach Prüfzweck begrenzen, kurz aufbewahren und nicht als Release-Dateien behandeln; Release-Dateien werden nicht gelöscht."
+     ],
+     "sections": []
     }
    ]
   }

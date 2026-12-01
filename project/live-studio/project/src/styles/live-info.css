@@ -1,0 +1,56 @@
+.live-info-page { color: var(--text); padding: clamp(16px, 2vw, 24px); overflow: auto; height: auto; min-height: 100vh; box-sizing: border-box; }
+.live-info-heading { display: flex; flex: none; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 16px; }
+.live-info-heading h1 { flex: none; margin: 0; font-size: 26px; }
+.live-info-heading #live-info-status { flex: 1; margin: 0; text-align: right; }
+.live-info-heading button { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 14px; border-radius: var(--control-radius); font: 600 13px/1 var(--ui); }
+.live-info-heading button svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+#live-info-status, .live-info-source { color: var(--muted); font-size: 12px; line-height: 1.5; }
+.live-info-grid { display: grid; min-height: 0; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; align-items: start; }
+.live-info-card { display: flex; flex-direction: column; min-width: 0; min-height: 0; overflow: hidden; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 18px; }
+.live-info-card > :is(h2, .live-info-card-heading, .live-info-source) { flex: none; }
+#live-info-status { flex: none; }
+#live-info-news { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-gutter: stable; padding-right: 6px; }
+#live-info-weather { flex: none; overflow: visible; }
+.live-info-news-card { height: var(--weather-card-height, 650px); }
+.live-info-card h2 { margin: 0; font-size: 20px; }
+.live-info-page a { color: var(--accent-bright); text-underline-offset: 3px; overflow-wrap: anywhere; }
+.live-info-page a:focus-visible { outline: 2px solid var(--accent-bright); outline-offset: 4px; }
+.live-info-page a:hover { color: var(--text); }
+.live-info-card-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.weather-days, .live-info-tabs { display: flex; flex: none; gap: 4px; }
+.weather-days button, .live-info-tabs button { height: 30px; padding: 0 8px; font: 600 12px var(--ui); }
+.news-filter { margin-block: 12px 14px; }
+.weather-date { color: var(--muted); font-size: 12px; margin-block: 10px 14px; }
+.weather-city-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.weather-city { min-width: 0; padding: 10px; border-radius: 7px; background: var(--surface-sunken); border: 1px solid var(--line); }
+.weather-city-heading { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-size: 14px; }
+.weather-icon { flex: none; width: 23px; height: 23px; fill: none; stroke: var(--accent-bright); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.weather-condition { display: block; color: var(--muted); margin-top: 6px; font-size: 11px; }
+.weather-values { display: flex; justify-content: space-between; gap: 8px; margin-top: 8px; }
+.weather-values strong { display: block; font-size: 25px; font-weight: 600; line-height: 1; }
+.weather-values small { display: block; margin-top: 5px; color: var(--muted); font-size: 10px; }
+.weather-high strong { color: var(--accent-bright); }
+.weather-low strong { color: var(--soft); }
+.weather-current { display: block; color: var(--muted); margin-top: 6px; font-size: 11px; }
+.live-info-item { padding: 13px 0; border-top: 1px solid var(--line); }
+.live-info-item a { font-size: 15px; line-height: 1.4; font-weight: 600; text-decoration: none; }
+.live-info-item small { display: block; margin-top: 6px; color: var(--muted); font-size: 11px; }
+.live-info-summary { margin: 7px 0; color: var(--soft); font-size: 13px; line-height: 1.45; }
+.live-info-error { color: var(--status-warning); font-size: 13px; line-height: 1.5; }
+@media (max-width: 760px) { .live-info-grid { grid-template-columns: minmax(0, 1fr); } }
+/* Kleine Fenster verteilen die Wetterwerte nebeneinander, ohne sie abzuschneiden. */
+@media (max-height: 800px) and (min-width: 761px) {
+  .live-info-page { padding: 16px; }
+  .live-info-heading { margin-bottom: 12px; }
+  .live-info-card { padding: 14px; }
+  .weather-date { margin-block: 8px 10px; }
+  .weather-city-grid { gap: 8px; }
+  .weather-city { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 8px; row-gap: 3px; padding: 8px; }
+  .weather-city-heading { grid-column: 1 / -1; }
+  .weather-condition { grid-area: 2 / 1; margin: 0; align-self: end; }
+  .weather-values { grid-area: 2 / 2 / 4 / 3; align-self: center; margin: 0; gap: 8px; }
+  .weather-values strong { font-size: 21px; }
+  .weather-values small { font-size: 9px; margin-top: 3px; }
+  .weather-current { grid-area: 3 / 1; margin: 0; }
+  .live-info-card > .live-info-source { margin-block: 10px 0; }
+}

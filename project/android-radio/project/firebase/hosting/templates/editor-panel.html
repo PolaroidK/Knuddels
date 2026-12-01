@@ -1,0 +1,17 @@
+  <div class="drawer-backdrop" id="drawer-backdrop" aria-hidden="true"></div>
+  <aside class="editor-drawer" id="editor-drawer" aria-label="Seitliches Konto-Panel" aria-hidden="true" inert>
+    <div class="drawer-top"><img src="assets/mischwerk-radio.png" alt="" width="1254" height="1254"><button class="drawer-close" id="editor-close" type="button" aria-label="Panel schließen">×</button></div>
+    <p class="drawer-kicker">Radio MischWerk</p><h2 id="drawer-title">Willkommen zurück.</h2>
+    <p class="drawer-description" id="drawer-description">Melde dich mit einem freigegebenen Konto an.</p>
+    <form class="auth-form" id="editor-login-form">
+      <label>E-Mail-Adresse<input id="editor-email" type="email" autocomplete="username" required></label>
+      <label>Passwort<input id="editor-password" type="password" autocomplete="current-password" required></label>
+      <button class="panel-button" type="submit">Anmelden</button>
+      <div class="auth-message" id="auth-message" aria-live="polite"></div>
+    </form>
+    <div class="drawer-account" id="drawer-account"><p id="drawer-role-label"></p><button class="panel-button" id="editor-signout" type="button">Abmelden</button></div>
+    <section class="preview-switch" aria-label="Vorschau der Rollen">
+      <p>Lokale Vorschau: Diese Schalter öffnen die Rollenansicht ohne Anmeldung. Teamprofile lassen sich hier nur im Browser bearbeiten.</p>
+      <div class="preview-roles"><button type="button" data-preview-role="scheduleEditor">Sendeplan-Redaktion ansehen</button><button type="button" data-preview-role="admin">Adminansicht ansehen</button><button type="button" data-preview-role="unauthorized">„Nicht berechtigt“ ansehen</button></div>
+    </section>
+  </aside>

@@ -1,0 +1,51 @@
+<UserControl x:Class="MischWerk.Musikredaktion.Views.RampView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Background="Transparent">
+  <Grid>
+    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+    <Grid Margin="0,0,0,12">
+      <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+      <StackPanel><TextBlock Text="Stimmeinsatz deiner Titel" FontSize="17" FontWeight="SemiBold"/><TextBlock x:Name="AnalysisStatus" Text="Vorhandene Marken werden geladen …" Foreground="{StaticResource BrandMuted}" Margin="0,6,8,0" TextTrimming="CharacterEllipsis"/>
+        <WrapPanel Margin="0,10,8,0">
+          <TextBox x:Name="SearchInput" Tag="Titel oder Interpret suchen …" Width="260" Style="{StaticResource BrandTextBox}" TextChanged="Search_Changed" Margin="0,0,8,6" AutomationProperties.Name="Ramp-Titel oder Interpret suchen" ToolTip="Titel oder Interpret suchen"/>
+          <ComboBox x:Name="StatusFilter" Width="210" Style="{StaticResource BrandComboBox}" SelectionChanged="Filter_Changed" Margin="0,0,0,6" AutomationProperties.Name="Ramp-Status filtern"/>
+        </WrapPanel>
+      </StackPanel>
+      <Button x:Name="PauseAnalysisButton" Grid.Column="1" Content="Analyse pausieren" Style="{StaticResource QuietButton}" Click="Pause_Click" VerticalAlignment="Top"/>
+    </Grid>
+    <Border Grid.Row="1" BorderBrush="{StaticResource BrandLine}" BorderThickness="1" Background="{StaticResource BrandSurface}">
+      <DataGrid x:Name="RampGrid" Style="{StaticResource BrandDataGrid}" AutoGenerateColumns="False" IsReadOnly="True"
+                CanUserAddRows="False" SelectionMode="Single" SelectionUnit="FullRow" SelectionChanged="Selection_Changed" ScrollViewer.VerticalScrollBarVisibility="Auto" ScrollViewer.HorizontalScrollBarVisibility="Auto">
+        <DataGrid.Columns>
+          <DataGridTextColumn Header="Titel" Binding="{Binding Title}" Width="1.7*" MinWidth="110" ElementStyle="{StaticResource BrandDataGridText}"/>
+          <DataGridTextColumn Header="Interpret" Binding="{Binding Artist}" Width="1.3*" MinWidth="110" ElementStyle="{StaticResource BrandDataGridText}"/>
+          <DataGridTextColumn Header="Ramp" Binding="{Binding Time}" Width="110" ElementStyle="{StaticResource BrandDataGridText}"/>
+          <DataGridTextColumn Header="Status" Binding="{Binding Status}" Width="1.7*" MinWidth="150" ElementStyle="{StaticResource BrandDataGridText}"/>
+        </DataGrid.Columns>
+      </DataGrid>
+    </Border>
+    <Grid Grid.Row="2" Margin="0,10,0,12"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+      <TextBlock x:Name="PageText" Foreground="{StaticResource BrandMuted}" VerticalAlignment="Center"/>
+
+
+    </Grid>
+    <Border Grid.Row="3" Background="{StaticResource BrandCharcoal}" BorderBrush="{StaticResource BrandLine}" BorderThickness="1" CornerRadius="10" Padding="14">
+      <Grid><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+        <TextBlock x:Name="SelectedTitle" Text="Titel auswählen, um die Ramp anzuhören oder zu korrigieren." TextTrimming="CharacterEllipsis" FontWeight="SemiBold"/>
+        <WrapPanel Grid.Row="1" Margin="0,10,0,0">
+          <Button x:Name="ListenButton" Content="Vorhören" Style="{StaticResource QuietButton}" Click="Listen_Click" Margin="0,0,8,6"/>
+          <Button Content="Stopp" Style="{StaticResource QuietButton}" Click="Stop_Click" Margin="0,0,12,6"/>
+          <TextBox x:Name="RampTimeInput" Style="{StaticResource BrandTextBox}" Width="110" Text="00:00.000" TextChanged="Time_Changed" Margin="0,0,8,6" AutomationProperties.Name="Ramp in Minuten, Sekunden und Millisekunden"/>
+          <Button Content="Position merken" Style="{StaticResource QuietButton}" Click="Mark_Click" Margin="0,0,8,6" ToolTip="Aktuelle Wiedergabeposition in das Zeitfeld übernehmen"/>
+          <Button x:Name="SaveRampButton" Content="Ramp speichern" Style="{StaticResource PrimaryButton}" Click="Save_Click" Margin="0,0,8,6"/>
+          <Button x:Name="ReanalyzeButton" Content="Neu analysieren" Style="{StaticResource QuietButton}" Click="Reanalyze_Click" Margin="0,0,0,6"/>
+        </WrapPanel>
+        <Grid Grid.Row="2" Margin="0,4,0,6"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+          <Slider x:Name="PlaybackPosition" Minimum="0" Maximum="1" IsEnabled="False" ValueChanged="Position_Changed" VerticalAlignment="Center" AutomationProperties.Name="Wiedergabeposition in Sekunden"/>
+          <TextBlock x:Name="PlaybackTime" Grid.Column="1" Text="00:00.000" MinWidth="96" TextAlignment="Right" VerticalAlignment="Center" Foreground="{StaticResource BrandMuted}"/>
+        </Grid>
+        <TextBlock Grid.Row="3" x:Name="DetailStatus" Text="Die Analyse läuft automatisch im Hintergrund. Manuelle Korrekturen bleiben geschützt." Foreground="{StaticResource BrandMuted}" TextWrapping="Wrap" Margin="0,5,0,0"/>
+      </Grid>
+    </Border>
+  </Grid>
+</UserControl>

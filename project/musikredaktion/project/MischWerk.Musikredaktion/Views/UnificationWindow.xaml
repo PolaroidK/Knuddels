@@ -1,0 +1,43 @@
+<Window x:Class="MischWerk.Musikredaktion.Views.UnificationWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Genres und Schreibweisen angleichen" Width="1180" Height="720" MinWidth="820" MinHeight="520"
+        WindowStartupLocation="CenterOwner" Background="{StaticResource BrandCharcoal}" Foreground="{StaticResource BrandCream}" FontFamily="Bahnschrift">
+  <Grid Margin="20">
+    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+    <StackPanel>
+      <TextBlock Text="Genres und Schreibweisen angleichen" FontSize="21" FontWeight="SemiBold"/>
+      <TextBlock Text="Sicher belegte Änderungen stehen unter „Vorschläge“, Unsicheres unter „Zu prüfen“. Bestätigte Titel kommen dadurch nicht zurück in die Aufbereitung. Die Spalten „neu“ kannst du anpassen." Foreground="{StaticResource BrandMuted}" TextWrapping="Wrap" Margin="0,6,0,8"/>
+      <TextBlock x:Name="StatusText" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite"/>
+      <TextBlock x:Name="SourceText" Foreground="{StaticResource BrandMuted}" TextWrapping="Wrap" Margin="0,4,0,0"/>
+    </StackPanel>
+    <WrapPanel Grid.Row="1" Margin="0,12,0,8">
+      <TextBox x:Name="SearchInput" Tag="Titel oder Interpret suchen …" Width="240" Style="{StaticResource BrandTextBox}" TextChanged="Filter_Changed" Margin="0,0,8,6" ToolTip="Titel oder Interpret suchen" AutomationProperties.Name="Vorschläge nach Titel oder Interpret suchen"/>
+      <ComboBox x:Name="ResultFilter" Width="210" Style="{StaticResource BrandComboBox}" SelectionChanged="Filter_Changed" AutomationProperties.Name="Vorschläge filtern" Margin="0,0,8,6"/>
+      <Button x:Name="StartButton" Content="Suche starten" Style="{StaticResource PrimaryButton}" Click="Start_Click" Margin="0,0,8,6"/>
+      <CheckBox x:Name="AutomaticCheck" Content="Sichere Änderungen künftig automatisch" IsChecked="True" Foreground="{StaticResource BrandCream}" VerticalAlignment="Center" Margin="0,0,12,6" Click="Automatic_Click" AutomationProperties.Name="Sichere Änderungen künftig automatisch übernehmen" ToolTip="Gilt ab deiner ersten Übernahme, auch für neue Titel. Unsicheres bleibt zur Prüfung."/>
+      <Button x:Name="ExportButton" Content="Liste speichern" Style="{StaticResource QuietButton}" Click="Export_Click" Margin="0,0,8,6" ToolTip="Vollständige Vorher-/Nachher-Liste als CSV-Datei speichern"/>
+    </WrapPanel>
+    <DataGrid x:Name="ResultsGrid" Grid.Row="2" Style="{StaticResource BrandDataGrid}" AutoGenerateColumns="False" CanUserAddRows="False" CanUserDeleteRows="False" SelectionMode="Single" EnableRowVirtualization="True" SelectionChanged="Row_Changed" CellEditEnding="Cell_Edited" AutomationProperties.Name="Vorher-/Nachher-Liste">
+      <DataGrid.Columns>
+        <DataGridTemplateColumn Width="44" Header="">
+          <DataGridTemplateColumn.CellTemplate><DataTemplate><CheckBox IsChecked="{Binding Selected, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" IsEnabled="{Binding CanApply}" HorizontalAlignment="Center" VerticalAlignment="Center" AutomationProperties.Name="Vorschlag zur Übernahme auswählen"/></DataTemplate></DataGridTemplateColumn.CellTemplate>
+        </DataGridTemplateColumn>
+        <DataGridTextColumn Header="Titel alt" Binding="{Binding Title}" IsReadOnly="True" Width="1.3*" MinWidth="110" ElementStyle="{StaticResource BrandDataGridText}"/>
+        <DataGridTextColumn Header="Titel neu" Binding="{Binding NewTitle}" Width="1.3*" MinWidth="110" ElementStyle="{StaticResource BrandDataGridText}"/>
+        <DataGridTextColumn Header="Interpret alt" Binding="{Binding Artist}" IsReadOnly="True" Width="1.1*" MinWidth="100" ElementStyle="{StaticResource BrandDataGridText}"/>
+        <DataGridTextColumn Header="Interpret neu" Binding="{Binding NewArtist}" Width="1.1*" MinWidth="100" ElementStyle="{StaticResource BrandDataGridText}"/>
+        <DataGridTextColumn Header="Genre alt" Binding="{Binding Genre}" IsReadOnly="True" Width="0.9*" MinWidth="90" ElementStyle="{StaticResource BrandDataGridText}"/>
+        <DataGridTextColumn Header="Genre neu" Binding="{Binding NewGenre}" Width="0.9*" MinWidth="90" ElementStyle="{StaticResource BrandDataGridText}"/>
+        <DataGridTextColumn Header="Ergebnis" Binding="{Binding Status}" IsReadOnly="True" Width="100" ElementStyle="{StaticResource BrandDataGridText}"/>
+      </DataGrid.Columns>
+    </DataGrid>
+    <TextBlock x:Name="ReasonText" Grid.Row="3" TextWrapping="Wrap" Margin="0,10,0,0" MinHeight="18"/>
+    <Grid Grid.Row="4" Margin="0,12,0,0">
+      <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+      <TextBlock x:Name="CountText" VerticalAlignment="Center" Foreground="{StaticResource BrandMuted}"/>
+      <Button x:Name="SelectAllButton" Grid.Column="1" Content="Alle Vorschläge auswählen" Style="{StaticResource QuietButton}" Click="SelectAll_Click" Margin="0,0,8,0"/>
+      <Button x:Name="ApplyButton" Grid.Column="2" Content="Auswahl übernehmen" Style="{StaticResource PrimaryButton}" Click="Apply_Click" IsEnabled="False"/>
+    </Grid>
+  </Grid>
+</Window>
