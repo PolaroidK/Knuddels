@@ -60,21 +60,6 @@ public partial class MainWindow : System.Windows.Window
             System.Windows.Threading.DispatcherPriority.Loaded);
     }
 
-    private void TitleBarMouseDown(object sender, System.Windows.Input.MouseButtonEventArgs eventArgs)
-    {
-        if (eventArgs.ClickCount == 2)
-        {
-            WindowState = WindowState == System.Windows.WindowState.Maximized ? System.Windows.WindowState.Normal : System.Windows.WindowState.Maximized;
-            return;
-        }
-
-        DragMove();
-    }
-
-    private void MinimizeClicked(object sender, System.Windows.RoutedEventArgs eventArgs) => WindowState = System.Windows.WindowState.Minimized;
-
-    private void CloseClicked(object sender, System.Windows.RoutedEventArgs eventArgs) => Close();
-
     private Forms.NotifyIcon CreateTrayIcon()
     {
         var menu = new Forms.ContextMenuStrip();

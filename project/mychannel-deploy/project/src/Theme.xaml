@@ -23,10 +23,58 @@
     <SolidColorBrush x:Key="{x:Static SystemColors.InactiveSelectionHighlightTextBrushKey}" Color="#F4F7FF" />
     <DataTemplate x:Key="NamedItemTemplate"><TextBlock Text="{Binding Name}" /></DataTemplate>
 
-    <Style TargetType="Window">
+    <Style x:Key="TitleBarButton" TargetType="Button">
+      <Setter Property="Width" Value="46" /><Setter Property="Background" Value="Transparent" /><Setter Property="Foreground" Value="{StaticResource MutedBrush}" />
+      <Setter Property="Focusable" Value="False" /><Setter Property="WindowChrome.IsHitTestVisibleInChrome" Value="True" />
+      <Setter Property="Template"><Setter.Value>
+        <ControlTemplate TargetType="Button"><Border x:Name="Border" Background="{TemplateBinding Background}"><Path Data="{TemplateBinding Tag}" Stroke="{TemplateBinding Foreground}" StrokeThickness="1" SnapsToDevicePixels="True" HorizontalAlignment="Center" VerticalAlignment="Center" /></Border>
+          <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Border" Property="Background" Value="#223456" /><Setter Property="Foreground" Value="{StaticResource TextBrush}" /></Trigger></ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value></Setter>
+    </Style>
+    <Style x:Key="TitleBarCloseButton" TargetType="Button" BasedOn="{StaticResource TitleBarButton}">
+      <Style.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter Property="Foreground" Value="#FF8C9E" /></Trigger></Style.Triggers>
+    </Style>
+    <Geometry x:Key="MinimizeGlyph">M 0,5 H 10</Geometry>
+    <Geometry x:Key="MaximizeGlyph">M 0,0 H 10 V 10 H 0 Z</Geometry>
+    <Geometry x:Key="RestoreGlyph">M 0,2 H 8 V 10 H 0 Z M 2,2 V 0 H 10 V 8 H 8</Geometry>
+    <Geometry x:Key="CloseGlyph">M 0,0 L 10,10 M 10,0 L 0,10</Geometry>
+
+    <!-- Alle Fenster verwenden diesen Rahmen ausdrücklich; implizite Stile gelten nicht für abgeleitete Fensterklassen. -->
+    <Style x:Key="AppWindow" TargetType="Window">
       <Setter Property="Background" Value="{StaticResource CanvasBrush}" />
       <Setter Property="Foreground" Value="{StaticResource TextBrush}" />
+      <Setter Property="BorderBrush" Value="{StaticResource BorderBrush}" />
       <Setter Property="FontFamily" Value="Segoe UI" />
+      <Setter Property="WindowChrome.WindowChrome"><Setter.Value><WindowChrome CaptionHeight="36" ResizeBorderThickness="6" GlassFrameThickness="0" CornerRadius="0" UseAeroCaptionButtons="False" /></Setter.Value></Setter>
+      <Setter Property="Template"><Setter.Value>
+        <ControlTemplate TargetType="Window">
+          <Border x:Name="Frame" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1">
+            <Grid>
+              <Grid.RowDefinitions><RowDefinition Height="36" /><RowDefinition Height="*" /></Grid.RowDefinitions>
+              <Border x:Name="TitleBar" Background="{StaticResource InputBrush}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="0,0,0,1">
+                <DockPanel LastChildFill="True">
+                  <StackPanel x:Name="TitleButtons" DockPanel.Dock="Right" Orientation="Horizontal">
+                    <Button Style="{StaticResource TitleBarButton}" Command="{x:Static SystemCommands.MinimizeWindowCommand}" Tag="{StaticResource MinimizeGlyph}" ToolTip="Minimieren" AutomationProperties.Name="Minimieren" />
+                    <Button x:Name="MaximizeButton" Style="{StaticResource TitleBarButton}" Command="{x:Static SystemCommands.MaximizeWindowCommand}" Tag="{StaticResource MaximizeGlyph}" ToolTip="Maximieren" AutomationProperties.Name="Maximieren" />
+                    <Button x:Name="RestoreButton" Style="{StaticResource TitleBarButton}" Command="{x:Static SystemCommands.RestoreWindowCommand}" Tag="{StaticResource RestoreGlyph}" ToolTip="Verkleinern" AutomationProperties.Name="Verkleinern" Visibility="Collapsed" />
+                    <Button x:Name="CloseButton" Style="{StaticResource TitleBarCloseButton}" Command="{x:Static SystemCommands.CloseWindowCommand}" Tag="{StaticResource CloseGlyph}" ToolTip="Schließen" AutomationProperties.Name="Schließen" />
+                  </StackPanel>
+                  <Image DockPanel.Dock="Left" Width="18" Height="18" Margin="12,0,8,0" Stretch="Uniform" Source="pack://application:,,,/MyChannel Deploy;component/assets/mychannel_deploy_96.png" />
+                  <TextBlock x:Name="TitleText" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Foreground="{StaticResource MutedBrush}" Text="{TemplateBinding Title}" />
+                </DockPanel>
+              </Border>
+              <AdornerDecorator Grid.Row="1"><ContentPresenter /></AdornerDecorator>
+            </Grid>
+          </Border>
+          <ControlTemplate.Triggers>
+            <Trigger Property="WindowState" Value="Maximized">
+              <Setter TargetName="Frame" Property="BorderThickness" Value="0" /><Setter TargetName="Frame" Property="Padding" Value="8" />
+              <Setter TargetName="MaximizeButton" Property="Visibility" Value="Collapsed" /><Setter TargetName="RestoreButton" Property="Visibility" Value="Visible" />
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value></Setter>
     </Style>
     <Style TargetType="TextBlock"><Setter Property="Foreground" Value="{StaticResource TextBrush}" /></Style>
     <Style TargetType="TextBox">
@@ -74,18 +122,21 @@
       </Setter.Value></Setter>
     </Style>
     <Style TargetType="ListBox"><Setter Property="Background" Value="{StaticResource InputBrush}" /><Setter Property="Foreground" Value="{StaticResource TextBrush}" /><Setter Property="BorderBrush" Value="{StaticResource BorderBrush}" /></Style>
-    <Style TargetType="ListBoxItem"><Setter Property="Padding" Value="9,7" /><Style.Triggers><Trigger Property="IsSelected" Value="True"><Setter Property="Background" Value="#273D68" /></Trigger><Trigger Property="IsMouseOver" Value="True"><Setter Property="Background" Value="{StaticResource HoverBrush}" /></Trigger></Style.Triggers></Style>
+    <Style TargetType="ListBoxItem"><Setter Property="Padding" Value="9,7" /><Setter Property="Background" Value="Transparent" /><Setter Property="Foreground" Value="{StaticResource TextBrush}" />
+      <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ListBoxItem"><Border Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}"><ContentPresenter /></Border></ControlTemplate></Setter.Value></Setter>
+      <Style.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter Property="Background" Value="{StaticResource HoverBrush}" /></Trigger><Trigger Property="IsSelected" Value="True"><Setter Property="Background" Value="#254864" /></Trigger></Style.Triggers></Style>
     <Style TargetType="DataGrid">
       <Setter Property="HeadersVisibility" Value="Column" /><Setter Property="RowHeaderWidth" Value="0" />
       <Setter Property="SelectionMode" Value="Single" /><Setter Property="SelectionUnit" Value="FullRow" />
       <Setter Property="Background" Value="{StaticResource InputBrush}" /><Setter Property="Foreground" Value="{StaticResource TextBrush}" />
       <Setter Property="BorderBrush" Value="{StaticResource BorderBrush}" /><Setter Property="RowBackground" Value="{StaticResource InputBrush}" />
       <Setter Property="AlternatingRowBackground" Value="#111E37" /><Setter Property="GridLinesVisibility" Value="Horizontal" />
-      <Setter Property="HorizontalGridLinesBrush" Value="{StaticResource BorderBrush}" /><Setter Property="VerticalGridLinesBrush" Value="Transparent" /><Setter Property="RowHeight" Value="34" />
+      <Setter Property="HorizontalGridLinesBrush" Value="{StaticResource BorderBrush}" /><Setter Property="VerticalGridLinesBrush" Value="Transparent" /><Setter Property="MinRowHeight" Value="34" /><Setter Property="ColumnHeaderHeight" Value="34" />
     </Style>
     <Style TargetType="DataGridCell">
       <Setter Property="Background" Value="Transparent" /><Setter Property="Foreground" Value="{StaticResource TextBrush}" />
       <Setter Property="BorderThickness" Value="0" /><Setter Property="Padding" Value="8,5" />
+      <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="DataGridCell"><Border Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}" SnapsToDevicePixels="True"><ContentPresenter VerticalAlignment="Center" /></Border></ControlTemplate></Setter.Value></Setter>
       <Style.Triggers><Trigger Property="IsSelected" Value="True"><Setter Property="Background" Value="#254864" /><Setter Property="Foreground" Value="{StaticResource TextBrush}" /></Trigger></Style.Triggers>
     </Style>
     <Style TargetType="DataGridRow">
@@ -94,7 +145,7 @@
     </Style>
     <Style TargetType="DataGridColumnHeader">
       <Setter Property="Background" Value="{StaticResource HoverBrush}" /><Setter Property="Foreground" Value="{StaticResource MutedBrush}" />
-      <Setter Property="BorderBrush" Value="{StaticResource BorderBrush}" /><Setter Property="FontWeight" Value="SemiBold" /><Setter Property="Padding" Value="12,8" />
+      <Setter Property="BorderBrush" Value="{StaticResource BorderBrush}" /><Setter Property="FontWeight" Value="SemiBold" /><Setter Property="Padding" Value="10,0" /><Setter Property="VerticalContentAlignment" Value="Center" />
     </Style>
     <Style x:Key="SecondaryButton" TargetType="Button">
       <Setter Property="Background" Value="{StaticResource HoverBrush}" /><Setter Property="Foreground" Value="{StaticResource CyanBrush}" />

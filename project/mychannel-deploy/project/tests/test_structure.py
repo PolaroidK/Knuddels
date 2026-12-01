@@ -36,6 +36,15 @@ class AreaStructureTests(unittest.TestCase):
         self.assertEqual(toplevel, REPOSITORY_ROOT.resolve(), "Die Bereichswurzel muss zwei Ebenen unter dem Repository-Stamm liegen.")
         self.assertEqual(AREA_ROOT.relative_to(toplevel).as_posix(), AREA)
 
+    def test_windows_share_one_frame(self):
+        windows = [path for path in (AREA_ROOT / "project/src").glob("*.xaml") if "<Window " in path.read_text(encoding="utf-8")]
+        self.assertTrue(windows, "Keine Fenster gefunden.")
+        for path in windows:
+            text = path.read_text(encoding="utf-8")
+            self.assertIn('Style="{StaticResource AppWindow}"', text, f"{path.name}: gemeinsamer Fensterrahmen fehlt.")
+            for own in ("WindowStyle=", "AllowsTransparency=", "ColumnHeaderHeight="):
+                self.assertNotIn(own, text, f"{path.name}: {own} gehört in den gemeinsamen Stil.")
+
     def test_overview_exists_and_links_resolve(self):
         overview = AREA_ROOT / "UEBERBLICK.md"
         self.assertTrue(overview.is_file(), "UEBERBLICK.md fehlt in der Bereichswurzel.")

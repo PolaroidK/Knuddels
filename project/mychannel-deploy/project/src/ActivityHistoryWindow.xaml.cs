@@ -24,15 +24,5 @@ public partial class ActivityHistoryWindow : System.Windows.Window
         }
     }
 
-    private void TitleBarMouseDown(object sender, System.Windows.Input.MouseButtonEventArgs eventArgs)
-    {
-        if (eventArgs.ClickCount != 2)
-        {
-            DragMove();
-        }
-    }
-
-    private void MinimizeClicked(object sender, System.Windows.RoutedEventArgs eventArgs) => WindowState = System.Windows.WindowState.Minimized;
-
     private void CloseClicked(object sender, System.Windows.RoutedEventArgs eventArgs) => Close();
 }

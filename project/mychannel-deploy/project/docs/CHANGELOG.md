@@ -2,6 +2,10 @@
 
 ## Noch nicht veröffentlicht – weiterhin Version 1.0
 
+- Alle Fenster verwenden denselben dunklen Rahmen mit Minimieren, Maximieren
+  und Schließen rechts in der Titelleiste und sind in der Größe veränderbar.
+- Spaltenüberschriften sind vollständig sichtbar; Zellen und Überschriften
+  stehen bündig, und die Profilliste nutzt die dunkle Markierung.
 - Umzug in das gemeinsame Repository PolaroidK/Knuddels als Bereich
   project/mychannel-deploy: Tag mychannel-deploy/v1.0, Workflow
   mychannel-deploy-windows.yml, temporäre Ausgaben unter build/mychannel-deploy/

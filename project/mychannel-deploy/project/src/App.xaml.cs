@@ -10,7 +10,8 @@ public partial class App : System.Windows.Application
         {
             var previewWindow = new MainWindow(preview: true);
             previewWindow.PopulatePreview();
-            var content = (System.Windows.FrameworkElement)previewWindow.Content;
+            previewWindow.ApplyTemplate();
+            var content = (System.Windows.FrameworkElement)System.Windows.Media.VisualTreeHelper.GetChild(previewWindow, 0);
             content.Measure(new System.Windows.Size(1040, 760));
             content.Arrange(new System.Windows.Rect(0, 0, 1040, 760)); content.UpdateLayout();
             Dispatcher.Invoke(() => { }, System.Windows.Threading.DispatcherPriority.ContextIdle);

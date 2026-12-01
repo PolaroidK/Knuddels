@@ -33,6 +33,7 @@ internal static class UiContractTests
                         WaitForOperation(window);
                         Check(window.ProjectsBox.Items.Count == 1 && window.ProfilesBox.Items.Count == 1, "Projekt und Konto müssen vorbefüllt sein.");
                         CheckSelection(window.ProjectsBox, "Test-App"); CheckSelection(window.ProfilesBox, "Konto");
+                        CheckFrame(window);
                         Capture(window, previewDirectory, "import", root);
                         Check(window.ProfilesBox.SelectedItem!.ToString() == "Konto", "Profiltexte dürfen niemals Zugangsdaten enthalten.");
                         Check(window.AutomaticBox.IsChecked == false, "Der erste Import darf einen alten Aktivierungswert nicht übernehmen.");
@@ -67,6 +68,7 @@ internal static class UiContractTests
                 Click(manager, "In ftp.md speichern"); WaitForOperation(manager);
                 Check(new MarkdownImport(source).Source.Profiles.Single().Password == "geändert-synthetisch", manager.StatusText.Text);
                 Check(profiles.Load().Count == 1 && !store.Load()!.Projects.Single().AutomaticUpload, "Ein Profilimport darf keine manuelle Kopie erzeugen und bleibt nach Änderung pausiert.");
+                CheckFrame(manager);
                 Capture(manager, previewDirectory, "profile", root); manager.Close();
                 var manual = Offscreen(new DeploymentEditorWindow(deployments.LoadManual().Deployments.Single(), store: deployments, imports: store, profiles: profiles, targets: Targets));
                 manual.Dispatcher.BeginInvoke(new Action(() =>
@@ -88,6 +90,7 @@ internal static class UiContractTests
                 Click(blocked, "In ftp.md speichern"); WaitForOperation(blocked);
                 Check(File.ReadAllBytes(source).SequenceEqual(before) && blocked.StatusText.Text.Contains("nicht gefunden"),
                     "Ein fehlendes Serverziel muss die Aktivierung vor dem Rückschreiben blockieren.");
+                CheckFrame(blocked);
                 blocked.Close();
                 var editor = Offscreen(new DeploymentEditorWindow(definition, store: deployments, imports: store, profiles: profiles, targets: Targets));
                 editor.Dispatcher.BeginInvoke(new Action(() =>
@@ -117,6 +120,7 @@ internal static class UiContractTests
                 var selectedRow = (DataGridRow)assignments.DeploymentGrid.ItemContainerGenerator.ContainerFromIndex(0);
                 Check(selectedRow.Background is SolidColorBrush selectedBrush && selectedBrush.Color == Color.FromRgb(37, 72, 100),
                     "Auch die inaktive Auswahl muss einen dunklen Hintergrund behalten.");
+                CheckFrame(assignments); CheckHeaders(assignments.DeploymentGrid);
                 Capture(assignments, previewDirectory, "zuordnungen", root); assignments.Close();
                 var dashboard = Offscreen(new MainWindow(preview: true)); dashboard.PopulatePreview(); dashboard.Show(); dashboard.UpdateLayout();
                 Check(double.IsNaN(dashboard.ActivitiesGrid.RowHeight), "Verlaufseinträge benötigen automatische Zeilenhöhe.");
@@ -125,6 +129,7 @@ internal static class UiContractTests
                     "Lange Vorgänge müssen vollständig auf mehrere Zeilen umbrechen.");
                 Check(dashboard.StatusText.TranslatePoint(new Point(), dashboard).X > 25,
                     "Der Verlaufsstatus muss mit ausreichendem Innenabstand im Panel liegen.");
+                CheckFrame(dashboard); CheckHeaders(dashboard.DeploymentOverviewGrid); CheckHeaders(dashboard.ActivitiesGrid);
                 dashboard.Close();
                 ResponsivenessTests.Run(root, source, store, profiles, deployments);
             }
@@ -177,6 +182,41 @@ internal static class UiContractTests
             foreach (var descendant in Visuals<T>(child)) yield return descendant;
         }
     }
+    private static void CheckFrame(Window window)
+    {
+        window.UpdateLayout();
+        var frame = (FrameworkElement)VisualTreeHelper.GetChild(window, 0);
+        var close = window.Template.FindName("CloseButton", window) as FrameworkElement
+            ?? throw new InvalidOperationException("Der gemeinsame Fensterrahmen fehlt: " + window.Title);
+        var buttons = (FrameworkElement)window.Template.FindName("TitleButtons", window);
+        var title = (TextBlock)window.Template.FindName("TitleText", window);
+        Check(close.TranslatePoint(new Point(close.ActualWidth, 0), frame).X >= frame.ActualWidth - 2,
+            "Schließen muss ganz rechts in der Titelleiste liegen: " + window.Title);
+        Check(SystemCommands.MinimizeWindowCommand.CanExecute(null, window) && SystemCommands.CloseWindowCommand.CanExecute(null, window),
+            "Die Schaltflächen der Titelleiste müssen bedienbar sein: " + window.Title);
+        Check(title.Text == window.Title && title.TranslatePoint(new Point(title.ActualWidth, 0), frame).X <= buttons.TranslatePoint(new Point(), frame).X,
+            "Der Fenstertitel muss links neben den Schaltflächen stehen: " + window.Title);
+    }
+    private static void CheckHeaders(DataGrid grid)
+    {
+        // Sternbreiten berechnet WPF erst im nächsten Dispatcher-Durchlauf.
+        grid.Dispatcher.Invoke(() => { }, System.Windows.Threading.DispatcherPriority.ContextIdle); grid.UpdateLayout();
+        var headers = Visuals<System.Windows.Controls.Primitives.DataGridColumnHeader>(grid).Where(h => h.Column is not null).ToList();
+        Check(headers.Count == grid.Columns.Count, "Alle Spaltenüberschriften müssen angezeigt werden.");
+        foreach (var header in headers)
+        {
+            var text = Visuals<TextBlock>(header).Single(t => t.Text == (string)header.Column.Header);
+            var needed = new FormattedText(text.Text, System.Globalization.CultureInfo.CurrentCulture, FlowDirection.LeftToRight,
+                new Typeface(text.FontFamily, text.FontStyle, text.FontWeight, text.FontStretch), text.FontSize, Brushes.Black, 1);
+            var top = text.TranslatePoint(new Point(), header);
+            var clipped = false;
+            for (DependencyObject node = text; node != header; node = VisualTreeHelper.GetParent(node))
+                clipped |= node is FrameworkElement element && System.Windows.Controls.Primitives.LayoutInformation.GetLayoutClip(element) is not null;
+            Check(!clipped && text.ActualHeight >= needed.Height - 1 && text.ActualWidth >= needed.WidthIncludingTrailingWhitespace - 1
+                    && top.Y >= 0 && top.Y + text.ActualHeight <= header.ActualHeight,
+                $"Die Spaltenüberschrift „{text.Text}“ darf nicht beschnitten sein.");
+        }
+    }
     private static void CheckSelection(ComboBox box, string name)
     {
         box.ApplyTemplate(); box.UpdateLayout();
@@ -193,8 +233,8 @@ internal static class UiContractTests
         var checks = Visuals<CheckBox>(window).Select(c => (Box: c, c.IsChecked)).ToList();
         foreach (var (label, text) in labels) label.Text = text.Replace(root, @"C:\Beispiele");
         foreach (var (box, text) in boxes) box.Text = text.Replace(root, @"C:\Beispiele");
-        var content = (FrameworkElement)window.Content;
-        var size = new Size(window.Width - 16, window.Height - 39);
+        var content = (FrameworkElement)VisualTreeHelper.GetChild(window, 0);
+        var size = new Size(window.Width, window.Height);
         content.Measure(size); content.Arrange(new Rect(size)); content.UpdateLayout();
         window.Dispatcher.Invoke(() => { }, System.Windows.Threading.DispatcherPriority.ContextIdle); content.UpdateLayout();
         var bitmap = new RenderTargetBitmap((int)size.Width, (int)size.Height, 96, 96, PixelFormats.Pbgra32);

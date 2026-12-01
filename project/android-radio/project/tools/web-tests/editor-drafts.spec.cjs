@@ -26,14 +26,16 @@ test('Teambilder akzeptieren 20 MB und weisen größere Dateien ohne Bildverlust
   const f=await editorFixture(context);await page.goto('/preview/?firebase=live#team');await login(page);await openEditing(page);await teamEditor(page);
   const png=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jRZkAAAAASUVORK5CYII=','base64');
   const boundary=Buffer.concat([png,Buffer.alloc(20*1024*1024-png.length)]);
+  // Im Browser vergleichen: toHaveAttribute würde die rund 27 MB große Adresse bei jeder Abfrage übertragen.
+  const previewIsPng=()=>expect.poll(()=>page.locator('#team-edit-photo-preview').evaluate(image=>image.src.startsWith('data:image/png;base64,')),{timeout:15000}).toBe(true);
   await page.locator('#team-edit-photo').setInputFiles({name:'grenze.png',mimeType:'image/png',buffer:boundary});
-  await expect(page.locator('#team-edit-photo-preview')).toHaveAttribute('src',/^data:image\/png;base64,/);
+  await previewIsPng();
   await expect(page.locator('#team-edit-save')).toBeEnabled();await expect(page.locator('#team-edit-feedback')).toBeEmpty();
   await page.locator('#team-edit-photo').setInputFiles({name:'zu-groß.png',mimeType:'image/png',buffer:Buffer.concat([boundary,Buffer.alloc(1)])});
   await expect(page.locator('#team-edit-feedback')).toContainText('höchstens 20 MB');
-  await expect(page.locator('#team-edit-photo-preview')).toHaveAttribute('src',/^data:image\/png;base64,/);
-  await page.locator('#team-edit-save').click();await expect(page.locator('#team-edit-feedback')).toHaveText('Profil gespeichert.');
-  expect(Buffer.from(f.writes[0].payload.profile.photo.split(',')[1],'base64')).toEqual(boundary);f.verify();
+  await previewIsPng();
+  await page.locator('#team-edit-save').click();await expect(page.locator('#team-edit-feedback')).toHaveText('Profil gespeichert.',{timeout:15000});
+  expect(Buffer.from(f.writes[0].payload.profile.photo.split(',')[1],'base64').equals(boundary)).toBe(true);f.verify();
 });
 
 test('Eigene Vorschau bleibt sauber und privat; Escape kehrt ohne Datenverlust zur Bearbeitung zurück',async({page,context})=>{

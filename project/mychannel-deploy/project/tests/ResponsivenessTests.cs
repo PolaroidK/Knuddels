@@ -41,7 +41,10 @@ internal static class ResponsivenessTests
         Task<IReadOnlyList<string>> SlowTargets(FtpProfile profile, CancellationToken token)
         {
             using var registration = token.Register(() => { callbackEntered.Set(); Thread.Sleep(350); });
-            entered.Set(); token.WaitHandle.WaitOne(TimeSpan.FromSeconds(3)); token.ThrowIfCancellationRequested();
+            entered.Set(); token.WaitHandle.WaitOne(TimeSpan.FromSeconds(3));
+            // Das Abbruchsignal kommt vor den Rückrufen. Ohne dieses Warten könnte die Registrierung vor ihrem Rückruf enden.
+            if (token.IsCancellationRequested) callbackEntered.Wait(TimeSpan.FromSeconds(3));
+            token.ThrowIfCancellationRequested();
             return Task.FromResult<IReadOnlyList<string>>([project.Target]);
         }
         var definition = new DeploymentDefinition(project.Name, project.Project, project.Profile!, project.Target, false,

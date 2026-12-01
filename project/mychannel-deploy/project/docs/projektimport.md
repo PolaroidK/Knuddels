@@ -26,12 +26,12 @@ private Quelle enthält die tatsächlichen absoluten Pfade.
 | Hall of Games | Hall of Games | Hall of Games | Polaroid | /ftp/hog |
 | Michasecke | Michasecke | Michasecke | Polaroid | /ftp/michasecke |
 | OnlyMen | OnlyMen | OnlyMen | Chip und Chap | /ftp/OnlyMen |
+| MischWerk | MischWerk | MischWerk | Otterchen | /ftp/MischWerk |
 
 Jeweils gehört `.freigaben/<Ordnername>.json` außerhalb des Uploadordners dazu.
-Die drei UserApps liegen als Bereiche `hall-of-games`, `michasecke` und `only-men`
-im selben Repository.
-Für das vorhandene Otterchen-Profil ist zusätzlich `/ftp/MischWerk` bestätigt;
-ohne eigene Projekt-/Release-/Freigabezuordnung entsteht daraus keine Überwachung.
+Die vier UserApps liegen als Bereiche `hall-of-games`, `michasecke`, `only-men`
+und `mischwerk` im selben Repository. Bei aktiver Überwachung löst eine neue
+gültige Freigabedatei den Upload aus.
 
 ## Konflikte und Wiederherstellung
 
