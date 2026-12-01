@@ -896,7 +896,7 @@
     "content": [
      "Die neun früheren Einzel-Repositories (K-UA-HallOfGames, K-UA-Michasecke, K-UA-OnlyMen, Windows-K-UserAppEmulator, Windows-MyChannel-Deploy, Windows-KCode-Studio, Windows-Knuddels-QuickKeys, Windows-BrowserScripts, Windows-AntiExtremismusTool) sind in dieses Repository überführt. Es entsteht genau ein elternloser Starter-Commit; Commit, Push, Tags <bereich>/v1.0, Releases, das Hinterlegen von HOG_BUG_RECEIVER_JSON und das anschließende Löschen der alten Repositories sind getrennte ausdrückliche Aufträge nach grüner CI.",
      "Die Emulator-Verteilung an Fremdprojekte (Submodul-Zweig, emulator-delivery, Consumer-Workflows, lokale Verteilung) ist vollständig abgekoppelt; die eigenen UserApps nutzen die Laufzeit relativ im selben Repository.",
-     "Vorbild für Layout, Workflows, Tags und area_rules ist das eigene Repository Windows-Web-App-MischWerk."
+     "Layout, Workflows, Tags und area_rules folgen dem vollständig übernommenen GitHub-Standard dieses Repositorys."
     ],
     "sections": []
    },
@@ -4965,7 +4965,7 @@
       {
        "title": "Gestaltung nach Knuddels-Vorlage",
        "content": [
-        "Web, Android und Wear sind an die nur lesbare Knuddels-Vorlage K-UA-MischWerk/PROJEKT/app/www (Build 445) angeglichen. Datenquellen, Audio, Timer, Zugriffe und Revisionsverträge bleiben unverändert. Player, Überschriftenflächen und Inhaltsbereiche verwenden gemeinsame Außenkanten und einheitliche 12-dp-Innenabstände; übereinanderstehende Paneele behalten dieselben relativen Positionen und dieselbe Neigung.",
+        "Web, Android und Wear sind an die nur lesbare Knuddels-Vorlage project/mischwerk/project/userapp/app/www (ursprünglich Build 445) angeglichen. Datenquellen, Audio, Timer, Zugriffe und Revisionsverträge bleiben unverändert. Player, Überschriftenflächen und Inhaltsbereiche verwenden gemeinsame Außenkanten und einheitliche 12-dp-Innenabstände; übereinanderstehende Paneele behalten dieselben relativen Positionen und dieselbe Neigung.",
         "Der Wunschboxreiter zeigt bei geschlossenem oder unbekanntem Status ein Schloss und bei frischem Öffnungsstatus das Notensymbol (Web und Android).",
         "Wear: Graphit-/Metalloptik und dezente versetzte Goldreflexe innerhalb der runden sicheren Fläche; Ambient bleibt unverändert dunkel."
        ],

@@ -169,10 +169,10 @@ reduzierte Bewegung und Energiesparen verwenden die statische eisblaue Variante.
 Geometrie und Schatten werden wiederverwendet; wechselnde Farben erzeugen
 keinen wachsenden Bitmap-Cache. Der frühere Speicheranstieg war damit behoben.
 
-Herkunftsreferenz bleibt ausschließlich lesend `YvesBerlin1990/MischWerk`:
+Die Gestaltung geht auf das von YvesBerlin1990 entwickelte MischWerk zurück:
 Grundabgleich `e7dc90c` / 0.1.208, späterer Playerabgleich `67849bf` / 0.1.324.
-Das alte [Halo-Original](https://github.com/YvesBerlin1990/MischWerk/blob/e7dc90c76be9c4b1ef466d2011b059ed5323b76a/PROJEKT/app/www/css/radio-surface.css)
-belegt die Herkunft; spätere bestätigte Nutzerentscheidungen sind in der lokalen
+Das Halo-Original belegt die Herkunft; die [aktuelle Halo-Gestaltung](../../../mischwerk/project/userapp/app/www/css/radio/halo.css)
+liegt im MischWerk-Bereich. Spätere bestätigte Nutzerentscheidungen sind in der lokalen
 Regeldatei erhalten. Kein fremdes Repository wird durch diese Pflege verändert.
 Die Sternkontur stammt aus Lucide; der unveränderte Lizenztext unter
 `project/assets/licenses/LICENSE-Lucide.txt` bleibt in den APKs enthalten.
