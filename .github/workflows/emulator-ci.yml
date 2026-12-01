@@ -6,17 +6,18 @@ on:
     paths:
       - 'project/emulator/**'
       - 'project/api/**'
-      - 'agent-rules.json'
-      - '.github/workflows/**'
+      - '.github/workflows/emulator-ci.yml'
   pull_request:
     paths:
       - 'project/emulator/**'
       - 'project/api/**'
-      - 'agent-rules.json'
-      - '.github/workflows/**'
+      - '.github/workflows/emulator-ci.yml'
   workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: emulator-ci-${{ github.ref }}
+  cancel-in-progress: ${{ !startsWith(github.ref, 'refs/tags/') }}
 jobs:
   windows:
     if: ${{ !startsWith(github.ref, 'refs/tags/emulator/v') }}

@@ -1,10 +1,15 @@
 name: Actions-Artefakte bereinigen
 on:
   workflow_run:
-    workflows: ['*', '!Actions-Artefakte bereinigen']
+    # Genau die Workflows mit Artefakt-Uploads; die Stammprüfung vergleicht diese Liste mit den Workflow-Dateien.
+    workflows:
+      - 'MischWerk Live Studio – Release'
+      - 'Musikredaktion prüfen und paketieren'
+      - 'MyChannel Deploy Windows'
+      - 'Signierter Radio-MischWerk-Release'
     types: [completed]
   schedule:
-    - cron: '23 * * * *'
+    - cron: '23 3 * * *'
   workflow_dispatch:
 permissions:
   contents: read
@@ -14,7 +19,6 @@ concurrency:
   cancel-in-progress: false
 jobs:
   cleanup:
-    if: github.event_name != 'workflow_run' || github.event.workflow_run.name != github.workflow
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:

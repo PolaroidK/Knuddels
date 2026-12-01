@@ -5,19 +5,17 @@ on:
     tags: ['kcode-studio/v*']
     paths:
       - 'project/kcode-studio/**'
-      - 'agent-rules.json'
-      - '.github/workflows/**'
+      - '.github/workflows/kcode-studio-windows.yml'
   pull_request:
     paths:
       - 'project/kcode-studio/**'
-      - 'agent-rules.json'
-      - '.github/workflows/**'
+      - '.github/workflows/kcode-studio-windows.yml'
   workflow_dispatch:
 permissions:
   contents: read
 concurrency:
   group: kcode-studio-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ !startsWith(github.ref, 'refs/tags/') }}
 jobs:
   windows:
     if: ${{ !startsWith(github.ref, 'refs/tags/kcode-studio/v') }}

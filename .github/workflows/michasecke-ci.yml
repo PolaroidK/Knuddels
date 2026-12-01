@@ -8,19 +8,20 @@ on:
       - 'project/emulator/**'
       - 'project/api/**'
       - 'project/tools/userapp-**'
-      - 'agent-rules.json'
-      - '.github/workflows/**'
+      - '.github/workflows/michasecke-ci.yml'
   pull_request:
     paths:
       - 'project/michasecke/**'
       - 'project/emulator/**'
       - 'project/api/**'
       - 'project/tools/userapp-**'
-      - 'agent-rules.json'
-      - '.github/workflows/**'
+      - '.github/workflows/michasecke-ci.yml'
   workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: michasecke-ci-${{ github.ref }}
+  cancel-in-progress: ${{ !startsWith(github.ref, 'refs/tags/') }}
 jobs:
   test:
     if: ${{ !startsWith(github.ref, 'refs/tags/michasecke/v') }}

@@ -9,16 +9,14 @@ on:
       - 'project/emulator/**'
       - 'project/api/**'
       - 'project/tools/userapp-**'
-      - 'agent-rules.json'
-      - '.github/workflows/**'
+      - '.github/workflows/only-men-ci.yml'
   pull_request:
     paths:
       - 'project/only-men/**'
       - 'project/emulator/**'
       - 'project/api/**'
       - 'project/tools/userapp-**'
-      - 'agent-rules.json'
-      - '.github/workflows/**'
+      - '.github/workflows/only-men-ci.yml'
   workflow_dispatch:
 
 permissions:
@@ -26,7 +24,7 @@ permissions:
 
 concurrency:
   group: only-men-ci-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ !startsWith(github.ref, 'refs/tags/') }}
 
 jobs:
   # OnlyMen veröffentlicht keine Release-Dateien (der FTP-Stand liegt versioniert unter project/only-men/dist).

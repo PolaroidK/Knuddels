@@ -73,7 +73,7 @@ zunächst den erzeugten FTP-Kandidaten, führt die App-Tests aus und bestätigt 
 `git diff --exit-code -- project/michasecke` den reproduzierten Stand. Alle
 npm-Aufrufe und Cachepfade verwenden `project/michasecke/project`. Der Workflow läuft
 nur bei Änderungen an diesem Bereich, an `project/emulator`, `project/api`,
-`agent-rules.json` oder den Workflows.
+`project/tools/userapp-**` oder der eigenen Workflow-Datei.
 
 ## Persönliche Uploadablage und Freigabe
 

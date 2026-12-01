@@ -5,22 +5,21 @@ on:
     tags: ['verwaltung/v*']
     paths:
       - 'project/verwaltung/**'
-      - 'project/docs/**'
       - 'project/android-radio/project/firebase/functions/permissions.js'
       - 'project/android-radio/project/firebase/functions-desktop/**'
-      - 'agent-rules.json'
-      - '.github/workflows/**'
+      - '.github/workflows/verwaltung-ci.yml'
   pull_request:
     paths:
       - 'project/verwaltung/**'
-      - 'project/docs/**'
       - 'project/android-radio/project/firebase/functions/permissions.js'
       - 'project/android-radio/project/firebase/functions-desktop/**'
-      - 'agent-rules.json'
-      - '.github/workflows/**'
+      - '.github/workflows/verwaltung-ci.yml'
   workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: verwaltung-ci-${{ github.ref }}
+  cancel-in-progress: ${{ !startsWith(github.ref, 'refs/tags/') }}
 jobs:
   windows:
     if: ${{ !startsWith(github.ref, 'refs/tags/verwaltung/v') }}

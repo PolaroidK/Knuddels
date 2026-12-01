@@ -11,8 +11,7 @@ on:
       - 'project/tools/cleanup-artifacts*.cjs'
       - 'project/android-radio/project/firebase/firestore.rules'
       - 'project/android-radio/project/firebase/storage.rules'
-      - 'agent-rules.json'
-      - '.github/workflows/**'
+      - '.github/workflows/musikredaktion-ci.yml'
   pull_request:
     branches: [main]
     paths:
@@ -22,13 +21,15 @@ on:
       - 'project/tools/cleanup-artifacts*.cjs'
       - 'project/android-radio/project/firebase/firestore.rules'
       - 'project/android-radio/project/firebase/storage.rules'
-      - 'agent-rules.json'
-      - '.github/workflows/**'
+      - '.github/workflows/musikredaktion-ci.yml'
   workflow_dispatch:
 
 permissions:
   contents: read
 
+concurrency:
+  group: musikredaktion-ci-${{ github.ref }}
+  cancel-in-progress: ${{ !startsWith(github.ref, 'refs/tags/') }}
 jobs:
   artifact-policy:
     runs-on: ubuntu-24.04

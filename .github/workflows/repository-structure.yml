@@ -26,6 +26,9 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: repository-structure-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   structure:
     runs-on: ubuntu-latest

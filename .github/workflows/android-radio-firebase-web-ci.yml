@@ -5,20 +5,19 @@ on:
     branches: [main]
     paths:
       - 'project/android-radio/**'
-      - 'project/docs/**'
-      - 'agent-rules.json'
-      - '.github/workflows/**'
+      - '.github/workflows/android-radio-firebase-web-ci.yml'
   pull_request:
     paths:
       - 'project/android-radio/**'
-      - 'project/docs/**'
-      - 'agent-rules.json'
-      - '.github/workflows/**'
+      - '.github/workflows/android-radio-firebase-web-ci.yml'
   workflow_dispatch:
 
 permissions:
   contents: read
 
+concurrency:
+  group: android-radio-firebase-web-ci-${{ github.ref }}
+  cancel-in-progress: ${{ !startsWith(github.ref, 'refs/tags/') }}
 jobs:
   verify:
     runs-on: ubuntu-24.04

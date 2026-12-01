@@ -4,6 +4,7 @@
 // deren eigenen Werkzeugen; dieses Skript prüft nur, was allen Bereichen gemeinsam ist.
 import fs from 'node:fs';
 import path from 'node:path';
+import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
@@ -33,10 +34,41 @@ const own = [...tracked].filter(isOwn);
 const inBestand = file => tracked.has(file) || [...tracked].some(entry => entry.startsWith(file.replace(/\/$/, '') + '/'))
   || [...gitlinks].some(link => file === link || file.startsWith(link + '/') || link.startsWith(file.replace(/\/$/, '') + '/'));
 
-// Regeldatei
+// Regeldatei. JSON.parse übernimmt bei doppelten Objektschlüsseln still den letzten Wert; deshalb vorher eigens suchen.
+function duplicateKeys(text) {
+  const duplicates = [];
+  const open = [];
+  for (const match of text.matchAll(/"(?:[^"\\]|\\.)*"|[{}[\]]/g)) {
+    const token = match[0];
+    if (token === '{') open.push(new Set());
+    else if (token === '[') open.push(null);
+    else if (token === '}' || token === ']') open.pop();
+    else if (open.at(-1) && /^\s*:/.test(text.slice(match.index + token.length, match.index + token.length + 20))) {
+      const key = JSON.parse(token);
+      if (open.at(-1).has(key)) duplicates.push(key);
+      open.at(-1).add(key);
+    }
+  }
+  return duplicates;
+}
+// Kanonische Form mit sortierten Schlüsseln für den Herkunftsnachweis des gemeinsamen Standards.
+const canonical = value => Array.isArray(value) ? `[${value.map(canonical).join(',')}]`
+  : value && typeof value === 'object'
+    ? `{${Object.keys(value).sort().map(key => `${JSON.stringify(key)}:${canonical(value[key])}`).join(',')}}`
+    : JSON.stringify(value);
+function checkSections(label, sections) {
+  if (!Array.isArray(sections)) { fail(`${label}: sections muss eine Liste sein.`); return; }
+  for (const section of sections) {
+    if (typeof section?.title !== 'string' || !Array.isArray(section?.content) || section.content.some(line => typeof line !== 'string')) {
+      fail(`${label}: Abschnitt „${section?.title}“ benötigt title und eine Liste von Textzeilen als content.`);
+    }
+    checkSections(`${label} › ${section?.title}`, section?.sections);
+  }
+}
 let rules;
 try {
   rules = JSON.parse(read('agent-rules.json'));
+  for (const key of duplicateKeys(read('agent-rules.json'))) fail(`agent-rules.json: doppelter Objektschlüssel "${key}".`);
 } catch (error) {
   fail(`agent-rules.json ist kein gültiges JSON: ${error.message}`);
 }
@@ -50,7 +82,12 @@ if (rules) {
   if (!rules.common_standard || rules.common_standard.version !== source.version) {
     fail('agent-rules.json: common_standard fehlt oder seine version weicht von standard_source.version ab.');
   }
+  if (createHash('sha256').update(canonical(rules.common_standard ?? null), 'utf8').digest('hex') !== source.common_standard_sha256) {
+    fail('agent-rules.json: common_standard stimmt nicht mit standard_source.common_standard_sha256 überein.');
+  }
   const repo = rules.repository_rules || {};
+  if (repo.rules_file !== 'agent-rules.json') fail('agent-rules.json: repository_rules.rules_file muss agent-rules.json sein.');
+  checkSections('repository_rules', repo.sections);
   if (repo.scope !== '.' || repo.includes_descendants !== true || !Array.isArray(repo.sections) || !repo.sections.length) {
     fail('agent-rules.json: repository_rules benötigt scope ".", includes_descendants true und gefüllte sections.');
   }
@@ -61,6 +98,7 @@ if (rules) {
     if (areas.includes(match[1])) fail(`area_rules: doppelter scope ${area.scope}.`);
     areas.push(match[1]);
     if (area.includes_descendants !== true) fail(`area_rules ${area.scope}: includes_descendants muss true sein.`);
+    checkSections(`area_rules ${area.scope}`, area.sections);
     if (!Array.isArray(area.sections) || !area.sections.length) fail(`area_rules ${area.scope}: sections fehlen.`);
     else if (area.sections[0].title !== 'Bereich, Struktur und Auslieferung') {
       fail(`area_rules ${area.scope}: erster Abschnitt muss „Bereich, Struktur und Auslieferung“ heißen.`);
@@ -125,6 +163,7 @@ const PINS = new Set([
   'gradle/actions/setup-gradle@4c125117fe7c5aed11272ec4213f602f012f89f2',
 ]);
 const workflowDir = '.github/workflows';
+const uploadingWorkflows = [];
 const workflows = exists(workflowDir) ? fs.readdirSync(at(workflowDir)).filter(name => /\.ya?ml$/.test(name)) : [];
 if (!workflows.length) fail('Keine Workflows unter .github/workflows/.');
 for (const name of workflows) {
@@ -139,10 +178,35 @@ for (const name of workflows) {
   if (noPersist < checkouts) fail(`${name}: jeder Checkout benötigt persist-credentials: false.`);
   const uploads = (content.match(/uses:\s*actions\/upload-artifact@/g) || []).length;
   const retention = (content.match(/retention-days:\s*1\b/g) || []).length;
+  if (uploads) uploadingWorkflows.push(/^name:\s*(.+?)\s*$/m.exec(content)?.[1] ?? name);
   if (retention < uploads) fail(`${name}: jeder Artefakt-Upload benötigt retention-days: 1.`);
   const permissions = /^permissions:\n((?:[ \t]+.*\n)+)/m.exec(content);
   if (!permissions || !/^\s+contents:\s*read\s*$/m.test(permissions[1])) fail(`${name}: Standardrechte permissions.contents müssen read sein.`);
   if (owner && /\bpaths\s*:/.test(content) && !new RegExp(`^\\s+-\\s+'project/${owner}/[^']*'\\s*$`, 'm').test(content)) fail(`${name}: Pfadfilter für project/${owner}/ fehlt.`);
+  if (!/^concurrency:/m.test(content)) fail(`${name}: concurrency auf Workflow-Ebene fehlt.`);
+  // Ein Bereich reagiert nur auf seine Eingaben und seine eigene Workflow-Datei. Regeldatei und fremde Workflows prüft die Stammprüfung.
+  if (owner) {
+    const filters = [...content.matchAll(/^    paths:\n((?:      - .*\n)+)/gm)].map(match => match[1]);
+    for (const filter of filters) {
+      const entries = [...filter.matchAll(/- '([^']+)'/g)].map(match => match[1]);
+      if (!entries.includes(`${workflowDir}/${name}`)) fail(`${name}: Pfadfilter für die eigene Workflow-Datei fehlt.`);
+      for (const entry of entries) {
+        if (entry === 'agent-rules.json' || entry === '**' || (entry.startsWith('.github/') && entry !== `${workflowDir}/${name}`)) {
+          fail(`${name}: Pfadfilter ${entry} startet den Bereich ohne eigene Änderung.`);
+        }
+      }
+    }
+    if (filters.length > 1 && new Set(filters).size !== 1) fail(`${name}: Pfadfilter für push und pull_request weichen voneinander ab.`);
+    if (filters.length !== (content.match(/\bpaths\s*:/g) || []).length) fail(`${name}: Pfadfilter sind nicht in der einheitlichen Listenform geschrieben.`);
+  }
+}
+// Die Artefaktbereinigung startet genau nach den Workflows, die Artefakte hochladen.
+if (workflows.includes('repository-artifact-cleanup.yml')) {
+  const list = /^    workflows:\n((?:      - .*\n)+)/m.exec(read(`${workflowDir}/repository-artifact-cleanup.yml`))?.[1] ?? '';
+  const triggers = [...list.matchAll(/- '([^']+)'/g)].map(match => match[1]).sort();
+  if (triggers.join('\n') !== [...uploadingWorkflows].sort().join('\n')) {
+    fail(`repository-artifact-cleanup.yml: Auslöser müssen genau den Workflows mit Artefakt-Uploads entsprechen: ${uploadingWorkflows.join(', ')}.`);
+  }
 }
 for (const required of ['repository-structure.yml', 'repository-artifact-cleanup.yml']) {
   if (!workflows.includes(required)) fail(`Workflow ${required} fehlt.`);

@@ -6,13 +6,11 @@ on:
     tags: ['quickkeys/v*']
     paths:
       - 'project/quickkeys/**'
-      - 'agent-rules.json'
-      - '.github/workflows/**'
+      - '.github/workflows/quickkeys-windows.yml'
   pull_request:
     paths:
       - 'project/quickkeys/**'
-      - 'agent-rules.json'
-      - '.github/workflows/**'
+      - '.github/workflows/quickkeys-windows.yml'
   workflow_dispatch:
 
 permissions:
@@ -20,7 +18,7 @@ permissions:
 
 concurrency:
   group: quickkeys-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ !startsWith(github.ref, 'refs/tags/') }}
 
 jobs:
   windows:

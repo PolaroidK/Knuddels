@@ -5,16 +5,18 @@ on:
     tags: ['mychannel-deploy/v*']
     paths:
       - 'project/mychannel-deploy/**'
-      - 'agent-rules.json'
-      - '.github/workflows/**'
+      - '.github/workflows/mychannel-deploy-windows.yml'
   pull_request:
     paths:
       - 'project/mychannel-deploy/**'
-      - 'agent-rules.json'
-      - '.github/workflows/**'
+      - '.github/workflows/mychannel-deploy-windows.yml'
   workflow_dispatch:
 permissions:
   contents: read
+# Der Release wartet auf den vollständigen Main-Lauf seines Commits; deshalb nur Läufe desselben Pull Requests ablösen.
+concurrency:
+  group: mychannel-deploy-windows-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
 jobs:
   verify:
     if: ${{ !startsWith(github.ref, 'refs/tags/mychannel-deploy/v') }}
