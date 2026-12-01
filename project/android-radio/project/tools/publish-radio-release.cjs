@@ -8,9 +8,10 @@ function sameAssets(release, expected) {
     && new Set(release.assets.map(asset=>asset.name)).size === release.assets.length
     && release.assets.every(asset=>Object.hasOwn(expected,asset.name) && expected[asset.name] === asset.digest);
 }
-function planRelease(previous, {commit,assets}) {
+function planRelease(previous, {commit,assets,remoteTagCommit}) {
+  if (remoteTagCommit !== commit) throw new Error('Der GitHub-Tag zeigt nicht auf den geprüften Commit.');
   if (!previous) return 'create';
-  if (previous.target_commitish === commit && sameAssets(previous,assets)) return 'unchanged';
+  if (sameAssets(previous,assets)) return 'unchanged';
   throw new Error('Der vorhandene Release weicht vom geprüften Stand ab und bleibt geschützt.');
 }
 function main() {
@@ -31,16 +32,24 @@ function main() {
   let previous;
   try { previous=JSON.parse(gh('api',route)); }
   catch(error) { if (!/HTTP 404/.test(String(error.stderr))) throw new Error('Der vorhandene Release konnte nicht sicher gelesen werden.'); }
-  const plan=planRelease(previous,{commit,assets});
+  const readRemoteTagCommit = () => {
+    const ref = JSON.parse(gh('api', `repos/${repository}/git/ref/tags/${encodeURIComponent(tag)}`));
+    let remoteObject = ref.object;
+    if (remoteObject?.type === 'tag') {
+      remoteObject = JSON.parse(gh('api', `repos/${repository}/git/tags/${remoteObject.sha}`)).object;
+    }
+    return remoteObject?.type === 'commit' ? remoteObject.sha : null;
+  };
+  const plan=planRelease(previous,{commit,assets,remoteTagCommit:readRemoteTagCommit()});
   const notes=path.join(root,'project/docs/RELEASE.md');
   if (plan === 'create') {
-    const options = ['--verify-tag', '--target', commit, '--repo', repository,
+    const options = ['--verify-tag', '--repo', repository,
       '--title', 'Radio MischWerk ' + version, '--notes-file', notes];
     if (version === '1.0') options.push('--prerelease');
     gh('release', 'create', tag, ...files, ...options);
   }
   const verified=JSON.parse(gh('api',route));
-  if (verified.target_commitish !== commit || !sameAssets(verified,assets)
+  if (readRemoteTagCommit() !== commit || !sameAssets(verified,assets)
       || (previous && verified.id !== previous.id)) throw new Error('Der abschließende Release-Dateiabgleich ist fehlgeschlagen.');
   console.log(JSON.stringify({releaseVerified:true,tag:tag,commit,assets,previousReleasePreserved:!!previous}));
 }
