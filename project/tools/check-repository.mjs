@@ -87,6 +87,9 @@ if (rules) {
   }
   const repo = rules.repository_rules || {};
   if (repo.rules_file !== 'agent-rules.json') fail('agent-rules.json: repository_rules.rules_file muss agent-rules.json sein.');
+  if (repo.profile !== 'monorepo' || !rules.common_standard?.prompt?.profiles?.[repo.profile]) {
+    fail('agent-rules.json: repository_rules.profile muss das im Standard enthaltene Profil monorepo nennen.');
+  }
   checkSections('repository_rules', repo.sections);
   if (repo.scope !== '.' || repo.includes_descendants !== true || !Array.isArray(repo.sections) || !repo.sections.length) {
     fail('agent-rules.json: repository_rules benötigt scope ".", includes_descendants true und gefüllte sections.');
@@ -116,7 +119,7 @@ if (rules) {
 // Einstieg AGENTS.md
 const entry = rules?.common_standard?.prompt?.agent_instructions?.entry_file;
 if (!exists('AGENTS.md')) fail('AGENTS.md fehlt im Stamm.');
-else if (entry && !read('AGENTS.md').includes(entry.content)) fail('AGENTS.md enthält die Leseanweisung des Standards nicht wörtlich.');
+else if (entry && read('AGENTS.md').trim() !== entry.content) fail('AGENTS.md muss genau die Leseanweisung des Standards enthalten.');
 
 // Genau eine README.md und eine AGENTS.md, keine Regeldateien in den Bereichen
 const readmes = own.filter(file => /(^|\/)readme(\.|$)/i.test(file));
