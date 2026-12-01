@@ -530,7 +530,7 @@ test('Admin blendet den Reiter dauerhaft aus; Besucher verlieren die Ansicht und
   await role(page,'scheduleEditor'); await expect(page.locator('#charts-visibility')).toBeHidden();
   await role(page,'admin');await page.evaluate(()=>location.hash='auswertung'); await expect(page.locator('#charts-visible')).toBeEnabled();
   f.failVisibility(true);
-  await page.locator('#charts-visible').uncheck();
+  await page.locator('#charts-visible').click();
   await expect(page.locator('#charts-visibility-status')).toContainText('nicht gespeichert');
   await expect(page.locator('#charts-visible')).toBeChecked();
   f.failVisibility(false);
