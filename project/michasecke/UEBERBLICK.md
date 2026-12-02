@@ -67,7 +67,7 @@ beschreibt die vorhandenen Werkzeuge und die gesondert auszulösende Live-Aktual
 Die persönliche geprüfte Uploadablage liegt unter
 `<Dokumente>\Releases\Knuddels User Apps\Michasecke`. `<Dokumente>` ist die tatsächlich
 bekannte Dokumentablage des jeweiligen Windows-Benutzers. Direkt im App-Ordner liegen
-alle Dateien und Unterordner aus `dist/`, ohne zusätzliche `dist`- oder Versionsebene.
+alle Dateien und Unterordner aus `build/michasecke/dist/`, ohne zusätzliche `dist`- oder Versionsebene.
 Erst nach vollständigem Pfad-/Größen-/SHA-256-Abgleich entsteht die externe Freigabe
 `<Dokumente>\Releases\Knuddels User Apps\.freigaben\Michasecke.json`.
 Der [Freigabeablauf](project/docs/ENTWICKLUNG.md#persönliche-uploadablage-und-freigabe)

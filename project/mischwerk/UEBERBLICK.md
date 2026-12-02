@@ -61,12 +61,12 @@ Version und Build führt das [App-Paket](project/userapp/package.json). Werkzeug
 
 ### Lokal starten
 
-Mit Git, Node.js 24 und pnpm 11.25.0 aus dem Repository-Stamm:
+Mit Git und Node.js 24 aus dem Repository-Stamm:
 
 ```powershell
-pnpm --dir project/mischwerk/project/userapp install --frozen-lockfile
+npm ci --ignore-scripts --prefix project/mischwerk/project/userapp
 npm ci --ignore-scripts --prefix project/emulator/project/Emulator
-pnpm --dir project/mischwerk/project/userapp run emulator
+npm run emulator --prefix project/mischwerk/project/userapp
 ```
 
 Der Emulator ist unter `127.0.0.1:3105` erreichbar und verwendet die gemeinsame Laufzeit dieses Monorepos.

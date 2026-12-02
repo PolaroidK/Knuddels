@@ -14,11 +14,16 @@ Hauptrepository und Wiki sind genau einmal für alle Bereiche als Git-Submodule 
 Das Wiki verwendet das eigene Git-Repository `https://github.com/knuddelsgmbh/UserApps.wiki.git`.
 Beide Submodule dienen ausschließlich als lokale Entwicklungsreferenzen. Der Build kopiert
 nur die App-Quellen aus `project/michasecke/project/src/` und die App-Konfiguration;
-weder `project/michasecke/project/API/` noch `project/api/` werden nach `dist/` übernommen.
+`project/api/` wird nicht nach `dist/` übernommen.
 
-Für konkrete Plattformsignaturen bleiben `project/michasecke/project/API/knuddels-userapp-backend-api.js`
-und `project/michasecke/project/API/knuddels-webapp-frontend-api.js` die verbindlichen lokalen
-Referenzen des Bereichs. Die Submodule ergänzen sie um offizielle Beispiele und Dokumentation.
+### Signaturreferenzen
+
+Für konkrete Plattformsignaturen sind `project/api/referenz/knuddels-userapp-backend-api.js`
+und `project/api/referenz/knuddels-webapp-frontend-api.js` im Repository-Stamm verbindlich.
+Sie sind die einzige gemeinsame Quelle aller UserApps; der Bereich führt keine Kopie.
+Die Submodule ergänzen sie um offizielle Beispiele und Dokumentation.
+
+### Aktualisierung
 
 Der festgelegte Stand wird im Repository-Stamm mit `git submodule update --init -- project/api`
 geladen. Ein bewusstes Aktualisieren der beiden Knuddels-Quellen ist eine zentrale Änderung

@@ -27,12 +27,17 @@ function git(args) { return execFileSync('git', args, { cwd: ROOT, encoding: 'ut
 ['UEBERBLICK.md', 'project/package.json', 'project/package-lock.json', 'project/src/backend/main.js', 'project/src/backend/app.config'].forEach((file) => {
   check(fs.existsSync(path.join(ROOT, file)), 'Erforderlicher Bereichspfad fehlt: ' + file);
 });
-const forbiddenRoot = ['package.json', 'package-lock.json', 'node_modules', 'src', 'server', 'www', 'Emulator', 'API', 'build', 'dist.new', 'dist.old', '.github', '.gitmodules', 'agent-rules.json', 'agents-rules.json'];
+const forbiddenRoot = ['package.json', 'package-lock.json', 'node_modules', 'src', 'server', 'www', 'Emulator', 'API', 'build', 'dist', 'dist.new', 'dist.old', '.github', '.gitmodules', 'agent-rules.json', 'agents-rules.json'];
 forbiddenRoot.forEach((name) => check(!fs.existsSync(path.join(ROOT, name)), 'Unzulässiger Eintrag in der Bereichswurzel: ' + name));
+// Die Knuddels-Signaturreferenzen liegen gemeinsam unter project/api/referenz im Repository-Stamm.
+check(!fs.existsSync(path.join(ROOT, 'project', 'API')), 'Keine bereichseigenen API-Kopien; gemeinsame Quelle ist project/api/referenz.');
+['knuddels-userapp-backend-api.js', 'knuddels-webapp-frontend-api.js'].forEach((name) => {
+  check(fs.existsSync(path.join(REPOSITORY_ROOT, 'project', 'api', 'referenz', name)), 'Gemeinsame API-Referenz fehlt: project/api/referenz/' + name);
+});
 // Versionierte und versionierbare (nicht ignorierte) Dateien des Bereichs; vor dem ersten Commit zählen
 // unversionierte, nicht ignorierte Dateien mit, damit die Prüfung auch im Starter-Stand gilt.
 const tracked = git(['ls-files', '-z', '--cached', '--others', '--exclude-standard']);
-const allowedRoot = new Set(['.git', '.local', '.gitignore', '.gitattributes', '.editorconfig', 'UEBERBLICK.md', 'CHANGELOG.md', 'LICENSE', 'THIRD_PARTY_NOTICES.md', 'SECURITY.md', 'project', 'dist']);
+const allowedRoot = new Set(['.git', '.local', '.gitignore', '.gitattributes', '.editorconfig', 'UEBERBLICK.md', 'CHANGELOG.md', 'LICENSE', 'THIRD_PARTY_NOTICES.md', 'SECURITY.md', 'project']);
 fs.readdirSync(ROOT).forEach(name => check(allowedRoot.has(name) || /\.cmd$/i.test(name), 'Unerwarteter Eintrag in der Bereichswurzel: ' + name));
 tracked.forEach(file => check(allowedRoot.has(file.split('/')[0]) || /^[^/]+\.cmd$/i.test(file), 'Unerwarteter versionierter Bereichspfad: ' + file));
 tracked.forEach(file => check(!/(?:^|\/)(?:README(?:\.[^/]+)?|AGENTS(?:\.override)?\.md|agents?-rules\.json)$/i.test(file), 'Keine README-, AGENTS- oder Regeldatei im Bereich: ' + file));
@@ -52,15 +57,15 @@ for (const match of source(path.join(ROOT, 'UEBERBLICK.md')).matchAll(/(?:\]\(|s
 }
 
 // Gebaute UserApp-Dateien gehören nicht zum versionierten Quellenbestand.
-check(!tracked.some(file => file.startsWith('dist/')), 'Der frühere FTP-Stand darf nicht versioniert sein.');
-check(spawnSync('git', ['check-ignore', '-q', 'dist/main.js'], { cwd: ROOT }).status === 0, 'Der frühere FTP-Stand muss ignoriert sein.');
+// Einzige Ausgabe ist build/hall-of-games/dist; ein dist/ in der Bereichswurzel ist oben verboten.
+check(spawnSync('git', ['check-ignore', '-q', path.join(BUILD_ROOT, 'dist', 'main.js')], { cwd: REPOSITORY_ROOT }).status === 0, 'Der FTP-Kandidat unter build/' + AREA_NAME + '/dist muss ignoriert sein.');
 ['project/src', 'project/tests', 'project/tools', 'project/config'].forEach((folder) => {
   check(tracked.some(file => file.startsWith(folder + '/')), 'Versionierter Bereichsordner fehlt: ' + folder);
 });
 
 // Keine Ausgaben außerhalb build/hall-of-games/: ignorierte Dateien im Bereich nur an werkzeugeigenen Orten.
 const ignored = git(['ls-files', '-z', '--others', '--ignored', '--exclude-standard', '--directory']);
-const toolOwned = /^(?:\.local\/|project\/node_modules\/|dist\/)/;
+const toolOwned = /^(?:\.local\/|project\/node_modules\/)/;
 ignored.forEach(file => check(toolOwned.test(file), 'Ausgabe außerhalb von build/' + AREA_NAME + '/: ' + file));
 check(path.relative(REPOSITORY_ROOT, BUILD_ROOT).split(path.sep).join('/') === 'build/' + AREA_NAME, 'Ausgabeort muss build/' + AREA_NAME + ' im Repository-Stamm sein.');
 

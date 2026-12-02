@@ -208,12 +208,10 @@ const soundFiles = (fs.existsSync(soundDirectory) ? walk(soundDirectory) : []).f
 const clientSource = clientFiles.map(source).join('\n');
 soundFiles.forEach(file => assert(clientSource.includes(`sounds/${path.basename(file)}`), `${relative(file)} wird vom Client nicht verwendet.`));
 
-assert(fs.existsSync(apiDirectory) && fs.existsSync(emulatorDirectory), 'project/API/ oder die gemeinsame Emulator-Laufzeit project/emulator/project/Emulator fehlt.');
-const apiFiles = fs.readdirSync(apiDirectory).sort();
-assert.deepStrictEqual(apiFiles, ['knuddels-userapp-backend-api.js', 'knuddels-webapp-frontend-api.js'],
-  'project/API/ enthält nicht genau die beiden Referenzdateien; die offiziellen Submodule liegen unter project/api im Repository-Stamm.');
-const backendApi = source(path.join(apiDirectory, 'knuddels-userapp-backend-api.js'));
-const frontendApi = source(path.join(apiDirectory, 'knuddels-webapp-frontend-api.js'));
+assert(fs.existsSync(apiDirectory) && fs.existsSync(emulatorDirectory), 'Die gemeinsame Referenz project/api/referenz oder die Emulator-Laufzeit project/emulator/project/Emulator fehlt.');
+layout.apiReferenceFiles.forEach(name => assert(fs.existsSync(path.join(apiDirectory, name)),
+  `Gemeinsame Knuddels-Signaturreferenz fehlt: project/api/referenz/${name}.`));
+const [backendApi, frontendApi] = layout.apiReferenceFiles.map(name => source(path.join(apiDirectory, name)));
 ['execute', 'refreshHooks', 'getDefaultLogger', 'getAppAccess', 'getDefaultBotUser', 'getChannel', 'getAppProfileEntryAccess', 'getToplistAccess', 'getPersistence', 'headerbarContent', 'HTMLFile', 'UserType', 'AppViewMode', 'ToplistDisplayType'].forEach(symbol => assert(backendApi.includes(symbol), `Backend-API-Referenz enthält ${symbol} nicht.`));
 ['addEventListener', 'pageData', 'sendEvent', 'playSound', 'prefetchSound'].forEach(symbol => assert(frontendApi.includes(symbol), `Frontend-API-Referenz enthält ${symbol} nicht.`));
 ['server.js', 'package.json', 'package-lock.json', 'runtime/appRunner.js', 'www/index.html', 'www/client-api.js'].forEach(name => assert(fs.existsSync(path.join(emulatorDirectory, name)), `Gemeinsame Emulator-Datei fehlt: ${name}`));

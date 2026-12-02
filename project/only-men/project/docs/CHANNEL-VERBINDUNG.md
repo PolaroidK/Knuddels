@@ -22,7 +22,7 @@ Der Client verwendet die OnlyMen-eigenen Events `onlymen:channel:keepalive` und 
 
 Die offizielle [Client-Dokumentation zu `executeSlashCommand`](https://developer.knuddels.de/docs/classes/Client.html#method_executeSlashCommand) beschreibt den Methodenaufruf. `/confirm` gehört laut der im Ausgangsbericht geprüften Whitelist nicht zu den aufgeführten Befehlen; seine spezielle Wirkung ist daher kein dokumentierter Knuddels-API-Vertrag. Alex bestätigt, dass der Workaround weiterhin funktioniert. Diese Bestätigung ersetzt keinen Plattformvertrag und muss für die Live-Wirkung nicht durch einen Emulator belegt werden.
 
-Vor einer Implementierung sind zusätzlich die lokalen Frontend- und Backend-Referenzen unter `project/API/` sowie der tatsächliche Header-Ladepfad zu prüfen. Für die Event- und Sessionbehandlung gilt die [Knuddels-Plattformreferenz](KNUDDELS-PLATTFORMREFERENZ.md).
+Vor einer Implementierung sind zusätzlich die lokalen Frontend- und Backend-Referenzen unter `project/api/referenz/` im Repository-Stamm sowie der tatsächliche Header-Ladepfad zu prüfen. Für die Event- und Sessionbehandlung gilt die [Knuddels-Plattformreferenz](KNUDDELS-PLATTFORMREFERENZ.md).
 
 ## Referenz in Hall of Games
 

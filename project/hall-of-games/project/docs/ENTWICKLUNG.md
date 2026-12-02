@@ -9,7 +9,7 @@ Diese Anleitung beschreibt Einrichtung, Build, Prüfung und Auslieferung von Hal
 - Die gemeinsame Emulator-Laufzeit unter `project/emulator/project/Emulator/`; sie wird für die AppRunner-Integration der regulären Tests benötigt.
 - Eine ausdrücklich gewählte Bugempfänger-Konfiguration. Das synthetische Beispiel genügt für lokale Prüfbuilds und Tests ohne private Zugangsdaten.
 
-Für Build, Entwicklung und Tests ist keine private Signierung erforderlich; der Build benötigt keine geheime Datei vom ursprünglichen Rechner. Die API-Referenzen sind Submodule unter `project/api/` (`git submodule update --init -- project/api`) und werden für Build und Tests nicht benötigt.
+Für Build, Entwicklung und Tests ist keine private Signierung erforderlich; der Build benötigt keine geheime Datei vom ursprünglichen Rechner. Die offiziellen Knuddels-Repositories sind Submodule unter `project/api/` (`git submodule update --init -- project/api`); sie und die Signaturreferenzen unter `project/api/referenz/` werden für Build und Tests nicht benötigt.
 
 ## Einrichtung
 
@@ -66,15 +66,16 @@ Der Dist-Vergleich bleibt für **alle** Dateien bytegenau, einschließlich des i
 
 ## Aufbau
 
-- `project/hall-of-games/project/`: Paketdateien, Quellen, Tests, Werkzeuge, Fachanleitungen und bereichseigene Entwicklungsreferenzen.
+- `project/hall-of-games/project/`: Paketdateien, Quellen, Tests, Werkzeuge und Fachanleitungen.
   - `src/backend/`: Backend-Quellen; `src/client/`: WebApp-Quellen.
   - `src/backend/games/<spiel-id>/` und `src/client/games/<spiel-id>/`: Spielpakete.
-  - `tests/`, `tools/`, `API/`: Tests, Werkzeuge und bereichseigene API-Arbeitskopien.
+  - `tests/` und `tools/`: Tests und Werkzeuge.
 - `build/hall-of-games/` im Repository-Stamm: temporäre Kandidaten, Rollbackkopien, synthetische Testprojekte, Emulator-Testdaten und das interne FTP-Manifest. Werkzeuge bilden diesen Pfad relativ zu `project/tools/areaPaths.js`, nie relativ zum Aufrufverzeichnis.
 - `build/hall-of-games/dist/`: temporärer FTP-Kandidat. Die fertige Ausgabe liegt mit Freigabe unter `<Dokumente>/Releases/Knuddels User Apps/Hall of Games`. Die einzelne notwendige Lizenzressource `www/assets/licenses/THIRD_PARTY_NOTICES.txt` gehört zum FTP-Paket; sonstige TXT-Beilagen sind verboten.
 - `project/hall-of-games/.local/`: vorhandene geschützte lokale Konfiguration; keine allgemeine Build-Ablage.
 - `project/emulator/project/Emulator/`: gemeinsame Emulator-Laufzeit (eigener Bereich, kein Submodul, keine Kopie).
-- `project/api/UserApps` und `project/api/UserApps.wiki`: Knuddels-API-Referenzen als Submodule des Repository-Stamms.
+- `project/api/UserApps` und `project/api/UserApps.wiki`: offizielle Knuddels-Repositories als Submodule des Repository-Stamms.
+- `project/api/referenz/`: gemeinsame Signaturreferenzen der Knuddels-API.
 
 ## Bauen
 
@@ -89,7 +90,7 @@ Beide Befehle prüfen den vorbereiteten vollständigen FTP-Inhalt auf Entwicklun
 
 Der Build berechnet die Cache-Kennungen aus den tatsächlichen Spielquellen und Abhängigkeiten. Ein erneuertes 3D-Bundle invalidiert das zugehörige Spiel, nicht die übrigen Spiele. Kein zweiter Dist-Ordner, keine Transport-ZIPs und keine zusätzlichen Release-Beilagen.
 
-Der Build normalisiert CRLF in Textquellen vor Cache-Berechnung und Auslieferung auf LF; vorhandene Quelldateien im Arbeitsbaum werden dabei nicht umgeschrieben. Ein bisher aus gemischten Zeilenenden berechneter FTP-Stand muss einmal regulär neu gebaut werden. Dieser Übergang kann Cache-Kennungen und versionierte HTML-Dateinamen ändern, ohne Spielregeln oder Assets zu verändern. Geschützte Spielpfade bleiben dabei an die Freigaben in den Bereichsregeln (`agent-rules.json`) gebunden. Die Checkoutregeln für App-Quellen und Dist-Texte stehen in `.gitattributes`; binäre Assets werden nicht konvertiert. Das verwendet den dokumentierten [Git-Vertrag für `text=auto` und `eol=lf`](https://git-scm.com/docs/gitattributes#_eol).
+Der Build normalisiert CRLF in Textquellen vor Cache-Berechnung und Auslieferung auf LF; vorhandene Quelldateien im Arbeitsbaum werden dabei nicht umgeschrieben. Ein bisher aus gemischten Zeilenenden berechneter FTP-Stand muss einmal regulär neu gebaut werden. Dieser Übergang kann Cache-Kennungen und versionierte HTML-Dateinamen ändern, ohne Spielregeln oder Assets zu verändern. Geschützte Spielpfade bleiben dabei an die Freigaben in den Bereichsregeln (`agent-rules.json`) gebunden. Die Checkoutregeln für App-Quellen stehen in `.gitattributes`; binäre Assets werden nicht konvertiert. Das verwendet den dokumentierten [Git-Vertrag für `text=auto` und `eol=lf`](https://git-scm.com/docs/gitattributes#_eol).
 
 esbuild 0.28.2 und three.js 0.160.0 sind festgelegte Entwicklungsabhängigkeiten für die lokalen 3D-Bundles von Schach und Knuddelturm. Es wird kein esbuild-Entwicklungsserver gestartet.
 
@@ -114,7 +115,7 @@ Die Verträge von `test:build` sind auch in den regulären Tests enthalten und w
 
 `test:build` erzeugt synthetische Konfiguration ausschließlich in temporären Testprojekten unter `build/hall-of-games/` und ersetzt damit niemals das produktive `dist/`. Die Prüfungen decken fehlende/kaputte Konfiguration, geheime Inhalte in Fehlermeldungen, exakten Dist-Vergleich, Manifest, verbotene Inhalte, Größenprüfung nach Injektion und Git-Checkouts mit `core.autocrlf=true/false` ab. Die Bundle-Vertragstests bauen zweimal im Speicher, vergleichen das Ergebnis mit den ausgelieferten Quellen und laden die tatsächliche Browser-API.
 
-Die Bereichsstruktur prüft `project/tools/checkArchitecture.js`: Pflichtdateien, erlaubte Einträge der Bereichswurzel, Linkziele in `UEBERBLICK.md`, den `dist/`-Vertrag, keine Ausgaben außerhalb `build/hall-of-games/` und die gepinnten bereichseigenen Workflows. Stammdateien wie `README.md`, `AGENTS.md` und `agent-rules.json` werden zentral geprüft.
+Die Bereichsstruktur prüft `project/tools/checkArchitecture.js`: Pflichtdateien, erlaubte Einträge der Bereichswurzel, Linkziele in `UEBERBLICK.md`, kein `dist/` in der Bereichswurzel, keine Ausgaben außerhalb `build/hall-of-games/` und die gepinnten bereichseigenen Workflows. Stammdateien wie `README.md`, `AGENTS.md` und `agent-rules.json` werden zentral geprüft.
 
 ### Gemeinsame Emulator-Laufzeit
 
@@ -131,7 +132,7 @@ Interaktiv ausschließlich den integrierten Browser des verwendeten Werkzeugs nu
 
 ### Lokale Bereinigung
 
-Entbehrliche eigene Build-/Testverzeichnisse unter `build/hall-of-games/` beseitigt `project/tools/recycleBuild.js` über Windows-Papierkorb, Linux `gio trash` oder macOS Finder. Ohne geeigneten Mechanismus bleiben die Dateien erhalten und die Prüfung meldet einen Fehler. Ausschließlich eigene temporäre Dateien auf wegwerfbaren GitHub-gehosteten CI-Runnern werden direkt entfernt. Produktive Daten und lokale Konfiguration bleiben geschützt.
+Entbehrliche eigene Build-/Testverzeichnisse unter `build/hall-of-games/` beseitigt `project/tools/recycleBuild.js` über Windows-Papierkorb, Linux `gio trash` oder macOS Finder. Einen vorübergehend abgelehnten Papierkorbaufruf wiederholt es höchstens dreimal mit kurzer Pause. Bei dauerhaftem Fehler oder ohne geeigneten Mechanismus bleiben die Dateien erhalten und die Prüfung meldet einen Fehler. Ausschließlich eigene temporäre Dateien auf wegwerfbaren GitHub-gehosteten CI-Runnern werden direkt entfernt. Produktive Daten und lokale Konfiguration bleiben geschützt.
 
 ### Prüfgrenzen
 
@@ -174,9 +175,9 @@ git submodule update --init -- project/api
 
 Neue Upstream-Stände der Referenzen werden zentral für alle Bereiche übernommen (`git submodule update --remote -- project/api`, Prüfung mit `git diff --submodule=log -- project/api`); das Aktualisieren der Referenzen ändert keine App-Quellen und ersetzt keinen API-Abgleich.
 
-Die bereichseigenen Arbeitskopien `project/API/knuddels-userapp-backend-api.js` und `project/API/knuddels-webapp-frontend-api.js` (unterhalb der Bereichswurzel) bleiben als Suchhilfe erhalten. Maßgeblich für konkrete Signaturen, Rückgaben und Grenzen ist weiterhin die aktuelle [offizielle Online-API](https://developer.knuddels.de/docs/). Für betroffene Entwicklungsaufgaben zusätzlich die passenden Wiki-Kapitel und [Best Practices](../../../api/UserApps.wiki/Best-Practices.md) lesen; Beispiele vor der Übernahme gegen Online-API und HOG-Verträge prüfen.
+Die Signaturreferenzen liegen einmal für alle UserApps unter `project/api/referenz/`: [knuddels-userapp-backend-api.js](../../../api/referenz/knuddels-userapp-backend-api.js) und [knuddels-webapp-frontend-api.js](../../../api/referenz/knuddels-webapp-frontend-api.js). Sie sind Suchhilfe und ohne Submodul-Initialisierung verfügbar. Maßgeblich für konkrete Signaturen, Rückgaben und Grenzen ist weiterhin die aktuelle [offizielle Online-API](https://developer.knuddels.de/docs/). Für betroffene Entwicklungsaufgaben zusätzlich die passenden Wiki-Kapitel und [Best Practices](../../../api/UserApps.wiki/Best-Practices.md) lesen; Beispiele vor der Übernahme gegen Online-API und HOG-Verträge prüfen.
 
-Die Arbeitskopien unter `project/API/` in der Bereichswurzel und die Submodule unter `project/api/` im Repository-Stamm dienen ausschließlich der Entwicklung. Referenzen und Beispiele weder zur Laufzeit importieren noch ausführen oder ausliefern. Der Build übernimmt App-Quellen aus `project/src/backend/` und `project/src/client/`; die Referenzen gehören nicht dazu. Die bestehende FTP-Inhaltsprüfung lehnt außerdem `API/`- und Git-Verzeichnisse in `dist/` ab.
+Signaturreferenzen und Submodule unter `project/api/` im Repository-Stamm dienen ausschließlich der Entwicklung. Referenzen und Beispiele weder zur Laufzeit importieren noch ausführen oder ausliefern. Der Build übernimmt App-Quellen aus `project/src/backend/` und `project/src/client/`; die Referenzen gehören nicht dazu. Die bestehende FTP-Inhaltsprüfung lehnt außerdem `API/`- und Git-Verzeichnisse in `dist/` ab.
 
 ## Beitrag zu einem neuen Spiel
 

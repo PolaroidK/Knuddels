@@ -141,10 +141,21 @@ for (const required of ['README.md', 'AGENTS.md', 'agent-rules.json', '.gitignor
 // Bereichswurzeln
 for (const area of areas) {
   const root = `project/${area}`;
+  // Fertige Stände entstehen unter build/<bereich>/; nur die installierbaren Scripts liegen versioniert in dist/.
+  if (area !== 'browser-scripts' && exists(`${root}/dist`)) fail(`${root}/dist ist nicht zulässig; Ausgaben gehören nach build/${area}/.`);
   if (!tracked.has(`${root}/UEBERBLICK.md`)) fail(`${root}/UEBERBLICK.md fehlt oder ist nicht im Bestand.`);
   for (const file of own.filter(file => file.startsWith(root + '/'))) {
     const name = path.posix.basename(file);
     if (/^readme(?:\.|$)/i.test(name) || /^agents(?:\.|$)/i.test(name) || /^agents?-rules\.json$/.test(name)) fail(`Stammdatei im Bereich ${area}: ${file}`);
+  }
+}
+
+// Die Knuddels-Signaturreferenzen liegen genau einmal unter project/api/referenz.
+const API_REFERENCES = ['knuddels-userapp-backend-api.js', 'knuddels-webapp-frontend-api.js'];
+for (const name of API_REFERENCES) {
+  if (!tracked.has(`project/api/referenz/${name}`)) fail(`Gemeinsame API-Referenz fehlt: project/api/referenz/${name}`);
+  for (const file of own.filter(entry => exists(entry) && path.posix.basename(entry) === name && entry !== `project/api/referenz/${name}`)) {
+    fail(`Kopie der gemeinsamen API-Referenz: ${file}`);
   }
 }
 

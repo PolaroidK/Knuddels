@@ -18,7 +18,7 @@ $OutputEncoding = $utf8Output
 # Bereichswurzel project/michasecke; der Repository-Stamm liegt zwei Ebenen darüber.
 $areaRoot = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '..\..')).ProviderPath
 $repoRoot = (Resolve-Path -LiteralPath (Join-Path $areaRoot '..\..')).ProviderPath
-$sourcePath = Join-Path $areaRoot 'dist'
+$sourcePath = Join-Path $repoRoot 'build\michasecke\dist'
 $manifestName = '.michasecke-deploy-manifest.json'
 if ([string]::IsNullOrWhiteSpace($CredentialStore)) {
   $CredentialStore = Join-Path $repoRoot '.local\michasecke\ftp\credential.xml'
@@ -41,7 +41,7 @@ if (-not $SkipBuild) {
   if ($LASTEXITCODE -ne 0) { throw 'Der geprüfte Uploadstand konnte nicht erzeugt werden.' }
 }
 if (-not (Test-Path -LiteralPath $sourcePath -PathType Container)) {
-  throw 'Das unmittelbare FTP-Root dist/ fehlt.'
+  throw 'Der erzeugte FTP-Kandidat build/michasecke/dist/ fehlt.'
 }
 
 $credential = Import-Clixml -LiteralPath $credentialStoreFullPath

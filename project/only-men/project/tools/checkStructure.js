@@ -3,7 +3,7 @@
 const fs = require('fs');
 const path = require('path');
 const { execFileSync } = require('node:child_process');
-const { AREA, REPOSITORY, BUILD, EMULATOR, API, API_WIKI } = require('./areaPaths');
+const { AREA, REPOSITORY, BUILD, EMULATOR, API, API_WIKI, API_REFERENCE } = require('./areaPaths');
 const AREA_NAME = 'only-men';
 const fail = message => { throw new Error(message); };
 const posix = name => name.split(path.sep).join('/');
@@ -15,7 +15,6 @@ const required = [
   'project/docs/screenshots/onlymen-entdecken-beispieldaten.png',
   'project/docs/VORSCHAU.md',
   'project/tools/capturePreview.js',
-  'project/API',
   'project/assets',
   'project/src/backend/main.js',
   'project/src/client/only-men.html',
@@ -24,14 +23,14 @@ const required = [
   'project/package-lock.json'
 ];
 // Veraltete oder falsch platzierte Auslieferungs- und Ausgabepfade in der Bereichswurzel.
-const forbidden = ['app', 'upload', 'release', 'www', 'server', 'src', 'assets', 'tools', 'API', 'work', 'docs', 'build',
+const forbidden = ['app', 'upload', 'release', 'www', 'server', 'src', 'assets', 'tools', 'API', 'work', 'docs', 'build', 'dist',
   'package.json', 'package-lock.json', 'node_modules'];
 // Erlaubte Einträge der Bereichswurzel nach dem gemeinsamen Standard.
-const allowedAreaEntries = ['UEBERBLICK.md', 'project', 'dist', 'CHANGELOG.md', 'LICENSE', 'THIRD_PARTY_NOTICES.md', 'SECURITY.md',
+const allowedAreaEntries = ['UEBERBLICK.md', 'project', 'CHANGELOG.md', 'LICENSE', 'THIRD_PARTY_NOTICES.md', 'SECURITY.md',
   '.gitignore', '.gitattributes', '.editorconfig', 'global.json', 'NuGet.Config'];
-const allowedProjectEntries = ['.local', 'API', 'assets', 'docs', 'src', 'tools', 'package.json', 'package-lock.json', 'node_modules'];
+const allowedProjectEntries = ['.local', 'assets', 'docs', 'src', 'tools', 'package.json', 'package-lock.json', 'node_modules'];
 // Technisch unvermeidbare, ignorierte Werkzeugorte innerhalb des Bereichs; alles andere gehört nach build/only-men/.
-const allowedIgnored = ['project/node_modules/', 'project/.local/', 'dist/'];
+const allowedIgnored = ['project/node_modules/', 'project/.local/'];
 
 required.forEach(entry => { if (!fs.existsSync(path.join(AREA, entry))) fail('Fehlt: ' + entry); });
 forbidden.forEach(entry => { if (fs.existsSync(path.join(AREA, entry))) fail('Veralteter Auslieferungs- oder Ausgabepfad vorhanden: ' + entry); });
@@ -44,6 +43,9 @@ fs.readdirSync(path.join(AREA, 'project')).forEach(entry => {
 
 // Gemeinsame Bezüge des Monorepos: Emulator-Laufzeit und API-Referenzen liegen außerhalb des Bereichs.
 if (!fs.existsSync(path.join(EMULATOR, 'server.js'))) fail('Gemeinsame Emulator-Laufzeit fehlt: ' + posix(path.relative(REPOSITORY, EMULATOR)));
+for (const name of ['knuddels-userapp-backend-api.js', 'knuddels-webapp-frontend-api.js']) {
+  if (!fs.existsSync(path.join(API_REFERENCE, name))) fail('Gemeinsame Knuddels-Signaturreferenz fehlt: project/api/referenz/' + name);
+}
 for (const reference of [API, API_WIKI]) {
   if (!fs.existsSync(path.join(reference, 'README.md')) && !fs.existsSync(path.join(reference, 'Home.md'))) {
     fail('API-Referenz nicht initialisiert: git submodule update --init -- project/api');
@@ -55,7 +57,6 @@ const git = args => execFileSync('git', ['-C', AREA, ...args, '-z'], { encoding:
 const ownFiles = git(['ls-files', '--cached', '--others', '--exclude-standard'])
   .filter(name => fs.existsSync(path.join(AREA, name)) && fs.statSync(path.join(AREA, name)).isFile());
 const ownSet = new Set(ownFiles);
-if (ownFiles.some(name => name.startsWith('dist/'))) fail('Der frühere FTP-Stand darf nicht versioniert sein.');
 for (const name of ownFiles) {
   const base = path.basename(name);
   if (/^readme(?:\..*)?$/i.test(base) || /^agents(?:\.override)?\.md$/i.test(base) || /^agents?-rules\.json$/i.test(base) ||

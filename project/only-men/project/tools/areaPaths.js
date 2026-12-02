@@ -9,5 +9,6 @@ const DIST = path.join(BUILD, 'dist');                              // temporär
 const EMULATOR = path.join(REPOSITORY, 'project', 'emulator', 'project', 'Emulator'); // gemeinsame Emulator-Laufzeit
 const API = path.join(REPOSITORY, 'project', 'api', 'UserApps');    // offizielle Beispiele (Submodul)
 const API_WIKI = path.join(REPOSITORY, 'project', 'api', 'UserApps.wiki'); // offizielles Wiki (Submodul)
+const API_REFERENCE = path.join(REPOSITORY, 'project', 'api', 'referenz'); // gemeinsame Signaturreferenzen
 
-module.exports = { AREA, REPOSITORY, BUILD, DIST, EMULATOR, API, API_WIKI };
+module.exports = { AREA, REPOSITORY, BUILD, DIST, EMULATOR, API, API_WIKI, API_REFERENCE };

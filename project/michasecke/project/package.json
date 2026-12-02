@@ -22,8 +22,6 @@
     "node": ">=24 <25"
   },
   "devDependencies": {
-    "@types/knuddels-userapp-backend-api": "^1.20240419122957.0",
-    "@types/knuddels-webapp-frontend-api": "^1.20211209174657.2",
     "playwright": "1.64.1"
   },
   "buildNumber": 1

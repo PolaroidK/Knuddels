@@ -19,8 +19,10 @@ for (const file of ['app/main.js', ...frontendFiles.filter(file => file.endsWith
   new vm.Script(read(file), { filename: file });
   console.log('Syntax OK:', file);
 }
-const backendApi = read('references/api/knuddels-userapp-backend-api.js');
-const frontendApi = read('references/api/knuddels-webapp-frontend-api.js');
+// Gemeinsame Signaturreferenzen aller UserApps im Repository-Stamm; keine Kopie im Bereich.
+const reference = path.resolve(root, '../../../api/referenz');
+const backendApi = fs.readFileSync(path.join(reference, 'knuddels-userapp-backend-api.js'), 'utf8');
+const frontendApi = fs.readFileSync(path.join(reference, 'knuddels-webapp-frontend-api.js'), 'utf8');
 for (const name of ['KnuddelsServer.getPersistence', 'KnuddelsServer.getDefaultLogger', 'KnuddelsServer.getChannel', 'KnuddelsServer.getUserAccess', 'Channel.prototype.getOnlineUsers', 'UserAccess.prototype.exists', 'UserAccess.prototype.getUserId', 'UserAccess.prototype.getNick', 'UserType.Human', 'Logger.prototype.warn', 'Logger.prototype.info', 'AppContent.headerbarContent', 'AppContent.prototype.getSessions', 'AppContent.prototype.setAllowJFXBrowser', 'User.prototype.isChannelOwner', 'User.prototype.sendAppContent', 'AppContentSession.prototype.getAppContent', 'AppContentSession.prototype.sendEvent', 'Persistence.prototype.getObject', 'Persistence.prototype.setObject']) {
   assert.ok(backendApi.includes(name), 'Fehlende Backend-Referenz: ' + name);
 }

@@ -1,6 +1,6 @@
 # MischWerk – Schnittstellen
 
-Dieses Dokument beschreibt die Schnittstellen, die MischWerk heute verwendet. Verbindliche Vorgaben zu Verhalten, Rechten und Grenzen stehen in [agent-rules.json](../../../../agent-rules.json). Die Signaturen prüft `pnpm run check` gegen die beiden unveränderten offiziellen Referenzstubs unter [project/userapp/references/api/](../userapp/references/api). Weitere Quellen sind die [Knuddels-Entwicklerdokumentation](https://developer.knuddels.de/docs/) und das [UserApps-Wiki](https://github.com/knuddelsgmbh/UserApps/wiki).
+Dieses Dokument beschreibt die Schnittstellen, die MischWerk heute verwendet. Verbindliche Vorgaben zu Verhalten, Rechten und Grenzen stehen in [agent-rules.json](../../../../agent-rules.json). Die Signaturen prüft `npm run check` gegen die beiden gemeinsamen Signaturreferenzen unter [project/api/referenz/](../../../api/referenz). Weitere Quellen sind die [Knuddels-Entwicklerdokumentation](https://developer.knuddels.de/docs/) und das [UserApps-Wiki](https://github.com/knuddelsgmbh/UserApps/wiki).
 
 ## Knuddels-Server (Backend, ES5 auf Rhino)
 
@@ -68,10 +68,10 @@ Die konkrete Konfiguration steht in [src/backend/config.js](../userapp/src/backe
 
 | Ebene | Werkzeug | Belegt |
 | --- | --- | --- |
-| Signaturen | `pnpm run check` | Aufrufe passen zu den Referenzstubs |
-| Fachlogik | `pnpm test` | Verhalten in modellierter Plattform |
-| Laufzeit | `pnpm run check:rhino` | Rhino 1.7.7.2 und 1.9.1 |
-| Oberfläche | `pnpm run test:browser` | Edge mit K3-/STAPP-Modellen |
+| Signaturen | `npm run check` | Aufrufe passen zu den Referenzstubs |
+| Fachlogik | `npm test` | Verhalten in modellierter Plattform |
+| Laufzeit | `npm run check:rhino` | Rhino 1.7.7.2 und 1.9.1 |
+| Oberfläche | `npm run test:browser` | Edge mit K3-/STAPP-Modellen |
 | Plattform | [LIVE-Abnahme](LIVE-ABNAHME.md) | Native Darstellung und Betrieb, gesondert abzunehmen |
 
 Lokale Modelle und Emulator belegen keine native Plattformausführung.

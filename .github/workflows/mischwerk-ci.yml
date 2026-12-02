@@ -6,11 +6,13 @@ on:
     paths:
       - 'project/mischwerk/**'
       - 'project/emulator/**'
+      - 'project/api/**'
       - '.github/workflows/mischwerk-ci.yml'
   pull_request:
     paths:
       - 'project/mischwerk/**'
       - 'project/emulator/**'
+      - 'project/api/**'
       - '.github/workflows/mischwerk-ci.yml'
   workflow_dispatch:
 permissions:
@@ -31,16 +33,20 @@ jobs:
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
         with:
           node-version: 24
-      - name: Festgelegtes pnpm installieren
-        run: npm install --global pnpm@11.25.0
+          cache: npm
+          cache-dependency-path: |
+            project/mischwerk/project/userapp/package-lock.json
+            project/emulator/project/Emulator/package-lock.json
       - name: App-Abhängigkeiten installieren
-        run: pnpm --dir project/mischwerk/project/userapp install --frozen-lockfile --ignore-scripts
+        run: npm ci --ignore-scripts --prefix project/mischwerk/project/userapp
       - name: Gemeinsame Emulator-Laufzeit installieren
         run: npm ci --ignore-scripts --prefix project/emulator/project/Emulator
+      - name: Abhängigkeiten prüfen
+        run: npm audit --prefix project/mischwerk/project/userapp --audit-level=moderate
       - name: Struktur, Syntax, API-Signaturen und Inventar
-        run: pnpm --dir project/mischwerk/project/userapp run check
+        run: npm run check --prefix project/mischwerk/project/userapp
       - name: Node-Suite
-        run: pnpm --dir project/mischwerk/project/userapp test
+        run: npm test --prefix project/mischwerk/project/userapp
       - name: Unveränderten Bereichsstand bestätigen
         run: git diff --exit-code -- project/mischwerk
   release:

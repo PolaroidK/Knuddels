@@ -39,9 +39,9 @@ npm ci --ignore-scripts --prefix project/michasecke/project
 | `project/package.json` | Projektbefehle; interne npm-Version 1.0.0 |
 | `project/tools/` und `project/tests/` | Build, Prüfungen und Regressionstests |
 | `project/docs/` | Ausführliche Anleitungen und die Vorschau |
-| `project/API/` | Lokale Knuddels-API-Referenzdateien |
 | `../../build/michasecke/dist/` | Erzeugter, nicht versionierter FTP-Kandidat |
 | `../emulator/project/Emulator/` | Gemeinsame Emulator-Laufzeit (Bereich `emulator`) |
+| `../api/referenz/` | Gemeinsame Knuddels-Signaturreferenzen aller UserApps |
 | `../api/UserApps`, `../api/UserApps.wiki` | Offizielle Knuddels-Referenzen als Submodule |
 | `../../build/michasecke/` | Ignorierte temporäre Build-Kandidaten, Prüfdateien und Testdaten |
 
@@ -107,7 +107,7 @@ Die Strukturprüfung betrachtet die Bereichswurzel: erlaubte Einträge, `UEBERBL
 mit vorhandenen und versionierten Linkzielen, keine README-, AGENTS-, Regeldateien
 oder `.github/` im Bereich, die Pflichtpfade unter `project/`, den Buildpfad unter
 `build/michasecke/`, die erreichbaren gemeinsamen Bezüge (Emulator-Laufzeit,
-API-Submodule) sowie das Fehlen ignorierter Rückstände außerhalb von `node_modules/`.
+Signaturreferenzen, API-Submodule) sowie das Fehlen ignorierter Rückstände außerhalb von `node_modules/`.
 
 ## Vorschau
 

@@ -5,7 +5,7 @@ const { spawn } = require('child_process');
 
 const { AREA_ROOT: ROOT, BUILD_ROOT } = require('./areaPaths');
 const ACCEPTANCE = ['backend/pool-acceptance.test.js'];
-const BUILD_TESTS = ['tools/bug-receiver-config.test.js', 'tools/build-dist.test.js', 'tools/build-line-endings.test.js', 'tools/player-news.test.js', 'tools/cache-dependencies.test.js', 'tools/cache-runtime.test.js', 'tools/three-bundles.test.js', 'backend/hog-asset-revisions.test.js'];
+const BUILD_TESTS = ['tools/bug-receiver-config.test.js', 'tools/build-dist.test.js', 'tools/build-line-endings.test.js', 'tools/recycle-build.test.js', 'tools/player-news.test.js', 'tools/cache-dependencies.test.js', 'tools/cache-runtime.test.js', 'tools/three-bundles.test.js', 'backend/hog-asset-revisions.test.js'];
 
 function discoverTests(root = ROOT, acceptance = false) {
   const base = path.join(root, 'project/tests');

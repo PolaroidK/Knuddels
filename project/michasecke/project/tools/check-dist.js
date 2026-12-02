@@ -29,7 +29,7 @@ function manifest(root) {
 }
 
 function checkDist() {
-  assert(fs.existsSync(distRoot), 'Das getrackte FTP-Root dist/ fehlt.');
+  assert(fs.existsSync(distRoot), 'Der erzeugte FTP-Kandidat build/michasecke/dist/ fehlt. Zuerst npm run build ausführen.');
   if (fs.existsSync(buildRoot) && fs.lstatSync(buildRoot).isSymbolicLink()) throw new Error('Build-Arbeitsordner darf kein Link sein.');
   fs.mkdirSync(buildRoot, { recursive: true });
   const temporary = fs.mkdtempSync(path.join(buildRoot, 'michasecke-dist-check-'));

@@ -81,7 +81,7 @@ Die Knuddels-UserApp HOG führt **Version 1.0 / Build 1**. Die App verwendet ein
 
 Einrichtung, Aufbau, Build, Prüfungen und Release beschreibt [ENTWICKLUNG.md](project/docs/ENTWICKLUNG.md); Testauswahl und Gegenproben stehen unter [Tests und Prüfverträge](project/docs/PRUEFVERTRAEGE.md). Dieser Bereich liegt im gemeinsamen Repository `PolaroidK/Knuddels` unter `project/hall-of-games/`. Die gemeinsame Emulator-Laufzeit (`project/emulator/`) und die Knuddels-API-Referenzen (`project/api/`) sind eigene Teile desselben Repositories.
 
-Voraussetzungen: Node.js 24, npm und Git. Das Arbeitsverzeichnis für Paketbefehle ist `project/hall-of-games/project`; vom Repository-Stamm aus werden die Befehle mit `--prefix project/hall-of-games/project` aufgerufen. Die gemeinsame Emulator-Laufzeit wird einmal unter `project/emulator/project/Emulator` installiert, die API-Referenzen sind Submodule unter `project/api/`.
+Voraussetzungen: Node.js 24, npm und Git. Das Arbeitsverzeichnis für Paketbefehle ist `project/hall-of-games/project`; vom Repository-Stamm aus werden die Befehle mit `--prefix project/hall-of-games/project` aufgerufen. Die gemeinsame Emulator-Laufzeit wird einmal unter `project/emulator/project/Emulator` installiert, die offiziellen Knuddels-Repositories sind Submodule unter `project/api/`, die Signaturreferenzen liegen unter `project/api/referenz/`.
 
 ```powershell
 git clone https://github.com/PolaroidK/Knuddels.git

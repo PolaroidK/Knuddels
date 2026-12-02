@@ -3,8 +3,6 @@ node_modules/
 .local/
 *.log
 tmp/
-dist.new/
-dist.old/
 # Zugangsdaten niemals committen
 ftp.md
 *.env

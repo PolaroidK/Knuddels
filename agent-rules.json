@@ -971,7 +971,7 @@
      "project/quickkeys: Knuddels QuickKeys, Windows-Tastenhilfe für die Moderation (C#/WPF, .NET 10).",
      "project/browser-scripts: BrowserScripts, installierbare Browser-Userscripts für Knuddels (Node.js-Build, Playwright-Prüfungen).",
      "project/anti-extremismus-tool: AntiExtremismusTool (AET), Windows-Programm (C#/WPF, .NET 10) zur lokalen Einordnung von Chattexten nach dem Moderationskatalog; führt keine Sanktionen aus.",
-     "Gemeinsame Orte außerhalb der Bereiche: project/api (die externen Knuddels-Repositories UserApps und UserApps.wiki als Submodule, nur Lesereferenz, werden hier nicht verändert), project/assets (gemeinsame Ressourcen des Stamms: knuddels-header.html als Quelle und knuddels-header.png als gerendertes Kopfbild der README) und project/tools (bereichsübergreifende Werkzeuge: check-repository.mjs, cleanup-artifacts.cjs mit Test, render-header.mjs, die UserApp-Freigabewerkzeuge userapp-*.cjs und das Veröffentlichungswerkzeug Publish-WindowsInstaller.ps1), project/contracts und project/docs (gemeinsame MischWerk-Verträge und Fachanleitungen). Das Kopfbild wird mit node project/tools/render-header.mjs aus den Logos der Bereiche neu erzeugt (Playwright-Stand des Bereichs browser-scripts, Microsoft Edge headless); bei geänderten Logos neu rendern.",
+     "Gemeinsame Orte außerhalb der Bereiche: project/api (die externen Knuddels-Repositories UserApps und UserApps.wiki als Submodule, nur Lesereferenz, werden hier nicht verändert; dazu project/api/referenz mit den Signaturreferenzen knuddels-userapp-backend-api.js und knuddels-webapp-frontend-api.js als einziger führender Quelle für alle UserApps, ohne Kopien in den Bereichen), project/assets (gemeinsame Ressourcen des Stamms: knuddels-header.html als Quelle und knuddels-header.png als gerendertes Kopfbild der README) und project/tools (bereichsübergreifende Werkzeuge: check-repository.mjs, cleanup-artifacts.cjs mit Test, render-header.mjs, die UserApp-Freigabewerkzeuge userapp-*.cjs und das Veröffentlichungswerkzeug Publish-WindowsInstaller.ps1), project/contracts und project/docs (gemeinsame MischWerk-Verträge und Fachanleitungen). Das Kopfbild wird mit node project/tools/render-header.mjs aus den Logos der Bereiche neu erzeugt (Playwright-Stand des Bereichs browser-scripts, Microsoft Edge headless); bei geänderten Logos neu rendern.",
      "project/mischwerk: MischWerk-UserApp, die vierte Knuddels-UserApp. Entwurf und Entwicklung stammen von YvesBerlin1990; die Rechte liegen bei Radio MischWerk (YvesBerlin1990). Der Bereich nutzt die gemeinsame Emulator-Laufzeit; die geltenden Projekt- und Lizenzregeln stehen in seinen area_rules.",
      "Die vier weiteren MischWerk-Bereiche sind project/live-studio, project/musikredaktion, project/verwaltung und project/android-radio mit Android/Wear, Homepage und gemeinsamem Firebase-Backend."
     ],
@@ -994,7 +994,7 @@
      "Temporäre Ausgaben liegen ausschließlich unter build/<bereich>/ im Repository-Stamm (ignoriert). Werkzeuge bilden diesen Pfad relativ zur eigenen Skript- oder Bereichswurzel, nie relativ zum Aufrufverzeichnis. Werkzeugeigene, ignorierte Ausgabeorte innerhalb der Bereiche sind in den area_rules benannt (node_modules/, __pycache__/, project/emulator/project/Emulator/data/ und reports/, .local/ für lokale Konfiguration).",
      "Hall of Games, Michasecke und OnlyMen erzeugen ihre FTP-Kandidaten ausschließlich unter build/<bereich>/dist; diese Kandidaten sind nicht versioniert. MischWerk behält seinen versionierten App-Arbeitsbestand und den bereichseigenen Paketbau. Fertige geprüfte persönliche Uploadstände und Freigaben liegen unter <Dokumente>\\Releases\\Knuddels User Apps. BrowserScripts behalten ihre versionierten installierbaren Userscripts unter dist/. Die anderen Bereiche besitzen keine versionierte dist/.",
      "Die Emulator-Laufzeit project/emulator/project/Emulator/ (server.js, package.json, runtime/) ist die gemeinsame Laufzeit der vier UserApps. Die Apps nutzen sie über relative Pfade aus ihrem Bereich; kein Submodul, keine Kopie, keine Verteilmaschinerie. Die Testsuite des Emulators läuft nur in dessen eigenem Workflow; die App-Workflows installieren die Laufzeit mit npm ci --ignore-scripts --prefix project/emulator/project/Emulator.",
-     "In der Bereichswurzel sind erlaubt: UEBERBLICK.md, project/, dist/ (nur mit Vertrag), CHANGELOG.md, LICENSE, THIRD_PARTY_NOTICES.md, SECURITY.md, Start-.cmd, .gitignore, .gitattributes, .editorconfig, global.json, NuGet.Config. Bereichs-.gitignore enthalten nur bereichseigene Ergänzungen; Bereichs-.gitattributes dürfen nur LF oder Binärdateien festlegen, keine CRLF-Umstellung (Stamm: * text=auto eol=lf, nur *.cmd und *.bat CRLF).",
+     "In der Bereichswurzel sind erlaubt: UEBERBLICK.md, project/, dist/ (ausschließlich project/browser-scripts mit den installierbaren Scripts; in allen anderen Bereichen verboten), CHANGELOG.md, LICENSE, THIRD_PARTY_NOTICES.md, SECURITY.md, Start-.cmd, .gitignore, .gitattributes, .editorconfig, global.json, NuGet.Config. Bereichs-.gitignore enthalten nur bereichseigene Ergänzungen; Bereichs-.gitattributes dürfen nur LF oder Binärdateien festlegen, keine CRLF-Umstellung (Stamm: * text=auto eol=lf, nur *.cmd und *.bat CRLF).",
      "Gemeinsame MischWerk-Verträge und Fachanleitungen liegen in project/contracts und project/docs; Publish-Werkzeuge liegen in project/tools. Die führende Firebase-Quelle bleibt project/android-radio/project/firebase."
     ],
     "sections": []
@@ -1015,7 +1015,7 @@
    {
     "title": "CI, Workflows und Artefakte",
     "content": [
-     "Workflow-Dateien tragen das Bereichspräfix ihres Bereichs; die Dateien unter .github/workflows/ sind die maßgebliche Liste. Bereichsübergreifend sind nur repository-structure.yml (Stammprüfung) und repository-artifact-cleanup.yml (Artefaktbereinigung). Pfadfilter eines Bereichs umfassen project/<bereich>/**, seine tatsächlichen gemeinsamen Eingaben und ausschließlich die eigene Workflow-Datei; push und pull_request nennen dieselben Pfade. Hall of Games, Michasecke und OnlyMen ergänzen project/emulator/**, project/api/** und project/tools/userapp-**, MischWerk project/emulator/**, der Emulator project/api/**; Live Studio, Musikredaktion und Verwaltung ergänzen die führenden Verträge, von denen sie abhängen.",
+     "Workflow-Dateien tragen das Bereichspräfix ihres Bereichs; die Dateien unter .github/workflows/ sind die maßgebliche Liste. Bereichsübergreifend sind nur repository-structure.yml (Stammprüfung) und repository-artifact-cleanup.yml (Artefaktbereinigung). Pfadfilter eines Bereichs umfassen project/<bereich>/**, seine tatsächlichen gemeinsamen Eingaben und ausschließlich die eigene Workflow-Datei; push und pull_request nennen dieselben Pfade. Hall of Games, Michasecke und OnlyMen ergänzen project/emulator/**, project/api/** und project/tools/userapp-**, MischWerk project/emulator/** und project/api/**, der Emulator project/api/**; Live Studio, Musikredaktion und Verwaltung ergänzen die führenden Verträge, von denen sie abhängen.",
      "agent-rules.json und fremde Workflow-Dateien starten keine Bereichsläufe (Nutzerentscheidung vom 1. Dezember 2026); sie prüft die Stammprüfung. Jeder Workflow setzt concurrency auf Workflow-Ebene: überholte Prüfläufe desselben Branches werden abgelöst, Release-Läufe am Tag nicht. Ausnahme ist MyChannel Deploy: Läufe auf main bleiben vollständig, weil der Release den Lauf seines Commits benötigt.",
      "Prüfjobs laufen nur ohne Tag mit permissions contents: read; Release-Jobs nur bei Tag <bereich>/v* mit contents: write und wiederholen die vollständige Prüfung. Jeder Checkout setzt persist-credentials: false. Externe Actions sind repositoryweit einheitlich an überprüfte Commit-SHAs gebunden (checkout 3d3c42e5…, setup-node 949feb24…, setup-dotnet 26b0ec14…, setup-python ece7cb06…, upload-artifact b7c566a7…, download-artifact 37930b1c…, setup-java b6effb05…, gradle/actions/setup-gradle 4c125117…); Uploads verwenden retention-days: 1.",
      "Die Artefaktbereinigung project/tools/cleanup-artifacts.cjs behält je Produktbereich höchstens den neuesten vollständig erfolgreichen Lauf innerhalb eines Tages. Die Bereiche liest sie aus den area_rules dieser Datei, die Zuordnung eines Laufs aus dem Präfix seiner Workflow-Datei; ohne eindeutige Zuordnung löscht sie nichts. Neue Workflows mit Artefakten müssen daher ein gültiges Bereichspräfix tragen. Artefakte laden mychannel-deploy-windows.yml, musikredaktion-ci.yml, live-studio-release.yml und android-radio-release-signing.yml zur Übergabe an ihre Release-Jobs hoch. Die Bereinigung startet genau nach diesen Workflows sowie täglich; die Stammprüfung vergleicht die Auslöserliste mit allen Workflows, die Artefakte hochladen, damit ergänzte oder umbenannte Workflows erfasst bleiben.",
@@ -1065,13 +1065,13 @@
      "title": "Bereich, Struktur und Auslieferung",
      "content": [
       "Produkt: Knuddels-UserApp HOG für den Knuddels-Channel Hall of Games (Appname HOG), aktuelle Version 1.0 / Build 1. Maßgebliche Versionsstellen: appVersion in project/hall-of-games/project/src/backend/app.config (1.0), version (1.0.0) und buildNumber (1) in project/hall-of-games/project/package.json sowie HOG.version/HOG.buildNumber in project/hall-of-games/project/src/backend/core/HogNamespace.js; der Build prüft ihre Übereinstimmung. Öffentliche Versionen verwenden X.X, npm X.X.0; autoUpdate = false bleibt gesetzt.",
-      "Bereichswurzel ist project/hall-of-games im gemeinsamen privaten Repository PolaroidK/Knuddels. Die Bereichswurzel enthält noch die innere project/-Ebene aus dem früheren Einzel-Repo K-UA-HallOfGames: Quellen, Tests, Werkzeuge, Konfiguration, Fachanleitungen und API-Arbeitskopien liegen unter project/hall-of-games/project/. Das ist eine vorübergehende dokumentierte Abweichung vom Standard (Ziel: flache Bereichswurzel); Abflachung nur auf eigenen Auftrag gemeinsam mit allen Build-, Workflow-, Skript- und Dokumentationspfaden.",
+      "Bereichswurzel ist project/hall-of-games im gemeinsamen privaten Repository PolaroidK/Knuddels. Die Bereichswurzel enthält noch die innere project/-Ebene aus dem früheren Einzel-Repo K-UA-HallOfGames: Quellen, Tests, Werkzeuge, Konfiguration und Fachanleitungen liegen unter project/hall-of-games/project/. Das ist eine vorübergehende dokumentierte Abweichung vom Standard (Ziel: flache Bereichswurzel); Abflachung nur auf eigenen Auftrag gemeinsam mit allen Build-, Workflow-, Skript- und Dokumentationspfaden.",
       "Arbeitsverzeichnis für Paketbefehle ist project/hall-of-games/project; vom Repository-Stamm werden alle App-Befehle mit --prefix project/hall-of-games/project aufgerufen: npm ci --ignore-scripts, npm run test:build, npm run check:structure (Bereichsstruktur und Modulgrenzen), npm run check:dist (Dist-Bytegleichheit), npm test, npm run test:acceptance, npm run build, npm run emulator. Fachanleitungen: project/hall-of-games/project/docs/ENTWICKLUNG.md, UPDATES.md, VORSCHAU.md und PRUEFVERTRAEGE.md.",
-      "Erlaubte Einträge der Bereichswurzel: UEBERBLICK.md, CHANGELOG.md, LICENSE, THIRD_PARTY_NOTICES.md und SECURITY.md (soweit vorhanden), project/, dist/, .gitignore, .gitattributes sowie das ignorierte .local/ für lokale Konfiguration (etwa .local/bug-receiver.json). Keine README*, AGENTS*, Regeldateien oder .github/ im Bereich; README.md, AGENTS.md, agent-rules.json und Workflows liegen ausschließlich im Repository-Stamm. UEBERBLICK.md ist der Bereichsüberblick; alle seine relativen Linkziele müssen existieren und versioniert sein.",
+      "Erlaubte Einträge der Bereichswurzel: UEBERBLICK.md, CHANGELOG.md, LICENSE, THIRD_PARTY_NOTICES.md und SECURITY.md (soweit vorhanden), project/, .gitignore, .gitattributes sowie das ignorierte .local/ für lokale Konfiguration (etwa .local/bug-receiver.json). Kein dist/ in der Bereichswurzel; Ausgabe ist ausschließlich build/hall-of-games/dist. Keine README*, AGENTS*, Regeldateien oder .github/ im Bereich; README.md, AGENTS.md, agent-rules.json und Workflows liegen ausschließlich im Repository-Stamm. UEBERBLICK.md ist der Bereichsüberblick; alle seine relativen Linkziele müssen existieren und versioniert sein.",
       "Temporäre Ausgaben liegen ausschließlich unter build/hall-of-games/ im Repository-Stamm (Build-Kandidaten hog-dist-*, Rollbackkopien hog-backup-*, ftp-manifest.txt, test-temp/, isolierte Testprojekte, emulator-data/, emulator-reports/). project/hall-of-games/project/tools/areaPaths.js bildet diesen Pfad relativ zur eigenen Skriptwurzel, nie relativ zum Aufrufverzeichnis; alle Werkzeuge und Tests beziehen ihn von dort. Werkzeugeigene, ignorierte Ausgabeorte im Bereich: project/hall-of-games/project/node_modules/ und project/hall-of-games/.local/. Entbehrliche eigene Build-Dateien werden über project/tools/recycleBuild.js in den Papierkorb verschoben; kein build/-Ordner in der Bereichswurzel.",
       "FTP-Kandidat: build/hall-of-games/dist/ enthält den aus Quellen erzeugten vollständigen Stand (main.js, app.config, server/, www/). Er ist ignoriert und nicht versioniert. Der Build erhält den letzten erfolgreichen Kandidaten bei Fehlern; check:dist vergleicht einen unabhängigen Neubau.",
       "Gemeinsame Emulator-Laufzeit: project/emulator/project/Emulator/ (dort server.js, package.json) aus dem Bereich emulator desselben Repositories; kein Submodul, keine Kopie, keine Verteilmaschinerie, kein EMULATOR_READ_KEY. Start über npm run emulator --prefix project/hall-of-games/project (project/tools/start-emulator.js setzt Datenpfade unter build/hall-of-games/ und EMULATOR_NO_BROWSER=1); die AppRunner-Integration der Tests lädt runtime/appRunner.js dieser Laufzeit. Vor den Tests gilt npm ci --ignore-scripts --prefix project/emulator/project/Emulator; die eigene Testsuite des Emulators läuft nur in dessen Workflow. Änderungen am Emulator gehören zum Bereich emulator.",
-      "Knuddels-API-Referenzen: genau einmal als Submodule des Repository-Stamms unter project/api/UserApps und project/api/UserApps.wiki (git submodule update --init -- project/api). Die bereichseigenen Arbeitskopien project/hall-of-games/project/API/knuddels-userapp-backend-api.js und knuddels-webapp-frontend-api.js sind nur Suchhilfe ohne Vorrang vor der Online-API; sie werden weder importiert noch ausgeliefert.",
+      "Knuddels-API-Referenzen: genau einmal als Submodule des Repository-Stamms unter project/api/UserApps und project/api/UserApps.wiki (git submodule update --init -- project/api). Die gemeinsamen Signaturreferenzen project/api/referenz/knuddels-userapp-backend-api.js und knuddels-webapp-frontend-api.js sind die einzige Fassung für alle UserApps und nur Suchhilfe ohne Vorrang vor der Online-API; sie werden weder importiert noch ausgeliefert. Keine bereichseigenen API-Kopien.",
       "Tagformat hall-of-games/v<Produktversion>, aktuell hall-of-games/v1.0; keine unpräfixierten Tags. Release-Titel: Knuddels-UserApp HOG <Version>. Der Release wird am Tag ohne Dateianhänge angelegt (Notizen aus project/hall-of-games/project/docs/RELEASE_NOTES.md); der Quellstand am Tag ist die Grundlage des lokalen FTP-Builds. Klon eines festgelegten Stands: git clone --branch hall-of-games/v<Version> https://github.com/PolaroidK/Knuddels.git.",
       "Workflow: .github/workflows/hall-of-games-ci.yml mit Pfadfiltern project/hall-of-games/**, project/emulator/**, project/api/**, project/tools/userapp-** und der eigenen Workflow-Datei. Job verify (ohne Tag): FTP-Kandidat mit synthetischem Empfänger, npm ci der App und der Emulator-Laufzeit, npm audit --audit-level=low, test:build, check:structure, check:dist, test, test:acceptance, git diff --exit-code -- project/hall-of-games. Job release (nur Tag hall-of-games/v*, contents: write): dieselben Prüfungen, Abgleich Tag gegen appVersion, GitHub-Release ohne Dateianhänge. Keine Actions-Artefakte; die gemeinsame Artefaktbereinigung project/tools/cleanup-artifacts.cjs ordnet Läufe über das Präfix hall-of-games- zu.",
       "Die HOG-CI verwendet ausschließlich die synthetische Beispielkonfiguration. Produktive Empfängerdaten werden beim lokalen Auslieferungsbuild aus geschützter Konfiguration geladen, niemals versioniert oder im öffentlichen CI-Lauf eingesetzt.",
@@ -1084,7 +1084,7 @@
      "title": "Produkt- und Arbeitsregeln Hall of Games",
      "content": [
       "Geltungsbereich: Bereich project/hall-of-games mit der Knuddels-UserApp HOG. Leitbild: Premium-Spielerlebnis, korrekte Spielmechanik, wartbare Architektur, sichere Veröffentlichung.",
-      "Pfade in diesem Abschnitt beziehen sich auf die Bereichswurzel project/hall-of-games/ (etwa dist/, project/src/, project/tools/), sofern nicht der Repository-Stamm ausdrücklich genannt ist; npm-Befehle sind vom Repository-Stamm mit --prefix project/hall-of-games/project angegeben.",
+      "Pfade in diesem Abschnitt beziehen sich auf die Bereichswurzel project/hall-of-games/ (etwa project/src/, project/tools/), sofern nicht der Repository-Stamm ausdrücklich genannt ist; `dist/` bezeichnet in diesem Abschnitt den FTP-Kandidaten build/hall-of-games/dist im Repository-Stamm; npm-Befehle sind vom Repository-Stamm mit --prefix project/hall-of-games/project angegeben.",
       "Grundsatz: Der Nutzerauftrag bestimmt den Umfang. Ein Auftrag wird hochwertig abgeschlossen, ohne fachfremde Bereiche ungefragt umzubauen. Verbindliche Sicherheits-, Plattform-, Daten- und ausdrücklich angeforderte Releaseanforderungen bleiben davon unberührt."
      ],
      "sections": [
@@ -1145,11 +1145,11 @@
           "",
           "1. **[K]** Keine Laufzeit- oder Benutzerdaten, personenbezogenen Daten, Zugangsdaten oder sonstigen Secrets committen oder in das FTP-Paket legen. **Einzige eng begrenzte Ausnahme:** Der beim Build aus ignorierter lokaler Empfängerkonfiguration erzeugte Bug-Receiver-Token darf ausschließlich als `HOG_BUG_RECEIVER_DEFAULT` in `dist/server/core/HogBugReportDelivery.js` ausgeliefert werden. Er darf nicht in Quellen, Tests, Doku oder weiteren Auslieferungsdateien vorkommen; bei Missbrauchsverdacht sofort rotieren. Dies legitimiert keine anderen Secrets.",
           "2. **[W]** Bei betroffener `.gitignore` oder Laufzeitablage `node_modules/`, `.local/`, Logs, temporäre Dateien, lokale Benutzer-/Laufzeitdaten und Secrets ausschließen. Ignorieren ist keine Löschfreigabe.",
-          "3. **[K]** `project/emulator/` (gemeinsame Laufzeit, Zuständigkeit des Bereichs emulator) und `project/hall-of-games/dist/` sind lokal geschützt — unabhängig vom Git-Status. Allgemeines „Aufräumen“ erlaubt weder vollständiges Löschen noch Leeren. Dafür ist eine ausdrücklich auf den exakten Ordner bezogene Nutzeranweisung nötig. Vor Löschaktionen Zielpfade prüfen und beide ausnehmen; Änderungen an der Emulator-Laufzeit gehören zum Bereich emulator.",
+          "3. **[K]** `project/emulator/` (gemeinsame Laufzeit, Zuständigkeit des Bereichs emulator) und der letzte erfolgreiche Kandidat `build/hall-of-games/dist/` sind lokal geschützt — unabhängig vom Git-Status. Allgemeines „Aufräumen“ erlaubt weder vollständiges Löschen noch Leeren. Dafür ist eine ausdrücklich auf den exakten Ordner bezogene Nutzeranweisung nötig. Vor Löschaktionen Zielpfade prüfen und beide ausnehmen; Änderungen an der Emulator-Laufzeit gehören zum Bereich emulator.",
           "4. **[W]** Im Emulator dürfen nur erzeugte Daten wie `node_modules/`, Logs oder temporäre Laufzeitdaten gezielt erneuert werden. `server.js`, `runtime/`, `www/`, `package.json` und `package-lock.json` bleiben erhalten.",
           "5. **[K]** Der letzte erfolgreich geprüfte `dist/`-Stand bleibt erhalten. Ein fehlgeschlagener Build darf ihn weder verändern noch leeren; Aktualisierung nur über den vorgesehenen atomaren Build-/Sync-Prozess.",
           "6. **[K]** Selbst erzeugte temporäre Prüf-, Build-, Checkout- und Exportkopien, Wegwerfarchive sowie nur dafür angelegte Hilfsskripte **nach Abschluss der zugehörigen Prüfung spätestens vor dem Aufgabenabschluss wieder löschen**. Das gilt insbesondere für Ablagen unter `.local/` und gilt auch nach fehlgeschlagenen Prüfungen. Keine vollständigen Projekt-, Asset- oder Dist-Kopien als dauerhafte Prüfnachweise zurücklassen. Bei noch laufenden Arbeiten nur tatsächlich benötigte Zwischenstände behalten und danach ebenfalls entfernen.",
-          "7. **[W]** Neue Screenshots, knappe Protokolle und interne Manifeste ausschließlich unter `build/hall-of-games/` im Repository-Stamm ablegen; `.local/` bleibt für vorhandene geschützte Konfiguration und ältere Nachweise erhalten; überholte, selbst erzeugte Nachweise gezielt entfernen. Vor jeder Bereinigung absolute Zielpfade und Herkunft prüfen, Verzeichnisverknüpfungen niemals in ihre Ziele verfolgen. Unbekannte oder fremde Dateien, lokale Konfiguration, Secrets und Benutzer-/Laufzeitdaten sind keine Wegwerfdateien; der Schutz von `project/emulator/` und `dist/` bleibt bestehen. Die Löschfreigabe dieses Abschnitts betrifft ausschließlich eindeutig zugeordnete temporäre Arbeitsdateien und Prüfkopien.",
+          "7. **[W]** Neue Screenshots, knappe Protokolle und interne Manifeste ausschließlich unter `build/hall-of-games/` im Repository-Stamm ablegen; `.local/` bleibt für vorhandene geschützte Konfiguration und ältere Nachweise erhalten; überholte, selbst erzeugte Nachweise gezielt entfernen. Vor jeder Bereinigung absolute Zielpfade und Herkunft prüfen, Verzeichnisverknüpfungen niemals in ihre Ziele verfolgen. Unbekannte oder fremde Dateien, lokale Konfiguration, Secrets und Benutzer-/Laufzeitdaten sind keine Wegwerfdateien; der Schutz von `project/emulator/` und `build/hall-of-games/dist/` bleibt bestehen. Die Löschfreigabe dieses Abschnitts betrifft ausschließlich eindeutig zugeordnete temporäre Arbeitsdateien und Prüfkopien.",
           ""
          ],
          "sections": []
@@ -1158,18 +1158,18 @@
          "title": "2.2 Knuddels-API: dokumentierter Vertrag",
          "content": [
           "",
-          "**Maßgeblich ist die aktuelle offizielle [Online-API-Dokumentation von Knuddels](https://developer.knuddels.de/docs/). Sie hat bei Abweichungen Vorrang vor allen lokalen API-Dateien und Kopiervorlagen.** Die lokalen Entwicklungsreferenzen dienen als Arbeitskopien und Suchhilfe:",
+          "**Maßgeblich ist die aktuelle offizielle [Online-API-Dokumentation von Knuddels](https://developer.knuddels.de/docs/). Sie hat bei Abweichungen Vorrang vor allen lokalen API-Dateien und Kopiervorlagen.** Die gemeinsamen Signaturreferenzen dienen als Suchhilfe:",
           "",
-          "| Bereich | Datei unter `project/hall-of-games/project/API/` (bereichseigene Arbeitskopie) |",
+          "| Bereich | Datei unter `project/api/referenz/` im Repository-Stamm (gemeinsame Quelle) |",
           "|---|---|",
           "| Backend-Hooks, Persistenz, Nachrichten, `HTMLFile`, `AppContent` | `knuddels-userapp-backend-api.js` |",
           "| Frontend-`Client`, `pageData`, Events, Host-Frame | `knuddels-webapp-frontend-api.js` |",
           "",
-          "Die offiziellen Referenzen liegen genau einmal als Submodule des Repository-Stamms unter `project/api/UserApps` und `project/api/UserApps.wiki` (Initialisierung: `git submodule update --init -- project/api`). Sie haben keinen Vorrang vor der Online-API und sind keine Runtime-Abhängigkeit.",
+          "Die offiziellen Knuddels-Repositories liegen genau einmal als Submodule des Repository-Stamms unter `project/api/UserApps` und `project/api/UserApps.wiki` (Initialisierung: `git submodule update --init -- project/api`). Sie haben keinen Vorrang vor der Online-API und sind keine Runtime-Abhängigkeit.",
           "",
           "1. **[K]** Plattformmethoden, Events, Parameter und Rückgaben **niemals erfinden**. Vor einer Implementierung oder Änderung die konkrete Signatur, Rückgabe und relevante Grenze in der aktuellen offiziellen Online-API prüfen; lokale Dateien ersetzen diesen Abgleich nicht.",
-          "2. **[K]** Bei Widersprüchen gilt der verifizierte aktuelle Online-Vertrag. Eine fehlende oder veraltete lokale Definition darf eine online belegte API nicht allein blockieren. Die Abweichung samt Quelle festhalten und die betroffene Arbeitskopie gezielt aktualisieren. Neue oder geänderte Plattformzugriffe erst auf Grundlage des verifizierten Vertrags implementieren.",
-          "3. **[K]** API-Referenzen niemals zur Laufzeit importieren, ausführen oder ausliefern. Projektkopien und externe Kopiervorlagen nicht ungeprüft überschreiben.",
+          "2. **[K]** Bei Widersprüchen gilt der verifizierte aktuelle Online-Vertrag. Eine fehlende oder veraltete lokale Definition darf eine online belegte API nicht allein blockieren. Die Abweichung samt Quelle festhalten; die gemeinsame Referenz unter `project/api/referenz/` wird gezielt für alle UserApps aktualisiert. Neue oder geänderte Plattformzugriffe erst auf Grundlage des verifizierten Vertrags implementieren.",
+          "3. **[K]** API-Referenzen niemals zur Laufzeit importieren, ausführen oder ausliefern. Die gemeinsamen Referenzen und externe Kopiervorlagen nicht ungeprüft überschreiben; keine Kopien im Bereich anlegen.",
           "4. **[W]** Ist der erforderliche aktuelle Online-Vertrag nicht prüfbar, die konkrete Nachweislücke benennen; eine lokale Kopie nicht stillschweigend als bestätigten aktuellen Stand ausgeben. Keine fremde oder globale Ersatzreferenz ungeprüft übernehmen. Eigene API-Wrapper klein und signaturgetreu halten; Anwendungscode am verifizierten Plattformvertrag ausrichten.",
           "5. **[E]** Die Referenzen selbst sind Entwicklungsdateien und unterliegen nicht der Textdatei-Obergrenze in §4.3.",
           ""
@@ -1215,19 +1215,14 @@
           "<Repository-Stamm>",
           "├── .github/workflows/hall-of-games-ci.yml   # einziger Workflow des Bereichs (im Stamm)",
           "├── build/hall-of-games/                     # ignorierte temporäre Kandidaten, Manifest, Testprojekte, Emulatordaten",
-          "├── project/api/UserApps[.wiki]              # API-Referenzen als Submodule (gemeinsam)",
+          "├── project/api/                             # UserApps[.wiki] als Submodule, referenz/ mit Signaturreferenzen (gemeinsam)",
           "├── project/emulator/project/Emulator/       # gemeinsame Emulator-Laufzeit (Bereich emulator)",
           "└── project/hall-of-games/                   # Bereichswurzel",
           "    ├── UEBERBLICK.md                        # Bereichsüberblick (Fachname statt README)",
           "    ├── THIRD_PARTY_NOTICES.md, .gitignore, .gitattributes",
           "    ├── .local/                              # ignorierte lokale Konfiguration (z. B. bug-receiver.json)",
-          "    ├── dist/                                # geschützter lokaler Altstand, nicht versioniert",
-          "    │   ├── main.js",
-          "    │   ├── app.config",
-          "    │   ├── server/",
-          "    │   └── www/",
           "    └── project/                             # Arbeitsverzeichnis für Paketbefehle",
-          "        ├── API/                             # bereichseigene API-Arbeitskopien (Suchhilfe)",
+          "",
           "        ├── assets/                          # Marken-/Referenzressourcen",
           "        ├── config/                          # fachliche Werkzeugkonfiguration, Paketmanifest",
           "        ├── docs/                            # Fachanleitungen, Spielkatalog, Spielaufträge",
@@ -1238,9 +1233,9 @@
           "```",
           "",
           "1. **[W]** Neue Anwendungsquellen, Tests, Assets, Skripte und Doku nicht lose in der Bereichswurzel anlegen; Quellen unter `project/src/`, Tests unter `project/tests/`, Tools unter `project/tools/`, Doku unter `project/docs/`. Nicht benötigte Ordner oder Platzhalter nicht erzeugen.",
-          "2. **[K]** In der Bereichswurzel sind nur `UEBERBLICK.md`, `THIRD_PARTY_NOTICES.md`, `project/`, `dist/`, `.gitignore`, `.gitattributes` sowie die vom Standard erlaubten Werkzeug-/Rechtsdateien zulässig; keine `README*`, `AGENTS*`, Regeldateien oder `.github/`. `README.md`, `AGENTS.md`, `agent-rules.json` und Workflows liegen ausschließlich im Repository-Stamm.",
+          "2. **[K]** In der Bereichswurzel sind nur `UEBERBLICK.md`, `THIRD_PARTY_NOTICES.md`, `project/`, `.gitignore`, `.gitattributes` sowie die vom Standard erlaubten Werkzeug-/Rechtsdateien zulässig; keine `README*`, `AGENTS*`, Regeldateien oder `.github/`. `README.md`, `AGENTS.md`, `agent-rules.json` und Workflows liegen ausschließlich im Repository-Stamm.",
           "3. **[W]** Keine Duplikate, Backup-Kopien, ungenutzten Module, auskommentierten Altimplementierungen oder parallelen Uploadordner **durch die Änderung** hinzufügen. Bestehende Altlasten nur bei entsprechendem Auftrag bereinigen.",
-          "4. **[W]** Alte Pfade (`API/`, `Emulator/`, `src/`, `tests/`, `tools/`, `main.js`, `server/`, `www/`, `build/` in der Bereichswurzel, `project/Emulator/`, `project/API/UserApps`) nicht parallel weiterführen. Bei Struktur-, Audit- und Releaseaufträgen sowohl Arbeitsbaum als auch `git ls-files` (in der Bereichswurzel) prüfen; `project/tools/checkArchitecture.js` setzt diese Prüfung um.",
+          "4. **[W]** Alte Pfade (`API/`, `Emulator/`, `src/`, `tests/`, `tools/`, `main.js`, `server/`, `www/`, `build/`, `dist/` in der Bereichswurzel, `project/Emulator/`, `project/API/`) nicht parallel weiterführen. Bei Struktur-, Audit- und Releaseaufträgen sowohl Arbeitsbaum als auch `git ls-files` (in der Bereichswurzel) prüfen; `project/tools/checkArchitecture.js` setzt diese Prüfung um.",
           ""
          ],
          "sections": []
@@ -1828,7 +1823,7 @@
       "Erforderliche MIT-Lizenzhinweise für three.js und Tabler werden als einzelne rechtlich notwendige Ressource unter project/hall-of-games/project/src/client/assets/licenses/THIRD_PARTY_NOTICES.txt gepflegt und nach dist/www/assets/licenses/THIRD_PARTY_NOTICES.txt kopiert. Andere TXT-Dateien bleiben im FTP-Paket verboten; Größen- und Geheimnisprüfungen gelten auch für diesen Hinweis.",
       "Die Vorschau in UEBERBLICK.md zeigt die echte laufende App mit synthetischen Daten in der gemeinsamen Emulator-Laufzeit. Aufnahme und Erneuerung erfolgen nach project/hall-of-games/project/docs/VORSCHAU.md ausschließlich im integrierten Browser des verwendeten Werkzeugs mit isoliertem Profil unter build/hall-of-games/; kein persönliches Profil, keine externen Dienste, kein Systembrowser.",
       "AppRunner-Integration und Emulator-Verträge der Tests dürfen nicht wegen fehlender Emulator-Laufzeit übersprungen werden; eine fehlende Laufzeit ist ein Blocker und wird gemeldet.",
-      "Versionierte Prüfberichte, Testprotokolle und Prüfbildsammlungen gehören nicht in den Bereich (Standard v3); Prüfergebnisse stehen im Abschlussbericht und in den CI-Läufen. Die Spieldokumentation unter project/hall-of-games/project/docs/games/ ist Fachdokumentation der Spiele. Eigene gewöhnliche Build-/Testdateien unter build/hall-of-games/ werden nach erfolgreicher Prüfung in den Papierkorb verschoben; project/emulator/, dist/ und lokale Konfiguration bleiben geschützt."
+      "Versionierte Prüfberichte, Testprotokolle und Prüfbildsammlungen gehören nicht in den Bereich (Standard v3); Prüfergebnisse stehen im Abschlussbericht und in den CI-Läufen. Die Spieldokumentation unter project/hall-of-games/project/docs/games/ ist Fachdokumentation der Spiele. Eigene gewöhnliche Build-/Testdateien unter build/hall-of-games/ werden nach erfolgreicher Prüfung in den Papierkorb verschoben; project/emulator/, build/hall-of-games/dist/ und lokale Konfiguration bleiben geschützt."
      ],
      "sections": []
     }
@@ -1843,11 +1838,11 @@
      "content": [
       "Produkt: Knuddels-UserApp Michasecke, aktuelle Version 1.0 / Build 1 (npm intern 1.0.0). Maßgebliche Versionsstellen: appVersion in project/michasecke/project/config/app.config, version und buildNumber in project/michasecke/project/package.json sowie config.version und config.buildNumber in project/michasecke/project/src/backend/config.js; der Build prüft ihre Übereinstimmung.",
       "Bereichswurzel ist project/michasecke im gemeinsamen privaten Repository PolaroidK/Knuddels. Gemeinsame README.md, AGENTS.md, agent-rules.json und .github/workflows/ liegen ausschließlich im Repository-Stamm; der Bereichsüberblick heißt project/michasecke/UEBERBLICK.md und enthält keine Agentenregeln.",
-      "Die Bereichswurzel enthält noch die innere project/-Ebene aus dem früheren Einzel-Repo K-UA-Michasecke: Quellen, Tests, Werkzeuge, Dokumentation, API-Referenzdateien und npm-Metadaten liegen unter project/michasecke/project/. Das ist eine vorübergehende dokumentierte Abweichung vom Standard (Ziel: flache Bereichswurzel); Abflachung nur auf eigenen Auftrag. Arbeitsverzeichnis für Paketbefehle ist project/michasecke/project; aus dem Repository-Stamm werden Befehle mit npm --prefix project/michasecke/project aufgerufen.",
-      "Erlaubte Einträge der Bereichswurzel: UEBERBLICK.md, CHANGELOG.md, .gitignore, .gitattributes, project/ und dist/. Direkt unter project/michasecke/project/ liegen nur API/, config/, docs/, src/, tests/, tools/, package.json, package-lock.json und das ignorierte node_modules/.",
+      "Die Bereichswurzel enthält noch die innere project/-Ebene aus dem früheren Einzel-Repo K-UA-Michasecke: Quellen, Tests, Werkzeuge, Dokumentation und npm-Metadaten liegen unter project/michasecke/project/. Das ist eine vorübergehende dokumentierte Abweichung vom Standard (Ziel: flache Bereichswurzel); Abflachung nur auf eigenen Auftrag. Arbeitsverzeichnis für Paketbefehle ist project/michasecke/project; aus dem Repository-Stamm werden Befehle mit npm --prefix project/michasecke/project aufgerufen.",
+      "Erlaubte Einträge der Bereichswurzel: UEBERBLICK.md, CHANGELOG.md, .gitignore, .gitattributes und project/; ein Ordner dist/ ist in der Bereichswurzel verboten. Direkt unter project/michasecke/project/ liegen nur config/, docs/, src/, tests/, tools/, package.json, package-lock.json und das ignorierte node_modules/.",
       "Temporäre Ausgaben liegen ausschließlich unter build/michasecke/ im Repository-Stamm (Build-Kandidaten, dist-Vergleich, Emulator-Laufzeitdaten unter build/michasecke/emulator-data/, Vorschauaufnahme unter build/michasecke/preview-capture/, Transportarchiv unter build/michasecke/release-check/). Die Werkzeuge bilden diesen Pfad über project/michasecke/project/tools/project-layout.js relativ zur Skriptlage, nie relativ zum Aufrufverzeichnis. Werkzeugeigene Ausgabeorte gibt es nicht; node_modules/ ist der einzige ignorierte Bestand im Bereich. Eigene entbehrliche build/-Dateien werden über project/michasecke/project/tools/recycle-build.js in den Papierkorb verschoben; nur auf wegwerfbaren GitHub-Hosted-Runnern direkt gelöscht.",
       "FTP-Kandidat: build/michasecke/dist/ enthält den aus Quellen erzeugten vollständigen Stand (app.config, config.js, main.js, server/, www/). Er ist ignoriert und nicht versioniert. Der Build erhält den letzten erfolgreichen Kandidaten bei Fehlern; check:dist vergleicht Pfade, Größen und SHA-256 mit einem unabhängigen Neubau.",
-      "Gemeinsame Bezüge: Die Emulator-Laufzeit liegt im Bereich emulator unter project/emulator/project/Emulator/ (server.js, runtime/appRunner.js, package.json); von der Bereichswurzel aus ../emulator/project/Emulator/. Kein Submodul, keine Kopie, keine Emulator-Verteilung. Die offiziellen Knuddels-Referenzen liegen genau einmal als Submodule unter project/api/UserApps und project/api/UserApps.wiki (Stamm-.gitmodules); die beiden verbindlichen Referenzdateien des Bereichs liegen unter project/michasecke/project/API/.",
+      "Gemeinsame Bezüge: Die Emulator-Laufzeit liegt im Bereich emulator unter project/emulator/project/Emulator/ (server.js, runtime/appRunner.js, package.json); von der Bereichswurzel aus ../emulator/project/Emulator/. Kein Submodul, keine Kopie, keine Emulator-Verteilung. Die offiziellen Knuddels-Referenzen liegen genau einmal als Submodule unter project/api/UserApps und project/api/UserApps.wiki (Stamm-.gitmodules); die beiden verbindlichen Signaturreferenzen liegen als einzige gemeinsame Quelle aller UserApps unter project/api/referenz/ (layout.apiReferenceRoot), ohne Kopie im Bereich.",
       "Prüfwege (Arbeitsverzeichnis project/michasecke/project): npm run check:structure prüft die Bereichswurzel (erlaubte Einträge, UEBERBLICK.md mit vorhandenen versionierten Linkzielen, keine README-/AGENTS-/Regeldateien oder .github/ im Bereich, Pflichtpfade, Buildpfad, erreichbare gemeinsame Bezüge, keine unerwarteten ignorierten Rückstände). npm test führt Struktur-, Syntax-, PowerShell-, Architektur-, dist- sowie Unit-, Vertrags- und Integrationstests aus. npm run capture:preview erzeugt die Vorschau mit Microsoft Edge; python project/michasecke/project/tools/package-release.py erzeugt das lokale Transportarchiv unter build/michasecke/release-check/. Vorher einmalig npm ci --ignore-scripts --prefix project/emulator/project/Emulator und npm ci --ignore-scripts --prefix project/michasecke/project sowie git submodule update --init -- project/api.",
       "Workflow: .github/workflows/michasecke-ci.yml (Pfadfilter project/michasecke/**, project/emulator/**, project/api/**, project/tools/userapp-**, eigene Workflow-Datei). Job test prüft Push, Pull Request und manuelle Auslösung; Job release läuft nur beim Tag michasecke/v*, wiederholt alle Prüfungen, verlangt Übereinstimmung von Tag und appVersion und legt den GitHub-Release ohne Datei-Assets an. Die Artefaktbereinigung erfolgt zentral über project/tools/cleanup-artifacts.cjs; der Bereich lädt keine Actions-Artefakte hoch.",
       "Tagformat michasecke/v<Produktversion> (aktuell michasecke/v1.0), Release-Titel „Knuddels-UserApp Michasecke <Version>“. Keine unpräfixierten Tags wie v1.0 neu anlegen. Der Release verweist auf den getaggten Quellstand; keine ZIPs, Manifeste oder sonstigen Release-Beilagen.",
@@ -1869,7 +1864,7 @@
       "Alle Quellen und npm-Metadaten des Bereichs liegen unter `project/michasecke/project/`, temporäre",
       "Ausgaben unter `build/michasecke/` im Repository-Stamm und der vollständige FTP-Stand unter",
       "`build/michasecke/dist/`. Pfade in diesem Abschnitt beziehen sich auf die Bereichswurzel",
-      "`project/michasecke/`, sofern nicht ausdrücklich der Repository-Stamm genannt wird. `dist/` bezeichnet in diesem Abschnitt den erzeugten FTP-Kandidaten `build/michasecke/dist/`; der Schutz aus Abschnitt 4.3 gilt ebenso für den historischen lokalen Ordner `project/michasecke/dist/`.",
+      "`project/michasecke/`, sofern nicht ausdrücklich der Repository-Stamm genannt wird. `dist/` bezeichnet in diesem Abschnitt ausschließlich den erzeugten FTP-Kandidaten `build/michasecke/dist/`; in der Bereichswurzel gibt es keinen Ordner `dist/`.",
       "",
       "---",
       ""
@@ -1957,7 +1952,7 @@
         "5. **[W]** Betrifft die Aufgabe lokale Laufzeitinhalte oder Ignore-Regeln, sollen mindestens ausgeschlossen sein: `node_modules/`, `.local/` und `build/` im Repository-Stamm, Logs, temporäre Dateien, lokale Laufzeit- und Benutzerdaten sowie Dateien mit Zugangsdaten oder Secrets. Die Stamm-`.gitignore` wird zentral gepflegt; die Bereichs-`.gitignore` ergänzt nur Bereichsbedarf.",
         "6. **[E]** Ein `.gitignore`-Eintrag bedeutet nur, dass der Pfad nicht getrackt wird — er ist keine Erlaubnis, den lokalen Pfad zu löschen. Insbesondere die gemeinsame Emulator-Laufzeit und `dist/` bleiben lokal erhalten (siehe Abschnitt 4.3).",
         "7. **[E]** Der saubere lokale Zustand und der auf GitHub getrackte Bestand sollen übereinstimmen; ein aufgeräumtes Arbeitsverzeichnis soll keine unübersichtliche Bereichsstruktur verdecken.",
-        "8. **[W]** Generierte oder auslieferbare Dateien sollen ausschließlich unter `dist/` liegen. Temporäre Build-Ausgaben und Prüfkandidaten liegen unter `build/michasecke/` im Repository-Stamm. Ein zweiter Uploadordner oder eine zweite auslieferbare `main.js`/`www/`-Kopie außerhalb von `dist/` soll nicht entstehen.",
+        "8. **[W]** Auslieferbare Dateien sollen im Repository ausschließlich unter `build/michasecke/dist/` entstehen; Prüfkandidaten und übrige temporäre Build-Ausgaben liegen daneben unter `build/michasecke/`. Ein zweiter Uploadordner oder eine zweite auslieferbare `main.js`/`www/`-Kopie außerhalb von `dist/` soll nicht entstehen.",
         "9. **[E]** Bei einem Struktur-, Audit- oder Releaseauftrag soll die Bereichsstruktur anhand des Arbeitsbaums und zusätzlich mit `git ls-files` (aufgerufen in der Bereichswurzel) geprüft werden. Bei begrenzten Änderungen genügt der Nachweis, dass keine neue Abweichung eingeführt wurde.",
         "",
         "---",
@@ -1994,16 +1989,14 @@
         "Knuddels/                              Repository-Stamm (README.md, AGENTS.md, agent-rules.json, .github/)",
         "├── build/michasecke/                  ignorierte temporäre Ausgaben dieses Bereichs",
         "├── .local/michasecke/ftp/             lokale geschützte FTP-Konfiguration (ignoriert)",
-        "├── project/api/                       offizielle Knuddels-Referenzen als Submodule (UserApps, UserApps.wiki)",
+        "├── project/api/                       offizielle Submodule (UserApps, UserApps.wiki) und gemeinsame Signaturreferenzen (referenz)",
         "├── project/emulator/project/Emulator/ gemeinsame Emulator-Laufzeit (Bereich emulator)",
         "└── project/michasecke/                Bereichswurzel",
         "    ├── UEBERBLICK.md",
         "    ├── CHANGELOG.md",
         "    ├── .gitignore",
         "    ├── .gitattributes",
-        "    ├── dist/                          historischer lokaler FTP-Stand; neuer Kandidat unter build/michasecke/dist",
         "    └── project/                       innere Ebene (vorübergehende Abweichung)",
-        "        ├── API/                       knuddels-userapp-backend-api.js, knuddels-webapp-frontend-api.js",
         "        ├── config/app.config",
         "        ├── src/backend/",
         "        ├── src/client/",
@@ -2023,7 +2016,7 @@
          "content": [
           "",
           "1. In der Bereichswurzel liegen `UEBERBLICK.md`, `CHANGELOG.md`, `.gitignore`, `.gitattributes`,",
-          "   `project/` und `dist/`. Keine README-, AGENTS-, Regeldateien oder `.github/` im Bereich.",
+          "   `project/`; kein `dist/`. Keine README-, AGENTS-, Regeldateien oder `.github/` im Bereich.",
           "2. Alle Build-Eingaben einschließlich `package.json` und `package-lock.json`",
           "   liegen unter `project/`. Aufrufe vom Repository-Stamm verwenden `npm --prefix project/michasecke/project`.",
           "3. Neue Quellen, Tests, Werkzeuge und Dokumentation werden in die vorhandenen",
@@ -2061,7 +2054,7 @@
          "title": "4.3 Geschützte lokale Pfade",
          "content": [
           "",
-          "Die gemeinsame Emulator-Laufzeit `project/emulator/project/Emulator/` (Repository-Stamm) ist die Testumgebung, `dist/` der lokale FTP-Auslieferungsstand. Beide sind unabhängig von ihrem Git-Status geschützt.",
+          "Die gemeinsame Emulator-Laufzeit `project/emulator/project/Emulator/` (Repository-Stamm) ist die Testumgebung, `build/michasecke/dist/` der lokale FTP-Kandidat. Beide sind unabhängig von ihrem Git-Status geschützt.",
           "",
           "1. **[K]** Allgemeine Aufforderungen zum Bereinigen oder Aufräumen **UMFASSEN NICHT** das Löschen oder Leeren der Emulator-Laufzeit oder von `dist/`. Ihre vollständige Löschung ist nur nach einer ausdrücklichen, exakt darauf bezogenen Nutzeranweisung zulässig.",
           "2. **[K]** Vor Löschaktionen **MUSS** der Agent die Zielpfade auflösen und beide Ordner ausschließen.",
@@ -2080,7 +2073,7 @@
        "title": "5. Knuddels-API als Plattformvertrag",
        "content": [
         "",
-        "Wenn eine Aufgabe Knuddels-Plattformzugriffe implementiert, ändert oder prüft, soll unter `project/API/` die relevante lokale API-Referenz verfügbar sein:",
+        "Wenn eine Aufgabe Knuddels-Plattformzugriffe implementiert, ändert oder prüft, soll unter `project/api/referenz/` im Repository-Stamm die relevante gemeinsame API-Referenz verfügbar sein:",
         "`knuddels-userapp-backend-api.js` (Backend) und `knuddels-webapp-frontend-api.js` (Frontend). Die offiziellen Beispiele und das Wiki liegen als Submodule unter `project/api/` im Repository-Stamm.",
         "",
         "**[E]** Eine reine Backend-Änderung braucht nicht automatisch die Frontend-Referenz und umgekehrt. Nur benötigte Referenzen müssen vorhanden sein.",
@@ -2090,14 +2083,14 @@
         "| `knuddels-userapp-backend-api.js` | serverseitige UserApp-Hooks, Knuddels-Objekte, Persistenz, Nachrichten, `HTMLFile`, `AppContent`, sonstige Backend-Zugriffe |",
         "| `knuddels-webapp-frontend-api.js` | WebApp-Client-Schnittstelle, insbesondere `Client`, `Client.pageData`, Events, Host-Frame, sonstige Frontend-Zugriffe |",
         "",
-        "Die Referenzdateien stammen aus der vom Nutzer gepflegten Kopiervorlage; diese Vorlage liegt außerhalb des Repositories und wird durch Projektarbeiten nicht verändert.",
+        "Die Referenzdateien sind die einzige Quelle aller UserApps im Repository; ihre Änderung betrifft alle UserApp-Bereiche und wird dort gemeinsam geprüft. Die vom Nutzer gepflegte Kopiervorlage, aus der sie stammen, liegt außerhalb des Repositories und wird durch Projektarbeiten nicht verändert.",
         "",
         "Regeln für die Verwendung:",
         "",
         "1. **[K]** Plattformmethoden, Parameter, Rückgabewerte oder Events **DÜRFEN NICHT** erfunden oder nur aus Erinnerung angenommen werden. Vor Implementierung oder Änderung eines Plattformzugriffs **MUSS** die zugehörige Signatur in der passenden lokalen API-Datei geprüft werden.",
         "2. **[K]** Eine in den lokalen Referenzen nicht vorhandene Plattformfunktion **DARF NICHT** verwendet werden, bevor ihre Verfügbarkeit in der offiziellen Knuddels-Dokumentation geprüft und die lokale Referenz bewusst aktualisiert wurde.",
         "3. **[K]** Die API-Dateien **DÜRFEN NICHT** als Laufzeitmodule importiert, ausgeführt oder mit der UserApp veröffentlicht werden. Bereits vorhandene API-Dateien werden nicht ungeprüft überschrieben.",
-        "4. **[W]** Ist die benötigte Referenz vorhanden, soll die projektspezifische Kopie verwendet werden. Fehlt sie, soll der Agent die fehlende Voraussetzung melden und nicht ungefragt beide Dateien oder weitere Struktur ergänzen; die konkret benötigte Referenz darf aus der Kopiervorlage übernommen werden, wenn die Aufgabe die Bereitstellung einschließt.",
+        "4. **[W]** Ist die benötigte Referenz vorhanden, soll die gemeinsame Datei unter `project/api/referenz/` verwendet werden; keine Kopie im Bereich anlegen. Fehlt sie, soll der Agent die fehlende Voraussetzung melden und nicht ungefragt Dateien oder weitere Struktur ergänzen; die konkret benötigte Referenz darf aus der Kopiervorlage in die gemeinsame Quelle übernommen werden, wenn die Aufgabe die Bereitstellung einschließt.",
         "5. **[W]** Eigene Wrapper um Knuddels-APIs sollen klein bleiben, einem konkreten Zweck dienen und die dokumentierten Signaturen nicht verschleiern. Tests und Mocks sollen die dokumentierten Methodennamen und Signaturen abbilden.",
         "6. **[W]** Bei einem Widerspruch zwischen Anwendungscode und API-Referenz soll der Anwendungscode korrigiert werden. Ist die Referenz nachweislich veraltet, wird zuerst die Referenz nachvollziehbar aktualisiert.",
         "7. **[O]** Die Aktualisierungsquelle der Referenzdateien kann bei einem Doku-, API- oder Releaseauftrag in `project/docs/API-REFERENZEN.md` genannt bzw. geprüft werden.",
@@ -2593,13 +2586,13 @@
      "content": [
       "Produkt: Knuddels-UserApp OnlyMen, die Kontaktlounge für altersverifizierte Männer ab 18 Jahren als Knuddels-UserApp (Servercode für die Knuddels-Rhino-Laufzeit, HTML-Oberfläche, Node.js-Build- und Prüfwerkzeuge). Aktuelle Version 1.0 / Build 1. Maßgebliche Versionsstellen: appVersion in project/only-men/project/src/backend/app.config, version (X.X.0) und buildNumber in project/only-men/project/package.json sowie OM.version und OM.buildNumber in project/only-men/project/src/backend/core/OnlyMenNamespace.js; der Build prüft ihre Übereinstimmung.",
       "Bereichswurzel ist project/only-men im gemeinsamen privaten Repository PolaroidK/Knuddels; der Bereichsüberblick heißt UEBERBLICK.md. Die einzige README.md, die einzige AGENTS.md und agent-rules.json liegen ausschließlich im Repository-Stamm; im Bereich gibt es keine README-, AGENTS- oder Regeldateien und kein .github. Fachanleitungen liegen unter project/only-men/project/docs/ und legen keine Agentenregeln fest.",
-      "Die Bereichswurzel enthält noch die innere project/-Ebene des früheren Einzel-Repositorys: Quellen, Werkzeuge, Signaturreferenzen, Fachanleitungen, package.json und package-lock.json liegen unter project/only-men/project/. Das ist eine vorübergehende dokumentierte Abweichung von der flachen Zielstruktur; Abflachung nur auf eigenen Auftrag. Arbeitsverzeichnis für Paketbefehle ist project/only-men/project: in der Bereichswurzel npm … --prefix project, in CI npm … --prefix project/only-men/project.",
+      "Die Bereichswurzel enthält noch die innere project/-Ebene des früheren Einzel-Repositorys: Quellen, Werkzeuge, Fachanleitungen, package.json und package-lock.json liegen unter project/only-men/project/. Das ist eine vorübergehende dokumentierte Abweichung von der flachen Zielstruktur; Abflachung nur auf eigenen Auftrag. Arbeitsverzeichnis für Paketbefehle ist project/only-men/project: in der Bereichswurzel npm … --prefix project, in CI npm … --prefix project/only-men/project.",
       "Temporäre Ausgaben liegen ausschließlich unter build/only-men/ im Repository-Stamm: Build-Kandidaten und Sicherungen des FTP-Stands, platform-client-check/, readme-preview/, knuddels-platform-audit.json sowie die isolierten Emulator-Daten emulator-data/ und emulator-reports/. project/only-men/project/tools/areaPaths.js bildet alle diese Pfade relativ zur Bereichswurzel, nie relativ zum Aufrufverzeichnis. Einzige werkzeugeigene ignorierte Orte innerhalb des Bereichs sind project/only-men/project/node_modules/ und project/only-men/project/.local/; die Strukturprüfung lehnt jede weitere ignorierte Ausgabe im Bereich ab.",
       "FTP-Kandidat: build/only-men/dist/ enthält den aus Quellen erzeugten vollständigen Stand (main.js, app.config, server/, www/). Er ist ignoriert und nicht versioniert. Der Build erhält den letzten erfolgreichen Kandidaten bei Fehlern; check:dist vergleicht einen unabhängigen Neubau.",
       "Tagformat only-men/v<Produktversion>, aktuell only-men/v1.0; Release-Titel „Knuddels-UserApp OnlyMen <Version>“ ohne Datei-Assets. Der getaggte Quellstand ist die Grundlage des lokalen FTP-Builds. Keine unpräfixierten Tags wie v1.0.",
       "Fertige persönliche Auslieferung nur bei beauftragter Auslieferung: <Dokumente>\\Releases\\Knuddels User Apps\\OnlyMen (Uploaddateien und Unterordner direkt darin, ohne dist- oder Versionsebene) plus Freigabedatei <Dokumente>\\Releases\\Knuddels User Apps\\.freigaben\\OnlyMen.json nach dem Freigabevertrag des Standards. <Dokumente> wird über den Windows Known Folder MyDocuments aufgelöst, nicht über einen festen Benutzerpfad.",
       "Workflow: .github/workflows/only-men-ci.yml (Pfadfilter project/only-men/**, project/emulator/**, project/api/**, project/tools/userapp-**, eigene Workflow-Datei; Auslöser push auf main, Tag only-men/v*, pull_request, workflow_dispatch). Er initialisiert die API-Submodule, installiert App und Emulator-Laufzeit aus den Lockdateien und führt npm audit, check:structure, check:dist, test, audit:platform, test:client, capture:preview, test:integration sowie den Neubauvergleich aus. Keine Secrets, keine Actions-Artefakte. Der Job verify läuft nur ohne Tag; der Job release läuft nur bei Tag only-men/v* mit contents: write, wiederholt alle Prüfungen, gleicht den Tag mit appVersion ab und legt den Release „Knuddels-UserApp OnlyMen <Version>“ ohne Datei-Assets mit den Notizen aus project/only-men/project/docs/RELEASE_NOTES.md an (vorhandene Releases bleiben unverändert).",
-      "Gemeinsame Bezüge: Die Emulator-Laufzeit liegt im Bereich project/emulator unter project/emulator/project/Emulator (von der Bereichswurzel ../emulator/project/Emulator); kein Submodul, keine Kopie, kein eigener Lesezugriff. Vor Integrationstests und Emulatorstart npm ci --ignore-scripts --prefix ../emulator/project/Emulator in der Bereichswurzel beziehungsweise --prefix project/emulator/project/Emulator im Stamm. Die App-Registrierung (Alias onlymen, Port 3104) pflegt der Emulator-Bereich in emulator.apps.json. Die offiziellen Knuddels-Referenzen sind die Stamm-Submodule project/api/UserApps und project/api/UserApps.wiki (git submodule update --init -- project/api); eigene Signaturreferenzen liegen unter project/only-men/project/API/.",
+      "Gemeinsame Bezüge: Die Emulator-Laufzeit liegt im Bereich project/emulator unter project/emulator/project/Emulator (von der Bereichswurzel ../emulator/project/Emulator); kein Submodul, keine Kopie, kein eigener Lesezugriff. Vor Integrationstests und Emulatorstart npm ci --ignore-scripts --prefix ../emulator/project/Emulator in der Bereichswurzel beziehungsweise --prefix project/emulator/project/Emulator im Stamm. Die App-Registrierung (Alias onlymen, Port 3104) pflegt der Emulator-Bereich in emulator.apps.json. Die offiziellen Knuddels-Referenzen sind die Stamm-Submodule project/api/UserApps und project/api/UserApps.wiki (git submodule update --init -- project/api); die gemeinsamen Signaturreferenzen aller UserApps liegen unter project/api/referenz/, ohne Kopie im Bereich.",
       "Bestätigte Abweichungen: innere project/-Ebene (siehe oben); die Strukturprüfung behandelt vor dem ersten Commit unversionierte, nicht ignorierte Dateien als eigene Dateien. project/only-men/project/tools/onlymen-auto-upload.ps1 bleibt ein unverändertes, nicht gestartetes Altverfahren mit unverschlüsseltem FTP; der vorgesehene Nachfolger ist MyChannel Deploy (project/mychannel-deploy)."
      ],
      "sections": []
@@ -2622,13 +2615,7 @@
         "```text",
         "project/only-men",
         "├── UEBERBLICK.md, CHANGELOG.md   # Bereichsüberblick (Fachname statt README), alle Versionsänderungen",
-        "├── dist/                         # geschützter lokaler Altstand, nicht versioniert",
-        "│   ├── main.js",
-        "│   ├── app.config",
-        "│   ├── server/",
-        "│   └── www/",
         "└── project/                      # gesamter bearbeitbarer Entwicklungsbestand (innere Ebene)",
-        "    ├── API/                      # eigene Knuddels-Signaturreferenzen, nie ausliefern",
         "    ├── assets/                   # Arbeitsmaterial, nie ausliefern",
         "    ├── docs/                     # Fachanleitungen und die Vorschau unter docs/screenshots/",
         "    ├── .local/                   # geschützte lokale Einstellungen, nie versionieren",
@@ -2648,8 +2635,8 @@
         "    │       └── *.html",
         "    └── tools/                    # Build-, Prüf- und Startwerkzeuge (areaPaths.js, buildDist.js, checkStructure.js, …)",
         "```",
-        "Temporäre Ausgaben liegen außerhalb der Bereichswurzel unter build/only-men/ im Repository-Stamm; die Emulator-Laufzeit unter project/emulator, die API-Submodule unter project/api.",
-        "- Es gibt keinen parallelen app/, upload/, release/, build/ oder vergleichbaren Auslieferungs- oder Ausgabeordner in der Bereichswurzel; der FTP-Kandidat liegt unter build/only-men/dist. Paketdateien und Build-Eingaben liegen unter project/.",
+        "Temporäre Ausgaben liegen außerhalb der Bereichswurzel unter build/only-men/ im Repository-Stamm; die Emulator-Laufzeit unter project/emulator, die API-Submodule und die gemeinsamen Signaturreferenzen (referenz/) unter project/api.",
+        "- Es gibt keinen app/, upload/, release/, build/, dist/ oder vergleichbaren Auslieferungs- oder Ausgabeordner in der Bereichswurzel; der FTP-Kandidat liegt unter build/only-men/dist. Paketdateien und Build-Eingaben liegen unter project/.",
         "- Neue Quellen gehören unter project/src/, Werkzeuge unter project/tools/, Dokumentation unter project/docs/ und nicht in die Bereichswurzel oder den Repository-Stamm.",
         "- project/ und seine Unterordner werden nie direkt hochgeladen.",
         "- Lokale Zugangsdaten, Sitzungsdaten, Logs und Benutzerdaten gehören nach project/.local/ oder in die vom Werkzeug vorgesehene lokale Ablage; sie dürfen nie committed oder nach dist/ kopiert werden."
@@ -2660,7 +2647,7 @@
        "title": "Build und Auslieferung",
        "content": [
         "- Der FTP-Kandidat unter build/only-men/dist enthält nur main.js, app.config, server/ und www/ an seiner Wurzel. Die persönliche geprüfte Uploadablage unter <Dokumente>\\Releases\\Knuddels User Apps\\OnlyMen und die externe Freigabedatei entstehen bei beauftragter Auslieferung; die Freigabe wird niemals per FTP hochgeladen.",
-        "- Änderungen erfolgen ausschließlich in project/src/; dist/ wird nie manuell bearbeitet.",
+        "- Änderungen erfolgen ausschließlich in project/src/; build/only-men/dist wird nie manuell bearbeitet.",
         "- Nach jeder Änderung an auslieferbaren Quellen muss npm run build --prefix project (Bereichswurzel) ausgeführt werden. Der Build erzeugt den Stand atomar über Kandidaten unter build/only-men/, versieht sichtbare HTML-Ansichten und ihre statischen Ressourcen mit einer zentral berechneten Cache-Kennung und erhält den letzten erfolgreichen dist/-Stand bei Fehlern.",
         "- Vor Abschluss einer Auslieferungsänderung ausführen: npm run check:dist --prefix project, npm run check:structure --prefix project, node --check ../../build/only-men/dist/main.js sowie die betroffenen Client-Syntaxprüfungen.",
         "- Der lokale vollständige Build benötigt weder FTP-Zugang noch private Signierschlüssel; die Node.js-Buildwerkzeuge sind nicht die Knuddels-Rhino-Ziellaufzeit.",
@@ -2711,7 +2698,7 @@
        "content": [
         "- Offizielle Quellen: UserApps-Repository (https://github.com/knuddelsgmbh/UserApps) und Entwickler-Wiki (https://github.com/knuddelsgmbh/UserApps/wiki). Beide sind als Stamm-Submodule unter project/api/UserApps und project/api/UserApps.wiki lokal verfügbar und werden von allen UserApp-Bereichen gemeinsam genutzt. Einstieg und OnlyMen-spezifische Vorgaben stehen in project/only-men/project/docs/KNUDDELS-PLATTFORMREFERENZ.md.",
         "- Vor Plattformänderungen das passende Wiki-Kapitel und die folgende API-Referenz prüfen. Die Submodule halten einen festgelegten Stand; ihre Aktualisierung betrifft alle UserApp-Bereiche und ist ein eigener Auftrag im Stamm. Bei neuen oder widersprüchlichen Angaben zusätzlich die aktuelle offizielle API-Dokumentation abgleichen. Wiki-Beispiele ersetzen weder die verbindliche OnlyMen-Architektur noch bestätigtes Nutzerverhalten.",
-        "- Vor einer Änderung an Knuddels-Zugriffen die passende Signaturreferenz in project/only-men/project/API/ prüfen: Backend knuddels-userapp-backend-api.js, Frontend knuddels-webapp-frontend-api.js.",
+        "- Vor einer Änderung an Knuddels-Zugriffen die passende Signaturreferenz in project/api/referenz/ prüfen: Backend knuddels-userapp-backend-api.js, Frontend knuddels-webapp-frontend-api.js.",
         "- API-Referenzen sind Entwicklungsdokumentation: Sie dürfen weder importiert noch nach dist/ übernommen werden.",
         "- HTMLFile.pageData und Events bleiben klein und ansichtsspezifisch; keine unnötigen Gesamtsnapshots übertragen.",
         "- Servercode muss zur Knuddels-Rhino-Laufzeit passen; ein erfolgreicher Node-Syntaxcheck allein belegt das nicht. Clientdaten und Berechtigungen serverseitig prüfen; Nutzereingaben für HTML und KCode passend maskieren.",
@@ -2725,7 +2712,7 @@
        "content": [
         "- Node.js 24 verwenden. App-npm-Befehle in der Bereichswurzel project/only-men immer mit --prefix project ausführen (im Repository-Stamm --prefix project/only-men/project).",
         "- npm test --prefix project, npm run audit:platform --prefix project, npm run test:client --prefix project und npm run test:integration --prefix project prüfen unterschiedliche Verträge; Syntaxprüfungen ersetzen keine Fach-/Browserabnahme. Die eigene Testsuite des Emulators läuft nur im Workflow des Emulator-Bereichs.",
-        "- npm run check:structure --prefix project prüft die Bereichswurzel: Pflichtdateien, erlaubte Einträge von Bereichswurzel, project/ und dist/, keine README-, AGENTS-, Regel- oder .github-Dateien im Bereich, keine ignorierten Ausgaben außer node_modules/ und .local/, existierende und versionierte Linkziele aller Markdown-Dateien, initialisierte API-Submodule, vorhandene Emulator-Laufzeit sowie vollständig gepinnte Actions und den Pfadfilter project/only-men/** in den only-men-*-Workflows. Stammprüfungen übernimmt die zentrale Stammprüfung.",
+        "- npm run check:structure --prefix project prüft die Bereichswurzel: Pflichtdateien, erlaubte Einträge von Bereichswurzel und project/ (kein dist/), keine README-, AGENTS-, Regel- oder .github-Dateien im Bereich, keine ignorierten Ausgaben außer node_modules/ und .local/, existierende und versionierte Linkziele aller Markdown-Dateien, initialisierte API-Submodule, vorhandene Signaturreferenzen unter project/api/referenz, vorhandene Emulator-Laufzeit sowie vollständig gepinnte Actions und den Pfadfilter project/only-men/** in den only-men-*-Workflows. Stammprüfungen übernimmt die zentrale Stammprüfung.",
         "- Integrationstests laden den AppRunner aus project/emulator/project/Emulator; dessen Abhängigkeiten müssen installiert sein (npm ci --ignore-scripts). npm run emulator --prefix project startet ausdrücklich den Alias onlymen, setzt EMULATOR_RUNTIME_DATA_ROOT unter build/only-men/emulator-data und verhindert eine ungefragte lokale Emulator-Verteilung. Geschützte Bestandsdaten nicht lesen oder verändern.",
         "- Vorübergehende Screenshots und maschinenlesbare Prüfberichte bleiben unter build/only-men/ und werden nicht versioniert; die nach erfolgreicher Aufnahme geprüfte Vorschau für UEBERBLICK.md liegt versioniert unter project/only-men/project/docs/screenshots/ und wird mit npm run capture:preview --prefix project aus dem gebauten dist/ und speicherinternen synthetischen Profilen erzeugt (Ablauf in project/only-men/project/docs/VORSCHAU.md). Niemals zusätzliche Desktop-Prüfdateien erzeugen. Den offenen iOS-Konfigurationspunkt von tatsächlichen Fehlern unterscheiden.",
         "- Eigene entbehrliche Buildverzeichnisse unter build/only-men/ werden auf Entwicklungsrechnern über den Betriebssystem-Papierkorb bereinigt (Windows Microsoft.VisualBasic, Linux gio trash, macOS Finder). Fehlt dieser Mechanismus, Fehler mit erhaltenen Restdateien melden. Dauerhaftes Entfernen ist ausschließlich für eigene temporäre Dateien eines wegwerfbaren GitHub-Hosted-Runners vorgesehen.",
@@ -2736,7 +2723,7 @@
       {
        "title": "Git und Abschluss",
        "content": [
-        "- Keine Secrets oder lokale Laufzeitdaten committen. Der FTP-Kandidat build/only-men/dist und der geschützte lokale Altstand dist/ sind ignoriert und werden nicht versioniert; nachvollziehbar ist der Stand über die Quellen und check:dist.",
+        "- Keine Secrets oder lokale Laufzeitdaten committen. Der FTP-Kandidat build/only-men/dist ist ignoriert und wird nicht versioniert; ein Ordner dist/ in der Bereichswurzel ist verboten; nachvollziehbar ist der Stand über die Quellen und check:dist.",
         "- Kein Branchwechsel, Commit, Push, Tag oder Release ohne ausdrücklichen Auftrag. Ein Tag only-men/v<Version> wird nur am geprüften Versionscommit gesetzt.",
         "- Der Abschlussbericht nennt nur tatsächlich ausgeführte Prüfungen; nicht durchführbare visuelle oder FTP-Prüfungen werden offen benannt.",
         "- Der vorhandene optionale FTP-Watcher project/only-men/project/tools/onlymen-auto-upload.ps1 wird nicht gestartet oder konfiguriert. Sein unverschlüsselter FTP-Transport bleibt als konkrete Grenze in project/only-men/project/docs/ENTWICKLUNG.md dokumentiert; keine geschützte Übertragung oder Live-Abnahme behaupten."
@@ -3370,7 +3357,7 @@
        "content": [
         "Bereich project/mischwerk mit UEBERBLICK.md, LICENSE, THIRD_PARTY_NOTICES.md und project/. Fachpfade beziehen sich auf project/mischwerk/project/userapp, soweit nicht anders angegeben.",
         "Gepflegte ES5-Backendquellen liegen unter src/backend; reproduzierbar erzeugte Laufzeitkopien bleiben versioniert in app/server und app/main.js. Die Browseroberfläche und Laufzeitmedien liegen in app/www.",
-        "project/assets enthält die Originalmedien; project/docs die Dokumentation; deployment die Zielkonfiguration und fünf Auslieferungsmanifeste. Tests und Referenzen werden nicht ausgeliefert.",
+        "project/assets enthält die Originalmedien; project/docs die Dokumentation; deployment die Zielkonfiguration und fünf Auslieferungsmanifeste. Tests werden nicht ausgeliefert.",
         "Entwurf und Entwicklung der UserApp stammen von YvesBerlin1990. LICENSE und Drittanbieterhinweise bleiben erhalten.",
         "Lokale Builds und Prüfungen sind keine Freigabe für FTP, echte Knuddels-Updates, Neustarts, Nachrichten oder externe Veröffentlichungen. Diese Aktionen benötigen einen passenden Nutzerauftrag.",
         "Private Konfiguration, Zugangsdaten, node_modules und persönliche Uploadordner bleiben von Git ausgeschlossen."
@@ -3400,7 +3387,7 @@
       {
        "title": "Knuddels und K3",
        "content": [
-        "- Betroffene Signaturen vor API-Änderungen gegen `references/api/` und die aktuelle offizielle Knuddels-UserApps-/K3-/HTMLUI-Dokumentation prüfen.",
+        "- Betroffene Signaturen vor API-Änderungen gegen die gemeinsamen Signaturreferenzen unter `project/api/referenz/` und die aktuelle offizielle Knuddels-UserApps-/K3-/HTMLUI-Dokumentation prüfen.",
         "- Die beiden Stubs weder ausführen noch im Client laden.",
         "- Keine erfundenen Plattformmethoden, privaten APIs oder Zugriffe auf fremdes Host-/Parent-DOM.",
         "- Das Backend bleibt ES5/Rhino ohne Node-, Browser- oder DOM-Abhängigkeiten, mit globalem `App` und dokumentierten Hooks.",
@@ -4293,8 +4280,8 @@
        "title": "Emulator",
        "content": [
         "Die UserApp verwendet ausschließlich die gemeinsame Laufzeit project/emulator/project/Emulator des Monorepos. Das frühere Git-Submodul und sein automatischer Consumer-Abgleich entfallen.",
-        "Abhängigkeiten der App mit pnpm --dir project/mischwerk/project/userapp install --frozen-lockfile und der gemeinsamen Laufzeit mit npm ci --ignore-scripts --prefix project/emulator/project/Emulator installieren.",
-        "pnpm --dir project/mischwerk/project/userapp run emulator startet den Emulator mit dem App-Arbeitsbestand; emulator:setup prüft die Laufzeit. Es wird keine Windows-Aufgabe eingerichtet.",
+        "Abhängigkeiten der App mit npm ci --ignore-scripts --prefix project/mischwerk/project/userapp und der gemeinsamen Laufzeit mit npm ci --ignore-scripts --prefix project/emulator/project/Emulator installieren.",
+        "npm run emulator --prefix project/mischwerk/project/userapp startet den Emulator mit dem App-Arbeitsbestand; emulator:setup prüft die Laufzeit. Es wird keine Windows-Aufgabe eingerichtet.",
         "Adresse standardmäßig http://127.0.0.1:3105. Testdaten und Berichte bleiben isoliert; keine echten Nutzer- oder Knuddels-Daten für Tests verwenden.",
         "K3-/STAPP-Modelle, Browser und echte Rhino-Engine klar von nativer Plattformausführung unterscheiden."
        ],
@@ -4364,13 +4351,13 @@
          "content": [
           "Aus `project/mischwerk/project/userapp/`:",
           "",
-          "- `pnpm test`: genau eine gemeinsame Liste der Node-Tests im `package.json`-Skript `test`, die `prepare:upload` mitverwendet.",
-          "- `pnpm run test:browser` mit Edge.",
-          "- `pnpm run check`: Architektur-, Quellen- und Längenprüfungen.",
-          "- `pnpm run check:rhino`: führt über `tests/rhino/run.js` mit dem gemeinsamen Plattformmodell `tests/rhino/harness.js` alle aktuellen Rhino-Suiten unter `tests/rhino/` mit den echten Engines **1.7.7.2 und 1.9.1** aus; Java 11+, Pfad bei Bedarf über `MISCHWERK_JAVA`. Verifizierte JARs nur im System-Tempverzeichnis, nie ausliefern.",
-          "- `pnpm run test:emulator` für integrierte Emulatortests.",
-          "- `pnpm run prepare:upload` umfasst Backend-, Node-, Rhino- und Integritätsprüfungen, jedoch keine Browserrunde. Beide Rhino-Engines laufen zusätzlich am tatsächlichen gebündelten UPLOAD.",
-          "- `pnpm run check:upload` vergleicht den konfigurierten lokalen Bestand mit Quellen und allen fünf Manifesten; Dateizahlen aus dem tatsächlichen Inventar bestimmen.",
+          "- `npm test`: genau eine gemeinsame Liste der Node-Tests im `package.json`-Skript `test`, die `prepare:upload` mitverwendet.",
+          "- `npm run test:browser` mit Edge.",
+          "- `npm run check`: Architektur-, Quellen- und Längenprüfungen.",
+          "- `npm run check:rhino`: führt über `tests/rhino/run.js` mit dem gemeinsamen Plattformmodell `tests/rhino/harness.js` alle aktuellen Rhino-Suiten unter `tests/rhino/` mit den echten Engines **1.7.7.2 und 1.9.1** aus; Java 11+, Pfad bei Bedarf über `MISCHWERK_JAVA`. Verifizierte JARs nur im System-Tempverzeichnis, nie ausliefern.",
+          "- `npm run test:emulator` für integrierte Emulatortests.",
+          "- `npm run prepare:upload` umfasst Backend-, Node-, Rhino- und Integritätsprüfungen, jedoch keine Browserrunde. Beide Rhino-Engines laufen zusätzlich am tatsächlichen gebündelten UPLOAD.",
+          "- `npm run check:upload` vergleicht den konfigurierten lokalen Bestand mit Quellen und allen fünf Manifesten; Dateizahlen aus dem tatsächlichen Inventar bestimmen.",
           "- `MISCHWERK_TEST_UPLOAD` wählt für Rhino, Node-Appharness, integrierte Emulatortests und Browserprüfungen denselben fertigen Appordner; ausdrücklich gewählte Testfixtures behalten ihren Pfad.",
           "- Beide Rhino-Engines vor jedem Paketabschluss prüfen; beauftragte Paketabschlüsse enden mit vollständigem konfiguriertem UPLOAD, fünf Manifesten und allen Prüfungen."
          ],
@@ -4381,7 +4368,7 @@
          "content": [
           "- Oberfläche, Laden und Größen: alle betroffenen Ansichten beim ersten und erneuten Öffnen, mit langsamen oder fehlenden Ressourcen und genau einmaliger Initialisierung; K3/STAPP, ignorierte und späte Hostgrößen, 320–3840 px, passende Pixeldichten und Rollen, lange Texte, Tastatur und Fokus, Fehler und erhaltene Entwürfe. Tatsächliche Textabschneidung und Klicktreffer messen; Audio über Ansichtswechsel erhalten.",
           "- Nicklisten-Icons: Node, Browser, Emulator und beide Rhino-Engines für Matrix, Sitzungsschutz, Moderatorwechsel, gescheiterte Commits, API- und Speicherfehler, Wiederholungen und Lifecycle.",
-          "- Begrüßung: API gegen die unveränderten Referenzstubs; gleiche Vorlagenauswahl für alle Rollen, fehlender privater Buttonversand, Bild- und Fotofehler, KCode, Bots, Doppelereignisse, Start/Neustart, Wiederbeitritt, Fehler und Audio in Node, beiden Rhino-Engines und K3-/STAPP-/Android-Emulatormodellen.",
+          "- Begrüßung: API gegen die gemeinsamen Signaturreferenzen; gleiche Vorlagenauswahl für alle Rollen, fehlender privater Buttonversand, Bild- und Fotofehler, KCode, Bots, Doppelereignisse, Start/Neustart, Wiederbeitritt, Fehler und Audio in Node, beiden Rhino-Engines und K3-/STAPP-/Android-Emulatormodellen.",
           "- Lauftext: Rollen, Befehle, Speicherfehler, Neustart, Audio, schmale, breite und begrenzte Hosts in Node, beiden Rhino-Engines und K3-/STAPP-Emulator.",
           "- Wünsche: mindestens 260 Unicodeoriginale über 100 kB vollständig speichern und prüfen.",
           "- Bot-Texte: Bildnamen mit Punktfolgen, darunter die 111-Zeichen-Importnachricht mit `happy...b.w_35`-Smiley, als Gegenfall für Import, Neustart und unveränderten Versand."
@@ -4391,7 +4378,7 @@
         {
          "title": "GitHub-Prüfung",
          "content": [
-          ".github/workflows/mischwerk-ci.yml prüft Pushes und Pull Requests unter Windows mit Node.js 24 und pnpm 11.25.0: reproduzierbare Installation, Struktur, Syntax, API-Signaturen und vollständige Node-Suite einschließlich gemeinsamer Emulator-Integration.",
+          ".github/workflows/mischwerk-ci.yml prüft Pushes und Pull Requests unter Windows mit Node.js 24 und npm: reproduzierbare Installation, Abhängigkeitsprüfung, Struktur, Syntax, API-Signaturen und vollständige Node-Suite einschließlich gemeinsamer Emulator-Integration.",
           "Browser-, Rhino- und Paketprüfungen bleiben lokale Pflichtprüfungen; ein grüner GitHub-Lauf belegt nur die ausgeführten Prüfungen. Keine Zugangsdaten oder Uploadordner übertragen."
          ],
          "sections": []
@@ -5162,8 +5149,8 @@
         "Sechs Navigationsziele: Start, Das Team, Wunschbox, Sendeplan, Historie und Chartstürmer. Der technische Schlüssel hoerercharts bleibt; die Überschrift lautet „Ab in die Charts“. Chartstürmer-Symbol: aufsteigende Linie mit Rücksetzer und offener Pfeilspitze (M16 7h6v6 und m22 7-8.5 8.5-5-5L2 17, viewBox 0 0 24 24, 18 Pixel, Strichstärke 1,7); keine Rakete und kein Stern.",
         "Die Startseite behält den Bühnen-/Hero-Bereich „Die Mischung macht’s“ samt Hintergrundbild und Player. Entfernte Werbe-/Kartenbereiche und Hero-Buttons nicht wieder hinzufügen.",
         "Browser-Tabtitel der Startseite genau „Radio MischWerk“; Unterseiten „<Seitenname> · Radio MischWerk“. Favicon ist das eng zugeschnittene MischWerk-Emblem in passender quadratischer Größe.",
-        "Gemeinsamer Gestaltungsstandard (Nutzerentscheidung 10.11.2026): Einleitung links mit längerer linksbündiger Fraunces-Überschrift und kurzem Untertitel, funktionaler Inhalt rechts; gilt für Team, Wunschbox, Sendeplan, Historie und Hörercharts. Unter 1001 Pixeln untereinander. Seitenbreite, schwarze Fläche, goldene Akzente und dezente Zeilentrenner erhalten; keine großen Außenkarten. Kurze Inhalte ohne unnötigen Seitenlauf, lange vollständig erreichbar. Einzelheiten: project/docs/HOMEPAGE-LAYOUT.md.",
-        "Startseite am PC senkrecht zentriert mit Text und Bühne auf gemeinsamer Mittelachse (Nutzerentscheid 29.11.2026). Inhaltseinstieg unter dem Player auf den übrigen fünf Seiten mit gemeinsamer Startkante: einheitlicher responsiver Abstand, abgestimmte Fraunces-Schriftwirkung mit ausgeglichenen Umbrüchen. Dauerhaft reservierter Scrollleistenraum verhindert seitliches Springen.",
+        "Gemeinsamer Gestaltungsstandard (Nutzerentscheidung 10.11.2026): Einleitung links mit längerer linksbündiger Outfit-Überschrift und kurzem Untertitel, funktionaler Inhalt rechts; gilt für Team, Wunschbox, Sendeplan, Historie und Hörercharts. Unter 1001 Pixeln untereinander. Seitenbreite, schwarze Fläche, goldene Akzente und dezente Zeilentrenner erhalten; keine großen Außenkarten. Kurze Inhalte ohne unnötigen Seitenlauf, lange vollständig erreichbar. Einzelheiten: project/docs/HOMEPAGE-LAYOUT.md.",
+        "Startseite am PC senkrecht zentriert mit Text und Bühne auf gemeinsamer Mittelachse (Nutzerentscheid 29.11.2026). Inhaltseinstieg unter dem Player auf den übrigen fünf Seiten mit gemeinsamer Startkante: einheitlicher responsiver Abstand, abgestimmte Outfit-Schriftwirkung mit ausgeglichenen Umbrüchen; die Startseite behält Fraunces. Dauerhaft reservierter Scrollleistenraum verhindert seitliches Springen.",
         "Der Web-Einstieg ist fachlich aufgeteilt: Navigation, Audio, Lauftext, Sendeplan, Titelhistorie, Konto-Panel und öffentliche Statusabrufe haben eigene Zuständigkeiten und klare Startschnittstellen; vorhandene Ereignisse und globale Adapter für Redaktion, Wunschstatus und Sendeplan bleiben."
        ],
        "sections": []
@@ -5171,7 +5158,7 @@
       {
        "title": "Player und Lauftext",
        "content": [
-        "Webvorlage ist der aktuelle native Knuddels-Player unter app/www einschließlich 42-Sekunden-RGB-Glow, innerem Lichtschein und Goldschein der Playtaste; die separate Website und HostFrame-/K3-Sonderwege nicht portieren. Vinyl/Play links, Logo, zentrierte Outfit-Songtexte, Thema/Moderation mit Lautstärke, eigene Wunschfläche. Ab 1200 Pixeln Lautstärke vertikal, darunter horizontal; Bedienflächen mindestens 44 Pixel. Kein Moderationsbutton. Glow nur bei tatsächlicher Audiowiedergabe; reduziert statisches Eisblau. Keine sichtbare Verbindungs-/Nachladezeile, notwendige Fehler erhalten. Kopfzeile „JETZT LÄUFT“.",
+        "Webvorlage ist der aktuelle native Knuddels-Player unter app/www einschließlich 42-Sekunden-RGB-Glow, innerem Lichtschein und Goldschein der Playtaste; die separate Website und HostFrame-/K3-Sonderwege nicht portieren. Anordnung nach dem Live-Stand (Nutzerentscheid 1.12.2026): Logo links, zentrierte Outfit-Songtexte, Play mittig, Thema/Moderation mit waagerechter Lautstärke, Radio-Logo rechts; eigene Wunschfläche. Bedienflächen mindestens 44 Pixel. Kein Moderationsbutton. Glow nur bei tatsächlicher Audiowiedergabe; reduziert statisches Eisblau. Keine sichtbare Verbindungs-/Nachladezeile, notwendige Fehler erhalten. Kopfzeile „JETZT LÄUFT“.",
         "Im öffentlichen Player stehen keine zusätzlichen Sendeplan-/Wunschboxaktionen mehr (Designauftrag 15.11.2026); die Navigationsziele bleiben. Nicht öffentliche Knuddels-Aktionen wie Radioregie fallen ersatzlos weg.",
         "Playerbuttons bleiben proportional zur verfügbaren Fläche; Schrift, Icon, Abstand und Höhe responsiv verkleinern.",
         "Titelwechsel verändern weder Playerhöhe noch Position der Lautstärke. Titel und Interpret haben feste Textbereiche, die Schrift passt sich in lesbaren Grenzen an; extrem lange Texte bleiben für Bedienungshilfen und als Textvorschau vollständig.",

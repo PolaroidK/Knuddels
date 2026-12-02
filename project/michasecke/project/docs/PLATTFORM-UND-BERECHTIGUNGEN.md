@@ -2,14 +2,14 @@
 
 ## Knuddels-Plattformvertrag
 
-Die verbindlichen lokalen API-Referenzen liegen in der Bereichswurzel `project/michasecke/` unter:
+Die verbindlichen API-Referenzen liegen als einzige gemeinsame Quelle aller UserApps im Repository-Stamm unter:
 
-- `project/API/knuddels-userapp-backend-api.js`
-- `project/API/knuddels-webapp-frontend-api.js`
+- `project/api/referenz/knuddels-userapp-backend-api.js`
+- `project/api/referenz/knuddels-webapp-frontend-api.js`
 
 Aktualisierungen erfolgen bewusst aus der vom Betreiber gepflegten Kopiervorlage beziehungsweise nach Abgleich mit der offiziellen Knuddels-Entwicklerdokumentation; die offiziellen Beispiele und das Wiki liegen als Submodule unter `project/api` im Repository-Stamm. Die Referenzen werden nicht als Laufzeitmodule geladen und weder nach `dist/` noch per FTP veröffentlicht.
 
-Die App erzeugt ihren Inhalt mit `AppContent.headerbarContent(...)` und startet im Modus `AppViewMode.Headerbar`. Plattformzugriffe, Eventnamen, Signaturen und Rückgabewerte werden gegen die jeweils passende lokale API-Datei geprüft.
+Die App erzeugt ihren Inhalt mit `AppContent.headerbarContent(...)` und startet im Modus `AppViewMode.Headerbar`. Plattformzugriffe, Eventnamen, Signaturen und Rückgabewerte werden gegen die jeweils passende gemeinsame API-Datei geprüft.
 
 ## Channelbindung und Berechtigungen
 

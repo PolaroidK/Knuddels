@@ -14,10 +14,11 @@ const clientSource = path.join(projectRoot, 'src', 'client');
 // gebildet relativ zu diesem Skript und nie relativ zum Aufrufverzeichnis.
 const buildRoot = path.join(repositoryRoot, 'build', areaName);
 const distRoot = path.join(buildRoot, 'dist');
-// Gemeinsame Bezüge anderer Bereiche: Emulator-Laufzeit und Knuddels-API-Submodule.
+// Gemeinsame Bezüge: Emulator-Laufzeit, Knuddels-Signaturreferenzen und Knuddels-API-Submodule.
 const emulatorRoot = path.join(repositoryRoot, 'project', 'emulator', 'project', 'Emulator');
-const apiReferenceRoot = path.join(projectRoot, 'API');
 const apiSubmoduleRoot = path.join(repositoryRoot, 'project', 'api');
+const apiReferenceRoot = path.join(apiSubmoduleRoot, 'referenz');
+const apiReferenceFiles = ['knuddels-userapp-backend-api.js', 'knuddels-webapp-frontend-api.js'];
 
 function runtimeToSource(runtimePath) {
   const normalized = runtimePath.replace(/\\/g, '/');
@@ -46,6 +47,7 @@ function runtimeToSource(runtimePath) {
 }
 
 module.exports = {
+  apiReferenceFiles,
   apiReferenceRoot,
   apiSubmoduleRoot,
   areaName,

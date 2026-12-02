@@ -1,11 +1,6 @@
 # Temporäre Ausgaben aller Bereiche liegen unter build/<bereich>/
 /build/
 
-# Ehemalige UserApp-Auslieferungsstände gehören nicht in den Git-Bestand.
-/project/hall-of-games/dist/
-/project/michasecke/dist/
-/project/only-men/dist/
-
 # Abhängigkeiten und Build-Caches
 node_modules/
 **/bin/

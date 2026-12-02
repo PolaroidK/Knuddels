@@ -6,7 +6,7 @@ OnlyMen ist der Bereich `project/only-men` im gemeinsamen privaten Repository `P
 
 - Git, Node.js 24 und npm.
 - Microsoft Edge für die Browserprüfungen und die Vorschau.
-- Die initialisierten API-Submodule für die Strukturprüfung.
+- Die initialisierten API-Submodule und die gemeinsamen Signaturreferenzen unter `project/api/referenz` für die Strukturprüfung.
 - Die installierte Emulator-Laufzeit aus `project/emulator` für Integrationstests und den lokalen Emulatorstart.
 
 Die App lässt sich ohne FTP-Zugang und ohne private Schlüssel vollständig bauen. Für App-Build, App-Fachtests und Vorschau genügen die eigenen Quellen, die npm-Lockdatei, Node.js 24 und bei Browserprüfungen Edge. Ein frischer Klon übernimmt weder `project/.local/` noch gespeicherte Emulator-Profile.
@@ -27,7 +27,7 @@ Alle folgenden Befehle laufen in der Bereichswurzel `project/only-men`; `--prefi
 ## Aufbau
 
 - `project/src/`: bearbeitbare App-Quellen; `project/tools/`: Werkzeuge einschließlich `areaPaths.js`, das alle Pfade relativ zur Bereichswurzel bildet.
-- `project/API/`: eigene Signaturreferenzen für Backend und Frontend; keine Laufzeitabhängigkeit. Offizielle Beispiele und Wiki liegen als Submodule unter `../api/UserApps` und `../api/UserApps.wiki`.
+- `../api/referenz/`: gemeinsame Signaturreferenzen aller UserApps für Backend und Frontend; keine Laufzeitabhängigkeit und keine Kopie im Bereich. Offizielle Beispiele und Wiki liegen als Submodule unter `../api/UserApps` und `../api/UserApps.wiki`.
 - `build/only-men/` im Repository-Stamm: temporäre Build-Kandidaten, Prüfprotokolle, Screenshots und isolierte Emulator-Daten; nicht versionieren oder hochladen. Innerhalb der Bereichswurzel entstehen keine Ausgaben; `project/node_modules/` und `project/.local/` sind die einzigen ignorierten Werkzeugorte.
 - `build/only-men/dist/`: vollständiger, erzeugter FTP-Kandidat mit `main.js`, `app.config`, `server/` und `www/`. Die folgenden Abschnitte nennen ihn kurz `dist/`.
 
@@ -136,7 +136,8 @@ FTP-Watcher wird hierfür nicht gestartet.
 
 `project/tools/onlymen-auto-upload.ps1` ist ein optionaler bestehender Windows-Watcher.
 Er liest bei ausdrücklichem Start die gewählte FileZilla-Verbindung und beobachtet
-`dist/` der Bereichswurzel. Seine derzeitige Implementierung unterstützt ausschließlich
+den früheren Ordner `project/only-men/dist`, der nicht mehr besteht; ein Start bricht deshalb
+mit „Projektordner nicht gefunden“ ab. Seine derzeitige Implementierung unterstützt ausschließlich
 unverschlüsseltes FTP (`FtpWebRequest` ohne TLS). Sie ist kein Nachweis eines geschützten
 Transportwegs. Das unveränderte Altverfahren ist vom lokalen Build und allen beschriebenen
 Prüfungen getrennt; es wird nicht gestartet oder konfiguriert und liest keine
