@@ -109,7 +109,7 @@ Gespeicherte Änderungen am Schalter „Spielgeräusche“ werden als kleines `h
 
 ## Umfang der Spielintegration
 
-Die 28 Spiele außerhalb der besonders geschützten Billardvarianten verwenden den gemeinsamen Tonvertrag nach ihren tatsächlichen Ereignissen:
+Die 28 Spiele außerhalb der Billardvarianten verwenden den gemeinsamen Tonvertrag nach ihren tatsächlichen Ereignissen:
 
 | Spiele | Bestätigte Aktionen |
 | --- | --- |

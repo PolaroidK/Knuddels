@@ -1599,20 +1599,17 @@
          "sections": []
         },
         {
-         "title": "8.5 Spielbezogene Freigaben und besonderer Schutz",
+         "title": "8.5 Spielbezogene Freigaben und Verträge",
          "content": [
           "",
-          "**Billard (8-Ball) — weiter besonders geschützt:**",
+          "**Billard (Poolvarianten) — bestätigte Verträge, ohne Sonderschutz:**",
           "",
-          "1. **[K]** Änderungen an `project/src/backend/games/billiard/`, `project/src/client/games/billiard/`, zugehörigen Tests und erzeugten Billard-`dist/`-Pfaden nur, wenn der Nutzer **Billard ausdrücklich benennt und die gewünschte Verhaltensänderung beschreibt**.",
-          "2. **[K]** Allgemeine Reparatur-, Aufräum-, Struktur-, Build-, Release- und fachfremde Aufträge sind keine Freigabe für Billard-Verhalten.",
-          "3. **[K]** Regressionstests zu clientseitig autoritativer Echtzeit-Physik, Stoßimpulsübertragung und serverseitiger Regelauswertung nicht ohne ausdrücklichen Billard-Auftrag entfernen oder lockern.",
-          "4. **[K]** Bestätigte mobile Darstellung aller vier Poolvarianten (8-Ball, 9-Ball, Snooker, Speedball): Auf schmalen Handyansichten startet die gesamte Oberfläche in der gedrehten Queransicht; eine erreichbare Schaltfläche erlaubt die Hochansicht. Spielstand und Aktionen liegen oberhalb beziehungsweise unterhalb der langen Tischseiten, einschließlich einer horizontalen Kraftanzeige. Zielen, Platzieren der Weißen, Aufgeben und Regelhilfe müssen in beiden Ansichten korrekt funktionieren. Eine Drehung darf weder Tisch/Figuren verzerren noch Zielkoordinaten oder laufende Kraftladungen falsch übernehmen.",
-          "5. **[K]** Gemeinsamer Pool-Darstellungsvertrag: Die sichtbaren Kugeln werden unter Berücksichtigung ihrer transparenten Bildränder proportional zum tatsächlichen Kollisionsradius skaliert. Die Zielhilfe zeigt ersten Kontakt, Treffkreis und kurze Auslaufrichtungen in derselben Tischgeometrie. Fouls erscheinen nach dem Ausrollen genau einmal zentral auf dem Tisch; erst danach beginnen sichtbare Zugübergabe, neue Zugzeit und gegebenenfalls KI-Antwort. Die laufende Partie erhält dafür keine zweite Ergebnisszene oder dauerhaft wiederholte Foultexte.",
+          "1. **[K]** Bestätigte mobile Darstellung aller vier Poolvarianten (8-Ball, 9-Ball, Snooker, Speedball): Auf schmalen Handyansichten startet die gesamte Oberfläche in der gedrehten Queransicht; eine erreichbare Schaltfläche erlaubt die Hochansicht. Spielstand und Aktionen liegen oberhalb beziehungsweise unterhalb der langen Tischseiten, einschließlich einer horizontalen Kraftanzeige. Zielen, Platzieren der Weißen, Aufgeben und Regelhilfe müssen in beiden Ansichten korrekt funktionieren. Eine Drehung darf weder Tisch/Figuren verzerren noch Zielkoordinaten oder laufende Kraftladungen falsch übernehmen.",
+          "2. **[K]** Gemeinsamer Pool-Darstellungsvertrag: Die sichtbaren Kugeln werden unter Berücksichtigung ihrer transparenten Bildränder proportional zum tatsächlichen Kollisionsradius skaliert. Die Zielhilfe zeigt ersten Kontakt, Treffkreis und kurze Auslaufrichtungen in derselben Tischgeometrie. Fouls erscheinen nach dem Ausrollen genau einmal zentral auf dem Tisch; erst danach beginnen sichtbare Zugübergabe, neue Zugzeit und gegebenenfalls KI-Antwort. Die laufende Partie erhält dafür keine zweite Ergebnisszene oder dauerhaft wiederholte Foultexte.",
           "",
           "**Knuddelturm — Sonder-Sperre aufgehoben:**",
           "",
-          "1. **[K]** Knuddelturm ist für konkret beauftragte Bearbeitungen, Qualitätsüberarbeitungen, Abnahme und eine mögliche Wiederveröffentlichung **wieder freigegeben**. Es besteht **kein zusätzlicher spielbezogener Sperrstatus** wie bei Billard.",
+          "1. **[K]** Knuddelturm ist für konkret beauftragte Bearbeitungen, Qualitätsüberarbeitungen, Abnahme und eine mögliche Wiederveröffentlichung **wieder freigegeben**. Es besteht **kein zusätzlicher spielbezogener Sperrstatus**.",
           "2. **[K]** Diese Freigabe ist **keine** Behauptung, dass Knuddelturm bereits getestet, fehlerfrei, im Katalog entsperrt oder live veröffentlicht sei. Dafür gelten unverändert die beauftragte Änderung, der allgemeine Bestandsschutz (§8.4) und die tatsächliche Release-Abnahme (§10).",
           ""
          ],
