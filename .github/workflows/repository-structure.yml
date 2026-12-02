@@ -2,27 +2,7 @@ name: Repository-Stamm prüfen
 on:
   push:
     branches: [main]
-    paths:
-      - 'README.md'
-      - 'AGENTS.md'
-      - 'agent-rules.json'
-      - '.gitignore'
-      - '.gitattributes'
-      - '.gitmodules'
-      - 'project/tools/**'
-      - 'project/*/UEBERBLICK.md'
-      - '.github/workflows/**'
   pull_request:
-    paths:
-      - 'README.md'
-      - 'AGENTS.md'
-      - 'agent-rules.json'
-      - '.gitignore'
-      - '.gitattributes'
-      - '.gitmodules'
-      - 'project/tools/**'
-      - 'project/*/UEBERBLICK.md'
-      - '.github/workflows/**'
   workflow_dispatch:
 permissions:
   contents: read
