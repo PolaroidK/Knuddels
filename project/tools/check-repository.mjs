@@ -1,12 +1,14 @@
 #!/usr/bin/env node
 // Zentrale Stammprüfung des Knuddels-Monorepos: Einstiege, Regeldatei, Stammdateien, Bereichswurzeln,
-// Submodule, Workflows, README-Verweise und Versionsangaben. Die fachlichen Prüfungen der Bereiche laufen in
+// Submodule, Workflows, README-Verweise, Versionsangaben, Zeilenenden und das gemeinsame Testmodell. Die fachlichen Prüfungen der Bereiche laufen in
 // deren eigenen Werkzeugen; dieses Skript prüft nur, was allen Bereichen gemeinsam ist.
 import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { checkTestLayout, PLAN_FILE } from './testing/test-plan.cjs';
+import { areaPaths } from './testing/paths.cjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const failures = [];
@@ -215,6 +217,28 @@ for (const area of areas) {
   else if (!badge[1].startsWith(`${area}-`) || !exists(`.github/workflows/${badge[1]}`)) fail(`project/${area}/UEBERBLICK.md: CI-Badge verweist nicht auf einen Workflow des Bereichs: ${badge[1]}`);
 }
 
+// Zeilenenden: Versionierte Textdateien liegen laut .gitattributes normalisiert (LF) im Index; CRLF entsteht
+// nur beim Auschecken der dafür freigegebenen Dateien. Binärdateien (-text) bleiben unberührt.
+let lineEndingFiles = 0;
+for (const entry of git('ls-files', '--eol', '-z').split('\0').filter(Boolean)) {
+  const [info, file] = entry.split('\t');
+  const index = /^i\/(\S*)/.exec(info)?.[1], attributes = /attr\/(.*)$/.exec(info)?.[1].trim() ?? '';
+  if (!isOwn(file) || /(^|\s)-text\b/.test(attributes)) continue;
+  lineEndingFiles++;
+  if (index === 'crlf' || index === 'mixed') fail(`${file}: versionierte Textdatei mit ${index === 'crlf' ? 'CRLF' : 'gemischten Zeilenenden'} im Index; laut .gitattributes normalisiert einchecken (git add --renormalize).`);
+}
+
+// Gemeinsames Testmodell: Bereiche mit tests/testplan.json folgen Stufenordnern, Testplan und einheitlichen npm-Skripten.
+// Bereiche ohne Testplan sind noch nicht umgestellt und bleiben hier unberührt.
+const testAreas = [];
+for (const area of areas) {
+  let projectRoot = null;
+  try { projectRoot = areaPaths(area, { root: ROOT }).projectRoot; } catch { continue; }
+  if (!projectRoot || !fs.existsSync(path.join(projectRoot, 'tests', PLAN_FILE))) continue;
+  testAreas.push(area);
+  for (const problem of checkTestLayout(area, { root: ROOT, files: own })) fail(problem);
+}
+
 // Submodule
 for (const sub of declaredSubmodules) {
   if (!gitlinks.has(sub)) fail(`Submodul ${sub} ist in .gitmodules eingetragen, aber weder Gitlink im Index noch geklonte Arbeitskopie.`);
@@ -330,4 +354,5 @@ if (failures.length) {
   for (const message of failures) console.error(` - ${message}`);
   process.exit(1);
 }
-console.log(`Stammprüfung bestanden: ${areas.length} Bereiche, ${workflows.length} Workflows, ${links.length} README-Verweise, ${gitlinks.size} Submodule.`);
+console.log(`Stammprüfung bestanden: ${areas.length} Bereiche, ${workflows.length} Workflows, ${links.length} README-Verweise, ${gitlinks.size} Submodule, `
+  + `${lineEndingFiles} Textdateien mit Zeilenenden, ${testAreas.length} Bereiche im gemeinsamen Testmodell.`);

@@ -160,7 +160,7 @@ Jeder Bereich liegt unter `project/<bereich>`, hat eine eigene Version und einen
 | [AntiExtremismusTool](project/anti-extremismus-tool/project/docs/ENTWICKLUNG.md) | .NET SDK 10, PowerShell 7, Inno Setup 6 |
 | [BrowserScripts](project/browser-scripts/project/docs/ENTWICKLUNG.md) | Node.js 24, Microsoft Edge |
 
-Welche geschützten Eingaben ein Release benötigt, steht in der [Build-Konfiguration](project/docs/BUILD-KONFIGURATION.md). Die Vorschaubilder dieser Seite entstehen mit `node project/tools/render-previews.mjs`, das Kopfbild mit `node project/tools/render-header.mjs`.
+Welche geschützten Eingaben ein Release benötigt, steht in der [Build-Konfiguration](project/docs/BUILD-KONFIGURATION.md). Stufen, Befehle und Testplan der npm-Bereiche beschreibt [Testen](project/docs/TESTEN.md). Die Vorschaubilder dieser Seite entstehen mit `node project/tools/render-previews.mjs`, das Kopfbild mit `node project/tools/render-header.mjs`.
 
 </details>
 
