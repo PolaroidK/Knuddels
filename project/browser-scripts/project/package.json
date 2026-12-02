@@ -1,6 +1,6 @@
 {
   "name": "polaroid-browser-scripts",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "type": "module",
   "license": "UNLICENSED",
@@ -23,19 +23,19 @@
   },
   "userscriptVersions": {
     "extended_admincall.js": {
-      "version": "1.0",
+      "version": "1.1",
       "category": "Knuddels"
     },
     "Extended_EMS.js": {
-      "version": "1.0",
+      "version": "1.1",
       "category": "Knuddels"
     },
     "Extended_Photo_Administration.js": {
-      "version": "1.0",
+      "version": "1.1",
       "category": "Knuddels"
     },
     "Extended_Forum.js": {
-      "version": "1.0",
+      "version": "1.1",
       "category": "Knuddels"
     }
   },

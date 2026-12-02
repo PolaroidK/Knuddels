@@ -37,19 +37,19 @@ Für die Verwendung brauchst du ein Knuddels-Konto und einen Client, der die App
 
 ### Installation für Betreiber
 
-Das Repository ist privat; Klon und Release setzen eine Zugriffsberechtigung voraus. Der Release [Knuddels-UserApp HOG 1.0](https://github.com/PolaroidK/Knuddels/releases/tag/hall-of-games/v1.0) enthält keine Dateianhänge; maßgeblich ist der Quellstand am Versionstag. Für die Installation werden ein freigeschalteter Knuddels-Entwicklerzugang, FTP-Zugang und das Installationsrecht im Zielchannel benötigt. Der FTP-Stand wird aus den Quellen gebaut und nicht im Repository versioniert.
+Das Repository ist privat; Klon und Release setzen eine Zugriffsberechtigung voraus. Der Release [Knuddels-UserApp HOG 1.1](https://github.com/PolaroidK/Knuddels/releases/tag/hall-of-games/v1.1) enthält keine Dateianhänge; maßgeblich ist der Quellstand am Versionstag. Für die Installation werden ein freigeschalteter Knuddels-Entwicklerzugang, FTP-Zugang und das Installationsrecht im Zielchannel benötigt. Der FTP-Stand wird aus den Quellen gebaut und nicht im Repository versioniert.
 
 1. Den festgelegten Stand beziehen:
 
    ```powershell
-   git clone --branch hall-of-games/v1.0 --single-branch https://github.com/PolaroidK/Knuddels.git
+   git clone --branch hall-of-games/v1.1 --single-branch https://github.com/PolaroidK/Knuddels.git
    cd Knuddels
    npm ci --ignore-scripts --prefix project/hall-of-games/project
    npm ci --ignore-scripts --prefix project/emulator/project/Emulator
    npm run build --prefix project/hall-of-games/project
    ```
 
-2. `build/hall-of-games/dist/app.config` nach dem Build prüfen: Appname **HOG**, Version **1.0**, deaktivierte automatische Aktualisierung und ein auf eine festgelegte Knuddels-DE-Nutzer-ID eingeschränktes Installationsrecht. Diese Berechtigung muss zum Betreiber passen. Änderungen ausschließlich an `project/src/backend/app.config` (unterhalb der Bereichswurzel) vornehmen und danach neu bauen; Rechte nicht pauschal öffnen.
+2. `build/hall-of-games/dist/app.config` nach dem Build prüfen: Appname **HOG**, Version **1.1**, deaktivierte automatische Aktualisierung und ein auf eine festgelegte Knuddels-DE-Nutzer-ID eingeschränktes Installationsrecht. Diese Berechtigung muss zum Betreiber passen. Änderungen ausschließlich an `project/src/backend/app.config` (unterhalb der Bereichswurzel) vornehmen und danach neu bauen; Rechte nicht pauschal öffnen.
 3. Mit `node project/tools/userapp-release.cjs hall-of-games --publish` aus dem Repository-Stamm den geprüften Stand samt Freigabe bereitstellen. Ein aktiv eingerichtetes MyChannel Deploy kann die Freigabe automatisch übertragen. `main.js`, `app.config`, `server/` und `www/` liegen im App-Ordner gemeinsam ohne zusätzliche `dist/`-Ebene.
 4. Im eigenen MyChannel `/apps` aufrufen, **App installieren** wählen und gegebenenfalls einen AppBot einrichten. Die [offizielle Anleitung](https://github.com/knuddelsgmbh/UserApps/wiki/Erste-Schritte#app-hochladen-und-installieren) beschreibt Entwicklerzugang und Installation.
 5. Anschließend Beitritt, Spielauswahl, Lobby, Partie und Rollen mit getrennten Testkonten prüfen. `autoUpdate = false` verhindert automatische Plattformupdates. Der appinterne Neustart wird nur bei geänderter gültiger App-Version, höherer Buildnummer und erfolgreicher Paketprüfung angefordert; laufende Partien bleiben geschützt. Der vorherige Dateiabgleich erneuert bereits Ressourcen und ist kein atomarer Uploadschutz. [Ablauf und erste Übernahme](project/docs/UPDATES.md).
@@ -75,7 +75,7 @@ Unter **Mehr** liegen Einstellungen, News und weitere Funktionen. Der gemeinsame
 
 ## Konfiguration und Daten
 
-Die Knuddels-UserApp HOG führt **Version 1.0 / Build 1**. Die App verwendet eine kontrollierte Versionsfreigabe für appinterne Updates; die App-Konfiguration und der Updateablauf sind in [Versionierung und Updateverfahren](project/docs/UPDATES.md) beschrieben.
+Die Knuddels-UserApp HOG führt **Version 1.1 / Build 2**. Die App verwendet eine kontrollierte Versionsfreigabe für appinterne Updates; die App-Konfiguration und der Updateablauf sind in [Versionierung und Updateverfahren](project/docs/UPDATES.md) beschrieben.
 
 ## Entwicklung
 

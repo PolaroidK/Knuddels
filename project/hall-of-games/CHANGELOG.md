@@ -1,6 +1,8 @@
 # Änderungen
 
-## Noch nicht veröffentlicht
+## Version 1.1 / Build 2 – 2. Dezember 2026
+
+Tag `hall-of-games/v1.1`, Release „Knuddels-UserApp HOG 1.1“. Ausführlich in [RELEASE_NOTES.md](project/docs/RELEASE_NOTES.md).
 
 - Die Knuddels-API-Referenzen liegen zentral unter `project/api/referenz` statt als Kopie im Bereich.
 - Das Aufräumen alter Build-Ausgaben ist mit einem eigenen Test abgesichert; Zeilenende-, Architektur- und Testwerkzeuge sind an die gemeinsame Struktur angepasst.

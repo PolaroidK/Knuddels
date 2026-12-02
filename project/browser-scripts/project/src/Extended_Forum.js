@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Polaroid Extended Forum
 // @namespace    de.solvex.browserscripts
-// @version      1.0
+// @version      1.1
 // @description  Übersichtliches Knuddels-Forum mit geordneten Themen, lesbaren Beiträgen und eigener lokaler Merkliste.
 // @author       Polaroid
 // @match        https://forum.knuddels.de/*

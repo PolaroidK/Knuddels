@@ -13,9 +13,13 @@ const dist = path.join(build, 'dist');
 test('HOG-AppRunner: Versionstor, vollständiges echtes Inventar und unveränderter Prozessstand', () => {
   fs.mkdirSync(build, { recursive: true });
   const temporary = fs.mkdtempSync(path.join(build, 'hog-update-integration-'));
-  const runner = new AppRunner(dist, { appName: 'HOG', appVersion: '1.0', channelName: 'Hall of Games' }, { persistenceRoot: temporary });
+  // Laufender Stand ist die gebaute aktuelle Version; Ziele werden relativ dazu simuliert, damit der Test
+  // nicht an eine bestimmte Produktversion gebunden ist.
+  const appVersion = /^appVersion\s*=\s*(\S+)/m.exec(fs.readFileSync(path.join(dist, 'app.config'), 'utf8'))[1];
+  const [major, minor] = appVersion.split('.').map(Number), nextVersion = major + '.' + (minor + 1);
+  const runner = new AppRunner(dist, { appName: 'HOG', appVersion, channelName: 'Hall of Games' }, { persistenceRoot: temporary });
   const errors = [], updates = [], messages = [];
-  let targetVersion = '1.0', targetBuild = 2, missing = '', fileChecks = 0, cacheChecks = 0;
+  let targetVersion = appVersion, targetBuild = 0, missing = '', fileChecks = 0, cacheChecks = 0;
   runner.setEventHandler(new Proxy({}, { get: (_, event) => (...args) => {
     if (event === 'onLog' && args[0] === 'error') errors.push(args[1]);
     if (event === 'onPrivateMessage') messages.push(args[2]);
@@ -23,6 +27,8 @@ test('HOG-AppRunner: Versionstor, vollständiges echtes Inventar und unveränder
   try {
     runner.start(); runner.userJoin('BeispielManager', 'Male', 30, {}, 'Browser', true);
     const user = runner.onlineUsers.get('BeispielManager'), context = runner.vmContext;
+    const runningBuild = vm.runInContext('HOG.buildNumber', context);
+    assert.equal(vm.runInContext('HOG.version', context), appVersion); targetBuild = runningBuild + 1;
     user.isAppManager = () => true;
     context.recordFileCheck = () => { fileChecks++; };
     context.recordCache = () => { cacheChecks++; };
@@ -51,10 +57,10 @@ test('HOG-AppRunner: Versionstor, vollständiges echtes Inventar und unveränder
       }; } }; } }; };`, context);
     const request = () => runner.appInstance.chatCommands.update(user);
     request(); assert.equal(updates.length, 0);
-    targetVersion = '1.1'; missing = 'server/core/HogAppUpdate.js'; request(); assert.equal(updates.length, 0);
+    targetVersion = nextVersion; missing = 'server/core/HogAppUpdate.js'; request(); assert.equal(updates.length, 0);
     missing = ''; request(); assert.equal(updates.length, 1, JSON.stringify({ messages, errors, fileChecks, cacheChecks }));
     const before = fileChecks; request(); assert.equal(fileChecks, before); assert.equal(updates.length, 1); assert.equal(cacheChecks, 1);
-    assert.equal(vm.runInContext('HOG.version', context), '1.0'); assert.equal(vm.runInContext('HOG.buildNumber', context), 1);
+    assert.equal(vm.runInContext('HOG.version', context), appVersion); assert.equal(vm.runInContext('HOG.buildNumber', context), runningBuild);
     assert.equal(vm.runInContext('HogReleaseProbe', context), null); assert.deepEqual(errors, []);
   } finally { runner.shutdown(); removeBuild(temporary); }
 });

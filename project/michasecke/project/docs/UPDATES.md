@@ -1,6 +1,6 @@
-# Version 1.0 / Build 1 und kontrollierte Updates
+# Version 1.1 / Build 2 und kontrollierte Updates
 
-Der Ausgangsstand heißt ausdrücklich **1.0 / Build 1**, npm führt **1.0.0**.
+Der aktuelle Stand heißt **1.1 / Build 2**, npm führt **1.1.0**; der Ausgangsstand war 1.0 / Build 1.
 `project/michasecke/project/package.json` führt Version und positive ganzzahlige
 `buildNumber`. Der Build prüft diese Werte gegen `project/config/app.config` (Pfade
 ab der Bereichswurzel `project/michasecke/`), dessen erklärenden Buildnummer-Kommentar
@@ -8,7 +8,7 @@ und `config.version`/`config.buildNumber` in `project/src/backend/config.js`. Wi
 Eine eigene Buildnummer ist kein zusätzlicher Knuddels-Konfigurationsschlüssel.
 
 Weitere freigegebene Versionen haben zwei numerische Bestandteile, beispielsweise
-1.1 oder 1.10. Zur neuen Version wird auch der Build fortgeführt, etwa 1.1 / Build 2.
+1.2 oder 1.10. Zur neuen Version wird auch der Build fortgeführt, etwa 1.2 / Build 3.
 Keine Rücksetzung auf 0 und keine neue Patchstelle. Reine Dokumentationspflege
 erzwingt keinen Versionswechsel.
 

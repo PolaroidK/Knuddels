@@ -1,7 +1,7 @@
-# App-Version 1.0 / Build 1 und kontrollierte Updates
+# App-Version 1.1 / Build 2 und kontrollierte Updates
 
-Der Auslieferungsstand führt App-Version **1.0**, eigene positive **Buildnummer 1**
-und npm-Version **1.0.0**. Die erstmalige Installation auf Knuddels bleibt ein
+Der Auslieferungsstand führt App-Version **1.1**, eigene positive **Buildnummer 2**
+und npm-Version **1.1.0**. Die erstmalige Installation auf Knuddels bleibt ein
 getrennter Betreiberauftrag. Öffentliche Folgeversionen verwenden X.X, beispielsweise 1.1 oder
 1.10. Die eigene Buildnummer wird bei freigegebenen neuen Auslieferungen
 fortgeführt, nicht bei Wiederholungsbuilds und nicht zurückgesetzt.

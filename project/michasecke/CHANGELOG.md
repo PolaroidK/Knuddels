@@ -1,7 +1,10 @@
 # Änderungen
 
-## Noch nicht veröffentlicht
+## Version 1.1 / Build 2 – 2. Dezember 2026
 
+Tag `michasecke/v1.1`, Release „Knuddels-UserApp Michasecke 1.1“. Ausführlich in [RELEASE_NOTES.md](project/docs/RELEASE_NOTES.md).
+
+- App-Version 1.1 / Build 2 (npm 1.1.0); Cache-Kennungen der Client-Dateien folgen der neuen Version.
 - Entwicklungswerkzeuge löschen eigene Build-, Prüf- und Vorschaubestände unter `build/michasecke/` direkt statt über den Papierkorb (`tools/remove-build.js` ersetzt `tools/recycle-build.js`); Pfadprüfung und Verknüpfungsschutz bleiben, der FTP-Löschplan ist unverändert.
 - Ungenutzte Altbestände entfernt: neun nicht eingebundene Wohnzimmer-PNGs (`cat-sofa-contact-*`, `living-fire`, `living-sofa-foreground-*`), der Persistenzschlüssel `profileTracks` und die wirkungslose Emulator-Variable `EMULATOR_SKIP_LOCAL_DELIVERY`; Doku ohne Playlist- und WAV-Erwähnung.
 

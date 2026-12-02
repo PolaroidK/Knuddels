@@ -10,7 +10,7 @@
   <a href="https://github.com/PolaroidK/Knuddels/actions/workflows/michasecke-ci.yml"><img src="https://github.com/PolaroidK/Knuddels/actions/workflows/michasecke-ci.yml/badge.svg" alt="Michasecke CI"></a>
 </p>
 
-Die Knuddels-UserApp Michasecke, Version 1.0 / Build 1, ist das digitale Wohnzimmer
+Die Knuddels-UserApp Michasecke, Version 1.1 / Build 2, ist das digitale Wohnzimmer
 für die Gemeinschaft im Knuddels-Channel `michasecke`. Besucher trinken gemeinsam
 Kaffee, verteilen Snacks, nehmen auf dem Sofa Platz und erleben, wie MichasCat und
 der Raum auf ihre Aktionen reagieren. Der Bereich `project/michasecke` gehört zum
@@ -39,15 +39,15 @@ Desktop-Programm. Sie läuft innerhalb der unterstützten Knuddels-Umgebung.
 
 ### Installation für Betreiber
 
-Der Release [Knuddels-UserApp Michasecke 1.0](https://github.com/PolaroidK/Knuddels/releases/tag/michasecke/v1.0)
-am Tag `michasecke/v1.0` verweist auf den Quellstand. Das Repository ist privat;
+Der Release [Knuddels-UserApp Michasecke 1.1](https://github.com/PolaroidK/Knuddels/releases/tag/michasecke/v1.1)
+am Tag `michasecke/v1.1` verweist auf den Quellstand. Das Repository ist privat;
 entsprechender GitHub-Zugang ist erforderlich. Der FTP-Stand wird aus diesen Quellen
 unter `build/michasecke/dist/` erzeugt. Es gibt keine zusätzlichen Release-Archive. Der
-Stand **1.0 / Build 1** enthält die eigene Buildnummer und die Versionssperre für
+Stand **1.1 / Build 2** enthält die eigene Buildnummer und die Versionssperre für
 appinterne Update-Neustarts.
 
 1. Den festgelegten Stand beziehen:
-   `git clone --branch michasecke/v1.0 --single-branch https://github.com/PolaroidK/Knuddels.git`
+   `git clone --branch michasecke/v1.1 --single-branch https://github.com/PolaroidK/Knuddels.git`
    Danach im Repository-Stamm `npm ci --ignore-scripts --prefix project/michasecke/project` und
    `npm ci --ignore-scripts --prefix project/emulator/project/Emulator` ausführen.
 2. Die Installationsberechtigungen und Channel-Zuordnung in der App-Konfiguration
@@ -99,7 +99,7 @@ Repository nicht bestätigt.
 
 Pfade ab `project/michasecke/`:
 
-- `project/config/app.config`: App-Version 1.0 und Installationsmetadaten.
+- `project/config/app.config`: App-Version 1.1 und Installationsmetadaten.
 - `project/src/backend/config.js`: Channel- und Funktionskonfiguration.
 
 Eine vorhandene lokale FTP-Konfiguration liegt Windows-benutzergebunden unter

@@ -1,8 +1,8 @@
 // Globaler Namensraum der App. require() teilt sich den globalen Scope,
 // daher hängen alle Module ihre Fabriken an HOG.
 var HOG = {
-  version: '1.0',
-  buildNumber: 1,
+  version: '1.1',
+  buildNumber: 2,
   assetRevision: typeof HOG_ASSET_REVISION === 'string' ? HOG_ASSET_REVISION : 'development',
   assetRevisions: typeof HOG_ASSET_REVISIONS === 'object' && HOG_ASSET_REVISIONS ? HOG_ASSET_REVISIONS : { default: 'development', games: {} },
   core: {

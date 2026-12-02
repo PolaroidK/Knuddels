@@ -1,6 +1,6 @@
 {
   "name": "hog",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "description": "Knuddels-UserApp HOG für den Channel Hall of Games",
   "scripts": {
@@ -19,7 +19,7 @@
     "three": "0.160.0"
   },
   "license": "UNLICENSED",
-  "buildNumber": 1,
+  "buildNumber": 2,
   "engines": {
     "node": ">=24 <25"
   }

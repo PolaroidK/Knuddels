@@ -32,7 +32,7 @@ Die [Vorschauanleitung](project/docs/VORSCHAU.md) beschreibt die unsichtbare, wi
 
 Geprüfte Plattform: **Windows 11, x64**. Die Laufzeit ist im Setup enthalten; für das installierte Programm brauchst du keine eigene Node.js-Installation. Deine UserApp muss als vollständiger lokaler App-Ordner mit `main.js` vorliegen.
 
-1. [`K-UserAppEmulator-Setup-1.0.exe`](https://github.com/PolaroidK/Knuddels/releases/download/emulator/v1.0/K-UserAppEmulator-Setup-1.0.exe) ausführen.
+1. [`K-UserAppEmulator-Setup-1.1.exe`](https://github.com/PolaroidK/Knuddels/releases/download/emulator/v1.1/K-UserAppEmulator-Setup-1.1.exe) ausführen.
 2. Die feste Installation abschließen. Voreingestellt ist `%LOCALAPPDATA%\Programs\K-UserAppEmulator`.
 3. **K-UserAppEmulator** über das Startmenü öffnen.
 

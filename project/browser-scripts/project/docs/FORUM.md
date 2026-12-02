@@ -1,6 +1,6 @@
 # Extended Forum
 
-`Extended_Forum.js` ist das eigenständige Forum-Userscript in Version 1.0. Die zentrale Registrierung erzeugt `dist/Knuddels/Extended_Forum.js`. Es benötigt die synchronen Scriptmanager-Speicherfunktionen und lädt keine Bibliotheken, Schriftarten oder Styles nach. Ausschließlich beim erstmaligen Markieren eines geschlossenen Themas von einer unbekannten Folgeseite kann ein einzelner lesender Abruf des nativen Themenanfangs nötig sein. Der vorhandene lokale Entwicklungswächter besitzt weiterhin seine bisherige feste Dreierliste und ist kein Installationsweg für das neue Script.
+`Extended_Forum.js` ist das eigenständige Forum-Userscript, aktuell in Version 1.1. Die zentrale Registrierung erzeugt `dist/Knuddels/Extended_Forum.js`. Es benötigt die synchronen Scriptmanager-Speicherfunktionen und lädt keine Bibliotheken, Schriftarten oder Styles nach. Ausschließlich beim erstmaligen Markieren eines geschlossenen Themas von einer unbekannten Folgeseite kann ein einzelner lesender Abruf des nativen Themenanfangs nötig sein. Der vorhandene lokale Entwicklungswächter besitzt weiterhin seine bisherige feste Dreierliste und ist kein Installationsweg für das neue Script.
 
 ## Einheitliche Themenansicht und Beitragslayout
 

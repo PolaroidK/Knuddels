@@ -15,7 +15,7 @@ const client = path.join(distRoot, 'www'), nick = 'BeispielGast';
 (async () => {
   fs.mkdirSync(buildRoot, { recursive: true });
   const temporary = fs.mkdtempSync(path.join(buildRoot, 'preview-fixture-'));
-  const runner = new AppRunner(distRoot, { appName: 'Michasecke', appVersion: '1.0', channelName: 'michasecke' }, { persistenceRoot: temporary });
+  const runner = new AppRunner(distRoot, { appName: 'Michasecke', appVersion: '1.1', channelName: 'michasecke' }, { persistenceRoot: temporary });
   const views = [], events = [], errors = [];
   runner.setEventHandler(new Proxy({}, { get: (_, event) => (...args) => {
     if (event === 'onLog' && args[0] === 'error') errors.push(args[1]);

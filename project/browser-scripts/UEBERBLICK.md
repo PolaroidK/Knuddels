@@ -24,7 +24,7 @@ Die [Forum-Oberfläche](project/docs/BEDIENUNG.md#forum-eigenständig-verwenden)
 
 ## Funktionen
 
-Die Sammlung ist nach Websites geordnet. Aktuell enthält sie **vier Knuddels-Scripts in Version 1.0: Admincall, EMS, Fotoverwaltung und Forum**. Weitere Einsatzbereiche können später hinzukommen.
+Die Sammlung ist nach Websites geordnet. Aktuell enthält sie **vier Knuddels-Scripts in Version 1.1: Admincall, EMS, Fotoverwaltung und Forum**. Weitere Einsatzbereiche können später hinzukommen.
 
 - **Extended Admincall** unterstützt die Meldungsbearbeitung mit gruppierten normalen und 20 AE-Themen, bearbeitbaren Fallkommentaren, Maßnahmen und dem abschließenden Verwarnungsmakro. Protokollzeilen lassen sich per Doppelklick in den Fallkommentar übernehmen. Hinzu kommen Vorgeschichte, EMS-Kontrolle, Entwürfe, Wiedervorlagen, Kopierhilfen und persönliche Einstellungen.
 - **Extended EMS** ergänzt die Suche um acht deutsche Spalten mit Nick, ausgeschriebenem Accountstatus und Profildaten. Eine Übersicht zählt unterschiedliche Nicks, Meldungen und geprüfte Seiten; Lade-, Zuordnungs- und Abruffehler bleiben erkennbar.
@@ -46,7 +46,7 @@ Das Repository ist privat; für den Bezug brauchst du einen berechtigten GitHub-
 | [Extended_Photo_Administration.js](dist/Knuddels/Extended_Photo_Administration.js) | Unterstützte Profil-, Einzelbild- und Verwaltungsseiten unter `photo.knuddels.de` |
 | [Extended_Forum.js](dist/Knuddels/Extended_Forum.js) | Knuddels-Forum unter `https://forum.knuddels.de/` |
 
-Der Release zum Tag `browser-scripts/v1.0` enthält vier gleichnamige Dateien unter `https://github.com/PolaroidK/Knuddels/releases/download/browser-scripts/v1.0/<Datei>`.
+Der Release zum Tag `browser-scripts/v1.1` enthält vier gleichnamige Dateien unter `https://github.com/PolaroidK/Knuddels/releases/download/browser-scripts/v1.1/<Datei>`.
 
 Installation und Nutzung benötigen kein Node.js. Die JavaScript-Dateien werden in die Scriptverwaltung importiert oder vollständig in deren Editor eingesetzt und gespeichert. Die [Schritt-für-Schritt-Anleitung](project/docs/BEDIENUNG.md#5-den-scripttext-öffnen-und-kopieren) erklärt beide Wege. Die Dateien nicht als Windows-Programme per Doppelklick starten.
 

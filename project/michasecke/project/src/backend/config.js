@@ -1,7 +1,7 @@
 var config = {
   brandName: 'Michasecke',
-  version: '1.0',
-  buildNumber: 1,
+  version: '1.1',
+  buildNumber: 2,
   channelName: 'michasecke',
   allowedChannelNames: ['michasecke'],
   developerName: 'Polaroid',

@@ -28,11 +28,11 @@ Das Gästebuch bietet eigene Löschrechte und Moderation. Die genauen Befugnisse
 
 Pfade ab der Bereichswurzel `project/michasecke/`:
 
-- `project/config/app.config`: App-Version 1.0, Entwickler und Installation.
+- `project/config/app.config`: App-Version 1.1, Entwickler und Installation.
 - `project/src/backend/config.js`: Channel-Freigabe und fachliche Einstellungen.
 - `project/src/client/`: bestehende warme Gestaltung und MichasCat.
 
-Der vorbereitete Stand führt App-Version 1.0 / Build 1; npm führt 1.0.0.
+Der vorbereitete Stand führt App-Version 1.1 / Build 2; npm führt 1.1.0.
 [Versionierung und kontrollierte Updates](UPDATES.md) beschreibt Fortschreibung
 und Versionssperre.
 Vorhandene lokale FTP-Konfiguration unter `.local/michasecke/ftp/` im

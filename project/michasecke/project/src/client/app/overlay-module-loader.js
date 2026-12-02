@@ -1,5 +1,5 @@
 (function(){
-  var version='1.0',index=0,paths=[
+  var version='1.1',index=0,paths=[
     'state/panel-state.js','state/guestbook-state.js','app/channel-theme.js','components/dom.js','components/artwork.js','components/pagination.js',
     'templates/polaroids-template.js','templates/today-template.js','templates/visitors-template.js','templates/guestbook-template.js','templates/achievements-template.js',
     'api/transport.js','app/overlay-navigation.js','views/polaroids.js','views/today.js','views/visitors.js','views/guestbook.js','views/achievements.js',

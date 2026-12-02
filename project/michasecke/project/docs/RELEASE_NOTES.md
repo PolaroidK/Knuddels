@@ -1,12 +1,19 @@
-Michasecke 1.0 / Build 1 – einziger Starter-Stand
+Michasecke 1.1 / Build 2
 
-Vollständiger bisheriger Funktionsstand mit konsistenten Versionsquellen,
-eigener Buildnummer 1 und kontrolliertem Updateweg. Gleiche App-Version löst
-keinen Update-Neustart aus; eine andere gültige Version verlangt höheren Build
-und vollständiges Dateiinventar. Details und Grenzen stehen in [UPDATES.md](UPDATES.md).
+Wartungsstand ohne neue Funktionen: Wohnzimmer, MichasCat, Momente, Gästebuch,
+Erfolge und Verwaltung verhalten sich wie in Version 1.0.
 
-Reproduzierbare echte Vorschau, Fachfunktionen, Gestaltung und bestehende Rechte
-bleiben erhalten. Keine zusätzlichen GitHub-Release-Assets: Das Tag `michasecke/v1.0`
-im Repository `PolaroidK/Knuddels` liefert den geprüften Stand unter
-`build/michasecke/dist/`. Live-FTP und echte Knuddels-Aktivierung bleiben
-getrennte Betreiberaufträge.
+- Neun ungenutzte Wohnzimmer-Grafiken sind nicht mehr im FTP-Paket.
+- Der ungenutzte Speicherschlüssel `michasecke.profile.tracks` entfällt;
+  vorhandene Besucherdaten, Punkte und Erfolge bleiben erhalten.
+- Die Cache-Kennungen der Oberfläche folgen der neuen Version, damit Besucher
+  nach dem Update den aktuellen Stand laden.
+
+Version 1.1 ist eine neue App-Version: Nach dem vollständigen Upload ist ein
+appinterner Update-Neustart über `/update` oder die Verwaltung möglich. Details
+und Grenzen stehen in [UPDATES.md](UPDATES.md).
+
+Keine zusätzlichen GitHub-Release-Assets: Der Tag `michasecke/v1.1` im Repository
+`PolaroidK/Knuddels` ist die Grundlage für den FTP-Stand unter
+`build/michasecke/dist/`. Upload und Update auf Knuddels bleiben getrennte
+Betreiberaufträge.

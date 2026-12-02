@@ -2,7 +2,7 @@
 
 Diese Anleitung führt dich unter Windows Schritt für Schritt durch die Installation und tägliche Nutzung. Du brauchst keine Programmierkenntnisse, keine Konsole und kein Git oder Node.js.
 
-**Version 1.0:** Extended Admincall, Extended EMS, Extended Photo Administration und Extended Forum. Der Admincall-Fußbereich nennt die installierte Version; ausführliche Forum-Funktionen stehen im eigenen Abschnitt dieser Anleitung.
+**Version 1.1:** Extended Admincall, Extended EMS, Extended Photo Administration und Extended Forum. Der Admincall-Fußbereich nennt die installierte Version; ausführliche Forum-Funktionen stehen im eigenen Abschnitt dieser Anleitung.
 
 BrowserScripts ist der Bereich `project/browser-scripts` des privaten Repositories `PolaroidK/Knuddels`. Die vier fertigen Installationsdateien liegen direkt in **`project/browser-scripts/dist/Knuddels/`**, die bearbeitbaren Quellen in **`project/browser-scripts/project/src/`**. Für die Installation verwendest du immer die Dateien aus `dist/Knuddels/` des Bereichs.
 
@@ -362,7 +362,7 @@ Die Metadaten `@updateURL none` und `@downloadURL none` deaktivieren den üblich
 
 ### Umstieg auf den neuen Namespace
 
-Alle vier Scripts verwenden den Namespace `de.solvex.browserscripts`; Namen und Version 1.0 bleiben gleich. Für eine Scriptverwaltung ist das eine neue Scriptidentität: Das neue Script wird als eigener Eintrag mit eigenem, leerem Speicher behandelt. Prüfe bei jedem installierten Eintrag die Zeile `@namespace`; steht dort etwas anderes, ist es die frühere Fassung.
+Alle vier Scripts verwenden den Namespace `de.solvex.browserscripts`; die Scriptnamen bleiben gleich, der Wechsel kam mit Version 1.1. Für eine Scriptverwaltung ist das eine neue Scriptidentität: Das neue Script wird als eigener Eintrag mit eigenem, leerem Speicher behandelt. Prüfe bei jedem installierten Eintrag die Zeile `@namespace`; steht dort etwas anderes, ist es die frühere Fassung.
 
 | Daten | Ablage | Beim Umstieg |
 | --- | --- | --- |
@@ -415,7 +415,7 @@ Orvonkey prüft beim Oryven-Start, beim Öffnen seiner Verwaltung und auf manuel
 
 Ausdrücklich verbundene eigene Quellen übernehmen gültige Inhaltsänderungen auch bei gleicher Scriptversion und geänderten unterstützten Berechtigungen. Identität, Syntax, Integrität und Unterstützungsumfang werden weiter geprüft; niedrigere Versionen oder ungültige Dateien ersetzen keine funktionierende Fassung. Deaktivierte Scripts bleiben deaktiviert. `@updateURL none` und `@downloadURL none` sind mit dieser getrennten privaten Anbindung vereinbar.
 
-Falls bereits eine höhere Scriptversion installiert ist, verhindert dieser Versionsschutz die automatische Übernahme des gemeinsamen Stands 1.0. Übernimm dann den vollständigen geprüften Code aus `dist/Knuddels/` manuell im bestehenden Script-Eintrag und lade die Website neu. Behalte denselben Eintrag, damit die zugehörigen Einstellungen erhalten bleiben.
+Falls bereits eine höhere Scriptversion installiert ist, verhindert dieser Versionsschutz die automatische Übernahme des gemeinsamen Stands 1.1. Übernimm dann den vollständigen geprüften Code aus `dist/Knuddels/` manuell im bestehenden Script-Eintrag und lade die Website neu. Behalte denselben Eintrag, damit die zugehörigen Einstellungen erhalten bleiben.
 
 Die vorbereitete rekursive Ordneranbindung erkennt zusätzlich neue gültige Scripts und Website-Unterordner. Sie installiert keine JSON-/CSS-Beilagen, Symlinks, Submodule oder Verzeichnisse. Unvollständige Antworten und unklare Umzüge erhalten die bestehende Installation. Die aktualisierte Oryven-Rückgabe nennt 490 bestandene C#-Tests, 577 allgemeine Browserprüfschritte und 30 gezielte native Prüfschritte mit synthetischen Daten. Diese Gegenstellennachweise wurden hier gegengelesen, nicht erneut ausgeführt; eine Abnahme der persönlichen Installation, echten GitHub-Verbindung oder produktiver Knuddels-Aktionen folgt daraus nicht.
 

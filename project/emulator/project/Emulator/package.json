@@ -1,7 +1,7 @@
 {
   "name": "knuddels-userapp-emulator",
-  "version": "1.0.0",
-  "displayVersion": "1.0",
+  "version": "1.1.0",
+  "displayVersion": "1.1",
   "description": "Lokaler Emulator für Knuddels UserApps - simuliert einen Chat-Channel zum Testen",
   "main": "app/main.js",
   "author": "PolaroidK",
@@ -23,20 +23,21 @@
     "express": "4.22.3",
     "https-proxy-agent": "^7.0.6",
     "three": "^0.160.0",
-    "ws": "8.22.1"
+    "ws": "8.23.1"
   },
   "devDependencies": {
     "electron": "45.2.3",
-    "electron-builder": "26.18.0",
+    "electron-builder": "26.18.1",
     "rcedit": "^5.0.2"
   },
   "overrides": {
-    "minimatch@>=7 <11.0.1": "11.0.1"
+    "minimatch@>=7 <11.0.10": "11.0.10",
+    "tar@<8.0.2": "8.0.5"
   },
   "build": {
     "appId": "de.solvex.userappemulator",
     "productName": "K-UserAppEmulator",
-    "buildVersion": "1.0",
+    "buildVersion": "1.1",
     "artifactName": "${productName}-Setup-${buildVersion}.${ext}",
     "icon": "assets/emulator-icon.ico",
     "afterPack": "runtime/setWindowsIcon.js",

@@ -1,10 +1,13 @@
 # Änderungen
 
-## Noch nicht veröffentlicht
+## Version 1.1 – 2. Dezember 2026
+
+Tag `emulator/v1.1`, Release „K-UserAppEmulator 1.1“ mit Windows-Setup (x64, unsigniert). Ausführlich in [RELEASE_NOTES.md](project/docs/RELEASE_NOTES.md).
 
 - Die MischWerk-UserApp ist als App `mischwerk` (Port 3105) registriert und nutzt die gemeinsame Emulator-Laufzeit.
 - Die Installationskennung lautet bewusst `de.solvex.userappemulator` statt `de.knuddels.userapp-emulator` (einheitliche Kennung `de.solvex.<name>`); Autor ist PolaroidK. Die Installer-GUID ist festgeschrieben, damit eine vorhandene Installation 1.0 weiter als Update erkannt wird.
-- Eine Buildabhängigkeit ist wegen einer Sicherheitslücke aktualisiert.
+- Die Buildabhängigkeit `cross-spawn` ist wegen einer Sicherheitslücke von 7.0.6 auf 7.1.2 aktualisiert.
+- Abhängigkeiten wegen Sicherheitsmeldungen ohne Hauptversionssprung aktualisiert: `ws` 8.22.1 → 8.23.1 (ausgeliefert, GHSA-37g9-w4hg-h9qr), `electron-builder` 26.18.0 → 26.18.1 samt Buildkette, das `minimatch`-Override 11.0.1 → 11.0.10. `tar` wird per Override auf 8.0.5 gehoben, weil alle 7er-Versionen betroffen sind und electron-builder und node-gyp noch `^7` verlangen; Build und Installer sind damit geprüft.
 - Bereichsdokumente, Überblick und CI-Auslöser sind an den gemeinsamen Standard angeglichen.
 - Überholte Startskripte (`Start-Emulator.ps1`, `Install-Desktop-Shortcut.ps1`) und die wirkungslose `tsconfig.json` entfernt; der Start erfolgt mit `npm start`, die Desktopverknüpfung legt der Installer an.
 - Entwicklungswerkzeuge und Tests löschen eigene temporäre Dateien direkt statt über den Windows-Papierkorb; `runtime/recycle.js` heißt jetzt `runtime/removePath.js`.

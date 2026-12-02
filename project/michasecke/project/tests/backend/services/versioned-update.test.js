@@ -9,8 +9,10 @@ const copy = value => JSON.parse(JSON.stringify(value));
 let baseline;
 vm.runInNewContext(fs.readFileSync(path.join(distRoot, 'server/release-metadata.js'), 'utf8'), { MichaseckeReleaseProbe: value => { baseline = copy(value); } });
 
+// Laufender Stand des Fixtures ist fest 1.0 / Build 1; aus dem gebauten Stand stammt nur das Dateiinventar,
+// damit die Prüfungen nicht von der jeweils aktuellen Produktversion abhängen.
 function fixture() {
-  const calls = { files: 0, cache: 0, update: 0 }, options = { target: copy(baseline), files: ['config.js'], failure: '', missing: '', allowed: true };
+  const calls = { files: 0, cache: 0, update: 0 }, options = { target: Object.assign(copy(baseline), { version: '1.0', buildNumber: 1 }), files: ['config.js'], failure: '', missing: '', allowed: true };
   const App = { _isRunningInAllowedChannel: () => options.allowed, channelRestrictionMessage: 'gesperrt', _cleanText: value => String(value || ''),
     _finishUpdateCheck: status => status, _mayRunMichaseckeUpdate: user => user === 'manager', _isMichaseckeAdmin: user => user === 'manager',
     _stopAutoUpdateMonitor: () => {}, _shutdownApplication: () => true, _stopProfileAttendanceMonitor: () => {}, _stopPublicMessageDrain: () => {} };

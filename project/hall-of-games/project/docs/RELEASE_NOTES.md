@@ -1,7 +1,9 @@
-Hall of Games 1.0 / Build 1
+Hall of Games 1.1 / Build 2
 
-Erste Veröffentlichung des vollständigen Hall-of-Games-Stands: gemeinsamer Spielkatalog, Favoriten, eigene Lobbys, Computergegner, Regelhilfen und Rollenverwaltung.
+Wartungsstand ohne geänderte Spielregeln: Spielkatalog, Lobbys, Computergegner, Regelhilfen, Rollenverwaltung und Billard verhalten sich wie in Version 1.0.
 
-Die App verwendet eine eigene positive Buildnummer und einen kontrollierten Updateweg. Gleiche App-Versionen lösen keinen appinternen Update-Neustart aus. Berechtigungen, vollständiger Dateiplan, aktive Partien und Shutdown werden berücksichtigt; automatische Plattformupdates sind deaktiviert.
+Das FTP-Paket ist rund 151 MiB kleiner, weil ungenutzte Altgrafiken entfernt sind. Upload und Update gehen dadurch schneller; sichtbare Spielgrafiken bleiben unverändert.
 
-Der vollständige FTP-Stand wird aus den Quellen unter `build/hall-of-games/dist` erzeugt, einschließlich erforderlicher Lizenzhinweise. Spiel- und Billard-Verhalten bleiben erhalten. Es gibt keine zusätzlichen Release-Archive oder Beilagen. Installation und erste Übernahme auf Knuddels sind getrennte Betreiberaufträge; lokale Emulatorprüfungen sind keine vollständige Geräte- oder Livefreigabe aller Spiele.
+Version 1.1 ist eine neue App-Version: Nach dem vollständigen Upload des neuen FTP-Stands ist ein appinterner Update-Neustart über den kontrollierten Updateweg möglich. Aktive Partien und Shutdown werden dabei wie bisher geschützt; automatische Plattformupdates bleiben deaktiviert.
+
+Der vollständige FTP-Stand wird aus dem Quellstand am Tag `hall-of-games/v1.1` unter `build/hall-of-games/dist` erzeugt. Der Release enthält keine Dateianhänge. Upload und Update auf Knuddels sind getrennte Betreiberaufträge; lokale Emulatorprüfungen sind keine vollständige Geräte- oder Livefreigabe aller Spiele.

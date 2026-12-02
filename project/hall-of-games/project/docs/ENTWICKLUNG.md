@@ -144,7 +144,7 @@ Den vollständigen Aufnahmeweg mit echten App-Sitzungen und eigenem synthetische
 
 ## Version und Release
 
-Der Auslieferungsstand führt **1.0 / Build 1**. Konsistente Metadaten, Versionssperre, Inventarteile und Nachweisgrenzen stehen unter [Versionierung und Updates](UPDATES.md).
+Der Auslieferungsstand führt **1.1 / Build 2**. Konsistente Metadaten, Versionssperre, Inventarteile und Nachweisgrenzen stehen unter [Versionierung und Updates](UPDATES.md).
 
 Ein Versionstag `hall-of-games/v<Version>` wiederholt die Prüfungen der CI (ohne npm audit), vergleicht den Tag mit `appVersion` und legt den GitHub-Release **Knuddels-UserApp HOG <Version>** ohne Dateianhänge an; die Notizen stammen aus [RELEASE_NOTES.md](RELEASE_NOTES.md). Der FTP-Stand wird für die persönliche Auslieferung aus dem Quellstand erzeugt.
 

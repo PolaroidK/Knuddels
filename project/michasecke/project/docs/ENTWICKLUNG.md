@@ -35,8 +35,8 @@ npm ci --ignore-scripts --prefix project/michasecke/project
 | --- | --- |
 | `project/src/backend/` | Backend, Fachregeln, Persistenz und Transport |
 | `project/src/client/` | Client, bestehende MichasCat-/Wohnzimmergrafiken |
-| `project/config/app.config` | App-Version 1.0 und Installationsmetadaten |
-| `project/package.json` | Projektbefehle; interne npm-Version 1.0.0 |
+| `project/config/app.config` | App-Version 1.1 und Installationsmetadaten |
+| `project/package.json` | Projektbefehle; interne npm-Version 1.1.0 |
 | `project/tools/` und `project/tests/` | Build, Prüfungen und Regressionstests |
 | `project/docs/` | Ausführliche Anleitungen und die Vorschau |
 | `../../build/michasecke/dist/` | Erzeugter, nicht versionierter FTP-Kandidat |
@@ -77,7 +77,7 @@ python project/michasecke/project/tools/package-release.py --output-dir build/mi
 ```
 
 Das nur lokal verwendete Transportarchiv liegt unter
-`build/michasecke/release-check/Michasecke_1.0_FTP.zip`. Es enthält alle geprüften
+`build/michasecke/release-check/Michasecke_1.1_FTP.zip`. Es enthält alle geprüften
 `dist/`-Dateien ohne zusätzliche Ordnerebene und wird byteweise mit ihnen verglichen.
 Ein vorhandenes Archiv wird nicht ungeprüft überschrieben. Dieser lokale
 Prüfweg erzeugt keine zusätzlichen GitHub-Release-Assets.
@@ -115,14 +115,14 @@ Die [Vorschauaufnahme](VORSCHAU.md) beschreibt den reproduzierbaren Aufnahmeweg.
 
 ## Version und Release
 
-Die App behält die sichtbare Version 1.0 mit eigener Buildnummer 1 und die interne
-npm-Version 1.0.0. Weitere freigegebene Auslieferungen erhalten aufsteigende
-Versionen wie 1.1 und 1.2. Die führende Versionsquelle und der geschützte
+Die App führt die sichtbare Version 1.1 mit eigener Buildnummer 2 und die interne
+npm-Version 1.1.0. Weitere freigegebene Auslieferungen erhalten aufsteigende
+Versionen wie 1.2 und 1.3. Die führende Versionsquelle und der geschützte
 Updateablauf stehen in [UPDATES.md](UPDATES.md). Plattform-Autoupdates sind
 deaktiviert. Der eigene bisher deaktivierte Monitor bleibt deaktiviert; beide
 manuellen Updatewege verwenden dieselbe Versions- und Paketprüfung.
 
-Das Tag `michasecke/v<Version>` (aktuell `michasecke/v1.0`) markiert den geprüften
+Das Tag `michasecke/v<Version>` (aktuell `michasecke/v1.1`) markiert den geprüften
 Versionscommit. Der Workflow `.github/workflows/michasecke-ci.yml` führt bei diesem
 Tag die Prüfungen aus und legt anschließend den GitHub-Release
 **Knuddels-UserApp Michasecke <Version>** ohne Datei-Assets an; er verweist auf den
@@ -189,7 +189,7 @@ fremde Klone brauchen diese persönliche Ablage nicht.
 5. Die JSON zuerst im selben Metadatenordner unter einem temporären Namen vollständig
    schreiben und prüfen; danach atomar auf den endgültigen Namen umbenennen
    beziehungsweise ersetzen. Bei Fehlern keine neue Freigabe veröffentlichen und
-   vorherige gültige Auslieferung erhalten. Version 1.0 / Build 1 bleibt erhalten.
+   vorherige gültige Auslieferung erhalten. Version und Buildnummer bleiben dabei unverändert.
 
 MyChannel-Deploy soll später je Profil diese konkrete Freigabe beobachten, den
 App-Ordner vollständig dagegen prüfen und eine nochmals verifizierte lokale Kopie

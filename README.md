@@ -20,15 +20,15 @@ Ein Klick auf ein Bild führt zum Überblick mit Funktionen, Installation und Be
   <tr>
     <td width="50%" valign="top" align="center">
       <a href="project/hall-of-games/UEBERBLICK.md"><img src="project/assets/previews/hall-of-games.jpg" alt="Vorschau Hall of Games" width="100%"></a><br>
-      <b><a href="project/hall-of-games/UEBERBLICK.md">Hall of Games</a></b> · 1.0<br>
+      <b><a href="project/hall-of-games/UEBERBLICK.md">Hall of Games</a></b> · 1.1<br>
       Brett-, Karten-, Würfel- und Geschicklichkeitsspiele<br>
-      <sub><a href="https://github.com/PolaroidK/Knuddels/releases/tag/hall-of-games/v1.0">Release</a></sub>
+      <sub><a href="https://github.com/PolaroidK/Knuddels/releases/tag/hall-of-games/v1.1">Release</a></sub>
     </td>
     <td width="50%" valign="top" align="center">
       <a href="project/michasecke/UEBERBLICK.md"><img src="project/assets/previews/michasecke.jpg" alt="Vorschau Michasecke" width="100%"></a><br>
-      <b><a href="project/michasecke/UEBERBLICK.md">Michasecke</a></b> · 1.0<br>
+      <b><a href="project/michasecke/UEBERBLICK.md">Michasecke</a></b> · 1.1<br>
       Digitales Wohnzimmer mit MichasCat und Gästebuch<br>
-      <sub><a href="https://github.com/PolaroidK/Knuddels/releases/tag/michasecke/v1.0">Release</a></sub>
+      <sub><a href="https://github.com/PolaroidK/Knuddels/releases/tag/michasecke/v1.1">Release</a></sub>
     </td>
   </tr>
   <tr>
@@ -96,9 +96,9 @@ Zum Hören ist kein Konto nötig. Live Studio und Musikredaktion benötigen ein 
     </td>
     <td width="33%" valign="top" align="center">
       <a href="project/emulator/UEBERBLICK.md"><img src="project/assets/previews/emulator.jpg" alt="Vorschau K-UserAppEmulator" width="100%"></a><br>
-      <b><a href="project/emulator/UEBERBLICK.md">K-UserAppEmulator</a></b> · 1.0<br>
+      <b><a href="project/emulator/UEBERBLICK.md">K-UserAppEmulator</a></b> · 1.1<br>
       Führt die vier UserApps lokal aus<br>
-      <sub><a href="https://github.com/PolaroidK/Knuddels/releases/download/emulator/v1.0/K-UserAppEmulator-Setup-1.0.exe">Installer</a></sub>
+      <sub><a href="https://github.com/PolaroidK/Knuddels/releases/download/emulator/v1.1/K-UserAppEmulator-Setup-1.1.exe">Installer</a></sub>
     </td>
     <td width="33%" valign="top" align="center">
       <a href="project/kcode-studio/UEBERBLICK.md"><img src="project/assets/previews/kcode-studio.jpg" alt="Vorschau KCode Studio" width="100%"></a><br>
@@ -122,9 +122,9 @@ Zum Hören ist kein Konto nötig. Live Studio und Musikredaktion benötigen ein 
     </td>
     <td width="33%" valign="top" align="center">
       <a href="project/browser-scripts/UEBERBLICK.md"><img src="project/assets/previews/browser-scripts.jpg" alt="Vorschau BrowserScripts" width="100%"></a><br>
-      <b><a href="project/browser-scripts/UEBERBLICK.md">BrowserScripts</a></b> · 1.0<br>
+      <b><a href="project/browser-scripts/UEBERBLICK.md">BrowserScripts</a></b> · 1.1<br>
       Admincall, EMS, Fotoverwaltung, Forum<br>
-      <sub><a href="https://github.com/PolaroidK/Knuddels/releases/tag/browser-scripts/v1.0">Scripts</a></sub>
+      <sub><a href="https://github.com/PolaroidK/Knuddels/releases/tag/browser-scripts/v1.1">Scripts</a></sub>
     </td>
   </tr>
 </table>

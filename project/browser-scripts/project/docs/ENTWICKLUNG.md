@@ -91,7 +91,7 @@ Für gezielte native Layout- und Kalenderprüfungen gibt es zusätzlich `npm run
 | Q-37 bis Q-38 | `build.test.mjs`, Build-/Struktur-/Ausgabevergleich und sauberer Neuaufbau: fehlerhafte Eingaben, sichere Übernahme/Rücksicherung, weitere Kategorie und genau die registrierten unabhängigen Ausgaben. |
 | Q-39 | Vollständige Admincall-/EMS-/Foto-/Dokumentations-Browserprüfungen: Hell/Dunkel, schmale/breite und kurze Ansichten, Tastatur, Tooltips und eigener Scrollbereich. |
 | Q-40 | Textstandardprüfung und `test-admincall-preservation-browser.mjs`: normale Themen und beide Originale, 18 sonstige Makro-/Kommentarwege, Wiedervorlagen, Einstellungsrundlauf, Übersetzung sowie vorhandene Entwurfsprüfung in `test-browser.mjs`. |
-| Q-42 | Paketliste, Quell-/Ausgabemetadaten und Dokumentation; vier Scriptversionen 1.0, reproduzierbarer Bytevergleich und stabile Identitäten. |
+| Q-42 | Paketliste, Quell-/Ausgabemetadaten und Dokumentation; vier Scriptversionen 1.1, reproduzierbarer Bytevergleich und stabile Identitäten. |
 | Q-43 | `test-documentation-browser.mjs`: tatsächlicher PNG-Header, allgemeiner Bereichsüberblick `UEBERBLICK.md`, vier private Knuddels-Downloads, lokale Links/Anker und Rendering bei 390/1280 Pixeln. |
 
 ## Vorschau

@@ -21,7 +21,7 @@ Von einer App-Bereichswurzel `project/<app>/` aus lautet der Einstieg `../emulat
 
 ## Windows-Installer
 
-Die feste Installation wird mit `npm run build --prefix project/emulator/project/Emulator` erzeugt. Das einzige Nutzerartefakt ist `K-UserAppEmulator-Setup-1.0.exe`; die Paketierung liegt unter `build/emulator/desktop-package` im Repository-Stamm. Freigegebene Installer sind Release-Assets zum Tag `emulator/v<Version>`.
+Die feste Installation wird mit `npm run build --prefix project/emulator/project/Emulator` erzeugt. Das einzige Nutzerartefakt ist `K-UserAppEmulator-Setup-1.1.exe`; die Paketierung liegt unter `build/emulator/desktop-package` im Repository-Stamm. Freigegebene Installer sind Release-Assets zum Tag `emulator/v<Version>`.
 
 ## Referenzen
 
