@@ -1,40 +1,17 @@
 import { spawnSync } from 'node:child_process';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
-// Vom Nutzer am 17.11.2026 ausschließlich für diese geprüften Buildabhängigkeiten freigegeben.
-const advisory = 'https://github.com/advisories/GHSA-fc5q-39xc-vjpf';
-const versions = {
-  '@electron/rebuild': '4.2.1', 'app-builder-lib': '26.18.0', 'dmg-builder': '26.18.0',
-  'electron-builder': '26.18.0', 'electron-builder-squirrel-windows': '26.18.0',
-  fdir: '6.5.0', 'node-gyp': '12.4.0', picomatch: '4.0.7', tinyglobby: '0.2.17',
-};
-
-export function reviewAudit(report, lock) {
-  if (report.error || !report.vulnerabilities || !report.metadata?.vulnerabilities) throw new Error('Kein vollständiges npm-Audit-Ergebnis.');
-  const findings = report.vulnerabilities;
-  function approved(name) {
-    const visited = new Set();
-    let matchedAdvisory = false;
-    function visit(current) {
-      if (visited.has(current)) return true;
-      const item = findings[current];
-      if (!item || !versions[current] || !item.nodes?.length || !item.via?.length) return false;
-      if (!item.nodes.every(node => lock.packages?.[node]?.dev === true && lock.packages[node].version === versions[current])) return false;
-      visited.add(current);
-      return item.via.every(cause => {
-        if (typeof cause === 'string') return visit(cause);
-        const matches = current === 'picomatch' && cause.name === 'picomatch' && cause.url === advisory && cause.range === '<=4.0.7';
-        matchedAdvisory ||= matches;
-        return matches;
-      });
-    }
-    return visit(name) && matchedAdvisory;
+// Ausgelieferter und vollständiger Abhängigkeitsbaum müssen frei von bekannten Sicherheitsfunden sein; es gibt keine Ausnahmen.
+export function reviewAudit(report, scope) {
+  if (report.error || !report.vulnerabilities || typeof report.metadata?.vulnerabilities?.total !== 'number') {
+    throw new Error(`Kein vollständiges npm-Audit-Ergebnis (${scope}).`);
   }
-  const rejected = Object.keys(findings).filter(name => !approved(name));
-  if (rejected.length) throw new Error(`Nicht freigegebene Sicherheitsfunde: ${rejected.join(', ')}`);
-  return Object.keys(findings);
+  const findings = Object.keys(report.vulnerabilities);
+  if (findings.length || report.metadata.vulnerabilities.total !== 0) {
+    throw new Error(`Sicherheitsfunde im ${scope}: ${findings.join(', ') || report.metadata.vulnerabilities.total}`);
+  }
 }
 
 if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.meta.url) {
@@ -51,9 +28,8 @@ if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.m
     if (result.error || ![0, 1].includes(result.status)) throw new Error('npm audit konnte nicht vollständig ausgeführt werden.');
     return JSON.parse(result.stdout);
   }
-  const production = audit(['--omit=dev']);
-  if (production.error || production.metadata?.vulnerabilities?.total !== 0) throw new Error('Sicherheitsprüfung der ausgelieferten Abhängigkeiten fehlgeschlagen.');
-  const accepted = reviewAudit(audit([]), JSON.parse(readFileSync(resolve(root, 'package-lock.json'), 'utf8')));
+  reviewAudit(audit(['--omit=dev']), 'ausgelieferten Abhängigkeitsbaum');
   console.log('Ausgelieferte Abhängigkeiten: keine bekannten Sicherheitsfunde.');
-  console.log(accepted.length ? `Freigegebene reine Buildkette für GHSA-fc5q-39xc-vjpf: ${accepted.join(', ')}` : 'Vollständiger Abhängigkeitsbaum: keine bekannten Sicherheitsfunde.');
+  reviewAudit(audit([]), 'vollständigen Abhängigkeitsbaum');
+  console.log('Vollständiger Abhängigkeitsbaum: keine bekannten Sicherheitsfunde.');
 }

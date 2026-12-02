@@ -1,5 +1,9 @@
 # Änderungen
 
+## Noch nicht veröffentlicht
+
+- Die Sicherheitsprüfung der Abhängigkeiten kennt keine Ausnahme mehr: Die Freigabe für GHSA-fc5q-39xc-vjpf ist entfallen, weil die Buildkette den Befund nicht mehr enthält. Ausgelieferter und vollständiger Abhängigkeitsbaum müssen frei von bekannten Funden sein.
+
 ## Version 1.1 – 2. Dezember 2026
 
 Tag `emulator/v1.1`, Release „K-UserAppEmulator 1.1“ mit Windows-Setup (x64, unsigniert). Ausführlich in [RELEASE_NOTES.md](project/docs/RELEASE_NOTES.md).

@@ -69,7 +69,7 @@ function findFrontendFile(directory) {
     for (const dependency of ['picomatch', 'tinyglobby', 'fdir', 'node-gyp', '@electron/rebuild',
         'electron-builder', 'app-builder-lib', 'dmg-builder', 'electron-builder-squirrel-windows']) {
         assert(!fs.existsSync(path.join(packagedApp, 'node_modules', dependency)),
-            'Die ausschließlich für den Build freigegebene Abhängigkeit darf nicht ausgeliefert werden: ' + dependency);
+            'Buildwerkzeuge dürfen nicht ausgeliefert werden: ' + dependency);
     }
     for (const filename of ['compatibilityRuntime.js', 'localAppCluster.js', 'persistenceQueries.js', 'toplistRuntime.js',
         'localPayments.js', 'virtualServices.js', 'userScenarios.js', 'diceRuntime.js', 'globalApps.js', 'stringExtensions.js',

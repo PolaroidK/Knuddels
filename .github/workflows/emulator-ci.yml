@@ -46,7 +46,7 @@ jobs:
       - run: npm ci --prefix project/emulator/project/Emulator
       - name: Electron-Binary laden (das Paket besitzt kein Postinstall)
         run: node project/emulator/project/Emulator/node_modules/electron/install.js
-      - name: Sicherheitsprüfung mit ausdrücklich begrenzter Build-Ausnahme
+      - name: Sicherheitsprüfung der Abhängigkeiten
         run: |
           node --test project/emulator/project/tools/audit-dependencies.test.mjs
           node project/emulator/project/tools/audit-dependencies.mjs
