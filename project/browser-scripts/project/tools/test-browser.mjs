@@ -5,7 +5,7 @@ import { join, basename } from 'node:path';
 import { createRequire } from 'node:module';
 import { chromium } from 'playwright';
 import { root, distributionEntries, distributionPath } from '../build.mjs';
-import { recycleBuild } from './recycle-build.mjs';
+import { removeBuild } from './remove-build.mjs';
 import { checkCaseAnalysisInBrowser } from './test-case-analysis-browser.mjs';
 import { checkAdmincallWorkflow } from './test-admincall-workflow-browser.mjs';
 import { checkEmsInterface } from './test-ems-interface-browser.mjs';
@@ -30,7 +30,7 @@ const css = readFileSync(require.resolve('jquery-ui-dist/jquery-ui.min.css'), 'u
 // Testbilder und Laufergebnisse liegen nur vorübergehend im Tempverzeichnis des Systems.
 const temporary = realpathSync(tmpdir());
 const output = join(temporary, 'browser-scripts-tests', nativeOnly ? 'native' : forumOnly ? 'forum' : docsOnly ? 'docs' : photoOnly ? 'photo' : 'full');
-if (existsSync(output)) recycleBuild(output, temporary);
+if (existsSync(output)) removeBuild(output, temporary);
 mkdirSync(output, { recursive: true });
 const passed = [], pageErrors = [], consoles = [];
 const browser = await chromium.launch({ channel: 'msedge', headless: true });
@@ -140,18 +140,9 @@ try {
   await settings.page.waitForSelector('.settingsPage');
   assert.equal(await settings.page.locator('#footer').innerText(), 'Künstliche Prüfung - Polaroid Extended Admincall '
     + distributionEntries.find(entry => entry.name === 'extended_admincall.js').version);
-  const before = settings.requests.length;
-  await settings.page.locator('#changelog').click();
-  await settings.page.waitForSelector('.changelog .changelog-content');
-  assert.match(await settings.page.locator('.changelog').innerText(), /BrowserScripts – Version 1\.0/);
-  assert(!/Version 1\.[12]\b/.test(await settings.page.locator('.changelog').innerText()), 'Die Versionsübersicht beschreibt ausschließlich den gemeinsamen Stand 1.0.');
-  assert.match(await settings.page.locator('.changelog').innerText(), /500 Zeichen/);
-  assert.match(await settings.page.locator('.changelog').innerText(), /Kommentarentwürfe/);
-  await settings.page.waitForTimeout(150);
-  assert.equal(settings.requests.length, before, 'Versionsanzeige erzeugt keinen Netzabruf.');
+  assert.equal(await settings.page.locator('#changelog').count(), 0, 'Die Versionsangabe ist reiner Text ohne Versionsübersicht.');
   assert(!settings.requests.some(request => /github|changelog/i.test(request.url)), 'Kein öffentlicher Changelog-Abruf.');
-  passed.push('Vollständiger Admincall startet mit jQuery UI, zeigt Einstellungen und den eingebetteten Changelog ohne Netzwerkabruf.');
-  await settings.page.screenshot({ path: join(output, 'admincall-local-changelog.png'), fullPage: true });
+  passed.push('Vollständiger Admincall startet mit jQuery UI und zeigt Einstellungen samt Versionsangabe ohne Netzwerkabruf.');
 
   const standard = JSON.parse(readFileSync(join(root, 'project/src/Warntexts_default.json'), 'utf8'));
   const texts = await fixture('extended_admincall.js', 'https://fixture.knuddels.de/ac/ac_overview.pl?settings=1', shell(''), {

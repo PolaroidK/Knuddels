@@ -20,4 +20,4 @@ try {
         [IO.File]::Replace($source,$target,(Join-Path $work 'previous.png'))
     } else { [IO.File]::Move($source,$target) }
     Write-Host "Aktuelle echte WPF-Vorschau: $target"
-} finally { Move-KCodeToRecycleBin -LiteralPath $work -AllowedRoot $buildRoot }
+} finally { Remove-KCodePath -LiteralPath $work -AllowedRoot $buildRoot }

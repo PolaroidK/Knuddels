@@ -34,7 +34,7 @@ Die Bereichswurzel `project/emulator/` enthält noch die innere `project/`-Ebene
 | `project/Emulator/www` | Emulatoroberfläche und Browser-API |
 | `project/Emulator/assets` | Logo, Windows-ICO und Installer-Eingaben |
 | `project/Emulator/test` | Laufzeit-, Netzwerk-, Projektlayout- und Desktop-Tests |
-| `project/Emulator/launcher` | PowerShell-Starter und isolierter Installationstest |
+| `project/Emulator/launcher` | `Run-Emulator.ps1` (Konsolenstart einer UserApp ohne Browser) und isolierter Installationstest `Test-Installation.ps1` |
 | `project/Emulator/emulator.apps.json` | Eingebaute Registry der UserApps des Monorepos und ihrer jeweiligen Apppfade |
 | `project/tools` | Abhängigkeitsprüfung und Release-Veröffentlichung |
 | `project/docs` | Fachanleitungen und die versionierte Vorschau |
@@ -121,6 +121,6 @@ Die Ordnerbeobachtung des Desktop-Emulators lädt lokale Entwickleränderungen, 
 
 ## Lokale Ordnung und Wiederherstellung
 
-Testkonten, Daten, Berichte und Electron-Profile werden ausschließlich in eigenen temporären Bereichen erzeugt. Auch die Rollen-/Alters- und MIME-Tests verwenden getrennte Datenpfade. Nach Abschluss werden eigene gewöhnliche Testdateien über den Windows-Papierkorb bereinigt (`runtime/recycle.js`). Pfadgrenzen und Verknüpfungen werden geprüft; auf anderen lokalen Plattformen ohne diesen Mechanismus bleibt die Bereinigung ausdrücklich offen. Nur selbst erzeugte temporäre Daten eines isolierten GitHub-gehosteten Runners dürfen direkt entfernt werden.
+Testkonten, Daten, Berichte und Electron-Profile werden ausschließlich in eigenen temporären Bereichen erzeugt. Auch die Rollen-/Alters- und MIME-Tests verwenden getrennte Datenpfade. Nach Abschluss werden eigene Testdateien über `runtime/removePath.js` direkt gelöscht; ein Papierkorb ist nicht erforderlich. Vorher werden der aufgelöste absolute Pfad, die Grenze des freigegebenen Arbeitsbereichs und Verknüpfungen geprüft; Verknüpfungen werden nie verfolgt.
 
-`build/emulator/desktop-package` ist kein dauerhaftes Archiv. Vor einem neuen Build wird die eigene alte Paketierung in den Papierkorb verschoben. Aktuelle Nutzerinstaller, persönliche Profile, Konfiguration und offene fremde Arbeit bleiben erhalten. Die Deinstallation entfernt das Programm, aber keine persönlichen Testdaten. Vor bewusster Datenbereinigung Emulator beenden und benötigte Daten nach dem eigenen Aufbewahrungsvertrag sichern.
+`build/emulator/desktop-package` ist kein dauerhaftes Archiv. Vor einem neuen Build wird die eigene alte Paketierung direkt gelöscht. Aktuelle Nutzerinstaller, persönliche Profile, Konfiguration und offene fremde Arbeit bleiben erhalten. Die Deinstallation entfernt das Programm, aber keine persönlichen Testdaten. Vor bewusster Datenbereinigung Emulator beenden und benötigte Daten nach dem eigenen Aufbewahrungsvertrag sichern.

@@ -1,7 +1,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const { spawnSync } = require('node:child_process');
-const { recyclePath } = require('./recycle-path.cjs');
+const { removePath } = require('./remove-path.cjs');
 const root = path.resolve(__dirname, '../..');
 const work = path.join(root, '../../build/android-radio/web-screenshots');
 const target = path.join(root, 'project/docs/screenshots/web');
@@ -12,7 +12,7 @@ for (const [base, location] of [[output, work], [root, target], [output, backup]
   const relative = path.relative(base, location);
   if (relative.startsWith('..') || path.isAbsolute(relative)) throw new Error('Ungültiges Aufnahmeziel.');
 }
-if (fs.existsSync(work)) recyclePath(work);
+if (fs.existsSync(work)) removePath(work);
 fs.mkdirSync(work, { recursive: true });
 const extraConfig=process.env.MISCHWERK_WEB_TEST_CONFIG?['--config',path.resolve(process.env.MISCHWERK_WEB_TEST_CONFIG)]:[];
 const result = spawnSync(process.execPath, [require.resolve('@playwright/test/cli'), 'test',...extraConfig], {
@@ -35,16 +35,16 @@ const texts = [...fs.readdirSync(docs).filter(name => name.endsWith('.md')).map(
   path.join(root, 'UEBERBLICK.md'), path.join(root, '../../README.md')].map(file => fs.readFileSync(file, 'utf8')).join('\n');
 const documented = [...new Set([...texts.matchAll(/screenshots\/web\/([\w.-]+\.png)/g)].map(match => match[1]))];
 const selected = path.join(output, 'web-screenshots-documented');
-if (fs.existsSync(selected)) recyclePath(selected);
+if (fs.existsSync(selected)) removePath(selected);
 fs.mkdirSync(selected, { recursive: true });
 for (const name of documented) {
   if (!fs.existsSync(path.join(work, name))) throw new Error('Dokumentierte Aufnahme fehlt: ' + name);
   fs.copyFileSync(path.join(work, name), path.join(selected, name));
 }
-if (fs.existsSync(backup)) recyclePath(backup);
+if (fs.existsSync(backup)) removePath(backup);
 fs.mkdirSync(path.dirname(target), { recursive: true });
 if (fs.existsSync(target)) fs.renameSync(target, backup);
 try { fs.renameSync(selected, target); }
 catch (error) { if (fs.existsSync(backup)) fs.renameSync(backup, target); throw error; }
-if (fs.existsSync(backup)) recyclePath(backup);
+if (fs.existsSync(backup)) removePath(backup);
 console.log(`${documented.length} dokumentierte Homepage- und Teamaufnahmen erneuert: project/docs/screenshots/web/`);

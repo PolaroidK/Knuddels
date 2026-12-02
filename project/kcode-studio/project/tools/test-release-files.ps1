@@ -34,7 +34,7 @@ try {
     $failed=$false
     try { $null=Publish-KCodeInstaller -Source $InstallerPath -OutputDirectory $unknownOutput -Version $version } catch { $failed=$true }
     Assert ($failed -and [IO.File]::ReadAllText($unexpected) -eq 'Unbekannte Identität') 'Unbekannte bisherige Datei darf nicht gelöscht werden.'
-    Move-KCodeToRecycleBin -LiteralPath $unexpected -AllowedRoot $work
+    Remove-KCodePath -LiteralPath $unexpected -AllowedRoot $work
     Write-Host 'BESTANDEN: unbekannte Installeridentität bleibt erhalten.'
 
     $lock=[IO.File]::Open($target,'Open','Read','Read')
@@ -46,4 +46,4 @@ try {
     Assert ((Get-FileHash -LiteralPath $target).Hash -eq $hash) 'Der gesperrte bisherige Installer wurde verändert.'
     Assert (@(Get-ChildItem -LiteralPath $output -Force -Filter '.kcode-ready-*').Count -eq 0) 'Bereitstellungsreste bleiben zurück.'
     Write-Host 'BESTANDEN: Übernahmefehler erhält bisherigen Installer und bereinigt eigene Zwischenstände.'
-} finally { Move-KCodeToRecycleBin -LiteralPath $work -AllowedRoot $buildRoot }
+} finally { Remove-KCodePath -LiteralPath $work -AllowedRoot $buildRoot }

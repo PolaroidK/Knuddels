@@ -84,11 +84,11 @@ Prüfweg erzeugt keine zusätzlichen GitHub-Release-Assets.
 
 ### Lokale Bereinigung
 
-Eigene entbehrliche Build- und Prüfordner unter `build/michasecke/` werden auf Windows
-über den Papierkorb bereinigt, auf Linux mit gio trash und auf macOS mit Finder. Ohne
-verfügbaren Mechanismus werden Bestände erhalten und Fehler gemeldet. Nur eigene Dateien
-wegwerfbarer GitHub-Hosted-Runner werden direkt entfernt. Geschützte Profile,
-vorhandene lokale FTP-Konfiguration und fremde offene Arbeit bleiben erhalten.
+Eigene entbehrliche Build- und Prüfordner unter `build/michasecke/` werden über
+`project/tools/remove-build.js` direkt gelöscht; ein Papierkorb ist nicht erforderlich.
+Das Werkzeug prüft vorher den aufgelösten absoluten Pfad, löscht nur unterhalb von
+`build/michasecke/` und folgt keinen Verknüpfungen. Geschützte Profile, vorhandene lokale
+FTP-Konfiguration und fremde offene Arbeit bleiben erhalten.
 
 ## Prüfen
 

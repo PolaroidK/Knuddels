@@ -1,6 +1,10 @@
-# Änderungsübersicht
+# Änderungen
 
-## 1.0
+## Noch nicht veröffentlicht
+
+- Entwicklungswerkzeuge und Tests löschen eigene Zwischenstände, Testdaten, ersetzte Vorschaubilder und Installer direkt über `Remove-AetPath` beziehungsweise `TestCleanup.Delete` statt über den Windows-Papierkorb; Pfadgrenzen und Verknüpfungsschutz bleiben erhalten.
+
+## Version 1.0
 
 Erste Veröffentlichung von AntiExtremismusTool (AET) als native C#-/WPF-Anwendung.
 

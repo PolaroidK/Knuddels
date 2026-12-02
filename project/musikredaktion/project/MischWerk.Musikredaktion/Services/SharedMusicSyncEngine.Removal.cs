@@ -40,16 +40,42 @@ internal sealed partial class SharedMusicSyncEngine
                             && File.Exists(SafeSharedPath(run.Root, rename.RelativePath)) && presentHashes.Contains(rename.Sha256)) continue;
                         if (!Directory.Exists(run.Root)) throw new IOException("Der Musikordner ist nicht mehr erreichbar. Weitere Entfernungen wurden angehalten.");
                         if (await run.Cloud.MarkRemovedAsync(entry.DocumentId, run.versions.GetValueOrDefault(entry.DocumentId), run.Cancellation))
-                        { run.removed++; run.next.Remove(entry.DocumentId); }
+                        {
+                            run.removed++; run.next.Remove(entry.DocumentId);
+                            await run.RememberRemovalAsync(entry.DocumentId);
+                        }
                     }
-                    foreach (var entry in (await run.Cloud.LoadCatalogDocumentsAsync(run.Cancellation)).Select(ParseCatalogEntry).OfType<MusicEntry>().Where(e => e.IsRemoved))
-                    {
-                        if (run.StopRequested) return;
-                        await run.Cloud.DeleteRemovedAudioAsync(entry, run.Cancellation);
-                    }
+                    await CleanUpRemovedAudioAsync();
                 }
                 finally { run.FileLock.Release(); }
             }
+        }
+
+        // Löschvermerke setzt ausschließlich die Bibliotheksleitung; der Laufkatalog enthält daher
+        // alle bekannten Vermerke. Jede Vermerkfassung wird nur einmal vollständig aufgeräumt:
+        // erst nach erfolgreichem Auflisten und Löschen wird sie lokal als erledigt gemerkt, ein
+        // unterbrochenes Aufräumen setzt der nächste Lauf fort. Ein erneut gesetzter Vermerk hat
+        // einen neuen Versionsstempel und wird wieder aufgeräumt; aktive Titel werden nie aufgeräumt.
+        async Task CleanUpRemovedAudioAsync()
+        {
+            var done = run.State.ReadRemovedAudioCleanups();
+            var tombstones = run.catalog.Values.Where(e => e.IsRemoved).ToDictionary(e => e.DocumentId,
+                e => run.versions.GetValueOrDefault(e.DocumentId) ?? "", StringComparer.Ordinal);
+            bool changed = false;
+            foreach (string id in done.Keys.Where(id => !tombstones.ContainsKey(id)).ToArray()) changed |= done.Remove(id);
+            try
+            {
+                foreach (var entry in run.catalog.Values.Where(e => e.IsRemoved).ToArray())
+                {
+                    if (run.StopRequested) return;
+                    string version = tombstones[entry.DocumentId];
+                    // Ein ausdrücklicher Vollabgleich räumt alle Vermerke erneut auf, etwa verwaiste Fassungen älterer Clients.
+                    if (!run.FullCatalog && version.Length > 0 && done.TryGetValue(entry.DocumentId, out var cleaned) && cleaned == version) continue;
+                    await run.Cloud.DeleteRemovedAudioAsync(entry, run.Cancellation);
+                    if (version.Length > 0) { done[entry.DocumentId] = version; changed = true; }
+                }
+            }
+            finally { if (changed) run.State.RememberRemovedAudioCleanups(done); }
         }
     }
 }

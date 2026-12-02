@@ -2,7 +2,7 @@
 
 OnlyMen nutzt die offiziellen Knuddels-Referenzen für Plattformzugriffe und die Weiterentwicklung der App. Die bestehende Projektarchitektur, Navigation und bestätigtes Nutzerverhalten bleiben maßgeblich.
 
-Abgleich vom 28. Oktober 2026; die Befunde dieses Abgleichs sind im Bestand behoben (siehe Korrekturstand unten) und werden mit `npm run audit:platform --prefix project` wiederholbar geprüft.
+Die Einhaltung dieser Vorgaben im Bestand prüfen `project/tools/auditKnuddelsPlatform.js` über `npm run audit:platform --prefix project` und die Browserprüfung `npm run test:client --prefix project` wiederholbar.
 
 ## Quellen und gemeinsame Referenz-Submodule
 
@@ -65,20 +65,9 @@ Quellen: [HTML-UI](https://github.com/knuddelsgmbh/UserApps/wiki/HTML-UI), [Date
 
 ## Konfiguration und Betrieb
 
-`app.config` bleibt unter `project/src/backend/`; der Build kopiert sie an die Wurzel von `dist/`. Installationsrechte, Entwicklerzuordnung und unterstützte Server bewusst festlegen. Für iOS nennt das Wiki eine gültige `appleDeveloperId` als Voraussetzung. Eine solche Kennung muss vom Betreiber stammen. Direct Connection nur bei nachgewiesenem Bedarf und mit Gerätetests aktivieren; größere Übertragungsgrenzen ersetzen keine gezielten Datenprojektionen. Siehe [Projektstruktur](https://github.com/knuddelsgmbh/UserApps/wiki/Projektstruktur), [FAQ](https://github.com/knuddelsgmbh/UserApps/wiki/FAQ) und [Client-Server-Kommunikation](https://github.com/knuddelsgmbh/UserApps/wiki/Client-Server-Kommunikation).
+`app.config` bleibt unter `project/src/backend/`; der Build kopiert sie an die Wurzel von `dist/`. Installationsrechte, Entwicklerzuordnung und unterstützte Server bewusst festlegen. Für iOS nennt das Wiki eine gültige `appleDeveloperId` als Voraussetzung. Eine solche Kennung muss vom Betreiber stammen; in [app.config](../src/backend/app.config) ist derzeit keine eingetragen, die Darstellung auf iOS ist deshalb noch zu klären. Direct Connection nur bei nachgewiesenem Bedarf und mit Gerätetests aktivieren; größere Übertragungsgrenzen ersetzen keine gezielten Datenprojektionen. Siehe [Projektstruktur](https://github.com/knuddelsgmbh/UserApps/wiki/Projektstruktur), [FAQ](https://github.com/knuddelsgmbh/UserApps/wiki/FAQ) und [Client-Server-Kommunikation](https://github.com/knuddelsgmbh/UserApps/wiki/Client-Server-Kommunikation).
 
 Neue Plattformabläufe zuerst auf `knuddelsDEV` testen. Dort sind insbesondere Channelbeitritt, Neustart, Ansichtswechsel, geschlossene Sessions und verschiedene Bildschirmgrößen zu prüfen. Für OnlyMen gehören Desktop, schmales Hochformat und mobiles Querformat dazu. Live-Uploads erfolgen ausschließlich aus `dist/` und nur auf ausdrücklichen Auftrag. Nach FTP-Uploads kann die Synchronisation verzögert sein. Siehe [Dev-Server](https://github.com/knuddelsgmbh/UserApps/wiki/Dev-Server) und [FAQ](https://github.com/knuddelsgmbh/UserApps/wiki/FAQ).
-
-## Korrekturstand im OnlyMen-Bestand
-
-Die acht Befunde des Quellenabgleichs vom 28. Oktober 2026 sind im Bestand behoben; die zugehörigen Gegenproben liegen in `project/tools/auditKnuddelsPlatform.js` und werden mit `npm run audit:platform --prefix project` sowie in der Browserprüfung `npm run test:client --prefix project` wiederholt:
-
-- **Accountlöschung:** Ein eigener `onUserDeleted`-Ablauf bereinigt persönliche Daten und eindeutig zuordenbare appweite Bezüge.
-- **Listen und Ansichten:** Anzeigen und Sperrwörter werden vollständig in begrenzten Paketen übertragen. Die Einwilligungsansicht erhält keine Anzeigen. Profilbestätigungen bleiben klein.
-- **Meldungen und Sperrwörter:** Kleine Meldungsseiten mit sicherer Indexumschaltung verhindern den bisherigen Überlauf. Timer setzen die Aufbewahrungsfrist um. Gespeicherte Sperrwörter überstehen das Neuladen vollständig.
-- **Profillöschung und Momente:** Eine Bestätigung innerhalb der Oberfläche ersetzt den deaktivierten Browserdialog. Öffentliche Momente erhalten zusätzlich eine gemeinsame Begrenzung.
-- **Übertragung in Paketen:** Anzeigen- und Wortlisten kommen in Ereignispaketen mit höchstens 9.000 JSON-Zeichen an und werden im Client zusammengesetzt; Meldungen werden in kleinen Seiten gespeichert, ohne den bisherigen Bestand bei Speicherfehlern zu verlieren.
-- **iOS:** In [app.config](../src/backend/app.config) ist keine `appleDeveloperId` eingetragen. Die Darstellung auf iOS ist damit nach der Wiki-Voraussetzung noch zu klären. Eine echte Knuddels-DEV-Installation, native Rhino-Ausführung und Gerätetests auf Desktop, Android und iOS sind nicht durchgeführt; die lokalen Browser- und Emulatorprüfungen ersetzen diese Plattformtests nicht.
 
 ## Themen für spätere Erweiterungen
 

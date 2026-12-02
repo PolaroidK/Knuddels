@@ -7,7 +7,7 @@ const vm = require('node:vm');
 const { AREA_ROOT: root, BUILD_ROOT: build, EMULATOR_ROOT } = require('../../tools/areaPaths');
 // Gemeinsame Emulator-Laufzeit aus dem Bereich emulator desselben Repositories.
 const { AppRunner } = require(path.join(EMULATOR_ROOT, 'runtime', 'appRunner'));
-const { recycleBuild } = require('../../tools/recycleBuild');
+const { removeBuild } = require('../../tools/removeBuild');
 const dist = path.join(build, 'dist');
 
 test('HOG-AppRunner: Versionstor, vollständiges echtes Inventar und unveränderter Prozessstand', () => {
@@ -56,5 +56,5 @@ test('HOG-AppRunner: Versionstor, vollständiges echtes Inventar und unveränder
     const before = fileChecks; request(); assert.equal(fileChecks, before); assert.equal(updates.length, 1); assert.equal(cacheChecks, 1);
     assert.equal(vm.runInContext('HOG.version', context), '1.0'); assert.equal(vm.runInContext('HOG.buildNumber', context), 1);
     assert.equal(vm.runInContext('HogReleaseProbe', context), null); assert.deepEqual(errors, []);
-  } finally { runner.shutdown(); recycleBuild(temporary); }
+  } finally { runner.shutdown(); removeBuild(temporary); }
 });

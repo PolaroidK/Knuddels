@@ -5,7 +5,7 @@ App.persistenceKeys = {
   achievements: 'michasecke.achievements.v1', roomState: 'michasecke.roomState.v1',
   polaroidMoments: 'michasecke.polaroidMoments.v1', profileVisits: 'michasecke.profile.visits',
   profileMinutes: 'michasecke.profile.minutes', profilePoints: 'michasecke.profile.points',
-  profileInteractions: 'michasecke.profile.interactions', profileTracks: 'michasecke.profile.tracks',
+  profileInteractions: 'michasecke.profile.interactions',
   profileSessionStartedAt: 'michasecke.profile.sessionStartedAt', lastInteractionAt: 'michasecke.lastInteractionAt',
   lastGuestbookAt: 'michasecke.lastGuestbookAt', lastMoodChangeAt: 'michasecke.lastMoodChangeAt',
 };

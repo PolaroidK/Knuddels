@@ -2,7 +2,7 @@
 
 Diese Anleitung führt dich unter Windows Schritt für Schritt durch die Installation und tägliche Nutzung. Du brauchst keine Programmierkenntnisse, keine Konsole und kein Git oder Node.js.
 
-**Version 1.0:** Extended Admincall, Extended EMS, Extended Photo Administration und Extended Forum. Die Versionsübersicht im Admincall-Fußbereich beschreibt alle vier Scripts; ausführliche Forum-Funktionen stehen im eigenen Abschnitt dieser Anleitung.
+**Version 1.0:** Extended Admincall, Extended EMS, Extended Photo Administration und Extended Forum. Der Admincall-Fußbereich nennt die installierte Version; ausführliche Forum-Funktionen stehen im eigenen Abschnitt dieser Anleitung.
 
 BrowserScripts ist der Bereich `project/browser-scripts` des privaten Repositories `PolaroidK/Knuddels`. Die vier fertigen Installationsdateien liegen direkt in **`project/browser-scripts/dist/Knuddels/`**, die bearbeitbaren Quellen in **`project/browser-scripts/project/src/`**. Für die Installation verwendest du immer die Dateien aus `dist/Knuddels/` des Bereichs.
 
@@ -472,6 +472,6 @@ Bei bewusst aktivierter DeepL-Übersetzung wird nur die ausgewählte Nachricht a
 
 Wenn es weiter hakt, notiere Scriptname, Seitentyp und Fehlermeldung. Mit **F12 → Console/Konsole** kannst du nach roten Fehlern schauen. Für die Diagnose genügt der relevante Fehlertext; keine Zugangsdaten oder vollständigen Meldungsinhalte teilen.
 
-## Entwicklung und Versionsübersicht
+## Entwicklung
 
-Die [Entwicklungsanleitung](ENTWICKLUNG.md) beschreibt Quellen, die vier Auslieferungsdateien, Tests und Veröffentlichung. Die einzige Changelog-Quelle liegt unter `project/src/changelog.html`; der Build bettet sie direkt in Admincall ein.
+Die [Entwicklungsanleitung](ENTWICKLUNG.md) beschreibt Quellen, die vier Auslieferungsdateien, Tests und Veröffentlichung. Änderungen stehen in [CHANGELOG.md](../../CHANGELOG.md).

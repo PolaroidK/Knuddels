@@ -137,8 +137,8 @@ ist ein Alias für `build/quickkeys/release-check`.
 Quellen und Build-Eingaben liegen unter `project/`, sämtliche temporären SDK-
 und Paketierungsdateien im Repository-Stamm unter `build/quickkeys/`. Ein
 dauerhafter `dist/`-Ordner entfällt; der Installer ist ausschließlich ein
-Release-Asset. `Start.cmd` in der Bereichswurzel ist der kurze Einstieg für den
-Quellstart und benötigt das SDK. Der Workflow `quickkeys-windows.yml` prüft
+Release-Asset. Der Quellstart mit SDK lautet
+`dotnet run --project project/KnuddelsHotkeys.csproj`. Der Workflow `quickkeys-windows.yml` prüft
 jede Änderung des Bereichs und veröffentlicht bei einem Tag `quickkeys/v<Version>`
 das geprüfte Setup.
 [Architektur](project/docs/ARCHITEKTUR.md),

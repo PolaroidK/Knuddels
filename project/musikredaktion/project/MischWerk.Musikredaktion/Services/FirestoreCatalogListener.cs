@@ -17,7 +17,7 @@ internal interface IMusicCatalogListener
 // Der Stream benutzt ausschließlich das vorhandene Firebase-Nutzertoken; keine Dienstkonto-Anmeldung.
 internal sealed class FirestoreCatalogListener(
     FirebaseOptions options, Func<bool, CancellationToken, Task<(string Token, DateTimeOffset ExpiresAt)>> token,
-    Uri? endpoint = null, string? documentPath = null) : IMusicCatalogListener
+    Uri? endpoint = null, string? documentPath = null, Func<DateTimeOffset?>? since = null) : IMusicCatalogListener
 {
     public async Task RunAsync(Action<MusicCatalogChange> changed, Action<MusicFeedState> state, CancellationToken cancellationToken)
     {
@@ -44,11 +44,17 @@ internal sealed class FirestoreCatalogListener(
                 var headers = new Metadata { { "authorization", "Bearer " + identity.Token },
                     { "x-goog-request-params", "database=" + Uri.EscapeDataString(database) } };
                 using var call = client.Listen(headers, cancellationToken: renewal.Token);
-                var target = new Target { TargetId = 1, Query = new Target.Types.QueryTarget
-                {
-                    Parent = database + "/documents",
-                    StructuredQuery = new StructuredQuery { From = { new StructuredQuery.Types.CollectionSelector { CollectionId = "musikredaktion_catalog" } } }
-                } };
+                var query = new StructuredQuery { From = { new StructuredQuery.Types.CollectionSelector { CollectionId = "musikredaktion_catalog" } } };
+                // Mit bestätigtem lokalem Katalog nur Dokumente ab dessen Änderungsstand beobachten:
+                // syncSharedMusic setzt updatedAt bei jeder Änderung einschließlich Löschvermerken.
+                if (resume.Length == 0 && since?.Invoke() is { } start)
+                    query.Where = new StructuredQuery.Types.Filter { FieldFilter = new StructuredQuery.Types.FieldFilter
+                    {
+                        Field = new StructuredQuery.Types.FieldReference { FieldPath = "updatedAt" },
+                        Op = StructuredQuery.Types.FieldFilter.Types.Operator.GreaterThanOrEqual,
+                        Value = new Value { TimestampValue = Google.Protobuf.WellKnownTypes.Timestamp.FromDateTimeOffset(start) }
+                    } };
+                var target = new Target { TargetId = 1, Query = new Target.Types.QueryTarget { Parent = database + "/documents", StructuredQuery = query } };
                 if (documentPath is not null)
                     target = new Target { TargetId = 1, Documents = new Target.Types.DocumentsTarget { Documents = { database + "/documents/" + documentPath } } };
                 if (resume.Length > 0) target.ResumeToken = resume;

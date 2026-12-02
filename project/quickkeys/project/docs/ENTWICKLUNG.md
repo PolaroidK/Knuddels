@@ -17,7 +17,7 @@ unter `tools/` lösen ihre Pfade relativ zur eigenen Lage auf. Pfadangaben in
 diesem Dokument beziehen sich auf die Bereichswurzel `project/quickkeys/`,
 `build/quickkeys/` liegt im Repository-Stamm.
 
-Start.cmd bleibt unverändert als Quellstart mit SDK erhalten; der normale Start
+Quellstart mit SDK: `dotnet run --project project/KnuddelsHotkeys.csproj`. Der normale Start
 kann UAC auslösen und ist kein automatisierter Prüfweg.
 
 ## Aufbau
@@ -68,8 +68,8 @@ CI überspringt keine Tests. Der tatsächlich erzeugte und vollständig geprüft
 Installer wird über eine SHA-256-geprüfte Kopie atomar bereitgestellt. Fremde
 Dateien bleiben erhalten. Vier Dateiprüfungen sichern Umlautpfade, vollständige
 Kopien, defekte Quellen, unbekannte vorhandene Installer und gesperrte Ziele ab.
-Gewöhnliche lokale Prüfstände und ersetzte eigene Dateien wandern in den
-Windows-Papierkorb. Produktive Sicherungsdateien sind keine Aufräumziele.
+Gewöhnliche lokale Prüfstände und ersetzte eigene Dateien werden über
+`Remove-QuickKeysPath` direkt gelöscht; ein Papierkorb ist nicht erforderlich. Produktive Sicherungsdateien sind keine Aufräumziele.
 
 ## Prüfen
 

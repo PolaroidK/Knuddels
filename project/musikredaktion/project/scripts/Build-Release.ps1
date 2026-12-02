@@ -16,8 +16,8 @@ try {
     }
     $OutputDirectory = [IO.Path]::GetFullPath($OutputDirectory)
     New-Item -ItemType Directory -Path $OutputDirectory -Force | Out-Null
-    $source = Join-Path $staging 'MischWerk-Musikredaktion-Setup-1.1.exe'
-    $destination = Join-Path $OutputDirectory 'MischWerk-Musikredaktion-Setup-1.1.exe'
+    $source = Join-Path $staging 'MischWerk-Musikredaktion-Setup-1.2.exe'
+    $destination = Join-Path $OutputDirectory 'MischWerk-Musikredaktion-Setup-1.2.exe'
     $temporary = $destination + '.' + [Guid]::NewGuid().ToString('N') + '.tmp'
     Copy-Item -LiteralPath $source -Destination $temporary
     if ((Get-FileHash -LiteralPath $source).Hash -ne (Get-FileHash -LiteralPath $temporary).Hash) { throw 'Installer-Kopie stimmt nicht mit dem geprüften Ergebnis überein.' }

@@ -64,10 +64,8 @@ try {
         if ((Get-FileHash -LiteralPath $pending -Algorithm SHA256).Hash -ne $expected) { throw 'Die geprüfte Auslieferung wurde nicht vollständig kopiert.' }
         [IO.File]::Move($pending,(Join-Path $releaseRoot $name),$true)
     } finally {
-        if (Test-Path -LiteralPath $pending) {
-            Add-Type -AssemblyName Microsoft.VisualBasic
-            [Microsoft.VisualBasic.FileIO.FileSystem]::DeleteFile($pending,'OnlyErrorDialogs','SendToRecycleBin')
-        }
+        # Eigene unvollständige Zwischenkopie direkt löschen.
+        if (Test-Path -LiteralPath $pending) { Remove-Item -LiteralPath $pending -Force }
     }
     Write-Host "Fertig und per SHA-256 geprüft: $(Join-Path $releaseRoot $name)"
 } finally {

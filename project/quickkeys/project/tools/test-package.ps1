@@ -46,5 +46,5 @@ try {
     Write-Host 'BESTANDEN: tatsächliches Setup unabhängig entpackt, alle Paketdateien bytegleich, passive WPF-Ansicht aus enthaltener EXE geprüft.'
 } finally {
     $env:DOTNET_BUNDLE_EXTRACT_BASE_DIR=$previous
-    Move-QuickKeysToRecycleBin -LiteralPath $work -AllowedRoot $paths.BuildRoot
+    Remove-QuickKeysPath -LiteralPath $work -AllowedRoot $paths.BuildRoot
 }

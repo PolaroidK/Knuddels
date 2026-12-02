@@ -11,7 +11,7 @@ const { loadBugReceiver } = require('./bugReceiverConfig');
 const { inspectDist } = require('./distInspection');
 const { preparePlayerNews } = require('./buildPlayerNews');
 const { releaseIdentity, writeReleaseMetadata } = require('./buildReleaseMetadata');
-const { recycleBuild } = require('./recycleBuild');
+const { removeBuild } = require('./removeBuild');
 const { AREA_ROOT, BUILD_ROOT } = require('./areaPaths');
 let preparedSources = new Map();
 
@@ -85,10 +85,6 @@ function isApproved3dVendorBundle(file) {
   return APPROVED_3D_VENDOR_BUNDLES.has(path.relative(CLIENT, file).split(path.sep).join('/'));
 }
 
-function isReleasedClientFile(file) {
-  return true;
-}
-
 function copyChecked(from, to, revision) {
   const extension = path.extname(from).toLowerCase();
   if (['.js', '.html', '.css', '.config', '.txt'].includes(extension)) {
@@ -137,7 +133,7 @@ function buildInto(target, receiver) {
       }
     });
   });
-  listFiles(CLIENT, CLIENT).filter((file) => file.indexOf('games/schach/client/') !== 0 && file.indexOf('games/knuddelturm/client/') !== 0 && isReleasedClientFile(file)).forEach((file) => {
+  listFiles(CLIENT, CLIENT).filter((file) => file.indexOf('games/schach/client/') !== 0 && file.indexOf('games/knuddelturm/client/') !== 0).forEach((file) => {
     const revision = revisionForFile(file, revisions), destination = path.join(target, 'www', path.extname(file) === '.html' ? releasedHtmlPath(file, revision) : file);
     copyChecked(path.join(CLIENT, file), destination, revision);
   });
@@ -165,12 +161,7 @@ function retireDistFile(file) {
   if (!relative || relative.startsWith('..') || path.isAbsolute(relative) || fs.lstatSync(file).isSymbolicLink()) {
     throw new Error('Ungültiger veralteter Auslieferungspfad.');
   }
-  const parked = path.join(BUILD, 'hog-discard-' + crypto.randomUUID());
-  fs.renameSync(file, parked);
-  try { recycleBuild(parked); } catch (error) {
-    if (fs.existsSync(parked)) fs.renameSync(parked, file);
-    throw error;
-  }
+  removeBuild(file);
 }
 
 function copyChangedFiles(source, target) {
@@ -230,7 +221,7 @@ function removeBuildTemporary(directory) {
   if (!relative || relative.startsWith('..') || path.isAbsolute(relative)) {
     throw new Error('Ungültiger temporärer Buildpfad.');
   }
-  recycleBuild(directory);
+  removeBuild(directory);
 }
 
 function main() {

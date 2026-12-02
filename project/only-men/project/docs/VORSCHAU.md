@@ -32,22 +32,18 @@ auch bei Fehlern geschlossen. Die versionierte Vorschau bleibt unverändert.
 ## Geprüfte Aufnahme übernehmen
 
 Zuerst das neue Bild öffnen und sichtbare Texte, Bilder, Beschnitt sowie das Fehlen
-privater Daten prüfen. Erst nach einer erfolgreichen Aufnahme die alte Vorschau in
-den Windows-Papierkorb verschieben und die neue übernehmen:
+privater Daten prüfen. Erst nach einer erfolgreichen Aufnahme die alte Vorschau durch
+die neue ersetzen; der bisherige Stand bleibt über die Git-Historie nachvollziehbar:
 
 ```powershell
-Add-Type -AssemblyName Microsoft.VisualBasic
 $previewSource = (Resolve-Path -LiteralPath '../../build/only-men/readme-preview/onlymen-entdecken-beispieldaten.png').Path
 $previewTarget = [IO.Path]::GetFullPath((Join-Path (Get-Location) 'project/docs/screenshots/onlymen-entdecken-beispieldaten.png'))
-if (Test-Path -LiteralPath $previewTarget) {
-    [Microsoft.VisualBasic.FileIO.FileSystem]::DeleteFile($previewTarget, [Microsoft.VisualBasic.FileIO.UIOption]::OnlyErrorDialogs, [Microsoft.VisualBasic.FileIO.RecycleOption]::SendToRecycleBin)
-}
-Copy-Item -LiteralPath $previewSource -Destination $previewTarget
+Copy-Item -LiteralPath $previewSource -Destination $previewTarget -Force
 ```
 
 Danach `npm run check:structure --prefix project` ausführen und das Bild gemeinsam
 mit den betreffenden Quellen zur Versionskontrolle vormerken. Vorübergehende
-Aufnahmeausgaben nach Abschluss über den Papierkorb bereinigen. Der Workflow
+Aufnahmeausgaben nach Abschluss direkt löschen. Der Workflow
 `only-men-ci.yml` erzeugt dieselbe Vorschau als Funktionsprüfung, überschreibt jedoch
 keine Quellen und lädt keine Actions-Artefakte hoch. Die isolierte Aufnahme belegt keine Abnahme
 im echten Knuddels-Client.

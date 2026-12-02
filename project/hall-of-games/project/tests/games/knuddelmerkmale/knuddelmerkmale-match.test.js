@@ -29,6 +29,6 @@ test('die KI wählt in allen Stufen legale Aktionen und vermeidet einen Sofortge
   ['easy', 'medium', 'hard'].forEach((level) => { const { match, computer, active } = start(); active.players[1].computer = true; active.phase = 'choose'; active.turn = '2'; const plan = computer.plan(active, level, 2); assert.ok(active.available.includes(plan.piece)); assert.equal(match.choose(2, plan.piece).error, undefined); });
 });
 test('liefert PNG-Brett, 16 Figuren, Katalogmotiv und Nicklisten-Icon', () => {
-  const client = path.resolve(__dirname, '..', '..', '..', 'src', 'client'); const pieces = path.join(client, 'games', 'knuddelmerkmale', 'assets', 'pieces');
-  assert.equal(fs.existsSync(path.join(client, 'games', 'knuddelmerkmale', 'assets', 'knuddelmerkmale-board.png')), true); assert.equal(fs.readdirSync(pieces).filter((file) => /\.png$/.test(file)).length, 16); assert.equal(fs.existsSync(path.join(client, 'assets', 'game-art', 'knuddelmerkmale.png')), true); assert.equal(fs.existsSync(path.join(client, 'assets', 'nicklist', 'knuddelmerkmale.png')), true);
+  const client = path.resolve(__dirname, '..', '..', '..', 'src', 'client'); const pieces = path.join(client, 'games', 'knuddelmerkmale', 'assets', 'pieces', 'proportional-v2');
+  assert.equal(fs.existsSync(path.join(client, 'games', 'knuddelmerkmale', 'assets', 'knuddelmerkmale-board-v2.png')), true); Array.from({ length: 16 }, (_, index) => assert.equal(fs.existsSync(path.join(pieces, 'knuddelmerkmal-' + index + '.png')), true)); assert.equal(fs.existsSync(path.join(client, 'assets', 'game-art', 'knuddelmerkmale.png')), true); assert.equal(fs.existsSync(path.join(client, 'assets', 'nicklist', 'knuddelmerkmale.png')), true);
 });

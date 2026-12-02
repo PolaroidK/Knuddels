@@ -17,7 +17,7 @@ const child = spawn(process.execPath, [server, DIST], {
     ...process.env,
     EMULATOR_RUNTIME_DATA_ROOT: path.join(BUILD, 'emulator-data'),
     EMULATOR_REPORTS_DIR: path.join(BUILD, 'emulator-reports'),
-    EMULATOR_SKIP_LOCAL_DELIVERY: '1', EMULATOR_HOST: '127.0.0.1'
+    EMULATOR_HOST: '127.0.0.1'
   }
 });
 child.on('error', error => { console.error('Emulator konnte nicht starten: ' + error.message); process.exitCode = 1; });

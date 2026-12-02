@@ -16,8 +16,7 @@ KCode Studio ist der Bereich `project/kcode-studio` des gemeinsamen Repositories
 `project/kcode-studio/project`; die Skripte lösen Bereichswurzel und
 Repository-Stamm selbst auf und hängen nicht vom Aufrufverzeichnis ab.
 
-`Start-KCode-Anzeiger.cmd` in der Bereichswurzel bleibt als Quellstart erhalten.
-Er benötigt das SDK und installiert nichts.
+Quellstart mit SDK, ohne Installation: `dotnet run --project project/KCodeStudio.csproj`.
 
 ## Aufbau
 
@@ -100,7 +99,8 @@ Vier Dateiprüfungen sichern vollständige Kopien einschließlich Umlautpfaden,
 Erhalt fremder Dateien, defekte Quellen, unbekannte vorhandene Installer und
 gesperrte Ziele ab. Erst danach wird das fertige Setup über eine vollständig
 geprüfte temporäre Kopie atomar übernommen. Ersetzte eigene Installer und
-lokale Prüfstände wandern in den Windows-Papierkorb.
+lokale Prüfstände werden über `Remove-KCodePath` direkt gelöscht; ein
+Papierkorb ist nicht erforderlich.
 
 ## Vorschau
 

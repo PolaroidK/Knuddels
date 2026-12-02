@@ -22,7 +22,7 @@ Die Vorschau (`scripts/studio-preview.cjs`) verwendet ein isoliertes Profil, syn
 ./project/scripts/prepare-firebase-config.ps1 -ConfigPath "<eigene öffentliche Firebase-Clientkonfiguration.json>"
 npm --prefix project run ffmpeg:prepare
 npm --prefix project run audio:publish
-./Start-Mischwerk.cmd
+npm --prefix project start
 ```
 
 Die Konfiguration enthält ausschließlich `apiKey` und `projectId` und wird nach `build/live-studio/config/firebase-config.json` geschrieben. Das feste Projekt heißt **radio-mischwerk**; seine öffentlichen Clienteinstellungen sind beim Projektverantwortlichen erhältlich. Die Anmeldung verlangt weiterhin ein freigegebenes Konto. Ein Fork erhält durch das Klonen keine Kontorechte. `MISCHWERK_FIREBASE_CONFIG_JSON` ist der alternative Konfigurationsweg. DJ-Passwörter, Sitzungstoken und private Signierschlüssel gehören nicht zu den Build-Eingaben.
@@ -108,21 +108,7 @@ Der Adapter erhält die Reihenfolge von readdir und relative build/-Pfade. Verze
 
 `test:build-dependencies` führt beide wirklichen node-gyp-build-Verbraucher mit synthetischem config.gypi und kontrolliertem Prozessstart aus. Es prüft Solutionauswahl, Make-Ausweichweg, Unicode, Reihenfolge, Verzeichnisse und unbekannte Muster. Der Unterprozess ist dabei kontrolliert; daraus folgt kein neuer C++-Compiler-Nachweis. Dateisymlink-Metadaten und ein zwischen Lesen und stat verschwundenes Ziel werden an einer kontrollierten FS-Grenze mit echten Zieldateien geprüft, weil Windows hier die Anlage von Dateisymlinks ohne zusätzliche Systemrechte ablehnt.
 
-Die zusätzliche einmalige ReDoS-Gegenprobe verwendet den tatsächlichen bisherigen Parser 4.0.7 in einem auf 1,5 Sekunden begrenzten Kindprozess: `+(*a)` gegen 40 a-Zeichen und ein abschließendes Ausrufezeichen läuft in die Zeitgrenze. Der Adapter weist dasselbe Muster unmittelbar ab. MISCHWERK_REDOS_BASELINE aktiviert diesen isolierten Vergleich ausdrücklich; ohne die Variable wird er übersprungen, sodass reguläre Builds keinen verwundbaren Parser benötigen. Die dauerhafte Regression prüft die unmittelbare Ablehnung weiterhin.
-
-Die optionale Gegenprobe lässt sich nach der normalen Werkzeugvorbereitung aus der Bereichswurzel project/live-studio wiederholen, ohne eine Anwendungsabhängigkeit zu ändern:
-
-```powershell
-$comparison = Join-Path $PWD '../../build/live-studio/test-work/picomatch-counterprobe'
-New-Item -ItemType Directory -Path $comparison -Force | Out-Null
-npm pack picomatch@4.0.7 --ignore-scripts --pack-destination $comparison
-tar -xf (Join-Path $comparison 'picomatch-4.0.7.tgz') -C $comparison
-$env:MISCHWERK_REDOS_BASELINE = Join-Path $comparison 'package'
-try { npm --prefix project run test:build-dependencies }
-finally { Remove-Item Env:MISCHWERK_REDOS_BASELINE }
-```
-
-Das veröffentlichte Originalarchiv besitzt SHA-512-Integrität `sha512-qcJu88Q2IWqJsDD529JKMdwGm/dvInW4HvQnRwiH9JtihJvzGOscDtHE3x1pBKeUOTysQ8kVmLnJ2kJu7yhcGA==`; die npm-Ausgabe beziehungsweise der Archivdigest ist damit abzugleichen. Diese isolierten Vergleichsdateien anschließend über den Papierkorb aufräumen. Sie gehören weder in die Lockdateien noch in das Produktpaket.
+Die dauerhafte Regression prüft, dass der Adapter das ReDoS-Muster `+(*a)` unmittelbar abweist. Ein zusätzlicher Vergleich mit dem verwundbaren Parser picomatch 4.0.7 in einem zeitbegrenzten Kindprozess läuft nur, wenn `MISCHWERK_REDOS_BASELINE` auf ein entpacktes Paket dieser Version zeigt; ohne die Variable wird er übersprungen.
 
 Frische Installationen beider Werkzeugstände, vollständige Audits, der reguläre Installerbau und der Pakettest sind getrennte Nachweise. Die bisherigen Installergates bleiben aktiv. Eine lokale fertige Setup-Datei erlaubt keine persönliche Installation, Veröffentlichung oder produktive Firebase-/Knuddels-Umschaltung.
 

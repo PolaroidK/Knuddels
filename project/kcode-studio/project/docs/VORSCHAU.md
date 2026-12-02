@@ -18,8 +18,8 @@ Die Aufnahme ist 1080 × 800 Pixel bei 96 DPI groß und liegt unter
 `docs/screenshots/kcode-studio-vorschau.png`; UEBERBLICK.md in der
 Bereichswurzel zeigt sie als aktuelle Vorschau. Erst eine vollständig
 erzeugte PNG ersetzt das vorherige Bild. Vorheriges Bild und temporäre Daten
-entstehen unter `build/kcode-studio/` im Repository-Stamm und wandern lokal in
-den Windows-Papierkorb. Normale Tests erzeugen kein dauerhaftes Vorschaubild.
+entstehen unter `build/kcode-studio/` im Repository-Stamm und werden danach
+direkt gelöscht. Normale Tests erzeugen kein dauerhaftes Vorschaubild.
 
 Die Aufnahme belegt diesen konkreten Zustand. Sie ersetzt keine Abnahme
 anderer DPI-Stufen, nativer Dialoge, Zwischenablage oder der Anzeige im

@@ -1,4 +1,4 @@
-# Knuddels QuickKeys 1.0 – Starter-Release
+Knuddels QuickKeys 1.0 – Starter-Release
 
 Vollständiger bisheriger C#/WPF-Funktionsstand als einheitlicher Starter 1.0:
 globale QuickKeys, bearbeitbare Textbausteine, Merkhilfe, Teamleiter-Menü,

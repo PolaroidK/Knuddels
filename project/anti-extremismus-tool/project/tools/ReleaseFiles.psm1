@@ -13,7 +13,9 @@ function Get-AetPaths {
     }
 }
 
-function Move-AetToRecycleBin {
+function Remove-AetPath {
+    <# Löscht eine eigene Datei oder einen eigenen Ordner direkt; ein Papierkorb ist nicht erforderlich.
+       Das aufgelöste Ziel muss unterhalb von AllowedRoot liegen, Verknüpfungen werden nicht verfolgt. #>
     param([Parameter(Mandatory)][string]$LiteralPath,[Parameter(Mandatory)][string]$AllowedRoot)
     $path=[IO.Path]::GetFullPath($LiteralPath)
     $boundary=[IO.Path]::GetFullPath($AllowedRoot).TrimEnd('\','/')
@@ -23,16 +25,15 @@ function Move-AetToRecycleBin {
         if((Test-Path -LiteralPath $item) -and ((Get-Item -LiteralPath $item -Force).Attributes -band [IO.FileAttributes]::ReparsePoint)) { throw 'Verknüpfungen sind keine Bereinigungsziele.' }
         if($item -eq $boundary) { break }
     }
-    if($env:GITHUB_ACTIONS -eq 'true' -and $env:RUNNER_ENVIRONMENT -eq 'github-hosted') {
-        # Ausschließlich eigene Arbeitsdateien des wegwerfbaren GitHub-Runners.
-        Remove-Item -LiteralPath $path -Recurse -Force
-    } else {
-        if(-not $IsWindows) { throw 'Für gewöhnliche lokale Dateien ist der Windows-Papierkorb erforderlich.' }
-        Add-Type -AssemblyName Microsoft.VisualBasic
-        if(Test-Path -LiteralPath $path -PathType Container) {
-            [Microsoft.VisualBasic.FileIO.FileSystem]::DeleteDirectory($path,'OnlyErrorDialogs','SendToRecycleBin')
-        } else {
-            [Microsoft.VisualBasic.FileIO.FileSystem]::DeleteFile($path,'OnlyErrorDialogs','SendToRecycleBin')
+    # Ein gerade beendeter Kindprozess (etwa der Selbsttest der entpackten EXE) kann Handles noch kurz halten;
+    # deshalb wenige Wiederholungen, bevor der Fehler durchgereicht wird.
+    for($attempt=1;;$attempt++) {
+        try {
+            Remove-Item -LiteralPath $path -Recurse -Force -ErrorAction Stop
+            break
+        } catch {
+            if($attempt -ge 5) { throw }
+            Start-Sleep -Seconds 2
         }
     }
 }
@@ -76,11 +77,11 @@ function Publish-AetInstaller {
             [IO.File]::Replace($candidate,$target,(Join-Path $stage 'previous.exe'))
         } else { [IO.File]::Move($candidate,$target) }
         if((Get-FileHash -LiteralPath $target -Algorithm SHA256).Hash -ne $hash) { throw 'Bereitgestellte Auslieferung ist verändert.' }
-        foreach($file in $old) { if($file.FullName -ne $target) { Move-AetToRecycleBin -LiteralPath $file.FullName -AllowedRoot $output } }
+        foreach($file in $old) { if($file.FullName -ne $target) { Remove-AetPath -LiteralPath $file.FullName -AllowedRoot $output } }
         Write-Host "Geprüfte Auslieferung: $target"
         Write-Host "SHA-256: $hash"
         return $target
-    } finally { Move-AetToRecycleBin -LiteralPath $stage -AllowedRoot $output }
+    } finally { Remove-AetPath -LiteralPath $stage -AllowedRoot $output }
 }
 
 function Invoke-AetNativeTest {
@@ -93,4 +94,4 @@ function Invoke-AetNativeTest {
     } finally { $env:DOTNET_BUNDLE_EXTRACT_BASE_DIR=$previous }
 }
 
-Export-ModuleMember -Function Get-AetPaths,Move-AetToRecycleBin,Assert-AetInstaller,Publish-AetInstaller,Invoke-AetNativeTest
+Export-ModuleMember -Function Get-AetPaths,Remove-AetPath,Assert-AetInstaller,Publish-AetInstaller,Invoke-AetNativeTest

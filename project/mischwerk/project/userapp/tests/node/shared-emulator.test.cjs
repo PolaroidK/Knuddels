@@ -66,7 +66,7 @@ function create(t) {
 }
 
 test('Gemeinsamer Emulator ist alleiniger Benutzerstart mit expliziter MischWerk-Appquelle', () => {
-  const config = launchConfiguration({ EMULATOR_SKIP_LOCAL_DELIVERY: '1' });
+  const config = launchConfiguration({});
   assert.equal(config.arguments[0], path.join(emulator, 'server.js'));
   assert.equal(config.arguments[1], path.resolve(__dirname, '../../app'));
   assert.equal(config.options.env.EMULATOR_HOST, '127.0.0.1');
@@ -108,7 +108,7 @@ test('Zentrale Emulatoroberfläche öffnet echte Radio- und Verwaltungsframes oh
   const { spawn } = require('node:child_process');
   const { chromium } = require('playwright');
   const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'MischWerk-Shared-UI-'));
-  const configuration = launchConfiguration({ ...process.env, EMULATOR_SKIP_LOCAL_DELIVERY: '1',
+  const configuration = launchConfiguration({ ...process.env,
     EMULATOR_RUNTIME_DATA_ROOT: directory, EMULATOR_REPORTS_DIR: directory, MISCHWERK_TEST_UPLOAD: app });
   const child = spawn(configuration.executable, configuration.arguments, { ...configuration.options, stdio: ['ignore', 'pipe', 'pipe'] });
   let output = '', browser;

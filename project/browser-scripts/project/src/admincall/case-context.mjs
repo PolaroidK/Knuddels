@@ -17,8 +17,6 @@ class BaseVariables
     // Dieselbe strikte Rollenlogik wie beim Detailabruf verwenden. Eine bereits
     // angewandte eigene Nickfarbe darf die Person nicht unauffindbar machen.
     this.reportedUser = caseAnalysis.selectReported(caseAnalysis.readProfiles(document, location.href))?.nick || '';
-    // Der Build bettet die private Versionsübersicht aus project/src/changelog.html ein.
-    this.changeLogHtml = /*__BROWSER_SCRIPTS_CHANGELOG__*/ "";
     // get report type from report details
     var $reportType = $("h3:contains('Typ:')").last();
     var reportTypeText = $reportType.text().replace(/\u00a0/g, ' ').trim();

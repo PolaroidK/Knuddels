@@ -8,9 +8,9 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <AssemblyName>MischWerk.Musikredaktion</AssemblyName>
     <RootNamespace>MischWerk.Musikredaktion</RootNamespace>
-    <Version>1.1</Version>
-    <AssemblyVersion>1.1.0.0</AssemblyVersion>
-    <FileVersion>1.1.0.0</FileVersion>
+    <Version>1.2</Version>
+    <AssemblyVersion>1.2.0.0</AssemblyVersion>
+    <FileVersion>1.2.0.0</FileVersion>
     <Product>MischWerk Musikredaktion</Product>
     <Authors>Radio MischWerk</Authors>
     <ApplicationIcon>Assets\MischWerk-Freigestellt.ico</ApplicationIcon>
@@ -21,6 +21,7 @@
     <PackageReference Include="taglibsharp" Version="2.3.0" />
     <PackageReference Include="Google.Cloud.Firestore.V1" Version="4.6.0" />
     <PackageReference Include="Grpc.Net.Client" Version="2.85.0" />
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="10.0.15" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Aufbereitung.Core\Aufbereitung.Core.csproj" />
@@ -38,7 +39,7 @@
     <None Include="Assets\MischWerk-Freigestellt.ico" Link="MischWerk-Musikredaktion.ico" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
     <None Include="../../../../build/musikredaktion/firebase-client.json" Link="Einrichtung/firebase-client.json" CopyToPublishDirectory="PreserveNewest" Condition="Exists('../../../../build/musikredaktion/firebase-client.json')" />
     <None Include="../../../../build/musikredaktion/genre-auszug/discogs-genres.bin" Link="Genre/discogs-genres.bin" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" Condition="Exists('../../../../build/musikredaktion/genre-auszug/discogs-genres.bin')" />
-    <None Include="..\licenses\LGPL-2.1.txt;..\licenses\Apache-2.0.txt;..\licenses\Protobuf-BSD-3.txt;..\licenses\Newtonsoft-MIT.txt"
+    <None Include="..\licenses\LGPL-2.1.txt;..\licenses\Apache-2.0.txt;..\licenses\Protobuf-BSD-3.txt;..\licenses\Newtonsoft-MIT.txt;..\licenses\Microsoft-Data-Sqlite-MIT.txt"
           Link="Lizenzen\%(Filename)%(Extension)" CopyToPublishDirectory="PreserveNewest" />
     <None Include="..\..\THIRD_PARTY_NOTICES.md" Link="Lizenzen\THIRD-PARTY-NOTICES.md" CopyToPublishDirectory="PreserveNewest" />
     <None Include="..\licenses\sources\*.zip"

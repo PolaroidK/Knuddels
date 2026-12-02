@@ -4,7 +4,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
-const { recycleBuild } = require('./recycleBuild');
+const { removeBuild } = require('./removeBuild');
 const { BUILD: build, DIST: dist, EMULATOR } = require('./areaPaths');
 const { AppRunner } = require(path.join(EMULATOR, 'runtime', 'appRunner'));
 fs.mkdirSync(build, { recursive: true });
@@ -115,5 +115,5 @@ try {
   runner.shutdown();
   const relative = path.relative(build, path.resolve(temporary));
   assert(relative && !relative.startsWith('..') && !path.isAbsolute(relative), 'Isolierter Build-Testpfad');
-  recycleBuild(temporary);
+  removeBuild(temporary);
 }

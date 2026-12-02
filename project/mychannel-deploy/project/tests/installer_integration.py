@@ -11,7 +11,7 @@ import winreg
 AREA_ROOT = Path(__file__).resolve().parents[2]
 BUILD_ROOT = AREA_ROOT.parents[1] / "build" / "mychannel-deploy"
 sys.path.insert(0, str(AREA_ROOT / "project/tools"))
-from recycle import recycle
+from remove_path import remove_path
 
 
 def run_gui(command, timeout):
@@ -96,8 +96,8 @@ def main():
         if process is not None and process.poll() is None:
             process.kill(); process.wait(timeout=20)
         if sentinel.exists():
-            recycle(sentinel, local)
-        recycle(work, BUILD_ROOT)
+            remove_path(sentinel, local)
+        remove_path(work, BUILD_ROOT)
 
 
 if __name__ == "__main__":

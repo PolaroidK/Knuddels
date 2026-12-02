@@ -21,22 +21,33 @@ public sealed partial class FirebaseMusicRepository
         if (_catalogListener is null || _disposed) return;
         var cancellation = new CancellationTokenSource();
         _catalogCancellation = cancellation;
+        // Der Katalogspeicher erfährt jede Meldung vor der Ablaufsteuerung; so kann kein Abgleich
+        // eine gemeldete, aber noch nicht nachgelesene Fassung übersehen.
+        var catalog = _cloud.Catalog;
+        catalog.StartTracking();
+        void CatalogChanged(MusicCatalogChange change) { catalog.Report(change); changed(change); }
+        void CatalogState(MusicFeedState value) { catalog.FeedState(value); state(value); }
         _catalogTask = Task.Run(async () =>
         {
             try
             {
                 Task accessTask = _accessListener?.RunAsync(change =>
                 {
-                    if (_versions.AcceptAccessChange(change)) changed(new("", 0, Reset: true));
+                    if (_versions.AcceptAccessChange(change)) CatalogChanged(new("", 0, Reset: true));
                 }, value => { if (value is MusicFeedState.AccessDenied or MusicFeedState.Reconnecting) state(value); }, cancellation.Token) ?? Task.CompletedTask;
-                await Task.WhenAll(_catalogListener.RunAsync(changed, state, cancellation.Token), accessTask);
+                await Task.WhenAll(_catalogListener.RunAsync(CatalogChanged, CatalogState, cancellation.Token), accessTask);
             }
             catch (OperationCanceledException) when (cancellation.IsCancellationRequested) { }
-            catch (Exception) { if (!cancellation.IsCancellationRequested) state(MusicFeedState.Reconnecting); }
+            catch (Exception) { if (!cancellation.IsCancellationRequested) CatalogState(MusicFeedState.Reconnecting); }
+            finally { if (ReferenceEquals(_catalogCancellation, cancellation)) catalog.StopTracking(); }
         });
     }
 
     internal bool NeedsCloudMusicUpdate(MusicCatalogChange change) => _versions.NeedsUpdate(change);
+    /// <summary>Vom Änderungsstream gesicherter Katalog; für Prüfungen der Kostengrenzen sichtbar.</summary>
+    internal MusicCatalogCache CatalogCache => _cloud.Catalog;
+    /// <summary>Cloudzugriff für Mess- und Kostenprüfungen.</summary>
+    internal FirebaseMusicCloudClient CloudClient => _cloud;
 
     // Nur tatsächlich gemeldete Dateien lesen; eigene Schreibereignisse werden am bestätigten Hash erkannt.
     internal Task<bool> HasLocalMusicChangesAsync(string musicDirectory, IReadOnlySet<string> paths, CancellationToken ct = default) =>

@@ -1,13 +1,18 @@
-# Änderungsprotokoll
+# Änderungen
 
-## 1.0 / Build 1 – 30. November 2026 (Monorepo)
+## Noch nicht veröffentlicht
+
+- Entwicklungswerkzeuge löschen eigene Build-, Prüf- und Vorschaubestände unter `build/michasecke/` direkt statt über den Papierkorb (`tools/remove-build.js` ersetzt `tools/recycle-build.js`); Pfadprüfung und Verknüpfungsschutz bleiben, der FTP-Löschplan ist unverändert.
+- Ungenutzte Altbestände entfernt: neun nicht eingebundene Wohnzimmer-PNGs (`cat-sofa-contact-*`, `living-fire`, `living-sofa-foreground-*`), der Persistenzschlüssel `profileTracks` und die wirkungslose Emulator-Variable `EMULATOR_SKIP_LOCAL_DELIVERY`; Doku ohne Playlist- und WAV-Erwähnung.
+
+## Version 1.0 / Build 1 – 30. November 2026 – Monorepo
 
 - In das gemeinsame Repository `PolaroidK/Knuddels` als Bereich `project/michasecke` übernommen; Tag-Schema `michasecke/v<Version>`, Workflow `michasecke-ci.yml`, temporäre Ausgaben unter `build/michasecke/`.
 - Gemeinsame Emulator-Laufzeit (`project/emulator/project/Emulator`) und gemeinsame API-Submodule (`project/api`) statt eigener Submodule; Emulator-Verteilung entfällt.
 - Strukturprüfung auf die Bereichswurzel umgestellt; historisches Prüfprotokoll als Altbestand entfernt.
 - Produktfunktionen, Version 1.0 / Build 1 und die Produktfunktionen sind unverändert.
 
-## 1.0 / Build 1 – 14. November 2026
+## Version 1.0 / Build 1 – 14. November 2026
 
 - Vollständigen bisherigen Funktionsstand als einzigen Starter-Commit mit Versionstag zusammengeführt.
 - Standard und kanonische lokale Agentenregeln übernommen; echte reproduzierbare Vorschau unter project/docs/.

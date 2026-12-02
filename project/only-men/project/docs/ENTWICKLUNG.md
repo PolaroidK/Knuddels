@@ -44,7 +44,7 @@ Der Build prüft die Konsistenz der Versionsangaben und erzeugt die interne Vers
 
 Im FTP-Uploadordner werden keine Transport-ZIPs, Zusatzmanifeste, Prüfsummenlisten oder sonstigen Nutzerbeilagen erzeugt. Die externe Freigabedatei gehört ausschließlich zur persönlichen Übergabe an MyChannel Deploy und wird nicht hochgeladen. Ein tatsächlicher FTP-Upload erfolgt nur im gesonderten Übertragungsauftrag.
 
-Der vorherige FTP-Stand und die Kandidaten werden nach einer erfolgreichen Übergabe lokal über den Papierkorb bereinigt. Windows benötigt dafür Windows PowerShell und Microsoft.VisualBasic; Linux `gio trash`, macOS Finder. Ohne verfügbaren Papierkorb bleibt der Restbestand erhalten und der Aufruf meldet einen Fehler. Nur eigene temporäre Dateien wegwerfbarer GitHub-Hosted-Runner werden direkt entfernt.
+Der vorherige FTP-Stand und die Kandidaten werden nach einer erfolgreichen Übergabe lokal über `project/tools/removeBuild.js` direkt gelöscht; ein Papierkorb ist nicht erforderlich. Das Werkzeug prüft vorher den aufgelösten absoluten Pfad, löscht nur unterhalb von `build/only-men/` und folgt keinen Verknüpfungen.
 
 ## Prüfen
 
@@ -69,11 +69,11 @@ Die lokale Abnahme verwendet Edge und den repository-eigenen Node-Emulator. Eine
 
 ### Plattformabgleich und Prüfung der Verwaltung
 
-Die betroffenen Zugriffe wurden am 3. November 2026 mit den lokalen Referenzen und der aktuellen offiziellen Dokumentation abgeglichen: [User](https://developer.knuddels.de/docs/classes/User.html), [UserAccess](https://developer.knuddels.de/docs/classes/UserAccess.html), [RootAppInstance](https://developer.knuddels.de/docs/classes/RootAppInstance.html) [Client.HostFrame](https://developer.knuddels.de/docs/classes/Client.HostFrame.html) sowie [Benutzer und Nachrichten](https://github.com/knuddelsgmbh/UserApps/wiki/Benutzer-und-Nachrichten). Die API erlaubt private Online-Nachrichten und Post an Offline-Nutzer; `eachAccessibleUser` besitzt einen Abschluss-Callback.
+Maßgeblich für die betroffenen Zugriffe sind die lokalen Referenzen und die offizielle Dokumentation: [User](https://developer.knuddels.de/docs/classes/User.html), [UserAccess](https://developer.knuddels.de/docs/classes/UserAccess.html), [RootAppInstance](https://developer.knuddels.de/docs/classes/RootAppInstance.html), [Client.HostFrame](https://developer.knuddels.de/docs/classes/Client.HostFrame.html) sowie [Benutzer und Nachrichten](https://github.com/knuddelsgmbh/UserApps/wiki/Benutzer-und-Nachrichten). Die API erlaubt private Online-Nachrichten und Post an Offline-Nutzer; `eachAccessibleUser` besitzt einen Abschluss-Callback.
 
 Nach `npm run build --prefix project` prüft `npm test --prefix project` Rechte, Sessionbindung, Meldungsseiten, Begrüßungszeiten, wiederholte Beitritte, Abos, Widerruf während eines Versandlaufs, Online-/Postzustellung, Zustellfehler, Ereignisgrößen, Partnerpausen, Zeitpläne und Updateschutz. `npm run audit:platform --prefix project` prüft zusätzlich den Auslieferungsstand. `project/tools/testPlatformClient.js` prüft den echten Clientcode mit Edge und einer lokalen Plattformnachbildung; Playwright ist unter project/ als festgelegte Entwicklungsabhängigkeit enthalten. Ein echter Knuddels-Test und ein FTP-Upload sind getrennte Schritte.
 
-Die HOG-Komponenten dienten als lokale Lesereferenz für Auswahl, Varianten, Entwürfe, Bestätigungen und Nachrichtenreihen. OnlyMen importiert keine HOG-Dateien. Öffentliche Begrüßungen bleiben auf aktive Teilnehmer mit Einwilligung beschränkt und beachten Wiederholungs- und Sichtbarkeitseinstellungen; diese bewusst beibehaltenen OnlyMen-Regeln stammen nicht aus der HOG-Referenz.
+Öffentliche Begrüßungen bleiben auf aktive Teilnehmer mit Einwilligung beschränkt und beachten Wiederholungs- und Sichtbarkeitseinstellungen.
 
 ## Vorschau
 
@@ -129,19 +129,5 @@ Freigabedatei beobachten, den App-Ordner vollständig dagegen prüfen und eine n
 verifizierte lokale Kopie automatisch zum zugeordneten FTP-Ziel übertragen. Zusätzliche oder
 fehlende Dateien, abweichende Prüfsummen und Teilablagen sperren die Übertragung; identische
 bereits übertragene Inhalte werden nicht erneut hochgeladen. Die Implementierung, die passende
-`ftp.md`-Zuordnung und Aktivierung bleiben ein gesonderter Auftrag. Der bestehende optionale
-FTP-Watcher wird hierfür nicht gestartet.
-
-## Grenze des vorhandenen automatischen FTP-Watchers
-
-`project/tools/onlymen-auto-upload.ps1` ist ein optionaler bestehender Windows-Watcher.
-Er liest bei ausdrücklichem Start die gewählte FileZilla-Verbindung und beobachtet
-den früheren Ordner `project/only-men/dist`, der nicht mehr besteht; ein Start bricht deshalb
-mit „Projektordner nicht gefunden“ ab. Seine derzeitige Implementierung unterstützt ausschließlich
-unverschlüsseltes FTP (`FtpWebRequest` ohne TLS). Sie ist kein Nachweis eines geschützten
-Transportwegs. Das unveränderte Altverfahren ist vom lokalen Build und allen beschriebenen
-Prüfungen getrennt; es wird nicht gestartet oder konfiguriert und liest keine
-FileZilla-Daten. Der vorgesehene Nachfolger ist MyChannel Deploy. Eine Umstellung benötigt
-den nachgewiesenen Protokollvertrag des konkreten Zielservers und isolierte
-Übertragungsprüfungen. Ohne diesen Nachweis wird hier keine gesicherte produktive
-Auslieferung bestätigt.
+`ftp.md`-Zuordnung und Aktivierung bleiben ein gesonderter Auftrag. Ein eigenes
+Uploadskript gibt es im Bereich nicht; die Übertragung übernimmt allein MyChannel Deploy.

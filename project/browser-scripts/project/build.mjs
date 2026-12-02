@@ -2,7 +2,7 @@ import { mkdirSync, mkdtempSync, readFileSync, readdirSync, writeFileSync, renam
 import { resolve, join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
-import { recycleBuild } from './tools/recycle-build.mjs';
+import { removeBuild } from './tools/remove-build.mjs';
 import { bundleModules } from './tools/bundle-modules.mjs';
 import { validateWarningCollection } from './src/warning-format.mjs';
 
@@ -131,10 +131,7 @@ export function build({ check = false, directory = root } = {}) {
   const files = entries.map(entry => entry.name);
   const unlistedScripts = readdirSync(sourceDirectory).filter(name => /\.js$/i.test(name) && !files.includes(name));
   if (unlistedScripts.length) throw new Error('Nicht registrierte Scriptquellen: ' + unlistedScripts.join(', '));
-  const changelog = readFileSync(join(sourceDirectory, 'changelog.html'));
   const text = bytes => new TextDecoder('utf-8', { fatal: true }).decode(bytes).replace(/\r\n?/g, '\n');
-  const fragment = text(changelog);
-  if (!/^<div class="changelog-content">/.test(fragment) || /<script\b|\son[a-z]+\s*=|javascript:/i.test(fragment)) throw new Error('Ungültiger lokaler Changelog.');
   const sources = entries.map(entry => ({
     ...entry,
     content: Buffer.from(text(readFileSync(join(sourceDirectory, entry.name))), 'utf8'),
@@ -146,7 +143,6 @@ export function build({ check = false, directory = root } = {}) {
   const styles = Object.fromEntries(['ac_base.css', 'ac_light.css', 'ac_dark.css', 'ems.css', 'photo.css', 'forum.css'].map(name => [name, css(name)]));
   const resources = {
     extended_admincall: {
-      '/*__BROWSER_SCRIPTS_CHANGELOG__*/ ""': fragment,
       '/*__BROWSER_SCRIPTS_WARNING_STANDARD__*/ {}': standard,
       '/*__BROWSER_SCRIPTS_AC_BASE_CSS__*/ ""': styles['ac_base.css'],
       '/*__BROWSER_SCRIPTS_AC_LIGHT_CSS__*/ ""': styles['ac_light.css'],
@@ -219,7 +215,7 @@ export function build({ check = false, directory = root } = {}) {
     }
     throw error;
   } finally {
-    if (!recoveryRequired) recycleBuild(work, buildRoot);
+    if (!recoveryRequired) removeBuild(work, buildRoot);
   }
   console.log(`Auslieferung erstellt: ${sources.length} Dateien nach Kategorie unter dist/.`);
 }

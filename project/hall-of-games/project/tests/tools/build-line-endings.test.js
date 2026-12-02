@@ -1,4 +1,4 @@
-const { recycleBuild } = require('../../tools/recycleBuild');
+const { removeBuild } = require('../../tools/removeBuild');
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -9,7 +9,7 @@ const { execFileSync } = require('node:child_process');
 
 test('Git liefert Buildquellen bei LF- und CRLF-Checkout identisch; Medien bleiben bytegleich', (t) => {
   const root = fs.mkdtempSync(path.join(temporary, 'hog-line-endings-'));
-  t.after(() => recycleBuild(root));
+  t.after(() => removeBuild(root));
   const source = path.join(root, 'repository');
   fs.mkdirSync(source);
   fs.copyFileSync(path.resolve(__dirname, '../../../.gitattributes'), path.join(source, '.gitattributes'));

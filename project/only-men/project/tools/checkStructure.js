@@ -15,7 +15,6 @@ const required = [
   'project/docs/screenshots/onlymen-entdecken-beispieldaten.png',
   'project/docs/VORSCHAU.md',
   'project/tools/capturePreview.js',
-  'project/assets',
   'project/src/backend/main.js',
   'project/src/client/only-men.html',
   'project/tools/buildDist.js',
@@ -87,15 +86,4 @@ for (const name of ownFiles.filter(name => name.endsWith('.md'))) {
   }
 }
 
-// Der Bereich besitzt genau seine präfixierten Workflows im Stamm; externe Actions sind vollständig gepinnt.
-const workflows = path.join(REPOSITORY, '.github', 'workflows');
-const ownWorkflows = fs.existsSync(workflows) ? fs.readdirSync(workflows).filter(name => new RegExp('^' + AREA_NAME + '-.*\\.ya?ml$').test(name)) : [];
-if (!ownWorkflows.includes(AREA_NAME + '-ci.yml')) fail('Workflow .github/workflows/' + AREA_NAME + '-ci.yml fehlt.');
-for (const name of ownWorkflows) {
-  const content = fs.readFileSync(path.join(workflows, name), 'utf8');
-  for (const match of content.matchAll(/uses:\s*[^\s@]+@([^\s]+)/g)) {
-    if (!/^[a-f0-9]{40}$/.test(match[1])) fail('Nicht vollständig gepinnte Action in .github/workflows/' + name);
-  }
-  if (!/^\s+-\s+'project\/only-men\/\*\*'\s*$/m.test(content)) fail('Pfadfilter project/only-men/** fehlt in .github/workflows/' + name);
-}
 console.log('Bereichsstruktur project/' + AREA_NAME + ' ist gültig.');

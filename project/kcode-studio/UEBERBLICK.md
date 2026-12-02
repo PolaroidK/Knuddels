@@ -91,8 +91,7 @@ dotnet run --project tests/KCodeStudio.Checks/KCodeStudio.Checks.csproj -c Relea
 ./build.ps1 -SkipDesktopExport
 ```
 
-`Start-KCode-Anzeiger.cmd` in der Bereichswurzel bleibt der kurze Einstieg für
-den Quellstart und benötigt das SDK. Der Build führt die Strukturprüfung und die
+Der Quellstart mit SDK lautet `dotnet run --project project/KCodeStudio.csproj`. Der Build führt die Strukturprüfung und die
 Fachprüfungen aus und erstellt den Installer direkt unter
 `<Dokumente>\Releases\Windows\KCode Studio`. Windows ermittelt den tatsächlichen
 Dokumente-Ordner einschließlich Umleitungen. `-SkipDesktopExport` und

@@ -6,13 +6,13 @@ $ErrorActionPreference='Stop'
 Set-StrictMode -Version Latest
 Import-Module "$PSScriptRoot/ReleaseFiles.psm1" -Force
 $root=(Get-QuickKeysPaths).AreaRoot
-foreach($name in @('UEBERBLICK.md','CHANGELOG.md','Start.cmd','project/KnuddelsHotkeys.csproj','project/Directory.Build.props','project/installer/KnuddelsHotkeys.iss','project/src/knuddels_hotkeys/Core/AppConfiguration.cs','project/docs/ENTWICKLUNG.md','project/docs/BEDIENUNG.md','project/docs/ARCHITEKTUR.md','project/docs/VORSCHAU.md','project/docs/RELEASE_NOTES.md','project/docs/screenshots/quickkeys-1.0.png')) {
+foreach($name in @('UEBERBLICK.md','CHANGELOG.md','project/KnuddelsHotkeys.csproj','project/Directory.Build.props','project/installer/KnuddelsHotkeys.iss','project/src/knuddels_hotkeys/Core/AppConfiguration.cs','project/docs/ENTWICKLUNG.md','project/docs/BEDIENUNG.md','project/docs/ARCHITEKTUR.md','project/docs/VORSCHAU.md','project/docs/RELEASE_NOTES.md','project/docs/screenshots/quickkeys-1.0.png')) {
     if(-not (Test-Path -LiteralPath (Join-Path $root $name) -PathType Leaf)) { throw "Erforderliche Datei fehlt: $name" }
 }
 foreach($name in @('agents-rules.json','docs','build','dist','project/docs/HISTORIE.md','project/tools/ci')) {
     if(Test-Path -LiteralPath (Join-Path $root $name)) { throw "Abgelöste Datei oder Struktur: $name" }
 }
-$allowed=@('UEBERBLICK.md','project','CHANGELOG.md','LICENSE','THIRD_PARTY_NOTICES.md','SECURITY.md','Start.cmd','.gitignore','.gitattributes','.editorconfig','global.json','NuGet.Config')
+$allowed=@('UEBERBLICK.md','project','CHANGELOG.md','LICENSE','THIRD_PARTY_NOTICES.md','SECURITY.md','.gitignore','.gitattributes','.editorconfig','global.json','NuGet.Config')
 foreach($entry in Get-ChildItem -LiteralPath $root -Force) {
     if($entry.Name -notin $allowed) { throw "Nicht erlaubter Eintrag in der Bereichswurzel: $($entry.Name)" }
 }

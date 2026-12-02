@@ -34,7 +34,7 @@ try {
     $failed=$false
     try { $null=Publish-QuickKeysInstaller -Source $InstallerPath -OutputDirectory $unknownOutput -Version $version } catch { $failed=$true }
     Assert ($failed -and [IO.File]::ReadAllText($unexpected) -eq 'Unbekannte Identität') 'Unbekannte bisherige Datei darf nicht gelöscht werden.'
-    Move-QuickKeysToRecycleBin -LiteralPath $unexpected -AllowedRoot $work
+    Remove-QuickKeysPath -LiteralPath $unexpected -AllowedRoot $work
     Write-Host 'BESTANDEN: unbekannte Installeridentität bleibt erhalten.'
 
     $lock=[IO.File]::Open($target,'Open','Read','Read')
@@ -46,4 +46,4 @@ try {
     Assert ((Get-FileHash -LiteralPath $target).Hash -eq $hash) 'Der gesperrte bisherige Installer wurde verändert.'
     Assert (@(Get-ChildItem -LiteralPath $output -Force -Filter '.quickkeys-ready-*').Count -eq 0) 'Bereitstellungsreste bleiben zurück.'
     Write-Host 'BESTANDEN: Übernahmefehler erhält bisherigen Installer und bereinigt eigene Zwischenstände.'
-} finally { Move-QuickKeysToRecycleBin -LiteralPath $work -AllowedRoot $paths.BuildRoot }
+} finally { Remove-QuickKeysPath -LiteralPath $work -AllowedRoot $paths.BuildRoot }

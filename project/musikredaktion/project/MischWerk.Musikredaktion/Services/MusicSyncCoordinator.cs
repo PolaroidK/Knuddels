@@ -18,7 +18,7 @@ internal sealed partial class MusicSyncCoordinator(FirebaseMusicRepository? repo
     IMusicSyncTimer? _retryTimer, _debounceTimer;
     FileSystemWatcher? _watcher;
     bool _auditPending, _checkingChanges, _retryNeeded, _monitoring, _syncedOnce, _hasWarnings, _confirmationPending;
-    bool _restoreMissingPending, _scanPending, _verifyContent, _disposed;
+    bool _restoreMissingPending, _scanPending, _verifyContent, _fullCatalogPending, _connectionFailed, _disposed;
     int _retryCount, _watcherGeneration, _syncGeneration;
     string _lastSummary = "";
     MusicFeedState _feedState = MusicFeedState.Connecting;
@@ -75,7 +75,7 @@ internal sealed partial class MusicSyncCoordinator(FirebaseMusicRepository? repo
         {
             _feedState = state;
             if (state == MusicFeedState.Connected && _retryNeeded)
-            { _retryTimer?.Stop(); _auditPending = true; ScheduleChanges(); }
+            { _retryTimer?.Stop(); _retryCount = 0; _auditPending = true; ScheduleChanges(); }
             ShowFeedState();
         }));
     }
@@ -85,7 +85,8 @@ internal sealed partial class MusicSyncCoordinator(FirebaseMusicRepository? repo
         if (Closed) return;
         if (!IsBusy && _suspended)
         { Status("Abgleich angehalten", "Der Cloudabgleich ist angehalten. Mit Fortsetzen wird er wieder aufgenommen. Bereits gespeicherte Musik bleibt erhalten."); return; }
-        if (IsBusy || !_syncedOnce || _retryNeeded) return;
+        // Ein Verbindungs- oder Zugriffsfehler bleibt bis zum nächsten Lauf sichtbar, auch ohne Wiederholungsplan.
+        if (IsBusy || !_syncedOnce || _retryNeeded || _connectionFailed) return;
         Status(_feedState is MusicFeedState.Connected or MusicFeedState.Connecting ? _hasWarnings ? "Teilweise synchronisiert" : "Synchronisiert"
                 : _feedState == MusicFeedState.AccessDenied ? "Zugriff prüfen" : "Verbindung unterbrochen",
             _feedState == MusicFeedState.AccessDenied ? "Der gemeinsame Musikzugriff ist für dieses Konto nicht freigegeben."
@@ -107,9 +108,9 @@ internal sealed partial class MusicSyncCoordinator(FirebaseMusicRepository? repo
     /// <summary>Eine Musikbearbeitung wurde abgeschlossen.</summary>
     internal void ProcessingFinished() => Post(ScheduleChanges);
     void NetworkChanged(object? sender, NetworkAvailabilityEventArgs e)
-    { if (e.IsAvailable) Post(() => { if (_retryNeeded) QueueFolderScan(); }); }
+    { if (e.IsAvailable) Post(() => { if (_retryNeeded) { _retryCount = 0; QueueFolderScan(); } }); }
     void PowerChanged(object sender, PowerModeChangedEventArgs e)
-    { if (e.Mode == PowerModes.Resume) Post(async () => { await StartFolderWatchersAsync(); QueueFolderScan(); }); }
+    { if (e.Mode == PowerModes.Resume) Post(async () => { _retryCount = 0; await StartFolderWatchersAsync(); QueueFolderScan(); }); }
 
     internal void ScheduleChanges()
     {
@@ -212,18 +213,30 @@ internal sealed partial class MusicSyncCoordinator(FirebaseMusicRepository? repo
         catch (Exception ex)
         {
             _auditPending = true; Status("Verbindung prüfen", ex.Message);
-            ScheduleRetry();
+            ScheduleRetry(SharedMusicFailure.IsPermanent(ex));
         }
         finally { _checkingChanges = false; ScheduleChanges(); }
     }
 
-    void ScheduleRetry()
+    /// <summary>Anzahl schneller automatischer Neuversuche, danach nur noch der langsame Takt.</summary>
+    internal const int QuickRetries = 6;
+    internal static readonly TimeSpan SlowRetryInterval = TimeSpan.FromMinutes(30);
+
+    /// <summary>5, 10, 20, 40, 80 und 120 Sekunden, danach alle 30 Minuten. Wiederverbindung,
+    /// Netz, Systemfortsetzung, eine Änderung oder ein ausdrücklicher Abgleich beginnen wieder schnell.</summary>
+    internal static TimeSpan RetryDelay(int attempt) => attempt < QuickRetries
+        ? TimeSpan.FromSeconds(Math.Min(120, 5 * Math.Pow(2, attempt))) : SlowRetryInterval;
+
+    void ScheduleRetry(bool permanent = false)
     {
         _retryNeeded = true;
         if (_suspended) return;
         if (_retryTimer is null) { _retryTimer = timerFactory(); _retryTimer.Tick += Retry_Tick; }
         _retryTimer.Stop();
-        _retryTimer.Interval = TimeSpan.FromSeconds(Math.Min(120, 5 * Math.Pow(2, Math.Min(_retryCount++, 5))));
+        // Ein dauerhafter Fehler (Zugriff verweigert, unbrauchbarer Katalogeintrag) wiederholt sich nicht im Minutentakt.
+        if (permanent) _retryCount = Math.Max(_retryCount, QuickRetries);
+        _retryTimer.Interval = RetryDelay(_retryCount);
+        _retryCount = Math.Min(_retryCount + 1, QuickRetries);
         _retryTimer.Start();
     }
     void Retry_Tick(object? sender, EventArgs e)
@@ -259,11 +272,13 @@ internal sealed partial class MusicSyncCoordinator(FirebaseMusicRepository? repo
         bool explicitFull = showSummary && requestedDownloadIds is null;
         if (showSummary && _suspended)
         { _pendingDownloadIds.Clear(); _restoreMissingPending = _verifyContent = false; }
-        if (showSummary) { _suspended = false; _pendingIssueKeys.Clear(); }
+        if (showSummary) { _suspended = false; _pendingIssueKeys.Clear(); _retryCount = 0; }
         if (_suspended) { _scanPending = true; return; }
         if (explicitFull) _restoreMissingPending = true;
         if (requestedDownloadIds is not null) _pendingDownloadIds.UnionWith(requestedDownloadIds);
-        if (MusicIsBusy) { _scanPending = true; if (explicitFull) _verifyContent = true; await PersistStateAsync(); ScheduleChanges(); return; }
+        if (MusicIsBusy) { _scanPending = true; if (explicitFull) _verifyContent = _fullCatalogPending = true; await PersistStateAsync(); ScheduleChanges(); return; }
+        bool fullCatalog = explicitFull || _fullCatalogPending;
+        _fullCatalogPending = false;
         var knownChanges = new HashSet<string>(changedLocalPaths ?? new HashSet<string>(), StringComparer.OrdinalIgnoreCase);
         knownChanges.UnionWith(_localMusicChanges); changedLocalPaths = knownChanges;
         _localMusicChanges.Clear(); _cloudMusicChanges.Clear(); _scanPending = _auditPending = _confirmationPending = false;
@@ -300,7 +315,10 @@ internal sealed partial class MusicSyncCoordinator(FirebaseMusicRepository? repo
             });
             var result = await repository.SynchronizeMusicAsync(host.FolderSettings.MusicDirectory, ct: _stop.Token, verifyContent: verify,
                 progress: progress, requestedDownloadIds: serviceDownloads.Count > 0 ? serviceDownloads : null, changedLocalPaths: changedLocalPaths,
-                restoreMissingDownloads: restoreMissing, control: _syncControl, retrySelection: retrySelection);
+                restoreMissingDownloads: restoreMissing, control: _syncControl, retrySelection: retrySelection,
+                // Automatische Läufe nutzen den vom Änderungsstream gesicherten Katalog; der Klick auf
+                // „Synchronisieren“ fragt den gemeinsamen Katalog weiterhin vollständig ab.
+                fullCatalog: fullCatalog);
             if (Closed) return;
             await host.RefreshLibraryReviewInventoryAsync(changedLocalPaths);
             await host.RefreshToolsAfterSyncAsync();
@@ -310,6 +328,7 @@ internal sealed partial class MusicSyncCoordinator(FirebaseMusicRepository? repo
             RememberIssues(result, retrySelection is not null);
             _hasWarnings = result.Warnings.Count > 0 || _issues.Count > 0;
             bool connectionFailed = result.Issues?.Any(issue => issue.ConnectionFailure) == true && result.Uploaded + result.Downloaded + result.MetadataUpdated == 0;
+            _connectionFailed = connectionFailed;
             string footer = Summary(result);
             _lastSummary = footer; _syncedOnce = true;
             if (_issues.Count > 0 && result.Warnings.Count == 0) _lastSummary = footer += $" · {_issues.Count} offene Abgleiche";
@@ -338,7 +357,7 @@ internal sealed partial class MusicSyncCoordinator(FirebaseMusicRepository? repo
             PreserveDownloadRequest();
             string message = SharedMusicSyncErrors.Describe(ex);
             _issues["general"] = new("general", "", "Musikabgleich", "", message, false, true);
-            Status("Verbindung prüfen", message); ScheduleRetry();
+            Status("Verbindung prüfen", message); ScheduleRetry(SharedMusicFailure.IsPermanent(ex));
         }
         finally
         {

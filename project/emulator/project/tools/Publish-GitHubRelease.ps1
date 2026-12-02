@@ -30,8 +30,9 @@ try {
     & gh release view $tag --repo $repository *> $null
     if ($LASTEXITCODE -eq 0) { throw "Der Release $tag existiert bereits; vorhandene Releases werden nicht ersetzt." }
     $title = "$($package.build.productName) $version"
-    $notes = "Windows-Setup (x64, unsigniert) von $title aus dem geprüften Tag-Lauf. Installation und Nutzung: project/emulator/UEBERBLICK.md."
-    & gh release create $tag $installer --repo $repository --title $title --notes $notes --verify-tag
+    $notes = Join-Path $repositoryRoot 'project/emulator/project/docs/RELEASE_NOTES.md'
+    if ((Get-Content -LiteralPath $notes -TotalCount 1 -Encoding utf8) -notmatch [regex]::Escape(" $version")) { throw "RELEASE_NOTES.md nennt nicht die Version $version." }
+    & gh release create $tag $installer --repo $repository --title $title --notes-file $notes --verify-tag
     if ($LASTEXITCODE -ne 0) { throw 'Der GitHub-Release konnte nicht erstellt werden.' }
 
     # Den veröffentlichten Download bytegleich gegen den geprüften Installer abgleichen.

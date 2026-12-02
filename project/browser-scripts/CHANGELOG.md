@@ -1,0 +1,14 @@
+# Änderungen
+
+## Noch nicht veröffentlicht
+
+- Der `@namespace` aller vier Scripts lautet bewusst `de.solvex.browserscripts` statt der früheren GitHub-Adresse (einheitliche Kennung `de.solvex.<name>`). Scriptmanager ordnen Scripts über Name und Namespace zu und behandeln die neue Fassung deshalb als eigenes Script; die alte Installation ist danach zu entfernen.
+- Bereichsdokumente, Überblick, Strukturprüfung und CI-Auslöser sind an den gemeinsamen Standard angeglichen.
+- Build und Browserprüfung löschen eigene temporäre Ausgaben unter `build/browser-scripts/` direkt statt über den Papierkorb; `project/tools/recycle-build.mjs` heißt jetzt `remove-build.mjs`.
+
+## Version 1.0 – 30. November 2026
+
+Tag `browser-scripts/v1.0`, Release „BrowserScripts 1.0“. Ausführlich in [RELEASE_NOTES.md](project/docs/RELEASE_NOTES.md).
+
+- Extended Admincall, Extended EMS, Extended Photo Administration und Extended Forum in einem gemeinsamen, unabhängig installierbaren Stand.
+- Erste Veröffentlichung im gemeinsamen Repository `PolaroidK/Knuddels`.

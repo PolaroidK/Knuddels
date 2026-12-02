@@ -4,7 +4,6 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
-const { recyclePath } = require('../emulator/project/Emulator/runtime/recycle');
 const { inventory } = require('./userapp-inventory.cjs');
 const { publish } = require('./userapp-publish.cjs');
 
@@ -28,7 +27,8 @@ test('Freigabe beschreibt den vollständig bereitgestellten Uploadstand', () => 
     assert.notEqual(next.releaseId, approval.releaseId);
     assert.deepEqual(next.files, inventory(updated.target));
     assert.equal(fs.readFileSync(path.join(updated.target, 'main.js'), 'utf8'), 'neuer Stand');
-  } finally { recyclePath(root); }
+    assert.deepEqual(fs.readdirSync(releases).filter(name => name.startsWith('.userapp-')), [], 'Arbeitsordner werden direkt gelöscht.');
+  } finally { fs.rmSync(root, { recursive: true, force: true }); }
 });
 
 test('Gesperrte oder ungültige Bereitstellung erhält den vorherigen Stand', () => {
@@ -45,7 +45,7 @@ test('Gesperrte oder ungültige Bereitstellung erhält den vorherigen Stand', ()
     assert.deepEqual(fs.readFileSync(old.approval), before);
     assert.equal(fs.readFileSync(path.join(old.target, 'main.js'), 'utf8'), 'alt');
     assert.equal(fs.readFileSync(lock, 'utf8'), 'belegt');
-  } finally { recyclePath(root); }
+  } finally { fs.rmSync(root, { recursive: true, force: true }); }
 });
 
 test('Ein fremder oder veränderter Uploadordner wird nicht überschrieben', () => {
@@ -58,5 +58,5 @@ test('Ein fremder oder veränderter Uploadordner wird nicht überschrieben', () 
     const metadata = { appName: 'OnlyMen', appVersion: '1.0', buildNumber: 1 };
     assert.throws(() => publish(input, releases, metadata), /unvollständig/);
     assert.equal(fs.readFileSync(path.join(releases, 'OnlyMen', 'fremd.txt'), 'utf8'), 'erhalten');
-  } finally { recyclePath(root); }
+  } finally { fs.rmSync(root, { recursive: true, force: true }); }
 });

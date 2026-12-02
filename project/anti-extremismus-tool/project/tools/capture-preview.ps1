@@ -1,7 +1,7 @@
 #requires -Version 7.0
 <# Erneuert die einzige versionierte Vorschau project/docs/screenshots/kontextpruefung-beispiel.png aus der tatsächlichen
    WPF-Ansicht mit synthetischem Text. Zwischenstände liegen ausschließlich unter build/anti-extremismus-tool/ im
-   Repository-Stamm; das bisherige Bild wandert in den Windows-Papierkorb. #>
+   Repository-Stamm; das bisherige Bild wird direkt gelöscht. #>
 $ErrorActionPreference='Stop'
 Import-Module "$PSScriptRoot/ReleaseFiles.psm1" -Force
 $paths=Get-AetPaths
@@ -17,10 +17,10 @@ try {
     if($bytes.Length -lt 10000 -or [Convert]::ToHexString($bytes[0..7]) -ne '89504E470D0A1A0A') { throw 'Ungültige Vorschauaufnahme.' }
     $target=Join-Path $root 'project/docs/screenshots/kontextpruefung-beispiel.png'
     New-Item -ItemType Directory -Path (Split-Path -Parent $target) -Force | Out-Null
-    if(Test-Path -LiteralPath $target) { Move-AetToRecycleBin -LiteralPath $target -AllowedRoot $root }
+    if(Test-Path -LiteralPath $target) { Remove-AetPath -LiteralPath $target -AllowedRoot $root }
     Move-Item -LiteralPath $image -Destination $target
     Write-Host "Vorschau erneuert: $target"
 } finally {
     Pop-Location
-    Move-AetToRecycleBin -LiteralPath $work -AllowedRoot $paths.BuildRoot
+    Remove-AetPath -LiteralPath $work -AllowedRoot $paths.BuildRoot
 }

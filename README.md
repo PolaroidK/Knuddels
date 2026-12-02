@@ -69,9 +69,9 @@ Besucher nutzen die Apps direkt im Knuddels-Client. Betreiber bauen einen geprü
   <tr>
     <td width="50%" valign="top" align="center">
       <a href="project/musikredaktion/UEBERBLICK.md"><img src="project/assets/previews/musikredaktion.jpg" alt="Vorschau Musikredaktion" width="100%"></a><br>
-      <b><a href="project/musikredaktion/UEBERBLICK.md">Musikredaktion</a></b> · 1.1<br>
+      <b><a href="project/musikredaktion/UEBERBLICK.md">Musikredaktion</a></b> · 1.2<br>
       Gemeinsame Musik laden, aufbereiten und schneiden<br>
-      <sub><a href="https://github.com/PolaroidK/Knuddels/releases/download/musikredaktion/v1.1/MischWerk-Musikredaktion-Setup-1.1.exe">Installer</a></sub>
+      <sub><a href="https://github.com/PolaroidK/Knuddels/releases/download/musikredaktion/v1.2/MischWerk-Musikredaktion-Setup-1.2.exe">Installer</a></sub>
     </td>
     <td width="50%" valign="top" align="center">
       <a href="project/verwaltung/UEBERBLICK.md"><img src="project/assets/previews/verwaltung.jpg" alt="Vorschau Verwaltung" width="100%"></a><br>

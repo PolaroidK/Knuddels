@@ -1,6 +1,6 @@
 # Knuddelnetz
 
-Prüfstand: 03.11.2026. Netzwerk-Legespiel für Solo, zwei Menschen oder einen Menschen gegen Computer in drei Stufen. Die vom Nutzer bestätigte Variante verwendet die klassischen Railroad-Ink-Grundregeln ohne Erweiterungen. Prompt 04 ist umgesetzt; Geräte- und Live-Abnahme bleiben getrennt.
+Netzwerk-Legespiel für Solo, zwei Menschen oder einen Menschen gegen Computer in drei Stufen. Die vom Nutzer bestätigte Variante verwendet die klassischen Railroad-Ink-Grundregeln ohne Erweiterungen.
 
 ## Regeln und Bedienung
 
@@ -43,39 +43,8 @@ Auf dem Desktop steht die Karte neben der Aktionspalette. Mobil folgen Würfel, 
 
 Die anschließende optische Überarbeitung vom 03.11.2026 nähert die Spielsteine dem Katalogmotiv an: glasierte Elfenbeinkacheln mit Fasen, dunklem Asphalt, plastischen Schienen, Brücken und Stationsgebäuden. Die [Assetdokumentation](knuddelnetz-assets.md#überarbeitete-spielsteine-vom-03112026) beschreibt die reproduzierbare Materialdarstellung. Regeln, Slotkoordinaten und Ausrichtung bleiben gleich.
 
-Die Nachprüfung dieser Grafikänderung umfasst 29 erfolgreiche Spieltests, Build und Dist-Abgleich sowie einen zweiten bytegleichen PNG-Renderlauf. Im Browserprofil 1280×800 wurden 13 echte Teile über drei Runden mit sichtbaren Computerantworten gesetzt. Im Android-Profil 390×844 folgten vier Würfelteile einschließlich Überführung sowie eine um 180° gedrehte und gespiegelte Bahnhofskachel. Dort bleiben die Felder 46,31 px groß. Tablet 768×1024 (52,36 px) und Querformat 844×390 zeigen ebenfalls keinen horizontalen Dokumentüberlauf. Die abschließende Aufgabe sperrt alle Brettfelder und zeigt die gemeinsame Ergebnisszene. Neue Nachweise unter `.local/knuddelnetz-qa/`: `tiles-desktop-1280x800.jpg`, `tiles-mobile-390x844.jpg`, `tiles-tablet-768x1024.jpg`, `tiles-mobile-844x390.jpg`, `tiles-result-mobile.jpg` und die beiden `tiles-*-moves.json`. Die nachfolgende Tabelle dokumentiert zusätzlich die ursprüngliche Gesamtabnahme des Spiels.
-
-## Tatsächlich ausgeführte Abnahme
-
-Verwendet wurden ausschließlich der repository-lokale Emulator gegen `dist/` auf Port 3000 und der integrierte Codex-Browser. Lokale Nachweise liegen unter `.local/knuddelnetz-qa/`, außerhalb des FTP-Pakets. Parallel entstandene Änderungen anderer Aufgaben wurden erhalten.
-
-| Kriterium | Beleg | Ergebnis |
-|---|---|---|
-| Automatische Regeln, Sonderfälle, sieben Runden, drei Computerstufen, Sitzungen, Auswahl und Assets | 29 Tests unter `project/tests/games/knuddelnetz/`; abschließende gesamte Suite `npm test`: 1.190 bestanden | bestanden |
-| Gemeinsame Verträge | Zusätzliche Tests für Symbolwürfel, unveränderte Würfelstandards, bedingte Einladungen, News, Registrierung, Cacheabhängigkeiten und Ergebnisszene | bestanden |
-| Build und Auslieferung | `npm run build`, `npm run check:dist`, `npm run check:architecture`; Manifest `.local/ftp-manifest.txt` | bestanden |
-| Katalog und Nickliste | Eigenes Motiv an realer Kachelgröße, PNG-Icon 64×64 bei laufender privater Partie sichtbar | bestanden |
-| Spielankündigung | Menü zeigt Knuddelnetz vor Knuddelmeister; `/new` liefert die neue Meldung privat; Newslettertext und Themenzuordnung im Vertragstest geprüft; `news.jpg` | bestanden |
-| Computerpartie | Vier echte Würfelteile und Straßenkreuz gesetzt, sichtbare Computerantworten, anschließend gemeinsame zweite Runde | bestanden |
-| Auswahl und Fehler | Drehen/Spiegeln, ungültige Vorschau ohne Anschluss und gesperrter Setzen-Button, vierter Würfel, verbrauchtes Spezialstück; Tastaturzug mit Eingabe, Fokusbewegung per Pfeiltaste | bestanden |
-| Reguläres Soloende | Sieben echte Runden, 28 Würfelteile und drei verschiedene Spezialstücke; `solo-moves.json` | bestanden |
-| Nachvollziehbare Schlusswertung | 0 Ausgänge + 5 Straße + 5 Schiene + 7 Mitte − 19 offene Enden = −2; einmalige Ergebnisszene, keine aktiven Brettfelder | bestanden |
-| Zwei Menschen / private Lobby | Einladung und Beitritt über offene Lobbys; beide je drei echte Züge, vierter Zug per Tastatur; Verlassen ergibt genau eine gesperrte Ergebnisszene | bestanden |
-| Rückkehr und Statistik | Nach Abschluss Lobby sichtbar, Spiele 1 / Siege 1, neue Solopartie daraus gestartet; `lobby.jpg` | bestanden |
-| Desktop 1366×768 | PC-App-Profil, Tableau und primäre Setzen-Aktion sichtbar; `desktop-moves.jpg` | bestanden |
-| Browserprofil 1280×800 und 1440×900 | Vier echte Züge mit sichtbaren Computerantworten, davon Überführung D1; genau getrennte Straße/Schiene, danach Spezialstück und bestätigte Aufgabe; `browser-1280x800.jpg`, `desktop-1440x900.jpg`, `desktop-result.jpg` | bestanden |
-| Mobil 390×844 und 360×800 | Android-Profil, quadratische Felder mindestens 45 px, kein horizontaler Dokumentüberlauf; `mobile-390x844.jpg`, `mobile-360x800-final.jpg` | bestanden |
-| Querformat 844×390 | Karte, Aktionen und Ergebnis durch vertikales Scrollen erreichbar, kein horizontaler Überlauf; `mobile-844x390.jpg` | bestanden |
-| Tablet 768×1024 | Felder 52,36 px, Dokumentbreite 768 px ohne Überlauf, Partie beim Größenwechsel erhalten; `tablet-768x1024.jpg` | bestanden |
-| Wiederaufnahme, alte Sitzungen, Doppelsenden, Timeout und Drain | Erneutes Öffnen aus dem Katalog erhält in Runde sechs alle 20 Teile; Integrations-/Clienttests in `netz-events.test.js` und `netz-client.test.js`; tatsächlicher Emulator-Neuladevorgang bestätigt Verlassen | bestanden |
-| Echte Android-/iOS-Geräte, Knuddels-Livebetrieb und Plattformfreigabe | Emulator ersetzt keine Geräte- oder Liveprüfung | offen |
-
-Zwei frühe Lobby-Rückkehrversuche trafen während paralleler Builds auf inzwischen ersetzte Cache-Dateinamen. Nach frischem Emulatorstart wurde derselbe Abschluss-/Rückkehrweg erfolgreich geprüft. Daraus wird keine geprüfte Wiederaufnahme über einen laufenden App-Deploy abgeleitet.
-
 ## Quellen und Fortschritt
 
 Die englische Grundregel wurde über die [Verlagsseite zu Railroad Ink Deep Blue](https://horribleguild.com/us/product/railroad-ink-deep-blue/) und deren verlinkte Regel-PDF geprüft (Würfelseiten, zwölf Ausgänge, Speziallimit, Wertung, Randfehler und Gleichstand). Erweiterungen sind nicht Teil der bestätigten Variante.
 
 Plattformverträge wurden mit der [aktuellen Knuddels-API](https://developer.knuddels.de/docs/) und den betroffenen Wikiabschnitten [Best Practices](https://github.com/knuddelsgmbh/UserApps/wiki/Best-Practices), [HTML-UI](https://github.com/knuddelsgmbh/UserApps/wiki/HTML-UI), [Kommunikation](https://github.com/knuddelsgmbh/UserApps/wiki/Client-Server-Kommunikation) und [Lifecycle](https://github.com/knuddelsgmbh/UserApps/wiki/App-Lifecycle) abgeglichen. Popupmaße halten die Grenze von 1.000 px ein; bestehende zentrale Cache- und Ladeverträge werden weiterverwendet.
-
-Prompt 04 wurde nach der Umsetzung aus Projekt und Desktop-Sammlung entfernt. Index, Manifest, Startdokument, Bereichsüberblick und Katalog führen nun 73 offene Prompts (05–77). Knuddelnetz ist registriert; Alquerque ergänzt den Backlog als eigenständiger Klassiker.

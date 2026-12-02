@@ -20,7 +20,7 @@ const child = spawn(process.execPath, [server, path.join(BUILD_ROOT, 'dist')], {
     ...process.env,
     EMULATOR_RUNTIME_DATA_ROOT: path.join(BUILD_ROOT, 'emulator-data'),
     EMULATOR_REPORTS_DIR: path.join(BUILD_ROOT, 'emulator-reports'),
-    EMULATOR_APP_PROFILE: 'hall-of-games', EMULATOR_SKIP_LOCAL_DELIVERY: '1',
+    EMULATOR_APP_PROFILE: 'hall-of-games',
     EMULATOR_NO_BROWSER: '1', EMULATOR_HOST: '127.0.0.1'
   }
 });

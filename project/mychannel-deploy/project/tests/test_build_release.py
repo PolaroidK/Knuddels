@@ -22,7 +22,7 @@ class PackagingTests(unittest.TestCase):
         fixtures = BUILD_ROOT / "test-fixtures"
         fixtures.mkdir(parents=True, exist_ok=True)
         self.root = Path(tempfile.mkdtemp(prefix="packaging-", dir=fixtures))
-        self.addCleanup(lambda: builder.recycle(self.root, fixtures))
+        self.addCleanup(lambda: builder.remove_path(self.root, fixtures))
         self.source = self.root / "project/src"
         self.source.mkdir(parents=True)
         (self.source / "App.cs").write_bytes(b"// Testquelle\n")
@@ -72,7 +72,7 @@ class PackagingTests(unittest.TestCase):
             with self.assertRaises(SystemExit): self.build_release(*args)
         self.process.run.assert_not_called()
 
-    def test_release_is_profile_free_and_workspace_is_recycled(self):
+    def test_release_is_profile_free_and_workspace_is_removed(self):
         self.build_release()
         self.assertFalse(builder.verify_release(self.output)["embeddedProfiles"])
         self.assertEqual(list(self.build.glob("package-*")), [])

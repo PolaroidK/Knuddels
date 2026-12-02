@@ -36,8 +36,8 @@ keine installierte Windows-Sprachstimme; zur Neuerzeugung dient SAPI
 
 `ramp-clock-2000ms.mp3` ist eine ausschließlich synthetische Referenz mit zwei
 Sekunden Stille vor zwei Sekunden 1000-Hz-Sinuston, 44.100 Hz, Stereo,
-192 kbit/s. Sie wurde im Studio-Chat mit FFmpeg/LAME erzeugt und bytegleich
-für die gemeinsame Decoderprüfung übernommen. Sie enthält keinen Gesang und
+192 kbit/s. Sie wurde mit FFmpeg/LAME und den unten genannten
+Erzeugungsargumenten erzeugt und dient der gemeinsamen Decoderprüfung. Sie enthält keinen Gesang und
 belegt keine Erkennungsqualität. Die Datei wird nur in Tests kopiert.
 
 Datei-SHA-256: `62390ff41dbab5f54e503f564594400aee1d8691b485d77e791d70604c41c8f1`.

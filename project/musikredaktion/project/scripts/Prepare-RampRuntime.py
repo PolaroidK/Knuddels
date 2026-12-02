@@ -38,22 +38,14 @@ def exclusive_lease(path):
         kernel.CloseHandle(handle)
 
 
-def recycle(path, build):
-    """Nur eigene abgeschlossene Staging-/Altordner im geprüften build/ verwerfen."""
-    if not path.exists():
+def remove_build_folder(path, build):
+    """Nur eigene abgeschlossene Staging-/Altordner im geprüften build/ direkt löschen."""
+    if not path.exists() and not path.is_symlink():
         return
-    if path.is_symlink() or path.resolve().parent != build.resolve() or not path.name.startswith(('ramp-runtime-stage-', 'ramp-runtime-previous-')):
-        raise ValueError('Ungültiges Papierkorbziel.')
-    from ctypes import wintypes
-    class Operation(ctypes.Structure):
-        _fields_ = [('hwnd', wintypes.HWND), ('function', wintypes.UINT), ('source', wintypes.LPCWSTR),
-                    ('target', wintypes.LPCWSTR), ('flags', wintypes.WORD), ('aborted', wintypes.BOOL),
-                    ('mappings', wintypes.LPVOID), ('title', wintypes.LPCWSTR)]
-    shell = ctypes.WinDLL('shell32', use_last_error=True)
-    shell.SHFileOperationW.argtypes = [ctypes.POINTER(Operation)]
-    operation = Operation(None, 3, str(path.resolve()) + '\0\0', None, 0x454, False, None, None)
-    if shell.SHFileOperationW(ctypes.byref(operation)) or operation.aborted:
-        raise OSError('Der überholte Ramp-Zwischenstand konnte nicht in den Windows-Papierkorb verschoben werden.')
+    linked = path.is_symlink() or getattr(path, 'is_junction', lambda: False)()
+    if linked or path.resolve().parent != build.resolve() or not path.name.startswith(('ramp-runtime-stage-', 'ramp-runtime-previous-')):
+        raise ValueError('Ungültiges Löschziel.')
+    shutil.rmtree(path)
 
 
 def valid_cache(output, inputs):
@@ -119,10 +111,10 @@ def prepare(root, manifest_path, manifest):
             if previous.exists():
                 previous.rename(output)
             raise
-        recycle(previous, build)
+        remove_build_folder(previous, build)
         print('Ramp-Runtime vollständig aus geprüften Archiven vorbereitet.', flush=True)
     finally:
-        recycle(stage, build)
+        remove_build_folder(stage, build)
 
 
 def extract(root, manifest_path, manifest, cache, output, worker, notices, fingerprint):

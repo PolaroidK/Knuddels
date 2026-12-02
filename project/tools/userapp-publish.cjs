@@ -6,7 +6,6 @@ const fs = require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');
 const { createManifest, inventory } = require('./userapp-inventory.cjs');
-const { recyclePath } = require('../emulator/project/Emulator/runtime/recycle');
 
 function noLinks(target) {
   for (let current = path.resolve(target); ; current = path.dirname(current)) {
@@ -15,6 +14,17 @@ function noLinks(target) {
     } catch (error) { if (error.code !== 'ENOENT') throw error; }
     if (current === path.dirname(current)) break;
   }
+}
+
+// Löscht ausschließlich den eigenen Arbeitsordner .userapp-* direkt im Auslieferungsordner.
+function removeWork(work, root) {
+  const resolved = path.resolve(work);
+  if (path.dirname(resolved) !== root || !path.basename(resolved).startsWith('.userapp-')) {
+    throw new Error('Löschziel liegt außerhalb des eigenen Arbeitsordners.');
+  }
+  if (!fs.existsSync(resolved)) return;
+  noLinks(resolved);
+  fs.rmSync(resolved, { recursive: true, force: true });
 }
 
 function publish(source, outputRoot, metadata) {
@@ -70,8 +80,8 @@ function publish(source, outputRoot, metadata) {
   } finally {
     if (fd !== undefined) { fs.closeSync(fd); fs.unlinkSync(lock); }
     // Bei einem fehlgeschlagenen Rollback bleiben Sicherungen zur Wiederherstellung erhalten.
-    if (!fs.existsSync(previous) && !fs.existsSync(oldApproval)) recyclePath(work, { root });
-    else if (approved) recyclePath(work, { root });
+    if (!fs.existsSync(previous) && !fs.existsSync(oldApproval)) removeWork(work, root);
+    else if (approved) removeWork(work, root);
   }
 }
 

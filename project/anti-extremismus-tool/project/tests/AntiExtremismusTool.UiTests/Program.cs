@@ -95,7 +95,7 @@ internal static class Program
         {
             window.Close();app.Shutdown();
             if(!Path.GetFullPath(directory).StartsWith(parent+Path.DirectorySeparatorChar,StringComparison.OrdinalIgnoreCase))throw new IOException("Ungültiger Testpfad.");
-            if(Directory.Exists(directory))Aet.Testing.TestCleanup.Recycle(directory,parent);
+            if(Directory.Exists(directory))Aet.Testing.TestCleanup.Delete(directory,parent);
         }
         return failed==0?0:1;
     }

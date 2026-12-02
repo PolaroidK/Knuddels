@@ -16,7 +16,7 @@ fs.mkdirSync(dataDirectory, { recursive: true });
 
 const result = spawnSync(process.execPath, [emulatorServer, distRoot], {
   cwd: areaRoot,
-  env: Object.assign({}, process.env, { EMULATOR_RUNTIME_DATA_ROOT: dataDirectory, EMULATOR_SKIP_LOCAL_DELIVERY: '1' }),
+  env: Object.assign({}, process.env, { EMULATOR_RUNTIME_DATA_ROOT: dataDirectory }),
   stdio: 'inherit'
 });
 

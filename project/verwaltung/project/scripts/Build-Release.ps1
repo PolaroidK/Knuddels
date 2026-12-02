@@ -10,7 +10,7 @@ try {
     $configDirectory = Join-Path $repositoryRoot '../../build/verwaltung/config'
     $clientPath = Join-Path $configDirectory 'firebase-client.json'
     if (!$FirebaseConfigPath -and (Test-Path -LiteralPath $clientPath)) {
-        throw 'Ein vorheriger Client-Build liegt vor. Gib die externe Clientdatei ausdrücklich an oder verschiebe build/verwaltung/config im Repository-Stamm in den Papierkorb, um ohne Clientverbindung zu bauen.'
+        throw 'Ein vorheriger Client-Build liegt vor. Gib die externe Clientdatei ausdrücklich an oder lösche build/verwaltung/config im Repository-Stamm, um ohne Clientverbindung zu bauen.'
     }
     if ($FirebaseConfigPath) {
         $sourcePath = (Resolve-Path -LiteralPath $FirebaseConfigPath).Path
@@ -53,7 +53,7 @@ try {
     if ([Diagnostics.FileVersionInfo]::GetVersionInfo($stagedInstaller).ProductVersion.Trim() -cne $version) { throw 'Produktversion und Installer stimmen nicht überein.' }
     Copy-Item -LiteralPath $stagedInstaller -Destination $installer -Force
     if ((Get-FileHash -LiteralPath $installer).Hash -cne (Get-FileHash -LiteralPath $stagedInstaller).Hash) { throw 'Die fertige Installerkopie weicht ab.' }
-    $sourceFiles = @(Get-ChildItem project -Recurse -File) + @(Get-Item ../../README.md,../../AGENTS.md,../../agent-rules.json,UEBERBLICK.md,CHANGELOG.md,THIRD_PARTY_NOTICES.md,global.json,.gitignore,.gitattributes,../../.github/workflows/verwaltung-ci.yml,../../project/tools/Publish-WindowsInstaller.ps1)
+    $sourceFiles = @(Get-ChildItem project -Recurse -File) + @(Get-Item ../../README.md,../../AGENTS.md,../../agent-rules.json,UEBERBLICK.md,CHANGELOG.md,THIRD_PARTY_NOTICES.md,global.json,.gitignore,../../.gitattributes,../../.github/workflows/verwaltung-ci.yml,../../project/tools/Publish-WindowsInstaller.ps1)
     $sourceHashes = foreach ($file in ($sourceFiles | Sort-Object FullName)) { [ordered]@{ path=[IO.Path]::GetRelativePath($repositoryRoot,$file.FullName).Replace('\','/'); sha256=(Get-FileHash -LiteralPath $file.FullName).Hash } }
     [ordered]@{ ProductVersion=$version; InstallerSHA256=(Get-FileHash -LiteralPath $installer).Hash; PreviewPackage=[bool]$PreviewPackage; Sources=@($sourceHashes) } | ConvertTo-Json -Depth 6 | Set-Content -LiteralPath (Join-Path $repositoryRoot '../../build/verwaltung/source-evidence.json') -Encoding utf8
     Write-Output "Geprüfter Windows-Installer: $installer"

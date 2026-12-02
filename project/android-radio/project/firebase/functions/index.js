@@ -47,7 +47,9 @@ const moderatorCommands = createModeratorCommands({ db, Timestamp, HttpsError, p
   editorCapability: editorAccess.editorCapability, submitProfileChange, bumpTeam });
 
 const STANDARD_OPTIONS = { region: "europe-west3", enforceAppCheck: true, maxInstances: 2, concurrency: 8, timeoutSeconds: 15, memory: "256MiB" };
-const ACCESS_OPTIONS = { ...STANDARD_OPTIONS, minInstances: 1 };
+// Die Zugriffsprüfungen skalieren wie alle Callables auf null (Kostenentscheid 2. Dezember 2026,
+// ersetzt minInstances: 1 vom 11. November 2026). Der erste Aufruf nach einer Pause enthält einen Kaltstart.
+const ACCESS_OPTIONS = STANDARD_OPTIONS;
 
 exports.submitWish = onCall(STANDARD_OPTIONS, createWishSubmission({ db, Timestamp, FieldValue, HttpsError, studioQueue }));
 exports.getScheduleEditorAccess = onCall(ACCESS_OPTIONS, editorAccess.scheduleEditorAccess);

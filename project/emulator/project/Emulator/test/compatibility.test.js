@@ -1,4 +1,4 @@
-const { recyclePath } = require('../runtime/recycle');
+const { removePath } = require('../runtime/removePath');
 const assert = require('assert/strict');
 const fs = require('fs');
 const os = require('os');
@@ -151,6 +151,6 @@ const { eventData, jsonCopy, matchesPattern } = require('../runtime/compatibilit
     } finally {
         runner.shutdown(); if (restored) restored.shutdown();
         const target = path.resolve(directory);
-        assert(target.startsWith(path.resolve(os.tmpdir()) + path.sep)); recyclePath(target, { recursive: true, force: true });
+        assert(target.startsWith(path.resolve(os.tmpdir()) + path.sep)); removePath(target, { recursive: true, force: true });
     }
 })().catch(error => { console.error(error); process.exitCode = 1; });

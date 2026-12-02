@@ -3,11 +3,11 @@
 Knuddels QuickKeys ist eine C#/WPF-Anwendung für Windows und der Bereich
 `project/quickkeys` des gemeinsamen Knuddels-Repositories. Der kanonische
 Einstieg ist `project/KnuddelsHotkeys.csproj` unterhalb der Bereichswurzel;
-`Start.cmd` in der Bereichswurzel startet ihn im Entwicklungsmodus.
+`dotnet run --project project/KnuddelsHotkeys.csproj` startet ihn im Entwicklungsmodus.
 
 ```text
 project/quickkeys/
-  UEBERBLICK.md, CHANGELOG.md, Start.cmd
+  UEBERBLICK.md, CHANGELOG.md
   project/
     KnuddelsHotkeys.csproj           WPF-Projekt
     Directory.Build.props            Leitet SDK-Ausgaben nach build/quickkeys/

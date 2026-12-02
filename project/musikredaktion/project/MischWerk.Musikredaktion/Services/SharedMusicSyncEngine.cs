@@ -9,7 +9,7 @@ namespace MischWerk.Musikredaktion.Services;
 internal sealed partial class SharedMusicSyncEngine(ISharedMusicCloud cloud, SharedMusicLocalState localState, MusicFileLock fileLock,
     LocalMusicChangeDetector changes, Aufbereitung.ProcessingCache processing, string root, CancellationToken ct, bool verifyContent,
     IProgress<SharedMusicSyncProgress>? progress, IReadOnlySet<string>? requestedDownloadIds, IReadOnlySet<string>? changedLocalPaths, bool restoreMissingDownloads,
-    SharedMusicSyncControl? control, SharedMusicRetrySelection? retrySelection)
+    SharedMusicSyncControl? control, SharedMusicRetrySelection? retrySelection, bool fullCatalog = true)
 {
     ISharedMusicCloud Cloud => cloud;
     SharedMusicLocalState State => localState;
@@ -19,6 +19,8 @@ internal sealed partial class SharedMusicSyncEngine(ISharedMusicCloud cloud, Sha
     CancellationToken Cancellation => ct;
     bool VerifyContent => verifyContent;
     bool RestoreMissingDownloads => restoreMissingDownloads;
+    /// <summary>Ausdrücklicher Vollabgleich: vollständige Katalogabfrage und vollständiges Storage-Aufräumen.</summary>
+    bool FullCatalog => fullCatalog;
     bool StopRequested => control?.Interruption is SharedMusicInterruption.Paused or SharedMusicInterruption.Stopped;
     SharedMusicRetrySelection? RetrySelection => retrySelection;
     IReadOnlySet<string>? RequestedDownloads => requestedDownloadIds;
@@ -47,12 +49,36 @@ internal sealed partial class SharedMusicSyncEngine(ISharedMusicCloud cloud, Sha
     }
     bool authority;
     bool retryNeeded;
+    CatalogReadMode catalogMode = CatalogReadMode.Full;
+    SharedMusicCloudCounters.Snapshot startCounters = null!;
     SharedMusicAccess access = SharedMusicAccess.None;
     int uploaded, downloaded, metadataUpdated, removed, duplicatesRemoved, duplicateCandidates, processingVersion, localChecked, remoteChecked, remoteTotal;
     long lastProgress;
     void Save() => manifest.Save(ct);
+    /// <summary>Den soeben bestätigten Löschvermerk gezielt nachlesen statt den ganzen Katalog erneut
+    /// abzufragen. Er bleibt im Laufkatalog, damit das Aufräumen ihn noch im selben Lauf erfasst.</summary>
+    /// <summary>Lädt die Tag-Hülle eines schlanken Katalogeintrags nach, bevor er angewendet oder hochgeladen wird.</summary>
+    async Task<MusicEntry> FullEntryAsync(MusicEntry entry)
+    {
+        if (entry.AudioMetadata is not { EnvelopeOmitted: true }) return entry;
+        if (await cloud.FullCatalogDocumentAsync(entry.DocumentId, ct) is { } document && ParseCatalogEntry(document) is { } full
+            && full.AudioMetadata is { EnvelopeOmitted: false })
+            return full;
+        throw new InvalidDataException($"Die gemeinsame Tag-Hülle von „{entry.Title}“ ist gerade nicht verfügbar.");
+    }
+
+    async Task RememberRemovalAsync(string id)
+    {
+        if (await cloud.ReadCatalogDocumentAsync(id, ct) is { } confirmed && ParseCatalogEntry(confirmed) is { } marked)
+        {
+            catalog[id] = marked;
+            if (confirmed.TryGetProperty("updateTime", out var version)) versions[id] = version.GetString()!;
+        }
+        else { catalog.Remove(id); versions.Remove(id); }
+    }
     internal async Task<SharedMusicSyncResult> RunAsync()
     {
+        startCounters = cloud.Counters.Read();
         await InitializeAsync();
         if (!StopRequested) await new LocalMusicPublisher(this).RunAsync();
         current = catalog.Values.Where(entry => entry.HasDownload && !Aufbereitung.AppPaths.IsWorkingFile(entry.DownloadFileName)).ToArray();
@@ -65,7 +91,15 @@ internal sealed partial class SharedMusicSyncEngine(ISharedMusicCloud cloud, Sha
         foreach (var id in next.Where(pair => pair.Key.StartsWith("local-", StringComparison.Ordinal) && !File.Exists(SafeSharedPath(Root, pair.Value.RelativePath))).Select(pair => pair.Key).ToArray()) next.Remove(id);
         Save();
         return new(uploaded, downloaded, Presentation(current), warnings, removed, authority, localExclusions.Count, metadataUpdated, duplicatesRemoved, duplicateCandidates, retryNeeded,
-            control?.Interruption ?? SharedMusicInterruption.None, issues, resolvedIssueKeys);
+            control?.Interruption ?? SharedMusicInterruption.None, issues, resolvedIssueKeys, Metrics());
+    }
+    SharedMusicSyncMetrics Metrics()
+    {
+        var end = cloud.Counters.Read();
+        string mode = catalogMode switch { CatalogReadMode.Pending => "gemeldet", CatalogReadMode.Changes => "aenderungen", _ => "vollstaendig" };
+        return new(catalog.Count, end.FullLoads - startCounters.FullLoads, end.Listed - startCounters.Listed, end.Pages - startCounters.Pages,
+            end.ChangeQueries - startCounters.ChangeQueries, end.Changed - startCounters.Changed, end.Counts - startCounters.Counts,
+            end.Targeted - startCounters.Targeted, end.Envelopes - startCounters.Envelopes, end.StorageListings - startCounters.StorageListings, mode);
     }
     async Task InitializeAsync()
     {
@@ -79,7 +113,10 @@ internal sealed partial class SharedMusicSyncEngine(ISharedMusicCloud cloud, Sha
         if (File.GetAttributes(root).HasFlag(FileAttributes.ReparsePoint)) throw new IOException("Der Musikordner ist eine Verknüpfung. Der Abgleich wurde zum Schutz der Bibliothek angehalten.");
         manifest = await localState.LoadManifestAsync(root, ct);
         previous = manifest.Previous; next = manifest.Next; localExclusions = manifest.Exclusions;
-        var documents = access.Receive ? await cloud.LoadCatalogDocumentsAsync(ct) : [];
+        // Ohne gesicherten Änderungsstream oder bei ausdrücklichem Abgleich vollständig, sonst
+        // der bestätigte Katalog mit gezielt nachgelesenen gemeldeten Änderungen.
+        var snapshot = access.Receive ? await cloud.CatalogDocumentsAsync(fullCatalog, ct) : new CatalogSnapshot([], CatalogReadMode.Full);
+        var documents = snapshot.Documents; catalogMode = snapshot.Mode;
         catalog = documents.Select(ParseCatalogEntry).OfType<MusicEntry>().ToDictionary(e => e.DocumentId, StringComparer.Ordinal);
         current = catalog.Values.Where(entry => entry.HasDownload && !Aufbereitung.AppPaths.IsWorkingFile(entry.DownloadFileName)).ToArray();
         versions = documents.Where(d => d.TryGetProperty("updateTime", out _)).ToDictionary(ReadDocumentId, d => d.GetProperty("updateTime").GetString()!, StringComparer.Ordinal);

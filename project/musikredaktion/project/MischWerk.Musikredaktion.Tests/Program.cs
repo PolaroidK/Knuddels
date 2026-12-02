@@ -47,6 +47,9 @@ internal static partial class Program
         new("--music-restore", _ => Run(async () => { await SharedRestoreAuditAsync(); await SharedRemovalAuditAsync(); })),
         new("--sync-improvements", _ => Run(SharedSyncImprovementsAuditAsync)),
         new("--sync-incremental", _ => Run(IncrementalSyncAuditAsync)),
+        new("--sync-kosten", _ => Run(CatalogCostAuditAsync)),
+        new("--katalog-messung", _ => Run(CatalogMemoryAuditAsync)),
+        new("--speicher-gesamt", _ => WithWpfApp(ProcessMemoryAudit, "Gesamtspeicher gemessen.")),
         new("--audio-identity", _ => Run(AudioIdentityTransitionAuditAsync)),
         new("--music-rebuild", _ => Run(MusicRebuildAuditAsync)),
         new("--music-transfers", _ => Run(MusicTransferAuditAsync)),
@@ -135,6 +138,8 @@ internal static partial class Program
         SchnittAuditAsync().GetAwaiter().GetResult();
         SharedMusicAuditAsync().GetAwaiter().GetResult();
         IncrementalSyncAuditAsync().GetAwaiter().GetResult();
+        CatalogCostAuditAsync().GetAwaiter().GetResult();
+        CatalogMemoryAuditAsync().GetAwaiter().GetResult();
         AudioIdentityTransitionAuditAsync().GetAwaiter().GetResult();
         MusicRebuildAuditAsync().GetAwaiter().GetResult();
         MusicDuplicateAuditAsync().GetAwaiter().GetResult();

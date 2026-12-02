@@ -183,5 +183,5 @@ sealed class Scope:IDisposable
     private readonly string parent=Path.Combine(Aet.Testing.TestPaths.BuildRoot,"test-runs");
     public string Root {get;}
     public Scope() {Root=Path.Combine(parent,Guid.NewGuid().ToString("N"));Directory.CreateDirectory(Root);}
-    public void Dispose(){if(!Path.GetFullPath(Root).StartsWith(parent+Path.DirectorySeparatorChar,StringComparison.OrdinalIgnoreCase))throw new IOException("Ungültiger Testpfad.");Aet.Testing.TestCleanup.Recycle(Root,parent);}
+    public void Dispose(){if(!Path.GetFullPath(Root).StartsWith(parent+Path.DirectorySeparatorChar,StringComparison.OrdinalIgnoreCase))throw new IOException("Ungültiger Testpfad.");Aet.Testing.TestCleanup.Delete(Root,parent);}
 }

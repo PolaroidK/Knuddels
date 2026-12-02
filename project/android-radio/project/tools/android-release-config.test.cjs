@@ -4,7 +4,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { spawnSync } = require('node:child_process');
 const { validateReleaseConfig, checkFile } = require('./check-android-release-config.cjs');
-const { recyclePath } = require('./recycle-path.cjs');
+const { removePath } = require('./remove-path.cjs');
 const fixture = () => ({ project_info: { project_id: 'radio-mischwerk', project_number: '164723186428' },
   client: [{ client_info: { android_client_info: { package_name: 'de.solvex.radiomischwerk' },
     mobilesdk_app_id: '1:164723186428:android:20f47a9c1389a032c35579' },
@@ -46,6 +46,6 @@ test('Fehlende Datei, beschädigtes JSON und falscher Inhalt schlagen ohne Werte
     fs.writeFileSync(file, '\uFEFF' + JSON.stringify(fixture()));
     assert.doesNotThrow(() => checkFile(file));
   } finally {
-    recyclePath(directory);
+    removePath(directory);
   }
 });

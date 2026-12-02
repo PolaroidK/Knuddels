@@ -7,10 +7,8 @@ if ([string]::IsNullOrWhiteSpace($ConfigPath) -and !$AllowPreview) {
 }
 $target = Join-Path $repositoryRoot '../../build/musikredaktion/firebase-client.json'
 # Ein fehlgeschlagener neuer Lauf darf keine alte Verbindung freigeben.
-if (Test-Path -LiteralPath $target) {
-    Add-Type -AssemblyName Microsoft.VisualBasic
-    [Microsoft.VisualBasic.FileIO.FileSystem]::DeleteFile($target, [Microsoft.VisualBasic.FileIO.UIOption]::OnlyErrorDialogs, [Microsoft.VisualBasic.FileIO.RecycleOption]::SendToRecycleBin)
-}
+# Die eigene Builddatei wird direkt gelöscht.
+if (Test-Path -LiteralPath $target) { Remove-Item -LiteralPath $target -Force }
 if ([string]::IsNullOrWhiteSpace($ConfigPath) -or !(Test-Path -LiteralPath $ConfigPath -PathType Leaf)) {
     # Ein Vorschau-Build ohne Verbindung darf keine frühere Produktionskonfiguration übernehmen.
     if (!$AllowPreview) { throw 'Für einen auslieferbaren Installer fehlt die externe Firebase-Client-Verbindung. Nur ausdrücklich mit -AllowPreview ist ein Vorschaupaket zulässig.' }

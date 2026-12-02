@@ -3,6 +3,7 @@ using Aufbereitung;
 using MischWerk.Musikredaktion.Models;
 using MischWerk.MusikSchnitt.Ramp;
 using static MischWerk.Musikredaktion.Services.MusicFileAccess;
+using static MischWerk.Musikredaktion.Services.FirestoreMusicCodec;
 
 namespace MischWerk.Musikredaktion.Services;
 
@@ -16,7 +17,24 @@ internal sealed partial class SharedMusicSyncEngine
             if (!run.authority)
                 foreach (var (id, known) in run.next)
                     if (!File.Exists(SafeSharedPath(run.Root, known.RelativePath))) run.localExclusions.Add(id);
-            run.current = await run.Cloud.LoadSharedCatalogAsync(run.Cancellation);
+            // Statt einer zweiten vollständigen Abfrage: eigene Bestätigungen stehen bereits im
+            // Laufkatalog, fremde Änderungen seit Laufbeginn meldet der Änderungsstream.
+            var refresh = await run.Cloud.RefreshCatalogAsync(run.Cancellation);
+            if (refresh.Full)
+                run.current = refresh.Documents.Select(ParseCatalogEntry).OfType<MusicEntry>()
+                    .Where(e => e.HasDownload && !Aufbereitung.AppPaths.IsWorkingFile(e.DownloadFileName)).OrderByDescending(e => e.AddedAtLocal).ToArray();
+            else
+            {
+                foreach (var document in refresh.Documents)
+                    if (ParseCatalogEntry(document) is { } changed)
+                    {
+                        run.catalog[changed.DocumentId] = changed;
+                        if (document.TryGetProperty("updateTime", out var version)) run.versions[changed.DocumentId] = version.GetString()!;
+                    }
+                foreach (string id in refresh.Missing) { run.catalog.Remove(id); run.versions.Remove(id); }
+                run.current = run.catalog.Values.Where(e => e.HasDownload && !Aufbereitung.AppPaths.IsWorkingFile(e.DownloadFileName))
+                    .OrderByDescending(e => e.AddedAtLocal).ToArray();
+            }
             run.localExclusions.IntersectWith(run.current.Select(entry => entry.DocumentId));
             var selected = run.current.Where(entry => run.RetrySelection is null || run.RetrySelection.DownloadIds.Contains(entry.DocumentId) || run.retriedLocalIds.Contains(entry.DocumentId)).ToArray();
             run.remoteTotal = selected.Length; run.Report(run.current);
@@ -34,12 +52,16 @@ internal sealed partial class SharedMusicSyncEngine
                         if (run.processingVersion != run.FileLock.Version) throw new MusicProcessingStartedException();
                         if (await ReceiveAsync(entry)) run.resolvedIssueKeys.Add(RemoteIssueKey(entry.DocumentId));
                     }
-                    catch (Exception ex) when (ex is IOException or InvalidDataException or UnauthorizedAccessException or System.Net.Http.HttpRequestException or InvalidOperationException
+                    catch (Exception ex) when (ex is IOException or InvalidDataException or SharedMusicInvalidEntryException or UnauthorizedAccessException or System.Net.Http.HttpRequestException or InvalidOperationException
                         || ex is OperationCanceledException && !run.Cancellation.IsCancellationRequested)
                     {
-                        run.retryNeeded = true;
+                        // Dauerhafte Fehler bleiben als offener Abgleich sichtbar und gezielt wiederholbar,
+                        // starten aber keinen zeitgesteuerten Neuversuch.
+                        bool permanent = SharedMusicFailure.IsPermanent(ex);
+                        if (!permanent) run.retryNeeded = true;
                         run.AddIssue(new(RemoteIssueKey(entry.DocumentId), entry.DocumentId, entry.Title, entry.DownloadFileName,
-                            ex is IOException io && IsSharingViolation(io) ? $"„{entry.Title}“ wird gerade von einem anderen Programm verwendet. Der Abgleich wird erneut versucht." : SharedMusicSyncErrors.Describe(ex), true, true,
+                            ex is IOException io && IsSharingViolation(io) ? $"„{entry.Title}“ wird gerade von einem anderen Programm verwendet. Der Abgleich wird erneut versucht." : SharedMusicSyncErrors.Describe(ex), true, !permanent,
+                            // Die Anzeige „Verbindung prüfen“ gilt auch für verweigerten Zugriff; nur der Timer entfällt.
                             ex is System.Net.Http.HttpRequestException or InvalidOperationException or OperationCanceledException));
                     }
                     finally { try { run.remoteChecked++; run.Report(); } finally { run.FileLock.Release(); } }
@@ -50,7 +72,7 @@ internal sealed partial class SharedMusicSyncEngine
         {
             if (!run.authority && !run.RestoreMissingDownloads && run.localExclusions.Contains(entry.DocumentId) && run.RequestedDownloads?.Contains(entry.DocumentId) != true) return false;
             if (entry.DownloadSha256.Length != 64 || entry.DownloadSize <= 0 || entry.DownloadSize > 5L * 1024 * 1024 * 1024 || !SharedMusicFiles.IsAudio(entry.DownloadFileName))
-                throw new InvalidDataException($"Ungültige Downloadangaben für „{entry.Title}“.");
+                throw new SharedMusicInvalidEntryException($"Ungültige Downloadangaben für „{entry.Title}“.");
             run.next.TryGetValue(entry.DocumentId, out var prior);
             string cloudRelative = NormalizeRelativeFileName(entry.DownloadFileName);
             string? adoptedAlias = null;
@@ -112,6 +134,8 @@ internal sealed partial class SharedMusicSyncEngine
                 if (File.Exists(destination)) relative = FindAvailableName(run.Root, cloudRelative, entry.DocumentId);
                 target = SafeSharedPath(run.Root, relative); targetHash = File.Exists(target) ? await ComputeSha256Async(target, run.Cancellation) : null;
             }
+            // Erst für eine tatsächliche Übernahme wird die vollständige Tag-Hülle geladen.
+            entry = await run.FullEntryAsync(entry);
             Directory.CreateDirectory(Path.GetDirectoryName(target)!);
             string temp = target + "." + Guid.NewGuid().ToString("N") + ".mischwerk-tmp";
             try

@@ -1,6 +1,6 @@
 # MischWerk – Playlists nach Genre und Jahrzehnt
 
-Stand: 16. November 2026. Genres sind offen; die vereinbarten Jahrzehntgrenzen bleiben erhalten.
+Genres sind offen; die vereinbarten Jahrzehntgrenzen bleiben erhalten.
 
 ## Genres
 

@@ -4,26 +4,26 @@ const fs = require('node:fs');
 const os = require('node:os');
 const crypto = require('node:crypto');
 const path = require('node:path');
-const { recyclePath } = require('../runtime/recycle');
+const { removePath } = require('../runtime/removePath');
 const { desktopBuildPaths } = require('../runtime/buildDesktop');
 
-test('Papierkorb behandelt Dateien und Verzeichnisse, schützt Wurzel, Nachbarn und Links', () => {
-    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'emulator-recycle-'));
+test('Bereinigung löscht Dateien und Verzeichnisse direkt, schützt Wurzel, Nachbarn und Links', () => {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'emulator-remove-'));
     try {
-        assert.throws(() => recyclePath(root, { root }), /außerhalb/);
-        assert.throws(() => recyclePath(root + '-fremd', { root }), /außerhalb/);
+        assert.throws(() => removePath(root, { root }), /außerhalb/);
+        assert.throws(() => removePath(root + '-fremd', { root }), /außerhalb/);
         const folder = path.join(root, 'Prüfung mit Leerzeichen');
         fs.mkdirSync(folder);
         fs.writeFileSync(path.join(folder, 'probe.txt'), 'synthetisch');
         const linked = path.join(root, 'verknuepft');
         fs.symlinkSync(folder, linked, process.platform === 'win32' ? 'junction' : 'dir');
-        assert.throws(() => recyclePath(path.join(linked, 'probe.txt'), { root }), /Verknüpfungen/);
+        assert.throws(() => removePath(path.join(linked, 'probe.txt'), { root }), /Verknüpfungen/);
         fs.unlinkSync(linked);
-        recyclePath(path.join(folder, 'probe.txt'), { root });
+        removePath(path.join(folder, 'probe.txt'), { root });
         assert.equal(fs.existsSync(path.join(folder, 'probe.txt')), false);
-        recyclePath(folder, { root });
+        removePath(folder, { root });
         assert.equal(fs.existsSync(folder), false);
-    } finally { recyclePath(root); }
+    } finally { removePath(root); }
 });
 
 test('Windows-Paketierung schreibt ausschließlich unter build/emulator des Repository-Stamms', () => {
@@ -38,7 +38,7 @@ test('Windows-Paketierung schreibt ausschließlich unter build/emulator des Repo
         assert.throws(() => desktopBuildPaths(path.join(root, 'project', 'tools', 'emulator')), /ausschließlich aus/);
         assert.equal(fs.existsSync(path.join(root, 'dist')), false);
         assert.equal(fs.existsSync(path.join(root, 'project', 'emulator', 'dist')), false);
-    } finally { recyclePath(root); }
+    } finally { removePath(root); }
 });
 
 test('App-ID und feste Installer-GUID erhalten den Updatepfad vorhandener Installationen', () => {

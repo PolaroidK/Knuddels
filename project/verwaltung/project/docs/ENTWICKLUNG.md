@@ -42,7 +42,7 @@ Ein nutzbares Paket mit den vier Feldern der [Clientverbindung](#clientverbindun
 ./project/scripts/Build-Release.ps1 -FirebaseConfigPath <externe-Clientdatei>
 ```
 
-Die gefilterte Buildkopie liegt ignoriert unter `build/verwaltung/config/` im Repository-Stamm. Sie darf keine zusätzlichen Felder enthalten. Ein späterer Aufruf ohne Clientdatei bricht bei vorhandener Buildkopie ausdrücklich ab, damit eine frühere Produktionsverbindung nicht unbemerkt in ein neutrales Prüfpaket gelangt. Für einen neutralen Build zuerst diesen Ordner in den Windows-Papierkorb verschieben. Bestehende Nutzerkonfiguration und Sitzungen anderer Programme werden nicht übernommen.
+Die gefilterte Buildkopie liegt ignoriert unter `build/verwaltung/config/` im Repository-Stamm. Sie darf keine zusätzlichen Felder enthalten. Ein späterer Aufruf ohne Clientdatei bricht bei vorhandener Buildkopie ausdrücklich ab, damit eine frühere Produktionsverbindung nicht unbemerkt in ein neutrales Prüfpaket gelangt. Für einen neutralen Build zuerst diesen Ordner löschen. Bestehende Nutzerkonfiguration und Sitzungen anderer Programme werden nicht übernommen.
 
 Der Build übernimmt aus der Clientdatei ausschließlich die vier freigegebenen Clientfelder. Ein Prüfinstaller ohne Produktionsverbindung entsteht mit:
 
@@ -62,7 +62,7 @@ Alle temporären Ausgaben liegen unter `build/verwaltung/` im Repository-Stamm: 
 
 `MischWerk.Verwaltung.Tests` ist ein ausführbares STA-Prüfprogramm. Es prüft den echten HTTP-Client über einen strikt simulierten Transport und dieselben WPF-Ansichten mit synthetischen Konten. Der simulierte Transport verlangt für Katalog, Kontenliste und Speicherung wie das Backend Rechteschema 3. Es besitzt keinen Zugang zu produktiven Sitzungen und keinen Netzwerktransport. `dotnet test` führt dieses Prüfprogramm nicht aus; der gemeinsame PowerShell-Prüfweg verwendet ausdrücklich `dotnet run`.
 
-Der Prüfweg validiert die Regelherkunft und Grundstruktur, stellt die Projekte mit Lockdateien wieder her, baut Release mit Warnungen als Fehlern und führt die Fach- und Oberflächenprüfungen aus.
+Der Prüfweg validiert die Grundstruktur des Bereichs, stellt die Projekte mit Lockdateien wieder her, baut Release mit Warnungen als Fehlern und führt die Fach- und Oberflächenprüfungen aus.
 
 ### Prüfumfang
 

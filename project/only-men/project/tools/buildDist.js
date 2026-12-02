@@ -2,7 +2,7 @@
 const crypto = require('crypto');
 const fs = require('fs');
 const path = require('path');
-const { recycleBuild } = require('./recycleBuild');
+const { removeBuild } = require('./removeBuild');
 const { AREA: ROOT, BUILD, DIST } = require('./areaPaths');
 
 const SOURCE = path.join(ROOT, 'project', 'src');
@@ -103,7 +103,7 @@ function replaceDist(staged) {
 function removeTemporary(directory) {
   const relative = path.relative(BUILD, path.resolve(directory));
   if (!relative || relative.startsWith('..') || path.isAbsolute(relative)) throw new Error('Ungültiger temporärer Buildpfad.');
-  recycleBuild(directory);
+  removeBuild(directory);
 }
 
 function main() {

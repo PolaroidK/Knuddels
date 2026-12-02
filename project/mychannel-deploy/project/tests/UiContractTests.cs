@@ -134,7 +134,7 @@ internal static class UiContractTests
                 ResponsivenessTests.Run(root, source, store, profiles, deployments);
             }
             catch (Exception e) { failure = e; }
-            finally { app.Shutdown(); TestWorkspace.Recycle(root); }
+            finally { app.Shutdown(); TestWorkspace.Delete(root); }
         });
         thread.SetApartmentState(ApartmentState.STA); thread.Start();
         if (!thread.Join(TimeSpan.FromSeconds(20))) throw new InvalidOperationException("Isolierter WPF-Test beendet sich nicht.");

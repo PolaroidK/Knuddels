@@ -3,7 +3,7 @@ const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 const { watchDist } = require('../runtime/watchDist');
-const { recyclePath } = require('../runtime/recycle');
+const { removePath } = require('../runtime/removePath');
 const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
 async function until(probe) {
     for (let i = 0; i < 100; i++) { if (probe()) return; await delay(20); }
@@ -36,5 +36,5 @@ async function until(probe) {
         await delay(150);
         assert.equal(changes, before, 'Persönliche Datenschreibvorgänge dürfen keinen App-Neustart anfordern.');
         console.log('Ordnerbeobachtung: zwei vollständige Austausche, sofort folgende Dateiänderungen und ignorierte Daten geprüft.');
-    } finally { watcher.close(); recyclePath(root); }
+    } finally { watcher.close(); removePath(root); }
 })().catch(error => { console.error(error); process.exitCode = 1; });

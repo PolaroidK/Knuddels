@@ -113,9 +113,8 @@ internal static partial class Program
             foreach (var name in new[] { "musikredaktion-beispieltitel", "musikredaktion-aufbereitung", "musikredaktion-musikschnitt", "musikredaktion-download", "musikredaktion-download-beispieltitel", "musikredaktion-titelauswahl", "musikredaktion-einstellungen", "musikredaktion-offene-abgleiche" })
             {
                 string target = Path.Combine(output, name + ".png");
-                if (File.Exists(target)) Microsoft.VisualBasic.FileIO.FileSystem.DeleteFile(target,
-                    Microsoft.VisualBasic.FileIO.UIOption.OnlyErrorDialogs, Microsoft.VisualBasic.FileIO.RecycleOption.SendToRecycleBin);
-                File.Copy(Path.Combine(_root, name + ".png"), target);
+                // Die bisherige Aufnahme wird direkt überschrieben.
+                File.Copy(Path.Combine(_root, name + ".png"), target, overwrite: true);
             }
             Console.WriteLine("Screenshots aktualisiert: " + output);
         }

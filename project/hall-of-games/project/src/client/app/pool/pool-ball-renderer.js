@@ -1,7 +1,7 @@
 // Rendert die maßhaltigen Billardkugeln ausschließlich aus den vorbereiteten PNG-Assets.
 (function () {
   var ASSET = window.HogPoolBallAssetBase || '../../assets/pool/balls/pool-ball-';
-  var VERSION = window.HogPoolBallAssetVersion || 'v4';
+  var VERSION = 'v4';
   // Gemessene längste Kugelachse in den 288px-PNGs; transparenter Rand ist kein Spielradius.
   var DIAMETERS = { cue: 249, 1: 249, 2: 250, 3: 250, 4: 249, 5: 249, 6: 250, 7: 249, 8: 250, 9: 247, 10: 248, 11: 250, 12: 242, 13: 248, 14: 250, 15: 242, black: 249, blue: 251, brown: 251, green: 251, pink: 251, red: 251, yellow: 251 };
   function source(id) {

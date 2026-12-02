@@ -41,5 +41,5 @@ try {
     $env:DOTNET_BUNDLE_EXTRACT_BASE_DIR=$previous
     if(Test-Path -LiteralPath $uninstaller) { Invoke-Checked $uninstaller @('/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART') }
     if(Test-Path -LiteralPath "HKCU:\$key") { throw 'Prüfinstallation noch registriert; eigenen Prüfstand zur Fehlerbehebung erhalten.' }
-    Move-KCodeToRecycleBin -LiteralPath $work -AllowedRoot $buildRoot
+    Remove-KCodePath -LiteralPath $work -AllowedRoot $buildRoot
 }

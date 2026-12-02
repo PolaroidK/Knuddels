@@ -7,6 +7,7 @@ $publishRoot = (Resolve-Path -LiteralPath $PublishDirectory).Path
 $required = @(
     'MischWerk.Musikredaktion.exe', 'MischWerk.Musikredaktion.dll', 'MischWerk-Musikredaktion.ico',
     'Aufbereitung.dll', 'Genre/discogs-genres.bin', 'Aufbereitung.Audio.dll', 'TagLibSharp.dll', 'NLayer.dll', 'AcoustID.dll',
+    'Microsoft.Data.Sqlite.dll', 'SQLitePCLRaw.core.dll', 'e_sqlite3.dll', 'Lizenzen/Microsoft-Data-Sqlite-MIT.txt',
     'MischWerk.MusikDownload.dll', 'Download/Werkzeuge/yt-dlp.exe', 'Download/Werkzeuge/deno.exe',
     'Download/Werkzeuge/ffmpeg.exe', 'Download/Werkzeuge/ffprobe.exe', 'Download/Werkzeuge/tools-manifest.json',
     'Lizenzen/MusikDownload/LICENSE-Tonspur.txt', 'Lizenzen/MusikDownload/yt-dlp-LICENSE.txt',
@@ -98,7 +99,7 @@ if (Test-Path -LiteralPath $clientPath) {
     Write-Output 'Direkte Anmeldung vorbereitet; Paket enthält ausschließlich Client-Verbindungsdaten.'
 }
 $version = [Diagnostics.FileVersionInfo]::GetVersionInfo((Join-Path $publishRoot 'MischWerk.Musikredaktion.exe')).FileVersion
-if ($version -ne '1.1.0.0') { throw "Die App-Version passt nicht zum bestehenden Installer: $version" }
+if ($version -ne '1.2.0.0') { throw "Die App-Version passt nicht zum bestehenden Installer: $version" }
 $taglibSourceHash = (Get-FileHash -LiteralPath (Join-Path $publishRoot 'Lizenzen/Quellen/TagLibSharp-2.3.0.0-Source.zip')).Hash
 if ($taglibSourceHash -ne '84A8E985C6CB09D9E98795D07FE4FB4966B32999910652D52B1903F7D159BC6D') {
     throw 'Die TagLibSharp-Quellbeigabe stimmt nicht mit dem dokumentierten Quellstand überein.'

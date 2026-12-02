@@ -51,7 +51,7 @@ internal static class ScreenshotCapture
         finally
         {
             window.Close();app.Shutdown();
-            if(Directory.Exists(directory))Aet.Testing.TestCleanup.Recycle(directory,parent);
+            if(Directory.Exists(directory))Aet.Testing.TestCleanup.Delete(directory,parent);
         }
     }
 }

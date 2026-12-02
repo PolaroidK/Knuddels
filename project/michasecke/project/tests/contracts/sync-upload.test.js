@@ -3,7 +3,7 @@
 const assert = require('assert');
 const fs = require('fs');
 const { buildRoot } = require('../../tools/project-layout');
-const { recycleBuild } = require('../../tools/recycle-build');
+const { removeBuild } = require('../../tools/remove-build');
 fs.mkdirSync(buildRoot, { recursive: true });
 const path = require('path');
 const { synchronize } = require('../../tools/sync-upload');
@@ -89,5 +89,5 @@ try {
   assert.deepStrictEqual(fs.readdirSync(temporaryRoot).sort(), ['dist', 'project']);
 } finally {
   fs.renameSync = rename;
-  recycleBuild(temporaryRoot);
+  removeBuild(temporaryRoot);
 }

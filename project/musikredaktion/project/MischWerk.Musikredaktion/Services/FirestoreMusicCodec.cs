@@ -57,7 +57,9 @@ internal static class FirestoreMusicCodec
             DownloadSha256 = downloadSha256,
             DownloadFileName = downloadFileName,
             DownloadSize = downloadSize,
-            AudioMetadata = SharedAudioMetadata.Parse(audioMetadata),
+            // Die schlanke lokale Katalogfassung trägt Hashes und Bearbeitungsstand, aber keine Tag-Hülle.
+            AudioMetadata = fields.TryGetProperty(MusicCatalogStore.EnvelopeOmittedField, out _)
+                ? SharedAudioMetadata.Parse(audioMetadata)?.WithoutEnvelope() : SharedAudioMetadata.Parse(audioMetadata),
             MetadataAuthority = fields.TryGetProperty("metadataAuthority", out var owner) && owner.TryGetProperty("booleanValue", out var ownerValue) && ownerValue.ValueKind == JsonValueKind.True,
             Ramp = ReadRamp(fields),
             AudioIdentitySha256 = ReadAudioIdentity(fields, downloadSha256),

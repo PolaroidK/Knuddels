@@ -1,4 +1,4 @@
-const { recyclePath } = require('../runtime/recycle');
+const { removePath } = require('../runtime/removePath');
 const assert = require('assert');
 const fs = require('fs');
 const http = require('http');
@@ -133,6 +133,6 @@ function findFrontendFile(directory) {
         server.kill();
         await stopped;
         assert(path.resolve(runtimeDataRoot).startsWith(path.resolve(os.tmpdir()) + path.sep));
-        recyclePath(runtimeDataRoot, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 });
+        removePath(runtimeDataRoot, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 });
     }
 })().catch(function(error) { console.error(error); process.exit(1); });

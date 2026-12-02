@@ -84,6 +84,64 @@ internal static partial class Program
             {if(state==MusicFeedState.AccessDenied)denied.TrySetResult();},deniedStop.Token);
             try{await denied.Task.WaitAsync(deniedStop.Token);Check(forbiddenChanges==0,"Ein gewöhnliches Konto ohne Musikfreigabe erhält auch über den echten Änderungsstream keine Katalogdaten");}
             finally{await deniedStop.CancelAsync();await blocked;}
+
+            // Änderungsabgleich ab dem lokalen Katalogstand mit echten Regeln: gefilterter Stream,
+            // updatedAt-Bereichsabfrage und Zählabfrage für ein Musikmitglied.
+            static string Stamp(DateTimeOffset value) => value.UtcDateTime.ToString("yyyy-MM-dd'T'HH:mm:ss.fffffff'Z'", System.Globalization.CultureInfo.InvariantCulture);
+            var since = DateTimeOffset.UtcNow.AddMinutes(-5);
+            string documentsUrl = $"{endpoint}v1/projects/{project}/databases/(default)/documents";
+            string oldId = "alt-" + Guid.NewGuid().ToString("N"), newId = "neu-" + Guid.NewGuid().ToString("N");
+            async Task Seed(string documentId, DateTimeOffset updatedAt)
+            {
+                using var seeded = await http.PatchAsJsonAsync($"{documentsUrl}/musikredaktion_catalog/{documentId}",
+                    new { fields = new { title = new { stringValue = documentId }, updatedAt = new { timestampValue = Stamp(updatedAt) } } });
+                seeded.EnsureSuccessStatusCode();
+            }
+            await Seed(oldId, since.AddHours(-1)); await Seed(newId, since.AddMinutes(1));
+            try
+            {
+                var filtered = new ConcurrentQueue<MusicCatalogChange>();
+                var filteredReady = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+                using var filteredStop = new CancellationTokenSource(TimeSpan.FromSeconds(10));
+                var filteredListener = new FirestoreCatalogListener(options, (_, _) => Task.FromResult((member, DateTimeOffset.UtcNow.AddHours(1))), endpoint, since: () => since);
+                var filteredRunning = filteredListener.RunAsync(filtered.Enqueue, state => { if (state == MusicFeedState.Connected) filteredReady.TrySetResult(); }, filteredStop.Token);
+                try
+                {
+                    await filteredReady.Task.WaitAsync(filteredStop.Token);
+                    Check(filtered.Any(change => change.DocumentId == newId) && !filtered.Any(change => change.DocumentId == oldId),
+                        "Der echte Änderungsstream liest beim Start nur Katalogdokumente ab dem lokalen Stand");
+                }
+                finally { await filteredStop.CancelAsync(); await filteredRunning; }
+                using var memberHttp = new HttpClient();
+                memberHttp.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", member);
+                using var query = await memberHttp.PostAsJsonAsync(documentsUrl + ":runQuery", new
+                {
+                    structuredQuery = new
+                    {
+                        from = new[] { new { collectionId = "musikredaktion_catalog" } },
+                        where = new { fieldFilter = new { field = new { fieldPath = "updatedAt" }, op = "GREATER_THAN_OR_EQUAL", value = new { timestampValue = Stamp(since) } } },
+                        orderBy = new[] { new { field = new { fieldPath = "updatedAt" }, direction = "ASCENDING" } }
+                    }
+                });
+                string found = await query.Content.ReadAsStringAsync();
+                Check(query.IsSuccessStatusCode && found.Contains(newId, StringComparison.Ordinal) && !found.Contains(oldId, StringComparison.Ordinal),
+                    "Die updatedAt-Änderungsabfrage ist mit den echten Regeln erlaubt und liefert nur neuere Dokumente");
+                using var count = await memberHttp.PostAsJsonAsync(documentsUrl + ":runAggregationQuery", new
+                {
+                    structuredAggregationQuery = new
+                    {
+                        structuredQuery = new { from = new[] { new { collectionId = "musikredaktion_catalog" } } },
+                        aggregations = new[] { new { alias = "anzahl", count = new { } } }
+                    }
+                });
+                string counted = await count.Content.ReadAsStringAsync();
+                Check(count.IsSuccessStatusCode && counted.Contains("\"anzahl\"", StringComparison.Ordinal), "Die Zählabfrage des Katalogs ist mit den echten Regeln erlaubt");
+            }
+            finally
+            {
+                foreach (string documentId in new[] { oldId, newId })
+                    using (var removed = await http.DeleteAsync($"{documentsUrl}/musikredaktion_catalog/{documentId}")) removed.EnsureSuccessStatusCode();
+            }
         }
         finally
         {

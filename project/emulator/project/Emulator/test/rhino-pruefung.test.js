@@ -1,4 +1,4 @@
-const { recyclePath } = require('../runtime/recycle');
+const { removePath } = require('../runtime/removePath');
 const assert = require('assert');
 const fs = require('fs');
 const os = require('os');
@@ -27,7 +27,7 @@ try {
     assert(warnings.some(function(entry) { return entry.file === 'server/helper.js' && entry.rule === 'object-entries'; }));
     assert(!warnings.some(function(entry) { return entry.file === 'www/client.js'; }), 'Client-Dateien dürfen nicht als serverseitig geprüft werden.');
 } finally {
-    recyclePath(appDir, { recursive: true, force: true });
+    removePath(appDir, { recursive: true, force: true });
 }
 
 console.log('Rhino compatibility tests passed.');

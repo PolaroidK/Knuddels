@@ -4,7 +4,7 @@ import re
 import subprocess
 import tempfile
 from PIL import Image
-from recycle_path import recycle
+from remove_path import remove_path
 
 ROOT = Path(__file__).resolve().parents[2]
 PAGES = [("start", "01_start.webp"), ("team", "02_team.webp"),
@@ -58,7 +58,7 @@ def export_store_images(source):
                 if check.format != "WEBP":
                     raise RuntimeError("Store-Bild ist kein WEBP.")
         if backup.exists():
-            recycle(backup)
+            remove_path(backup)
         if target.exists():
             target.rename(backup)
         try:
@@ -68,8 +68,8 @@ def export_store_images(source):
                 backup.rename(target)
             raise
         if backup.exists():
-            recycle(backup)
+            remove_path(backup)
     finally:
         if staging.exists():
-            recycle(staging)
+            remove_path(staging)
     print("Sechs echte Store-Aufnahmen als WEBP mit Qualität 90 bereitgestellt.", flush=True)

@@ -19,4 +19,4 @@ Der Client beginnt mit einer kleinen HTML-Shell. State, API-Transport, Navigatio
 Innerhalb der Bereichswurzel `project/michasecke/` liegen Backend und Client unter
 `project/src/`, Konfiguration unter `project/config/`, npm-Metadaten unter
 `project/`. Temporäre Build- und Prüfkandidaten liegen unter `build/michasecke/`
-im Repository-Stamm. `build/michasecke/dist/` bleibt das vollständige erzeugte FTP-Root. Die vorhandenen PNG- und WAV-Assets werden unverändert übernommen.
+im Repository-Stamm. `build/michasecke/dist/` bleibt das vollständige erzeugte FTP-Root. Die vorhandenen PNG-Assets werden unverändert übernommen.

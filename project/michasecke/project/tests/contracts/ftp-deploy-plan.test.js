@@ -2,7 +2,7 @@
 const assert = require('assert');
 const fs = require('fs');
 const { buildRoot } = require('../../tools/project-layout');
-const { recycleBuild } = require('../../tools/recycle-build');
+const { removeBuild } = require('../../tools/remove-build');
 fs.mkdirSync(buildRoot, { recursive: true });
 const path = require('path');
 const planner = require('../../tools/create-ftp-deploy-plan');
@@ -35,5 +35,5 @@ try {
   assert(planner.deploymentPriority('main.js') > planner.deploymentPriority('server/feature.js'));
   assert.strictEqual(planner.validateManifest({ schemaVersion: 1, application: 'fremd', files: [] }).valid, false);
 } finally {
-  recycleBuild(temporaryDirectory);
+  removeBuild(temporaryDirectory);
 }

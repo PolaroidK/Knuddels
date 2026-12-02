@@ -20,7 +20,8 @@ internal sealed partial class SharedMusicSyncEngine
                 Status = EntryStatus.Available, Location = StorageLocation.MusicLibrary,
                 DownloadObjectPath = remote?.DownloadObjectPath ?? "", DownloadSha256 = remote?.DownloadSha256 ?? "",
                 DownloadFileName = remote?.DownloadFileName ?? local.RelativePath, DownloadSize = remote?.DownloadSize ?? 0,
-                AudioMetadata = remote?.AudioMetadata, MetadataAuthority = remote?.MetadataAuthority ?? false,
+                // Anzeige und Suche halten keine Tag-Hülle; sie bleibt im lokalen Katalog.
+                AudioMetadata = remote?.AudioMetadata?.WithoutEnvelope(), MetadataAuthority = remote?.MetadataAuthority ?? false,
                 Ramp = remote?.Ramp, AudioIdentitySha256 = remote?.AudioIdentitySha256 ?? "", AudioState = remote?.AudioState,
                 Tags = remote?.Tags,
                 UpdatedAt = remote?.UpdatedAt ?? local.LocalAddedAt, AddedAt = remote?.AddedAt ?? local.LocalAddedAt

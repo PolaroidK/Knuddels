@@ -4,7 +4,7 @@ const fs = require('fs');
 const path = require('path');
 const verifyBuild = require('./verify-build');
 const { writeReleaseMetadata } = require('./release-metadata');
-const { recycleBuild } = require('./recycle-build');
+const { removeBuild } = require('./remove-build');
 const { buildRoot, distRoot, projectRoot } = require('./project-layout');
 
 function copyDirectory(source, target) {
@@ -39,7 +39,7 @@ function copyApplication(sourceProject, stagingRoot) {
 function removeGeneratedPath(target, workRoot) {
   const resolved = path.resolve(target);
   if (resolved !== workRoot && !resolved.startsWith(workRoot + path.sep)) throw new Error('Löschziel verlässt den erzeugten Build-Arbeitsordner.');
-  if (fs.existsSync(target)) recycleBuild(target);
+  if (fs.existsSync(target)) removeBuild(target);
 }
 
 function restorePreviousBuild(target, backup) {
@@ -71,7 +71,7 @@ function synchronize(options) {
     try {
       removeGeneratedPath(backup, workRoot);
     } catch (error) {
-      throw new Error(`Neuer Build erstellt; alte Sicherung konnte nicht in den Papierkorb verschoben werden: ${error.message}`);
+      throw new Error(`Neuer Build erstellt; alte Sicherung konnte nicht gelöscht werden: ${error.message}`);
     }
     return target;
   } finally {

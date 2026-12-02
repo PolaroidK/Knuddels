@@ -7,7 +7,7 @@ import shutil
 import subprocess
 import tempfile
 import time
-from recycle_path import recycle
+from remove_path import remove_path
 from store_screenshots import capture_pages, export_store_images
 
 PROJECT = Path(__file__).resolve().parents[1]
@@ -286,7 +286,7 @@ def main():
             if not backup.resolve().is_relative_to(WORK.resolve()) or not TARGET.resolve().is_relative_to(PROJECT.resolve()):
                 raise RuntimeError("Aufnahmeziele liegen außerhalb des vorgesehenen Projektbereichs.")
             if backup.exists():
-                recycle(backup)
+                remove_path(backup)
             if TARGET.exists():
                 TARGET.rename(backup)
             TARGET.parent.mkdir(parents=True, exist_ok=True)
@@ -297,8 +297,8 @@ def main():
                     backup.rename(TARGET)
                 raise
             if backup.exists():
-                recycle(backup)
-            recycle(staging)
+                remove_path(backup)
+            remove_path(staging)
             print("App- und Wear-Aufnahmen geprüft; dokumentierte Bilder erneuert: project/docs/screenshots/android/")
         finally:
             subprocess.run([adb, "-s", serial, "emu", "kill"], capture_output=True, timeout=15)

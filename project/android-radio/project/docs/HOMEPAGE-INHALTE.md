@@ -89,19 +89,22 @@ Auswertungsabrufe aus. Abmelden verwirft die privaten Berichtsdaten und sperrt
 verspätete Antworten. Unter dem Sichtbarkeitsschalter steht kein zusätzlicher
 Erklärungstext.
 
-## Anmeldung ohne regulären Leerlauf-Kaltstart
+## Anmeldung und Kaltstart
 
-Auf ausdrücklichen Nutzerauftrag vom 11. November 2026 bleiben
-`getScheduleEditorAccess` und `getModeratorEditorAccess` mit jeweils
-`minInstances: 1` bereit. Die Einstellung steht im Quellcode, damit spätere
-Bereitstellungen sie erhalten. Die zwei getrennten Callables werden parallel
-aufgerufen; es gibt keine künstliche Wartezeit. Auth und Netzwerk bleiben Teil der
-Anmeldung; zusätzliche Instanzen oder Plattformwechsel können weiterhin Anlaufzeit
-benötigen.
+`getScheduleEditorAccess` und `getModeratorEditorAccess` skalieren wie alle
+anderen Callables auf null (Kostenentscheid vom 2. Dezember 2026; er ersetzt die
+bisher bereitgehaltene Instanz je Funktion vom 11. November 2026). Die Einstellung
+steht im Quellcode; sie wird erst mit der nächsten beauftragten Bereitstellung der
+Codebase `default` wirksam. Die zwei getrennten Callables werden weiterhin parallel
+aufgerufen; es gibt keine künstliche Wartezeit.
 
-Dauerhaft bereitgehaltene Instanzen verursachen auch im Leerlauf Kosten;
-die Firebase-Dokumentation nennt für 256 MiB mit einer CPU und Parallelität
-ungefähr 8 US-Dollar pro Monat und Instanz als Richtwert. Siehe
+Der erste Aufruf nach einer Ruhepause enthält einen Kaltstart von üblicherweise
+einigen Sekunden. Er bleibt deutlich unter der Funktionsfrist von 15 Sekunden und
+unter der Android-Frist von 15 Sekunden je Callable; weitere Aufrufe derselben
+Instanz sind wieder schnell. Zuvor kosteten die zwei dauerhaft bereitgehaltenen
+Instanzen zusammen rund 9,50 € im Monat (Abrechnung November 2026); die
+Firebase-Dokumentation nennt für 256 MiB mit einer CPU ungefähr 8 US-Dollar pro
+Monat und Instanz als Richtwert. Siehe
 [Firebase: Mindestinstanzen](https://firebase.google.com/docs/functions/manage-functions#keep_a_minimum_number_of_instances_warm).
 Die konkrete Abrechnung hängt vom tatsächlichen Betrieb ab.
 

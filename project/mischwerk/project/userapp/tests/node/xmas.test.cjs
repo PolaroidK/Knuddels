@@ -14,11 +14,13 @@ function load(file) {
   });
   return factory({});
 }
-const scene = JSON.parse(fs.readFileSync(path.join(root, '../assets/xmas/xmas-player.json'), 'utf8'));
+// Führende Szenendatei liegt im Bereich android-radio; keine Kopie im Bereich.
+const scenePath = path.join(root, '../../../android-radio/project/assets/backgrounds/xmas-player.json');
+const scene = JSON.parse(fs.readFileSync(scenePath, 'utf8'));
 
 test('X-Mas-Kette und Schnee verwenden exakt die Werte der Szenendatei', () => {
   const lights = load('xmas-lights.js'), snow = load('xmas-snow.js');
-  assert.equal(crypto.createHash('sha256').update(fs.readFileSync(path.join(root, '../assets/xmas/xmas-player.json'))).digest('hex'),
+  assert.equal(crypto.createHash('sha256').update(fs.readFileSync(scenePath)).digest('hex'),
     'c776cbcaee3953d63a042814018ec1884fb8607be486f4c1a45a5f11488fb9de');
   assert.deepEqual(JSON.parse(JSON.stringify(lights.LIGHTS)), scene.lights);
   assert.deepEqual(JSON.parse(JSON.stringify(snow.PROFILE)), scene.playerSnow);

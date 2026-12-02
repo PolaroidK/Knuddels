@@ -6,7 +6,6 @@ const os = require('node:os');
 const path = require('node:path');
 const { spawnSync } = require('node:child_process');
 const { publish } = require('./userapp-publish.cjs');
-const { recyclePath } = require('../emulator/project/Emulator/runtime/recycle');
 
 test('MyChannel Deploy akzeptiert die erzeugte Freigabe und verweigert geänderte Dateien', { skip: process.platform !== 'win32' }, () => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'userapp-integration-'));
@@ -24,5 +23,5 @@ test('MyChannel Deploy akzeptiert die erzeugte Freigabe und verweigert geändert
     fs.writeFileSync(path.join(result.target, 'main.js'), 'manipuliert');
     const rejected = run(['--no-build']);
     assert.notEqual(rejected.status, 0, 'Geänderte Dateien dürfen keine gültige Freigabe behalten.');
-  } finally { recyclePath(root); }
+  } finally { fs.rmSync(root, { recursive: true, force: true }); }
 });

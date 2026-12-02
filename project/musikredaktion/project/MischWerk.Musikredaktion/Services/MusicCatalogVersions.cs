@@ -42,6 +42,12 @@ internal sealed class MusicCatalogVersions
         foreach (string id in catalog.Keys) if (!ids.Contains(id)) catalog.TryRemove(id, out _);
     }
 
+    internal void RememberChanges(IReadOnlyList<JsonElement> documents)
+    {
+        foreach (var document in documents)
+            RememberCommit(ReadDocumentId(document), document.TryGetProperty("updateTime", out var value) ? value.GetString() : null);
+    }
+
     internal void RememberCommit(string id, string? updateTime)
     {
         long version = Parse(updateTime);

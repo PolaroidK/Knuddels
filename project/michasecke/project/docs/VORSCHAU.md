@@ -28,6 +28,6 @@ blockiert. JavaScript- und HTTP-Fehler sowie horizontaler Überlauf werden gepr�
 
 Die neue Datei entsteht unter `build/michasecke/preview-capture/wohnzimmer-vorschau.png`
 im Repository-Stamm. Zuerst visuell prüfen, dann die bisherige versionierte Vorschau
-sicher ersetzen. Entbehrliche Bilder und isolierte Testdaten gehören in den
-Betriebssystem-Papierkorb. Die Aufnahme bestätigt gebauten Client und simulierte
+sicher ersetzen. Entbehrliche Bilder und isolierte Testdaten werden direkt
+gelöscht. Die Aufnahme bestätigt gebauten Client und simulierte
 Verbindung, keine native Knuddels- oder Geräteabnahme.

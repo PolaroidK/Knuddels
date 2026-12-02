@@ -1,4 +1,4 @@
-const { recyclePath } = require('../runtime/recycle');
+const { removePath } = require('../runtime/removePath');
 const assert = require('assert');
 const fs = require('fs');
 const path = require('path');
@@ -50,7 +50,7 @@ try {
     assert.strictEqual(legacyUser.isChannelModerator(), false);
 } finally {
     runner.cluster.shutdownAll();
-    recyclePath(dataDir, { recursive: true, force: true });
+    removePath(dataDir, { recursive: true, force: true });
 }
 
 console.log('User-role tests passed.');

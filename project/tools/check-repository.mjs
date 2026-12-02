@@ -171,6 +171,26 @@ const DOC_FOLDERS = new Set(['screenshots', 'games', 'game-prompts']);
 for (const area of areas) {
   const docs = `project/${area}/project/docs/`;
   if (!tracked.has(`${docs}ENTWICKLUNG.md`)) fail(`${docs}ENTWICKLUNG.md fehlt oder ist nicht im Bestand.`);
+  if (!exists(`project/${area}/CHANGELOG.md`)) fail(`project/${area}/CHANGELOG.md fehlt.`);
+  else {
+    // Einheitlich: Titel „Änderungen“, Abschnitte „Noch nicht veröffentlicht“ oder „Version <Version>“, jeweils optional „ – <Datum/Thema>“.
+    const log = read(`project/${area}/CHANGELOG.md`).replace(/^﻿/, '').replace(/```[\s\S]*?```/g, '');
+    if (!/^# Änderungen\r?\n/.test(log)) fail(`project/${area}/CHANGELOG.md: Titel lautet „# Änderungen“.`);
+    for (const [heading] of log.matchAll(/^## .*$/gm)) {
+      if (!/^## (?:Noch nicht veröffentlicht|Version \d+(?:\.\d+)+(?: \/ Build \d+)?)(?: – .+)?\r?$/.test(heading)) fail(`project/${area}/CHANGELOG.md: Abschnitt „${heading.trim()}“ folgt nicht dem Schema „## Version <Version> – …“ beziehungsweise „## Noch nicht veröffentlicht“.`);
+      if (/\d{4}-\d{2}-\d{2}/.test(heading)) fail(`project/${area}/CHANGELOG.md: Datum ausschreiben (z. B. 30. November 2026): „${heading.trim()}“.`);
+    }
+  }
+  // RELEASE_NOTES.md ist der Text des GitHub-Release unter dessen Titel: keine Markdown-Hauptüberschrift, erste Zeile mit Produkt und Version.
+  if (!exists(`${docs}RELEASE_NOTES.md`)) fail(`${docs}RELEASE_NOTES.md fehlt.`);
+  else {
+    const first = read(`${docs}RELEASE_NOTES.md`).replace(/^﻿/, '').split(/\r?\n/, 1)[0];
+    if (/^#/.test(first) || !/\d+\.\d+/.test(first)) fail(`${docs}RELEASE_NOTES.md: erste Zeile nennt Produkt und Version ohne Überschrift, gefunden: „${first}“.`);
+  }
+  // Keine Startdateien: Der Quellstart steht als Befehl in ENTWICKLUNG.md.
+  for (const name of fs.readdirSync(at(`project/${area}`)).filter(name => /\.(?:cmd|bat)$/i.test(name))) {
+    fail(`project/${area}/${name}: keine Startdateien in der Bereichswurzel; den Quellstart in ENTWICKLUNG.md beschreiben.`);
+  }
   for (const file of own.filter(entry => entry.startsWith(`project/${area}/`) && exists(entry))) {
     const name = path.posix.basename(file);
     if (FORBIDDEN_DOCS.test(name)) fail(`Uneinheitlicher Dokumentname: ${file}`);
@@ -190,6 +210,9 @@ for (const area of areas) {
   if (order.some((value, index) => index && value <= order[index - 1])) fail(`project/${area}/UEBERBLICK.md: Abschnittsfolge weicht vom Standard ab.`);
   const titles = (overview.match(/^# /gm) || []).length + (overview.match(/<h1[ >]/g) || []).length;
   if (titles !== 1) fail(`project/${area}/UEBERBLICK.md: genau eine Hauptüberschrift erwartet, gefunden: ${titles}.`);
+  const badge = overview.match(/actions\/workflows\/([^/"]+\.ya?ml)\/badge\.svg/);
+  if (!badge) fail(`project/${area}/UEBERBLICK.md: CI-Badge des Bereichs fehlt.`);
+  else if (!badge[1].startsWith(`${area}-`) || !exists(`.github/workflows/${badge[1]}`)) fail(`project/${area}/UEBERBLICK.md: CI-Badge verweist nicht auf einen Workflow des Bereichs: ${badge[1]}`);
 }
 
 // Submodule

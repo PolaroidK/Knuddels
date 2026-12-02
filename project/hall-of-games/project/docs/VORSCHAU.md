@@ -9,7 +9,6 @@ Node.js 24 verwenden und die Emulator-Laufzeit wie in [ENTWICKLUNG.md](ENTWICKLU
 Anschließend im Repository-Stamm eine eigene PowerShell-Sitzung öffnen und ausführen:
 
 ```powershell
-$env:EMULATOR_SKIP_LOCAL_DELIVERY = '1'
 $env:EMULATOR_NO_BROWSER = '1'
 $env:EMULATOR_HOST = '127.0.0.1'
 $env:PORT = '17101'
@@ -29,9 +28,9 @@ Die Umgebungswerte gelten nur für diese Sitzung. Auch die Registrierung zusätz
 3. Im echten HOG-Spielekopf **Alle Spiele** öffnen und **Katalog vergrößern** wählen. Warten, bis Spielmotive geladen sind und **Fähigkeiten: OK** erscheint.
 4. Den vollständigen Browser-Viewport als JPEG nach `project/docs/screenshots/hall-of-games-emulator.jpg` aufnehmen. Die integrierte Browseraufnahme liefert JPEG-Bytes; keine andere Dateiendung vortäuschen und keine Spieloberfläche nachzeichnen. Danach Beschriftungen, Motive und den ausschließlich synthetischen Nutzerbestand prüfen.
 5. Bei weitergehender Abnahme die benötigten realen Spielaktionen ausführen. Eine Katalogaufnahme allein belegt keine Spielbarkeit aller Spiele.
-6. Den temporären Viewport zurücksetzen, den Testtab schließen und den Server mit **Strg+C** beenden. Erst danach die selbst erzeugten Prüfprofile und Aufnahmen unter `build/hall-of-games/` in den Betriebssystem-Papierkorb verschieben. Ältere produktive oder fremde Profile nicht bereinigen.
+6. Den temporären Viewport zurücksetzen, den Testtab schließen und den Server mit **Strg+C** beenden. Erst danach die selbst erzeugten Prüfprofile und Aufnahmen unter `build/hall-of-games/` direkt löschen. Ältere produktive oder fremde Profile nicht bereinigen.
 
-Der Aufnahmeweg enthält keine privaten Zugangsdaten, produktiven Nachrichten, FTP-Uploads oder externen KI-/Übersetzungsaufrufe. Neue Screenshots ersetzen alte Ansichten erst nach erfolgreicher Aufnahme; ersetzte Bilder werden nach der Bereinigungsregel in den Papierkorb verschoben.
+Der Aufnahmeweg enthält keine privaten Zugangsdaten, produktiven Nachrichten, FTP-Uploads oder externen KI-/Übersetzungsaufrufe. Neue Screenshots ersetzen alte Ansichten erst nach erfolgreicher Aufnahme; ersetzte Bilder werden direkt gelöscht.
 
 ## Beobachtete Emulatorgrenze
 

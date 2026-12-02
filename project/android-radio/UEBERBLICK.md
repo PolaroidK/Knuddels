@@ -8,6 +8,7 @@
   <img src="https://img.shields.io/badge/Android-12%2B-3DDC84?logo=android&amp;logoColor=white" alt="Android 12 oder neuer">
   <img src="https://img.shields.io/badge/Wear_OS-3%2B-4285F4?logo=wearos&amp;logoColor=white" alt="Wear OS 3 oder neuer">
   <img src="https://img.shields.io/badge/Version-1.1_%C2%B7_Build_2-d9b864" alt="Version 1.1, Build 2">
+  <a href="https://github.com/PolaroidK/Knuddels/actions/workflows/android-radio-android-ci.yml"><img src="https://github.com/PolaroidK/Knuddels/actions/workflows/android-radio-android-ci.yml/badge.svg" alt="Android CI"></a>
 </p>
 
 **Dein Sender. Auf dem Handy, am Handgelenk und im Browser.** Radio hören, Songs

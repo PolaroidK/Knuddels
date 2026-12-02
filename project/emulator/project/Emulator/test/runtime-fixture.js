@@ -1,4 +1,4 @@
-const { recyclePath } = require('../runtime/recycle');
+const { removePath } = require('../runtime/removePath');
 const assert = require('assert/strict');
 const fs = require('fs');
 const os = require('os');
@@ -21,7 +21,7 @@ function fixture(options = {}) {
         cleanup() {
             runner.cluster.shutdownAll();
             assert(path.resolve(directory).startsWith(path.resolve(os.tmpdir()) + path.sep));
-            recyclePath(directory, { recursive: true, force: true });
+            removePath(directory, { recursive: true, force: true });
         } };
 }
 

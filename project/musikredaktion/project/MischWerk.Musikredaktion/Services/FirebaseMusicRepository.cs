@@ -35,11 +35,12 @@ public sealed partial class FirebaseMusicRepository : IDisposable
         _localState = new(localStateDirectory ?? Path.Combine(
             Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "MischWerk", "Musikredaktion"));
         _transport = new(options, session, handler, store ?? FirebaseSessionStore.Default);
-        _cloud = new(options, _transport, new FirebaseAudioStorage(options, _transport), _versions);
+        _cloud = new(options, _transport, new FirebaseAudioStorage(options, _transport), _versions, MusicCatalogStore.For(_localState.Directory, options));
         _fingerprint = new(options, _transport);
         _localChanges = new(_fileLock);
         _fileLock.ProcessingFinished += () => FileProcessingFinished?.Invoke();
-        _catalogListener = catalogListener ?? (enableRealtime ? new FirestoreCatalogListener(options, MusicFeedTokenAsync) : null);
+        // Der Stream beginnt beim gespeicherten Änderungsstand statt mit allen Katalogdokumenten.
+        _catalogListener = catalogListener ?? (enableRealtime ? new FirestoreCatalogListener(options, MusicFeedTokenAsync, since: () => _cloud.Catalog.ChangesSince()) : null);
         _accessListener = enableRealtime ? new FirestoreCatalogListener(options, MusicFeedTokenAsync, documentPath: "accountPermissions/" + session.UserId) : null;
     }
 
@@ -56,19 +57,19 @@ public sealed partial class FirebaseMusicRepository : IDisposable
     public Task<SharedMusicSyncResult> SynchronizeMusicAsync(string musicDirectory, CancellationToken ct = default, bool verifyContent = true,
         IProgress<SharedMusicSyncProgress>? progress = null, IReadOnlySet<string>? requestedDownloadIds = null,
         IReadOnlySet<string>? changedLocalPaths = null, bool restoreMissingDownloads = false,
-        SharedMusicSyncControl? control = null, SharedMusicRetrySelection? retrySelection = null)
+        SharedMusicSyncControl? control = null, SharedMusicRetrySelection? retrySelection = null, bool fullCatalog = true)
     {
         // Auch bereits erfüllte awaits dürfen Datei- und Journalarbeit nicht auf den UI-Thread ziehen.
         var downloads = requestedDownloadIds?.ToHashSet(StringComparer.Ordinal);
         var paths = changedLocalPaths?.ToHashSet(StringComparer.OrdinalIgnoreCase);
         var retry = retrySelection is null ? null : new SharedMusicRetrySelection(
             retrySelection.LocalPaths.ToHashSet(StringComparer.OrdinalIgnoreCase), retrySelection.DownloadIds.ToHashSet(StringComparer.Ordinal));
-        return Task.Run(() => SynchronizeMusicCoreAsync(musicDirectory, ct, verifyContent, progress, downloads, paths, restoreMissingDownloads, control, retry), ct);
+        return Task.Run(() => SynchronizeMusicCoreAsync(musicDirectory, ct, verifyContent, progress, downloads, paths, restoreMissingDownloads, control, retry, fullCatalog), ct);
     }
 
     async Task<SharedMusicSyncResult> SynchronizeMusicCoreAsync(string musicDirectory, CancellationToken ct, bool verifyContent,
         IProgress<SharedMusicSyncProgress>? progress, IReadOnlySet<string>? requestedDownloadIds, IReadOnlySet<string>? changedLocalPaths, bool restoreMissingDownloads,
-        SharedMusicSyncControl? control, SharedMusicRetrySelection? retrySelection)
+        SharedMusicSyncControl? control, SharedMusicRetrySelection? retrySelection, bool fullCatalog)
     {
         _cloud.EnsureStorageConfigured();
         await _syncGate.WaitAsync(ct);
@@ -76,8 +77,10 @@ public sealed partial class FirebaseMusicRepository : IDisposable
         {
             // Der Bearbeitungsstand der aktuellen Datenwurzel wird je Lauf ausdrücklich übergeben.
             var engine = new SharedMusicSyncEngine(_cloud, _localState, _fileLock, _localChanges, ProcessingCache.For(AppPaths.DataRoot),
-                Path.GetFullPath(musicDirectory), ct, verifyContent, progress, requestedDownloadIds, changedLocalPaths, restoreMissingDownloads, control, retrySelection);
-            return await engine.RunAsync();
+                Path.GetFullPath(musicDirectory), ct, verifyContent, progress, requestedDownloadIds, changedLocalPaths, restoreMissingDownloads, control, retrySelection, fullCatalog);
+            var result = await engine.RunAsync();
+            if (result.Metrics is { } metrics) SharedMusicMetricsLog.Append(_localState.Directory, metrics);
+            return result;
         }
         finally { _syncGate.Release(); }
     }

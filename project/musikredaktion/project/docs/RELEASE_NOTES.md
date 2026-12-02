@@ -1,13 +1,26 @@
-# MischWerk Musikredaktion 1.1
+MischWerk Musikredaktion 1.2
 
 MischWerk Musikredaktion verbindet den gemeinsamen Musikbestand mit Download,
 Aufbereitung und lokalem Musikschnitt in einer Windows-Anwendung. Die Produktversion
-ist **1.1**; Produktkennung, Einstellungen und Musik bleiben erhalten.
+ist **1.2**; Produktkennung, Einstellungen und Musik bleiben erhalten.
 
-Der Release gehört zum Tag **musikredaktion/v1.1** im gemeinsamen Repository
+Der Release gehört zum Tag **musikredaktion/v1.2** im gemeinsamen Repository
 `Knuddels`. Der Tag löst ausschließlich Build, Prüfung und
 Veröffentlichung dieses Bereichs über die Monorepo-CI
 `.github/workflows/musikredaktion-ci.yml` aus; die Repositorysichtbarkeit bleibt privat.
+
+Neu in 1.2: Der gemeinsame Musikkatalog liegt dauerhaft in einer lokalen
+SQLite-Datenbank. Nach dem Programmstart, einer Offlinezeit oder einer
+Verbindungsunterbrechung werden nur die seitdem geänderten Titel aus Firebase
+nachgeholt; eine Zählprüfung erkennt fehlende Einträge und führt dann zum
+vollständigen Abgleich. **Synchronisieren** fragt den Katalog weiterhin
+vollständig ab; täglich geschieht das automatisch beim nächsten Abgleich.
+Anzeige und Suche halten keine MP3-Tag-Hüllen mehr im Arbeitsspeicher; sie
+werden nur für tatsächlich übernommene oder veröffentlichte Titel geladen.
+Automatische Neuversuche enden nicht mehr in einer endlosen Schleife,
+dauerhafte Fehler bleiben unter **Offene Abgleiche** sichtbar, und entfernte
+Titel werden im Cloud-Speicher nur einmal aufgeräumt. Ein begrenztes lokales
+Messprotokoll zählt die Cloudzugriffe je Abgleich.
 
 Fehlerprotokolle sind begrenzt: ein Protokoll je Lauf mit den letzten
 200 Einzelmeldungen, aufbewahrt werden die neuesten 50 Läufe. Ältere eigene
@@ -148,7 +161,7 @@ Auf CI-Rechnern ohne Audioausgabegerät werden Dekodierung, Fehlerbehandlung,
 Dateiaustausch während des Vorhörens und Stopp mit kontrollierter Audioausgabe
 geprüft. Fehlende physische Audioausgabe bleibt als Abnahmegrenze ausgewiesen.
 
-Ausgeliefert wird genau **MischWerk-Musikredaktion-Setup-1.1.exe** für Windows
+Ausgeliefert wird genau **MischWerk-Musikredaktion-Setup-1.2.exe** für Windows
 x64, auf bestätigte Projektentscheidung ohne Authenticode-Signatur. Laufzeit,
 Analysemodelle, Audiowerkzeuge und die vier öffentlichen Clientfelder für die
 direkte Anmeldung sind enthalten. Konten, DJ-Zugänge und Berechtigungen bleiben

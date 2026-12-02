@@ -1,22 +1,4 @@
-# Persönliche Textbausteine bleiben lokal
+# Persönliche Textbausteine bleiben lokal; alles Übrige regelt die .gitignore im Repository-Stamm.
 snippets.json
-snippets.json.tmp
 snippets.bak.json
 knuddels-hotkeys-*.json
-
-# Temporäre Ausgaben liegen im Repository-Stamm unter build/quickkeys/ (dort ignoriert).
-# SDK-Ausgaben neben den Quellen sind nicht vorgesehen; die Strukturprüfung meldet sie.
-**/bin/
-**/obj/
-
-# Python-Altlasten / lokale Bytecode-Caches
-**/__pycache__/
-*.pyc
-
-# Wird beim ersten Start erzeugt
-app.ico
-*.manifest
-
-# Windows
-Thumbs.db
-desktop.ini

@@ -2,7 +2,7 @@ const fs = require('fs');
 const os = require('os');
 const path = require('path');
 const { spawnSync } = require('child_process');
-const { recyclePath } = require('./recycle');
+const { removePath } = require('./removePath');
 const temporary = fs.mkdtempSync(path.join(os.tmpdir(), 'emulator-preview-'));
 try {
     const env = { ...process.env, EMULATOR_PREVIEW_ROOT: temporary };
@@ -13,4 +13,4 @@ try {
     if (result.error) throw result.error;
     if (result.signal || result.status === null) throw new Error('Vorschauprozess wurde nicht erfolgreich beendet.');
     process.exitCode = result.status || 0;
-} finally { recyclePath(temporary); }
+} finally { removePath(temporary); }

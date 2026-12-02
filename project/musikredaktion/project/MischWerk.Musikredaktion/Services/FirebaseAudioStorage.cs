@@ -121,6 +121,7 @@ internal sealed class FirebaseAudioStorage(FirebaseOptions _options, FirebaseAut
             HttpStatusCode.Unauthorized => "Die Firebase-Anmeldung ist abgelaufen. Melde dich erneut an.",
             _ => message,
         };
+        if (statusCode == HttpStatusCode.Forbidden) throw new FirebaseAccessDeniedException(detail);
         throw new InvalidOperationException(detail);
     }
 

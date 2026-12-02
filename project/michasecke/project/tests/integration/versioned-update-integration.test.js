@@ -6,7 +6,7 @@ const vm = require('node:vm');
 const { test } = require('node:test');
 const { buildRoot: build, distRoot, emulatorRoot } = require('../../tools/project-layout');
 const { AppRunner } = require(path.join(emulatorRoot, 'runtime', 'appRunner'));
-const { recycleBuild } = require('../../tools/recycle-build');
+const { removeBuild } = require('../../tools/remove-build');
 fs.mkdirSync(build, { recursive: true });
 test('AppRunner: Versionssperre, vollständiger Dateistand und unveränderter Prozessstand', () => {
 const temporary = fs.mkdtempSync(path.join(build, 'michasecke-update-integration-'));
@@ -61,7 +61,7 @@ try {
   assert.deepEqual(errors, []);
   console.log('AppRunner: gleiche Version blockiert, Teilupload abgelehnt, korrigierter Versionswechsel einmalig angefordert; laufender Stand erhalten.');
 } finally {
-  runner.shutdown(); recycleBuild(temporary);
+  runner.shutdown(); removeBuild(temporary);
 }
 
 });

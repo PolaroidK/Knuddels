@@ -1,4 +1,4 @@
-const { recycleBuild } = require('../../tools/recycleBuild');
+const { removeBuild } = require('../../tools/removeBuild');
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -11,7 +11,7 @@ const config = { workerUrl: 'https://config-test.workers.dev/', submitToken: 'co
 
 function fixture(t) {
   const root = fs.mkdtempSync(path.join(temporary, 'hog-config-test-'));
-  t.after(() => recycleBuild(root));
+  t.after(() => removeBuild(root));
   return root;
 }
 

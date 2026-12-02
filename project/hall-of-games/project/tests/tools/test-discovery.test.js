@@ -1,4 +1,4 @@
-const { recycleBuild } = require('../../tools/recycleBuild');
+const { removeBuild } = require('../../tools/removeBuild');
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -19,7 +19,7 @@ function fixture(t) {
   const folder = fs.mkdtempSync(path.join(temporary, 'hog-test-selection-'));
   // Bereichswurzel mit Leerzeichen im Pfad; die Testausgaben landen unter <Fixture>/build/hall-of-games.
   const root = path.join(folder, 'Projekt mit Leerzeichen', 'project', 'hall-of-games');
-  t.after(() => recycleBuild(folder));
+  t.after(() => removeBuild(folder));
   write(root, 'project/tools/runTests.js', fs.readFileSync(path.resolve(__dirname, '../../tools/runTests.js')));
   write(root, 'project/tools/areaPaths.js', fs.readFileSync(path.resolve(__dirname, '../../tools/areaPaths.js')));
   for (const name of omitted) {

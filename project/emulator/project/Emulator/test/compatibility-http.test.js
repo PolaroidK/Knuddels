@@ -1,4 +1,4 @@
-const { recyclePath } = require('../runtime/recycle');
+const { removePath } = require('../runtime/removePath');
 const assert = require('assert/strict');
 const fs = require('fs');
 const os = require('os');
@@ -112,6 +112,6 @@ const WebSocket = require('ws');
     } finally {
         sockets.forEach(socket => socket.terminate());
         const exited = new Promise(resolve => child.once('exit', resolve)); child.kill(); await exited;
-        assert(path.resolve(directory).startsWith(path.resolve(os.tmpdir()) + path.sep)); recyclePath(directory, { recursive: true, force: true });
+        assert(path.resolve(directory).startsWith(path.resolve(os.tmpdir()) + path.sep)); removePath(directory, { recursive: true, force: true });
     }
 })().catch(error => { console.error(error); process.exitCode = 1; });

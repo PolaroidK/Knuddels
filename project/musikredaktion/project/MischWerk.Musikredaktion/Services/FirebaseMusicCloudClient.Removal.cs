@@ -17,6 +17,7 @@ internal sealed partial class FirebaseMusicCloudClient
     public async Task<bool> MarkRemovedAsync(string id, string? expectedVersion, CancellationToken ct)
     {
         string url = DatabaseDocumentsUrl() + "/" + CatalogCollection + "/" + Uri.EscapeDataString(id);
+        Counters.TargetedRead();
         using var response = await SendAuthenticatedAsync(HttpMethod.Get, url, null, ct);
         string json = await response.Content.ReadAsStringAsync(ct);
         EnsureSuccess(response.StatusCode, json, "Der zu entfernende Titel konnte nicht erneut geprüft werden.");
@@ -38,6 +39,7 @@ internal sealed partial class FirebaseMusicCloudClient
         {
             string url = $"https://firebasestorage.googleapis.com/v0/b/{Uri.EscapeDataString(options.ResolvedStorageBucket)}/o?prefix={Uri.EscapeDataString(prefix)}&maxResults=1000";
             if (page is not null) url += "&pageToken=" + Uri.EscapeDataString(page);
+            Counters.StorageListing();
             using var response = await SendAuthenticatedAsync(HttpMethod.Get, url, null, ct);
             string json = await response.Content.ReadAsStringAsync(ct);
             EnsureStorageSuccess(response.StatusCode, json, "Die entfernten Cloud-Fassungen konnten nicht aufgeräumt werden.");

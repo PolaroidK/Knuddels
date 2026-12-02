@@ -14,7 +14,7 @@ Die Vorschau (`scripts/studio-preview.cjs`) ersetzt weder die echte Audioprüfun
 npm --prefix project run screenshots
 ```
 
-`scripts/studio-preview.cjs --screenshots` rendert die echte Oberfläche verborgen im Offscreen-Fenster mit synthetischem Musikbestand ohne öffentliche Sendung und schreibt die Aufnahme für README und Bereichsüberblick nach `build/live-studio/test-work/readme-candidate.png` im Repository-Stamm. Die Positionsansicht entsteht im Studio-Test als `studio-wish-positions-dark.png` beziehungsweise `-light.png` unter `build/live-studio/test-work/`. Geeignete Aufnahmen visuell prüfen und anschließend nach `project/docs/screenshots/` übernehmen; die bestehende Aufnahme vorher über den Papierkorb ersetzen. Keine Aufnahme des aktiven Nutzerdesktops und keine realen Konten oder Musikdateien verwenden.
+`scripts/studio-preview.cjs --screenshots` rendert die echte Oberfläche verborgen im Offscreen-Fenster mit synthetischem Musikbestand ohne öffentliche Sendung und schreibt die Aufnahme für README und Bereichsüberblick nach `build/live-studio/test-work/readme-candidate.png` im Repository-Stamm. Die Positionsansicht entsteht im Studio-Test als `studio-wish-positions-dark.png` beziehungsweise `-light.png` unter `build/live-studio/test-work/`. Geeignete Aufnahmen visuell prüfen und anschließend nach `project/docs/screenshots/` übernehmen; die bestehende Aufnahme wird dabei direkt ersetzt. Keine Aufnahme des aktiven Nutzerdesktops und keine realen Konten oder Musikdateien verwenden.
 
 ## Kopfbanner und Symbol
 

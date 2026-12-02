@@ -9,6 +9,8 @@ Die eigene Repository-Lizenz ist bislang nicht festgelegt. Die folgenden Angaben
 | Grpc.Net.Client / Grpc.Net.Common / Grpc.Core.Api 2.85.0, Grpc.Auth 2.71.0 | Asynchroner HTTP/2-Änderungsstream. | Apache-2.0; `Apache-2.0.txt`. [gRPC-Quellen](https://github.com/grpc/grpc-dotnet). |
 | Google.Protobuf 3.31.1 | Firestore-Protokollnachrichten. | BSD-3-Clause; `Protobuf-BSD-3.txt`. |
 | Newtonsoft.Json 13.0.4 | Transitive Google-API-Abhängigkeit. | MIT; `Newtonsoft-MIT.txt`. |
+| Microsoft.Data.Sqlite / Microsoft.Data.Sqlite.Core 10.0.15 | Zugriff auf den dauerhaften lokalen Musikkatalog. | MIT; `Microsoft-Data-Sqlite-MIT.txt`. [Quellen](https://github.com/dotnet/efcore). |
+| SQLitePCLRaw (bundle_e_sqlite3, core, provider.e_sqlite3, lib.e_sqlite3) 2.1.13 mit nativer `e_sqlite3.dll` | SQLite-Anbindung und mitgelieferte native SQLite-Bibliothek für Windows x64. | Apache-2.0; `Apache-2.0.txt`. Die enthaltene SQLite-Datenbank-Engine ist gemeinfrei (Public Domain). [Quellen](https://github.com/ericsink/SQLitePCL.raw). |
 | AcoustID.NET 1.3.3 | Klangfingerabdruck, im Prozess berechnet. | LGPL-2.1; `COPYING.AcoustID.txt`, `Quellen/AcoustID-Quellcode.zip`. Urheberhinweise und enthaltene abweichende Einzelhinweise bleiben im Quellarchiv erhalten. |
 | Aufbereitung.Audio | Abgeleitete ReplayGain-Analyse und MP3-Pegelanpassung. | LGPL-2.1-or-later; `COPYING.Audio.txt`, `Quellen/Audio-Quellcode.zip` mit dem tatsächlich gebauten Quellstand. |
 | NLayer 3.0.0 | MP3-Decodierung für Analyse und Fingerabdruck. | MIT; `LICENSE.NLayer.txt`. |

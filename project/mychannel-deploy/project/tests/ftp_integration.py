@@ -12,7 +12,7 @@ from urllib.parse import unquote
 AREA_ROOT = Path(__file__).resolve().parents[2]
 BUILD_ROOT = AREA_ROOT.parents[1] / "build" / "mychannel-deploy"
 sys.path.insert(0, str(AREA_ROOT / "project/tools"))
-from recycle import recycle
+from remove_path import remove_path
 
 
 class FtpFixture(socketserver.StreamRequestHandler):
@@ -97,7 +97,7 @@ def main():
         subprocess.run(["dotnet", "run", "--no-build", "--project", str(AREA_ROOT / "project/tests/MyChannelDeploy.Core.Tests.csproj"), "-c", "Release", "--", "--ftp-fixture", str(server.server_address[1]), str(work)], check=True, timeout=90)
     finally:
         server.shutdown(); server.server_close(); thread.join(timeout=5)
-        recycle(work, fixtures)
+        remove_path(work, fixtures)
 
 
 if __name__ == "__main__": main()

@@ -20,7 +20,7 @@ function launchConfiguration(environment = process.env) {
       ...environment,
       EMULATOR_RUNTIME_DATA_ROOT: environment.EMULATOR_RUNTIME_DATA_ROOT || path.join(os.tmpdir(), 'MischWerk-UserAppEmulator', 'daten'),
       EMULATOR_REPORTS_DIR: environment.EMULATOR_REPORTS_DIR || path.join(os.tmpdir(), 'MischWerk-UserAppEmulator', 'berichte'),
-      EMULATOR_SKIP_LOCAL_DELIVERY: '1', EMULATOR_APP_PROFILE: 'mischwerk', EMULATOR_HOST: '127.0.0.1',
+      EMULATOR_APP_PROFILE: 'mischwerk', EMULATOR_HOST: '127.0.0.1',
       EMULATOR_ALLOWED_DOMAINS: '', PORT: environment.MISCHWERK_EMULATOR_PORT || environment.PORT || '3105'
     } }
   };

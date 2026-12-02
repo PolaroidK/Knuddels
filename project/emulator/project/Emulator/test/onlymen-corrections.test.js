@@ -1,4 +1,4 @@
-const { recyclePath } = require('../runtime/recycle');
+const { removePath } = require('../runtime/removePath');
 const assert = require('assert');
 const fs = require('fs');
 const os = require('os');
@@ -78,5 +78,5 @@ try {
  assert(!publicMessages.at(-1).includes('Sender°Sonderzeichen'));
  assert(privateMessages.length>0);
  assert.deepEqual(errors,[],'Emulator-Fehlerlogs');
-} finally {runner.shutdown();recyclePath(root,{recursive:true,force:true});}
+} finally {runner.shutdown();removePath(root,{recursive:true,force:true});}
 console.log('OnlyMen moment integration tests passed.');

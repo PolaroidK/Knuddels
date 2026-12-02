@@ -1,4 +1,4 @@
-const { recyclePath } = require('../runtime/recycle');
+const { removePath } = require('../runtime/removePath');
 const assert = require('assert/strict');
 const fs = require('fs');
 const net = require('net');
@@ -144,7 +144,7 @@ async function runDesktopTest(executable = process.env.EMULATOR_TEST_EXECUTABLE)
         await delay(200);
         if (process.env.EMULATOR_NATIVE_TEST_LOG) fs.writeFileSync(process.env.EMULATOR_NATIVE_TEST_LOG, output);
         assert(path.resolve(root).startsWith(path.resolve(os.tmpdir()) + path.sep));
-        recyclePath(root, { recursive: true, force: true });
+        removePath(root, { recursive: true, force: true });
     }
 }
 

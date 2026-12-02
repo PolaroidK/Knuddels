@@ -68,10 +68,8 @@ try {
                 Move-Item -LiteralPath $temporary -Destination $destination -Force
             }
             finally {
-                if (Test-Path -LiteralPath $temporary) {
-                    Add-Type -AssemblyName Microsoft.VisualBasic
-                    [Microsoft.VisualBasic.FileIO.FileSystem]::DeleteFile($temporary, 'OnlyErrorDialogs', 'SendToRecycleBin')
-                }
+                # Eigene temporäre Exportkopie direkt löschen.
+                if (Test-Path -LiteralPath $temporary) { Remove-Item -LiteralPath $temporary -Force }
             }
         }
     }

@@ -18,9 +18,9 @@ function desktopBuildPaths(emulatorRoot) {
 
 async function buildDesktop() {
     const paths = desktopBuildPaths(path.join(__dirname, '..'));
-    const { recyclePath } = require('./recycle');
+    const { removePath } = require('./removePath');
     fs.mkdirSync(paths.buildRoot, { recursive: true });
-    recyclePath(paths.output, { root: paths.buildRoot });
+    removePath(paths.output, { root: paths.buildRoot });
     const { build, Platform, Arch } = require('electron-builder');
     const files = await build({ projectDir: paths.source, targets: Platform.WINDOWS.createTarget(['nsis'], Arch.x64), publish: 'never',
         config: { directories: { output: paths.output }, afterPack: require('./setWindowsIcon').default,

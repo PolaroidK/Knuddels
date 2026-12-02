@@ -78,7 +78,7 @@ internal sealed partial class SharedMusicSyncEngine
             { KeepForReview(); return true; }
             if (!await cloud.MarkRemovedAsync(sourceEntry.DocumentId, versions.GetValueOrDefault(sourceEntry.DocumentId), ct))
             { KeepForReview(); return true; }
-            catalog.Remove(sourceEntry.DocumentId); removed++;
+            await RememberRemovalAsync(sourceEntry.DocumentId); removed++;
         }
         // Beide gelesenen Fassungen unmittelbar vor dem Papierkorb erneut
         // absichern. Niemals eine inzwischen geänderte Quelle verwerfen.

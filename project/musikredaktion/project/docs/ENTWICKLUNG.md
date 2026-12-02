@@ -34,7 +34,7 @@ ausführen und alle betroffenen Lockdateien zusammen prüfen. SDK-Änderungen
 erfolgen über `global.json`. Die lokale Ansicht der App kann nach dem Build mit
 `dotnet run --project project/MischWerk.Musikredaktion --configuration Release --no-build -- --vorschau`
 ohne Cloud-Anmeldung geöffnet werden. Die umfassendere isolierte Funktionsvorschau
-und der optionale öffentliche Metadatentest sind in [Vorschau](VORSCHAU.md) und [Programmstart](PROGRAMMSTART.md) beschrieben.
+und der optionale öffentliche Metadatentest sind in [Vorschau](VORSCHAU.md) und unter [Fachlauf, Metadaten und Testton](#fachlauf-metadaten-und-testton) beschrieben.
 
 ## Aufbau
 
@@ -235,14 +235,14 @@ $publishDir = (Get-Content ../../build/musikredaktion/validated-publish-path.txt
 if ($LASTEXITCODE -ne 0) { throw 'Installer-Erstellung fehlgeschlagen.' }
 ```
 
-Der vollständige lokale Build verwendet zuerst `build/musikredaktion/installer-stage-<ID>` und kopiert erst nach erfolgreichen Schutzprüfungen atomar nach `<Dokumente>/Releases/Windows/MischWerk Musikredaktion/MischWerk-Musikredaktion-Setup-1.1.exe`. `-OutputDirectory` wählt für Prüfungen ein isoliertes Ziel. Ein Vorschaupaket liegt ohne explizites Ziel unter `build/musikredaktion/preview-installer`.
-AppId, Version 1.1 und Installation unter
+Der vollständige lokale Build verwendet zuerst `build/musikredaktion/installer-stage-<ID>` und kopiert erst nach erfolgreichen Schutzprüfungen atomar nach `<Dokumente>/Releases/Windows/MischWerk Musikredaktion/MischWerk-Musikredaktion-Setup-1.2.exe`. `-OutputDirectory` wählt für Prüfungen ein isoliertes Ziel. Ein Vorschaupaket liegt ohne explizites Ziel unter `build/musikredaktion/preview-installer`.
+AppId, Version 1.2 und Installation unter
 `%LOCALAPPDATA%\Programs\MischWerk Musikredaktion` bleiben erhalten.
 Lokal und in der CI wird dasselbe NuGet-Paket `Tools.InnoSetup` 6.7.1 verwendet. Der Vorbereitungsschritt prüft dessen festgelegten SHA-256-Wert und erneuert daraus die Compilerdateien unter `build/musikredaktion/tools/`. Weitere Compiler-Updates benötigen eine erneute Installer-Prüfung.
 
 ### Vollständiger lokaler Release
 
-Aus der Bereichswurzel `project/musikredaktion` führt `./project/scripts/Build-Release.ps1 -FirebaseConfigPath <externe Clientdatei>` denselben Restore-, Release-, Regressions-, NuGet-, Publish-, Schutz- und Inno-Setup-Weg wie die CI aus. Die fertige persönliche Ausgabe liegt unter dem von Windows aufgelösten Dokumente-Ordner in `Releases/Windows/MischWerk Musikredaktion/MischWerk-Musikredaktion-Setup-1.1.exe`; Zwischenstände liegen unter `build/musikredaktion/` im Repository-Stamm. Für einen isolierten lokalen Release dient `-OutputDirectory <Prüfziel>`. Die CI übergibt ausdrücklich `-OutputDirectory build/musikredaktion/dist` für ihre kurzlebigen Artefakte. Das Produkt besitzt derzeit keinen Authenticode-Signierschritt und benötigt keinen privaten Signierschlüssel. Echte Anmeldung und Synchronisierung setzen weiterhin ein freigeschaltetes Konto im vertraglich festgelegten Firebase-Projekt voraus. Die vier öffentlichen Clientfelder sind keine Kontoberechtigung; ihre lokale Bereitstellung ersetzt das nicht mitgeklonte CI-Secret.
+Aus der Bereichswurzel `project/musikredaktion` führt `./project/scripts/Build-Release.ps1 -FirebaseConfigPath <externe Clientdatei>` denselben Restore-, Release-, Regressions-, NuGet-, Publish-, Schutz- und Inno-Setup-Weg wie die CI aus. Die fertige persönliche Ausgabe liegt unter dem von Windows aufgelösten Dokumente-Ordner in `Releases/Windows/MischWerk Musikredaktion/MischWerk-Musikredaktion-Setup-1.2.exe`; Zwischenstände liegen unter `build/musikredaktion/` im Repository-Stamm. Für einen isolierten lokalen Release dient `-OutputDirectory <Prüfziel>`. Die CI übergibt ausdrücklich `-OutputDirectory build/musikredaktion/dist` für ihre kurzlebigen Artefakte. Das Produkt besitzt derzeit keinen Authenticode-Signierschritt und benötigt keinen privaten Signierschlüssel. Echte Anmeldung und Synchronisierung setzen weiterhin ein freigeschaltetes Konto im vertraglich festgelegten Firebase-Projekt voraus. Die vier öffentlichen Clientfelder sind keine Kontoberechtigung; ihre lokale Bereitstellung ersetzt das nicht mitgeklonte CI-Secret.
 
 `-PreviewPackage` baut über denselben Weg ausdrücklich ohne Clientdatei. Die Vorschau dient lokalen Prüfungen und ist keine Nutzerauslieferung. Eine persönliche Installation wird nicht automatisch gestartet. Die vorhandene gesonderte `Test-Installer.ps1` prüft in einem begrenzten Testverzeichnis und bricht bei einer bestehenden Produktinstallation ab; eine Windows-VM- oder Zwei-PC-Abnahme folgt daraus nicht.
 
@@ -280,7 +280,7 @@ Herkunft der synthetischen Testeingaben steht unter
 mit persönlicher Anmeldung gehören ausschließlich zum getrennten
 [Betreiberwerkzeug](#betreiberwerkzeug).
 
-`python project/scripts/Check-Repository.py` prüft Regeln, eindeutige Einstiege, Projektreferenzen, lokale Dokumentationslinks, Action-SHAs und Artefaktfristen ohne Zugriff auf die zentrale Standarddatei. `node --test ../tools/cleanup-artifacts.test.cjs` prüft die gemeinsame, je Produktbereich arbeitende Artefaktbereinigung; Node.js 24 ist dafür eine CI-Werkzeugvoraussetzung, keine Laufzeitvoraussetzung der WPF-App.
+`python project/scripts/Check-Repository.py` prüft Regeln, eindeutige Einstiege, Projektreferenzen, lokale Dokumentationslinks, Action-SHAs und Artefaktfristen ohne Zugriff auf die zentrale Standarddatei. Die gemeinsame Artefaktbereinigung prüft der Stamm-Workflow `repository-structure.yml`.
 
 Die ergänzende Oberflächenabnahme `--abnahme` läuft als eigener Prozess auf
 einem nicht eingeblendeten Windows-Desktop. Sie prüft WPF-Fokus, Tastatur-
@@ -331,6 +331,34 @@ Musikstück und prüft dessen vollständigen Erhalt zwischen den Randansagen.
 Die Metadatenprüfung simuliert Quellenausfälle, mehrdeutige Treffer, vertauschte Felder, einzelne Schreibfehler, Mitwirkende und widersprüchliche Jahre. Eine erneut geöffnete synthetische MP3 belegt tatsächlich geschriebene Tags und den korrigierten Dateinamen. Im normalen Gesamtlauf werden keine fremden Katalogdienste kontaktiert. Apple/iTunes, Deezer und Google einschließlich ihrer stillen Ausweichwege sind aus der automatischen Recherche entfernt. Alte gespeicherte `YearSource`-Werte bleiben ausschließlich zur Datenkompatibilität lesbar.
 
 Gezielte Prüfungen: `--library-review` für sichere Korrektur, Altbestätigungen, Wiederaufnahme, Quelländerung und Speicherfehler; `--ramp-queue` für Pause, Ordnerwechsel, manuelle Marken und Tag-Rebase. Beide gehören zusätzlich zum normalen Fachlauf. Die UI-Abnahme verwendet die echten Tabellenspalten einschließlich Bibliotheksprüfung und Ramp, mit freier Genretexteingabe, Zentrierung, wechselnden Zeilen, Fokus und Tooltips.
+
+### Fachlauf, Metadaten und Testton
+
+```powershell
+dotnet run --project project/MischWerk.Musikredaktion.Tests/MischWerk.Musikredaktion.Tests.csproj --configuration Release
+```
+
+Die Tests erzeugen eigene Audiodaten, simulieren die Serverantworten und
+verwenden ein eigenes Profil unter `build/musikredaktion/musikredaktion-regression` im Repository-Stamm.
+Sie benötigen keine Firebase-Zugangsdaten und ändern keine persönlichen
+Musikdateien. Der tatsächliche Abgleich mit dem freigegebenen Live-Bestand
+muss mit einem angemeldeten Konto separat geprüft werden.
+
+Der gesonderte Live-Metadatentest verwendet ausschließlich öffentliche
+Beispielangaben, keine persönlichen Musikdateien:
+
+```powershell
+dotnet run --project project/MischWerk.Musikredaktion.Tests/MischWerk.Musikredaktion.Tests.csproj --configuration Release -- --live-metadaten
+```
+
+Gezielte simulierte Prüfungen für Namen, Genre und Jahr laufen mit
+`--metadaten`.
+
+Die Testton-Prüfungen für Gain und unveränderte MP3-Nutzdaten verwenden eine
+isolierte Kopie des versionierten synthetischen Testtons unter
+`project/MischWerk.Musikredaktion.Tests/Fixtures/testton.mp3`. Eine fehlende
+Fixture lässt den Lauf fehlschlagen. Persönliche lokale Prüfdateien werden
+nicht benötigt. Umfang und Grenzen stehen unter [Prüfumfang](#prüfumfang) und [Grenzen der Prüfungen](#grenzen-der-prüfungen).
 
 ### Bedienbarkeit während Datei- und Hintergrundarbeit
 
@@ -435,7 +463,7 @@ Maßgeblich ist `<Version>` in `project/MischWerk.Musikredaktion/MischWerk.Musik
 Ein alter grüner Workflow belegt keinen lokal geänderten Stand.
 Commits, Pushes, Tags und Veröffentlichungen sind eigenständige Schritte und
 werden nur auf ausdrücklichen Auftrag ausgeführt. Der Tag lautet
-`musikredaktion/v<Produktversion>`, aktuell `musikredaktion/v1.1`.
+`musikredaktion/v<Produktversion>`, aktuell `musikredaktion/v1.2`.
 
 Der Release-Schritt prüft Tag gegen Installer-Version und veröffentlicht genau
 dieses Asset. Bereits vorhandene Releases werden nicht überschrieben. Lokales Kopieren über `Copy-ReleaseToReleases.ps1` ist ein eigener,

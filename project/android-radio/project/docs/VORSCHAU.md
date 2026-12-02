@@ -30,10 +30,10 @@ Emulatorinstanzen und künstliche Daten. Sie greifen nicht auf das Samsung zu.
 Android-Aufnahmen umfassen Audio-/Navigation, Bedienung, kleine und große
 Ansichten sowie echte Dialogfenster bei sechs Größen-/Schriftkonfigurationen.
 Wear wird zusätzlich auf dem eigenen Wear-OS-System mit zehn Fällen geprüft.
-Aktuelle Aufnahmen stehen unter `project/docs/screenshots/`; ersetzte gewöhnliche
-lokale Aufnahmen werden erst nach erfolgreicher Neuerzeugung in den Papierkorb
-verschoben. Gehostete CI-Runner bereinigen eigene temporäre Jobdateien nach dem
-Runner-Vertrag. Eine Emulatoraufnahme belegt keine physische Kopplung oder
+Aktuelle Aufnahmen stehen unter `project/docs/screenshots/`; ersetzte Aufnahmen
+und eigene Arbeitsdateien werden erst nach erfolgreicher Neuerzeugung über
+`project/tools/remove_path.py` direkt gelöscht, nur innerhalb des eigenen Bereichs
+und ohne Verknüpfungen zu folgen. Eine Emulatoraufnahme belegt keine physische Kopplung oder
 hörbare Bluetooth-Ausgabe.
 
 ## Hinweise zu den Aufnahmewegen

@@ -21,7 +21,7 @@ internal static class TestPaths
 
 internal static class TestCleanup
 {
-    public static void Recycle(string directory, string allowedRoot)
+    public static void Delete(string directory, string allowedRoot)
     {
         var root=Path.GetFullPath(allowedRoot).TrimEnd(Path.DirectorySeparatorChar);
         var path=Path.GetFullPath(directory);
@@ -30,12 +30,7 @@ internal static class TestCleanup
         if(!Directory.Exists(path))return;
         for(var current=path;current is not null && current.Length>=root.Length;current=Path.GetDirectoryName(current))
             if((File.GetAttributes(current)&FileAttributes.ReparsePoint)!=0)throw new IOException("Verknüpfter Testpfad.");
-        if(Environment.GetEnvironmentVariable("GITHUB_ACTIONS")=="true" && Environment.GetEnvironmentVariable("RUNNER_ENVIRONMENT")=="github-hosted")
-            Directory.Delete(path,true);
-        else if(OperatingSystem.IsWindows())
-            Microsoft.VisualBasic.FileIO.FileSystem.DeleteDirectory(path,
-                Microsoft.VisualBasic.FileIO.UIOption.OnlyErrorDialogs,
-                Microsoft.VisualBasic.FileIO.RecycleOption.SendToRecycleBin);
-        else throw new IOException("Für lokale Testdateien wird der Windows-Papierkorb benötigt.");
+        // Eigene Testdaten werden direkt gelöscht; ein Papierkorb ist nicht erforderlich.
+        Directory.Delete(path,true);
     }
 }

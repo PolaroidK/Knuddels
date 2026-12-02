@@ -5,12 +5,14 @@ on:
     tags: ['mischwerk/v*']
     paths:
       - 'project/mischwerk/**'
+      - 'project/android-radio/project/assets/backgrounds/xmas-player.json'
       - 'project/emulator/**'
       - 'project/api/**'
       - '.github/workflows/mischwerk-ci.yml'
   pull_request:
     paths:
       - 'project/mischwerk/**'
+      - 'project/android-radio/project/assets/backgrounds/xmas-player.json'
       - 'project/emulator/**'
       - 'project/api/**'
       - '.github/workflows/mischwerk-ci.yml'
@@ -70,10 +72,11 @@ jobs:
           version="${GITHUB_REF_NAME#mischwerk/v}"
           actual="$(node -p "require('./project/mischwerk/project/userapp/package.json').version")"
           test "$version" = "$actual" || { echo 'Versionstag und Appversion stimmen nicht überein.'; exit 1; }
+          head -n 1 project/mischwerk/project/docs/RELEASE_NOTES.md | grep -qF " $version" || { echo "RELEASE_NOTES.md nennt nicht die Version $version."; exit 1; }
           if gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
             echo 'Der Release existiert bereits.'
             exit 0
           fi
           gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag \
             --title "MischWerk-UserApp $version" \
-            --notes 'Der Release verweist auf die geprüften Quellen. Der persönliche Uploadstand wird gesondert gebaut und freigegeben.'
+            --notes-file project/mischwerk/project/docs/RELEASE_NOTES.md

@@ -6,14 +6,14 @@ const http = require('node:http');
 const { randomUUID, createHash } = require('node:crypto');
 const { createChartsService } = require('./listener-charts-preview.cjs');
 const model = require('./listener-charts-model.cjs');
-const { recyclePath } = require('./recycle-path.cjs');
+const { removePath } = require('./remove-path.cjs');
 const work = path.resolve(__dirname, '../../../../build/android-radio/listener-charts-tests');
 const fixedNow = Date.parse('2026-11-10T12:00:00Z');
 const history = () => Array.from({ length: 12 }, (_, i) => ({ timestamp: fixedNow / 1000 - 60 * (i + 1), metadata: { song: `Beispielband - Titel ${i}` } }));
 async function temporaryFile(t) {
   await fs.mkdir(work, { recursive: true });
   const file = path.join(work, `${randomUUID()}.json`);
-  t.after(() => recyclePath(file));
+  t.after(() => removePath(file));
   return file;
 }
 async function serverFor(t, options) {

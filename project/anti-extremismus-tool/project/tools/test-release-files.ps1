@@ -33,7 +33,7 @@ try {
     $failed=$false
     try { $null=Publish-AetInstaller -Source $InstallerPath -OutputDirectory $output -Version $version } catch { $failed=$true }
     Assert ($failed -and [IO.File]::ReadAllText($unexpected) -eq 'Unbekannte Identität') 'Unbekannte bisherige Datei darf nicht gelöscht werden.'
-    Move-AetToRecycleBin -LiteralPath $unexpected -AllowedRoot $work
+    Remove-AetPath -LiteralPath $unexpected -AllowedRoot $work
     Write-Host 'BESTANDEN: unbekannte Installeridentität bleibt erhalten.'
 
     $lock=[IO.File]::Open($target,'Open','Read','Read')
@@ -45,4 +45,4 @@ try {
     Assert ((Get-FileHash -LiteralPath $target).Hash -eq $hash) 'Der gesperrte bisherige Installer wurde verändert.'
     Assert (@(Get-ChildItem -LiteralPath $output -Force -Filter '.aet-ready-*').Count -eq 0) 'Bereitstellungsreste bleiben zurück.'
     Write-Host 'BESTANDEN: Übernahmefehler erhält bisherigen Installer und bereinigt eigene Zwischenstände.'
-} finally { Move-AetToRecycleBin -LiteralPath $work -AllowedRoot $paths.BuildRoot }
+} finally { Remove-AetPath -LiteralPath $work -AllowedRoot $paths.BuildRoot }

@@ -1,12 +1,15 @@
 # Änderungen
 
-## Unveröffentlicht – Umzug in das Monorepo PolaroidK/Knuddels
+## Noch nicht veröffentlicht – Umzug in das Monorepo PolaroidK/Knuddels
 
+- Entwicklungswerkzeuge löschen eigene Build- und Prüfbestände unter `build/only-men/` direkt statt über den Papierkorb (`tools/removeBuild.js` ersetzt `tools/recycleBuild.js`); Pfadprüfung und Verknüpfungsschutz bleiben.
 - OnlyMen liegt als Bereich `project/only-men` im gemeinsamen Repository. Tag-Schema `only-men/v<Version>`, Workflow `only-men-ci.yml`, temporäre Ausgaben unter `build/only-men/` im Repository-Stamm.
 - Gemeinsame Emulator-Laufzeit aus `project/emulator` statt eines Submoduls; offizielle Knuddels-Referenzen als Submodule unter `project/api`. Die Emulator-Verteilung über Deploy-Keys entfällt.
-- Prüfberichte vom 28. Oktober 2026 entfernt; der Korrekturstand steht in der Plattformreferenz. App-Version 1.0 / Build 1 und der FTP-Stand unter `dist/` bleiben unverändert.
+- Prüfberichte vom 28. Oktober 2026 entfernt. App-Version 1.0 / Build 1 und der FTP-Stand unter `dist/` bleiben unverändert.
+- Das stillgelegte Uploadskript `project/tools/onlymen-auto-upload.ps1` (unverschlüsseltes FTP, beobachtete den entfernten Ordner `dist/`) ist entfernt. Den automatischen Upload übernimmt MyChannel Deploy.
+- Aufgeräumt: ungenutztes Hintergrundbild unter `project/assets/`, die zur Stammdatei doppelte `.gitattributes`, doppelte `.gitignore`-Einträge, die doppelte Workflowprüfung in `checkStructure.js`, die wirkungslose Emulator-Variable `EMULATOR_SKIP_LOCAL_DELIVERY` sowie datierte Abgleichsnotizen in Plattformreferenz und Entwicklungsdoku.
 
-## 1.0 / Build 1 – Starter-Stand, 14. November 2026
+## Version 1.0 / Build 1 – 14. November 2026 – Starter-Stand
 
 - Vollständigen vorhandenen Funktionsstand als einzigen Starter-Stand mit öffentlicher App-Version 1.0 und positiver eigener Buildnummer 1 zusammengeführt. npm führt dazu 1.0.0; künftige öffentliche Versionen bleiben X.X.
 - README mit vorhandenem Logo und Nutzer-/Betreibereinstieg, vollständige Agentenregeln nach Standard 7 sowie Dokumentation, echte Vorschau und reproduzierbaren Aufnahmeweg angeglichen.

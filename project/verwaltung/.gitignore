@@ -1,23 +1,16 @@
-build/
-dist/
-**/bin/
-**/obj/
+# Bereichseigene Ergänzungen; alles Übrige regelt die .gitignore im Repository-Stamm.
+
+# Visual Studio
 .vs/
-*.user
 *.suo
+
+# Firebase-Zugang, Sitzungsdaten und Schlüssel
 firebase-client.json
 firebase-config.json
 *.bin
-
-/build/
-/dist/
-.env
-.env.*
-!.env.example
 *.pfx
 *.p12
 *.pem
 *.key
 *.jks
 *.keystore
-session.bin

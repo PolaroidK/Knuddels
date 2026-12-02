@@ -189,13 +189,8 @@ public sealed class ConfigurationStoreTests
             {
                 if ((new DirectoryInfo(target).Attributes & FileAttributes.ReparsePoint) != 0)
                     throw new IOException("Keine Verknüpfung als Prüfverzeichnis bereinigen.");
-                if (Environment.GetEnvironmentVariable("GITHUB_ACTIONS") == "true" &&
-                    Environment.GetEnvironmentVariable("RUNNER_ENVIRONMENT") == "github-hosted")
-                    Directory.Delete(target, recursive: true);
-                else
-                    Microsoft.VisualBasic.FileIO.FileSystem.DeleteDirectory(target,
-                        Microsoft.VisualBasic.FileIO.UIOption.OnlyErrorDialogs,
-                        Microsoft.VisualBasic.FileIO.RecycleOption.SendToRecycleBin);
+                // Eigene Prüfverzeichnisse werden direkt gelöscht; ein Papierkorb ist nicht erforderlich.
+                Directory.Delete(target, recursive: true);
             }
         }
     }

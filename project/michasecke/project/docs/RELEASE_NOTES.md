@@ -1,4 +1,4 @@
-# Michasecke 1.0 / Build 1 – einziger Starter-Stand
+Michasecke 1.0 / Build 1 – einziger Starter-Stand
 
 Vollständiger bisheriger Funktionsstand mit konsistenten Versionsquellen,
 eigener Buildnummer 1 und kontrolliertem Updateweg. Gleiche App-Version löst

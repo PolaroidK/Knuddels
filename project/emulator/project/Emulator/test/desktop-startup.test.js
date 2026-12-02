@@ -1,4 +1,4 @@
-const { recyclePath } = require('../runtime/recycle');
+const { removePath } = require('../runtime/removePath');
 const assert = require('assert');
 const fs = require('fs');
 const os = require('os');
@@ -20,7 +20,7 @@ const temporaryRuntimeRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'knuddels-emu
 const runner = new AppRunner('C:\\Test\\dist', { appName: 'Hall of Games' }, { persistenceRoot: temporaryRuntimeRoot });
 assert.strictEqual(runner.persistenceDir, path.join(temporaryRuntimeRoot, 'Hall-of-Games'), 'Der Desktop muss App-Laufzeitdaten außerhalb des Installationsordners ablegen.');
 assert(fs.existsSync(runner.persistenceDir), 'Der benutzerbeschreibbare Laufzeitordner muss beim Start erstellt werden.');
-recyclePath(temporaryRuntimeRoot, { recursive: true, force: true });
+removePath(temporaryRuntimeRoot, { recursive: true, force: true });
 const packagedResources = packageJson.build.extraResources || [];
 assert(!packagedResources.some(function(resource) { return String(resource.from || '').includes('/dist') || String(resource.from || '').includes('\\dist'); }), 'Der Installer darf keine eingefrorenen dist-Ordner enthalten.');
 assert(packagedResources.some(function(resource) { return String(resource.to || '').includes('vendor/three/examples/jsm/loaders/GLTFLoader.js'); }), 'Der Desktop-Installer muss den GLTFLoader enthalten.');

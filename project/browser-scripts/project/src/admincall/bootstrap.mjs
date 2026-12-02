@@ -31,7 +31,7 @@ export function bootStrap()
    });
 
   // append script name and script version to copyright footer
-   $('#footer').html($('#footer').html() + " - <a href='#' id='changelog'>" + GM_info.script.name + ' ' + GM_info.script.version + '</a>');
+   $('#footer').html($('#footer').html() + ' - ' + GM_info.script.name + ' ' + GM_info.script.version);
 
    // add report details to overview (reporter, reported user and Channels)
    addReportNames();

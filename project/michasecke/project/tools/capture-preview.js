@@ -5,7 +5,7 @@ const path = require('node:path');
 const http = require('node:http');
 const vm = require('node:vm');
 const { chromium } = require('playwright');
-const { recycleBuild } = require('./recycle-build');
+const { removeBuild } = require('./remove-build');
 const { buildRoot, distRoot, emulatorRoot, repositoryRoot } = require('./project-layout');
 const { AppRunner } = require(path.join(emulatorRoot, 'runtime', 'appRunner'));
 const fixedTime = Date.parse('2026-11-14T10:00:00Z');
@@ -70,6 +70,6 @@ const client = path.join(distRoot, 'www'), nick = 'BeispielGast';
   } finally {
     if (browser) await browser.close();
     if (server.listening) await new Promise(resolve => server.close(resolve));
-    runner.shutdown(); recycleBuild(temporary);
+    runner.shutdown(); removeBuild(temporary);
   }
 })().catch(error => { console.error(error); process.exitCode = 1; });

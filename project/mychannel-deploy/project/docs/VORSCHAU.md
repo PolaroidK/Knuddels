@@ -13,7 +13,7 @@ Produktkonfiguration und keine Verbindung. Das PNG ist 1040 × 760 Pixel groß.
 Die Ausgabe liegt unter build/mychannel-deploy/previews/dashboard-beispiel.png.
 Mit --update wird nach vollständiger Aufnahme und PNG-Prüfung das
 Dokumentationsbild unter project/mychannel-deploy/project/docs/screenshots
-ersetzt; das alte Bild geht in den Papierkorb.
+ersetzt; das alte Bild wird direkt gelöscht.
 
 ## Dialogvorschauen
 

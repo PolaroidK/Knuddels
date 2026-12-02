@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
-const { recycleBuild } = require('./recycleBuild');
+const { removeBuild } = require('./removeBuild');
 const { BUILD: build, DIST: dist, EMULATOR } = require('./areaPaths');
 const { AppRunner } = require(path.join(EMULATOR, 'runtime', 'appRunner'));
 fs.mkdirSync(build, { recursive: true });
@@ -58,5 +58,5 @@ try {
   assert.deepEqual(errors, []);
   console.log('AppRunner: gleiche Version blockiert, Teilupload abgelehnt, korrigierter Versionswechsel einmalig angefordert; laufender Stand erhalten.');
 } finally {
-  runner.shutdown(); recycleBuild(temporary);
+  runner.shutdown(); removeBuild(temporary);
 }

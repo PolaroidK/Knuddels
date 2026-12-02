@@ -8,7 +8,7 @@ import subprocess
 import time
 import re
 import xml.etree.ElementTree as ET
-from recycle_path import recycle
+from remove_path import remove_path
 
 ROOT = Path(__file__).resolve().parents[2]
 WORK = ROOT / "../../build/android-radio/wear-verification"
@@ -107,17 +107,17 @@ def main():
             target = ROOT / "project/docs/screenshots/wear"
             # Nur die in der Dokumentation verwendete Vorschau wird versioniert.
             documented = WORK / "documented"
-            if documented.exists(): recycle(documented)
+            if documented.exists(): remove_path(documented)
             documented.mkdir()
             shutil.copy2(staging / "wear-buffering.png", documented / "wear-buffering.png")
             backup = WORK / "previous"
-            if backup.exists(): recycle(backup)
+            if backup.exists(): remove_path(backup)
             if target.exists(): target.rename(backup)
             try: documented.rename(target)
             except BaseException:
                 if backup.exists(): backup.rename(target)
                 raise
-            if backup.exists(): recycle(backup)
+            if backup.exists(): remove_path(backup)
             print(f"{expected} native Wear-Prüfungen, sechs synthetische Ansichten und zwei reguläre App-Aufnahmen geprüft.", flush=True)
         finally:
             subprocess.run([adb, "-s", serial, "emu", "kill"], capture_output=True, timeout=10)

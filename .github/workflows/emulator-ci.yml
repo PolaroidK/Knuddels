@@ -52,7 +52,7 @@ jobs:
           node project/emulator/project/tools/audit-dependencies.mjs
       - name: Bereichsstruktur und Buildgrenzen prüfen
         run: npm run check:structure --prefix project/emulator/project/Emulator
-      - name: Papierkorb und Ausgabeorte prüfen
+      - name: Bereinigung und Ausgabeorte prüfen
         run: npm run test:build --prefix project/emulator/project/Emulator
       - name: Laufzeit und Projektverträge prüfen
         run: npm test --prefix project/emulator/project/Emulator

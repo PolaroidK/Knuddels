@@ -17,7 +17,7 @@ Arbeitsverzeichnis für die Befehle ist `project/anti-extremismus-tool/project` 
 | `MainWindow.Analysis.cs`, `MainWindow.Knowledge.cs`, `MainWindow.Results.cs` im selben Ordner | Analyseablauf, eigene Wissensansichten und Ergebnisdarstellung |
 | `DesktopIntegration.cs` im App-Modul | Infobereich und native Windows-Hotkeys |
 | `tools/BrandAssets` | Größenableitungen aus dem bestehenden Logo |
-| `tools/ReleaseFiles.psm1` | Pfadauflösung des Bereichs, geprüfte Dateiübernahme, Papierkorb und isolierte native Selbsttests |
+| `tools/ReleaseFiles.psm1` | Pfadauflösung des Bereichs, geprüfte Dateiübernahme, direkte Bereinigung eigener Dateien und isolierte native Selbsttests |
 | `tests` | Core-Regressionen, Datenfehlerfälle und echte WPF-Ansichten mit synthetischen Daten |
 
 `data/catalog.json` bleibt die einzige gepflegte eingebettete Katalogquelle; ihre Grundlage und Grenzen beschreibt [KATALOG.md](KATALOG.md). Die bisherige Auswertungslogik unter `tests/` bleibt ausschließlich als Regressionsreferenz erhalten. Keine dieser Strukturänderungen erweitert fachliche oder rechtliche Einordnungen.
@@ -32,7 +32,7 @@ Sämtliche temporären Ausgaben liegen im Repository-Stamm unter `build/anti-ext
 
 Der vollständige Weg prüft zuerst die Bereichsstruktur (`tools/check-structure.ps1`), erzeugt die Markenassets, führt Core-Regressionen und die echten WPF-Komponententests aus, veröffentlicht intern eine eigenständige Windows-EXE und prüft deren Produktmetadaten, temporäre Hotkeyregistrierung und eingebettetes Icon. Inno Setup erstellt den Installer unter `build/anti-extremismus-tool/package/` im Repository-Stamm. Danach werden eine isolierte Installation samt Deinstallation und die Fehlerfälle der Dateibereitstellung geprüft. Erst nach Erfolg wird ausschließlich `AntiExtremismusTool-Setup-1.0.exe` unter `<Dokumente>\Releases\Windows\AntiExtremismusTool` bereitgestellt. Windows liefert die Dokumente-Ablage über Known Folders einschließlich Umleitungen.
 
-Es gibt keine zweite dauerhafte `dist/`-Kopie. Die Übernahme prüft Produktidentität, Version und SHA-256, bereitet eine vollständige Kopie auf dem Ziellaufwerk vor und ersetzt den bisherigen Installer erst anschließend. Ersetzte eigene Dateien werden in den Windows-Papierkorb verschoben. Andere Dateien bleiben erhalten; eine unbekannte Installeridentität blockiert die Übernahme.
+Es gibt keine zweite dauerhafte `dist/`-Kopie. Die Übernahme prüft Produktidentität, Version und SHA-256, bereitet eine vollständige Kopie auf dem Ziellaufwerk vor und ersetzt den bisherigen Installer erst anschließend. Ersetzte eigene Dateien werden über `Remove-AetPath` direkt gelöscht; ein Papierkorb ist nicht erforderlich. Andere Dateien bleiben erhalten; eine unbekannte Installeridentität blockiert die Übernahme.
 
 Ein frischer Klon und die CI prüfen den vollständigen Weg ohne bestehende Auslieferungen:
 
@@ -50,7 +50,7 @@ dotnet run --project tests/AntiExtremismusTool.Tests/AntiExtremismusTool.Tests.c
 dotnet run --project tests/AntiExtremismusTool.UiTests/AntiExtremismusTool.UiTests.csproj -c Release
 ```
 
-Die Strukturprüfung kontrolliert Pflichtdateien, erlaubte Einträge der Bereichswurzel, keine README-, AGENTS-, Regel- oder `.github`-Dateien im Bereich, keine Werkzeugausgaben im Bereich, die maßgebliche Produktversion und alle relativen Linkziele der `UEBERBLICK.md`. Die Core-Suite schützt Katalog, Suchnormalisierung, Kontextsignale, Wissensmigration, unbekannte Zusatzfelder, konkurrierende Änderungen und fehlerhafte Dateien. Die WPF-Suite verwendet die tatsächlichen Ansichten und Handler ohne sichtbares Fenster, Infobereich oder F7. Beide Testprogramme finden ihren Prüfordner von der eigenen Ausgabe unter `build/anti-extremismus-tool/` aus; `dotnet test` gibt es in diesem Bereich nicht. Eigene gewöhnliche Testdaten kommen lokal in den Papierkorb; nur selbst erzeugte Dateien eines wegwerfbaren GitHub-gehosteten Runners dürfen dessen Lebenszyklus folgen.
+Die Strukturprüfung kontrolliert Pflichtdateien, erlaubte Einträge der Bereichswurzel, keine README-, AGENTS-, Regel- oder `.github`-Dateien im Bereich, keine Werkzeugausgaben im Bereich, die maßgebliche Produktversion und alle relativen Linkziele der `UEBERBLICK.md`. Die Core-Suite schützt Katalog, Suchnormalisierung, Kontextsignale, Wissensmigration, unbekannte Zusatzfelder, konkurrierende Änderungen und fehlerhafte Dateien. Die WPF-Suite verwendet die tatsächlichen Ansichten und Handler ohne sichtbares Fenster, Infobereich oder F7. Beide Testprogramme finden ihren Prüfordner von der eigenen Ausgabe unter `build/anti-extremismus-tool/` aus; `dotnet test` gibt es in diesem Bereich nicht. Eigene Testdaten werden nach dem Lauf direkt gelöscht; ein Papierkorb ist nicht erforderlich.
 
 ### Installer und Windows-Integration
 

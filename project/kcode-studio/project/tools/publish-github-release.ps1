@@ -72,4 +72,4 @@ try {
     Assert-KCodeInstaller -LiteralPath $download -Version $version
     if($hash -ne (Get-FileHash -LiteralPath $download).Hash) { throw 'Veröffentlichte Setup-EXE ist nicht bytegleich zum geprüften Bau.' }
     Write-Host "Tatsächliches GitHub-Release-Asset für $tag bytegleich geprüft."
-} finally { Move-KCodeToRecycleBin -LiteralPath $work -AllowedRoot $buildRoot }
+} finally { Remove-KCodePath -LiteralPath $work -AllowedRoot $buildRoot }

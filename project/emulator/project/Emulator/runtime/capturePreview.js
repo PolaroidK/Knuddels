@@ -50,6 +50,6 @@ app.whenReady().then(async () => {
         server.kill(); await stopped;
     }
     // Chromium gibt sein Profil erst beim Prozessende frei. Der Elternprozess
-    // übernimmt die Papierkorbbereinigung nach dem beendeten Aufnahmeprozess.
+    // löscht das Profil nach dem beendeten Aufnahmeprozess direkt.
     app.exit(process.exitCode || 0);
 });

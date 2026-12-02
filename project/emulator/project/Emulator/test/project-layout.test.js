@@ -1,4 +1,4 @@
-const { recyclePath } = require('../runtime/recycle');
+const { removePath } = require('../runtime/removePath');
 const assert = require('assert/strict');
 const fs = require('fs');
 const os = require('os');
@@ -42,5 +42,5 @@ try {
     console.log('Projektlayout, Buildausgabe unter build/emulator, geschützter FTP-Stand und getrennte Laufzeitdaten geprüft.');
 } finally {
     assert.ok(path.resolve(root).startsWith(path.resolve(os.tmpdir()) + path.sep));
-    recyclePath(root, { recursive: true, force: true });
+    removePath(root, { recursive: true, force: true });
 }

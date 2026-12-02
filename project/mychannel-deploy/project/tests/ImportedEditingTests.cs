@@ -112,6 +112,6 @@ internal static class ImportedEditingTests
             Imports.Save(new MarkdownImport(Source).Source);
         }
         internal byte[] Bytes(string text) => (_bom ? Encoding.UTF8.GetPreamble() : []).Concat(Encoding.UTF8.GetBytes(text)).ToArray();
-        public void Dispose() => TestWorkspace.Recycle(Root);
+        public void Dispose() => TestWorkspace.Delete(Root);
     }
 }

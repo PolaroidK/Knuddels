@@ -1,6 +1,12 @@
-# Änderungsverlauf
+# Änderungen
 
-## 1.0 – Umzug in das gemeinsame Knuddels-Repository – 2026-11-30
+## Noch nicht veröffentlicht
+
+- Die Startdatei in der Bereichswurzel ist entfernt; der Quellstart steht als Befehl `dotnet run --project project/KnuddelsHotkeys.csproj` in `project/docs/ENTWICKLUNG.md`.
+- Die `.gitignore` des Bereichs enthält nur noch die persönlichen Textbausteine; vom Stamm abgedeckte und überholte Einträge (Python-Caches, `app.ico`, `*.manifest`) sind entfernt.
+- Entwicklungswerkzeuge und Tests löschen eigene Zwischenstände, Prüfordner und ersetzte Installer direkt über `Remove-QuickKeysPath` statt über den Windows-Papierkorb; Pfadgrenzen und Verknüpfungsschutz bleiben erhalten.
+
+## Version 1.0 – 30. November 2026 – Umzug in das gemeinsame Knuddels-Repository
 
 - Knuddels QuickKeys liegt jetzt als Bereich `project/quickkeys` im privaten
   Repository `PolaroidK/Knuddels`; Produktversion, Installer-Identität und
@@ -14,7 +20,7 @@
 - Die Strukturprüfung prüft die Bereichswurzel und die Linkziele von
   `UEBERBLICK.md` statt der gemeinsamen Stammdateien.
 
-## 1.0 – Makrotaste – 2026-11-19
+## Version 1.0 – 19. November 2026 – Makrotaste
 
 - Eigene Makrotaste für kopierte `/macro …`-Befehle integriert:
   Standard Alt+Einfg, frei wählbarer Hotkey, separates Tipp-Tempo und eigener Reiter.
@@ -26,7 +32,7 @@
 - Gemeinsamen Ablauf mit BrowserScripts in der Oberfläche und den Anleitungen
   kenntlich gemacht; die normale Textbausteinfunktion bleibt unabhängig.
 
-## 1.0 – Starter-Release – 2026-11-15
+## Version 1.0 – 15. November 2026 – Starter-Release
 
 - Bestehenden C#/WPF-Funktionsstand mit globalen QuickKeys, Textbausteinen,
   Merkhilfe, Teamleiter-Menü, Tray, Sicherungen, Unicode-Ausgabe und

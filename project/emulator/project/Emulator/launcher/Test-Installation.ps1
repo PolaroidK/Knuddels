@@ -52,11 +52,6 @@ try {
 }
 for($attempt=0;$attempt -lt 50 -and (Test-Path -LiteralPath $exe);$attempt++){Start-Sleep -Milliseconds 200}
 if((Test-Path -LiteralPath $exe) -or ($entryPath -and (Test-Path -LiteralPath $entryPath)) -or @($shortcutPaths | Where-Object { Test-Path -LiteralPath $_ }).Count){throw 'Die Testinstallation wurde nicht vollständig entfernt.'}
-if(Test-Path -LiteralPath $target){
-    if($env:GITHUB_ACTIONS -eq 'true' -and $env:RUNNER_ENVIRONMENT -eq 'github-hosted'){ Remove-Item -LiteralPath $target -Recurse -Force }
-    else {
-        Add-Type -AssemblyName Microsoft.VisualBasic
-        [Microsoft.VisualBasic.FileIO.FileSystem]::DeleteDirectory($target,'OnlyErrorDialogs','SendToRecycleBin')
-    }
-}
+# Eigener Testordner unter build/emulator (oben geprüft) wird direkt gelöscht.
+if(Test-Path -LiteralPath $target){ Remove-Item -LiteralPath $target -Recurse -Force }
 Write-Host 'Installation, Metadaten, Verknüpfungen, Icon, Lizenzen, native Funktionen und Deinstallation bestanden.'

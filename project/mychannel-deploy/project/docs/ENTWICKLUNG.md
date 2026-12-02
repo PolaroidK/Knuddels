@@ -51,10 +51,10 @@ build/mychannel-deploy/dist enthält Setup und internen release-manifest.json
 mit Version, Quellhashes und Installer-SHA-256 (`--output-dir` wählt einen
 anderen Ort). Ein vollständiges geprüftes Paar wird über einen Nachbarordner
 mit Rücknahme bei Umbenennungsfehlern ausgetauscht. Fremde Dateien verhindern
-den Austausch. Paketierungsordner und alte gewöhnliche Arbeitsdaten gehen
-lokal in den Papierkorb. Nur eigene temporäre Daten isolierter
-GitHub-gehosteter Runner sind davon ausgenommen. Kurzlebige Klartextkopien
-beim privaten Rückschreiben werden ohne Papierkorb entfernt.
+den Austausch. Paketierungsordner und alte eigene Arbeitsdaten werden über
+project/tools/remove_path.py direkt gelöscht; ein Papierkorb ist nicht
+erforderlich. Kurzlebige Klartextkopien beim privaten Rückschreiben werden
+ebenfalls ohne Papierkorb entfernt.
 
 ## Prüfen
 

@@ -1,6 +1,5 @@
 // Navigation und Seitenaufbau.
 import { isSettingsPage } from './case-context.mjs';
-import { showChangeLog } from './changelog.mjs';
 import { addTextFilter } from './log-search.mjs';
 import { appendCaseToolbar } from './case-toolbar.mjs';
 import { checkPaarCommandVisible } from './registration-date.mjs';
@@ -54,8 +53,6 @@ export function modifyLayout()
 
     if(!$( ".logoutLink" ).length)
         $('.loginDetail').html($('.loginDetail').html()?.replace('<br><br>', '<br>') + '<a href="ac_logout.pl" class="logoutLink">Logout</a>');
-
-    $('#changelog').off('click.changelog').on('click.changelog', function(){ showChangeLog(); return false; });
 
     $('button,input[type="submit"]').not('.tablinks').addClass('modern-button');
 

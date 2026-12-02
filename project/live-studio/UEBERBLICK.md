@@ -6,11 +6,12 @@
   <img src="https://img.shields.io/badge/Windows-x64-4b6675" alt="Windows x64" />
   <img src="https://img.shields.io/badge/Version-1.1-bc7546" alt="Version 1.1" />
   <img src="https://img.shields.io/badge/Electron-%2B%20.NET-665b75" alt="Electron und .NET" />
+  <a href="https://github.com/PolaroidK/Knuddels/actions/workflows/live-studio-windows.yml"><img src="https://github.com/PolaroidK/Knuddels/actions/workflows/live-studio-windows.yml/badge.svg" alt="Live Studio prüfen" /></a>
 </p>
 
 Dein Radio-Studio für Windows: zwei Decks, Musikbibliothek, Warteschlange, Mikrofon und Hörerwünsche in einer gemeinsamen Oberfläche. Bereite deine Sendung vor, übernimm vom AutoDJ und sende mit persönlichen SPCast- oder Icecast-Zugängen. [Zurück zur gemeinsamen README](../../README.md)
 
-**[Installer herunterladen](https://github.com/PolaroidK/Knuddels/releases/download/live-studio/v1.1/MischWerk-Live-Studio-Setup.exe)** · [Erste Schritte](#erste-schritte) · [Kurzanleitung](project/docs/ANLEITUNG.txt) · [Version 1.1](project/docs/RELEASE_NOTES.md)
+**[Installer herunterladen](https://github.com/PolaroidK/Knuddels/releases/download/live-studio/v1.1/MischWerk-Live-Studio-Setup.exe)** · [Erste Schritte](#erste-schritte) · [Bedienung](project/docs/BEDIENUNG.md) · [Version 1.1](project/docs/RELEASE_NOTES.md)
 
 ## Vorschau
 
@@ -111,7 +112,7 @@ Version **1.1** verwendet den annotierten Tag **`live-studio/v1.1`**; ein solche
 
 ## Hilfe und Mitwirken
 
-Das **?** im Studio öffnet die interaktive Hilfe. Die [Kurzanleitung](project/docs/ANLEITUNG.txt) ist auch im Programmpaket enthalten.
+Das **?** im Studio öffnet die interaktive Hilfe. Die [Bedienung](project/docs/BEDIENUNG.md) ist auch im Programmpaket enthalten.
 
 [Probleme melden oder Änderungen vorschlagen](https://github.com/PolaroidK/Knuddels/issues): Version, Windows-Version, Schritte und erwartetes Verhalten angeben. Zugangsdaten und persönliche Dateipfade vorher entfernen. Änderungen mit dem Maintainer abstimmen; es gelten die [Repository-Regeln](../../AGENTS.md).
 

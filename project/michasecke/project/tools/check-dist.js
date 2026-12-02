@@ -6,7 +6,7 @@ const fs = require('fs');
 const path = require('path');
 const { copyApplication } = require('./sync-upload');
 const verifyBuild = require('./verify-build');
-const { recycleBuild } = require('./recycle-build');
+const { removeBuild } = require('./remove-build');
 const { buildRoot, distRoot, projectRoot } = require('./project-layout');
 
 function walk(root, directory) {
@@ -43,7 +43,7 @@ function checkDist() {
       'dist/ entspricht nicht exakt dem reproduzierbaren Build aus project/src.');
     return manifest(distRoot);
   } finally {
-    recycleBuild(temporary);
+    removeBuild(temporary);
   }
 }
 

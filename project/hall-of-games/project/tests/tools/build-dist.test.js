@@ -6,7 +6,7 @@ const path = require('node:path');
 const crypto = require('node:crypto');
 const { spawnSync } = require('node:child_process');
 
-const { recycleBuild } = require('../../tools/recycleBuild');
+const { removeBuild } = require('../../tools/removeBuild');
 const { AREA_ROOT: repository, BUILD_ROOT: buildRoot } = require('../../tools/areaPaths');
 fs.mkdirSync(buildRoot, { recursive: true });
 const config = { workerUrl: 'https://isolated-build-test.workers.dev', submitToken: 'isolated-build-test-'.repeat(3), pollToken: 'poll-test-'.repeat(5) };
@@ -37,8 +37,8 @@ function fixtureBuild(root) { return path.resolve(root, '../../build/hall-of-gam
 function fixture(t) {
   const repositoryFixture = fs.mkdtempSync(path.join(buildRoot, 'hog-build-test-'));
   const root = path.join(repositoryFixture, 'project', 'hall-of-games');
-  t.after(() => recycleBuild(repositoryFixture));
-  ['buildDist.js', 'cacheRevisions.js', 'buildPlayerNews.js', 'bugReceiverConfig.js', 'distInspection.js', 'buildReleaseMetadata.js', 'recycleBuild.js', 'areaPaths.js'].forEach((file) => {
+  t.after(() => removeBuild(repositoryFixture));
+  ['buildDist.js', 'cacheRevisions.js', 'buildPlayerNews.js', 'bugReceiverConfig.js', 'distInspection.js', 'buildReleaseMetadata.js', 'removeBuild.js', 'areaPaths.js'].forEach((file) => {
     write(root, 'project/tools/' + file, fs.readFileSync(path.join(repository, 'project/tools', file)));
   });
   write(root, 'project/package.json', JSON.stringify({ version: '1.0.0', buildNumber: 1 }));

@@ -1,4 +1,4 @@
-const { recyclePath } = require('../runtime/recycle');
+const { removePath } = require('../runtime/removePath');
 const assert = require('assert');
 const fs = require('fs');
 const path = require('path');
@@ -32,6 +32,6 @@ const userRegistryPath = getUserRegistryPath(temporaryLocalAppData);
 saveUserApps(userRegistryPath, [{ name: 'Zusatz-App', alias: 'zusatz-app', path: fixture.path, port: 3199 }]);
 const merged = mergeAppRegistries(registry, loadUserApps(userRegistryPath));
 assert.strictEqual(findRegisteredApp(merged, 'zusatz-app').builtIn, false, 'Registrierte Zusatz-Apps müssen als benutzerdefiniert markiert sein.');
-recyclePath(temporaryLocalAppData, { recursive: true, force: true });
-recyclePath(temporaryApp, { recursive: true, force: true });
+removePath(temporaryLocalAppData, { recursive: true, force: true });
+removePath(temporaryApp, { recursive: true, force: true });
 console.log('App registry tests passed.');

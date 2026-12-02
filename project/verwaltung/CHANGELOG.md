@@ -2,19 +2,24 @@
 
 Der Text des aktuellen Releases steht in den [Release-Hinweisen](project/docs/RELEASE_NOTES.md).
 
-## Version 1.1 – feinere Rechtevergabe, 28. November 2026
+## Noch nicht veröffentlicht
+
+- Bereichseigene `.gitattributes` entfernt und `.gitignore` auf bereichseigene Ergänzungen verkürzt; die Prüfskripte enthalten keine Stammprüfungen der `agent-rules.json` und `AGENTS.md` mehr, diese übernimmt die zentrale Stammprüfung.
+- Der Hinweis bei vorhandener Client-Buildkopie verlangt nur noch das Löschen von `build/verwaltung/config`; ein Papierkorb ist nicht erforderlich.
+
+## Version 1.1 – 28. November 2026 – Feinere Rechtevergabe
 
 - Gestaltung und Chartauswertung sind getrennt von Sendeplan, Seitentexten und Chartfreigabe auswählbar.
 - Bestehende Freigaben bleiben bei der Umstellung erhalten; ältere Verwaltungsprogramme überschreiben die neuen Rechte nicht.
 
-## Aktualisierung – 18. November 2026, Version 1.0
+## Version 1.0 – 18. November 2026 – Aktualisierung
 
 - Alle acht Fachfreigaben und den Arbeitszugang auch für Alex anzeigen; feste Inhaberbefugnisse bleiben gegen Änderungen gesperrt.
 - Ramp im sichtbaren Namen der bestehenden Musikdatenfreigabe nennen.
 - Inhaberanzeige, gesperrte Bedienung, separates Namensspeichern und Rückwechsel zu bearbeitbaren Fremdkonten mit synthetischen WPF-Prüfungen absichern.
 - GitHub-Download und persönlicher Releases-Installer auf denselben lokal geprüften und installierten Stand abgeglichen; dieser Veröffentlichungsabgleich erfolgt auf ausdrücklichen Auftrag ohne neue CI-Läufe.
 
-## 1.0 – 16. November 2026
+## Version 1.0 – 16. November 2026
 
 - Eigenständige WPF-Verwaltung für das bestehende serverseitig gebundene Inhaberkonto; keine dauerhaft gespeicherte Sitzung.
 - Konten, private Namen, acht unabhängige Fachrechte und Änderungsverlauf aus den bestehenden geschützten Verträgen.

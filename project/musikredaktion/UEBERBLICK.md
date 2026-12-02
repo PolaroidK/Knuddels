@@ -5,14 +5,15 @@
 # MischWerk Musikredaktion
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Version-1.1-d9b864" alt="Version 1.1">
+  <img src="https://img.shields.io/badge/Version-1.2-d9b864" alt="Version 1.2">
   <img src="https://img.shields.io/badge/Windows-10%2F11%20x64-0078D4" alt="Windows x64">
   <img src="https://img.shields.io/badge/WPF-.NET%2010-512BD4" alt="WPF und .NET 10">
+  <a href="https://github.com/PolaroidK/Knuddels/actions/workflows/musikredaktion-ci.yml"><img src="https://github.com/PolaroidK/Knuddels/actions/workflows/musikredaktion-ci.yml/badge.svg" alt="Musikredaktion prüfen"></a>
 </p>
 
 Ein eigenständiges Windows-Programm für eure gemeinsame Musikbibliothek. Aktive Arbeitskonten empfangen gemeinsame Musik und können ihre Dateien aufbereiten oder am Anfang und Ende schneiden. [Zurück zur gemeinsamen README](../../README.md)
 
-**[Installer herunterladen](https://github.com/PolaroidK/Knuddels/releases/download/musikredaktion/v1.1/MischWerk-Musikredaktion-Setup-1.1.exe)** · [Erste Schritte](#erste-schritte) · [Version 1.1](project/docs/RELEASE_NOTES.md) · [Änderungen](CHANGELOG.md)
+**[Installer herunterladen](https://github.com/PolaroidK/Knuddels/releases/download/musikredaktion/v1.2/MischWerk-Musikredaktion-Setup-1.2.exe)** · [Erste Schritte](#erste-schritte) · [Version 1.2](project/docs/RELEASE_NOTES.md) · [Änderungen](CHANGELOG.md)
 
 ## Vorschau
 
@@ -52,9 +53,9 @@ Titel mit dem Status **Fertig** gelten automatisch als bestätigt und verschwind
 
 Genres sind frei eingebbar. Vorhandene Bezeichnungen und Mehrfachwerte bleiben ohne automatische Umdeutung erhalten. **Angaben bestätigen** übernimmt die geprüften Angaben des ausgewählten Titels dauerhaft, auch für andere Konten und nach einem Neustart. Unbekanntes Genre oder Jahr dürfen dabei leer bleiben. Gemeinsame Musikdaten werden mit der passenden zentralen Freigabe gespeichert. Private lokale Tags, Ramp-Korrekturen und Audiofassungen bleiben bei neueren gemeinsamen Ständen erhalten. Reine Tagänderungen und Bestätigungen benötigen keinen erneuten Audio-Upload oder -Download: Die anderen PCs schreiben die aktuellen Tags in ihre vorhandenen MP3-Dateien.
 
-Die **Bibliotheksprüfung** steht als eigener Bereich zwischen **Herunterladen** und **Aufbereitung**. Sie übernimmt bereits bestätigte Angaben und bietet nur neue und noch offene Titel an. Jede vollständige Bestätigung verkleinert die offene Liste und ihren Zähler. Der Hintergrundlauf lässt sich pausieren und nach einem Neustart fortsetzen. Sichere Korrekturen werden einzeln übernommen. Dieser Lauf wendet keinen Gain an; Cover, weitere Tags und die Audiospur bleiben erhalten. Einzelheiten stehen in der [Aufbereitungsanleitung](project/docs/AUFBEREITUNG-BEDIENUNG.md).
+Die **Bibliotheksprüfung** steht als eigener Bereich zwischen **Herunterladen** und **Aufbereitung**. Sie übernimmt bereits bestätigte Angaben und bietet nur neue und noch offene Titel an. Jede vollständige Bestätigung verkleinert die offene Liste und ihren Zähler. Der Hintergrundlauf lässt sich pausieren und nach einem Neustart fortsetzen. Sichere Korrekturen werden einzeln übernommen. Dieser Lauf wendet keinen Gain an; Cover, weitere Tags und die Audiospur bleiben erhalten. Einzelheiten stehen in der [Aufbereitungsanleitung](project/docs/BEDIENUNG.md#aufbereitung).
 
-**Bereinigen überschreibt die Quelldatei ohne Originalsicherung.** Geänderte Dateien im gemeinsamen Musikordner werden anschließend automatisch synchronisiert. [Aufbereitung bedienen](project/docs/AUFBEREITUNG-BEDIENUNG.md).
+**Bereinigen überschreibt die Quelldatei ohne Originalsicherung.** Geänderte Dateien im gemeinsamen Musikordner werden anschließend automatisch synchronisiert. [Aufbereitung bedienen](project/docs/BEDIENUNG.md#aufbereitung).
 
 ### Musikschnitt
 
@@ -68,9 +69,9 @@ Auch im Musikschnitt entfällt die Datei- und Ordnerauswahl. Drag-and-drop über
 
 Die Windows-x64-Installation enthält die .NET-Laufzeit, Analysemodelle und Audiowerkzeuge. Voraussetzung ist mindestens Windows 10 Build 19045. Für gemeinsame Musik sind Internet und ein freigeschaltetes MischWerk-Konto erforderlich. Der aktuelle Installer enthält die Client-Verbindung für die direkte Anmeldung.
 
-Der [Installer für Version 1.1](https://github.com/PolaroidK/Knuddels/releases/download/musikredaktion/v1.1/MischWerk-Musikredaktion-Setup-1.1.exe) enthält den Windows-x64-Installer für den gemeinsamen Musikordner und die integrierten Musikwerkzeuge.
+Der [Installer für Version 1.2](https://github.com/PolaroidK/Knuddels/releases/download/musikredaktion/v1.2/MischWerk-Musikredaktion-Setup-1.2.exe) enthält den Windows-x64-Installer für den gemeinsamen Musikordner und die integrierten Musikwerkzeuge.
 
-Der veröffentlichte Installer 1.1 enthält noch nicht die späteren Korrekturen im aktuellen Quellstand. Diese sind im [Änderungsprotokoll](CHANGELOG.md) gekennzeichnet.
+Version 1.2 hält den gemeinsamen Musikkatalog dauerhaft lokal und gleicht nur Änderungen mit Firebase ab. Der Installer erscheint mit dem Tag `musikredaktion/v1.2`; bis dahin ist 1.1 die veröffentlichte Fassung. Einzelheiten stehen im [Änderungsprotokoll](CHANGELOG.md).
 
 Diese Fassung enthält ausschließlich die Musikredaktion. Konten, DJ-Zugänge und Berechtigungen werden in der eigenständigen **MischWerk Verwaltung** gepflegt. Bestehende Anmeldung, Musikordner und Musik bleiben beim Update erhalten.
 
@@ -83,7 +84,7 @@ Der Installer ist auf ausdrückliche Projektentscheidung nicht digital signiert.
 3. Die App startet für alle Musikrollen mit **Frisch hinzugefügt**. Die angemeldete E-Mail-Adresse ist im Kopfbereich sichtbar. Während des Abgleichs steht dort **Synchronisierung läuft …**; der Hinweis unter der Tabelle zeigt den Fortschritt. Bereits vorhandene und neu veröffentlichte Cloud-Titel erscheinen sofort. **Lokale Vorschau** bezeichnet ausschließlich den getrennten Vorschaumodus. Bei einem Fehler zeigt der Hinweis unter der Tabelle die Ursache; er ist auch am Verbindungsstatus als Tooltip erreichbar.
 4. Unter **Einstellungen → Musikordner** bei Bedarf einen anderen Ordner wählen. Standard ist `%USERPROFILE%\Music`.
 
-Die Sitzung bleibt durch Windows-Benutzerschutz gespeichert. **X** blendet die App in den Tray aus; **Beenden** schließt sie vollständig. Nach der ersten Anmeldung ist der Windows-Autostart aktiv und lässt sich im Tray-Menü ausschalten. [Anmeldung und Programmstart](project/docs/PROGRAMMSTART.md).
+Die Sitzung bleibt durch Windows-Benutzerschutz gespeichert. **X** blendet die App in den Tray aus; **Beenden** schließt sie vollständig. Nach der ersten Anmeldung ist der Windows-Autostart aktiv und lässt sich im Tray-Menü ausschalten. [Anmeldung und Programmstart](project/docs/BEDIENUNG.md#anmeldung-tray-und-windows-start).
 
 ## Konfiguration und Daten
 

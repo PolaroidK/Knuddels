@@ -1,4 +1,4 @@
-# KCode Studio 1.0 – Starter-Release
+KCode Studio 1.0 – Starter-Release
 
 Der Starter enthält den lokalen KCode-Editor mit Live-Vorschau, neun
 Zielprofilen, automatischem Import, Auswahlformatierung, mehrzeiligen

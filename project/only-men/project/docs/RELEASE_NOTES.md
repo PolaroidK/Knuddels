@@ -1,4 +1,4 @@
-# OnlyMen 1.0 / Build 1 – Starter-Stand
+OnlyMen 1.0 / Build 1 – Starter-Stand
 
 Vollständiger Starter-Stand mit App-Version **1.0**, technischer npm-Version **1.0.0** und eigener positiver **Buildnummer 1**. Öffentliche Folgeversionen bleiben zweistellig, beispielsweise 1.1; die Buildnummer wird ohne Zurücksetzen fortgeführt.
 
@@ -8,4 +8,4 @@ Vollständiger Starter-Stand mit App-Version **1.0**, technischer npm-Version **
 
 Der vollständige FTP-Stand wird aus dem Quellstand unter `build/only-men/dist` erzeugt. Er enthält ausschließlich main.js, app.config, server/ und www/. Keine zusätzlichen Release-Assets und kein Live-FTP-Upload. Der Release „Knuddels-UserApp OnlyMen 1.0“ gehört zu diesem Tag.
 
-Die Versionssperre steuert den Update-Neustart; der notwendige Plattform-Dateiabgleich erfolgt davor und ist keine atomare Dateirücknahme. Vollständige Uploads, erstmalige Betreiberinstallation und echte Plattformabnahme bleiben erforderlich. Details stehen in [Versionierung und Updates](UPDATES.md). Die fehlende iOS-Kennung und der bestehende unverschlüsselte optionale FTP-Watcher bleiben benannte Grenzen.
+Die Versionssperre steuert den Update-Neustart; der notwendige Plattform-Dateiabgleich erfolgt davor und ist keine atomare Dateirücknahme. Vollständige Uploads, erstmalige Betreiberinstallation und echte Plattformabnahme bleiben erforderlich. Details stehen in [Versionierung und Updates](UPDATES.md). Die fehlende iOS-Kennung bleibt eine benannte Grenze.

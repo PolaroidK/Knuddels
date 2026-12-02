@@ -2,7 +2,7 @@ const assert = require('node:assert/strict');
 const { execFileSync } = require('node:child_process');
 const fs = require('node:fs');
 const path = require('node:path');
-const { recycleBuild } = require('./recycleBuild');
+const { removeBuild } = require('./removeBuild');
 const { BUILD: buildRoot } = require('./areaPaths');
 
 fs.mkdirSync(buildRoot, { recursive: true });
@@ -22,7 +22,7 @@ const fixtureDist = path.join(temporary, 'build', 'only-men', 'dist');
 try {
   const builder = path.join(area, 'project', 'tools', 'buildDist.js');
   fs.mkdirSync(path.dirname(builder), { recursive: true });
-  for (const name of ['buildDist.js', 'recycleBuild.js', 'areaPaths.js']) fs.copyFileSync(path.join(__dirname, name), path.join(path.dirname(builder), name));
+  for (const name of ['buildDist.js', 'removeBuild.js', 'areaPaths.js']) fs.copyFileSync(path.join(__dirname, name), path.join(path.dirname(builder), name));
   fs.writeFileSync(path.join(area, 'project/package.json'), JSON.stringify({ version: '1.0.0', buildNumber: 1 }));
   function build(crlf) {
     for (const [name, text] of fixtures) {
@@ -59,5 +59,5 @@ try {
   if (!resolved.startsWith(buildRoot + path.sep) || !path.basename(resolved).startsWith('onlymen-line-endings-')) {
     throw new Error('Unerwarteter temporärer Testpfad.');
   }
-  recycleBuild(resolved);
+  removeBuild(resolved);
 }

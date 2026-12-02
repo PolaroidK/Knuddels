@@ -130,6 +130,8 @@ internal sealed partial class SharedMusicSyncEngine
                     && Recognition.Equal(entry.Title, names.Title) && Recognition.Equal(entry.Artist, names.Artist)).Take(2).ToArray();
                 if (matches.Length == 1) existing = matches[0];
             }
+            // Vergleich und Erhalt der gemeinsamen Tag-Hülle benötigen ihre vollständige Fassung.
+            if (existing is not null) existing = await run.FullEntryAsync(existing);
             string id = existing?.DocumentId ?? (prior.Key?.StartsWith("local-", StringComparison.Ordinal) == false ? prior.Key : prepared.Hash) ?? prepared.Hash;
             bool newTitle = existing is null;
             string sharedAudioHash = existing is null ? "" : AudioHash(existing);

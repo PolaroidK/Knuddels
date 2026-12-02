@@ -25,6 +25,27 @@ internal sealed class SharedMusicLocalState(string stateDirectory)
         return new(Path.Combine(stateDirectory, "music-sync-status-" + key + ".json"));
     }
 
+    string RemovedAudioCleanupPath => Path.Combine(stateDirectory, "removed-audio-cleanup.json");
+
+    /// <summary>Bereits vollständig aufgeräumte Löschvermerke: Kennung und Versionsstempel des Vermerks.</summary>
+    internal Dictionary<string, string> ReadRemovedAudioCleanups()
+    {
+        try
+        {
+            return File.Exists(RemovedAudioCleanupPath)
+                ? JsonSerializer.Deserialize<Dictionary<string, string>>(File.ReadAllText(RemovedAudioCleanupPath)) ?? [] : [];
+        }
+        // Ein beschädigter Vermerk kostet nur ein erneutes Auflisten, nie eine Löschung.
+        catch (Exception ex) when (ex is JsonException or IOException or UnauthorizedAccessException) { return []; }
+    }
+
+    internal void RememberRemovedAudioCleanups(Dictionary<string, string> cleanups)
+    {
+        System.IO.Directory.CreateDirectory(stateDirectory);
+        string temporary = RemovedAudioCleanupPath + ".tmp";
+        File.WriteAllText(temporary, JsonSerializer.Serialize(cleanups)); File.Move(temporary, RemovedAudioCleanupPath, true);
+    }
+
     string RenameJournalPath(string root) => Path.Combine(stateDirectory, "shared-renames-" +
         Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(Path.GetFullPath(root).ToUpperInvariant())))[..20] + ".json");
 

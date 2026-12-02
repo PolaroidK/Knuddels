@@ -26,7 +26,7 @@ for (const file of inventory) {
   assert(!/(?:^|\/)agents?-rules\.json$/i.test(file), 'Regeldatei im Bereich: ' + file);
   assert(!/(?:^|\/)\.github(?:\/|$)/.test(file), '.github im Bereich: ' + file);
 }
-for (const required of ['UEBERBLICK.md', 'project/package.json', 'project/package-lock.json', 'project/build.mjs', 'project/src/changelog.html',
+for (const required of ['UEBERBLICK.md', 'project/package.json', 'project/package-lock.json', 'project/build.mjs',
   'project/src/Warntexts_default.json', 'project/src/settings.example.json', 'project/assets/browser-scripts-header.png', 'project/assets/forum-icon.png',
   'project/docs/ENTWICKLUNG.md', 'project/docs/BEDIENUNG.md', 'project/docs/VORSCHAU.md', 'project/docs/RELEASE_NOTES.md']) {
   assert(inventory.includes(required), 'Pflichtdatei des Bereichs fehlt: ' + required);
@@ -81,4 +81,4 @@ assert(!settings.deeplAPIKey, 'Persönlicher API-Schlüssel im Einstellungsbeisp
 build({ check: true });
 const delivered = readFileSync(distributionPath('extended_admincall.js'), 'utf8');
 assert(!delivered.includes('Windows-Browser-Scripts-Changelog') && !delivered.includes('changeLogUri'), 'Öffentlicher Changelog-Abruf ist noch enthalten.');
-console.log('Bereichsstruktur, Überblick-Links, Script-Versionen, dist/-Vertrag und eingebetteter lokaler Changelog geprüft.');
+console.log('Bereichsstruktur, Überblick-Links, Script-Versionen und dist/-Vertrag geprüft.');

@@ -49,4 +49,4 @@ try {
     Assert-QuickKeysInstaller -LiteralPath $download -Version $version
     if((Get-FileHash -LiteralPath $setup).Hash -ne (Get-FileHash -LiteralPath $download).Hash) { throw 'Veröffentlichte Setup-EXE ist nicht bytegleich zum geprüften Bau.' }
     Write-Host "Tatsächliches GitHub-Release-Asset $tag bytegleich geprüft."
-} finally { Move-QuickKeysToRecycleBin -LiteralPath $work -AllowedRoot $paths.BuildRoot }
+} finally { Remove-QuickKeysPath -LiteralPath $work -AllowedRoot $paths.BuildRoot }

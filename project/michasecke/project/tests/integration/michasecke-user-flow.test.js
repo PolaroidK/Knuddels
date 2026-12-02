@@ -1,7 +1,7 @@
 'use strict';
 const assert = require('assert'), fs = require('fs'), os = require('os'), path = require('path');
 const { buildRoot, distRoot, emulatorRoot } = require('../../tools/project-layout');
-const { recycleBuild } = require('../../tools/recycle-build');
+const { removeBuild } = require('../../tools/remove-build');
 fs.mkdirSync(buildRoot, { recursive: true });
 const { AppRunner } = require(path.join(emulatorRoot, 'runtime', 'appRunner'));
 const appDir = distRoot, dataDir = fs.mkdtempSync(path.join(buildRoot, 'michasecke-test-'));
@@ -51,4 +51,4 @@ try {
   assert.strictEqual(runner.sessions.has(adminHeader.sessionId), true, 'Nach dem Popup bleibt dieselbe Headerbar aktiv.');
   assert.strictEqual(shown.filter(item => item.nick === 'Polaroid' && item.viewMode === 'Headerbar').length, adminHeaderCount);
   assert(events.every(item => JSON.stringify(item.data).length <= 9500));
-} finally { runner.shutdown(); recycleBuild(dataDir); delete process.env.EMULATOR_RUNTIME_DATA_ROOT; }
+} finally { runner.shutdown(); removeBuild(dataDir); delete process.env.EMULATOR_RUNTIME_DATA_ROOT; }

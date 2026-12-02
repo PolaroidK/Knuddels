@@ -209,7 +209,7 @@ internal static class ReleaseContractTests
         internal ReadyRelease Capture() => ReadyRelease.Capture(Upload, Ready, "Beispiel", Stage);
         internal void WriteSource() => File.WriteAllText(Source, SourceText());
         internal string SourceText() => $"# Zugänge\n\n## Konto\n\n- **Entwickler-Nick:** `Beispielnick`\n- **FTP-Nutzer:** `synthetisch`\n- **FTP-Passwort:** `nur-synthetisch`\n- **FTP-Server (LIVE):** `ftp://example.invalid:21/`\n\n# Projekte\n\n## Projektzuordnung: Beispiel\n\n- **Entwickler-Nick:** `Beispielnick`\n- **Projektordner:** `{Root}`\n- **Quellordner:** `{Upload}`\n- **Freigabedatei:** `{Ready}`\n- **Appname:** `Beispiel`\n- **FTP-Zielverzeichnis:** `OFFEN`\n- **Überwachung:** `deaktiviert`\n\n> Unveränderter Kommentar mit Umlauten: Grüße.\n";
-        public void Dispose() => TestWorkspace.Recycle(Root);
+        public void Dispose() => TestWorkspace.Delete(Root);
     }
     private sealed class MemoryRemote : IRemoteTreeReader, IRemoteDeploymentWriter
     {

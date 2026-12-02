@@ -29,7 +29,8 @@ internal static partial class Program
         internal long UploadedAudioBytes, DownloadedAudioBytes;
         internal Action? BeforeCatalogWrite;
         long revision;
-        internal int CatalogReads;
+        internal int CatalogReads, ChangeQueries, CountQueries;
+        internal bool FailCatalogList;
 
         internal PreviewBackend()
         {
@@ -60,6 +61,10 @@ internal static partial class Program
 
         private static Dictionary<string, string> Query(Uri uri) => uri.Query.TrimStart('?').Split('&', StringSplitOptions.RemoveEmptyEntries)
             .Select(part => part.Split('=', 2)).ToDictionary(part => Uri.UnescapeDataString(part[0]), part => part.Length == 2 ? Uri.UnescapeDataString(part[1]) : "");
+
+        static DateTimeOffset? UpdatedAt(JsonElement document) =>
+            document.GetProperty("fields").TryGetProperty("updatedAt", out var field) && field.TryGetProperty("timestampValue", out var stamp)
+                ? DateTimeOffset.Parse(stamp.GetString()!, CultureInfo.InvariantCulture) : null;
 
         private static HttpResponseMessage Error(string status, HttpStatusCode code) => Json(new { error = new { status, message = status } }, code);
 
@@ -159,6 +164,33 @@ internal static partial class Program
                 if (uid.Length == 0) return Error("UNAUTHENTICATED", HttpStatusCode.Unauthorized);
                 var marker = "/documents";
                 var path = Uri.UnescapeDataString(uri.AbsolutePath[(uri.AbsolutePath.IndexOf(marker, StringComparison.Ordinal) + marker.Length)..]).TrimStart('/');
+                if (path == ":runQuery")
+                {
+                    // Wie Firestore: Bereichsabfrage auf updatedAt, aufsteigend sortiert; Dokumente ohne Feld fehlen.
+                    Interlocked.Increment(ref ChangeQueries);
+                    using var payload = JsonDocument.Parse(body);
+                    var query = payload.RootElement.GetProperty("structuredQuery");
+                    string collection = query.GetProperty("from")[0].GetProperty("collectionId").GetString()!;
+                    var filter = query.GetProperty("where").GetProperty("fieldFilter");
+                    var since = DateTimeOffset.Parse(filter.GetProperty("value").GetProperty("timestampValue").GetString()!, CultureInfo.InvariantCulture);
+                    string readTime = DateTime.UtcNow.ToString("O");
+                    var matches = Documents.Where(pair => pair.Key.StartsWith(collection + "/", StringComparison.Ordinal) && pair.Key.Count(c => c == '/') == 1)
+                        .Select(pair => (Document: pair.Value, Stamp: UpdatedAt(pair.Value))).Where(item => item.Stamp is { } stamp && stamp >= since)
+                        .OrderBy(item => item.Stamp).Select(item => (object)new { document = item.Document, readTime }).ToList();
+                    if (matches.Count == 0) matches.Add(new { readTime });
+                    return Json(matches);
+                }
+                if (path == ":runAggregationQuery")
+                {
+                    Interlocked.Increment(ref CountQueries);
+                    using var payload = JsonDocument.Parse(body);
+                    var aggregation = payload.RootElement.GetProperty("structuredAggregationQuery");
+                    string collection = aggregation.GetProperty("structuredQuery").GetProperty("from")[0].GetProperty("collectionId").GetString()!;
+                    string alias = aggregation.GetProperty("aggregations")[0].GetProperty("alias").GetString()!;
+                    int count = Documents.Keys.Count(key => key.StartsWith(collection + "/", StringComparison.Ordinal) && key.Count(c => c == '/') == 1);
+                    return Json(new[] { new { result = new { aggregateFields = new Dictionary<string, object> { [alias] = new { integerValue = count.ToString(CultureInfo.InvariantCulture) } } },
+                        readTime = DateTime.UtcNow.ToString("O") } });
+                }
                 if (path == ":commit")
                 {
                     using var payload = JsonDocument.Parse(body);
@@ -211,6 +243,7 @@ internal static partial class Program
                 if (!path.Contains('/'))
                 {
                     if (path == "musikredaktion_catalog") Interlocked.Increment(ref CatalogReads);
+                    if (path == "musikredaktion_catalog" && FailCatalogList) return Error("UNAVAILABLE", HttpStatusCode.ServiceUnavailable);
                     if (!editor && path != "musikredaktion_catalog") return Error("PERMISSION_DENIED", HttpStatusCode.Forbidden);
                     var offset = Query(uri).TryGetValue("pageToken", out var page) ? int.Parse(page, CultureInfo.InvariantCulture) : 0;
                     var all = Documents.Where(pair => pair.Key.StartsWith(path + "/")).OrderBy(pair => pair.Key).Select(pair => pair.Value).ToArray();

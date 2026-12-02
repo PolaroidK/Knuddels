@@ -1,8 +1,2 @@
-# Zugangsdaten und daraus erzeugte DPAPI-Dateien
-ftp.md
-ftp_profiles.json
+# Aus Zugangsdaten erzeugte DPAPI-Dateien; alles Übrige regelt die .gitignore im Repository-Stamm.
 *.v1
-
-# Werkzeugeigener Python-Cache; alle übrigen Ausgaben liegen im Repository-Stamm unter build/mychannel-deploy/
-__pycache__/
-*.py[cod]

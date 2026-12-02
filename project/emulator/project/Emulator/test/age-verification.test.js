@@ -1,4 +1,4 @@
-const { recyclePath } = require('../runtime/recycle');
+const { removePath } = require('../runtime/removePath');
 const assert = require('assert');
 const fs = require('fs');
 const path = require('path');
@@ -20,7 +20,7 @@ try {
     assert.strictEqual(runner.onlineUsers.get('Verified').isAgeVerified(), false);
 } finally {
     runner.cluster.shutdownAll();
-    recyclePath(dataDir, { recursive: true, force: true });
+    removePath(dataDir, { recursive: true, force: true });
 }
 
 console.log('Age-verification tests passed.');

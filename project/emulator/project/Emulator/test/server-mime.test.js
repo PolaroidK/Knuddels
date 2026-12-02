@@ -1,4 +1,4 @@
-const { recyclePath } = require('../runtime/recycle');
+const { removePath } = require('../runtime/removePath');
 const assert = require('assert');
 const fs = require('fs');
 const http = require('http');
@@ -67,6 +67,6 @@ function waitForServer(port, deadline) {
         const stopped = new Promise(resolve => server.exitCode !== null ? resolve() : server.once('exit', resolve));
         server.kill();
         await stopped;
-        recyclePath(tempDir, { recursive: true, force: true });
+        removePath(tempDir, { recursive: true, force: true });
     }
 })().catch(function(error) { console.error(error); process.exit(1); });

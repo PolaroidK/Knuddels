@@ -15,7 +15,7 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 from typing import Any
 from contextlib import contextmanager
-from recycle import recycle
+from remove_path import remove_path
 
 # Bereichswurzel project/mychannel-deploy; temporäre Ausgaben liegen im Repository-Stamm unter build/mychannel-deploy/.
 AREA_ROOT = Path(__file__).resolve().parents[2]
@@ -128,9 +128,9 @@ def publish_release(candidate: Path, manifest: dict, output: Path) -> None:
         except BaseException:
             if existed: previous.rename(output)
             raise
-        if existed: recycle(previous, output.parent)
+        if existed: remove_path(previous, output.parent)
     finally:
-        if stage.exists(): recycle(stage, output.parent)
+        if stage.exists(): remove_path(stage, output.parent)
 
 
 @contextmanager
@@ -139,7 +139,7 @@ def package_directory():
     try:
         yield work
     finally:
-        recycle(work, BUILD_ROOT)
+        remove_path(work, BUILD_ROOT)
 
 
 def main() -> None:

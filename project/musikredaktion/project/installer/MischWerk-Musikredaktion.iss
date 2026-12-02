@@ -1,4 +1,4 @@
-#define AppVersion "1.1"
+#define AppVersion "1.2"
 #ifndef PublishDir
   #error PublishDir muss auf den zuvor geprüften Publish-Ordner zeigen.
 #endif
@@ -11,7 +11,7 @@ AppPublisher=Radio MischWerk
 AppPublisherURL=https://github.com/PolaroidK
 AppSupportURL=https://github.com/PolaroidK/Knuddels/issues
 AppUpdatesURL=https://github.com/PolaroidK/Knuddels/releases
-VersionInfoVersion=1.1.0.0
+VersionInfoVersion=1.2.0.0
 VersionInfoProductName=MischWerk Musikredaktion
 VersionInfoDescription=Setup für MischWerk Musikredaktion
 DefaultDirName={localappdata}\Programs\MischWerk Musikredaktion

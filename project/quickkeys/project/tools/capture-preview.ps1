@@ -20,4 +20,4 @@ try {
     if(Test-Path -LiteralPath $target) { [IO.File]::Replace($source,$target,(Join-Path $work 'previous.png')) }
     else { [IO.File]::Move($source,$target) }
     Write-Host "Aktuelle echte WPF-Vorschau: $target"
-} finally { Move-QuickKeysToRecycleBin -LiteralPath $work -AllowedRoot $paths.BuildRoot }
+} finally { Remove-QuickKeysPath -LiteralPath $work -AllowedRoot $paths.BuildRoot }

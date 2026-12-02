@@ -5,7 +5,7 @@ const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 const vm = require('node:vm');
-const { recycleBuild } = require('../../tools/recycleBuild');
+const { removeBuild } = require('../../tools/removeBuild');
 const { BUILD_ROOT: buildRoot } = require('../../tools/areaPaths');
 fs.mkdirSync(buildRoot, { recursive: true });
 
@@ -41,7 +41,7 @@ function buildRevisions(root) {
       if (!fs.existsSync(path.join(root, source))) { write(root, source, '// Isoliertes Laufzeitmodul.\n'); }
     });
   });
-  ['cacheRevisions.js', 'buildPlayerNews.js', 'bugReceiverConfig.js', 'distInspection.js', 'buildReleaseMetadata.js', 'recycleBuild.js', 'areaPaths.js'].forEach((file) => {
+  ['cacheRevisions.js', 'buildPlayerNews.js', 'bugReceiverConfig.js', 'distInspection.js', 'buildReleaseMetadata.js', 'removeBuild.js', 'areaPaths.js'].forEach((file) => {
     fs.copyFileSync(path.resolve(__dirname, '../../tools', file), path.join(root, 'project/tools', file));
   });
   write(root, 'project/src/backend/core/HogBugReportDelivery.js', '// Isolierte Build-Testquelle.\n');
@@ -76,7 +76,7 @@ test('ändert eine Billard-Datei ohne die Knuddelkästchen-Revision zu erneuern'
     assert.equal(after.games.knuddelkaestchen, before.games.knuddelkaestchen);
     assert.deepEqual(fs.readdirSync(path.join(repositoryFixture, 'build/hall-of-games/dist/www/games/knuddelkaestchen')).filter((file) => file.endsWith('.html')), htmlBefore);
   } finally {
-    recycleBuild(repositoryFixture);
+    removeBuild(repositoryFixture);
   }
 });
 
@@ -102,6 +102,6 @@ test('ändert ein zentrales Asset nur für sein verwendendes Spielpaket', () => 
     assert.notEqual(after.games.knuffeln, before.games.knuffeln);
     assert.equal(after.games.knuno, before.games.knuno);
   } finally {
-    recycleBuild(repositoryFixture);
+    removeBuild(repositoryFixture);
   }
 });

@@ -84,7 +84,7 @@ npm run build --prefix project/hall-of-games/project        # baut dist/; bei Fe
 npm run check:dist --prefix project/hall-of-games/project   # vergleicht dist/ mit einem frischen Build
 ```
 
-Der reproduzierbare Build erzeugt aus den Quellen unter `project/hall-of-games/project/` den vollständigen FTP-Stand. Er bereitet den Kandidaten auf demselben Laufwerk unter `build/hall-of-games/` vor. Erst nach Inhalts- und Größenprüfung synchronisiert er in den bestehenden Dist-Ordner, damit ein Uploader seinen beobachteten Ordner behält. Ein Synchronisierungsfehler stellt den letzten Stand wieder her; fehlende oder ungültige Konfiguration und abgelehnte Inhalte lassen den bisherigen `dist/`-Stand unverändert. Die Gegenproben für absichtlichen Kopierfehler und den Windows-UNKNOWN-Fallback bleiben wirksam. Kandidaten, ersetzte erzeugte Dateien und nicht mehr benötigte Rollbackkopien werden lokal in den Betriebssystem-Papierkorb verschoben; eine bei fehlgeschlagener Wiederherstellung noch notwendige Sicherung darf nicht verworfen werden.
+Der reproduzierbare Build erzeugt aus den Quellen unter `project/hall-of-games/project/` den vollständigen FTP-Stand. Er bereitet den Kandidaten auf demselben Laufwerk unter `build/hall-of-games/` vor. Erst nach Inhalts- und Größenprüfung synchronisiert er in den bestehenden Dist-Ordner, damit ein Uploader seinen beobachteten Ordner behält. Ein Synchronisierungsfehler stellt den letzten Stand wieder her; fehlende oder ungültige Konfiguration und abgelehnte Inhalte lassen den bisherigen `dist/`-Stand unverändert. Die Gegenproben für absichtlichen Kopierfehler und den Windows-UNKNOWN-Fallback bleiben wirksam. Kandidaten, ersetzte erzeugte Dateien und nicht mehr benötigte Rollbackkopien werden direkt gelöscht; eine bei fehlgeschlagener Wiederherstellung noch notwendige Sicherung darf nicht verworfen werden.
 
 Beide Befehle prüfen den vorbereiteten vollständigen FTP-Inhalt auf Entwicklungsdateien, die Textgrößengrenze einschließlich injiziertem Header sowie die erlaubte Schlüsselstelle. Nach erfolgreicher Prüfung erzeugen sie `build/hall-of-games/ftp-manifest.txt` mit relativen, sortierten FTP-Pfaden. Das Manifest dient ausschließlich der internen Prüfung, enthält keine Schlüssel und wird nicht hochgeladen. `check:dist` vergleicht jede Datei einschließlich des erlaubten Empfängerheaders bytegenau und schreibt nie nach `dist/`.
 
@@ -126,13 +126,13 @@ npm ci --ignore-scripts --prefix project/emulator/project/Emulator
 npm run emulator --prefix project/hall-of-games/project
 ```
 
-Der Startadapter `project/hall-of-games/project/tools/start-emulator.js` baut zuerst sicher und startet `project/emulator/project/Emulator/server.js` mit dem absoluten vollständigen `dist/`-Pfad des Bereichs. Er setzt `EMULATOR_RUNTIME_DATA_ROOT` auf `build/hall-of-games/emulator-data/`, `EMULATOR_REPORTS_DIR` auf `build/hall-of-games/emulator-reports/` sowie `EMULATOR_SKIP_LOCAL_DELIVERY=1` und `EMULATOR_NO_BROWSER=1`. Vorhandene Benutzer-/Emulatordaten bleiben unangetastet. Bindung ist ausschließlich Loopback; den ausgegebenen Port verwenden, bei Bedarf zuvor `PORT` setzen. Andere Bereiche können dieselbe Laufzeit parallel mit eigenem Port nutzen.
+Der Startadapter `project/hall-of-games/project/tools/start-emulator.js` baut zuerst sicher und startet `project/emulator/project/Emulator/server.js` mit dem absoluten vollständigen `dist/`-Pfad des Bereichs. Er setzt `EMULATOR_RUNTIME_DATA_ROOT` auf `build/hall-of-games/emulator-data/`, `EMULATOR_REPORTS_DIR` auf `build/hall-of-games/emulator-reports/` sowie `EMULATOR_NO_BROWSER=1`. Vorhandene Benutzer-/Emulatordaten bleiben unangetastet. Bindung ist ausschließlich Loopback; den ausgegebenen Port verwenden, bei Bedarf zuvor `PORT` setzen. Andere Bereiche können dieselbe Laufzeit parallel mit eigenem Port nutzen.
 
 Interaktiv ausschließlich den integrierten Browser des verwendeten Werkzeugs nutzen. Einstieg, Katalog, Lobby, mindestens drei echte Züge mit Gegnerantwort und ein erreichbarer Abschluss sind für die ausgewählten repräsentativen Abläufe nachzuweisen. Dies ist keine vollständige visuelle Abnahme sämtlicher Spiele oder echter Android-/iOS-Geräte.
 
 ### Lokale Bereinigung
 
-Entbehrliche eigene Build-/Testverzeichnisse unter `build/hall-of-games/` beseitigt `project/tools/recycleBuild.js` über Windows-Papierkorb, Linux `gio trash` oder macOS Finder. Einen vorübergehend abgelehnten Papierkorbaufruf wiederholt es höchstens dreimal mit kurzer Pause. Bei dauerhaftem Fehler oder ohne geeigneten Mechanismus bleiben die Dateien erhalten und die Prüfung meldet einen Fehler. Ausschließlich eigene temporäre Dateien auf wegwerfbaren GitHub-gehosteten CI-Runnern werden direkt entfernt. Produktive Daten und lokale Konfiguration bleiben geschützt.
+Entbehrliche eigene Build-/Testverzeichnisse unter `build/hall-of-games/` löscht `project/tools/removeBuild.js` direkt; ein Papierkorb ist nicht erforderlich. Es löscht nur aufgelöste Ziele unterhalb von `build/hall-of-games/`, nie den Ausgabeort selbst, und bricht ab, sobald der Pfad oder der Inhalt eine Verknüpfung enthält. Produktive Daten und lokale Konfiguration bleiben geschützt.
 
 ### Prüfgrenzen
 
@@ -184,6 +184,8 @@ Signaturreferenzen und Submodule unter `project/api/` im Repository-Stamm dienen
 Neue Spiele erhalten jeweils ein eigenes Paket unter `project/src/backend/games/<spiel-id>/` und `project/src/client/games/<spiel-id>/`. Die Registrierung erfolgt über die zentrale Kompositionsschicht. Ergänze passende Tests und führe anschließend vom Repository-Stamm `npm test --prefix project/hall-of-games/project`, `npm run build --prefix project/hall-of-games/project` und `npm run check:dist --prefix project/hall-of-games/project` aus.
 
 Offene Arbeitsaufträge stehen in der [erneuerten Prompt-Sammlung](game-prompts/00_START_HIER.md). Neue Katalogspiele benötigen außerdem den gemeinsamen [News-/Newsletter-Eintrag](SPIELER-NEWS.md); fehlende Angaben stoppen den Build.
+
+Gemeinsame Verträge für Spielpakete: [Asset-Regeln](ASSET-REGELN.md), [Gewinnanimation](GEWINNANIMATION.md), [KI-Standard](KI-STANDARD.md) und [Spielerfarben](SPIELERFARBEN.md). Spielbeschreibungen einzelner Spiele mit ihren verlinkten Assetnotizen: [4-Knuddel-Gewinnt](games/4-knuddel-gewinnt.md), [8-Ball](games/8-ball.md), [Domino](games/domino.md), [Knuddelcode](games/knuddelcode.md), [Knuddelkatapult](games/knuddelkatapult.md), [Knuddelmeister](games/knuddelmeister.md), [Knuddelnetz](games/knuddelnetz.md) und [Knuno](games/knuno.md).
 
 ## Funktionsstand
 

@@ -20,7 +20,7 @@ try {
     New-Item -ItemType Directory -Path $destination -Force | Out-Null
     & $compiler ('/DPublishDir=' + $alias + '\') ('/O' + $destination) (Join-Path $repositoryRoot 'project/installer/MischWerk-Musikredaktion.iss')
     if ($LASTEXITCODE -ne 0) { throw 'Installer-Erstellung fehlgeschlagen.' }
-    $installer = Join-Path $destination 'MischWerk-Musikredaktion-Setup-1.1.exe'
+    $installer = Join-Path $destination 'MischWerk-Musikredaktion-Setup-1.2.exe'
     if (!(Test-Path -LiteralPath $installer -PathType Leaf)) { throw 'Der Compiler hat keinen Installer erzeugt.' }
     $installer | Set-Content -LiteralPath (Join-Path $repositoryRoot '../../build/musikredaktion/validated-installer-path.txt') -Encoding utf8
 }

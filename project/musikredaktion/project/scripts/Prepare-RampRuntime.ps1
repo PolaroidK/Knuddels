@@ -27,9 +27,6 @@ try {
     if ([IO.Path]::GetDirectoryName($resolvedBootstrap) -ne $buildRoot -or !([IO.Path]::GetFileName($resolvedBootstrap)).StartsWith('ramp-bootstrap-')) {
         throw 'Ungültiges Bootstrap-Bereinigungsziel.'
     }
-    if (Test-Path -LiteralPath $resolvedBootstrap) {
-        Add-Type -AssemblyName Microsoft.VisualBasic
-        [Microsoft.VisualBasic.FileIO.FileSystem]::DeleteDirectory($resolvedBootstrap,
-            [Microsoft.VisualBasic.FileIO.UIOption]::OnlyErrorDialogs, [Microsoft.VisualBasic.FileIO.RecycleOption]::SendToRecycleBin)
-    }
+    # Eigener, oben geprüfter Bootstrap-Ordner wird direkt gelöscht.
+    if (Test-Path -LiteralPath $resolvedBootstrap) { Remove-Item -LiteralPath $resolvedBootstrap -Recurse -Force }
 }

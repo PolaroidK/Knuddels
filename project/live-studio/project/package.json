@@ -130,7 +130,7 @@
         "to": "server-default.json"
       },
       {
-        "from": "docs/ANLEITUNG.txt",
+        "from": "docs/BEDIENUNG.md",
         "to": "Anleitung.txt"
       },
       {

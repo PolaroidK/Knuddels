@@ -12,6 +12,16 @@ public sealed record SharedAudioMetadata(int Version, string AudioHash, string F
     string Prefix, string Suffix, ProcessingStamp? Processing)
 {
     internal const int MaximumJsonLength = 180000;
+
+    /// <summary>Schlanke Fassung ohne Tag-Hülle für Anzeige und Laufkatalog. Hashes, Größe und
+    /// Bearbeitungsstand bleiben erhalten; Anwenden oder Hochladen ist damit ausgeschlossen.</summary>
+    [System.Text.Json.Serialization.JsonIgnore]
+    public bool EnvelopeOmitted { get; init; }
+    internal SharedAudioMetadata WithoutEnvelope() => this with { Prefix = "", Suffix = "", EnvelopeOmitted = true };
+    void EnsureEnvelope()
+    {
+        if (EnvelopeOmitted) throw new InvalidOperationException("Die vollständige gemeinsame Tag-Hülle wurde nicht geladen.");
+    }
     internal static string? AudioIdentity(string path, CancellationToken ct, bool preparedMp3 = false)
     {
         if (!preparedMp3 && !Path.GetExtension(path).Equals(".mp3", StringComparison.OrdinalIgnoreCase)) return null;
@@ -33,7 +43,7 @@ public sealed record SharedAudioMetadata(int Version, string AudioHash, string F
         return result.Serialize().Length <= MaximumJsonLength ? result : null;
     }
 
-    internal string Serialize() => JsonSerializer.Serialize(this);
+    internal string Serialize() { EnsureEnvelope(); return JsonSerializer.Serialize(this); }
     internal static SharedAudioMetadata? Parse(string json)
     {
         if (json.Length == 0) return null;
@@ -78,6 +88,7 @@ public sealed record SharedAudioMetadata(int Version, string AudioHash, string F
     // Der Aufrufer hält die Dateisperre der Synchronisation und prüft die lokale Ausgangsversion.
     internal void Apply(string source, string destination, CancellationToken ct = default)
     {
+        EnsureEnvelope();
         using var file = File.OpenRead(source); var (start, end) = SharedMp3Protocol.Bounds(file);
         if (HashAudio(file, start, end, ct) != AudioHash) throw new InvalidDataException("Die Metadaten gehören zu einer anderen Audiospur.");
         using (var target = new FileStream(destination, FileMode.CreateNew, FileAccess.Write, FileShare.None))

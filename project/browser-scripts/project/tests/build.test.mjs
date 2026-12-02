@@ -4,28 +4,27 @@ import { mkdirSync, mkdtempSync, copyFileSync, writeFileSync, readFileSync, read
 import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { root, buildRoot, buildDirectory, distributionFiles, readDistributionEntries, distributionTree, build } from '../build.mjs';
-import { recycleBuild } from '../tools/recycle-build.mjs';
+import { removeBuild } from '../tools/remove-build.mjs';
 
 mkdirSync(buildRoot, { recursive: true });
 function fixture(t) {
   // Jede Fixture bildet die Bereichslage project/browser-scripts/ nach, damit ihre temporären
   // Ausgaben wie im Repository unter <Fixture>/build/browser-scripts/ entstehen.
   const base = mkdtempSync(join(buildRoot, 'build-contract-'));
-  t.after(() => recycleBuild(base));
+  t.after(() => removeBuild(base));
   const directory = join(base, 'project/browser-scripts');
   mkdirSync(join(directory, 'project/src'), { recursive: true });
   copyFileSync(join(root, 'project/package.json'), join(directory, 'project/package.json'));
   for (const file of distributionFiles.filter(name => name.endsWith('.js'))) writeFileSync(join(directory, 'project/src', file), '(function() {\nconst text = "Grüße";\n/*__BROWSER_SCRIPTS_MODULES__*/\n})();\n');
   mkdirSync(join(directory, 'project/src/admincall'), { recursive: true });
   writeFileSync(join(directory, 'project/src/admincall/main.mjs'), "import { buildWarningMacro } from '../warning-format.mjs';\nimport { resources } from './resources.mjs';\n\nconsole.log(buildWarningMacro, resources);\n");
-  writeFileSync(join(directory, 'project/src/admincall/resources.mjs'), "import { createCaseAnalysis } from '../case-analysis.mjs';\n\nexport const resources = { analysis: createCaseAnalysis, html: /*__BROWSER_SCRIPTS_CHANGELOG__*/ \"\", standard: /*__BROWSER_SCRIPTS_WARNING_STANDARD__*/ {},\n  base: /*__BROWSER_SCRIPTS_AC_BASE_CSS__*/ \"\", light: /*__BROWSER_SCRIPTS_AC_LIGHT_CSS__*/ \"\", dark: /*__BROWSER_SCRIPTS_AC_DARK_CSS__*/ \"\" };\n");
+  writeFileSync(join(directory, 'project/src/admincall/resources.mjs'), "import { createCaseAnalysis } from '../case-analysis.mjs';\n\nexport const resources = { analysis: createCaseAnalysis, standard: /*__BROWSER_SCRIPTS_WARNING_STANDARD__*/ {},\n  base: /*__BROWSER_SCRIPTS_AC_BASE_CSS__*/ \"\", light: /*__BROWSER_SCRIPTS_AC_LIGHT_CSS__*/ \"\", dark: /*__BROWSER_SCRIPTS_AC_DARK_CSS__*/ \"\" };\n");
   for (const folder of ['ems', 'photo', 'forum']) mkdirSync(join(directory, 'project/src', folder), { recursive: true });
   writeFileSync(join(directory, 'project/src/ems/main.mjs'), "import { createCaseAnalysis } from '../case-analysis.mjs';\n\nconst styles = /*__BROWSER_SCRIPTS_EMS_CSS__*/ \"\";\nconsole.log(createCaseAnalysis, styles);\n");
   writeFileSync(join(directory, 'project/src/photo/main.mjs'), 'const styles = /*__BROWSER_SCRIPTS_PHOTO_CSS__*/ "";\nconsole.log(styles);\n');
   writeFileSync(join(directory, 'project/src/forum/main.mjs'), "import { createForumModel } from '../forum-model.mjs';\n\nconst css = /*__BROWSER_SCRIPTS_FORUM_CSS__*/ \"\", icon = /*__BROWSER_SCRIPTS_FORUM_ICON__*/ \"\";\nconsole.log(createForumModel, css, icon);\n");
   mkdirSync(join(directory, 'project/assets'), { recursive: true });
   copyFileSync(join(root, 'project/assets/forum-icon.png'), join(directory, 'project/assets/forum-icon.png'));
-  writeFileSync(join(directory, 'project/src/changelog.html'), '<div class="changelog-content"><p>Änderungen</p></div>\n');
   for (const file of ['Warntexts_default.json', 'warning-format.mjs', 'case-analysis.mjs', 'ac_base.css', 'ac_light.css', 'ac_dark.css', 'ems.css', 'photo.css', 'forum.css', 'forum-model.mjs']) copyFileSync(join(root, 'project/src', file), join(directory, 'project/src', file));
   return directory;
 }
@@ -36,11 +35,11 @@ function snapshot(directory) {
 function faultBuild(directory, fault, args = []) {
   copyFileSync(join(root, 'project/build.mjs'), join(directory, 'project/build.mjs'));
   mkdirSync(join(directory, 'project/tools'), { recursive: true });
-  for (const tool of ['recycle-build.mjs', 'bundle-modules.mjs']) copyFileSync(join(root, 'project/tools', tool), join(directory, 'project/tools', tool));
+  for (const tool of ['remove-build.mjs', 'bundle-modules.mjs']) copyFileSync(join(root, 'project/tools', tool), join(directory, 'project/tools', tool));
   const preload = join(directory, 'fault.cjs'); writeFileSync(preload, fault);
   return spawnSync(process.execPath, ['--require', preload, join(directory, 'project/build.mjs'), ...args], { encoding: 'utf8' });
 }
-test('bettet den lokalen Changelog ein und prüft ohne Schreibzugriffe', t => {
+test('prüft ohne Schreibzugriffe', t => {
   const directory = fixture(t); build({ directory }); const before = snapshot(directory);
   build({ directory, check: true }); assert.deepEqual(snapshot(directory), before);
   writeFileSync(join(directory, 'project/src/Extended_EMS.js'), 'const text = "Neu"; /*__BROWSER_SCRIPTS_MODULES__*/');
@@ -49,7 +48,7 @@ test('bettet den lokalen Changelog ein und prüft ohne Schreibzugriffe', t => {
 });
 test('Windows- und Git-Zeilenenden erzeugen dieselben installierbaren Scripts', t => {
   const directory = fixture(t); build({ directory }); const before = snapshot(directory);
-  for (const name of [...distributionFiles, 'changelog.html', 'admincall/main.mjs', 'admincall/resources.mjs', 'ems/main.mjs', 'photo/main.mjs', 'forum/main.mjs', 'Warntexts_default.json', 'warning-format.mjs', 'case-analysis.mjs', 'ac_base.css', 'ac_light.css', 'ac_dark.css', 'ems.css', 'photo.css', 'forum.css', 'forum-model.mjs']) {
+  for (const name of [...distributionFiles, 'admincall/main.mjs', 'admincall/resources.mjs', 'ems/main.mjs', 'photo/main.mjs', 'forum/main.mjs', 'Warntexts_default.json', 'warning-format.mjs', 'case-analysis.mjs', 'ac_base.css', 'ac_light.css', 'ac_dark.css', 'ems.css', 'photo.css', 'forum.css', 'forum-model.mjs']) {
     const file = join(directory, 'project/src', name);
     writeFileSync(file, readFileSync(file, 'utf8').replace(/\r?\n/g, '\r\n'));
   }
@@ -118,11 +117,8 @@ test('Forum übernimmt Farben aus führenden Styles und weist ungültige Ressour
   assert.throws(() => build({ directory }), /Ressourcen-Buildmarkierung/); assert.deepEqual(snapshot(directory), before);
 });
 
-test('kaputter Changelog, ungültiges Script und fremde Dist-Datei erhalten die Auslieferung', t => {
+test('ungültiges Script und fremde Dist-Datei erhalten die Auslieferung', t => {
   const directory = fixture(t); build({ directory }); const before = snapshot(directory);
-  writeFileSync(join(directory, 'project/src/changelog.html'), '<div class="changelog-content"><script>throw 1</script></div>');
-  assert.throws(() => build({ directory }), /Changelog/); assert.deepEqual(snapshot(directory), before);
-  writeFileSync(join(directory, 'project/src/changelog.html'), '<div class="changelog-content">Okay</div>');
   writeFileSync(join(directory, 'project/src/Extended_EMS.js'), 'const = kaputt; /*__BROWSER_SCRIPTS_MODULES__*/');
   assert.throws(() => build({ directory }), /Syntax/); assert.deepEqual(snapshot(directory), before);
   writeFileSync(join(directory, 'project/src/Extended_EMS.js'), 'const text = "Okay"; /*__BROWSER_SCRIPTS_MODULES__*/');
@@ -134,7 +130,7 @@ test('Kopierfehler während der Übernahme stellt die bisherigen Dateien wieder 
   for (const name of distributionFiles.filter(file => file.endsWith('.js') && file !== 'extended_admincall.js')) writeFileSync(join(directory, 'project/src', name), 'const text = "Neuer Stand"; /*__BROWSER_SCRIPTS_MODULES__*/');
   copyFileSync(join(root, 'project/build.mjs'), join(directory, 'project/build.mjs'));
   mkdirSync(join(directory, 'project/tools'), { recursive: true });
-  for (const tool of ['recycle-build.mjs', 'bundle-modules.mjs']) copyFileSync(join(root, 'project/tools', tool), join(directory, 'project/tools', tool));
+  for (const tool of ['remove-build.mjs', 'bundle-modules.mjs']) copyFileSync(join(root, 'project/tools', tool), join(directory, 'project/tools', tool));
   const preload = join(directory, 'fault.cjs');
   writeFileSync(preload, "const fs=require('fs'),path=require('path');const rename=fs.renameSync;fs.renameSync=function(a,b){if(path.basename(String(a))==='next')throw Error('Testfehler');return rename(a,b)};");
   const result = spawnSync(process.execPath, ['--require', preload, join(directory, 'project/build.mjs')], { encoding: 'utf8' });
@@ -245,7 +241,7 @@ test('Release-Liste übernimmt registrierte Kategoriepfade und erzeugt keine Aus
 test('flache eigene Ausgaben ziehen erst nach sicherer Übernahme um; Rücksicherung erhält die alte Ordnung', t => {
   const directory = fixture(t); build({ directory });
   for (const file of distributionFiles) renameSync(join(directory, 'dist/Knuddels', file), join(directory, 'dist', file));
-  recycleBuild(join(directory, 'dist/Knuddels'));
+  removeBuild(join(directory, 'dist/Knuddels'));
   const before = snapshot(directory);
   assert.throws(() => build({ directory, check: true }), /Ausgabeordnung/);
   const result = faultBuild(directory, "const fs=require('fs'),path=require('path'),rename=fs.renameSync;fs.renameSync=function(a,b){if(path.basename(String(a))==='next')throw Error('Migration fehlgeschlagen');return rename(a,b)};");
@@ -279,4 +275,13 @@ test('fremde verschachtelte Dateien, leere Kategorien und Verknüpfungen bleiben
       assert.throws(() => build({ directory, check: true }), /Unerwartete/);
     }
   }
+});
+
+test('Bereinigung löscht eigene Buildausgaben direkt und weist Pfade außerhalb ab', () => {
+  const base = mkdtempSync(join(buildRoot, 'remove-build-'));
+  const folder = join(base, 'kandidat'); mkdirSync(folder); writeFileSync(join(folder, 'probe.txt'), 'x');
+  assert.throws(() => removeBuild(join(buildRoot, '..', 'fremd'), buildRoot), /Ungültiger/);
+  assert.throws(() => removeBuild(buildRoot, buildRoot), /Ungültiger/);
+  removeBuild(folder, buildRoot); assert(!existsSync(folder));
+  removeBuild(base, buildRoot); assert(!existsSync(base));
 });

@@ -27,7 +27,7 @@ oder Eingaben. Dessen Aufnahme liegt unter
 
 Die neue Aufnahme ersetzt erst nach erfolgreicher PNG-Prüfung
 `project/docs/screenshots/quickkeys-1.0.png`. Ersetztes Bild und eigene temporäre
-Dateien werden lokal in den Windows-Papierkorb verschoben. Nach sichtbaren
+Dateien werden direkt gelöscht. Nach sichtbaren
 Änderungen Bild erneuern und auf Lesbarkeit und vollständige Bereiche prüfen.
 
 Die Vorschau belegt diesen konkreten Ansichtsstand. Andere DPI-Stufen,

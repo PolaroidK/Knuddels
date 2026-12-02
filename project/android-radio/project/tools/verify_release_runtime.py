@@ -8,7 +8,7 @@ import re
 import subprocess
 import time
 import xml.etree.ElementTree as ET
-from recycle_path import recycle
+from remove_path import remove_path
 
 ROOT = Path(__file__).resolve().parents[2]
 PACKAGE = "de.solvex.radiomischwerk"
@@ -46,7 +46,7 @@ def main():
     work = ROOT / "../../build/android-radio/r8-release-check" / args.module
     work.mkdir(parents=True, exist_ok=True)
     if (work / "result.json").exists():
-        recycle(work / "result.json")
+        remove_path(work / "result.json")
 
     def android(*command, check=True):
         (work / "last-command.txt").write_text(" ".join(command), encoding="utf-8")

@@ -162,7 +162,7 @@ static void LocalFtpProfilesRemainDpapiProtected()
     {
         if (Directory.Exists(directory))
         {
-            TestWorkspace.Recycle(directory);
+            TestWorkspace.Delete(directory);
         }
     }
 }
@@ -301,7 +301,7 @@ static void EmptyDistSnapshotCannotPlanRemoteDeletion()
     {
         if (Directory.Exists(directory))
         {
-            TestWorkspace.Recycle(directory);
+            TestWorkspace.Delete(directory);
         }
     }
 }
@@ -378,7 +378,7 @@ static void DeploymentsPersistWithoutServerSnapshot()
     {
         if (Directory.Exists(directory))
         {
-            TestWorkspace.Recycle(directory);
+            TestWorkspace.Delete(directory);
         }
     }
 }
@@ -413,7 +413,7 @@ static void RemovingDeploymentPreservesOtherAssignments()
     {
         if (Directory.Exists(directory))
         {
-            TestWorkspace.Recycle(directory);
+            TestWorkspace.Delete(directory);
         }
     }
 }
@@ -447,7 +447,7 @@ static void StableMonitorEmitsChangedSnapshot()
     {
         if (Directory.Exists(directory))
         {
-            TestWorkspace.Recycle(directory);
+            TestWorkspace.Delete(directory);
         }
     }
 }
@@ -481,7 +481,7 @@ static void StableMonitorCatchesChangeBeforeWatchingStarts()
     {
         if (Directory.Exists(directory))
         {
-            TestWorkspace.Recycle(directory);
+            TestWorkspace.Delete(directory);
         }
     }
 }
@@ -519,7 +519,7 @@ static void StableMonitorWaitsForQuietBuildOutput()
     {
         if (Directory.Exists(directory))
         {
-            TestWorkspace.Recycle(directory);
+            TestWorkspace.Delete(directory);
         }
     }
 }
@@ -542,7 +542,7 @@ static void ActivityHistoryExcludesTransferPaths()
     {
         if (Directory.Exists(directory))
         {
-            TestWorkspace.Recycle(directory);
+            TestWorkspace.Delete(directory);
         }
     }
 }
@@ -563,7 +563,7 @@ static void LegacyActivityHistoryRemainsReadable()
     {
         if (Directory.Exists(directory))
         {
-            TestWorkspace.Recycle(directory);
+            TestWorkspace.Delete(directory);
         }
     }
 }
@@ -587,7 +587,7 @@ static void DashboardActivityContainsOnlyCurrentDay()
     {
         if (Directory.Exists(directory))
         {
-            TestWorkspace.Recycle(directory);
+            TestWorkspace.Delete(directory);
         }
     }
 }
@@ -607,7 +607,7 @@ static void BundledProfilesLoadFromBuildPackage()
     {
         if (Directory.Exists(directory))
         {
-            TestWorkspace.Recycle(directory);
+            TestWorkspace.Delete(directory);
         }
     }
 }

@@ -61,7 +61,6 @@ verteilten Fassungen. Knuddels erhält dieselben Dateien über das Übergabepake
 | `xmas-player-knuddels-aus.png`, `xmas-player-knuddels-an.png` | Knuddels. 2654 × 374 Bildpixel für das Quellprofil 1327 × 187. Build 462 folgt der tatsächlich gewährten Hostbreite. |
 | `xmas-player-knuddels-lichter.json` | Registrierte Lampenpositionen der Knuddels-Girlande. |
 | `xmas-player-kranz.png` | 384er-Ableitung des 1254er-Originals `xmas-spielkranz-nordmanntanne.png`. Ausgangsbild für den Kranz mit Kugeln; Knuddels verwendet ihn weiter direkt. |
-| `xmas-play-inlay.png` | Dunkle Mitte unter dem Spielkranz in Knuddels. Nur noch Quelle, Web und Android verwenden sie nicht mehr. |
 | `xmas-kugel.png`, `xmas-reglergriff.png` | Bewertungskugel in den Web-Chartstürmern und Reglergriff im Web. Knuddels verwendet denselben Reglergriff. |
 | `xmas-zierlinie.png` | Führende Grafik für die Titel- und Themenlinie in Knuddels. Die Web- und Android-Kopien sind entfallen. |
 | `xmas-corner-bow.png`, `xmas-corner-fir.png`, `xmas-snow.png` | Gemeinsamer Kopfschmuck aus den Knuddels-Dialogen: Schleife mit Kugel links, Tannenzweig rechts, Schneekante oben. Web zeigt ihn auf der Wunschbox-Karte und der Sendeplan-Karte, Android im Seitenkopf von Wunschbox und Sendeplan. Breiten wie bei Knuddels: Schleife 27 % (86–134), Zweig 24 % (76–152). |
@@ -90,8 +89,7 @@ Quellen und Zielkopien entfernt. Aus den bisherigen Vorschauproben wurden
 Atelier-Rahmen, separate Gläser, frühere Rahmenatlanten, alter Spielkranz und
 die Vorstufe der oberen Handy-Ecke entfernt. Die Bewertungskugel bleibt im
 Web, ihre bisherige Android-Zielkopie entfällt. `christmas-page-snow.png` bleibt für
-die Seite aktiv; `christmas-stage.png` ist durch `designs-weihnachten.webp`
-ersetzt und nur noch Quelle. Knuddels
+die Seite aktiv; die Weihnachtsbühne ist `designs-weihnachten.webp`. Knuddels
 verwendet außerdem eigene Grafiken für die Sendeplan- und Wunschbox-Dialoge.
 
 Die Innenfläche beginnt im kompakten Atlas 58 Pixel vom Außenrand, Radius
@@ -271,13 +269,14 @@ eingebettet. Das bisherige 64er-Favicon bleibt ausschließlich eine Webressource
 Aufnahmen und Paketprüfung beschreibt [Android-Store-Inhalte](../docs/ANDROID-STORE-INHALTE.md).
 
 
-## README-Header
+## Kopfbild des Bereichsüberblicks
 
 `backgrounds/radio-header.png` ist der mit dem eingebauten Bildgenerierungswerkzeug
-am 21. November 2026 erzeugte breite README-Banner. Referenzen sind die zentrale
+am 21. November 2026 erzeugte breite Banner. Referenzen sind die zentrale
 Store-Icon-Ableitung und `backgrounds/homepage-stage-desktop.png`; die Originale
 bleiben unverändert. Der Banner enthält den vollständigen Schriftzug, Werkstatt-
-material und Goldlicht und wird ausschließlich von der README verwendet.
+material und Goldlicht und wird ausschließlich vom Bereichsüberblick
+[`UEBERBLICK.md`](../../UEBERBLICK.md) als Kopfbild eingebunden.
 Die Datei ist kein App-Screenshot und wird nicht als solcher in APKs eingebettet.
 
 Verwendeter Bildprompt (eingebauter Modus, kein API-/CLI-Lauf):
