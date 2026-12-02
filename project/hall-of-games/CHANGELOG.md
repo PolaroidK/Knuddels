@@ -1,5 +1,9 @@
 # Änderungen
 
+## Noch nicht veröffentlicht
+
+- Die Tests folgen dem gemeinsamen Testmodell (`project/docs/TESTEN.md`): Grundlagen und ein einheitlicher Spiel-Grundtest laufen bei jedem Prüflauf, spieleigene Regeltests nur bei Änderung des Spiels. Simulationen, Physik- und Lösbarkeitsschleifen, je Spiel kopierte Prüfungen gemeinsamer Bausteine, Quelltext-Regex-Tests und Doppelungen sind entfallen; die Pool-Abnahme entfällt. Eigener Testläufer und eigene Pfad- und Löschhelfer sind durch die gemeinsamen Werkzeuge ersetzt.
+
 ## Version 1.1 / Build 2 – 2. Dezember 2026
 
 Tag `hall-of-games/v1.1`, Release „Knuddels-UserApp HOG 1.1“. Ausführlich in [RELEASE_NOTES.md](project/docs/RELEASE_NOTES.md).

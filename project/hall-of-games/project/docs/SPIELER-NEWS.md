@@ -44,7 +44,7 @@ Die vorhandenen Aufrufe `sendPrivateMessage(message, users)` und `sendPostMessag
 
 ## Prüfung
 
-Gezielte Tests: `player-news.test.js`, `hog-newsletter-games.test.js`, `hog-news-command.test.js`, `menu-news-navigation.test.js`, bestehende Menü-/Editorverträge und `npm run test:build`. Abgesichert sind automatische Übernahme neuer Pakete, fehlende Metadaten, fünf aktuelle Meldungen, einheitliche Chronik, alte Standardvorlage, eigene Vorlagen, Nachrichtengröße, einmaliger Versand, Cache-Isolation, reproduzierbarer Build und Erhalt von `dist/` bei Fehlern.
+Gezielte Tests: die Funktionstests der Einheit `kommunikation` unter `project/tests/funktionen/kommunikation/` (Pflichtankündigung neuer Spiele, höchstens fünf aktuelle Meldungen, `/new`, einmaliger Newsletter-Versand); Cache-Isolation und Erhalt von `dist/` bei Fehlern sichern die Grundlagen unter `project/tests/grundlagen/`.
 
 Nach einer Änderung zusätzlich `npm run build --prefix project/hall-of-games/project` und `npm run check:dist --prefix project/hall-of-games/project` (vom Repository-Stamm) ausführen und die neue Meldung im echten News-Bereich des repository-lokalen Emulators betrachten. Echte Knuddels-Nachrichten werden durch die isolierten Versandtests nicht ausgelöst.
 

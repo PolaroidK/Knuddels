@@ -11,8 +11,10 @@ const { loadBugReceiver } = require('./bugReceiverConfig');
 const { inspectDist } = require('./distInspection');
 const { preparePlayerNews } = require('./buildPlayerNews');
 const { releaseIdentity, writeReleaseMetadata } = require('./buildReleaseMetadata');
-const { removeBuild } = require('./removeBuild');
-const { AREA_ROOT, BUILD_ROOT } = require('./areaPaths');
+// Gemeinsame Ablageorte und sicheres Löschen unter build/hall-of-games/ (project/tools/testing/paths.cjs).
+const { areaPaths, removeBuildPath } = require('../../../tools/testing/paths.cjs');
+const { areaRoot: AREA_ROOT, buildRoot: BUILD_ROOT } = areaPaths('hall-of-games');
+const removeBuild = target => removeBuildPath('hall-of-games', target);
 let preparedSources = new Map();
 
 const ROOT = AREA_ROOT;

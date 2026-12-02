@@ -70,7 +70,7 @@ Der Dist-Vergleich bleibt für **alle** Dateien bytegenau, einschließlich des i
   - `src/backend/`: Backend-Quellen; `src/client/`: WebApp-Quellen.
   - `src/backend/games/<spiel-id>/` und `src/client/games/<spiel-id>/`: Spielpakete.
   - `tests/` und `tools/`: Tests und Werkzeuge.
-- `build/hall-of-games/` im Repository-Stamm: temporäre Kandidaten, Rollbackkopien, synthetische Testprojekte, Emulator-Testdaten und das interne FTP-Manifest. Werkzeuge bilden diesen Pfad relativ zu `project/tools/areaPaths.js`, nie relativ zum Aufrufverzeichnis.
+- `build/hall-of-games/` im Repository-Stamm: temporäre Kandidaten, Rollbackkopien, synthetische Testprojekte, Emulator-Testdaten und das interne FTP-Manifest. Werkzeuge bilden diesen Pfad über den gemeinsamen Helfer `project/tools/testing/paths.cjs` im Repository-Stamm, nie relativ zum Aufrufverzeichnis.
 - `build/hall-of-games/dist/`: temporärer FTP-Kandidat. Die fertige Ausgabe liegt mit Freigabe unter `<Dokumente>/Releases/Knuddels User Apps/Hall of Games`. Die einzelne notwendige Lizenzressource `www/assets/licenses/THIRD_PARTY_NOTICES.txt` gehört zum FTP-Paket; sonstige TXT-Beilagen sind verboten.
 - `project/hall-of-games/.local/`: vorhandene geschützte lokale Konfiguration; keine allgemeine Build-Ablage.
 - `project/emulator/project/Emulator/`: gemeinsame Emulator-Laufzeit (eigener Bereich, kein Submodul, keine Kopie).
@@ -96,24 +96,23 @@ esbuild 0.28.2 und three.js 0.160.0 sind festgelegte Entwicklungsabhängigkeiten
 
 ## Prüfen
 
+Die Tests folgen dem gemeinsamen Testmodell; Stufen, Ordner, Testplan und Befehle beschreibt [TESTEN.md](../../../docs/TESTEN.md). Bereichseigenes steht in [Tests und Prüfverträge](PRUEFVERTRAEGE.md).
+
 ```powershell
 npm ci --ignore-scripts --prefix project/hall-of-games/project          # Abhängigkeiten aus package-lock.json installieren
-npm ci --ignore-scripts --prefix project/emulator/project/Emulator      # gemeinsame Emulator-Laufzeit (AppRunner-Integration)
+npm ci --ignore-scripts --prefix project/emulator/project/Emulator      # gemeinsame Emulator-Laufzeit (Versionstor am AppRunner)
 $env:HOG_BUG_RECEIVER_CONFIG = 'project/config/bug-receiver.example.json'
-npm run build --prefix project/hall-of-games/project
-npm audit --prefix project/hall-of-games/project --audit-level=low      # sämtliche Entwicklungsabhängigkeiten
-npm run test:build --prefix project/hall-of-games/project               # isolierte Build-, Konfigurations-, Cache-, 3D-Bundle- und Checkoutverträge
+npm run build --prefix project/hall-of-games/project                    # FTP-Kandidat; Voraussetzung für npm test
 npm run check:structure --prefix project/hall-of-games/project          # Bereichsstruktur und Modulgrenzen
-npm run test:list --prefix project/hall-of-games/project                # automatisch ausgewählte reguläre Testdateien auflisten
-npm test --prefix project/hall-of-games/project                         # reguläre Tests
-npm run test:acceptance --prefix project/hall-of-games/project          # langsame 8-Ball-Akzeptanzserie
 npm run check:dist --prefix project/hall-of-games/project               # Dist-Bytegleichheit
+npm test --prefix project/hall-of-games/project                         # Stufe 1 und 2: Grundlagen und Spiel-Grundtest
+npm run test:changed --prefix project/hall-of-games/project             # Stufe 3: Funktionstests der seit origin/main geänderten Einheiten
+npm run test:all --prefix project/hall-of-games/project                 # alle Stufen
+npm audit --prefix project/hall-of-games/project --audit-level=low      # sämtliche Entwicklungsabhängigkeiten
 Remove-Item Env:HOG_BUG_RECEIVER_CONFIG
 ```
 
-Die Verträge von `test:build` sind auch in den regulären Tests enthalten und werden nicht doppelt als eigenständige Gesamtfälle gezählt. Die langsamen unveränderten Pool-Akzeptanztests bleiben über `test:acceptance` getrennt erreichbar. Die eigene Testsuite der gemeinsamen Emulator-Laufzeit läuft nur im Workflow des Bereichs `emulator`. Testauswahl, Gegenproben und die getrennte Abnahme beschreibt [Tests und Prüfverträge](PRUEFVERTRAEGE.md).
-
-`test:build` erzeugt synthetische Konfiguration ausschließlich in temporären Testprojekten unter `build/hall-of-games/` und ersetzt damit niemals das produktive `dist/`. Die Prüfungen decken fehlende/kaputte Konfiguration, geheime Inhalte in Fehlermeldungen, exakten Dist-Vergleich, Manifest, verbotene Inhalte, Größenprüfung nach Injektion und Git-Checkouts mit `core.autocrlf=true/false` ab. Die Bundle-Vertragstests bauen zweimal im Speicher, vergleichen das Ergebnis mit den ausgelieferten Quellen und laden die tatsächliche Browser-API.
+Eine Abnahmestufe (Stufe 4) gibt es nicht. Die eigene Testsuite der gemeinsamen Emulator-Laufzeit läuft nur im Workflow des Bereichs `emulator`.
 
 Die Bereichsstruktur prüft `project/tools/checkArchitecture.js`: Pflichtdateien, erlaubte Einträge der Bereichswurzel, Linkziele in `UEBERBLICK.md`, kein `dist/` in der Bereichswurzel, keine Ausgaben außerhalb `build/hall-of-games/` und die gepinnten bereichseigenen Workflows. Stammdateien wie `README.md`, `AGENTS.md` und `agent-rules.json` werden zentral geprüft.
 
@@ -132,7 +131,7 @@ Interaktiv ausschließlich den integrierten Browser des verwendeten Werkzeugs nu
 
 ### Lokale Bereinigung
 
-Entbehrliche eigene Build-/Testverzeichnisse unter `build/hall-of-games/` löscht `project/tools/removeBuild.js` direkt; ein Papierkorb ist nicht erforderlich. Es löscht nur aufgelöste Ziele unterhalb von `build/hall-of-games/`, nie den Ausgabeort selbst, und bricht ab, sobald der Pfad oder der Inhalt eine Verknüpfung enthält. Produktive Daten und lokale Konfiguration bleiben geschützt.
+Entbehrliche eigene Build-/Testverzeichnisse unter `build/hall-of-games/` löscht `removeBuildPath` aus `project/tools/testing/paths.cjs` direkt; ein Papierkorb ist nicht erforderlich. Es löscht nur aufgelöste Ziele unterhalb von `build/hall-of-games/`, nie den Ausgabeort selbst, und bricht ab, sobald der Pfad oder der Inhalt eine Verknüpfung enthält. Produktive Daten und lokale Konfiguration bleiben geschützt.
 
 ### Prüfgrenzen
 
@@ -154,9 +153,9 @@ Die persönliche Auslieferung wird mit `node project/tools/userapp-release.cjs h
 
 ## CI
 
-Der Workflow `.github/workflows/hall-of-games-ci.yml` läuft bei Änderungen unter `project/hall-of-games/`, `project/emulator/`, `project/api/`, an `project/tools/userapp-**` und an der eigenen Workflow-Datei. Er verwendet ausschließlich die synthetische Beispielkonfiguration. Die externen Actions sind auf vollständige Commit-SHAs festgelegt; der Prüfjob hat nur Leserechte und speichert keine Git-Zugangsdaten im Checkout. Es werden keine Actions-Artefakte hochgeladen.
+Der Workflow `.github/workflows/hall-of-games-ci.yml` läuft bei Änderungen unter `project/hall-of-games/`, `project/emulator/`, `project/api/`, an `project/tools/userapp-**`, am gemeinsamen Testrunner `project/tools/test-runner.mjs` mit `project/tools/testing/**` und an der eigenen Workflow-Datei. Er verwendet ausschließlich die synthetische Beispielkonfiguration. Die externen Actions sind auf vollständige Commit-SHAs festgelegt; der Prüfjob hat nur Leserechte und speichert keine Git-Zugangsdaten im Checkout. Es werden keine Actions-Artefakte hochgeladen.
 
-Die CI installiert aus `project/hall-of-games/project/package-lock.json` und die gemeinsame Emulator-Laufzeit, prüft sämtliche Entwicklungsabhängigkeiten mit npm audit, einen mit synthetischen Daten gebauten FTP-Kandidaten, Bereichsstruktur, Architektur, Build-Verträge, Dist-Bytegleichheit, die regulären Tests und die getrennte Pool-Abnahme; `git diff --exit-code -- project/hall-of-games` bestätigt den unveränderten Bereichsstand.
+Die CI installiert aus `project/hall-of-games/project/package-lock.json` und die gemeinsame Emulator-Laufzeit, baut einen FTP-Kandidaten mit synthetischen Daten, prüft sämtliche Entwicklungsabhängigkeiten mit npm audit, Bereichsstruktur, Architektur und Dist-Bytegleichheit und führt `npm test` sowie die Funktionstests der geänderten Einheiten (`test:changed` gegen den vorigen Stand) aus; der Release-Job am Versionstag wiederholt nur Build, Struktur, Dist-Vergleich und `npm test`; `git diff --exit-code -- project/hall-of-games` bestätigt den unveränderten Bereichsstand.
 
 ## Entwicklungsreferenzen
 

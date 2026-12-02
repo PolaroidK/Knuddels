@@ -187,10 +187,8 @@ ist diese Datei im selben Commit anzupassen.
 
 - Quelländerungen erfolgen unter `project/src/`; `dist/` entsteht ausschließlich
   über `npm run build` und muss danach mit `npm run check:dist` geprüft werden.
-- Für 8-Ball sind mindestens die betroffenen Tests aus
-  `project/tests/client/` und `project/tests/backend/` auszuführen. Die Tests
-  zu Taschengeometrie, runden Kugeln, Kugelablage, Effet und Zugstatus schützen
-  die Regeln dieser Notiz.
+- Für 8-Ball sind die Funktionstests unter `project/tests/funktionen/billiard/`
+  auszuführen (`npm run test:changed` wählt sie bei Billard-Änderungen aus).
 - Fachliche Billard-Änderungen bleiben in einem eigenen Commit. Keine Dateien
   aus anderen Spielen in denselben Commit aufnehmen.
 

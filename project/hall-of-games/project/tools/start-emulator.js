@@ -2,7 +2,8 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const { execFileSync, spawn } = require('node:child_process');
-const { AREA_ROOT, BUILD_ROOT, EMULATOR_ROOT } = require('./areaPaths');
+const { areaPaths } = require('../../../tools/testing/paths.cjs');
+const { areaRoot: AREA_ROOT, buildRoot: BUILD_ROOT, emulatorRoot: EMULATOR_ROOT } = areaPaths('hall-of-games');
 
 execFileSync(process.execPath, [path.join(__dirname, 'buildDist.js')], { cwd: AREA_ROOT, stdio: 'inherit' });
 const server = path.join(EMULATOR_ROOT, 'server.js');

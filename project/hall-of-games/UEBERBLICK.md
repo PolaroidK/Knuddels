@@ -91,14 +91,13 @@ npm ci --ignore-scripts --prefix project/hall-of-games/project
 npm ci --ignore-scripts --prefix project/emulator/project/Emulator
 $env:HOG_BUG_RECEIVER_CONFIG = 'project/config/bug-receiver.example.json'
 npm run build --prefix project/hall-of-games/project
-npm run test:build --prefix project/hall-of-games/project
 npm run check:structure --prefix project/hall-of-games/project
 npm test --prefix project/hall-of-games/project
 npm run emulator --prefix project/hall-of-games/project
 Remove-Item Env:HOG_BUG_RECEIVER_CONFIG
 ```
 
-Quellen, Tests, Werkzeuge und Fachanleitungen liegen unter `project/hall-of-games/project/`; der FTP-Kandidat entsteht unter `build/hall-of-games/dist/`. Der Workflow `hall-of-games-ci.yml` prüft Struktur, Build-Verträge, Reproduzierbarkeit und Tests mit synthetischem Empfänger; ein Versionstag `hall-of-games/v<Version>` legt zusätzlich den GitHub-Release ohne Dateianhänge an.
+Quellen, Tests, Werkzeuge und Fachanleitungen liegen unter `project/hall-of-games/project/`; der FTP-Kandidat entsteht unter `build/hall-of-games/dist/`. Der Workflow `hall-of-games-ci.yml` prüft Struktur, Reproduzierbarkeit und Tests nach dem gemeinsamen Testmodell mit synthetischem Empfänger; ein Versionstag `hall-of-games/v<Version>` legt zusätzlich den GitHub-Release ohne Dateianhänge an.
 
 ## Hilfe und Mitwirken
 

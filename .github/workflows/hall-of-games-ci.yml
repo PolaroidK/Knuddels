@@ -8,6 +8,8 @@ on:
       - 'project/emulator/**'
       - 'project/api/**'
       - 'project/tools/userapp-**'
+      - 'project/tools/test-runner.mjs'
+      - 'project/tools/testing/**'
       - '.github/workflows/hall-of-games-ci.yml'
   pull_request:
     paths:
@@ -15,6 +17,8 @@ on:
       - 'project/emulator/**'
       - 'project/api/**'
       - 'project/tools/userapp-**'
+      - 'project/tools/test-runner.mjs'
+      - 'project/tools/testing/**'
       - '.github/workflows/hall-of-games-ci.yml'
   workflow_dispatch:
 permissions:
@@ -34,6 +38,8 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          # Historie für die Auswahl der Funktionstests nach Änderung.
+          fetch-depth: 0
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
         with:
           node-version: 24
@@ -47,16 +53,14 @@ jobs:
         run: npm run build --prefix project/hall-of-games/project
       - name: Entwicklungsabhängigkeiten prüfen
         run: npm audit --prefix project/hall-of-games/project --audit-level=low
-      - name: Isolierte Build-Verträge prüfen
-        run: npm run test:build --prefix project/hall-of-games/project
       - name: Bereichsstruktur und Modulgrenzen prüfen
         run: npm run check:structure --prefix project/hall-of-games/project
       - name: Reproduzierbaren FTP-Stand vergleichen
         run: npm run check:dist --prefix project/hall-of-games/project
-      - name: Reguläre Tests
+      - name: Grundlagen und Grundtest (Stufe 1 und 2)
         run: npm test --prefix project/hall-of-games/project
-      - name: Getrennte Pool-Abnahme
-        run: npm run test:acceptance --prefix project/hall-of-games/project
+      - name: Funktionstests der geänderten Einheiten (Stufe 3)
+        run: npm run test:changed --prefix project/hall-of-games/project -- ${{ github.event_name == 'pull_request' && format('origin/{0}', github.base_ref) || github.event.before }}
       - name: Unveränderten Bereichsstand bestätigen
         run: git diff --exit-code -- project/hall-of-games
   release:
@@ -89,16 +93,13 @@ jobs:
         run: npm ci --ignore-scripts --prefix project/emulator/project/Emulator
       - name: FTP-Kandidat mit synthetischer Konfiguration bauen
         run: npm run build --prefix project/hall-of-games/project
-      - name: Isolierte Build-Verträge prüfen
-        run: npm run test:build --prefix project/hall-of-games/project
+      # Kurze Prüfung des Tag-Commits; Funktionstests liefen bereits im Prüfweg, eine Abnahme (Stufe 4) gibt es nicht.
       - name: Bereichsstruktur und Modulgrenzen prüfen
         run: npm run check:structure --prefix project/hall-of-games/project
       - name: Reproduzierbaren FTP-Stand vergleichen
         run: npm run check:dist --prefix project/hall-of-games/project
-      - name: Reguläre Tests
+      - name: Grundlagen und Grundtest (Stufe 1 und 2)
         run: npm test --prefix project/hall-of-games/project
-      - name: Getrennte Pool-Abnahme
-        run: npm run test:acceptance --prefix project/hall-of-games/project
       - name: Unveränderten Bereichsstand bestätigen
         run: git diff --exit-code -- project/hall-of-games
       - name: GitHub-Release ohne Dateianhänge anlegen

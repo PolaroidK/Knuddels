@@ -4,7 +4,9 @@
 const fs = require('fs');
 const path = require('path');
 const { execFileSync, spawnSync } = require('child_process');
-const { AREA_NAME, AREA_ROOT, REPOSITORY_ROOT, BUILD_ROOT } = require('./areaPaths');
+const { areaPaths } = require('../../../tools/testing/paths.cjs');
+const AREA_NAME = 'hall-of-games';
+const { areaRoot: AREA_ROOT, repositoryRoot: REPOSITORY_ROOT, buildRoot: BUILD_ROOT } = areaPaths(AREA_NAME);
 
 const ROOT = AREA_ROOT;
 const BACKEND = path.join(ROOT, 'project', 'src', 'backend');

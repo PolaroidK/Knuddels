@@ -1,7 +1,7 @@
 # Tischkalibrierung: billiard-table-3d-v2.jpg
 
 Maßgeblich ist `project/src/backend/shared/pool/physics/pool-geometry.js`; die Werte
-hier geben diese Datei wieder. `project/tests/client/pool-physics.test.js` sichert
+hier geben diese Datei wieder. `project/tests/funktionen/billiard/billiard-physik.test.js` sichert
 Filzkante und Lochlage ab.
 
 Bildgröße: **1199 × 675 px**. Die Spielfläche beginnt links oben bei `(91,95)` und
