@@ -4,7 +4,7 @@ Die versionierte Vorschau liegt unter
 `project/docs/screenshots/onlymen-entdecken-beispieldaten.png`. Sie zeigt die
 tatsächlich gebaute Entdecken-Oberfläche mit zwei sichtbaren synthetischen
 Kontaktanzeigen. Alle drei Beteiligten, ihre Einwilligungen und Profile entstehen
-ausschließlich im speicherinternen `KnuddelsBoundaryHarness`; persönliche Konten,
+ausschließlich im speicherinternen Testhelfer `project/tests/hilfen/plattform.js`; persönliche Konten,
 FTP-Zugänge und lokale Emulator-Daten werden nicht verwendet.
 
 ## Aufnahme

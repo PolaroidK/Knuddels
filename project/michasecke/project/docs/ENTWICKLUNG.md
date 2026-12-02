@@ -84,30 +84,38 @@ Prüfweg erzeugt keine zusätzlichen GitHub-Release-Assets.
 
 ### Lokale Bereinigung
 
-Eigene entbehrliche Build- und Prüfordner unter `build/michasecke/` werden über
-`project/tools/remove-build.js` direkt gelöscht; ein Papierkorb ist nicht erforderlich.
+Eigene entbehrliche Build- und Prüfordner unter `build/michasecke/` werden über den
+gemeinsamen Helfer `removeBuildPath` aus `project/tools/testing/paths.cjs` im
+Repository-Stamm direkt gelöscht; ein Papierkorb ist nicht erforderlich.
 Das Werkzeug prüft vorher den aufgelösten absoluten Pfad, löscht nur unterhalb von
 `build/michasecke/` und folgt keinen Verknüpfungen. Geschützte Profile, vorhandene lokale
 FTP-Konfiguration und fremde offene Arbeit bleiben erhalten.
 
 ## Prüfen
 
+Die Tests folgen dem gemeinsamen Testmodell; Stufen, Ordner, Testplan und Befehle beschreibt [TESTEN.md](../../../docs/TESTEN.md).
+
 ```powershell
-npm run check:structure --prefix project/michasecke/project
-npm test --prefix project/michasecke/project
+npm ci --ignore-scripts --prefix project/michasecke/project          # Abhängigkeiten aus package-lock.json installieren
+npm ci --ignore-scripts --prefix project/emulator/project/Emulator  # gemeinsame Emulator-Laufzeit (Grundtest und Versionstor am AppRunner)
+npm run build --prefix project/michasecke/project                   # FTP-Kandidat; Voraussetzung für npm test
+npm run check:structure --prefix project/michasecke/project         # Bereichsstruktur und Modulgrenzen
+npm run check:dist --prefix project/michasecke/project              # Dist-Bytegleichheit
+npm test --prefix project/michasecke/project                        # Stufe 1 und 2: Grundlagen und App-Grundtest
+npm run test:changed --prefix project/michasecke/project            # Stufe 3: Funktionstests der seit origin/main geänderten Einheiten
+npm run test:all --prefix project/michasecke/project                # alle Stufen
+npm audit --prefix project/michasecke/project --audit-level=low     # sämtliche Entwicklungsabhängigkeiten
 ```
 
-Der App-Testlauf umfasst Struktur-, JavaScript-, PowerShell-, Architektur-,
-Abhängigkeits- und Zyklusprüfungen sowie die vorhandenen Unit-, Vertrags- und
-Integrationstests. Die PowerShell-Prüfung parst die Skripte; sie lädt keine
-FTP-Zugangsdaten und baut keine Verbindung zum Produktivserver auf. Die eigene
-Testsuite des Emulators läuft nur im Workflow des Bereichs `emulator`.
+Eine Abnahmestufe (Stufe 4) gibt es nicht; die Vorschau mit Microsoft Edge bleibt ein eigenes Werkzeug. Die PowerShell-Prüfung der FTP-Werkzeuge parst die Skripte nur; sie lädt keine Zugangsdaten und baut keine Verbindung auf. Die eigene Testsuite der gemeinsamen Emulator-Laufzeit läuft nur im Workflow des Bereichs `emulator`.
 
 Die Strukturprüfung betrachtet die Bereichswurzel: erlaubte Einträge, `UEBERBLICK.md`
 mit vorhandenen und versionierten Linkzielen, keine README-, AGENTS-, Regeldateien
-oder `.github/` im Bereich, die Pflichtpfade unter `project/`, den Buildpfad unter
-`build/michasecke/`, die erreichbaren gemeinsamen Bezüge (Emulator-Laufzeit,
-Signaturreferenzen, API-Submodule) sowie das Fehlen ignorierter Rückstände außerhalb von `node_modules/`.
+oder `.github/` im Bereich, die Pflichtpfade unter `project/`, die erreichbaren
+gemeinsamen Bezüge (Emulator-Laufzeit, Signaturreferenzen, API-Submodule) sowie das
+Fehlen ignorierter Rückstände außerhalb von `node_modules/`. Anschließend prüft
+`project/tools/audit-architecture.js` Schichten, Verdrahtung, Zyklen, Clientregeln und
+die Syntax von Client und Werkzeugen.
 
 ## Vorschau
 
@@ -137,11 +145,13 @@ Releases steht in [RELEASE_NOTES.md](RELEASE_NOTES.md), alle Versionsänderungen
 
 Die CI installiert aus dem frischen Checkout die öffentlichen API-Submodule unter
 `project/api` sowie die Abhängigkeiten von App und gemeinsamer Emulator-Laufzeit, prüft
-zunächst den erzeugten FTP-Kandidaten, führt die App-Tests aus und bestätigt danach mit
+zunächst den erzeugten FTP-Kandidaten, führt Grundlagen, Grundtest und die Funktionstests
+der geänderten Einheiten aus und bestätigt danach mit
 `git diff --exit-code -- project/michasecke` den reproduzierten Stand. Alle
 npm-Aufrufe und Cachepfade verwenden `project/michasecke/project`. Der Workflow läuft
 nur bei Änderungen an diesem Bereich, an `project/emulator`, `project/api`,
-`project/tools/userapp-**` oder der eigenen Workflow-Datei. Der CI-Badge im
+`project/tools/userapp-**`, am gemeinsamen Testrunner `project/tools/test-runner.mjs`
+und `project/tools/testing/**` oder an der eigenen Workflow-Datei. Der CI-Badge im
 [Überblick](../../UEBERBLICK.md) zeigt den letzten Lauf dieses Workflows, der
 ausschließlich diesen Bereich prüft.
 

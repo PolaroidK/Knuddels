@@ -1,4 +1,4 @@
-// Rhino-Prüfung: führt tests/rhino/run.js in Rhino 1.7.7.2 und 1.9.1 aus; nur --download lädt die verifizierten JARs einmalig in den Temp-Cache.
+// Rhino-Abnahme: führt tests/abnahme/rhino/run.js in Rhino 1.7.7.2 und 1.9.1 aus; nur --download lädt die verifizierten JARs einmalig in den Temp-Cache.
 const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
@@ -51,7 +51,7 @@ async function main() {
     const appOption = target ? ['-e', 'var mischWerkAppRoot = ' + JSON.stringify(path.resolve(target).replaceAll('\\', '/')) + ';'] : [];
     const result = spawnSync(javaExecutable(), ['-Dstdout.encoding=UTF-8', '-Dstderr.encoding=UTF-8', '-cp', jars.join(path.delimiter),
       'org.mozilla.javascript.tools.shell.Main', '-version', engine.language, '-encoding', 'UTF-8',
-      ...appOption, '-f', 'tests/rhino/run.js'],
+      ...appOption, '-f', 'tests/abnahme/rhino/run.js'],
     { cwd: path.resolve(__dirname, '../..'), encoding: 'utf8', windowsHide: true, timeout: 300000 });
     if (result.stdout) { process.stdout.write(result.stdout); }
     if (result.stderr) { process.stderr.write(result.stderr); }

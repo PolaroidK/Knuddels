@@ -109,16 +109,11 @@ function properties(text) {
   }
   return data;
 }
-function nodeTestFiles() {
-  // Eine einzige Testliste: das Skript "test" in package.json.
-  const script = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8')).scripts.test;
-  const files = script.split(' ').filter(part => /^tests\/node\/[\w.-]+\.test\.cjs$/.test(part));
-  assert.ok(files.length > 0, 'Keine Node-Tests im Skript test');
-  return files;
-}
 function build() {
   buildBackend();
-  for (const args of [['--test', ...nodeTestFiles()], ['tools/checks/project.cjs'], ['tools/checks/rhino.cjs']]) {
+  // Grundlagen, Grundtest und alle Funktionstests über den gemeinsamen Runner, danach Struktur und Rhino.
+  const runner = path.resolve(root, '../../../tools/test-runner.mjs');
+  for (const args of [[runner, 'mischwerk', '--stufe', 'grundlagen,grundtest,funktionen'], ['tools/checks/project.cjs'], ['tools/checks/rhino.cjs']]) {
     const result = spawnSync(process.execPath, args, { cwd: root, stdio: 'inherit', windowsHide: true });
     assert.equal(result.status, 0, 'Prüfung fehlgeschlagen; Uploadordner nicht aktualisiert.');
   }
@@ -199,7 +194,7 @@ function build() {
     }
   }
   checkRuntime(upload, include);
-  const { createHarness } = require('../../tests/support/knuddels.cjs');
+  const { createHarness } = require('../../tests/hilfen/knuddels.cjs');
   const h = createHarness();
   const probeUser = h.user(1, 'Lokale Paketpruefung', 'owner');
   const stationConfigured = h.state(probeUser, h.open(probeUser)).station.configured;

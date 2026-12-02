@@ -2,8 +2,9 @@
 const crypto = require('crypto');
 const fs = require('fs');
 const path = require('path');
-const { removeBuild } = require('./removeBuild');
-const { AREA: ROOT, BUILD, DIST } = require('./areaPaths');
+// Gemeinsame Ablageorte und sicheres Löschen unter build/only-men/ (project/tools/testing/paths.cjs).
+const { areaPaths, removeBuildPath } = require('../../../tools/testing/paths.cjs');
+const { areaRoot: ROOT, buildRoot: BUILD, distRoot: DIST } = areaPaths('only-men');
 
 const SOURCE = path.join(ROOT, 'project', 'src');
 const BACKEND = path.join(SOURCE, 'backend');
@@ -101,9 +102,7 @@ function replaceDist(staged) {
 }
 
 function removeTemporary(directory) {
-  const relative = path.relative(BUILD, path.resolve(directory));
-  if (!relative || relative.startsWith('..') || path.isAbsolute(relative)) throw new Error('Ungültiger temporärer Buildpfad.');
-  removeBuild(directory);
+  removeBuildPath('only-men', directory);
 }
 
 function main() {

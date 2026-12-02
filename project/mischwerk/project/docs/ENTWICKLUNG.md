@@ -37,7 +37,7 @@ Alle folgenden Pfade liegen innerhalb von `project/`. Die Knuddels-App bildet da
 | [userapp/tools/build/](../userapp/tools/build) · [userapp/tools/checks/](../userapp/tools/checks) | Paketbau und Prüfwerkzeuge |
 | [userapp/tools/lib/](../userapp/tools/lib) | Gemeinsame Hilfen, Inventar und Ladepläne |
 | [Gemeinsamer Emulator](../../../emulator/UEBERBLICK.md) · [userapp/tools/preview/](../userapp/tools/preview) | Gemeinsame Emulator-Laufzeit und lokale Appvorschau |
-| [userapp/tests/](../userapp/tests) | Node-, Browser- und Rhino-Prüfungen mit Fixtures und Support |
+| [userapp/tests/](../userapp/tests) | Tests nach dem gemeinsamen Testmodell mit Testplan und Hilfen |
 | [userapp/deployment/](../userapp/deployment) | Zielkonfiguration und fünf Auslieferungsmanifeste |
 | [Gemeinsame Signaturreferenzen](../../../api/referenz) | Zwei Dokumentationsstubs aller UserApps unter `project/api/referenz` im Repository-Stamm |
 | [assets/](../assets) | Originalmedien und MyChannel-Hintergründe |
@@ -51,25 +51,20 @@ Alle folgenden Pfade liegen innerhalb von `project/`. Die Knuddels-App bildet da
 | `npm run build:backend` | Backendlaufzeit aus den Quellen erzeugen |
 | `npm run prepare:upload` | Geprüftes Paket im konfigurierten UPLOAD bauen |
 
-`build:live` ist ein Alias für `prepare:upload`.
-
 In der [Uploadanleitung](UPDATES.md#installation-und-upload) stehen der Einstieg zur Paketprüfung und der Installationsablauf. Standardziel, persönliches Direktziel und Freigabeverfahren beschreibt „Wartung und Bereitstellung“ in den [Projektregeln](../../../../agent-rules.json).
 
 ## Prüfen
 
+Die Tests folgen dem gemeinsamen Testmodell; Stufen, Ordner, Testplan und Befehle beschreibt [TESTEN.md](../../../docs/TESTEN.md). `npm test` prüft Grundlagen (Laufzeitbestand, 9.500-Zeichen-Grenze, `/update`) und den Grundtest im zentralen AppRunner, `npm run test:changed` die betroffenen Funktionstests, `npm run test:acceptance` Edge und beide Rhino-Engines (Java 11+, `MISCHWERK_JAVA`).
+
 | Befehl | Zweck |
 | --- | --- |
-| `npm run check:backend` | Quell-/Laufzeitgleichheit prüfen |
-| `npm test` | Vollständige Node-Suite |
-| `npm run test:browser` | Browser- und Emulatorprüfungen mit Edge |
-| `npm run test:emulator` | MischWerk-Integration mit der tatsächlichen zentralen Laufzeit |
-| `npm run check` | Struktur, Syntax, API-Signaturen und Inventar |
-| `npm run check:rhino` | Rhino 1.7.7.2 und 1.9.1 |
-| `npm run check:lengths` | Textgrenzen der Laufzeitdateien |
+| `npm run check:structure` | Struktur, Syntax, API-Signaturen, Inventar und Textgrenzen |
+| `npm run check:dist` | Servermodule gegen frischen Build vergleichen |
 | `npm run check:upload` | Paket, Quellen und fünf Manifeste vergleichen |
 | `npm run check:delivery -- --base-url URL/` | Gewählte öffentliche Auslieferung lesend per SHA-256 vergleichen |
 
-Rhino-JARs einmalig mit `node tools/checks/rhino.cjs --download` beziehen. `MISCHWERK_JAVA` wählt Java; `MISCHWERK_PLAYWRIGHT` eine externe Playwright-Installation. `MISCHWERK_TEST_UPLOAD` richtet die unterstützten Prüfwerkzeuge auf das gebündelte Appverzeichnis.
+`MISCHWERK_TEST_UPLOAD` richtet die unterstützten Prüfwerkzeuge auf das gebündelte Appverzeichnis.
 
 Prüfergebnisse stehen im Abschlussbericht im Chat und in CI-Läufen. Offene native Abnahmen: [LIVE-Abnahme](LIVE-ABNAHME.md).
 
@@ -83,7 +78,7 @@ Version und Build stehen im [App-Paket](../userapp/package.json). Der Tag `misch
 
 ## CI
 
-`.github/workflows/mischwerk-ci.yml` führt unter Windows mit Node.js 24 die reproduzierbare Installation mit npm, die Abhängigkeitsprüfung, die Struktur-, Syntax- und API-Prüfung sowie die Node-Suite einschließlich gemeinsamer Emulator-Integration aus. Browser-, Rhino- und Paketprüfungen laufen lokal.
+`.github/workflows/mischwerk-ci.yml` führt unter Windows mit Node.js 24 die reproduzierbare Installation mit npm, die Abhängigkeitsprüfung, `check:structure`, `check:dist`, `npm test` und die Funktionstests der geänderten Einheiten aus. Die Abnahme in Edge und Rhino läuft nur am Versionstag vor dem Release; Paketprüfungen laufen lokal.
 
 ## Anbindungen
 

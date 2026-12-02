@@ -5,11 +5,11 @@ OnlyMen ist der Bereich `project/only-men` im gemeinsamen privaten Repository `P
 ## Voraussetzungen
 
 - Git, Node.js 24 und npm.
-- Microsoft Edge für die Browserprüfungen und die Vorschau.
+- Microsoft Edge für die Vorschau.
 - Die initialisierten API-Submodule und die gemeinsamen Signaturreferenzen unter `project/api/referenz` für die Strukturprüfung.
-- Die installierte Emulator-Laufzeit aus `project/emulator` für Integrationstests und den lokalen Emulatorstart.
+- Die installierte Emulator-Laufzeit aus `project/emulator` für Grundtest, Versionstor, Kanalverbindung und den lokalen Emulatorstart.
 
-Die App lässt sich ohne FTP-Zugang und ohne private Schlüssel vollständig bauen. Für App-Build, App-Fachtests und Vorschau genügen die eigenen Quellen, die npm-Lockdatei, Node.js 24 und bei Browserprüfungen Edge. Ein frischer Klon übernimmt weder `project/.local/` noch gespeicherte Emulator-Profile.
+Die App lässt sich ohne FTP-Zugang und ohne private Schlüssel vollständig bauen. Für App-Build, Tests und Vorschau genügen die eigenen Quellen, die npm-Lockdateien von App und Emulator-Laufzeit, Node.js 24 und für die Vorschau Edge. Ein frischer Klon übernimmt weder `project/.local/` noch gespeicherte Emulator-Profile.
 
 ## Einrichtung
 
@@ -22,11 +22,11 @@ npm ci --ignore-scripts --prefix project
 npm ci --ignore-scripts --prefix ../emulator/project/Emulator
 ```
 
-Alle folgenden Befehle laufen in der Bereichswurzel `project/only-men`; `--prefix project` entspricht dem Arbeitsverzeichnis `project/only-men/project`, in dem Paket- und Lockdatei liegen. Die offiziellen Knuddels-Referenzen sind Submodule des Repository-Stamms und werden einmal nach dem Klonen geholt. Playwright ist eine festgelegte Entwicklungsabhängigkeit unter `project/`.
+Alle folgenden Befehle laufen in der Bereichswurzel `project/only-men`; `--prefix project` entspricht dem Arbeitsverzeichnis `project/only-men/project`, in dem Paket- und Lockdatei liegen. Die offiziellen Knuddels-Referenzen sind Submodule des Repository-Stamms und werden einmal nach dem Klonen geholt. Playwright ist eine festgelegte Entwicklungsabhängigkeit unter `project/` für die Vorschauaufnahme.
 
 ## Aufbau
 
-- `project/src/`: bearbeitbare App-Quellen; `project/tools/`: Werkzeuge einschließlich `areaPaths.js`, das alle Pfade relativ zur Bereichswurzel bildet.
+- `project/src/`: bearbeitbare App-Quellen; `project/tools/`: Build-, Prüf- und Startwerkzeuge; `project/tests/`: Tests nach dem gemeinsamen Testmodell. Alle Pfade bildet der gemeinsame Helfer `project/tools/testing/paths.cjs` im Repository-Stamm, nie relativ zum Aufrufverzeichnis.
 - `../api/referenz/`: gemeinsame Signaturreferenzen aller UserApps für Backend und Frontend; keine Laufzeitabhängigkeit und keine Kopie im Bereich. Offizielle Beispiele und Wiki liegen als Submodule unter `../api/UserApps` und `../api/UserApps.wiki`.
 - `build/only-men/` im Repository-Stamm: temporäre Build-Kandidaten, Prüfprotokolle, Screenshots und isolierte Emulator-Daten; nicht versionieren oder hochladen. Innerhalb der Bereichswurzel entstehen keine Ausgaben; `project/node_modules/` und `project/.local/` sind die einzigen ignorierten Werkzeugorte.
 - `build/only-men/dist/`: vollständiger, erzeugter FTP-Kandidat mit `main.js`, `app.config`, `server/` und `www/`. Die folgenden Abschnitte nennen ihn kurz `dist/`.
@@ -44,34 +44,28 @@ Der Build prüft die Konsistenz der Versionsangaben und erzeugt die interne Vers
 
 Im FTP-Uploadordner werden keine Transport-ZIPs, Zusatzmanifeste, Prüfsummenlisten oder sonstigen Nutzerbeilagen erzeugt. Die externe Freigabedatei gehört ausschließlich zur persönlichen Übergabe an MyChannel Deploy und wird nicht hochgeladen. Ein tatsächlicher FTP-Upload erfolgt nur im gesonderten Übertragungsauftrag.
 
-Der vorherige FTP-Stand und die Kandidaten werden nach einer erfolgreichen Übergabe lokal über `project/tools/removeBuild.js` direkt gelöscht; ein Papierkorb ist nicht erforderlich. Das Werkzeug prüft vorher den aufgelösten absoluten Pfad, löscht nur unterhalb von `build/only-men/` und folgt keinen Verknüpfungen.
+Der vorherige FTP-Stand und die Kandidaten werden nach einer erfolgreichen Übergabe lokal über `removeBuildPath` aus `project/tools/testing/paths.cjs` im Repository-Stamm direkt gelöscht; ein Papierkorb ist nicht erforderlich. Das Werkzeug prüft vorher den aufgelösten absoluten Pfad, löscht nur unterhalb von `build/only-men/` und folgt keinen Verknüpfungen.
 
 ## Prüfen
 
+Die Tests folgen dem gemeinsamen Testmodell; Stufen, Ordner, Testplan und Befehle beschreibt [TESTEN.md](../../../docs/TESTEN.md).
+
 ```powershell
-npm run check:structure --prefix project
-npm run check:dist --prefix project
-npm test --prefix project
-npm run audit:platform --prefix project
-npm run test:client --prefix project
-npm run test:integration --prefix project
+npm run build --prefix project              # FTP-Kandidat; Voraussetzung für npm test
+npm run check:structure --prefix project    # Bereichsstruktur
+npm run check:dist --prefix project         # Dist-Bytegleichheit
+npm test --prefix project                   # Stufe 1 und 2: Grundlagen und Grundtest
+npm run test:changed --prefix project       # Stufe 3: Funktionstests der seit origin/main geänderten Einheiten
+npm run test:all --prefix project           # alle Stufen
 ```
 
-Für Prüfungen ausschließlich künstliche Konten und Daten verwenden; private Profile und lokale Einstellungen gehören nicht in Git. Die eigene Testsuite des Emulators läuft ausschließlich in dessen eigenem Workflow; die OnlyMen-Prüfung ruft sie nicht auf.
-
-Der Browser-Test startet das vorhandene Microsoft Edge unsichtbar und verwendet ausschließlich synthetische Daten. Er prüft die tatsächlich gebauten HTML-/JS-/CSS-Dateien unter `dist/`, darunter Profilbestätigung, Desktop-/Kompaktheader, Newsletter und sämtliche Verwaltungsbereiche. Ergebnisse und Screenshots liegen im Repository-Stamm unter `build/only-men/platform-client-check/`, der Plattformbericht unter `build/only-men/knuddels-platform-audit.json`.
-
-Die Plattformabnahme führt 22 erfolgreiche Prüfungen durch. Der bereits bekannte offene Konfigurationspunkt ist die fehlende `appleDeveloperId`; er wird nicht durch eine erfundene Kennung oder pauschale Rechtefreigabe verdeckt. Der Bericht benennt ausdrücklich, welche Schnittstellen lokal nachgebildet werden.
-
-`test:integration` verbindet den ausgelieferten Keepalive-Client mit dem echten AppRunner des Emulators, zwei künstlichen Konten und den tatsächlichen Backendmodulen. Geprüft werden Header-/Sessionbindung, ein Timer ohne Eingabe, Ansichtswechsel, ungültige oder verspätete Antworten, Channel-Verlassen und Wiederaufnahme. Eine kontrollierte Uhr ersetzt die Wartezeit. Das belegt den Aufruf von `/confirm`, nicht die Verhinderung eines echten Knuddels-Logouts. Der Versionswechsel wird ebenfalls geprüft, siehe [Updates](UPDATES.md#prüfungen).
-
-Die lokale Abnahme verwendet Edge und den repository-eigenen Node-Emulator. Eine produktive FTP-Veröffentlichung, echte Knuddels-Rhino-Ausführung oder Geräteprüfung auf Android/iOS sind dadurch nicht nachgewiesen. Echte Knuddels-DEV- und Channeltests bleiben vor einem Live-Einsatz erforderlich.
+Die Tests verwenden ausschließlich künstliche Konten und Daten. Grundtest, Versionstor und Kanalverbindung laufen am echten AppRunner der gemeinsamen Emulator-Laufzeit; die übrigen Fälle führen den gebauten Stand mit den Knuddels-Grenzen für Persistenz und Ereignisse aus (`project/tests/hilfen/plattform.js`). Eine Abnahmestufe (Stufe 4) gibt es nicht. Eine echte Knuddels-Rhino-Ausführung, der offene iOS-Punkt (fehlende `appleDeveloperId`) und Geräteprüfungen auf Android/iOS sind dadurch nicht nachgewiesen; echte Knuddels-DEV- und Channeltests bleiben vor einem Live-Einsatz erforderlich. Die eigene Testsuite des Emulators läuft ausschließlich in dessen eigenem Workflow.
 
 ### Plattformabgleich und Prüfung der Verwaltung
 
 Maßgeblich für die betroffenen Zugriffe sind die lokalen Referenzen und die offizielle Dokumentation: [User](https://developer.knuddels.de/docs/classes/User.html), [UserAccess](https://developer.knuddels.de/docs/classes/UserAccess.html), [RootAppInstance](https://developer.knuddels.de/docs/classes/RootAppInstance.html), [Client.HostFrame](https://developer.knuddels.de/docs/classes/Client.HostFrame.html) sowie [Benutzer und Nachrichten](https://github.com/knuddelsgmbh/UserApps/wiki/Benutzer-und-Nachrichten). Die API erlaubt private Online-Nachrichten und Post an Offline-Nutzer; `eachAccessibleUser` besitzt einen Abschluss-Callback.
 
-Nach `npm run build --prefix project` prüft `npm test --prefix project` Rechte, Sessionbindung, Meldungsseiten, Begrüßungszeiten, wiederholte Beitritte, Abos, Widerruf während eines Versandlaufs, Online-/Postzustellung, Zustellfehler, Ereignisgrößen, Partnerpausen, Zeitpläne und Updateschutz. `npm run audit:platform --prefix project` prüft zusätzlich den Auslieferungsstand. `project/tools/testPlatformClient.js` prüft den echten Clientcode mit Edge und einer lokalen Plattformnachbildung; Playwright ist unter project/ als festgelegte Entwicklungsabhängigkeit enthalten. Ein echter Knuddels-Test und ein FTP-Upload sind getrennte Schritte.
+Die Funktionstests der Einheiten `verwaltung`, `meldungen` und `kommunikation` prüfen Rechte, Sessionbindung, vertrauliche Meldungen, ausdrückliche Abos und den Widerruf während eines Versandlaufs; der Updateschutz bei laufendem Newsletter gehört zu den Grundlagen. Ein echter Knuddels-Test und ein FTP-Upload sind getrennte Schritte.
 
 Öffentliche Begrüßungen bleiben auf aktive Teilnehmer mit Einwilligung beschränkt und beachten Wiederholungs- und Sichtbarkeitseinstellungen.
 
@@ -87,7 +81,7 @@ Der Tag dieses Bereichs lautet `only-men/v<Version>`, aktuell `only-men/v1.0`; d
 
 ## CI
 
-Der Workflow `.github/workflows/only-men-ci.yml` läuft bei Änderungen an `project/only-men/**`, `project/emulator/**`, `project/api/**`, `project/tools/userapp-**` und der eigenen Workflow-Datei sowie für den Tag `only-men/v*`. Er initialisiert die API-Referenzen, installiert App und Emulator-Laufzeit aus den Lockdateien, führt Struktur-, Fach-, Browser-, Plattform- und Integrationstests aus und bestätigt mit `git diff --exit-code -- project/only-men` einen unveränderten Build. Es werden keine Secrets benötigt und keine Actions-Artefakte hochgeladen.
+Der Workflow `.github/workflows/only-men-ci.yml` läuft bei Änderungen an `project/only-men/**`, `project/emulator/**`, `project/api/**`, `project/tools/userapp-**`, am gemeinsamen Testrunner `project/tools/test-runner.mjs` mit `project/tools/testing/**` und an der eigenen Workflow-Datei sowie für den Tag `only-men/v*`. Er initialisiert die API-Referenzen, installiert App und Emulator-Laufzeit aus den Lockdateien, prüft Abhängigkeiten, Struktur und Dist-Bytegleichheit, führt `npm test` sowie die Funktionstests der geänderten Einheiten (`test:changed` gegen den vorigen Stand) aus und bestätigt mit `git diff --exit-code -- project/only-men` einen unveränderten Build. Es werden keine Secrets benötigt und keine Actions-Artefakte hochgeladen.
 
 ## Emulator
 

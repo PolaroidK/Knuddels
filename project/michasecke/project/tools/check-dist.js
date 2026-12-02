@@ -6,8 +6,9 @@ const fs = require('fs');
 const path = require('path');
 const { copyApplication } = require('./sync-upload');
 const verifyBuild = require('./verify-build');
-const { removeBuild } = require('./remove-build');
-const { buildRoot, distRoot, projectRoot } = require('./project-layout');
+// Gemeinsame Ablageorte und sicheres Löschen unter build/michasecke/ (project/tools/testing/paths.cjs).
+const { areaPaths, removeBuildPath } = require('../../../tools/testing/paths.cjs');
+const { buildRoot, distRoot, projectRoot } = areaPaths('michasecke');
 
 function walk(root, directory) {
   return fs.readdirSync(directory, { withFileTypes: true }).flatMap(entry => {
@@ -43,7 +44,7 @@ function checkDist() {
       'dist/ entspricht nicht exakt dem reproduzierbaren Build aus project/src.');
     return manifest(distRoot);
   } finally {
-    removeBuild(temporary);
+    removeBuildPath('michasecke', temporary);
   }
 }
 

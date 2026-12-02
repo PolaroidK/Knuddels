@@ -5,8 +5,9 @@ const path = require('node:path');
 const http = require('node:http');
 const vm = require('node:vm');
 const { chromium } = require('playwright');
-const { removeBuild } = require('./remove-build');
-const { buildRoot, distRoot, emulatorRoot, repositoryRoot } = require('./project-layout');
+// Gemeinsame Ablageorte und sicheres Löschen unter build/michasecke/ (project/tools/testing/paths.cjs).
+const { areaPaths, removeBuildPath } = require('../../../tools/testing/paths.cjs');
+const { buildRoot, distRoot, emulatorRoot, repositoryRoot } = areaPaths('michasecke');
 const { AppRunner } = require(path.join(emulatorRoot, 'runtime', 'appRunner'));
 const fixedTime = Date.parse('2026-11-14T10:00:00Z');
 const output = path.join(buildRoot, 'preview-capture/wohnzimmer-vorschau.png');
@@ -70,6 +71,6 @@ const client = path.join(distRoot, 'www'), nick = 'BeispielGast';
   } finally {
     if (browser) await browser.close();
     if (server.listening) await new Promise(resolve => server.close(resolve));
-    runner.shutdown(); removeBuild(temporary);
+    runner.shutdown(); removeBuildPath('michasecke', temporary);
   }
 })().catch(error => { console.error(error); process.exitCode = 1; });

@@ -3,7 +3,7 @@
 const assert = require('assert');
 const fs = require('fs');
 const path = require('path');
-const { distRoot } = require('./project-layout');
+const { distRoot } = require('../../../tools/testing/paths.cjs').areaPaths('michasecke');
 
 function walk(directory) {
   return fs.readdirSync(directory, { withFileTypes: true }).flatMap(entry => {

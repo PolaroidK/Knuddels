@@ -1,0 +1,82 @@
+{
+  "einheiten": {
+    "teilnahme": [
+      "src/backend/application/OnlyMenEligibilityService.js",
+      "src/backend/application/OnlyMenParticipationService.js",
+      "src/backend/core/OnlyMenEventRouter.js",
+      "src/backend/core/OnlyMenLifecycle.js",
+      "src/client/app/only-men-consent.js",
+      "src/client/only-men-consent.html"
+    ],
+    "profil": [
+      "src/backend/application/OnlyMenProfileService.js",
+      "src/backend/application/OnlyMenAccountDeletionService.js",
+      "src/backend/application/OnlyMenPresenceService.js",
+      "src/backend/repositories/OnlyMenUserProfileRepository.js",
+      "src/client/app/only-men-profile*.js",
+      "src/client/only-men-profile*.html"
+    ],
+    "entdecken": [
+      "src/backend/ui/OnlyMenLounge.js",
+      "src/backend/ui/OnlyMenOverlayLounge.js",
+      "src/backend/core/OnlyMenListTransfer.js",
+      "src/client/app/only-men-discover*.js",
+      "src/client/app/only-men-list-transfers.js",
+      "src/client/only-men.html"
+    ],
+    "meldungen": [
+      "src/backend/application/OnlyMenReport*.js",
+      "src/backend/core/OnlyMenReportRetention.js",
+      "src/backend/repositories/OnlyMenReportRepository.js",
+      "src/client/app/only-men-report.js",
+      "src/client/app/only-men-administration-report*.js",
+      "src/client/only-men-report.html"
+    ],
+    "verwaltung": [
+      "src/backend/application/OnlyMenAdministrationStatus.js",
+      "src/backend/application/OnlyMenWordFilterService.js",
+      "src/backend/application/OnlyMenBot*.js",
+      "src/backend/application/OnlyMenPartnerAdvertising.js",
+      "src/backend/core/OnlyMenAdministrationRouter.js",
+      "src/backend/core/OnlyMenBotTextCatalog.js",
+      "src/backend/repositories/OnlyMenChannelStateRepository.js",
+      "src/backend/repositories/OnlyMenBotTextsRepository.js",
+      "src/backend/ui/OnlyMenAdministrationPanel.js",
+      "src/client/app/only-men-administration*.js",
+      "src/client/app/only-men-word-filter*.js",
+      "src/client/only-men-administration.html"
+    ],
+    "kommunikation": [
+      "src/backend/application/OnlyMenNewsletterService.js",
+      "src/backend/application/OnlyMenWelcomeService.js",
+      "src/backend/core/OnlyMenChannelText.js",
+      "src/backend/core/OnlyMenPublicMessage*.js",
+      "src/backend/repositories/OnlyMenNewsletterRepository.js",
+      "src/backend/repositories/OnlyMenPublicMessagesRepository.js",
+      "src/client/app/only-men-newsletter-preferences.js",
+      "src/client/only-men-newsletter.html"
+    ],
+    "momente": [
+      "src/backend/application/OnlyMenMomentService.js",
+      "src/backend/application/OnlyMenInterestService.js",
+      "src/backend/core/OnlyMenMomentPublisher.js",
+      "src/backend/repositories/OnlyMenUserInteractionRepository.js",
+      "src/client/app/only-men-interest*.js",
+      "src/client/only-men-interest.html"
+    ],
+    "kanalverbindung": [
+      "src/backend/ui/OnlyMenHeaderbar.js",
+      "src/client/app/only-men-header-keepalive.js",
+      "src/client/only-men-header.html"
+    ]
+  },
+  "alle_bei": [
+    "package.json",
+    "package-lock.json",
+    "tests/hilfen/*.js",
+    "tools/buildDist.js",
+    "src/backend/main.js",
+    "src/backend/core/OnlyMenApplication.js",
+    "src/backend/core/OnlyMenNamespace.js"
+  ]
+}

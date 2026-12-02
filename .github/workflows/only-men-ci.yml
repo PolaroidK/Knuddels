@@ -9,6 +9,8 @@ on:
       - 'project/emulator/**'
       - 'project/api/**'
       - 'project/tools/userapp-**'
+      - 'project/tools/test-runner.mjs'
+      - 'project/tools/testing/**'
       - '.github/workflows/only-men-ci.yml'
   pull_request:
     paths:
@@ -16,6 +18,8 @@ on:
       - 'project/emulator/**'
       - 'project/api/**'
       - 'project/tools/userapp-**'
+      - 'project/tools/test-runner.mjs'
+      - 'project/tools/testing/**'
       - '.github/workflows/only-men-ci.yml'
   workflow_dispatch:
 
@@ -28,10 +32,11 @@ concurrency:
 
 jobs:
   # OnlyMen veröffentlicht keine Release-Dateien (der FTP-Kandidat entsteht aus den Quellen unter build/only-men/dist und ist nicht versioniert).
-  # Der Prüfjob läuft ohne Tag; der Release-Job wiederholt am Tag only-men/v* alle Prüfungen und legt den Release
+  # Der Prüfjob läuft ohne Tag; der Release-Job prüft am Tag only-men/v* den Tag-Commit kurz nach und legt den Release
   # ohne Datei-Assets an, wie bei den drei anderen UserApps.
   verify:
     if: ${{ !startsWith(github.ref, 'refs/tags/only-men/v') }}
+    name: Tests, Struktur und erzeugter FTP-Kandidat
     runs-on: windows-latest
     timeout-minutes: 25
     steps:
@@ -40,6 +45,8 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          # Historie für die Auswahl der Funktionstests nach Änderung.
+          fetch-depth: 0
       - name: Festgelegte öffentliche API-Referenzen laden
         run: git submodule update --init --depth 1 -- project/api
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
@@ -49,27 +56,27 @@ jobs:
           cache-dependency-path: |
             project/only-men/project/package-lock.json
             project/emulator/project/Emulator/package-lock.json
-      - run: npm ci --ignore-scripts --prefix project/only-men/project
+      - name: App-Abhängigkeiten installieren
+        run: npm ci --ignore-scripts --prefix project/only-men/project
       - name: Gemeinsame Emulator-Laufzeit installieren
         run: npm ci --ignore-scripts --prefix project/emulator/project/Emulator
-      - run: npm audit --prefix project/only-men/project --audit-level=moderate
-      - run: npm run build --prefix project/only-men/project
-      - run: npm run check:structure --prefix project/only-men/project
-      - run: npm run check:dist --prefix project/only-men/project
-      - run: npm test --prefix project/only-men/project
-      - run: npm run audit:platform --prefix project/only-men/project
-      - run: npm run test:client --prefix project/only-men/project
-      - run: npm run capture:preview --prefix project/only-men/project
-      - run: npm run test:integration --prefix project/only-men/project
-      - name: Reproduzierbaren FTP-Stand bestätigen
-        run: |
-          npm run build --prefix project/only-men/project
-          if ($LASTEXITCODE -ne 0) { throw 'Build fehlgeschlagen' }
-          npm run check:dist --prefix project/only-men/project
-          if ($LASTEXITCODE -ne 0) { throw 'FTP-Stand weicht ab' }
-          git diff --exit-code -- project/only-men
+      - name: FTP-Kandidat bauen
+        run: npm run build --prefix project/only-men/project
+      - name: Entwicklungsabhängigkeiten prüfen
+        run: npm audit --prefix project/only-men/project --audit-level=moderate
+      - name: Bereichsstruktur prüfen
+        run: npm run check:structure --prefix project/only-men/project
+      - name: Reproduzierbaren FTP-Stand vergleichen
+        run: npm run check:dist --prefix project/only-men/project
+      - name: Grundlagen und Grundtest (Stufe 1 und 2)
+        run: npm test --prefix project/only-men/project
+      - name: Funktionstests der geänderten Einheiten (Stufe 3)
+        run: npm run test:changed --prefix project/only-men/project -- ${{ github.event_name == 'pull_request' && format('origin/{0}', github.base_ref) || github.event.before }}
+      - name: Unveränderten Bereichsstand bestätigen
+        run: git diff --exit-code -- project/only-men
   release:
     if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/only-men/v')
+    name: Release am Versionstag
     runs-on: windows-latest
     timeout-minutes: 25
     permissions:
@@ -89,25 +96,21 @@ jobs:
           cache-dependency-path: |
             project/only-men/project/package-lock.json
             project/emulator/project/Emulator/package-lock.json
-      - run: npm ci --ignore-scripts --prefix project/only-men/project
+      - name: App-Abhängigkeiten installieren
+        run: npm ci --ignore-scripts --prefix project/only-men/project
       - name: Gemeinsame Emulator-Laufzeit installieren
         run: npm ci --ignore-scripts --prefix project/emulator/project/Emulator
-      - run: npm audit --prefix project/only-men/project --audit-level=moderate
-      - run: npm run build --prefix project/only-men/project
-      - run: npm run check:structure --prefix project/only-men/project
-      - run: npm run check:dist --prefix project/only-men/project
-      - run: npm test --prefix project/only-men/project
-      - run: npm run audit:platform --prefix project/only-men/project
-      - run: npm run test:client --prefix project/only-men/project
-      - run: npm run capture:preview --prefix project/only-men/project
-      - run: npm run test:integration --prefix project/only-men/project
-      - name: Reproduzierbaren FTP-Stand bestätigen
-        run: |
-          npm run build --prefix project/only-men/project
-          if ($LASTEXITCODE -ne 0) { throw 'Build fehlgeschlagen' }
-          npm run check:dist --prefix project/only-men/project
-          if ($LASTEXITCODE -ne 0) { throw 'FTP-Stand weicht ab' }
-          git diff --exit-code -- project/only-men
+      - name: FTP-Kandidat bauen
+        run: npm run build --prefix project/only-men/project
+      # Kurze Prüfung des Tag-Commits; Funktionstests liefen bereits im Prüfweg, eine Abnahme (Stufe 4) gibt es nicht.
+      - name: Bereichsstruktur prüfen
+        run: npm run check:structure --prefix project/only-men/project
+      - name: Reproduzierbaren FTP-Stand vergleichen
+        run: npm run check:dist --prefix project/only-men/project
+      - name: Grundlagen und Grundtest (Stufe 1 und 2)
+        run: npm test --prefix project/only-men/project
+      - name: Unveränderten Bereichsstand bestätigen
+        run: git diff --exit-code -- project/only-men
       - name: Tag gegen Produktversion prüfen und Release ohne Datei-Assets anlegen
         shell: pwsh
         env:

@@ -4,8 +4,9 @@ const fs = require('fs');
 const path = require('path');
 const verifyBuild = require('./verify-build');
 const { writeReleaseMetadata } = require('./release-metadata');
-const { removeBuild } = require('./remove-build');
-const { buildRoot, distRoot, projectRoot } = require('./project-layout');
+// Gemeinsame Ablageorte und sicheres Löschen unter build/michasecke/ (project/tools/testing/paths.cjs).
+const { areaPaths, removeBuildPath } = require('../../../tools/testing/paths.cjs');
+const { buildRoot, distRoot, projectRoot } = areaPaths('michasecke');
 
 function copyDirectory(source, target) {
   fs.cpSync(source, target, { recursive: true, errorOnExist: true, force: false });
@@ -39,7 +40,7 @@ function copyApplication(sourceProject, stagingRoot) {
 function removeGeneratedPath(target, workRoot) {
   const resolved = path.resolve(target);
   if (resolved !== workRoot && !resolved.startsWith(workRoot + path.sep)) throw new Error('Löschziel verlässt den erzeugten Build-Arbeitsordner.');
-  if (fs.existsSync(target)) removeBuild(target);
+  if (fs.existsSync(target)) removeBuildPath('michasecke', target);
 }
 
 function restorePreviousBuild(target, backup) {

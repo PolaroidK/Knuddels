@@ -1,5 +1,5 @@
 // Getrennte lokale Vorschau mit synthetischer Firebaseantwort; kein produktiver Brückenaufruf.
-const {setup}=require('../../tests/fixtures/relay-v2.cjs');
+const {setup}=require('../../tests/hilfen/zentrale.fixture.cjs');
 function createPreviewRuntime(publicRadio,onEvent){
  const fixture=setup({onEvent,now:Date.now()}),harness=fixture.h;
  if(!publicRadio){harness.config.streampanel.streamUrl='';}

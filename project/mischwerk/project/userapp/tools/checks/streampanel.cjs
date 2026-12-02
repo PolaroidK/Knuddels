@@ -1,7 +1,7 @@
 // Explizite lesende Anschlussprüfung. Kein Encoder, Audiostart, Knuddels-Update oder Upload.
 const fs = require('node:fs');
 const vm = require('node:vm');
-const { createHarness } = require('../../tests/support/knuddels.cjs');
+const { createHarness } = require('../../tests/hilfen/knuddels.cjs');
 async function probeStream(station, api, request = fetch) {
   const controller = new AbortController(), timer = setTimeout(() => controller.abort(), 10000);
   const redirects = [];

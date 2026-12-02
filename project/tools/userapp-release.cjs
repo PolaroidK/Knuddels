@@ -3,14 +3,16 @@
 // Prüft und baut eine UserApp und stellt sie nur bei ausdrücklichem Aufruf bereit.
 const fs = require('node:fs');
 const path = require('node:path');
-const { execFileSync } = require('node:child_process');
+const { execFileSync, execSync } = require('node:child_process');
 const { publish } = require('./userapp-publish.cjs');
 const repository = path.resolve(__dirname, '../..');
 const definitions = {
-  'hall-of-games': { name: 'Hall of Games', config: 'src/backend/app.config', checks: [['checkArchitecture.js'], ['runTests.js', '--build'], ['runTests.js'], ['runTests.js', '--acceptance']] },
-  'michasecke': { name: 'Michasecke', config: 'config/app.config', checks: [['check-structure.js'], ['check-syntax.js'], ['check-powershell-syntax.js'], ['audit-architecture.js'], ['check-dist.js'], ['run-unit-tests.js']] },
-  'only-men': { name: 'OnlyMen', config: 'src/backend/app.config', checks: [['checkStructure.js'], ['testBuildLineEndings.js'], ['testBehavior.js'], ['auditKnuddelsPlatform.js'], ['testPlatformClient.js'], ['testChannelConnection.js'], ['testVersionedUpdates.js']] }
+  'hall-of-games': { name: 'Hall of Games', config: 'src/backend/app.config' },
+  'michasecke': { name: 'Michasecke', config: 'config/app.config' },
+  'only-men': { name: 'OnlyMen', config: 'src/backend/app.config' }
 };
+// Einheitliche Prüfung aller UserApps vor der Bereitstellung (gemeinsames Testmodell, project/docs/TESTEN.md).
+const checks = ['check:structure', 'check:dist', 'test:all'];
 
 function main(args) {
   const [area, option, outputArg] = args;
@@ -40,10 +42,9 @@ function main(args) {
   const versions = [...config.matchAll(/^appVersion\s*=\s*([^\s]+)\s*$/gm)];
   const pkg = JSON.parse(fs.readFileSync(path.join(projectRoot, 'package.json'), 'utf8'));
   if (versions.length !== 1 || pkg.version !== versions[0][1] + '.0' || !Number.isSafeInteger(pkg.buildNumber) || pkg.buildNumber < 1) throw new Error('Produktversion oder Buildnummer ist nicht eindeutig.');
-  const builder = area === 'michasecke' ? 'sync-upload.js' : 'buildDist.js';
-  const run = command => execFileSync(process.execPath, [path.join(projectRoot, 'tools', command[0]), ...command.slice(1)], { cwd: areaRoot, stdio: 'inherit', env: process.env });
-  run([builder]);
-  for (const check of definition.checks) run(check);
+  const run = script => execSync('npm run ' + script, { cwd: projectRoot, stdio: 'inherit', env: process.env });
+  run('build');
+  for (const check of checks) run(check);
   const result = publish(candidate, output, { appName: definition.name, appVersion: versions[0][1], buildNumber: pkg.buildNumber });
   console.log(`UserApp bereitgestellt: ${result.target}; ${result.fileCount} Dateien, Freigabe ${result.approval}.`);
 }

@@ -76,13 +76,11 @@ Git-Commits oder GitHub-Pushes installieren diese Änderung nicht bei Knuddels.
 
 ## Prüfungen
 
-`npm test --prefix project` enthält gezielte Gegenproben zu Versionsgleichheit,
-Buildnummern, Metadatenfehlern, Teiluploads, Berechtigungen, Wiederholungen und
-Fehlerkorrekturen. Der Buildtest prüft außerdem widersprüchliche Versionsquellen,
-LF/CRLF und den Erhalt des letzten vollständigen Stands bei Buildfehlern.
-
-`npm run test:integration --prefix project` prüft die vorhandene Channel-Verbindung
-und den Versionswechsel am echten lokalen AppRunner. Dieser lädt und führt die
-wirklichen Serverdateien der isolierten Testkopie aus. Nur Dateiabgleich,
-Cache-Aktualisierung und Update-Warteschlange werden als Plattformaktionen im
-Testmodell abgefangen. Das belegt keine echte Knuddels-Neustartwirkung.
+`npm test --prefix project` prüft den Versionswechsel mit dem gemeinsamen
+Versionstor-Vertrag am echten lokalen AppRunner auf einer Kopie des gebauten Stands
+(gleiche Version, Teilupload, genau eine Anforderung). Nur Dateiabgleich,
+Cache-Aktualisierung und Update-Warteschlange werden als Plattformaktionen
+abgefangen. Ergänzend prüfen die Grundlagen ungültige Metadaten, Berechtigungen,
+laufende Newsletter, Shutdown und Wiederholungen nach Fehlern sowie im Buildtest
+widersprüchliche Versionsquellen, LF/CRLF und den Erhalt des letzten vollständigen
+Stands bei Buildfehlern. Das belegt keine echte Knuddels-Neustartwirkung.

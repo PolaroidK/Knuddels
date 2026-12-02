@@ -4,13 +4,13 @@ const assert = require('assert');
 const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
-const layout = require('./project-layout');
+// Gemeinsame Ablageorte aller Bereiche (project/tools/testing/paths.cjs).
+const layout = require('../../../tools/testing/paths.cjs').areaPaths('michasecke');
 const root = layout.areaRoot;
-const backendRoot = layout.backendSource;
-const clientRoot = layout.clientSource;
-const testRoot = path.join(layout.projectRoot, 'tests');
+const backendRoot = path.join(layout.projectRoot, 'src', 'backend');
+const clientRoot = path.join(layout.projectRoot, 'src', 'client');
 const apiDirectory = layout.apiReferenceRoot;
-const emulatorDirectory = layout.emulatorRoot;
+const apiReferenceFiles = ['knuddels-userapp-backend-api.js', 'knuddels-webapp-frontend-api.js'];
 
 function walk(directory) {
   return fs.readdirSync(directory, { withFileTypes: true }).flatMap(entry => {
@@ -58,7 +58,10 @@ function reportAdvisories() {
 const delivered = [path.join(backendRoot, 'main.js'), path.join(backendRoot, 'config.js')]
   .concat(walk(backendRoot), walk(clientRoot))
   .filter(file => /\.(?:js|html|css)$/i.test(file));
-delivered.forEach(file => assert(source(file).length <= 9500, `${relative(file)} überschreitet 9.500 Zeichen.`));
+// Die 9.500-Zeichen-Grenze prüft der Build am erzeugten Stand (verify-build.js).
+// Syntax: Client- und Werkzeugdateien werden in einem Prozess kompiliert; Servermodule laufen in den Tests am AppRunner.
+walk(clientRoot).concat(walk(path.join(layout.projectRoot, 'tools'))).filter(file => file.endsWith('.js'))
+  .forEach(file => { new vm.Script(source(file), { filename: relative(file) }); });
 adviseSizeLimit(path.join(backendRoot, 'main.js'), 4000, 'Composition Root über dem Richtwert');
 
 const forbiddenNames = new Set(['core.js', 'data.js', 'actions.js', 'helpers.js', 'utils.js', 'manager.js', 'service.js', 'panel.js', 'common.js']);
@@ -86,8 +89,6 @@ walk(path.join(backendRoot, 'application', 'use-cases')).filter(file => file.end
   const definitions = source(file).match(/App\._[A-Za-z0-9]+\s*=\s*function/g) || [];
   assert.strictEqual(definitions.length, 1, `${relative(file)} muss genau einen Use-Case definieren.`);
   assertAbsent(file, [/_sendSessionEvent/, /_sendPublicMessage/, /_refreshOpenMichaseckeHubs/, /_externalChatLink/, /HTMLFile/, /AppContent/, /KnuddelsServer/, /sendPrivateMessage\s*\(/], 'Use-Case enthält Transport- oder Plattformlogik');
-  const testFile = path.join(testRoot, 'backend', 'use-cases', `${path.basename(file, '.js')}.test.js`);
-  assert(fs.existsSync(testFile), `${relative(file)} besitzt keinen spiegelnden gezielten Use-Case-Test.`);
 });
 walk(path.join(backendRoot, 'domain')).filter(file => file.endsWith('.js')).forEach(file => {
   assertAbsent(file, [/KnuddelsServer/, /HTMLFile/, /AppContent/, /Persistence/, /sendEvent\s*\(/, /_(?:get|set)(?:App|User)Object/, /_getProfile/, /getPersistence|getUserId|getNick/], 'Domain enthält technische API oder Repositoryzugriff');
@@ -157,7 +158,8 @@ Object.keys(declarations).forEach(name => visitDependency(name, []));
 assert(/'server\/composition\/dependency-binder\.js'\s*\r?\n?\s*\];\s*$/.test(manifest), 'Der Dependency-Binder wird nicht als letztes Servermodul geladen.');
 
 ['profile-highlights.js', 'channel-access.js', 'auto-update.js', 'lifecycle.js', 'domain/catalogs.js', 'domain/living-room-catalog.js', 'services/visit-service.js', 'services/panel-refresh-service.js', 'services/interaction-text-service.js', 'services/profile-highlight-sync-service.js'].forEach(name => {
-  assert(!fs.existsSync(layout.runtimeToSource(`server/${name}`)), `Veraltetes Sammelmodul ist weiterhin vorhanden: server/${name}`);
+  const file = name.startsWith('services/') ? path.join(backendRoot, 'application', name) : path.join(backendRoot, name);
+  assert(!fs.existsSync(file), `Veraltetes Sammelmodul ist weiterhin vorhanden: server/${name}`);
 });
 
 const requiredClientDirectories = ['app', 'api', 'state', 'views', 'interactions', 'components', 'templates', 'styles'];
@@ -208,21 +210,13 @@ const soundFiles = (fs.existsSync(soundDirectory) ? walk(soundDirectory) : []).f
 const clientSource = clientFiles.map(source).join('\n');
 soundFiles.forEach(file => assert(clientSource.includes(`sounds/${path.basename(file)}`), `${relative(file)} wird vom Client nicht verwendet.`));
 
-assert(fs.existsSync(apiDirectory) && fs.existsSync(emulatorDirectory), 'Die gemeinsame Referenz project/api/referenz oder die Emulator-Laufzeit project/emulator/project/Emulator fehlt.');
-layout.apiReferenceFiles.forEach(name => assert(fs.existsSync(path.join(apiDirectory, name)),
-  `Gemeinsame Knuddels-Signaturreferenz fehlt: project/api/referenz/${name}.`));
-const [backendApi, frontendApi] = layout.apiReferenceFiles.map(name => source(path.join(apiDirectory, name)));
+// Vorhandensein von Referenzen und Emulator-Laufzeit prüft check-structure.js.
+const [backendApi, frontendApi] = apiReferenceFiles.map(name => source(path.join(apiDirectory, name)));
 ['execute', 'refreshHooks', 'getDefaultLogger', 'getAppAccess', 'getDefaultBotUser', 'getChannel', 'getAppProfileEntryAccess', 'getToplistAccess', 'getPersistence', 'headerbarContent', 'HTMLFile', 'UserType', 'AppViewMode', 'ToplistDisplayType'].forEach(symbol => assert(backendApi.includes(symbol), `Backend-API-Referenz enthält ${symbol} nicht.`));
 ['addEventListener', 'pageData', 'sendEvent', 'playSound', 'prefetchSound'].forEach(symbol => assert(frontendApi.includes(symbol), `Frontend-API-Referenz enthält ${symbol} nicht.`));
-['server.js', 'package.json', 'package-lock.json', 'runtime/appRunner.js', 'www/index.html', 'www/client-api.js'].forEach(name => assert(fs.existsSync(path.join(emulatorDirectory, name)), `Gemeinsame Emulator-Datei fehlt: ${name}`));
 const packageConfig = JSON.parse(source(path.join(layout.projectRoot, 'package.json')));
-['dev', 'emulator', 'build'].forEach(name => assert(packageConfig.scripts[name], `npm-Skript fehlt: ${name}`));
-assert(/tools\/start-emulator\.js/.test(packageConfig.scripts.emulator),
-  'npm run emulator verwendet nicht den projektspezifischen, laufzeitdatengeschützten Emulatorstart.');
 assert(!fs.existsSync(path.join(layout.projectRoot, 'tools', 'emulator')), 'Veraltete zweite Emulator-Kopie ist weiterhin vorhanden.');
 assert(!/(?:require\s*\(|\bimport\s+)/.test(serverFiles.map(source).join('\n')), 'Servermodule besitzen versteckte Dateiimporte statt deklarativer Verdrahtung.');
-const productionLayers = ['composition', 'controllers', 'domain', 'infrastructure', 'projections', 'repositories', 'services', 'transport', 'use-cases'];
-productionLayers.forEach(name => assert(fs.existsSync(path.join(testRoot, 'backend', name)), `Teststruktur spiegelt server/${name}/ nicht.`));
 
 const headerbarContext = { App: {} };
 vm.runInNewContext(source(path.join(backendRoot, 'transport', 'headerbar-configuration.js')), headerbarContext);
@@ -239,11 +233,7 @@ const allSource = delivered.map(source).join('\n');
 assert(!/_getMichaseckeState/.test(allSource), 'Ein globaler Panel-Snapshot ist weiterhin vorhanden.');
 assert(!/JSON\.stringify\(HTMLFile\.pageData\)/.test(allSource), 'Alter pageData-Monolith ist weiterhin vorhanden.');
 assert(/panelPayloadLimit\s*=\s*9500/.test(allSource), 'Die Event- und pageData-Sicherheitsgrenze ist nicht auf 9.500 Zeichen festgelegt.');
-
-// Die sichtbare appVersion muss zur Paketversion passen; automatische Updates steuert autoUpdate.
-const appConfigVersion = (source(path.join(layout.projectRoot, 'config', 'app.config')).match(/^appVersion=(.+)$/m) || [])[1];
-assert.strictEqual(appConfigVersion && appConfigVersion.trim(), publicVersion,
-  `appVersion in project/config/app.config (${appConfigVersion}) weicht von der öffentlichen Paketversion (${publicVersion}) ab.`);
+// Die Übereinstimmung von appVersion, Paketversion und Laufzeitversion prüft der Build (release-metadata.js).
 
 console.log(`Architekturprüfung erfolgreich: ${serverFiles.length} Servermodule, ${clientFiles.length} Clientmodule, ${delivered.length} ausgelieferte Textdateien.`);
 reportAdvisories();

@@ -4,7 +4,10 @@ const assert = require('assert');
 const fs = require('fs');
 const path = require('path');
 const { spawnSync } = require('child_process');
-const layout = require('./project-layout');
+// Gemeinsame Ablageorte aller Bereiche (project/tools/testing/paths.cjs).
+const paths = require('../../../tools/testing/paths.cjs').areaPaths('michasecke');
+const layout = Object.assign({}, paths, { apiSubmoduleRoot: paths.apiRoot,
+  apiReferenceFiles: ['knuddels-userapp-backend-api.js', 'knuddels-webapp-frontend-api.js'] });
 
 // Erlaubte Einträge der Bereichswurzel project/michasecke nach der Monorepo-Konvention.
 const allowedAreaDirectories = new Set(['project']);
@@ -34,7 +37,6 @@ function areaFiles() {
 
 function checkAreaRoot(files) {
   names(layout.areaRoot).forEach(entry => {
-    if (entry.isFile() && /^Start-.+\.cmd$/.test(entry.name)) return;
     const allowed = entry.isDirectory() ? allowedAreaDirectories : allowedAreaFiles;
     assert(allowed.has(entry.name), `Unzulässiger Eintrag in der Bereichswurzel project/michasecke: ${entry.name}`);
   });
@@ -49,8 +51,8 @@ function checkAreaRoot(files) {
   assert(fs.existsSync(path.join(layout.areaRoot, 'UEBERBLICK.md')), 'UEBERBLICK.md fehlt in der Bereichswurzel.');
   ['src/backend/application/use-cases', 'src/backend/application/services', 'src/backend/composition',
     'src/backend/controllers', 'src/backend/domain', 'src/backend/infrastructure', 'src/backend/projections',
-    'src/backend/repositories', 'src/backend/transport', 'src/client', 'tests/backend', 'tests/client',
-    'tests/contracts', 'tests/integration', 'tools', 'docs', 'config/app.config'].forEach(relativePath => {
+    'src/backend/repositories', 'src/backend/transport', 'src/client', 'tests', 'tools', 'docs',
+    'config/app.config'].forEach(relativePath => {
     assert(fs.existsSync(path.join(layout.projectRoot, relativePath)), `Vorgeschriebener Projektpfad fehlt: project/${relativePath}`);
   });
 }
@@ -105,15 +107,12 @@ function checkDocumentLinks(files) {
 
 function checkScripts() {
   const packageConfig = JSON.parse(fs.readFileSync(path.join(layout.projectRoot, 'package.json'), 'utf8'));
-  ['check:structure', 'check:dist', 'test', 'dev', 'emulator', 'build'].forEach(name => {
+  // Testskripte prüft die Stammprüfung im gemeinsamen Testmodell; hier nur die Bereichsbefehle.
+  ['build', 'check:structure', 'check:dist', 'dev', 'emulator'].forEach(name => {
     assert(packageConfig.scripts[name], `Pflichtskript fehlt: npm run ${name}`);
   });
   assert(/tools\/start-emulator\.js/.test(packageConfig.scripts.emulator),
     'Der Emulator muss über den geschützten Startadapter gegen build/michasecke/dist/ gestartet werden.');
-  const emulatorStarter = fs.readFileSync(path.join(layout.projectRoot, 'tools', 'start-emulator.js'), 'utf8');
-  assert(/path\.join\(emulatorRoot,\s*'server\.js'\)/.test(emulatorStarter) &&
-    /EMULATOR_RUNTIME_DATA_ROOT:\s*dataDirectory/.test(emulatorStarter),
-  'Der Startadapter verwendet nicht die gemeinsame Emulator-Laufzeit oder kapselt Laufzeitdaten nicht unter build/michasecke/.');
 }
 
 function checkStructure() {
@@ -130,6 +129,8 @@ if (require.main === module) {
   try {
     checkStructure();
     console.log('Strukturprüfung erfolgreich: Bereichswurzel project/michasecke.');
+    // Modulgrenzen, Schichten und Clientverdrahtung der App (wie check:structure in Hall of Games).
+    require('./audit-architecture');
   } catch (error) {
     console.error(error.message);
     process.exitCode = 1;

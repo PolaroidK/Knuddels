@@ -5,13 +5,14 @@
   "private": true,
   "main": "../../../build/michasecke/dist/main.js",
   "scripts": {
-    "check": "npm run check:structure && node tools/check-syntax.js && node tools/check-powershell-syntax.js && node tools/audit-architecture.js",
+    "build": "node tools/sync-upload.js",
     "check:structure": "node tools/check-structure.js",
     "check:dist": "node tools/check-dist.js",
-    "test": "npm run check && npm run check:dist && node tools/run-unit-tests.js",
+    "test": "node ../../tools/test-runner.mjs michasecke",
+    "test:changed": "node ../../tools/test-runner.mjs michasecke --stufe funktionen --geaendert",
+    "test:all": "node ../../tools/test-runner.mjs michasecke --stufe alle",
     "dev": "npm run emulator",
     "emulator": "npm run build && node tools/start-emulator.js",
-    "build": "node tools/sync-upload.js",
     "sync:upload": "npm run build",
     "ftp:upload": "powershell -NoProfile -ExecutionPolicy Bypass -File ./tools/upload-ftp.ps1",
     "capture:preview": "node tools/capture-preview.js"

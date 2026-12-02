@@ -3,7 +3,7 @@
 const fs = require('fs');
 const path = require('path');
 const { spawnSync } = require('child_process');
-const { areaRoot, buildRoot, distRoot, emulatorRoot } = require('./project-layout');
+const { areaRoot, buildRoot, distRoot, emulatorRoot } = require('../../../tools/testing/paths.cjs').areaPaths('michasecke');
 
 // Gemeinsame Emulator-Laufzeit des Bereichs emulator; kein Submodul, keine Kopie.
 const emulatorServer = path.join(emulatorRoot, 'server.js');

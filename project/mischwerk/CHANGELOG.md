@@ -6,6 +6,7 @@
 - Die UserApp verwendet npm mit `package-lock.json` statt pnpm.
 - Die Knuddels-API-Referenzen liegen zentral unter `project/api/referenz` statt als Kopie im Bereich.
 - Die App ist im gemeinsamen Emulator registriert; Bereichsdokumente und Überblick sind an den gemeinsamen Standard angeglichen.
+- Tests auf das gemeinsame Testmodell umgestellt: `npm test` prüft Grundlagen und einen Grundtest im zentralen AppRunner, Funktionstests laufen nach Änderung, Edge und Rhino nur noch als knappe Abnahme vor dem Release. Skripte heißen `check:structure` und `check:dist`; `check:rhino`, `check:lengths`, `check:backend`, `test:browser`, `test:emulator` und `build:live` entfallen.
 
 ## Version 0.1.473 – 1. Dezember 2026
 

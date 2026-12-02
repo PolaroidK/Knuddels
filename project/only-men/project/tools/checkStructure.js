@@ -3,8 +3,10 @@
 const fs = require('fs');
 const path = require('path');
 const { execFileSync } = require('node:child_process');
-const { AREA, REPOSITORY, BUILD, EMULATOR, API, API_WIKI, API_REFERENCE } = require('./areaPaths');
+const { areaPaths } = require('../../../tools/testing/paths.cjs');
 const AREA_NAME = 'only-men';
+const { areaRoot: AREA, repositoryRoot: REPOSITORY, buildRoot: BUILD, emulatorRoot: EMULATOR, apiRoot, apiReferenceRoot: API_REFERENCE } = areaPaths(AREA_NAME);
+const API = path.join(apiRoot, 'UserApps'), API_WIKI = path.join(apiRoot, 'UserApps.wiki');
 const fail = message => { throw new Error(message); };
 const posix = name => name.split(path.sep).join('/');
 const inside = (file, directory) => file === directory || file.startsWith(directory + path.sep);
@@ -27,14 +29,14 @@ const forbidden = ['app', 'upload', 'release', 'www', 'server', 'src', 'assets',
 // Erlaubte Einträge der Bereichswurzel nach dem gemeinsamen Standard.
 const allowedAreaEntries = ['UEBERBLICK.md', 'project', 'CHANGELOG.md', 'LICENSE', 'THIRD_PARTY_NOTICES.md', 'SECURITY.md',
   '.gitignore', '.gitattributes', '.editorconfig', 'global.json', 'NuGet.Config'];
-const allowedProjectEntries = ['.local', 'assets', 'docs', 'src', 'tools', 'package.json', 'package-lock.json', 'node_modules'];
+const allowedProjectEntries = ['.local', 'assets', 'docs', 'src', 'tests', 'tools', 'package.json', 'package-lock.json', 'node_modules'];
 // Technisch unvermeidbare, ignorierte Werkzeugorte innerhalb des Bereichs; alles andere gehört nach build/only-men/.
 const allowedIgnored = ['project/node_modules/', 'project/.local/'];
 
 required.forEach(entry => { if (!fs.existsSync(path.join(AREA, entry))) fail('Fehlt: ' + entry); });
 forbidden.forEach(entry => { if (fs.existsSync(path.join(AREA, entry))) fail('Veralteter Auslieferungs- oder Ausgabepfad vorhanden: ' + entry); });
 fs.readdirSync(AREA).forEach(entry => {
-  if (!allowedAreaEntries.includes(entry) && !/\.cmd$/i.test(entry)) fail('Unzulässiger Bestand in der Bereichswurzel: ' + entry);
+  if (!allowedAreaEntries.includes(entry)) fail('Unzulässiger Bestand in der Bereichswurzel: ' + entry);
 });
 fs.readdirSync(path.join(AREA, 'project')).forEach(entry => {
   if (!allowedProjectEntries.includes(entry)) fail('Unzulässiger Bestand unter project/: ' + entry);

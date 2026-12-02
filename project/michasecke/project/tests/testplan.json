@@ -1,0 +1,26 @@
+{
+  "einheiten": {
+    "wohnzimmer": [
+      "src/backend/domain/room-*.js",
+      "src/backend/domain/polaroid-moment-*.js",
+      "src/backend/domain/living-room-action-catalog.js",
+      "src/backend/application/services/living-room-evolution-service.js"
+    ],
+    "oberflaeche": [
+      "src/client/app/*navigation.js",
+      "src/client/state/panel-state.js",
+      "src/backend/transport/*-presenter.js",
+      "src/backend/transport/*-configuration.js"
+    ],
+    "ftp": [
+      "tools/create-ftp-deploy-plan.js",
+      "tools/check-powershell-syntax.js",
+      "tools/*.ps1"
+    ]
+  },
+  "alle_bei": [
+    "package.json",
+    "package-lock.json",
+    "tests/hilfen/**"
+  ]
+}

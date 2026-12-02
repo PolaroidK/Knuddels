@@ -2,7 +2,8 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const { spawn, execFileSync } = require('node:child_process');
-const { AREA, BUILD, DIST, EMULATOR } = require('./areaPaths');
+const { areaPaths } = require('../../../tools/testing/paths.cjs');
+const { areaRoot: AREA, buildRoot: BUILD, distRoot: DIST, emulatorRoot: EMULATOR } = areaPaths('only-men');
 const server = path.join(EMULATOR, 'server.js');
 if (!fs.existsSync(server) || !fs.existsSync(path.join(EMULATOR, 'node_modules'))) {
   console.error('Emulator-Laufzeit fehlt oder ist nicht installiert: npm ci --ignore-scripts --prefix ' +

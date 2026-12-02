@@ -1,5 +1,9 @@
 # Änderungen
 
+## Noch nicht veröffentlicht
+
+- Die Tests folgen dem gemeinsamen Testmodell (`project/docs/TESTEN.md`): Grundlagen (Versionstor, Updates, Build, Speichern, Rechte) und ein App-Grundtest mit Kaffee-Aktion und Neustart laufen bei jedem Prüflauf, Funktionstests für Wohnzimmer, Oberfläche und FTP-Werkzeuge nur bei Änderung. Spiegeltests je Use Case, Quelltext-Regex-Tests und Doppelungen sind entfallen; eigener Testläufer, Syntaxprüfung je Datei sowie eigene Pfad- und Löschhelfer sind durch die gemeinsamen Werkzeuge ersetzt. Vorschau und Transportarchiv laufen nicht mehr bei jedem Push.
+
 ## Version 1.1 / Build 2 – 2. Dezember 2026
 
 Tag `michasecke/v1.1`, Release „Knuddels-UserApp Michasecke 1.1“. Ausführlich in [RELEASE_NOTES.md](project/docs/RELEASE_NOTES.md).

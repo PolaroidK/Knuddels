@@ -2,6 +2,7 @@
 
 ## Noch nicht veröffentlicht – Umzug in das Monorepo PolaroidK/Knuddels
 
+- Die Tests folgen dem gemeinsamen Testmodell (`project/docs/TESTEN.md`): Grundlagen und ein Grundtest der Kernaktion am AppRunner laufen bei jedem Prüflauf, Funktionstests nur bei Änderung ihrer Einheit. Quelltext-Regex-Tests, Doppelungen, Browser- und Plattformabnahme sowie die Skripte `audit:platform`, `test:client` und `test:integration` sind entfallen; Schutztests für Altersverifikation, Rechte, Einwilligung und Datenlöschung bleiben. Eigene Pfad- und Löschhelfer sind durch die gemeinsamen Werkzeuge ersetzt.
 - Entwicklungswerkzeuge löschen eigene Build- und Prüfbestände unter `build/only-men/` direkt statt über den Papierkorb (`tools/removeBuild.js` ersetzt `tools/recycleBuild.js`); Pfadprüfung und Verknüpfungsschutz bleiben.
 - OnlyMen liegt als Bereich `project/only-men` im gemeinsamen Repository. Tag-Schema `only-men/v<Version>`, Workflow `only-men-ci.yml`, temporäre Ausgaben unter `build/only-men/` im Repository-Stamm.
 - Gemeinsame Emulator-Laufzeit aus `project/emulator` statt eines Submoduls; offizielle Knuddels-Referenzen als Submodule unter `project/api`. Die Emulator-Verteilung über Deploy-Keys entfällt.

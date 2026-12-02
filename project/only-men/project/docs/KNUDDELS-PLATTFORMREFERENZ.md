@@ -2,7 +2,7 @@
 
 OnlyMen nutzt die offiziellen Knuddels-Referenzen für Plattformzugriffe und die Weiterentwicklung der App. Die bestehende Projektarchitektur, Navigation und bestätigtes Nutzerverhalten bleiben maßgeblich.
 
-Die Einhaltung dieser Vorgaben im Bestand prüfen `project/tools/auditKnuddelsPlatform.js` über `npm run audit:platform --prefix project` und die Browserprüfung `npm run test:client --prefix project` wiederholbar.
+Die Einhaltung der Plattformgrenzen (Persistenz, Ereignisgrößen, Auslieferungsstand) prüfen die Tests nach dem gemeinsamen Testmodell ([ENTWICKLUNG.md](ENTWICKLUNG.md#prüfen)) wiederholbar.
 
 ## Quellen und gemeinsame Referenz-Submodule
 
