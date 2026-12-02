@@ -10,8 +10,11 @@
   "private": true,
   "overrides": {
     "@grpc/grpc-js": "1.13.6",
-    "minimatch@>=7 <11.0.1": "11.0.4",
-    "node-gyp": { "tinyglobby": "$tinyglobby" }
+    "minimatch@>=7 <11.0.8": "11.0.10",
+    "node-gyp": {
+      "tinyglobby": "$tinyglobby"
+    },
+    "tar@<8.0.2": "8.0.5"
   },
   "scripts": {
     "preview": "node scripts/studio-preview.cjs",
