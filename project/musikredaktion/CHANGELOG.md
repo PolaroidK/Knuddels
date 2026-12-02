@@ -1,6 +1,6 @@
 # Änderungen
 
-## Noch nicht veröffentlicht – 2. Dezember 2026 – Weniger Firebase-Abfragen beim Musikabgleich
+## Version 1.2 – 2. Dezember 2026 – Weniger Firebase-Abfragen beim Musikabgleich
 
 - Version 1.2: Der gemeinsame Musikkatalog liegt dauerhaft in einer lokalen SQLite-Datenbank. Nach Programmstart, Offlinezeit oder Verbindungsunterbrechung werden nur die seit dem gespeicherten Stand geänderten Titel über das vorhandene Feld `updatedAt` nachgeholt; eine Zählabfrage erkennt fehlende oder hart gelöschte Einträge und führt dann zum vollständigen Abgleich. Der Änderungsstream beobachtet nur Dokumente ab diesem Stand. Täglich sowie bei „Synchronisieren“ wird vollständig abgeglichen; ein offline verpasster täglicher Abgleich wird beim nächsten Lauf nach dem Start nachgeholt.
 - Anzeige, Suche und Abgleich halten keine MP3-Tag-Hüllen mehr im Arbeitsspeicher; sie werden nur für tatsächlich übernommene oder veröffentlichte Titel aus dem lokalen Katalog geladen (synthetisch mit 3.500 Titeln gemessen: 4,6 statt 42,1 MB).
@@ -11,13 +11,13 @@
 - Automatische Neuversuche enden nicht mehr in einer endlosen Schleife alle zwei Minuten: nach sechs kurzen Abständen folgt nur noch ein Versuch alle 30 Minuten. Netz- und Streamwiederherstellung, Rückkehr aus dem Ruhezustand und ein ausdrücklicher Abgleich beginnen wieder schnell. Dauerhafte Fehler wie unbrauchbare Katalogeinträge oder ein verweigerter Zugriff bleiben unter „Offene Abgleiche“ sichtbar, starten aber keinen zeitgesteuerten Neuversuch.
 - Jeder Abgleich schreibt seine Zählerstände (vollständige Abfragen, gelistete Dokumente, gezielte Nachlesungen, Storage-Auflistungen) in das begrenzte lokale Messprotokoll `abgleich-messwerte.log`, ohne Titel, Konten oder Pfade.
 
-## Noch nicht veröffentlicht – 2. Dezember 2026 – Eine Bedienungsanleitung
+## Version 1.2 – 2. Dezember 2026 – Eine Bedienungsanleitung
 
 - Anmeldung, Programmstart und Aufbereitung stehen gemeinsam in `project/docs/BEDIENUNG.md`; `PROGRAMMSTART.md` und `AUFBEREITUNG-BEDIENUNG.md` entfallen. Die Prüfbefehle daraus stehen in `ENTWICKLUNG.md` unter „Prüfen“.
 - `RAMP-ANALYSE.md` beschreibt nur noch das aktuelle Analyseverfahren; Erprobungsberichte sind entfernt, `TESTDATEN.md` nennt die Herkunft der Ramp-Referenz neutral.
 - Die Build- und Aufnahmewerkzeuge (`Prepare-FirebaseClient.ps1`, `Prepare-RampRuntime.ps1`/`.py`, Screenshot-Aufnahme) löschen eigene Zwischenstände direkt statt über den Windows-Papierkorb. Das Verschieben aussortierter oder entfernter Musikdateien in den Papierkorb durch das Programm bleibt unverändert.
 
-## Noch nicht veröffentlicht – 30. November 2026 – Genres in ID3v2.4-Dateien speichern und Tanzgenres strenger prüfen
+## Version 1.2 – 30. November 2026 – Genres in ID3v2.4-Dateien speichern und Tanzgenres strenger prüfen
 
 - Ein Tanzgenre wie House oder Trance wird nur noch angeglichen, wenn es zum bisherigen Genre, zum Interpreten oder laut Wikidata zum Stück selbst passt. Clubmixe einer Single machen aus einem Pop- oder Rocktitel keinen House-Titel mehr. Frühere fragliche Ergebnisse werden einmalig neu geprüft; Korrekturen erscheinen unter „Vorschläge“ und werden nie automatisch geschrieben.
 - Genres aus der alten ID3-Nummernliste, etwa House, Pop oder Punk, lassen sich auch in MP3-Dateien mit ID3v2.4 speichern. Sie stehen nun als Klartext statt als Nummer in der Datei; vorhandene Nummern werden als Name gelesen. Zuvor endete das mit „Die Angaben konnten nicht vollständig gespeichert werden“.
