@@ -134,7 +134,7 @@ manuellen Updatewege verwenden dieselbe Versions- und Paketprüfung.
 Das Tag `michasecke/v<Version>` (aktuell `michasecke/v1.1`) markiert den geprüften
 Versionscommit. Der Workflow `.github/workflows/michasecke-release.yml` führt bei diesem
 Tag die Prüfungen aus und legt anschließend den GitHub-Release
-**Knuddels-UserApp Michasecke <Version>** ohne Datei-Assets an; er verweist auf den
+**Michasecke <Version>** ohne Datei-Assets an; er verweist auf den
 getaggten Quellstand. Es werden keine zusätzlichen Transport-ZIPs
 oder Manifeste als Release-Assets erzeugt. Für Betreiber ausschließlich den
 vollständigen Inhalt von `build/michasecke/dist/` verwenden. Unpräfixierte Tags

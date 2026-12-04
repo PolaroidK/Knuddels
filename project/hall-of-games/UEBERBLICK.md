@@ -38,7 +38,7 @@ Für die Verwendung brauchst du ein Knuddels-Konto und einen Client, der die App
 
 ### Installation für Betreiber
 
-Das Repository ist privat; Klon und Release setzen eine Zugriffsberechtigung voraus. Der Release [Knuddels-UserApp HOG 1.1](https://github.com/PolaroidK/Knuddels/releases/tag/hall-of-games/v1.1) enthält keine Dateianhänge; maßgeblich ist der Quellstand am Versionstag. Für die Installation werden ein freigeschalteter Knuddels-Entwicklerzugang, FTP-Zugang und das Installationsrecht im Zielchannel benötigt. Der FTP-Stand wird aus den Quellen gebaut und nicht im Repository versioniert.
+Das Repository ist privat; Klon und Release setzen eine Zugriffsberechtigung voraus. Der Release [Hall of Games 1.1](https://github.com/PolaroidK/Knuddels/releases/tag/hall-of-games/v1.1) enthält keine Dateianhänge; maßgeblich ist der Quellstand am Versionstag. Für die Installation werden ein freigeschalteter Knuddels-Entwicklerzugang, FTP-Zugang und das Installationsrecht im Zielchannel benötigt. Der FTP-Stand wird aus den Quellen gebaut und nicht im Repository versioniert.
 
 1. Den festgelegten Stand beziehen:
 

@@ -35,7 +35,7 @@ Desktop-Programm. Sie läuft innerhalb der unterstützten Knuddels-Umgebung.
 
 ### Installation für Betreiber
 
-Der Release [Knuddels-UserApp Michasecke 1.1](https://github.com/PolaroidK/Knuddels/releases/tag/michasecke/v1.1)
+Der Release [Michasecke 1.1](https://github.com/PolaroidK/Knuddels/releases/tag/michasecke/v1.1)
 am Tag `michasecke/v1.1` verweist auf den Quellstand. Das Repository ist privat;
 entsprechender GitHub-Zugang ist erforderlich. Der FTP-Stand wird aus diesen Quellen
 unter `build/michasecke/dist/` erzeugt. Es gibt keine zusätzlichen Release-Archive. Der

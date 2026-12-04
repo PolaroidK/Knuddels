@@ -71,7 +71,7 @@ jobs:
             exit 1
           fi
           version="${RELEASE_TAG#only-men/v}"
-          gh release create "$RELEASE_TAG" --verify-tag --title "Knuddels-UserApp OnlyMen $version" --notes-file project/only-men/docs/RELEASE_NOTES.md --repo "$GITHUB_REPOSITORY"
+          gh release create "$RELEASE_TAG" --verify-tag --title "OnlyMen $version" --notes-file project/only-men/docs/RELEASE_NOTES.md --repo "$GITHUB_REPOSITORY"
       - name: Veröffentlichten Release ohne Datei-Assets bestätigen
         env:
           GH_TOKEN: ${{ github.token }}

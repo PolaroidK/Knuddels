@@ -66,7 +66,7 @@ jobs:
             exit 1
           fi
           version="${RELEASE_TAG#michasecke/v}"
-          gh release create "$RELEASE_TAG" --verify-tag --title "Knuddels-UserApp Michasecke $version" --notes-file project/michasecke/docs/RELEASE_NOTES.md --repo "$GITHUB_REPOSITORY"
+          gh release create "$RELEASE_TAG" --verify-tag --title "Michasecke $version" --notes-file project/michasecke/docs/RELEASE_NOTES.md --repo "$GITHUB_REPOSITORY"
       - name: Veröffentlichten Release ohne Datei-Assets bestätigen
         env:
           GH_TOKEN: ${{ github.token }}

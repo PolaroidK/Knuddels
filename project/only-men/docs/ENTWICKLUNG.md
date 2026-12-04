@@ -77,7 +77,7 @@ Die [Aufnahmeanleitung](VORSCHAU.md) beschreibt die vollständige Erzeugung und 
 
 OnlyMen behält die fachliche Version **1.0** aus `app.config` und `OM.version`; die npm-Metadaten stehen passend ebenfalls auf **1.0**, die eigene positive Buildnummer auf **1**. [Versionspflege und Updates](UPDATES.md) beschreiben die Fortschreibung und die Grenzen des Dateiabgleichs.
 
-Der Tag dieses Bereichs lautet `only-men/v<Version>`, aktuell `only-men/v1.0`; der zugehörige Release heißt „Knuddels-UserApp OnlyMen 1.0“ und trägt keine Datei-Assets, der FTP-Kandidat wird aus dem getaggten Quellstand erzeugt. Der Text des Releases steht in [RELEASE_NOTES.md](RELEASE_NOTES.md), alle Versionsänderungen im [CHANGELOG.md](../CHANGELOG.md).
+Der Tag dieses Bereichs lautet `only-men/v<Version>`, der zugehörige Release heißt „OnlyMen <Version>“ und trägt keine Datei-Assets, der FTP-Kandidat wird aus dem getaggten Quellstand erzeugt. Der Text des Releases steht in [RELEASE_NOTES.md](RELEASE_NOTES.md), alle Versionsänderungen im [CHANGELOG.md](../CHANGELOG.md).
 
 ## CI
 

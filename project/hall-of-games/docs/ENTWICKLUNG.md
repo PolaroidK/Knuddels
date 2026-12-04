@@ -145,7 +145,7 @@ Den vollständigen Aufnahmeweg mit echten App-Sitzungen und eigenem synthetische
 
 Der Auslieferungsstand führt **1.1 / Build 2**. Konsistente Metadaten, Versionssperre, Inventarteile und Nachweisgrenzen stehen unter [Versionierung und Updates](UPDATES.md).
 
-Ein Versionstag `hall-of-games/v<Version>` wiederholt die Prüfungen der CI (ohne npm audit), vergleicht den Tag mit `appVersion` und legt den GitHub-Release **Knuddels-UserApp HOG <Version>** ohne Dateianhänge an; die Notizen stammen aus [RELEASE_NOTES.md](RELEASE_NOTES.md). Der FTP-Stand wird für die persönliche Auslieferung aus dem Quellstand erzeugt.
+Der Release-Weg auf dem Tag `hall-of-games/v<Version>` wiederholt die Prüfungen der CI (ohne npm audit), vergleicht den Tag mit `appVersion` und legt den GitHub-Release **Hall of Games <Version>** ohne Dateianhänge an; die Notizen stammen aus [RELEASE_NOTES.md](RELEASE_NOTES.md). Der FTP-Stand wird für die persönliche Auslieferung aus dem Quellstand erzeugt.
 
 Die persönliche Auslieferung wird mit `node project/tools/userapp-release.cjs hall-of-games --publish` aus dem Repository-Stamm erstellt. Ein aktiv eingerichtetes MyChannel Deploy kann die neue Freigabe automatisch übertragen. Für Prüfungen `--test-root build/hall-of-games/<prüfordner>` verwenden.
 
