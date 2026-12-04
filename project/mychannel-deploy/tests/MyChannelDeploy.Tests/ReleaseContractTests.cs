@@ -4,31 +4,13 @@ using System.Text;
 using System.Text.Json;
 using MyChannelDeploy.Core;
 
-internal static class ReleaseContractTests
-{
-    internal static void Run()
-    {
-        var tests = new (string, Action)[] {
-            ("Freigabe prüft Inhalt und unveränderliche Uploadkopie", FrozenCopy),
-            ("Zwei- und dreiteilige UserApp-Versionen bleiben vollständig erhalten", SupportedVersions),
-            ("Ungültige UserApp-Versionen blockieren vor der Übertragungskopie", InvalidVersions),
-            ("Teilablage und Zusatzdateien blockieren", PartialAndExtra),
-            ("Falsche Prüfsumme, Größe und Appname blockieren", WrongMetadata),
-            ("Traversal, doppelte Pfade und JSON-Felder blockieren", InvalidInventory),
-            ("Verknüpfte Uploadordner blockieren", LinkedFolder),
-            ("Markdown-Zieländerung erhält BOM, Umlaute und fremde Bytes", MarkdownRoundTrip),
-            ("Geänderte oder gesperrte Quelle bleibt erhalten", SourceConflict),
-            ("Unvollständige Profile und offene Ziele bleiben sichtbar", IncompleteSource),
-            ("Gleicher Nick mit mehreren Konten braucht ausdrückliches Profil", AmbiguousProfile),
-            ("Import wird als zusammengehöriger DPAPI-Stand gespeichert", ProtectedImport),
-            ("Fehler, Wiederholung und Neustart deduplizieren erfolgreiche Inhalte", MonitorRecovery),
-            ("Ungültige Freigaben starten keinen FTP-Abgleich", InvalidReleaseNeverConnects),
-            ("Pausieren gleicht Quelle und Betrieb ohne FTP-Verbindung ab", PauseSource),
-        };
-        foreach (var (name, test) in tests) { test(); Console.WriteLine("PASS: " + name); }
-    }
+namespace MyChannelDeploy.Tests;
 
-    private static void FrozenCopy()
+/// <summary>Freigabevertrag der UserApps und Rückschreiben in die private ftp.md.</summary>
+public sealed class ReleaseContractTests
+{
+    [Fact(DisplayName = "Freigabe prüft Inhalt und unveränderliche Uploadkopie"), Trait(Kategorie.Name, Kategorie.Freigabe)]
+    public static void FrozenCopy()
     {
         using var f = new Fixture();
         using var release = f.Capture();
@@ -36,7 +18,8 @@ internal static class ReleaseContractTests
         Check(File.ReadAllText(Path.Combine(release.Directory, "app.js")) == "freigegeben", "Die Uploadkopie darf Änderungen am Ursprung nicht übernehmen.");
         Check(release.Snapshot.Files.Count == 1, "Nur inventarisierte Uploaddateien gehören in den Stand.");
     }
-    private static void SupportedVersions()
+    [Fact(DisplayName = "Zwei- und dreiteilige UserApp-Versionen bleiben vollständig erhalten"), Trait(Kategorie.Name, Kategorie.Freigabe)]
+    public static void SupportedVersions()
     {
         using var f = new Fixture();
         foreach (var version in new[] { "1.0", "12.34", "0.1.449", "10.20.300" })
@@ -47,7 +30,8 @@ internal static class ReleaseContractTests
                 "App-Version und unabhängige Buildnummer müssen unverändert erhalten bleiben.");
         }
     }
-    private static void InvalidVersions()
+    [Fact(DisplayName = "Ungültige UserApp-Versionen blockieren vor der Übertragungskopie"), Trait(Kategorie.Name, Kategorie.Freigabe)]
+    public static void InvalidVersions()
     {
         using var f = new Fixture();
         foreach (var version in new string?[] { null, "", "1", "1.0.0.0", "1.", ".1", "1..0", "1.0.", "1.0.x", "-1.0", "+1.0",
@@ -58,7 +42,8 @@ internal static class ReleaseContractTests
             Check(!Directory.Exists(f.Stage), "Ungültige Versionen dürfen keine Übertragungskopie erzeugen.");
         }
     }
-    private static void PartialAndExtra()
+    [Fact(DisplayName = "Teilablage und Zusatzdateien blockieren"), Trait(Kategorie.Name, Kategorie.Freigabe)]
+    public static void PartialAndExtra()
     {
         using var f = new Fixture();
         File.Move(Path.Combine(f.Upload, "app.js"), Path.Combine(f.Root, "app.js"));
@@ -68,7 +53,8 @@ internal static class ReleaseContractTests
         Fails(() => f.Capture());
         Check(!Directory.Exists(f.Stage) || !Directory.EnumerateFileSystemEntries(f.Stage).Any(), "Ungültige Stände dürfen keine Übertragungskopie behalten.");
     }
-    private static void WrongMetadata()
+    [Fact(DisplayName = "Falsche Prüfsumme, Größe und Appname blockieren"), Trait(Kategorie.Name, Kategorie.Freigabe)]
+    public static void WrongMetadata()
     {
         using var f = new Fixture();
         foreach (var manifest in new[] { f.Manifest with { AppName = "Falsche App" }, f.Manifest with { BuildNumber = 0 },
@@ -76,7 +62,8 @@ internal static class ReleaseContractTests
             f.Manifest with { Files = [f.Manifest.Files[0] with { Sha256 = new string('0', 64) }] } })
         { f.Write(manifest); Fails(() => f.Capture()); }
     }
-    private static void InvalidInventory()
+    [Fact(DisplayName = "Traversal, doppelte Pfade und JSON-Felder blockieren"), Trait(Kategorie.Name, Kategorie.Freigabe)]
+    public static void InvalidInventory()
     {
         using var f = new Fixture();
         foreach (var path in new[] { "../app.js", "/app.js", "C:/app.js", "a\\app.js", "app.js:stream", "app.js." })
@@ -85,7 +72,8 @@ internal static class ReleaseContractTests
         File.WriteAllText(f.Ready, JsonSerializer.Serialize(f.Manifest).Replace("\"SchemaVersion\":1", "\"schemaVersion\":1,\"SchemaVersion\":1"));
         Fails(() => f.Capture());
     }
-    private static void LinkedFolder()
+    [Fact(DisplayName = "Verknüpfte Uploadordner blockieren"), Trait(Kategorie.Name, Kategorie.Freigabe)]
+    public static void LinkedFolder()
     {
         using var f = new Fixture();
         var link = Path.Combine(f.Root, "linked");
@@ -97,7 +85,8 @@ internal static class ReleaseContractTests
         try { Fails(() => ReadyRelease.Capture(link, f.Ready, "Beispiel", f.Stage)); }
         finally { Directory.Delete(link); } // Nur die eigens erzeugte Verknüpfung entfernen, Ziel bleibt erhalten.
     }
-    private static void MarkdownRoundTrip()
+    [Fact(DisplayName = "Markdown-Zieländerung erhält BOM, Umlaute und fremde Bytes"), Trait(Kategorie.Name, Kategorie.Import)]
+    public static void MarkdownRoundTrip()
     {
         foreach (var eol in new[] { "\r\n", "\n" })
         {
@@ -111,7 +100,8 @@ internal static class ReleaseContractTests
             Check(new MarkdownImport(f.Source).Source.Projects.Single().Target == "/ftp/neues-ziel", "Das neue Ziel muss wieder lesbar sein.");
         }
     }
-    private static void SourceConflict()
+    [Fact(DisplayName = "Geänderte oder gesperrte Quelle bleibt erhalten"), Trait(Kategorie.Name, Kategorie.Import)]
+    public static void SourceConflict()
     {
         using var f = new Fixture(); f.WriteSource(); var document = new MarkdownImport(f.Source);
         File.AppendAllText(f.Source, "\nFremde Änderung"); var before = File.ReadAllBytes(f.Source);
@@ -120,7 +110,8 @@ internal static class ReleaseContractTests
         using (var locked = new FileStream(f.Source, FileMode.Open, FileAccess.ReadWrite, FileShare.None)) Fails(() => new MarkdownImport(f.Source));
         Check(!Directory.EnumerateFiles(f.Root, "*.tmp").Any(), "Es dürfen keine Klartextkopien zurückbleiben.");
     }
-    private static void IncompleteSource()
+    [Fact(DisplayName = "Unvollständige Profile und offene Ziele bleiben sichtbar"), Trait(Kategorie.Name, Kategorie.Import)]
+    public static void IncompleteSource()
     {
         using var f = new Fixture(); f.WriteSource();
         var parsed = new MarkdownImport(f.Source).Source;
@@ -129,7 +120,8 @@ internal static class ReleaseContractTests
         parsed = new MarkdownImport(f.Source).Source;
         Check(parsed.Profiles.Count == 0 && parsed.Projects.Count == 1 && parsed.Issues.Count == 1, "Ein unvollständiges Profil darf sein Projekt nicht verschwinden lassen.");
     }
-    private static void AmbiguousProfile()
+    [Fact(DisplayName = "Gleicher Nick mit mehreren Konten braucht ausdrückliches Profil"), Trait(Kategorie.Name, Kategorie.Import)]
+    public static void AmbiguousProfile()
     {
         using var f = new Fixture();
         var text = f.SourceText(); var start = text.IndexOf("## Konto", StringComparison.Ordinal); var end = text.IndexOf("# Projekte", StringComparison.Ordinal);
@@ -139,7 +131,8 @@ internal static class ReleaseContractTests
         document.SetAssignment("Beispiel", document.Source.Profiles.Last(), "/ftp/app", false);
         Check(new MarkdownImport(f.Source).Source.Projects.Single().Profile == "Zweites Konto", "Das ausgewählte Konto muss eindeutig zurückgeschrieben werden.");
     }
-    private static void ProtectedImport()
+    [Fact(DisplayName = "Import wird als zusammengehöriger DPAPI-Stand gespeichert"), Trait(Kategorie.Name, Kategorie.Import)]
+    public static void ProtectedImport()
     {
         using var f = new Fixture(); f.WriteSource();
         var store = new ImportStore(Path.Combine(f.Root, "imports.v1")); var source = new MarkdownImport(f.Source).Source;
@@ -148,7 +141,8 @@ internal static class ReleaseContractTests
         var binding = new DeploymentDefinition("Beispiel", f.Root, "Konto", "/ftp/app", true, f.Upload, f.Ready, "Beispiel", f.Source, source.Sha256);
         ImportStore.VerifySource(binding); File.AppendAllText(f.Source, "\nÄnderung"); Fails(() => ImportStore.VerifySource(binding));
     }
-    private static void MonitorRecovery()
+    [Fact(DisplayName = "Fehler, Wiederholung und Neustart deduplizieren erfolgreiche Inhalte"), Trait(Kategorie.Name, Kategorie.Freigabe)]
+    public static void MonitorRecovery()
     {
         using var f = new Fixture(); var remote = new MemoryRemote { FailNextUpload = true };
         var definition = new DeploymentDefinition("Beispiel", f.Root, "Konto", "/ftp/app", true, f.Upload, f.Ready, "Beispiel");
@@ -167,7 +161,8 @@ internal static class ReleaseContractTests
         finally { monitor.DisposeAsync().AsTask().GetAwaiter().GetResult(); }
         Check(!Directory.EnumerateFileSystemEntries(f.Stage).Any(), "Übertragungskopien müssen nach Erfolg und Fehler entfernt werden.");
     }
-    private static void InvalidReleaseNeverConnects()
+    [Fact(DisplayName = "Ungültige Freigaben starten keinen FTP-Abgleich"), Trait(Kategorie.Name, Kategorie.Freigabe)]
+    public static void InvalidReleaseNeverConnects()
     {
         using var f = new Fixture(); var remote = new MemoryRemote();
         File.WriteAllText(Path.Combine(f.Upload, "zusatz.txt"), "unvollständiger Bau");
@@ -177,7 +172,8 @@ internal static class ReleaseContractTests
         try { Thread.Sleep(200); Check(remote.Scans == 0 && remote.Attempts == 0, "Eine ungültige Freigabe darf keinen FTP-Zugriff auslösen."); }
         finally { monitor.DisposeAsync().AsTask().GetAwaiter().GetResult(); }
     }
-    private static void PauseSource()
+    [Fact(DisplayName = "Pausieren gleicht Quelle und Betrieb ohne FTP-Verbindung ab"), Trait(Kategorie.Name, Kategorie.Import)]
+    public static void PauseSource()
     {
         using var f = new Fixture(); File.WriteAllText(f.Source, f.SourceText().Replace("`deaktiviert`", "`aktiviert`"));
         var document = new MarkdownImport(f.Source); document.PauseAll();

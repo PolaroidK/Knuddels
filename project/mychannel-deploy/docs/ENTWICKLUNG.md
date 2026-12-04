@@ -17,7 +17,8 @@ liegen direkt in der Bereichswurzel. Alle Befehle gelten aus dem
 Repository-Stamm:
 
 ```powershell
-dotnet restore project/mychannel-deploy/tests/MyChannelDeploy.Core.Tests.csproj
+dotnet restore project/mychannel-deploy/tests/MyChannelDeploy.Tests/MyChannelDeploy.Tests.csproj
+dotnet restore project/mychannel-deploy/tests/MyChannelDeploy.UiTests/MyChannelDeploy.UiTests.csproj
 ```
 
 Die normale App startet vorhandene aktive Zuordnungen; ein normaler Start ist
@@ -43,7 +44,8 @@ python project/mychannel-deploy/tools/build_exe.py
 python project/mychannel-deploy/tools/build_exe.py --verify-release
 ```
 
-Der vollständige Build führt die Core-Tests bereits aus und baut danach das
+Der vollständige Build führt die xUnit-Tests der Stufen 1 bis 3 beider
+Testprojekte aus (`dotnet test`) und baut danach das
 WiX-Projekt `installer/MyChannelDeploy.Installer.wixproj`. Allein
 
 ```powershell
@@ -73,19 +75,60 @@ ebenfalls ohne Papierkorb entfernt.
 
 ## Prüfen
 
+Aus dem Repository-Stamm; .NET über den gemeinsamen Baustein `dotnet-tests`,
+Python mit `unittest`:
+
 ```powershell
-dotnet run --project project/mychannel-deploy/tests/MyChannelDeploy.Core.Tests.csproj -c Release
-python -m unittest discover -s project/mychannel-deploy/tests -p "test_*.py"
-python project/mychannel-deploy/tests/ftp_integration.py
+pwsh project/tools/dotnet-tests/Test-Stufen.ps1 -Bereich mychannel-deploy -Stufe 1
+pwsh project/tools/dotnet-tests/Test-Stufen.ps1 -Bereich mychannel-deploy -Stufe 2
+pwsh project/tools/dotnet-tests/Test-Stufen.ps1 -Bereich mychannel-deploy -Stufe 3 [-Alle]
+pwsh project/tools/dotnet-tests/Test-Stufen.ps1 -Bereich mychannel-deploy -Stufe 4
+python -B -m unittest discover -s project/mychannel-deploy/tests/grundlagen -t project/mychannel-deploy
+python -B -m unittest discover -s project/mychannel-deploy/tools -p "test_*.py"
+python -B -m unittest discover -s project/mychannel-deploy/tools/ci -p "test_*.py"
 ```
 
-Die Python-Tests prüfen Paketierung, Releasekandidaten und die Struktur der
-Bereichswurzel (`test_structure.py`: UEBERBLICK.md samt Linkzielen, erlaubte
-Einträge, Pflichtdateien, keine Ausgaben im Bereich). Der FTP-Test benötigt den
-zuvor gebauten Stand der Core-Tests und verwendet ausschließlich einen eigenen
-Server auf 127.0.0.1 mit synthetischen Konten. Die alten Diagnoseoptionen
+Die xUnit-Projekte `tests/MyChannelDeploy.Tests` (Core, Freigabe, Import) und
+`tests/MyChannelDeploy.UiTests` (echte WPF-Fenster) kennzeichnen jeden Test mit
+genau einer Kategorie:
+
+| Stufe | Kategorie | Inhalt |
+| --- | --- | --- |
+| 1 | `Grundlagen` | DPAPI-geschützte FTP-Profile und einmalige Übernahme des bisherigen Datenordners unter die Solvex-Kennung |
+| 2 | `Grundtest` | Eine geprüfte Freigabe wird über echte FTP-Anfragen an einen isolierten Server auf 127.0.0.1 mit synthetischem Konto bytegleich übertragen, samt Löschabgleich und ohne Freigabedatei auf dem Server |
+| 3 | `Funktion:abgleich` | Serverabgleich, SHA-256 bei gleicher oder unbekannter Größe, Uploadplanung, Pfadgrenzen, stabile dist-Überwachung und deutsche FTP-Fehlermeldungen |
+| 3 | `Funktion:daten` | Zuordnungen, Verlauf und Profile alter Pakete |
+| 3 | `Funktion:freigabe` | Freigabevertrag (Inventar, Versionen, Verknüpfungen) sowie Wiederholung und Deduplizierung nach Neustart |
+| 3 | `Funktion:import` | Import und gezieltes Rückschreiben in die private `ftp.md` mit erhaltenen Bytes, Sperren und Konflikten |
+| 3 | `Funktion:oberflaeche` | Import-, Profil-, Zuordnungs- und Hauptfenster mit gemeinsamem Rahmen, unbeschnittenen Kopfzeilen und bedienbarer Oberfläche bei langsamen Vorgängen |
+| 4 | `Abnahme` | keine eigenen Tests; Stufe 4 führt die Installer-Abnahme aus (siehe CI) |
+
+Stufe 3 wählt die Einheiten aus `testplan.json` gegen `TEST_BASIS`
+beziehungsweise `origin/main`; `-Alle` führt alle aus. Die Python-Tests gehören
+zu Stufe 1 und laufen bei jedem Prüflauf: `tests/grundlagen/test_structure.py`
+prüft die Bereichswurzel (UEBERBLICK.md samt Linkzielen, erlaubte Einträge,
+Pflichtdateien, keine Ausgaben im Bereich, WiX-Vertrag),
+`tools/test_build_exe.py` die kontenfreie Paketierung und
+`tools/ci/test_verified_candidate.py` den Releasekandidaten.
+
+Beide Testprojekte haben einen eigenen Einstieg, den die Tests nicht nutzen:
+`MyChannelDeploy.UiTests` nimmt mit `--capture-ui-previews` die Dialogvorschau
+auf ([VORSCHAU.md](VORSCHAU.md)); `MyChannelDeploy.Tests` bietet die lesenden
+Diagnosen `--inspect-import` und `--verify-ready`. Die alten Diagnoseoptionen
 --ftp-smoke und --ftp-plan sind keine gewöhnlichen Tests und benötigen einen
 gesonderten Auftrag.
+
+### Abnahme
+
+Abgenommen wird der Release-Build am echten Ziel; das Ergebnis steht im
+Abschlussbericht, nicht im Repository.
+
+- [ ] Installation der MSI: genau ein Eintrag „MyChannel Deploy“ unter „Installierte Apps“, Programm unter `C:\Program Files\Solvex\MyChannel Deploy`; ein früheres Inno-Setup ist still entfernt.
+- [ ] Update von der Vorversion: Profile, Zuordnungen, Importe und Erfolgsbelege unter `%LOCALAPPDATA%\de.solvex.mychanneldeploy` bleiben lesbar.
+- [ ] Erster Start: Fenster mit gemeinsamem Rahmen, Versionsangabe und Infobereich; der Autostart-Wert startet im Hintergrund.
+- [ ] Eine beauftragte Freigabe einer UserApp wird genau einmal auf das zugeordnete FTP-Ziel übertragen.
+- [ ] Ohne Netz: Fehlermeldung auf Deutsch, keine Teilfreigabe und kein Erfolgsbeleg.
+- [ ] Deinstallation entfernt Programm, Verknüpfungen und Autostart-Wert; Benutzerdaten bleiben erhalten.
 
 ## Vorschau
 

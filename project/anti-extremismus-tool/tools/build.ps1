@@ -22,8 +22,9 @@ try {
     if ($LASTEXITCODE -ne 0) { throw 'Icon-Erstellung fehlgeschlagen.' }
     if (-not $SkipTests) {
         foreach ($project in @('tests/AntiExtremismusTool.Tests/AntiExtremismusTool.Tests.csproj','tests/AntiExtremismusTool.UiTests/AntiExtremismusTool.UiTests.csproj')) {
-            dotnet run --project $project -c Release
-            if ($LASTEXITCODE -ne 0) { throw 'Funktionstests fehlgeschlagen.' }
+            # Alle xUnit-Stufen 1 bis 3 der Testprojekte; die Stufen einzeln führt project/tools/dotnet-tests/Test-Stufen.ps1 aus.
+            dotnet test $project -c Release --filter 'Category!=Abnahme'
+            if ($LASTEXITCODE -ne 0) { throw 'Tests fehlgeschlagen.' }
         }
     }
     else { Write-Warning 'Tests übersprungen; nur für unveränderte, bereits geprüfte Paketierungswiederholungen.' }

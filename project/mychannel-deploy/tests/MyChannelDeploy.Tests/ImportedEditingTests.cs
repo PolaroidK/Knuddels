@@ -2,9 +2,13 @@ using System.IO;
 using System.Text;
 using MyChannelDeploy.Core;
 
-internal static class ImportedEditingTests
+namespace MyChannelDeploy.Tests;
+
+/// <summary>Gezieltes Rückschreiben importierter Profile und Zuordnungen in die private ftp.md.</summary>
+public sealed class ImportedEditingTests
 {
-    internal static void Run()
+    [Fact(DisplayName = "Profiländerungen schreiben nur gewählte Felder zurück und erhalten UTF-8-BOM, Zeilenenden und fremde Bytes"), Trait(Kategorie.Name, Kategorie.Import)]
+    public static void ProfilfelderGezielt()
     {
         foreach (var eol in new[] { "\n", "\r\n" })
         foreach (var bom in new[] { false, true })
@@ -21,7 +25,11 @@ internal static class ImportedEditingTests
             Check(!File.ReadAllText(f.ImportPath).Contains("geändert$2"), "Der DPAPI-Speicher darf kein Klartextpasswort enthalten.");
             Check(!Directory.EnumerateFiles(f.Root, "*.tmp").Any(), "Keine temporäre Klartextkopie darf zurückbleiben.");
         }
-        Console.WriteLine("PASS: Profiländerungen schreiben nur gewählte Felder zurück und erhalten UTF-8-BOM, Zeilenenden und fremde Bytes");
+    }
+
+    [Fact(DisplayName = "Fremde Änderungen, Schreibsperren, Markdown-Injektion und widersprüchliche Konten blockieren das Rückschreiben"), Trait(Kategorie.Name, Kategorie.Import)]
+    public static void UnsicheresRueckschreibenBlockiert()
+    {
         using (var f = new Fixture())
         {
             var original = f.Imports.Load()!.Profiles.Single(); var before = File.ReadAllBytes(f.Source);
@@ -41,7 +49,11 @@ internal static class ImportedEditingTests
             Fails(() => f.Editor.SaveProfile(original, original with { Password = "anders" }));
             Check(File.ReadAllBytes(f.Source).SequenceEqual(before), "Doppelte widersprüchliche Profilherkunft darf nicht teilweise überschrieben werden.");
         }
-        Console.WriteLine("PASS: Fremde Änderungen, Schreibsperren, Markdown-Injektion und widersprüchliche Konten blockieren das Rückschreiben");
+    }
+
+    [Fact(DisplayName = "Alle Zuordnungsfelder schreiben zurück; veraltete Editoren, ungeprüfte Aktivierung und Zielkollisionen blockieren"), Trait(Kategorie.Name, Kategorie.Import)]
+    public static void ZuordnungsfelderGezielt()
+    {
         using (var f = new Fixture())
         {
             File.WriteAllText(f.Source, f.Text.Replace("## Unvollständig\n", "## Unvollständig\n- **FTP-Server (LIVE):** `ftp://example.invalid:2121/`\n"));
@@ -82,7 +94,6 @@ internal static class ImportedEditingTests
             Check(File.ReadAllBytes(f.Source).SequenceEqual(before) && !f.Imports.Load()!.Projects.Single().AutomaticUpload,
                 "Eine Zielkollision muss vor dem Quelltausch blockieren und den Zwischenstand pausiert lassen.");
         }
-        Console.WriteLine("PASS: Alle Zuordnungsfelder schreiben zurück; veraltete Editoren, ungeprüfte Aktivierung und Zielkollisionen blockieren");
     }
 
     private static void Fails(Action action)

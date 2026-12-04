@@ -7,14 +7,14 @@ $ErrorActionPreference='Stop'
 Set-StrictMode -Version Latest
 Import-Module "$PSScriptRoot/ReleaseFiles.psm1" -Force
 $root=(Get-AetPaths).AreaRoot
-foreach ($name in @('UEBERBLICK.md','CHANGELOG.md','Build.ps1','Directory.Build.props','src/AntiExtremismusTool/AntiExtremismusTool.csproj','src/AntiExtremismusTool.Core/AntiExtremismusTool.Core.csproj','data/catalog.json','assets/aet-source.png','assets/aet.png','installer/AntiExtremismusTool.Installer.wixproj','installer/Package.wxs','docs/RELEASE_NOTES.md','docs/ENTWICKLUNG.md','docs/BEDIENUNG.md','docs/VORSCHAU.md','docs/screenshots/kontextpruefung-beispiel.png','tests/AntiExtremismusTool.Tests/AntiExtremismusTool.Tests.csproj','tests/AntiExtremismusTool.UiTests/AntiExtremismusTool.UiTests.csproj')) {
+foreach ($name in @('UEBERBLICK.md','CHANGELOG.md','Build.ps1','Directory.Build.props','src/AntiExtremismusTool/AntiExtremismusTool.csproj','src/AntiExtremismusTool.Core/AntiExtremismusTool.Core.csproj','data/catalog.json','assets/aet-source.png','assets/aet.png','installer/AntiExtremismusTool.Installer.wixproj','installer/Package.wxs','docs/RELEASE_NOTES.md','docs/ENTWICKLUNG.md','docs/BEDIENUNG.md','docs/VORSCHAU.md','docs/screenshots/kontextpruefung-beispiel.png','tests/AntiExtremismusTool.Tests/AntiExtremismusTool.Tests.csproj','tests/AntiExtremismusTool.UiTests/AntiExtremismusTool.UiTests.csproj','testplan.json')) {
     if (-not (Test-Path -LiteralPath (Join-Path $root $name) -PathType Leaf)) { throw "Erforderliche Datei fehlt: $name" }
 }
 foreach ($name in @('project','src/KAT-Native.cs','src/Knuddels-Aussage.csproj','Install-Knuddels-Aussage.ps1','tools/ci','KAT-Gemini.local.psd1','KAT-WebResearch.local.psd1','installer/AntiExtremismusTool.iss','tools/test-installer.ps1','tools/test-release-files.ps1')) {
     if (Test-Path -LiteralPath (Join-Path $root $name)) { throw "Abgelöste Datei oder Struktur ist noch vorhanden: $name" }
 }
 # Bestehende Restschuld: Build.ps1 in der Bereichswurzel und der Katalog unter data/ (benannte Abweichungen).
-$allowed=@('UEBERBLICK.md','CHANGELOG.md','LICENSE','THIRD_PARTY_NOTICES.md','.gitignore','global.json','NuGet.Config','Build.ps1','Directory.Build.props','assets','data','docs','installer','licenses','src','tests','tools')
+$allowed=@('UEBERBLICK.md','CHANGELOG.md','LICENSE','THIRD_PARTY_NOTICES.md','.gitignore','global.json','NuGet.Config','Build.ps1','Directory.Build.props','testplan.json','assets','data','docs','installer','licenses','src','tests','tools')
 $unexpected=@(Get-ChildItem -LiteralPath $root -Force | Where-Object { $_.Name -notin $allowed })
 if($unexpected.Count) { throw "Nicht erlaubte Einträge in der Bereichswurzel: $(($unexpected | ForEach-Object Name) -join ', ')" }
 $foreign=@(Get-ChildItem -LiteralPath $root -Force -Recurse | Where-Object { $_.Name -match '^(?i)(readme|agents)(\..*)?$' -or $_.Name -match '^(?i)agents?-rules\.json$' -or $_.Name -eq '.github' })

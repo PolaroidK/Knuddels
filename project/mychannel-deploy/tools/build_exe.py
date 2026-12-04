@@ -158,7 +158,10 @@ def main() -> None:
     BUILD_ROOT.mkdir(parents=True, exist_ok=True)
     if not BUILD_ROOT.resolve().is_relative_to(REPOSITORY_ROOT.resolve()):
         raise ValueError("Der temporäre Buildordner muss im eigenen Repository liegen.")
-    subprocess.run(["dotnet", "run", "--project", str(SOURCE_ROOT.parent / "tests" / "MyChannelDeploy.Core.Tests.csproj"), "--configuration", "Release"], check=True, cwd=AREA_ROOT)
+    # xUnit-Stufen 1 bis 3 beider Testprojekte vor dem Bau; die Stufen einzeln führt project/tools/dotnet-tests/Test-Stufen.ps1 aus.
+    for project in ("MyChannelDeploy.Tests", "MyChannelDeploy.UiTests"):
+        subprocess.run(["dotnet", "test", str(AREA_ROOT / "tests" / project / f"{project}.csproj"), "--configuration", "Release",
+                        "--filter", "Category!=Abnahme"], check=True, cwd=AREA_ROOT)
     version = project_version()
     inputs = source_fingerprints()
     with package_directory() as directory:

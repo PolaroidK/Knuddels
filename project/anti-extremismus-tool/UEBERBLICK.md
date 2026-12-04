@@ -68,12 +68,12 @@ Für einen Quellbuild werden **Windows x64**, das **.NET 10 SDK** und **PowerShe
 ```powershell
 git clone https://github.com/PolaroidK/Knuddels.git
 cd Knuddels/project/anti-extremismus-tool
-dotnet run --project tests/AntiExtremismusTool.Tests/AntiExtremismusTool.Tests.csproj -c Release
-dotnet run --project tests/AntiExtremismusTool.UiTests/AntiExtremismusTool.UiTests.csproj -c Release
+pwsh ../tools/dotnet-tests/Test-Stufen.ps1 -Bereich anti-extremismus-tool -Stufe 1
+pwsh ../tools/dotnet-tests/Test-Stufen.ps1 -Bereich anti-extremismus-tool -Stufe 2
 ./Build.ps1
 ```
 
-Für einen festgelegten Stand `git clone --branch anti-extremismus-tool/v1.0 https://github.com/PolaroidK/Knuddels.git` verwenden. Der Build prüft die Bereichsstruktur, die Funktionstests, die veröffentlichte EXE und die MSI `AntiExtremismusTool-<Version>.msi` unter `build/anti-extremismus-tool/package/`. Installation, Update und Deinstallation prüft die gemeinsame Installer-Abnahme nur auf einem GitHub-Runner. Releases-Ablage: Brieftaube ruft den veröffentlichten GitHub-Release nach `<Dokumente>\Releases\Windows\AntiExtremismusTool\` ab; lokale Builds bleiben unter `build/anti-extremismus-tool/`.
+Für einen festgelegten Stand `git clone --branch anti-extremismus-tool/v1.0 https://github.com/PolaroidK/Knuddels.git` verwenden. Der Build prüft die Bereichsstruktur, die xUnit-Tests, die veröffentlichte EXE und die MSI `AntiExtremismusTool-<Version>.msi` unter `build/anti-extremismus-tool/package/`. Installation, Update und Deinstallation prüft die gemeinsame Installer-Abnahme nur auf einem GitHub-Runner. Releases-Ablage: Brieftaube ruft den veröffentlichten GitHub-Release nach `<Dokumente>\Releases\Windows\AntiExtremismusTool\` ab; lokale Builds bleiben unter `build/anti-extremismus-tool/`.
 
 Quellen und Build-Eingaben liegen in der Bereichswurzel, sämtliche temporären SDK- und Paketierungsdateien im Repository-Stamm unter `build/anti-extremismus-tool/`. Ein dauerhafter `dist/`-Ordner entfällt; die MSI ist ausschließlich ein Release-Asset. Der Workflow `anti-extremismus-tool-check.yml` prüft jede Änderung des Bereichs, `anti-extremismus-tool-release.yml` veröffentlicht bei einem Tag `anti-extremismus-tool/v<Version>` die geprüfte MSI. Die ausführliche Anleitung steht unter [Entwicklung und Auslieferung](docs/ENTWICKLUNG.md).
 

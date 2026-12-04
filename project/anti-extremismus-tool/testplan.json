@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "einheiten": {
+    "auswertung": [
+      "data/catalog.json",
+      "src/AntiExtremismusTool.Core/AnalysisEngine.cs",
+      "src/AntiExtremismusTool.Core/Rules.cs",
+      "src/AntiExtremismusTool.Core/AntiExtremismusTool.Core.csproj",
+      "tests/AntiExtremismusTool.Tests/AuswertungTests.cs",
+      "tests/AntiExtremismusTool.Tests/LegacyEngine.cs",
+      "tests/AntiExtremismusTool.Tests/Testhilfen.cs"
+    ],
+    "wissensspeicher": [
+      "src/AntiExtremismusTool.Core/KnowledgeStore.cs",
+      "src/AntiExtremismusTool.Core/AppIdentity.cs",
+      "src/AntiExtremismusTool.Core/Rules.cs",
+      "tests/AntiExtremismusTool.Tests/WissensspeicherTests.cs",
+      "tests/AntiExtremismusTool.Tests/Testhilfen.cs",
+      "tests/TestCleanup.cs"
+    ],
+    "oberflaeche": [
+      "src/AntiExtremismusTool/App.xaml",
+      "src/AntiExtremismusTool/App.xaml.cs",
+      "src/AntiExtremismusTool/MainWindow*",
+      "src/AntiExtremismusTool/Design/**",
+      "src/AntiExtremismusTool/GlobalUsings.cs",
+      "src/AntiExtremismusTool/AntiExtremismusTool.csproj",
+      "assets/**",
+      "tests/AntiExtremismusTool.UiTests/OberflaechenTests.cs",
+      "tests/AntiExtremismusTool.UiTests/WpfHost.cs",
+      "tests/TestCleanup.cs"
+    ],
+    "autostart": [
+      "src/AntiExtremismusTool/AutostartTask.cs",
+      "tests/AntiExtremismusTool.UiTests/OberflaechenTests.cs"
+    ]
+  },
+  "ignoriert": [
+    "docs/**",
+    "UEBERBLICK.md",
+    "CHANGELOG.md",
+    "THIRD_PARTY_NOTICES.md",
+    "licenses/**"
+  ]
+}

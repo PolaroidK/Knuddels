@@ -1,8 +1,9 @@
+"""Releasekandidat tools/ci/verified-candidate.py: Nachweis desselben Commits, Installationsschritt und Artefakt."""
 import importlib.util
 from pathlib import Path
 import unittest
 
-spec = importlib.util.spec_from_file_location("candidate", Path(__file__).resolve().parents[1] / "tools/ci/verified-candidate.py")
+spec = importlib.util.spec_from_file_location("candidate", Path(__file__).resolve().parent / "verified-candidate.py")
 candidate = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(candidate)
 

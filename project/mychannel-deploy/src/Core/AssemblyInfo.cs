@@ -1,3 +1,4 @@
 using System.Runtime.CompilerServices;
 
-[assembly: InternalsVisibleTo("MyChannelDeploy.Core.Tests")]
+[assembly: InternalsVisibleTo("MyChannelDeploy.Tests")]
+[assembly: InternalsVisibleTo("MyChannelDeploy.UiTests")]

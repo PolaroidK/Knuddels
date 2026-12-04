@@ -4,21 +4,23 @@ import re
 import subprocess
 import unittest
 
-AREA_ROOT = Path(__file__).resolve().parents[1]
+AREA_ROOT = Path(__file__).resolve().parents[2]
 REPOSITORY_ROOT = AREA_ROOT.parents[1]
 AREA = "project/mychannel-deploy"
 ALLOWED_ROOT_ENTRIES = {
     "UEBERBLICK.md", "CHANGELOG.md", "LICENSE", "THIRD_PARTY_NOTICES.md", ".gitignore", "global.json", "NuGet.Config",
-    "Directory.Build.props", "contracts", "docs", "installer", "src", "tests", "tools",
+    "Directory.Build.props", "testplan.json", "contracts", "docs", "installer", "src", "tests", "tools",
 }
 REQUIRED_FILES = [
     "UEBERBLICK.md", "Directory.Build.props", "CHANGELOG.md", "docs/RELEASE_NOTES.md",
     "docs/ENTWICKLUNG.md", "docs/BEDIENUNG.md", "docs/ARCHITEKTUR.md", "docs/VORSCHAU.md",
-    "src/MyChannelDeploy.csproj", "tests/MyChannelDeploy.Core.Tests.csproj",
+    "src/MyChannelDeploy.csproj", "tests/MyChannelDeploy.Tests/MyChannelDeploy.Tests.csproj",
+    "tests/MyChannelDeploy.UiTests/MyChannelDeploy.UiTests.csproj", "testplan.json",
     "installer/MyChannelDeploy.Installer.wixproj", "installer/Package.wxs",
     "tools/build_exe.py", "tools/ci/verified-candidate.py",
 ]
-FORBIDDEN_NAMES = re.compile(r"^(README.*|AGENTS.*|agent-rules\.json|agents-rules\.json|\.github)$", re.IGNORECASE)
+# README und AGENTS mit beliebiger Endung; vorgeschriebene Namen wie docs/screenshots/readme-vorschau.jpg bleiben erlaubt.
+FORBIDDEN_NAMES = re.compile(r"^(README(\..*)?|AGENTS(\..*)?|agent-rules\.json|agents-rules\.json|\.github)$", re.IGNORECASE)
 OUTPUT_DIRECTORIES = {"bin", "obj", "build", "dist", "previews", "test-fixtures", "installer-probe"}
 LINK = re.compile(r"\]\(([^)\s]+)\)|src=\"([^\"]+)\"")
 

@@ -4,10 +4,14 @@ on:
     branches: [main]
     paths:
       - 'project/mychannel-deploy/**'
+      - 'project/tools/dotnet-tests/**'
+      - 'project/tools/select_tests.py'
       - '.github/workflows/mychannel-deploy-windows.yml'
   pull_request:
     paths:
       - 'project/mychannel-deploy/**'
+      - 'project/tools/dotnet-tests/**'
+      - 'project/tools/select_tests.py'
       - '.github/workflows/mychannel-deploy-windows.yml'
   workflow_dispatch:
     inputs:
@@ -33,10 +37,13 @@ jobs:
     defaults:
       run:
         shell: pwsh
+    env:
+      TEST_BASIS: ${{ github.event_name == 'push' && github.event.before || github.event_name == 'pull_request' && github.event.pull_request.base.sha || '0' }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          fetch-depth: 0
       - uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5.4.0
         with:
           global-json-file: project/mychannel-deploy/global.json
@@ -44,11 +51,20 @@ jobs:
         with:
           python-version: '3.14'
       - name: Bereichsstruktur, Paketierungsfehler und Geheimnisgrenzen prüfen
-        run: python -m unittest discover -s project/mychannel-deploy/tests -p "test_*.py"
+        run: |
+          python -B -m unittest discover -s project/mychannel-deploy/tests/grundlagen -t project/mychannel-deploy
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python -B -m unittest discover -s project/mychannel-deploy/tools -p "test_*.py"
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python -B -m unittest discover -s project/mychannel-deploy/tools/ci -p "test_*.py"
+      - name: Teststufen 1 bis 3 (Baustein dotnet-tests)
+        run: |
+          foreach ($stufe in 1..3) {
+            ./project/tools/dotnet-tests/Test-Stufen.ps1 -Bereich mychannel-deploy -Stufe $stufe
+            if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          }
       - name: Core-Tests und kontenfreie MSI bauen (WiX aus NuGet)
         run: python project/mychannel-deploy/tools/build_exe.py
-      - name: Reale FTP-Verträge isoliert prüfen
-        run: python project/mychannel-deploy/tests/ftp_integration.py
       - name: WPF-Vorschau ohne Benutzerprofil aufnehmen
         run: python project/mychannel-deploy/tools/capture_preview.py
       - name: Installer gegen Quellnachweis prüfen

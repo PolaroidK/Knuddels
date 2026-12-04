@@ -20,7 +20,7 @@ Arbeitsverzeichnis für die Befehle ist `project/anti-extremismus-tool`; die Skr
 | `installer/AntiExtremismusTool.Installer.wixproj`, `installer/Package.wxs` | WiX-Projekt: veröffentlicht die Anwendung und erzeugt die unsignierte MSI |
 | `tools/BrandAssets` | Größenableitungen aus dem bestehenden Logo |
 | `tools/ReleaseFiles.psm1` | Pfadauflösung des Bereichs, Produktdaten aus `Directory.Build.props`, MSI-Identitätsprüfung, direkte Bereinigung eigener Dateien und isolierte native Selbsttests |
-| `tests` | Core-Regressionen, Datenfehlerfälle und echte WPF-Ansichten mit synthetischen Daten |
+| `tests` | xUnit-Projekte `AntiExtremismusTool.Tests` (Core-Regressionen, Datenfehlerfälle) und `AntiExtremismusTool.UiTests` (echte WPF-Ansichten mit synthetischen Daten, Einstieg der Vorschauaufnahme) |
 
 `data/catalog.json` bleibt die einzige gepflegte eingebettete Katalogquelle; ihre Grundlage und Grenzen beschreibt [KATALOG.md](KATALOG.md). Die bisherige Auswertungslogik unter `tests/` bleibt ausschließlich als Regressionsreferenz erhalten. Keine dieser Strukturänderungen erweitert fachliche oder rechtliche Einordnungen.
 
@@ -32,19 +32,47 @@ Sämtliche temporären Ausgaben liegen im Repository-Stamm unter `build/anti-ext
 ./Build.ps1
 ```
 
-Der vollständige Weg prüft zuerst die Bereichsstruktur (`tools/check-structure.ps1`), erzeugt die Markenassets, führt Core-Regressionen und die echten WPF-Komponententests aus, veröffentlicht intern eine eigenständige Windows-EXE und prüft deren Produktmetadaten, temporäre Hotkeyregistrierung und eingebettetes Icon. `dotnet build installer/AntiExtremismusTool.Installer.wixproj -c Release -p:Version=<Version>` erzeugt allein die vollständige unsignierte MSI `AntiExtremismusTool-<Version>.msi` (Name aus `<ReleaseAsset>`) unter `build/anti-extremismus-tool/package/` im Repository-Stamm; Produktname (`<Product>`), Hersteller (`<Company>`) und Version stammen aus `Directory.Build.props`. Danach wird die MSI-Identität geprüft; die Paketausgabe enthält anschließend genau diese MSI.
+Der vollständige Weg prüft zuerst die Bereichsstruktur (`tools/check-structure.ps1`), erzeugt die Markenassets, führt die xUnit-Tests der Stufen 1 bis 3 aus, veröffentlicht intern eine eigenständige Windows-EXE und prüft deren Produktmetadaten, temporäre Hotkeyregistrierung und eingebettetes Icon. `dotnet build installer/AntiExtremismusTool.Installer.wixproj -c Release -p:Version=<Version>` erzeugt allein die vollständige unsignierte MSI `AntiExtremismusTool-<Version>.msi` (Name aus `<ReleaseAsset>`) unter `build/anti-extremismus-tool/package/` im Repository-Stamm; Produktname (`<Product>`), Hersteller (`<Company>`) und Version stammen aus `Directory.Build.props`. Danach wird die MSI-Identität geprüft; die Paketausgabe enthält anschließend genau diese MSI.
 
 Releases-Ablage: Brieftaube ruft den veröffentlichten GitHub-Release nach `<Dokumente>\Releases\Windows\AntiExtremismusTool\` ab; lokale Builds bleiben unter `build/anti-extremismus-tool/`. Dieses Build-Skript legt nichts unter `<Dokumente>\Releases` ab, und es gibt keine dauerhafte `dist/`-Kopie. `-SkipTests` ist nur für eine erneute Verpackung eines unveränderten, bereits geprüften Stands vorgesehen und warnt ausdrücklich; die CI verwendet es nicht.
 
 ## Prüfen
 
+Aus dem Repository-Stamm über den gemeinsamen Baustein `dotnet-tests`:
+
 ```powershell
-./tools/check-structure.ps1
-dotnet run --project tests/AntiExtremismusTool.Tests/AntiExtremismusTool.Tests.csproj -c Release
-dotnet run --project tests/AntiExtremismusTool.UiTests/AntiExtremismusTool.UiTests.csproj -c Release
+pwsh project/tools/dotnet-tests/Test-Stufen.ps1 -Bereich anti-extremismus-tool -Stufe 1
+pwsh project/tools/dotnet-tests/Test-Stufen.ps1 -Bereich anti-extremismus-tool -Stufe 2
+pwsh project/tools/dotnet-tests/Test-Stufen.ps1 -Bereich anti-extremismus-tool -Stufe 3 [-Alle]
+pwsh project/tools/dotnet-tests/Test-Stufen.ps1 -Bereich anti-extremismus-tool -Stufe 4
 ```
 
-Die Strukturprüfung kontrolliert Pflichtdateien, erlaubte Einträge der Bereichswurzel, keine README-, AGENTS-, Regel- oder `.github`-Dateien im Bereich, keine Werkzeugausgaben im Bereich, die maßgebliche Produktversion und alle relativen Linkziele der `UEBERBLICK.md`. Die Core-Suite schützt Katalog, Suchnormalisierung, Kontextsignale, Wissensmigration, unbekannte Zusatzfelder, konkurrierende Änderungen und fehlerhafte Dateien. Die WPF-Suite verwendet die tatsächlichen Ansichten und Handler ohne sichtbares Fenster, Infobereich oder F7. Beide Testprogramme finden ihren Prüfordner von der eigenen Ausgabe unter `build/anti-extremismus-tool/` aus; `dotnet test` gibt es in diesem Bereich nicht. Eigene Testdaten werden nach dem Lauf direkt gelöscht; ein Papierkorb ist nicht erforderlich.
+Geprüft wird mit den xUnit-Projekten `tests/AntiExtremismusTool.Tests` (Core) und `tests/AntiExtremismusTool.UiTests` (echte WPF-Ansichten); jeder Test trägt genau eine Kategorie.
+
+| Stufe | Kategorie | Inhalt |
+| --- | --- | --- |
+| 1 | `Grundlagen` | Katalogbestand (148 Regeln, Herkunft, festgehaltener Kataloghash) und Bereichsstruktur über `tools/check-structure.ps1` |
+| 2 | `Grundtest` | Chattext einordnen, eigene Regel speichern und nach erneutem Laden auswerten – im Core und im echten Hauptfenster |
+| 3 | `Funktion:auswertung` | Vergleich aller Schlüsselwortfälle, Berichtskontexte und Satzvarianten mit der bisherigen Auswertungslogik (`LegacyEngine.cs`, nur Regressionsreferenz), Suchnormalisierung, Wortgrenzen, Trennung regulärer Meldungen, abgewiesene, abgebrochene und langsame Eingaben |
+| 3 | `Funktion:wissensspeicher` | Wissensmigration, unbekannte Zusatzfelder, konkurrierende Änderungen, Sperren und fehlerhafte Dateien ohne Datenverlust |
+| 3 | `Funktion:oberflaeche` | Darstellung der Einordnungen, Wissenseditor, Verwaltung mit Bestätigung und beschädigte Wissensdatei in der echten WPF-Ansicht |
+| 3 | `Funktion:autostart` | Auswahl des Anmeldestarts der MSI (`on`, `off`, `keep`) ohne echte Aufgaben |
+| 4 | `Abnahme` | keine eigenen Tests; Stufe 4 führt die Installer-Abnahme aus (siehe unten) |
+
+Stufe 3 wählt die Einheiten aus `testplan.json` gegen `TEST_BASIS` beziehungsweise `origin/main`; `-Alle` führt alle aus. `Build.ps1` führt vor dem Paketieren alle Tests der Stufen 1 bis 3 mit `dotnet test` aus. Die WPF-Tests verwenden die tatsächlichen Ansichten und Handler ohne sichtbares Fenster, Infobereich oder F7. Alle Tests finden ihren Prüfordner von der eigenen Ausgabe unter `build/anti-extremismus-tool/` aus (`test-runs/`, `ui-component-tests/`); eigene Testdaten werden nach dem Lauf direkt gelöscht, ein Papierkorb ist nicht erforderlich.
+
+Die Strukturprüfung `tools/check-structure.ps1` kontrolliert Pflichtdateien, erlaubte Einträge der Bereichswurzel, keine README-, AGENTS-, Regel- oder `.github`-Dateien im Bereich, keine Werkzeugausgaben im Bereich, die maßgebliche Produktversion und alle relativen Linkziele der `UEBERBLICK.md`.
+
+### Abnahme
+
+Abgenommen wird der Release-Build am echten Ziel; das Ergebnis steht im Abschlussbericht, nicht im Repository.
+
+- [ ] Installation der MSI mit UAC: genau ein Eintrag „AntiExtremismusTool“ unter „Installierte Apps“, Programm unter `C:\Program Files\Solvex\Anti-Extremismus-Tool`; ein früheres Inno-Setup ist still entfernt.
+- [ ] Update von der Vorversion: eigenes Wissen unter `%LOCALAPPDATA%\de.solvex.antiextremismustool` bleibt unverändert erhalten.
+- [ ] Erster Start: Fenster, Infobereich und F7 funktionieren, ein Zweitstart aktiviert das laufende Programm; die Versionsangabe stimmt.
+- [ ] Anmeldestart: `AUTOSTART=1` richtet die Aufgabe ein, `AUTOSTART=0` entfernt sie, ohne Angabe bleibt eine vorhandene Aufgabe erhalten.
+- [ ] Ohne Netz: Einordnung und eigenes Wissen arbeiten vollständig lokal.
+- [ ] Deinstallation entfernt Programm, Startmenüeintrag und Anmeldestart-Aufgabe; eigenes Wissen bleibt erhalten.
 
 ### Installer und Windows-Integration
 

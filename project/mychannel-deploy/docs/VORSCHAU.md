@@ -20,7 +20,7 @@ ersetzt; das alte Bild wird direkt gelöscht.
 Die Dialogvorschauen entstehen aus demselben isolierten WPF-Vertragstest:
 
 ```powershell
-dotnet run --project project/mychannel-deploy/tests/MyChannelDeploy.Core.Tests.csproj -c Release -- --capture-ui-previews build/mychannel-deploy/previews/dialoge
+dotnet run --project project/mychannel-deploy/tests/MyChannelDeploy.UiTests/MyChannelDeploy.UiTests.csproj -c Release -- --capture-ui-previews build/mychannel-deploy/previews/dialoge
 ```
 
 Der Test verwendet eine eigene `Application` mit den tatsächlichen Ressourcen

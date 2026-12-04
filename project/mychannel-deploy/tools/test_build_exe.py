@@ -1,4 +1,4 @@
-"""Kontenfreie Paketierung, Fehlerbehandlung und Bestandsschutz prüfen."""
+"""tools/build_exe.py: kontenfreie Paketierung, Fehlerbehandlung und Bestandsschutz prüfen."""
 import importlib.util
 import json
 from pathlib import Path
