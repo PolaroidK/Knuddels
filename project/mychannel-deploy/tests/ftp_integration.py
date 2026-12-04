@@ -94,7 +94,7 @@ def main():
     server.root = work / "server"
     thread = threading.Thread(target=server.serve_forever, daemon=True); thread.start()
     try:
-        subprocess.run(["dotnet", "run", "--no-build", "--project", str(AREA_ROOT / "tests/MyChannelDeploy.Core.Tests.csproj"), "-c", "Release", "--", "--ftp-fixture", str(server.server_address[1]), str(work)], check=True, timeout=90)
+        subprocess.run(["dotnet", "run", "--no-build", "--project", str(AREA_ROOT / "tests/MyChannelDeploy.Core.Tests.csproj"), "-c", "Release", "--", "--ftp-fixture", str(server.server_address[1]), str(work)], check=True, timeout=90, cwd=AREA_ROOT)
     finally:
         server.shutdown(); server.server_close(); thread.join(timeout=5)
         remove_path(work, fixtures)

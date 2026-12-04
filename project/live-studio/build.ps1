@@ -24,12 +24,13 @@ Push-Location $projectRoot
 try {
     node scripts/check-repository.cjs
     Assert-Exit 'Repository-Regeln, Verweise oder Struktur sind ungültig.'
-    node scripts/verify-packaged-server-default.js
-    Assert-Exit 'Öffentliche SPCast-Sendervorgabe ist ungültig.'
     # npm ci, Firebase-Clientkonfiguration, FFmpeg, Audioengine, Electron-Paket und MSI (WiX-Projekt).
     if (Test-Path -LiteralPath $installerOutput) { Remove-Item -LiteralPath $installerOutput -Recurse -Force }
     dotnet build installer/MischWerkLiveStudio.Installer.wixproj -c Release --no-incremental "-p:Version=$version" -o $installerOutput
     Assert-Exit 'Der MSI-Installer konnte nicht erstellt werden.'
+    # Erst nach npm ci (im MSI-Bau) sind die Abhängigkeiten der Prüfung vorhanden.
+    node scripts/verify-packaged-server-default.js
+    Assert-Exit 'Öffentliche SPCast-Sendervorgabe ist ungültig.'
     $audit= & npm audit --json
     $auditCode=$LASTEXITCODE
     [IO.File]::WriteAllText((Join-Path $buildRoot 'npm-audit-after.json'),($audit -join "`n"),[Text.UTF8Encoding]::new($false))

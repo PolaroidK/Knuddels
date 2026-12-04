@@ -46,7 +46,7 @@ visit(areaRoot);
 // Erlaubte Einträge der Bereichswurzel; keine versionierte dist/ (der Emulator hat keinen dist-Vertrag).
 // Wurzelkatalog (file_catalog.product_root); Emulator/ ist der Komponentenordner der Laufzeit.
 const allowedRootEntries = new Set(['UEBERBLICK.md', 'CHANGELOG.md', 'LICENSE', 'THIRD_PARTY_NOTICES.md', 'licenses',
-    'docs', 'assets', 'tools', 'Emulator', 'installer', 'Directory.Build.props', '.gitignore']);
+    'docs', 'assets', 'tools', 'Emulator', 'installer', 'Directory.Build.props', 'global.json', '.gitignore']);
 for (const entry of fs.readdirSync(areaRoot)) {
     assert(allowedRootEntries.has(entry), 'Unerlaubter Eintrag in der Bereichswurzel: ' + entry);
 }

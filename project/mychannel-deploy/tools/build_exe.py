@@ -101,7 +101,7 @@ def build_installer(output: Path) -> Path:
     subprocess.run(
         ["dotnet", "build", str(INSTALLER_PROJECT), "--configuration", "Release", "--no-incremental",
          f"-p:Version={project_version()}", "--output", str(output), "--nologo"],
-        check=True,
+        check=True, cwd=AREA_ROOT,
     )
     installer = output / release_asset()
     if not installer.is_file():
@@ -158,7 +158,7 @@ def main() -> None:
     BUILD_ROOT.mkdir(parents=True, exist_ok=True)
     if not BUILD_ROOT.resolve().is_relative_to(REPOSITORY_ROOT.resolve()):
         raise ValueError("Der temporäre Buildordner muss im eigenen Repository liegen.")
-    subprocess.run(["dotnet", "run", "--project", str(SOURCE_ROOT.parent / "tests" / "MyChannelDeploy.Core.Tests.csproj"), "--configuration", "Release"], check=True)
+    subprocess.run(["dotnet", "run", "--project", str(SOURCE_ROOT.parent / "tests" / "MyChannelDeploy.Core.Tests.csproj"), "--configuration", "Release"], check=True, cwd=AREA_ROOT)
     version = project_version()
     inputs = source_fingerprints()
     with package_directory() as directory:
