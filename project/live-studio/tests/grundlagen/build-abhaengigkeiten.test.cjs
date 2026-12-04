@@ -7,6 +7,7 @@ const { createRequire } = require("node:module");
 const { EventEmitter } = require("node:events");
 const { spawnSync } = require("node:child_process");
 const { glob } = require("../../tools/node-gyp-glob");
+const { testTools } = require("../hilfen/voraussetzungen.cjs");
 const root = path.resolve(__dirname, "../..");
 
 test("node-gyp-Dateileser erhält Dateien und Reihenfolge; echte Verbraucher wählen Solution oder Make", async () => {
@@ -25,6 +26,7 @@ test("node-gyp-Dateileser erhält Dateien und Reihenfolge; echte Verbraucher wä
       .map(e=>"build/"+e.name);
     assert.deepEqual(await glob("build/*.sln",{expandDirectories:false}),order);
     assert.deepEqual(await glob("build/*.mk",{expandDirectories:false}),["build/A.mk"]);
+    testTools();
     const gypPaths=[require.resolve("node-gyp/package.json"),path.join(root,"../../build/live-studio/test-tools/firebase-cli/node_modules/node-gyp/package.json")];
     const config={target_defaults:{default_configuration:"Release"},variables:{target_arch:"x64",nodedir:work,python:"unused",msbuild_path:"controlled-msbuild.exe"}};
     await fs.writeFile("build/config.gypi",JSON.stringify(config));
