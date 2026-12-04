@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Feste Installation von MischWerk Musikredaktion für alle Benutzer unter Programme\Solvex\Musikredaktion. Anmeldung,
+<!-- Feste Installation von MischWerk Musikredaktion für alle Benutzer unter Programme\Solvex\MischWerk Musikredaktion. Anmeldung,
      Einstellungen, Musik und Arbeitsstände unter %LOCALAPPDATA%\de.solvex.musikredaktion, HKCU\Software\de.solvex.musikredaktion
      und im Musikordner gehören nicht zur Installation und bleiben bei Update und Deinstallation erhalten. -->
 <Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
@@ -57,7 +57,7 @@
 
     <StandardDirectory Id="ProgramFiles64Folder">
       <Directory Id="SOLVEXFOLDER" Name="Solvex">
-        <Directory Id="INSTALLFOLDER" Name="Musikredaktion" />
+        <Directory Id="INSTALLFOLDER" Name="$(var.ProductName)" />
       </Directory>
     </StandardDirectory>
     <StandardDirectory Id="ProgramMenuFolder" />

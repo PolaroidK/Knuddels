@@ -3,7 +3,7 @@
 ## Installation
 
 Der Installer MischWerk-Live-Studio-<Version>.msi installiert für alle Benutzer unter
-C:\Program Files\Solvex\Live-Studio. Eine frühere Installation mit der Setup-EXE (bis Version 1.1 unter
+C:\Program Files\Solvex\MischWerk Live Studio. Eine frühere Installation mit der Setup-EXE (bis Version 1.1 unter
 C:\Program Files\MischWerk) entfernt er dabei still selbst. Das Programm heißt MischWerk Live Studio. Nur der
 Installer benötigt Administratorrechte. Updates erfolgen über die neue MSI; persönliche Profile bleiben erhalten.
 Deinstallation: Windows-Einstellungen > Apps > Installierte Apps > MischWerk Live Studio.

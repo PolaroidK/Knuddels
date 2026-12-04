@@ -52,7 +52,7 @@ test('appId, UpgradeCode und Hersteller sind ausdrücklich festgelegt', () => {
 });
 
 test('Fester Installationsort für alle Benutzer, Verknüpfungen mit der AppUserModelID der appId', () => {
-  assert.match(wxs, /<StandardDirectory Id="ProgramFiles64Folder">\s*<Directory Id="SOLVEXFOLDER" Name="Solvex">\s*<Directory Id="INSTALLFOLDER" Name="Live-Studio"/);
+  assert.match(wxs, /<StandardDirectory Id="ProgramFiles64Folder">\s*<Directory Id="SOLVEXFOLDER" Name="Solvex">\s*<Directory Id="INSTALLFOLDER" Name="\$\(var\.ProductName\)"/);
   for (const shortcut of ['StartMenuShortcut', 'DesktopShortcut']) {
     const element = new RegExp(`<Shortcut Id="${shortcut}"[^>]*>\\s*<ShortcutProperty Key="System\\.AppUserModel\\.ID" Value="${APP_ID.replace(/\./g, '\\.')}" />`);
     assert.match(wxs, element, shortcut);

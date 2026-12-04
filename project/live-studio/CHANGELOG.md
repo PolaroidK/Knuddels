@@ -2,6 +2,7 @@
 
 ## Noch nicht veröffentlicht
 
+- Neuer Installationsordner `C:\Program Files\Solvex\MischWerk Live Studio` (bisher `C:\Program Files\Solvex\Live-Studio`), benannt nach dem Produktnamen. Das Update über den unveränderten UpgradeCode entfernt die bisherige Installation samt altem Ordner; Start- und Desktopverknüpfung zeigen danach auf den neuen Ort, Profile bleiben erhalten.
 - Die Lizenztexte von .NET, NAudio, SoundFlow/WebRTC und FFmpeg liegen unter `licenses/` statt verstreut unter `audio-engine/`; das Paket übernimmt sie von dort unter unveränderten Namen. Die .NET- und SoundFlow-Hinweise entsprechen jetzt wieder bytegenau den Originaltexten der Pakete (zuvor fehlten Leerzeichen am Zeilenende, das Byte-Order-Mark und eine Leerzeile am Ende). Publish der Audioengine und Paketprüfung sichern die Gleichheit der Texte mit den tatsächlich verwendeten Paketen ab.
 
 - Lokale Altbestände werden beim Quellstart nach `.local/live-studio/` übernommen, ohne bestehende Ziele zu überschreiben.

@@ -6,7 +6,7 @@
     Installiert den veröffentlichten Inno-Starter (bis 1.2 nur für das Konto, Eintrag
     {9E87C1D6-EEB0-4CC5-BB93-56AC18A4B293}_is1 in HKCU) mit eingerichtetem Autostart, danach die MSI. Erwartet wird:
     das frühere Setup ist still entfernt, genau ein Eintrag „MischWerk Musikredaktion“ besteht, der Autostart zeigt unter
-    der Kennung de.solvex.musikredaktion auf Programme\Solvex\Musikredaktion. Die anschließende Deinstallation entfernt
+    der Kennung de.solvex.musikredaktion auf Programme\Solvex\MischWerk Musikredaktion. Die anschließende Deinstallation entfernt
     Programm, Eintrag und Autostart.
 #>
 [CmdletBinding()]
@@ -24,7 +24,7 @@ $Msi = (Resolve-Path -LiteralPath $Msi).Path
 $oldKey = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\{9E87C1D6-EEB0-4CC5-BB93-56AC18A4B293}_is1'
 $runKey = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run'
 $product = 'MischWerk Musikredaktion'
-$install = Join-Path $env:ProgramFiles 'Solvex\Musikredaktion'
+$install = Join-Path $env:ProgramFiles 'Solvex\MischWerk Musikredaktion'
 $expectedAutostart = '"' + (Join-Path $install 'MischWerk.Musikredaktion.exe') + '" --tray'
 
 function Get-Entry {

@@ -41,7 +41,7 @@ Du benötigst **Windows x64 ab Build 19041**, ein bereitgestelltes Firebase-Kont
 Das Repository ist privat. Für den Download benötigst du eine GitHub-Zugriffsberechtigung.
 
 1. [MischWerk-Live-Studio-Setup.exe herunterladen](https://github.com/PolaroidK/Knuddels/releases/download/live-studio/v1.1/MischWerk-Live-Studio-Setup.exe).
-2. Installer starten und die Administratorabfrage bestätigen. Ab Version 1.2 ist der Installer eine MSI (`MischWerk-Live-Studio-<Version>.msi`) mit dem festen Installationspfad **`C:\Program Files\Solvex\Live-Studio`**. Eine bisherige Installation mit der Setup-EXE (bis Version 1.1 unter `C:\Program Files\MischWerk`) entfernt die MSI dabei selbst und still; Profile bleiben erhalten, unter „Installierte Apps“ steht danach nur noch ein Eintrag.
+2. Installer starten und die Administratorabfrage bestätigen. Ab Version 1.2 ist der Installer eine MSI (`MischWerk-Live-Studio-<Version>.msi`) mit dem festen Installationspfad **`C:\Program Files\Solvex\MischWerk Live Studio`** (Version 1.2 noch unter `C:\Program Files\Solvex\Live-Studio`; das Update entfernt diesen Ordner). Eine bisherige Installation mit der Setup-EXE (bis Version 1.1 unter `C:\Program Files\MischWerk`) entfernt die MSI dabei selbst und still; Profile bleiben erhalten, unter „Installierte Apps“ steht danach nur noch ein Eintrag.
 3. Über Startmenü oder Desktop-Verknüpfung öffnen. Im normalen Betrieb sind keine Administratorrechte nötig.
 
 Updates erfolgen mit dem neuen Installer. Persönliche Profile, Zugänge und Einstellungen bleiben erhalten. Auch die Deinstallation über die Windows-Einstellungen behält den Profilspeicher. Der Installer ist entsprechend der Projektentscheidung **nicht digital signiert**; ausgeliefert wird ausschließlich der Installer.
