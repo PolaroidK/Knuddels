@@ -1,4 +1,10 @@
 name: MyChannel Deploy Windows
+# Prüfweg (Job check): Python-Strukturtest und Stufen 1 bis 3 über den Baustein dotnet-tests; Stufe 3 wählt die
+# Funktionseinheiten aus testplan.json gegen den vorherigen Stand (Baustein testauswahl), ohne Vergleichsstand alle.
+# Release-Weg: nur per workflow_dispatch auf dem Bereichstag (Use workflow from: Tag mychannel-deploy/v<Version>).
+# Prüft den Tag, führt den Prüfweg vollständig aus, baut die MSI selbst mit Stufe 4 (Abnahme-Tests und
+# Installer-Abnahme, Baustein windows-release), prüft die installierte Anwendung mit installer_integration.py und
+# veröffentlicht nur mit publish=true genau diese MSI. Artefakte anderer Läufe werden nicht übernommen.
 on:
   push:
     branches: [main]
@@ -6,12 +12,14 @@ on:
       - 'project/mychannel-deploy/**'
       - 'project/tools/dotnet-tests/**'
       - 'project/tools/select_tests.py'
+      - 'project/tools/windows-release/Test-WindowsInstaller.ps1'
       - '.github/workflows/mychannel-deploy-windows.yml'
   pull_request:
     paths:
       - 'project/mychannel-deploy/**'
       - 'project/tools/dotnet-tests/**'
       - 'project/tools/select_tests.py'
+      - 'project/tools/windows-release/Test-WindowsInstaller.ps1'
       - '.github/workflows/mychannel-deploy-windows.yml'
   workflow_dispatch:
     inputs:
@@ -20,136 +28,152 @@ on:
         required: false
         type: string
       publish:
-        description: Auf dem Tag den GitHub-Release veröffentlichen; ohne Haken kein Release
+        description: Auf dem Tag den GitHub-Release veröffentlichen; ohne Haken nur Abnahmelauf
         type: boolean
         default: false
 permissions:
   contents: read
-# Der Release wartet auf den vollständigen Main-Lauf seines Commits; deshalb nur Läufe desselben Pull Requests ablösen.
 concurrency:
-  group: mychannel-deploy-windows-${{ github.event.pull_request.number || github.run_id }}
-  cancel-in-progress: true
+  group: mychannel-deploy-windows-${{ github.ref }}
+  cancel-in-progress: ${{ !startsWith(github.ref, 'refs/tags/') }}
 jobs:
-  verify:
-    if: ${{ !startsWith(github.ref, 'refs/tags/mychannel-deploy/v') }}
+  check:
+    name: Stufen 1 bis 3
     runs-on: windows-latest
     timeout-minutes: 30
     defaults:
       run:
         shell: pwsh
     env:
+      # Vergleichsstand der Testauswahl; lauter Nullen wählen alle Einheiten (neuer Branch, Release, manueller Lauf).
       TEST_BASIS: ${{ github.event_name == 'push' && github.event.before || github.event_name == 'pull_request' && github.event.pull_request.base.sha || '0' }}
     steps:
+      # Die Testauswahl braucht die Historie bis zum Vergleichsstand.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          persist-credentials: false
           fetch-depth: 0
+          persist-credentials: false
       - uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5.4.0
         with:
           global-json-file: project/mychannel-deploy/global.json
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
         with:
           python-version: '3.14'
-      - name: Bereichsstruktur, Paketierungsfehler und Geheimnisgrenzen prüfen
-        run: |
-          python -B -m unittest discover -s project/mychannel-deploy/tests/grundlagen -t project/mychannel-deploy
-          if ($LASTEXITCODE) { exit $LASTEXITCODE }
-          python -B -m unittest discover -s project/mychannel-deploy/tools -p "test_*.py"
-          if ($LASTEXITCODE) { exit $LASTEXITCODE }
-          python -B -m unittest discover -s project/mychannel-deploy/tools/ci -p "test_*.py"
-      - name: Teststufen 1 bis 3 (Baustein dotnet-tests)
-        run: |
-          foreach ($stufe in 1..3) {
-            ./project/tools/dotnet-tests/Test-Stufen.ps1 -Bereich mychannel-deploy -Stufe $stufe
-            if ($LASTEXITCODE) { exit $LASTEXITCODE }
-          }
-      - name: Core-Tests und kontenfreie MSI bauen (WiX aus NuGet)
-        run: python project/mychannel-deploy/tools/build_exe.py
+      - name: Stufe 1 – Bereichsstruktur (Python)
+        run: python -B -m unittest discover -s project/mychannel-deploy/tests/grundlagen -t project/mychannel-deploy
+      - name: Stufe 1 – Grundlagen
+        run: ./project/tools/dotnet-tests/Test-Stufen.ps1 -Bereich mychannel-deploy -Stufe 1
+      - name: Stufe 2 – Grundtest
+        run: ./project/tools/dotnet-tests/Test-Stufen.ps1 -Bereich mychannel-deploy -Stufe 2
+      - name: Stufe 3 – geänderte Funktionen
+        run: ./project/tools/dotnet-tests/Test-Stufen.ps1 -Bereich mychannel-deploy -Stufe 3
       - name: WPF-Vorschau ohne Benutzerprofil aufnehmen
         run: python project/mychannel-deploy/tools/capture_preview.py
-      - name: Installer gegen Quellnachweis prüfen
-        run: python project/mychannel-deploy/tools/build_exe.py --verify-release
-      # Der Schrittname ist der Installationsnachweis, den verified-candidate.py vor dem Release verlangt.
-      - name: Installation, Start, Update und Deinstallation isoliert prüfen
-        timeout-minutes: 15
-        run: |
-          ./project/tools/windows-release/Test-WindowsInstaller.ps1 -Bereich mychannel-deploy
-          python project/mychannel-deploy/tests/installer_integration.py
-          if ($LASTEXITCODE -ne 0) { throw 'Die Installationsprüfung der MSI ist fehlgeschlagen.' }
-      - name: Installer für passenden Versionstag vormerken
-        if: github.ref == 'refs/heads/main'
-        id: candidate
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: python project/mychannel-deploy/tools/ci/verified-candidate.py mark
-      - name: Tatsächlich installierten Releasekandidaten übergeben
-        if: steps.candidate.outputs.release_ready == 'true'
-        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
-        with:
-          name: MyChannel-Deploy-Installer
-          path: build/mychannel-deploy/dist/*
-          if-no-files-found: error
-          overwrite: true
-          retention-days: 1
       - name: Quellen des Bereichs unverändert bestätigen
-        run: git diff --exit-code -- project/mychannel-deploy
+        run: |
+          $changes = git status --porcelain --untracked-files=all -- project/mychannel-deploy
+          if ($LASTEXITCODE -ne 0) { throw 'Git-Status konnte nicht gelesen werden.' }
+          if ($changes) { throw "Die Prüfung hat Dateien im Bereich erzeugt oder verändert: $changes" }
+
+  tag:
+    name: Bereichstag prüfen
+    if: github.event_name == 'workflow_dispatch' && startsWith(github.ref, 'refs/tags/mychannel-deploy/v')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      RELEASE_TAG: ${{ inputs.tag }}
+    steps:
+      - name: Lauf auf dem Bereichstag verlangen
+        run: |
+          if [ "$GITHUB_REF" != "refs/tags/$RELEASE_TAG" ]; then
+            echo "Den Lauf auf dem Tag $RELEASE_TAG starten, damit Prüfung und Build denselben Stand nutzen." >&2
+            exit 1
+          fi
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Versionsstelle und Release-Notes am Tag prüfen (Baustein release-stand)
+        run: python3 -B project/tools/release_state.py --root . --area mychannel-deploy --tag "$RELEASE_TAG" --release
 
   release:
-    # Release nur manuell per workflow_dispatch auf dem Tag; Tag-Pushes starten keinen Lauf.
-    if: github.event_name == 'workflow_dispatch' && inputs.publish && startsWith(github.ref, 'refs/tags/mychannel-deploy/v') && github.ref_name == inputs.tag
+    name: Stufe 4, MSI bauen und installierte Anwendung prüfen
+    needs: tag
     runs-on: windows-latest
-    timeout-minutes: 30
-    concurrency:
-      group: mychannel-deploy-release-${{ github.ref }}
-      cancel-in-progress: false
-    permissions:
-      contents: write
-      actions: read
+    timeout-minutes: 45
     defaults:
       run:
         shell: pwsh
+    env:
+      RELEASE_TAG: ${{ inputs.tag }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5.4.0
+        with:
+          global-json-file: project/mychannel-deploy/global.json
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
         with:
           python-version: '3.14'
-      - name: Vollständigen Main-Build mit erfolgreicher Installation nachweisen
-        id: proof
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: python project/mychannel-deploy/tools/ci/verified-candidate.py wait
+      - name: Stufe 4 – Abnahme-Tests, MSI aus dem Stand des Tags, Installation, Update und Deinstallation (Bausteine dotnet-tests und windows-release)
+        run: ./project/tools/dotnet-tests/Test-Stufen.ps1 -Bereich mychannel-deploy -Stufe 4
+      - name: Installierte Anwendung prüfen (WPF-Laufzeit, Hintergrundstart, Autostart, Deinstallation mit Datenerhalt)
+        timeout-minutes: 15
+        run: |
+          $version = $env:RELEASE_TAG -replace '^mychannel-deploy/v', ''
+          python project/mychannel-deploy/tests/installer_integration.py --installer "build/mychannel-deploy/installer-abnahme/$version/MyChannel-Deploy-$version.msi"
+          if ($LASTEXITCODE -ne 0) { throw 'Die Prüfung der installierten Anwendung ist fehlgeschlagen.' }
+      - name: Geprüfte MSI zur Auslieferung zusammenstellen
+        run: |
+          $version = $env:RELEASE_TAG -replace '^mychannel-deploy/v', ''
+          $delivery = (New-Item -ItemType Directory -Path build/mychannel-deploy/delivery -Force).FullName
+          Copy-Item -LiteralPath "build/mychannel-deploy/installer-abnahme/$version/MyChannel-Deploy-$version.msi" -Destination $delivery
+          $changes = git status --porcelain --untracked-files=all -- project/mychannel-deploy
+          if ($LASTEXITCODE -ne 0 -or $changes) { throw "Der Build hat Dateien im Bereich erzeugt oder verändert: $changes" }
+      - name: Geprüfte Auslieferung kurzzeitig bereitstellen
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        with:
+          name: mychannel-deploy-delivery
+          path: build/mychannel-deploy/delivery/
+          if-no-files-found: error
+          retention-days: 1
+
+  publish:
+    name: GitHub-Release anlegen
+    if: inputs.publish
+    needs: [check, release]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    env:
+      RELEASE_TAG: ${{ inputs.tag }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
         with:
-          name: MyChannel-Deploy-Installer
-          path: build/mychannel-deploy/dist
-          run-id: ${{ steps.proof.outputs.run_id }}
-          github-token: ${{ github.token }}
-      - name: Übergebenes Paket erneut prüfen
-        run: python project/mychannel-deploy/tools/build_exe.py --verify-release
-      - name: Ausschließlich geprüften Installer veröffentlichen
+          name: mychannel-deploy-delivery
+          path: build/mychannel-deploy/delivery
+      - name: Release mit Release-Notes und MSI anlegen
         env:
           GH_TOKEN: ${{ github.token }}
-          GH_REPO: ${{ github.repository }}
-          RELEASE_TAG: ${{ github.ref_name }}
         run: |
-          $ErrorActionPreference = 'Stop'
-          $manifest = Get-Content build/mychannel-deploy/dist/release-manifest.json -Raw | ConvertFrom-Json
-          if ($env:RELEASE_TAG -cne "mychannel-deploy/v$($manifest.version)" -or $manifest.embeddedProfiles -ne $false) { throw 'Unzulässige Auslieferung.' }
-          # Asset-Name ist <ReleaseAsset> aus Directory.Build.props (MyChannel-Deploy-<Version>.msi).
-          [xml]$props = Get-Content project/mychannel-deploy/Directory.Build.props -Raw
-          $asset = $props.Project.PropertyGroup.ReleaseAsset.Replace('$(Version)', $manifest.version)
-          if ($manifest.asset -cne $asset) { throw 'Der Nachweis gehört nicht zur Auslieferung aus <ReleaseAsset>.' }
-          $msi = "build/mychannel-deploy/dist/$asset"
-          if ((Get-FileHash -LiteralPath $msi -Algorithm SHA256).Hash.ToLowerInvariant() -ne $manifest.sha256) { throw 'Auslieferung wurde verändert.' }
-          gh release create $env:RELEASE_TAG $msi --verify-tag --title "MyChannel Deploy $($manifest.version)" --notes-file project/mychannel-deploy/docs/RELEASE_NOTES.md
-          if ($LASTEXITCODE -ne 0) { throw 'Veröffentlichung fehlgeschlagen; bestehende Releases werden nicht überschrieben.' }
-      - name: Veröffentlichtes Asset mit der geprüften MSI abgleichen (Baustein release-abgleich)
+          set -euo pipefail
+          if gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo 'Der Release existiert bereits; vorhandene Dateien bleiben unverändert.' >&2
+            exit 1
+          fi
+          version="${RELEASE_TAG#mychannel-deploy/v}"
+          msi="build/mychannel-deploy/delivery/MyChannel-Deploy-$version.msi"
+          test -f "$msi"
+          gh release create "$RELEASE_TAG" "$msi" --verify-tag --title "MyChannel Deploy $version" --notes-file project/mychannel-deploy/docs/RELEASE_NOTES.md --repo "$GITHUB_REPOSITORY"
+      - name: Veröffentlichte Assets mit der gebauten MSI abgleichen (Baustein release-abgleich)
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: |
-          $manifest = Get-Content build/mychannel-deploy/dist/release-manifest.json -Raw | ConvertFrom-Json
-          $files = @("build/mychannel-deploy/dist/$($manifest.asset)")
-          python -B project/tools/release_assets.py --repo $env:GITHUB_REPOSITORY --tag $env:GITHUB_REF_NAME @files
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          set -euo pipefail
+          version="${RELEASE_TAG#mychannel-deploy/v}"
+          python3 -B project/tools/release_assets.py --repo "$GITHUB_REPOSITORY" --tag "$RELEASE_TAG" "build/mychannel-deploy/delivery/MyChannel-Deploy-$version.msi"

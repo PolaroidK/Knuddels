@@ -3,6 +3,7 @@ on:
   workflow_run:
     # Genau die Workflows mit Artefakt-Uploads; die Stammprüfung vergleicht diese Liste mit den Workflow-Dateien.
     workflows:
+      - 'AntiExtremismusTool Windows'
       - 'K-UserAppEmulator – Release'
       - 'MischWerk Live Studio – Release'
       - 'Musikredaktion prüfen und paketieren'

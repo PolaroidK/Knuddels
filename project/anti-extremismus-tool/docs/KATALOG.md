@@ -1,6 +1,6 @@
 # Kataloggrundlage und Grenzen
 
-`data/catalog.json` enthält 148 übernommene Einträge: 114 Katalogkategorien, 17 Einträge des Moderationskatalogs, 13 Wissensregeln und vier Fallwissenseinträge. Ein referenzieller Eintrag ohne Suchauslöser bleibt ebenfalls erhalten. Die JSON-Datei ist die einzige gepflegte eingebettete Datenquelle.
+`contracts/catalog.json` enthält 148 übernommene Einträge: 114 Katalogkategorien, 17 Einträge des Moderationskatalogs, 13 Wissensregeln und vier Fallwissenseinträge. Ein referenzieller Eintrag ohne Suchauslöser bleibt ebenfalls erhalten. Die JSON-Datei ist die einzige gepflegte eingebettete Datenquelle.
 
 Die Inhalte stammen aus dem vorhandenen Projektbestand. Bei diesem Produktumbau wurden keine neuen rechtlichen oder fachlichen Regeln eingeführt. Schlüsselwörter, Muster, Fachbegriffe, Begründungen, Quellen, Katalogstufen, AET-Relevanz und feste Katalogentscheidungen sind erhalten. Die Herkunftsbezeichnungen sind Projektangaben, keine Behauptung einer erneuten externen Verifizierung.
 

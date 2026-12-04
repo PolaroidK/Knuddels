@@ -18,7 +18,7 @@
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
       <PrivateAssets>all</PrivateAssets>
     </PackageReference>
-    <ProjectReference Include="../../src/MyChannelDeploy.csproj" />
+    <ProjectReference Include="../../src/MyChannelDeploy/MyChannelDeploy.csproj" />
     <Compile Include="../TestWorkspace.cs" Link="TestWorkspace.cs" />
     <Using Include="Xunit" />
   </ItemGroup>

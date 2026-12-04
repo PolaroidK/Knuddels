@@ -16,7 +16,7 @@ def main():
     args = parser.parse_args()
     output = BUILD_ROOT / "previews/dashboard-beispiel.png"
     output.parent.mkdir(parents=True, exist_ok=True)
-    subprocess.run(["dotnet", "build", str(AREA_ROOT / "src/MyChannelDeploy.csproj"), "-c", "Release", "--nologo"], check=True, cwd=AREA_ROOT)
+    subprocess.run(["dotnet", "build", str(AREA_ROOT / "src/MyChannelDeploy/MyChannelDeploy.csproj"), "-c", "Release", "--nologo"], check=True, cwd=AREA_ROOT)
     executable = BUILD_ROOT / "bin/MyChannelDeploy/Release/net10.0-windows/MyChannel Deploy.exe"
     if output.exists(): remove_path(output, BUILD_ROOT)
     subprocess.run([str(executable), "--capture-preview", str(output)], check=True, timeout=60)

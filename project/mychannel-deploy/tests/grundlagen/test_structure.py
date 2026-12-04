@@ -14,10 +14,10 @@ ALLOWED_ROOT_ENTRIES = {
 REQUIRED_FILES = [
     "UEBERBLICK.md", "Directory.Build.props", "CHANGELOG.md", "docs/RELEASE_NOTES.md",
     "docs/ENTWICKLUNG.md", "docs/BEDIENUNG.md", "docs/ARCHITEKTUR.md", "docs/VORSCHAU.md",
-    "src/MyChannelDeploy.csproj", "tests/MyChannelDeploy.Tests/MyChannelDeploy.Tests.csproj",
+    "src/MyChannelDeploy/MyChannelDeploy.csproj", "tests/MyChannelDeploy.Tests/MyChannelDeploy.Tests.csproj",
     "tests/MyChannelDeploy.UiTests/MyChannelDeploy.UiTests.csproj", "testplan.json",
     "installer/MyChannelDeploy.Installer.wixproj", "installer/Package.wxs",
-    "tools/build_exe.py", "tools/ci/verified-candidate.py",
+    "tests/installer_integration.py", "tools/capture_preview.py", "tools/remove_path.py",
 ]
 # README und AGENTS mit beliebiger Endung; vorgeschriebene Namen wie docs/screenshots/readme-vorschau.jpg bleiben erlaubt.
 FORBIDDEN_NAMES = re.compile(r"^(README(\..*)?|AGENTS(\..*)?|agent-rules\.json|agents-rules\.json|\.github)$", re.IGNORECASE)
@@ -41,7 +41,7 @@ class AreaStructureTests(unittest.TestCase):
         self.assertEqual(AREA_ROOT.relative_to(toplevel).as_posix(), AREA)
 
     def test_windows_share_one_frame(self):
-        windows = [path for path in (AREA_ROOT / "src").glob("*.xaml") if "<Window " in path.read_text(encoding="utf-8")]
+        windows = [path for path in (AREA_ROOT / "src/MyChannelDeploy").glob("*.xaml") if "<Window " in path.read_text(encoding="utf-8")]
         self.assertTrue(windows, "Keine Fenster gefunden.")
         for path in windows:
             text = path.read_text(encoding="utf-8")
@@ -72,6 +72,10 @@ class AreaStructureTests(unittest.TestCase):
         for entry in AREA_ROOT.iterdir():
             self.assertIn(entry.name, ALLOWED_ROOT_ENTRIES, f"Unerlaubter Eintrag in der Bereichswurzel: {entry.name}")
         self.assertFalse((AREA_ROOT / "project").exists(), "Die frühere innere project/-Ebene ist aufgelöst.")
+        # .NET-Komponenten liegen je Projekt unter src/<Projekt>/; der frühere Bauweg build_exe.py mit Releasekandidat ist abgelöst.
+        self.assertEqual(sorted(p.name for p in (AREA_ROOT / "src").iterdir()), ["MyChannelDeploy"])
+        for former in ("tools/build_exe.py", "tools/ci"):
+            self.assertFalse((AREA_ROOT / former).exists(), f"Abgelöst: {former}")
 
     def test_required_files_are_versioned(self):
         files = versioned_files()

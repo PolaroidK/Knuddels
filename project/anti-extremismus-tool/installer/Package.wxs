@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Feste Installation von AntiExtremismusTool (AET) für alle Benutzer unter Programme\Solvex\Anti-Extremismus-Tool
-     (Ordnername bewusst abweichend vom Produktnamen AntiExtremismusTool).
+<!-- Feste Installation von AntiExtremismusTool (AET) für alle Benutzer unter Programme\Solvex\<Product>, also
+     Programme\Solvex\AntiExtremismusTool. Bis Version 1.1 lag die Installation unter Programme\Solvex\Anti-Extremismus-Tool;
+     MajorUpgrade entfernt die Vorversion vor dem Kopieren vollständig, der Anmeldestart wird auf den neuen Ordner übernommen.
      Eigenes Wissen unter %LOCALAPPDATA%\de.solvex.antiextremismustool gehört nicht zur Installation und bleibt bei
      Update und Deinstallation erhalten; die Anwendung übernimmt frühere Datenordner beim ersten Start selbst. -->
 <Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
@@ -58,7 +59,7 @@
 
     <StandardDirectory Id="ProgramFiles64Folder">
       <Directory Id="SOLVEXFOLDER" Name="Solvex">
-        <Directory Id="INSTALLFOLDER" Name="Anti-Extremismus-Tool">
+        <Directory Id="INSTALLFOLDER" Name="$(var.ProductName)">
           <Directory Id="LICENSEFOLDER" Name="Lizenzen" />
         </Directory>
       </Directory>

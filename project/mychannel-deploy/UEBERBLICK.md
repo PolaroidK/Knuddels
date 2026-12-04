@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="src/assets/mychannel_deploy_icon.png" alt="MyChannel Deploy – Upload- und Serversymbol" width="180">
+  <img src="src/MyChannelDeploy/assets/mychannel_deploy_icon.png" alt="MyChannel Deploy – Upload- und Serversymbol" width="180">
 </p>
 
 # MyChannel Deploy
@@ -48,8 +48,8 @@ Ab Version 1.2 heißt die Auslieferung `MyChannel-Deploy-<Version>.msi`.
 Das Repository ist privat; der Download benötigt ein berechtigtes GitHub-Konto.
 Der Installer enthält keine FTP-Konten; eigene Profile werden nach der
 Installation lokal eingerichtet oder aus der privaten Quelle übernommen.
-Die Ausgabe liegt lokal unter `build/mychannel-deploy/dist/MyChannel-Deploy-<Version>.msi`
-(im Repository-Stamm). Der Installer ist bisher nicht Authenticode-signiert.
+Ein lokaler Build legt die MSI unter `build/mychannel-deploy/package/MyChannel-Deploy-<Version>.msi`
+(im Repository-Stamm) ab. Der Installer ist bisher nicht Authenticode-signiert.
 
 ## Erste Schritte
 
@@ -107,10 +107,10 @@ gelten aus dem Repository-Stamm, temporäre Ausgaben entstehen ausschließlich
 unter `build/mychannel-deploy/`:
 
 ```powershell
-dotnet run --project project/mychannel-deploy/src/MyChannelDeploy.csproj
-python project/mychannel-deploy/tools/build_exe.py
-python project/mychannel-deploy/tools/build_exe.py --verify-release
-dotnet build project/mychannel-deploy/installer/MyChannelDeploy.Installer.wixproj -c Release -p:Version=1.2
+dotnet run --project project/mychannel-deploy/src/MyChannelDeploy/MyChannelDeploy.csproj
+pwsh project/tools/dotnet-tests/Test-Stufen.ps1 -Bereich mychannel-deploy -Stufe 1
+pwsh project/tools/dotnet-tests/Test-Stufen.ps1 -Bereich mychannel-deploy -Stufe 2
+dotnet build project/mychannel-deploy/installer/MyChannelDeploy.Installer.wixproj -c Release -p:Version=1.2 -o build/mychannel-deploy/package
 ```
 
 Die App beim Entwickeln mit echten gespeicherten Zuordnungen startet deren

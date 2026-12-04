@@ -36,7 +36,7 @@ Das Schließen des Fensters hält AET im Infobereich bereit. Dort lässt es sich
 Voraussetzung ist **Windows 11 mit 64 Bit**; für die Installation sind Administratorrechte erforderlich. Die .NET-Laufzeit ist im Installer enthalten. Für die Nutzung brauchst du keine Entwicklungswerkzeuge, PowerShell, KI-Anbindung oder Internetverbindung.
 
 1. Aus dem neuesten Release **AntiExtremismusTool <Version>** (Tag `anti-extremismus-tool/v<Version>`) unter [Releases](https://github.com/PolaroidK/Knuddels/releases) die unsignierte MSI `AntiExtremismusTool-<Version>.msi` herunterladen. Version 1.0 wurde noch als `AntiExtremismusTool-Setup-1.0.exe` ausgeliefert.
-2. Die MSI öffnen und die Windows-Abfrage für die Installation bestätigen. Installiert wird für alle Benutzer nach `C:\Program Files\Solvex\Anti-Extremismus-Tool`; eine Installation des früheren Setups (bis Version 1.0) entfernt der Installer dabei selbst.
+2. Die MSI öffnen und die Windows-Abfrage für die Installation bestätigen. Installiert wird für alle Benutzer nach `C:\Program Files\Solvex\AntiExtremismusTool`; eine Installation unter `Solvex\Anti-Extremismus-Tool` (bis Version 1.1) oder des früheren Setups (bis Version 1.0) entfernt der Installer dabei selbst.
 3. Für den Anmeldestart im Infobereich die MSI stattdessen mit `msiexec /i AntiExtremismusTool-<Version>.msi AUTOSTART=1` installieren; ein bereits eingerichteter Anmeldestart wird übernommen.
 4. AntiExtremismusTool über das Startmenü öffnen.
 
@@ -63,19 +63,19 @@ Eine beschädigte Wissensdatei oder ein zu langsames Muster erzeugt eine sichtba
 
 ## Entwicklung
 
-Für einen Quellbuild werden **Windows x64**, das **.NET 10 SDK** und **PowerShell 7** benötigt; das WiX Toolset kommt als NuGet-Paket über das Installer-Projekt, lokal installierte Installer-Werkzeuge sind nicht nötig; private Schlüssel, GitHub-Secrets oder eine Anmeldung sind nicht nötig. Arbeitsverzeichnis für die Build-Befehle ist `project/anti-extremismus-tool`; die Skripte unter `tools/` lösen ihre Pfade selbst auf und können von überall aufgerufen werden. Submodule werden für diesen Bereich nicht benötigt.
+Für einen Quellbuild werden **Windows x64**, das **.NET 10 SDK** und **PowerShell 7** benötigt; das WiX Toolset kommt als NuGet-Paket über das Installer-Projekt, lokal installierte Installer-Werkzeuge sind nicht nötig; private Schlüssel, GitHub-Secrets oder eine Anmeldung sind nicht nötig. Arbeitsverzeichnis für die Befehle ist `project/anti-extremismus-tool`; die Skripte unter `tools/` lösen ihre Pfade selbst auf und können von überall aufgerufen werden. Submodule werden für diesen Bereich nicht benötigt.
 
 ```powershell
 git clone https://github.com/PolaroidK/Knuddels.git
 cd Knuddels/project/anti-extremismus-tool
 pwsh ../tools/dotnet-tests/Test-Stufen.ps1 -Bereich anti-extremismus-tool -Stufe 1
 pwsh ../tools/dotnet-tests/Test-Stufen.ps1 -Bereich anti-extremismus-tool -Stufe 2
-./Build.ps1
+dotnet build installer/AntiExtremismusTool.Installer.wixproj -c Release -p:Version=1.1 -o ../../build/anti-extremismus-tool/package
 ```
 
-Für einen festgelegten Stand `git clone --branch anti-extremismus-tool/v1.0 https://github.com/PolaroidK/Knuddels.git` verwenden. Der Build prüft die Bereichsstruktur, die xUnit-Tests, die veröffentlichte EXE und die MSI `AntiExtremismusTool-<Version>.msi` unter `build/anti-extremismus-tool/package/`. Installation, Update und Deinstallation prüft die gemeinsame Installer-Abnahme nur auf einem GitHub-Runner. Releases-Ablage: Brieftaube ruft den veröffentlichten GitHub-Release nach `<Dokumente>\Releases\Windows\AntiExtremismusTool\` ab; lokale Builds bleiben unter `build/anti-extremismus-tool/`.
+Für einen festgelegten Stand `git clone --branch anti-extremismus-tool/v1.0 https://github.com/PolaroidK/Knuddels.git` verwenden. Stufe 1 prüft Katalog und Bereichsstruktur, Stufe 2 den Grundtest; der Build erzeugt die MSI `AntiExtremismusTool-<Version>.msi` unter `build/anti-extremismus-tool/package/`. Veröffentlichte EXE und MSI prüft Stufe 4; Installation, Update und Deinstallation prüft die gemeinsame Installer-Abnahme nur auf einem GitHub-Runner. Releases-Ablage: Brieftaube ruft den veröffentlichten GitHub-Release nach `<Dokumente>\Releases\Windows\AntiExtremismusTool\` ab; lokale Builds bleiben unter `build/anti-extremismus-tool/`.
 
-Quellen und Build-Eingaben liegen in der Bereichswurzel, sämtliche temporären SDK- und Paketierungsdateien im Repository-Stamm unter `build/anti-extremismus-tool/`. Ein dauerhafter `dist/`-Ordner entfällt; die MSI ist ausschließlich ein Release-Asset. Der Workflow `anti-extremismus-tool-check.yml` prüft jede Änderung des Bereichs, `anti-extremismus-tool-release.yml` veröffentlicht bei einem Tag `anti-extremismus-tool/v<Version>` die geprüfte MSI. Die ausführliche Anleitung steht unter [Entwicklung und Auslieferung](docs/ENTWICKLUNG.md).
+Quellen und Build-Eingaben liegen in der Bereichswurzel, sämtliche temporären SDK- und Paketierungsdateien im Repository-Stamm unter `build/anti-extremismus-tool/`. Ein dauerhafter `dist/`-Ordner entfällt; die MSI ist ausschließlich ein Release-Asset. Der Workflow `anti-extremismus-tool-windows.yml` prüft jede Änderung des Bereichs mit den Stufen 1 bis 3; sein Release-Weg, manuell auf dem Tag `anti-extremismus-tool/v<Version>` gestartet, führt Stufe 4 aus und veröffentlicht die dabei gebaute MSI. Die ausführliche Anleitung steht unter [Entwicklung und Auslieferung](docs/ENTWICKLUNG.md).
 
 ## Hilfe und Mitwirken
 

@@ -28,32 +28,27 @@ keine isolierte Prüfung.
 
 Komponenten und Freigabevertrag beschreibt [ARCHITEKTUR.md](ARCHITEKTUR.md).
 
+Die Anwendung liegt als Projekt `src/MyChannelDeploy/MyChannelDeploy.csproj`
+mit dem Kern unter `src/MyChannelDeploy/Core/`, die Testprojekte unter
+`tests/MyChannelDeploy.Tests/` und `tests/MyChannelDeploy.UiTests/`.
+
 Sämtliche temporären Ausgaben liegen im Repository-Stamm unter
 `build/mychannel-deploy/`: `Directory.Build.props` leitet `bin/` und
 `obj/` je Projekt dorthin (`build/mychannel-deploy/bin/<Projekt>/`,
-`build/mychannel-deploy/obj/<Projekt>/`); Paketierung, Vorschauen und
-Testfixtures liegen darunter (`package-*`, `previews/`, `test-fixtures/`,
-`installer-probe/`, `installer-abnahme/`). Innerhalb von `project/mychannel-deploy/` entstehen keine
+`build/mychannel-deploy/obj/<Projekt>/`); lokale MSI, Vorschauen und
+Prüfstände liegen darunter (`package/`, `previews/`, `abnahme-*`,
+`installer-probe/`, `installer-abnahme/`, `delivery/` im Release-Weg). Innerhalb von `project/mychannel-deploy/` entstehen keine
 `bin/`, `obj/`, `build/` oder `dist/`; nur Pythons `__pycache__/` bleibt als
 werkzeugeigener Cache ignoriert.
 
 ## Bauen
 
 ```powershell
-python project/mychannel-deploy/tools/build_exe.py
-python project/mychannel-deploy/tools/build_exe.py --verify-release
+dotnet build project/mychannel-deploy/installer/MyChannelDeploy.Installer.wixproj -c Release -p:Version=<Version> -o build/mychannel-deploy/package
 ```
 
-Der vollständige Build führt die xUnit-Tests der Stufen 1 bis 3 beider
-Testprojekte aus (`dotnet test`) und baut danach das
-WiX-Projekt `installer/MyChannelDeploy.Installer.wixproj`. Allein
-
-```powershell
-dotnet build project/mychannel-deploy/installer/MyChannelDeploy.Installer.wixproj -c Release -p:Version=<Version>
-```
-
-erzeugt die vollständige MSI `MyChannel-Deploy-<Version>.msi` (Name aus
-`<ReleaseAsset>`): Das Target `PublishApplication` veröffentlicht die Anwendung
+Dieser eine Befehl erzeugt die vollständige MSI `MyChannel-Deploy-<Version>.msi`
+(Name aus `<ReleaseAsset>`) unter `build/mychannel-deploy/package/`: Das Target `PublishApplication` veröffentlicht die Anwendung
 als selbständige win-x64-Einzeldatei nach
 `build/mychannel-deploy/obj/MyChannelDeploy.Installer/publish/`, `Package.wxs`
 verpackt sie. Eine zusätzliche .NET-Installation ist nicht erforderlich. Die
@@ -62,13 +57,8 @@ MSI installiert für alle Benutzer (perMachine, Hersteller Solvex) nach
 Desktop-Verknüpfung an und setzt den Autostart-Wert `de.solvex.mychanneldeploy`
 des installierenden Kontos; MajorUpgrade ersetzt ältere Versionen. Der
 Installer ist bisher nicht Authenticode-signiert. Neue Pakete enthalten keine
-Konten. Die alten Einbettungsoptionen und BundledProfileFile sind gesperrt.
-
-build/mychannel-deploy/dist enthält die MSI und den internen release-manifest.json
-mit Version, Dateiname, Quellhashes und Installer-SHA-256 (`--output-dir` wählt
-einen anderen Ort). Ein vollständiges geprüftes Paar wird über einen Nachbarordner
-mit Rücknahme bei Umbenennungsfehlern ausgetauscht. Fremde Dateien verhindern
-den Austausch. Paketierungsordner und alte eigene Arbeitsdaten werden über
+Konten; `BundledProfileFile` weist der Build der Anwendung zurück (geprüft in
+Stufe 4). Eigene Arbeitsdaten der Python-Werkzeuge werden über
 tools/remove_path.py direkt gelöscht; ein Papierkorb ist nicht
 erforderlich. Kurzlebige Klartextkopien beim privaten Rückschreiben werden
 ebenfalls ohne Papierkorb entfernt.
@@ -84,8 +74,6 @@ pwsh project/tools/dotnet-tests/Test-Stufen.ps1 -Bereich mychannel-deploy -Stufe
 pwsh project/tools/dotnet-tests/Test-Stufen.ps1 -Bereich mychannel-deploy -Stufe 3 [-Alle]
 pwsh project/tools/dotnet-tests/Test-Stufen.ps1 -Bereich mychannel-deploy -Stufe 4
 python -B -m unittest discover -s project/mychannel-deploy/tests/grundlagen -t project/mychannel-deploy
-python -B -m unittest discover -s project/mychannel-deploy/tools -p "test_*.py"
-python -B -m unittest discover -s project/mychannel-deploy/tools/ci -p "test_*.py"
 ```
 
 Die xUnit-Projekte `tests/MyChannelDeploy.Tests` (Core, Freigabe, Import) und
@@ -101,15 +89,15 @@ genau einer Kategorie:
 | 3 | `Funktion:freigabe` | Freigabevertrag (Inventar, Versionen, Verknüpfungen) sowie Wiederholung und Deduplizierung nach Neustart |
 | 3 | `Funktion:import` | Import und gezieltes Rückschreiben in die private `ftp.md` mit erhaltenen Bytes, Sperren und Konflikten |
 | 3 | `Funktion:oberflaeche` | Import-, Profil-, Zuordnungs- und Hauptfenster mit gemeinsamem Rahmen, unbeschnittenen Kopfzeilen und bedienbarer Oberfläche bei langsamen Vorgängen |
-| 4 | `Abnahme` | keine eigenen Tests; Stufe 4 führt die Installer-Abnahme aus (siehe CI) |
+| 4 | `Abnahme` | Die MSI entsteht kontenfrei aus unveränderten Quellen: genau `<ReleaseAsset>`, Version, Produktname und Hersteller in Anwendung und MSI, keine Profil- oder Zugangsdaten im Paket, abgewiesenes `BundledProfileFile`; danach die Installer-Abnahme des Bausteins windows-release (siehe CI) |
 
 Stufe 3 wählt die Einheiten aus `testplan.json` gegen `TEST_BASIS`
-beziehungsweise `origin/main`; `-Alle` führt alle aus. Die Python-Tests gehören
-zu Stufe 1 und laufen bei jedem Prüflauf: `tests/grundlagen/test_structure.py`
+beziehungsweise `origin/main`; `-Alle` führt alle aus. Der Python-Strukturtest
+gehört zu Stufe 1 und läuft bei jedem Prüflauf: `tests/grundlagen/test_structure.py`
 prüft die Bereichswurzel (UEBERBLICK.md samt Linkzielen, erlaubte Einträge,
-Pflichtdateien, keine Ausgaben im Bereich, WiX-Vertrag),
-`tools/test_build_exe.py` die kontenfreie Paketierung und
-`tools/ci/test_verified_candidate.py` den Releasekandidaten.
+Pflichtdateien, keine Ausgaben im Bereich, WiX-Vertrag). Stufe 4 baut lokal
+die Installer, bricht aber vor der Installation ab; installiert wird nur auf
+einem isolierten GitHub-Runner.
 
 Beide Testprojekte haben einen eigenen Einstieg, den die Tests nicht nutzen:
 `MyChannelDeploy.UiTests` nimmt mit `--capture-ui-previews` die Dialogvorschau
@@ -158,27 +146,33 @@ und ersetzen keine Veröffentlichung.
 
 ## CI
 
-Der Workflow `.github/workflows/mychannel-deploy-windows.yml` nutzt denselben
-Buildweg und läuft bei Änderungen unter `project/mychannel-deploy/**`. Bei
-vorhandenem passendem Versionstag `mychannel-deploy/v<Version>` am selben
-Commit übergibt der Main-Build (Job `verify`) seine tatsächlich installierte MSI mit
-internem Nachweis als Actions-Artefakt mit retention-days: 1. Der Tag-Lauf
-(Job `release` desselben Workflows) verlangt den vollständigen erfolgreichen
-Main-Lauf und dessen Installationsnachweis zum identischen Commit und übernimmt
-genau diese geprüften Bytes. Er erzeugt keinen zweiten Installer. Er prüft
-Quelle, Tag, Version und Digest erneut und veröffentlicht allein
-`MyChannel-Deploy-<Version>.msi` (`<ReleaseAsset>`) im Release
-„MyChannel Deploy <Version>“. Bestehende Releases werden nicht
-überschrieben. Es werden keine Repository-Secrets benötigt; der Release-Job
-verwendet ausschließlich das Workflow-Token. Die Actions-Artefakte bereinigt
-die gemeinsame Bereinigung des Repositorys je Bereich; Release-Downloads sind
-davon getrennt.
+Der Workflow `.github/workflows/mychannel-deploy-windows.yml` prüft
+Änderungen unter `project/mychannel-deploy/**`, an den Bausteinen
+`dotnet-tests` und `testauswahl` sowie an der eigenen Workflow-Datei: Job
+`check` mit dem Python-Strukturtest, den Stufen 1 bis 3 über
+`Test-Stufen.ps1` (Stufe 3 gegen `TEST_BASIS` mit voller Historie), der
+WPF-Vorschau ohne Benutzerprofil und dem unveränderten Quellstand des
+Bereichs.
 
-Die CI führt zusätzlich die Installer-Abnahme des Bausteins windows-release
-(`pwsh project/tools/windows-release/Test-WindowsInstaller.ps1 -Bereich mychannel-deploy`:
-Installation einer älteren Version, Update mit genau einem Uninstall-Eintrag,
-Deinstallation) und danach python project/mychannel-deploy/tests/installer_integration.py
-aus (installierte MSI, WPF-Laufzeit, Hintergrundstart, Autostart, Entfernen des
-alten Autostart-Werts und Deinstallation mit Datenerhalt). Beide Aufrufe sind auf
-isolierte GitHub-gehostete Runner begrenzt; lokal bauen sie höchstens und
-brechen vor der Installation ab. Echte produktive FTP-Zugriffe bleiben davon getrennt.
+Der Release-Weg läuft nur per `workflow_dispatch` auf dem Tag
+`mychannel-deploy/v<Version>` mit den Eingaben `tag` und `publish`; ein
+Tag-Push startet keinen Lauf. Er prüft Tag, Versionsstelle und erste Zeile
+der Release-Notes (Baustein release-stand), führt den Job `check` vollständig
+aus und baut seine Auslieferung selbst: Stufe 4 über `Test-Stufen.ps1`
+(Abnahme-Tests und Installer-Abnahme des Bausteins windows-release mit
+Installation einer älteren Version, Update mit genau einem Uninstall-Eintrag
+und Deinstallation), danach
+`python project/mychannel-deploy/tests/installer_integration.py` mit genau der
+MSI aus `build/mychannel-deploy/installer-abnahme/<Version>/` (installierte
+WPF-Laufzeit, Hintergrundstart, Autostart, Entfernen des alten
+Autostart-Werts und Deinstallation mit Datenerhalt). Beide Installationen sind
+auf isolierte GitHub-gehostete Runner begrenzt. Nur mit `publish` legt der
+Job `publish` den Release „MyChannel Deploy <Version>“ mit
+`docs/RELEASE_NOTES.md` und allein `MyChannel-Deploy-<Version>.msi`
+(`<ReleaseAsset>`) an; bestehende Releases werden nicht überschrieben.
+Danach gleicht der Baustein release-abgleich das veröffentlichte Asset mit der
+gebauten MSI ab. Artefakte aus anderen Läufen werden nicht übernommen; die
+geprüfte MSI geht nur innerhalb des Laufs mit `retention-days: 1` an den
+Veröffentlichungsjob. Es werden keine Repository-Secrets benötigt; nur der
+Veröffentlichungsjob erhält `contents: write`. Echte produktive FTP-Zugriffe
+bleiben davon getrennt.

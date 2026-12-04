@@ -20,6 +20,6 @@
       <AppBuildRoot>$(BaseIntermediateOutputPath)app/</AppBuildRoot>
     </PropertyGroup>
     <RemoveDir Directories="$(AppPublishDir)" />
-    <Exec Command="&quot;$(DotnetHost)&quot; publish &quot;$(MSBuildThisFileDirectory)..\src\MyChannelDeploy.csproj&quot; -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:IncludeAllContentForSelfExtract=true &quot;-p:MyChannelBuildRoot=$(AppBuildRoot)&quot; -o &quot;$(AppPublishDir).&quot; --nologo" />
+    <Exec Command="&quot;$(DotnetHost)&quot; publish &quot;$(MSBuildThisFileDirectory)..\src\MyChannelDeploy\MyChannelDeploy.csproj&quot; -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:IncludeAllContentForSelfExtract=true &quot;-p:MyChannelBuildRoot=$(AppBuildRoot)&quot; -o &quot;$(AppPublishDir).&quot; --nologo" />
   </Target>
 </Project>

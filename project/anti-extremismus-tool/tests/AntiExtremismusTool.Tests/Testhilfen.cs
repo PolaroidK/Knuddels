@@ -10,6 +10,7 @@ internal static class Kategorie
     public const string Grundtest = "Grundtest";
     public const string Auswertung = "Funktion:auswertung";
     public const string Wissensspeicher = "Funktion:wissensspeicher";
+    public const string Abnahme = "Abnahme";
 }
 
 /// <summary>

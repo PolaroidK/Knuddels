@@ -2,7 +2,7 @@
   "version": 1,
   "einheiten": {
     "auswertung": [
-      "data/catalog.json",
+      "contracts/catalog.json",
       "src/AntiExtremismusTool.Core/AnalysisEngine.cs",
       "src/AntiExtremismusTool.Core/Rules.cs",
       "src/AntiExtremismusTool.Core/AntiExtremismusTool.Core.csproj",
@@ -26,7 +26,9 @@
       "src/AntiExtremismusTool/GlobalUsings.cs",
       "src/AntiExtremismusTool/AntiExtremismusTool.csproj",
       "assets/**",
+      "tools/BrandAssets/**",
       "tests/AntiExtremismusTool.UiTests/OberflaechenTests.cs",
+      "tests/AntiExtremismusTool.UiTests/MarkenassetsTests.cs",
       "tests/AntiExtremismusTool.UiTests/WpfHost.cs",
       "tests/TestCleanup.cs"
     ],

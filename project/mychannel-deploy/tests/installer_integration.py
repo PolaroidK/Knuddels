@@ -1,21 +1,24 @@
 """MSI-Lebenszyklus ausschließlich auf einem wegwerfbaren GitHub-Runner prüfen.
 
 Installation einer älteren Version, Update und Uninstall-Einträge prüft die Installer-Abnahme des Bausteins
-windows-release (Test-WindowsInstaller.ps1); hier geht es um die installierte Anwendung selbst: WPF-Laufzeit,
+windows-release (Test-WindowsInstaller.ps1, Stufe 4); hier geht es um die installierte Anwendung selbst: WPF-Laufzeit,
 Hintergrundstart, Autostart, Entfernen des alten Autostart-Werts und Deinstallation mit erhaltenem Benutzerbestand.
+Geprüft wird die MSI, die die Installer-Abnahme im selben Lauf unter build/mychannel-deploy/installer-abnahme/<Version>/
+gebaut und installiert hat; der Release-Weg veröffentlicht genau diese Datei.
 """
 from pathlib import Path
 import argparse
 import hashlib
-import json
 import os
 import subprocess
 import sys
 import time
 import winreg
+import xml.etree.ElementTree as ET
 
 AREA_ROOT = Path(__file__).resolve().parents[1]
 BUILD_ROOT = AREA_ROOT.parents[1] / "build" / "mychannel-deploy"
+INSTALLER_ROOT = BUILD_ROOT / "installer-abnahme"
 APP_ID = "de.solvex.mychanneldeploy"
 LEGACY_RUN_VALUE = "MyChannel Deploy"
 RUN_KEY = r"Software\Microsoft\Windows\CurrentVersion\Run"
@@ -60,20 +63,22 @@ def run_value_exists(name):
 
 
 def default_installer():
-    dist = BUILD_ROOT / "dist"
-    manifest = json.loads((dist / "release-manifest.json").read_text(encoding="utf-8"))
-    return dist / manifest["asset"]
+    """<ReleaseAsset> der aktuellen <Version> aus Directory.Build.props in der Ausgabe der Installer-Abnahme."""
+    group = ET.parse(AREA_ROOT / "Directory.Build.props").getroot()
+    version = group.findtext("./PropertyGroup/Version", "")
+    asset = group.findtext("./PropertyGroup/ReleaseAsset", "").replace("$(Version)", version)
+    return INSTALLER_ROOT / version / asset
 
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--installer", type=Path, help="Geprüfte MSI aus build/mychannel-deploy/dist (Standard: laut release-manifest.json)")
+    parser.add_argument("--installer", type=Path, help="MSI aus build/mychannel-deploy/installer-abnahme (Standard: <ReleaseAsset> der aktuellen Version)")
     args = parser.parse_args()
     if os.environ.get("GITHUB_ACTIONS") != "true" or os.environ.get("RUNNER_ENVIRONMENT") != "github-hosted":
         parser.error("Diese Installation ist ausschließlich auf einem isolierten GitHub-gehosteten Runner zulässig.")
     installer = (args.installer or default_installer()).resolve(strict=True)
-    if not installer.is_relative_to(BUILD_ROOT / "dist") or installer.suffix.lower() != ".msi":
-        parser.error("Nur die eigene geprüfte MSI aus build/mychannel-deploy/dist ist als Testeingabe zulässig.")
+    if not installer.is_relative_to(INSTALLER_ROOT.resolve()) or installer.suffix.lower() != ".msi":
+        parser.error("Nur die eigene MSI der Installer-Abnahme unter build/mychannel-deploy/installer-abnahme ist als Testeingabe zulässig.")
     work = BUILD_ROOT / "installer-probe"
     if work.exists():
         raise RuntimeError("Ein vorhandener Prüfbestand wird nicht überschrieben.")

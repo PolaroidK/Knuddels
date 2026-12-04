@@ -2,6 +2,7 @@
 
 ## Noch nicht veröffentlicht
 
+- Die MSI installiert jetzt nach `C:\Program Files\Solvex\AntiExtremismusTool` (Produktname) statt nach `C:\Program Files\Solvex\Anti-Extremismus-Tool`. Das Update entfernt die bisherige Installation dort vollständig, legt die Startmenüverknüpfung neu an und übernimmt einen vorhandenen Anmeldestart auf den neuen Ordner; der UpgradeCode und eigenes Wissen bleiben unverändert.
 - Die mitinstallierten Laufzeitlizenzen unter `Lizenzen\` entsprechen jetzt der tatsächlich gebündelten .NET-Laufzeit 10.0.14 (bisher ältere Texte der .NET-Bibliothekslizenz); neu ist der Lizenztext der Windows-Desktop-Laufzeit. Der Publish prüft die Gleichheit mit den Runtime-Packs. Neu: `THIRD_PARTY_NOTICES.md`.
 
 ## Version 1.1 – 4. Dezember 2026

@@ -1,7 +1,7 @@
 <Project Sdk="WixToolset.Sdk/6.0.2">
   <!-- Baut die vollständige, unsignierte MSI: veröffentlicht die Anwendung als eigenständige Ein-Datei-EXE (win-x64,
        mit .NET- und WPF-Laufzeit) und verpackt sie (Baustein windows-release: dotnet build mit -p:Version=<Version>
-       genügt). Der Katalog data/catalog.json ist in die EXE eingebettet. -->
+       genügt). Der Katalog contracts/catalog.json ist in die EXE eingebettet. -->
   <PropertyGroup>
     <OutputName>$(Product)-$(Version)</OutputName>
     <InstallerPlatform>x64</InstallerPlatform>

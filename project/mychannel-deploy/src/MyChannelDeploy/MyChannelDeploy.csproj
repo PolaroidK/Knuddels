@@ -28,7 +28,7 @@
     </ItemGroup>
     <Error Condition="'@(MyChannelNetCorePack)' == '' or '@(MyChannelDesktopPack)' == ''" Text="Gebündelte Runtime-Packs für die Lizenzprüfung fehlen." />
     <PropertyGroup>
-      <MyChannelLicenseDir>$(MSBuildThisFileDirectory)..\licenses\</MyChannelLicenseDir>
+      <MyChannelLicenseDir>$(MSBuildThisFileDirectory)..\..\licenses\</MyChannelLicenseDir>
       <MyChannelNetCorePackage>@(MyChannelNetCorePack->'%(PackageDirectory)')</MyChannelNetCorePackage>
       <MyChannelNetCoreDir>$([MSBuild]::EnsureTrailingSlash('$(MyChannelNetCorePackage)'))</MyChannelNetCoreDir>
       <MyChannelDesktopPackage>@(MyChannelDesktopPack->'%(PackageDirectory)')</MyChannelDesktopPackage>

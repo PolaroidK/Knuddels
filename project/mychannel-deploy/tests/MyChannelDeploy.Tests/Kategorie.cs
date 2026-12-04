@@ -13,4 +13,5 @@ internal static class Kategorie
     public const string Daten = "Funktion:daten";
     public const string Freigabe = "Funktion:freigabe";
     public const string Import = "Funktion:import";
+    public const string Abnahme = "Abnahme";
 }
