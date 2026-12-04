@@ -4,7 +4,6 @@
 /dist
 /.gradle
 /.kotlin/
-/build-logic/.kotlin/
 /.idea/
 /local.properties
 /keystore.properties

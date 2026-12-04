@@ -2,6 +2,8 @@
 
 ## Noch nicht veröffentlicht
 
+- Store-Beschreibung, Änderungen, Store-Icon und Store-Bilder kommen beim Build über den gemeinsamen Baustein android-store-inhalte in die APKs; das bisherige eigene Store-Plugin entfällt. Die Watch-APK enthält jetzt ein Store-Bild der Spieleransicht (`docs/screenshots/store/wear/`) und keinen eigenen Changelog mehr; die Änderungen führt die Smartphone-App.
+- Alle Tests der npm-Pakete laufen über den gemeinsamen Runner mit `node:test` in Stufenordnern: Regel- und Studiotests als Funktionstests gegen eigene Firebase-Emulatoren, Browserprüfungen der Homepage, Teamprofile und Hörercharts als Abnahme, die Functions-Codebases mit Funktionstests je Codebase. Für Nutzer ändert sich nichts.
 - Store- und Übersichtsbilder liegen unter `docs/screenshots/store/`; Aufnahme und Paketierung verwenden den neuen Ort.
 
 - `getScheduleEditorAccess` und `getModeratorEditorAccess` halten im Quellcode keine Mindestinstanz mehr bereit (`minInstances` 0 statt 1) und sparen damit rund 9,50 € im Monat. Der erste Aufruf nach einer Pause enthält einen Kaltstart von einigen Sekunden. Wirksam erst mit der nächsten beauftragten Bereitstellung der Codebase `default`.

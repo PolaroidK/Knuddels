@@ -1,5 +1,4 @@
 plugins {
-    id("radio.store-assets")
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
 }
@@ -44,6 +43,9 @@ android {
 // Gemeinsame Bausteine: Grundtest (Stufe 2), Versionsschema und Release-Signierung.
 apply(from = rootProject.file("../gradle/android-grundtest.gradle"))
 apply(from = rootProject.file("../gradle/android-release.gradle"))
+// Store-Inhalte im Paket (Baustein android-store-inhalte); das gemeinsame Store-Icon liegt unter assets/icons/.
+extra["storeIcon"] = rootProject.file("assets/icons/mischwerk-store.png").path
+apply(from = rootProject.file("../gradle/android-store-inhalte.gradle"))
 
 dependencies {
     implementation(project(":core-design"))

@@ -20,7 +20,7 @@ Sleeptimer.
 | Schnee | Schneefall im Player (`playerSnow`), Schneeschicht in der Fläche auf der Innenkante des Rands. |
 | Inhalt | Breit fünf Spalten mit großen, zur Mitte gerückten Logos; kompakt Kranz, Titel, Thema und Lautstärke bzw. Sleeptimer mittig untereinander. Kranz ohne Innenscheibe, Symbol 40 %. |
 | Geschenke | Nur breit: links zwei, rechts drei Geschenke im Schnee; rechts verkleinert unter dem Lautstärkeregler. |
-| Prüfung | Web: `seasonal-appearance.spec.cjs` einschließlich Schutzzonen und Eckausrichtung. Android: Unit-Tests zur Plattformgleichheit und Instrumentierung bei 390 × 844 und 1440 × 900. |
+| Prüfung | Web: `seasonal-appearance.test.cjs` einschließlich Schutzzonen und Eckausrichtung. Android: Unit-Tests zur Plattformgleichheit und Instrumentierung bei 390 × 844 und 1440 × 900. |
 
 ## Gemeinsame Gestaltung
 

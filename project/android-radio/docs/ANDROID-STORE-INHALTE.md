@@ -1,24 +1,23 @@
 # Store-Inhalte in der APK
 
-Die beiden APKs verwenden denselben eingebetteten Importvertrag wie die übrigen
-Android-Projekte. Der externe Store liest diese Inhalte beim APK-Upload;
-Android und Google Play benötigen diese zusätzlichen Dateien nicht von sich aus.
+Beide APKs erhalten ihre Store-Inhalte beim Build über den gemeinsamen Baustein
+`android-store-inhalte` (`project/gradle/android-store-inhalte.gradle`); App und Watch binden ihn nur ein.
+Der externe Store liest diese Inhalte beim APK-Upload; Android und Google Play benötigen diese
+zusätzlichen Dateien nicht von sich aus.
 
 | Inhalt | Führende Quelle | Task | APK-Eintrag |
 | --- | --- | --- | --- |
-| Änderungen | Oberster Versionsabschnitt der `CHANGELOG.md` | `generateChangelogAsset` | `assets/changelog.txt` |
-| Beschreibung | Erster Abschnitt `## Beschreibung` in `UEBERBLICK.md` | `generateDescriptionAsset` | `assets/store-description.txt` |
-| Bilder | `docs/screenshots/store/` | `generateScreenshotAssets` | `assets/store-screenshots/` |
-| Icon | `assets/icons/mischwerk-store.png` | `generateStoreIconAsset` | `assets/store-icon.png` |
+| Änderungen (nur App) | Oberster Versionsabschnitt der `CHANGELOG.md`; ein darüberstehendes `## Noch nicht veröffentlicht` wird übersprungen | `generateChangelogAsset` | `assets/changelog.txt` |
+| Beschreibung (nur App) | Abschnitt `## Beschreibung` in `UEBERBLICK.md` | `generateDescriptionAsset` | `assets/store-description.txt` |
+| Bilder der App | `docs/screenshots/store/` | `generateScreenshotAssets` | `assets/store-screenshots/01-start.webp` … |
+| Bilder der Watch | `docs/screenshots/store/wear/` | `generateScreenshotAssets` | `assets/store-screenshots/01-player.png` |
+| Icon (beide) | `assets/icons/mischwerk-store.png` (Parameter `storeIcon`) | `generateStoreIconAsset` | `assets/store-icon.png` |
 
-Die vier Tasks gehören zur Smartphone-App `:android`. Wear erhält Changelog und
-dasselbe gemeinsame Eintragsicon; Beschreibung und Smartphone-Bilder entfallen.
-Die gemeinsame fachlich getrennte Implementierung liegt unter
-`build-logic/` und verwendet die AGP-Version des vorhandenen Katalogs.
-Jeder Task hat seine eigene deklarierte Ausgabe unter `build/android-radio/<Modul>/generated/store/`.
-Die öffentliche Variant-API bindet sie vor Paketierung und Signierung ein.
-Fehlende optionale Quellen entfernen alte generierte Assets; der normale Build
-bleibt möglich. Eine fertige Store-Auslieferung benötigt alle vereinbarten Inhalte.
+Der Versionsabschnitt unter einem etwaigen `## Noch nicht veröffentlicht` muss `## Version <versionName> – <Datum>`
+der gebauten Version heißen, sonst bricht der Build ab. Die führende Nummer im Quellnamen eines Bildes legt die
+Reihenfolge fest; der Baustein vergibt fortlaufende Zielnamen. Andere Bilder unter `docs/screenshots/` gelangen
+nicht in die APK. Die Pflichteinträge je APK stehen in `signing/release.json`; der Baustein android-release prüft
+sie im signierten Release.
 
 ## Frische Aufnahmen
 
@@ -33,16 +32,18 @@ WEBP-Qualität ist 90; die führende Nummer bestimmt die Reihenfolge.
 Aus der Bereichswurzel `project/android-radio`, in zwei getrennten Aufrufen:
 
 ```powershell
-.\gradlew.bat :app:captureStoreScreenshots '-Pscreenshot.storeOnly=true' '-PpublicRadio.usePreviewData=true'
+.\gradlew.bat captureStoreScreenshots '-Pscreenshot.storeOnly=true' '-PpublicRadio.usePreviewData=true'
 .\gradlew.bat :app:assembleDebug :wear:assembleDebug
 ```
 
 Der vollständige bisherige `captureStoreScreenshots`-Aufruf ohne `storeOnly`
 behält seine zusätzlichen Layout-, Dialog- und Funktionstests und aktualisiert
-danach ebenfalls die Store-Reihe. Bilder nach beiden Aufnahmewegen visuell prüfen.
+danach ebenfalls die Store-Reihe; nur er erneuert auch das Watch-Store-Bild
+`docs/screenshots/store/wear/01_player.png` (Spieleransicht aus `StoreScreenshotTest` des Moduls
+`core-player-wear-ui`). Bilder nach beiden Aufnahmewegen visuell prüfen.
 Eine unsichtbare Smartphone-Aufnahme belegt keine physische Uhrenkopplung.
 
-## Icon und Paketprüfung
+## Icon
 
 `prepare-launcher-assets.py` leitet das quadratische 512er-Store-Icon aus dem
 hochaufgelösten freigestellten Originalmotiv ab. Das kleine Web-Favicon wird
@@ -51,14 +52,5 @@ Die zentrale Store-Ableitung wird von beiden APKs unverändert übernommen.
 
 ```powershell
 python tools/prepare-launcher-assets.py
-.\gradlew.bat :build-logic:test
-python -m unittest discover -s tools -p test_store_apk.py
-python tools/verify_store_apk.py --module app ../../build/android-radio/delivery/App/Radio-MischWerk_1.1_APP.apk
-python tools/verify_store_apk.py --module wear ../../build/android-radio/delivery/Watch/Radio-MischWerk_1.1_WATCH.apk
+.\gradlew.bat :app:assembleDebug :wear:assembleDebug
 ```
-
-Die letzte Prüfung öffnet die tatsächliche APK und vergleicht alle Store-Einträge
-byteweise mit den deklarierten Build-Eingaben. Sie erkennt fehlende und veraltete
-Bilder, doppelte Pfade, falsche Texte und versehentliche Watch-Beschreibungen.
-Lokaler Release und signierte CI führen dieselbe Prüfung vor Auslieferung aus.
-Signaturen, Version und Paketrolle werden daneben unabhängig geprüft.

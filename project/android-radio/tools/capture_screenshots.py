@@ -15,7 +15,9 @@ ROOT = PROJECT
 WORK = ROOT / "../../build/android-radio/screenshots"
 TARGET = PROJECT / "docs/screenshots/android"
 # Nur diese in der Dokumentation verwendeten Bilder werden versioniert; alle übrigen Aufnahmen sind Prüfnachweise.
-DOCUMENTED = ["android-player.png", "android-refined-autodj.png", "profile-empty-paragraphs.png", "wear-player.png"]
+DOCUMENTED = ["android-player.png", "android-refined-autodj.png", "profile-empty-paragraphs.png"]
+# Die Wear-Spieleransicht geht als Store-Bild in die Watch-APK (Baustein android-store-inhalte).
+WEAR_STORE = PROJECT / "docs/screenshots/store/wear/01_player.png"
 
 
 def verify_content_roundtrip():
@@ -298,8 +300,10 @@ def main():
                 raise
             if backup.exists():
                 remove_path(backup)
+            WEAR_STORE.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(staging / "wear-player.png", WEAR_STORE)
             remove_path(staging)
-            print("App- und Wear-Aufnahmen geprüft; dokumentierte Bilder erneuert: docs/screenshots/android/")
+            print("App- und Wear-Aufnahmen geprüft; dokumentierte Bilder erneuert: docs/screenshots/android/ und docs/screenshots/store/wear/")
         finally:
             subprocess.run([adb, "-s", serial, "emu", "kill"], capture_output=True, timeout=15)
             try:

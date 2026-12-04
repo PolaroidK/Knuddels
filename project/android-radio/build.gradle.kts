@@ -67,15 +67,6 @@ subprojects {
     }
 }
 
-// Die Kernmodule enthalten ausschließlich Funktionstests (Stufe 3), die funktionstests.gradle ohne
-// -Pfunktionen ausschließt. Ein Testlauf ohne gefundene Tests gilt dort als bestanden, wie es der
-// Gradle-Vertrag für Module ohne Treffer vorsieht.
-subprojects {
-    tasks.withType<Test>().configureEach {
-        failOnNoDiscoveredTests.set(false)
-    }
-}
-
 // Sämtliche temporären Gradle-Ausgaben werden im Stammverzeichnis gesammelt.
 layout.buildDirectory = rootDir.resolve("../../build/android-radio")
 subprojects {

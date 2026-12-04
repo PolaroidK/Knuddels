@@ -5,7 +5,9 @@
   "engines": {
     "node": "22"
   },
-  "scripts": { "test": "node --test test/*.test.cjs" },
+  "scripts": { "test": "node ../../../tools/test-runner.mjs android-radio",
+    "test:changed": "node ../../../tools/test-runner.mjs android-radio --stufe funktionen --geaendert",
+    "test:all": "node ../../../tools/test-runner.mjs android-radio --stufe alle" },
   "overrides": {
     "rimraf": "6.1.4"
   },

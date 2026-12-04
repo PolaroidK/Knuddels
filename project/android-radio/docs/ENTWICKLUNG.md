@@ -35,14 +35,15 @@ Produktbestandteile, Zuständigkeiten und Modulgrenzen beschreibt die
 Die Gradle-Wurzel ist die Bereichswurzel. Gradle-Module: `:app` (Smartphone und Tablet, `app/`),
 `:wear` (Wear OS, `wear/`) und die Bibliotheksmodule `:core-design`, `:core-model`, `:core-station`,
 `:core-relay`, `:core-playback`, `:core-player-ui`, `:core-player-wear-ui` und `:core-wishbox` in
-gleichnamigen Ordnern. `build-logic/` ist der Included Build mit dem Store-Plugin.
+gleichnamigen Ordnern.
 
 Abhängigkeiten stehen in `gradle/libs.versions.toml`, dort auch die bereichseigenen Plattformwerte
 `wearMinSdk`, `compileSdkMinor` und `jdk`. Die gemeinsamen Plattformwerte (`minSdk`, `compileSdk`,
 `targetSdk`, Java-Version) und die Grundtest-Bibliotheken kommen aus dem Stamm-Katalog
 [`project/gradle/android.versions.toml`](../../gradle/android.versions.toml), den
 `settings.gradle.kts` als `androidCommon` einbindet. App und Watch binden die Bausteine
-`project/gradle/android-grundtest.gradle` und `android-release.gradle` ein.
+`project/gradle/android-grundtest.gradle`, `android-release.gradle` und `android-store-inhalte.gradle` ein
+(Store-Inhalte im Paket, siehe [Store-Inhalte](ANDROID-STORE-INHALTE.md)).
 
 ## Bauen
 
@@ -89,51 +90,57 @@ behält ihn als eigenen Wunsch (`app/src/test/.../WunschKernaktion.kt`); die Wat
 Smartphone keine Wiedergabe aus (`wear/src/test/.../FernsteuerungKernaktion.kt`, mit einem Testersatz der
 Wear-Systembibliothek unter `wear/src/test/java/com/google/android/wearable/compat/`). Beide Kernaktionen
 schalten die Systemanimationen ab, damit endlose Oberflächenanimationen den Robolectric-Looper nicht blockieren.
-Kernmodule enthalten nur Funktionstests; ein Testlauf ohne gefundene Tests gilt dort als bestanden. Funktionstests liegen im Paket
+Kernmodule enthalten nur Funktionstests; ohne `-Pfunktionen` schließt sie `project/gradle/funktionstests.gradle` (Baustein
+android-grundtest) aus, ohne dass Gradle den leeren Lauf als Fehler wertet. Funktionstests liegen im Paket
 `de.solvex.radiomischwerk.funktionen.<einheit>`; alle Funktionstests auf einmal laufen mit
 `.\gradlew.bat :core-model:test testDebugUnitTest -Pfunktionen`.
 
 Abhängigkeiten je Paket mit `npm audit --audit-level=high --prefix <Paketpfad>`
 prüfen. Keine ungeprüften Zwangsupdates durchführen.
 
-### Teststufen des Werkzeugpakets
+### Teststufen der npm-Pakete
 
-Das npm-Paket `tools/` folgt dem gemeinsamen Testmodell (Baustein npm-tests, Runner
-`project/tools/test-runner.mjs`) mit Stufenordnern unter `tools/tests/`:
+Alle npm-Pakete des Bereichs folgen dem gemeinsamen Testmodell (Baustein npm-tests, Runner
+`project/tools/test-runner.mjs`, ausschließlich `node:test`) mit Stufenordnern unter `tests/` des Pakets.
+Das Werkzeugpaket `tools/`:
 
 | Stufe | Ordner | Aufruf |
 | --- | --- | --- |
 | 1 | `tests/grundlagen/` | `npm --prefix tools test` (zusammen mit Stufe 2) |
 | 2 | `tests/grundtest/` | Hörercharts im lokalen Vorschaudienst: zwei Browser stimmen ab, der Dienst startet neu und behält Stimmen und Einstellungen |
-| 3 | `tests/funktionen/<einheit>/` | `npm --prefix tools run test:changed` wählt die geänderten Einheiten aus [`testplan.json`](../testplan.json) |
-| 4 | `tests/abnahme/` | `npm --prefix tools run test:acceptance` startet eigene Auth- und Firestore-Emulatoren (JDK 21) und prüft die Betreiberfreigaben |
+| 3 | `tests/funktionen/<einheit>/` | `npm --prefix tools run test:changed` wählt die geänderten Einheiten aus [`testplan.json`](../testplan.json) und startet dafür eigene Auth-, Firestore- und Storage-Emulatoren (`tools/firebase-emulators.cjs`, Projekt `demo-android-radio`, JDK 21) |
+| 4 | `tests/abnahme/` | `npm --prefix tools run test:acceptance` unter eigenen Emulatoren (Projekt `demo-studio-operator-guard`): Betreiberfreigaben, Browserprüfungen der Homepage (`tests/abnahme/web/`, Profile desktop und mobile), Teamprofile mit Neustart (`team-firebase.cjs`) und Hörercharts (`test-listener-charts-firebase.cjs`) gegen jeweils eigene Emulatoren mit Functions |
 
-Gemeinsame Testhilfen liegen in `tests/hilfen/`. Die Playwright-Prüfungen der Homepage (`tools/web-tests/`,
-`npm --prefix tools run test:web`) und die Emulatorläufe `test:rules`, `test:studio-v2`, `test:team-firebase`
-und `test:charts-firebase` bleiben eigene Aufrufe.
+Die Einheit `regeln` (Stufe 3) enthält die Firestore- und Storage-Regeltests, den Studiovertrag und die drei
+Wunschaktionen gegen die echten Emulatoren. Gemeinsame Testhilfen liegen in `tests/hilfen/`: `browser.cjs`
+führt die Browserprüfungen mit `node:test` und der Playwright-Bibliothek aus (Vorschauserver auf Port 18765,
+den parallele Testdateien über eine Sperrdatei nacheinander nutzen), `eigene-emulatoren.cjs` startet die
+Prüfwerkzeuge mit eigenen Emulatoren, dazu die Fixtures `editor.fixture.cjs` und `homepage.fixture.cjs`.
+
+Die vier Functions-Codebases unter `firebase/` (Einheiten `backend`, `station-read`, `knuddels-relay`,
+`desktop-admin`) haben nur Funktionstests unter `tests/funktionen/<einheit>/`: `npm test` besteht dort mit
+Hinweis, `npm run test:changed` führt die Einheit nach Änderung aus, `npm run test:all` alle Fälle.
 
 ### Firebase und Web isoliert prüfen
 
 Der Werkzeugbaum verwendet den vorhandenen privaten `@mischwerk/node-gyp-glob`-Adapter für die zwei festen `node-gyp`-Dateimuster `build/*.sln` und `build/*.mk`. Nur die Abhängigkeit `node-gyp → tinyglobby` wird darauf gebunden. Der tatsächliche Paketname bleibt ehrlich; es wird kein behobener `picomatch`-Release vorgetäuscht. So entfällt die indirekte, laut [GHSA-fc5q-39xc-vjpf](https://github.com/advisories/GHSA-fc5q-39xc-vjpf) verwundbare Globparserkette aus den Entwicklungswerkzeugen. Unbekannte Muster und Optionen werden vor Dateizugriff abgewiesen. `tools/tests/grundlagen/node-gyp-glob.test.cjs` prüft die wirkliche Auflösung im installierten Verbraucher, Dateisemantik und auf Windows zusätzlich den echten Solution-/Make-Verbraucherzweig. `npm --prefix tools test` führt diese Fälle aus. Der unveränderte CI-Auditgrenzwert ist `high`. Produktive Functions-Lockdateien werden durch diesen Werkzeugfix nicht verändert.
 
-Der Studiovertrag wird zusätzlich mit `npm --prefix tools run test:studio-v2` gegen echte lokale Auth-/Firestore-Emulatoren geprüft. `node tools/test-studio-v2.cjs --isolated` verwendet ein getrenntes Demo-Projekt und andere Ports. Einen laufenden gemeinsamen Integrationsslot niemals mit Seed-/Resettests im selben Namensraum überschreiben. `--serve` und der kontrollierte lokale Migrationsweg stehen im [führenden Studiovertrag](STUDIO-SENDUNGSVERTRAG.md). Diese Befehle veröffentlichen nichts.
+Der Studiovertrag wird als Funktionstest der Einheit `regeln` gegen echte lokale Auth-/Firestore-Emulatoren geprüft. `node tools/test-studio-v2.cjs --serve --isolated` verwendet ein getrenntes Demo-Projekt und andere Ports. Einen laufenden gemeinsamen Integrationsslot niemals mit Seed-/Resettests im selben Namensraum überschreiben. `--serve` und der kontrollierte lokale Migrationsweg stehen im [führenden Studiovertrag](STUDIO-SENDUNGSVERTRAG.md). Diese Befehle veröffentlichen nichts.
 
 ```powershell
 npm --prefix tools exec -- playwright install chromium
 npm --prefix tools test
 npm --prefix tools run test:changed
 npm --prefix tools run test:acceptance
-npm --prefix tools run test:rules
-npm --prefix tools run test:team-firebase
-npm --prefix tools run test:charts-firebase
-npm --prefix firebase/functions test
-npm --prefix firebase/functions-read test
-npm --prefix firebase/functions-publish test
-npm --prefix tools run test:web
+npm --prefix firebase/functions run test:all
+npm --prefix firebase/functions-read run test:all
+npm --prefix firebase/functions-publish run test:all
+npm --prefix firebase/functions-desktop run test:all
 ```
 
 Browserprüfungen benötigen den Port 18765 exklusiv. Einen selbst gestarteten
-Vorschauserver vorher beenden. Die Firebase-Werkzeuge starten eigene lokale
+Vorschauserver vorher beenden. `npm --prefix tools run capture:web` führt dieselben Browserprüfungen
+mit Aufnahmen aus. Die Firebase-Werkzeuge starten eigene lokale
 Emulatoren und verwenden synthetische Demo-Projekte. Java 21 muss auch dabei
 aktiv sein. Die Inhaltsintegration mit dem nativen Client startet mit
 `node tools/test-android-content.cjs`. Sie verwendet eine eigene

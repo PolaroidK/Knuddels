@@ -86,11 +86,11 @@ Die Prüfwege ab Repository-Stamm:
 
 ```powershell
 npm --prefix tools test
-npm --prefix firebase/functions test
-npm --prefix firebase/functions-read test
-npm --prefix tools run test:rules
+npm --prefix firebase/functions run test:all
+npm --prefix firebase/functions-read run test:all
+npm --prefix tools run test:changed
 .\gradlew.bat '-Pfirebase.emulatorNetwork=true' :app:assembleDebug :app:assembleDebugAndroidTest
-node tools/test-listener-charts-firebase.cjs
+node tools/test-listener-charts-firebase.cjs   # Teil von npm --prefix tools run test:acceptance
 node tools/test-listener-native.cjs
 ```
 

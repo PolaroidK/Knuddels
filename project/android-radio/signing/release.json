@@ -18,7 +18,8 @@
       "assets": [
         "assets/changelog.txt",
         "assets/store-icon.png",
-        "assets/store-description.txt"
+        "assets/store-description.txt",
+        "assets/store-screenshots/01-start.webp"
       ]
     },
     {
@@ -26,8 +27,8 @@
       "modul": "wear",
       "datei": "Radio-MischWerk_{version}_WATCH.apk",
       "assets": [
-        "assets/changelog.txt",
-        "assets/store-icon.png"
+        "assets/store-icon.png",
+        "assets/store-screenshots/01-player.png"
       ]
     }
   ]

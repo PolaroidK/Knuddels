@@ -86,7 +86,7 @@ Firebase-Zugang aus dem Repository-Stamm vorbereiten und prüfen:
 npm --prefix tools run prepare:hosting
 npm --prefix tools run check:hosting
 npm --prefix tools run check
-npm --prefix tools run test:web
+npm --prefix tools run test:acceptance
 ```
 
 Die Browserprüfung benötigt Port 18765 exklusiv. Erst nach ausdrücklicher
@@ -108,7 +108,7 @@ Function `publishKnuddelsState` in `europe-west3` weiter. Die vorhandenen Lese-
 Rewrites `/api/station-state` und `/api/public-schedule?week=YYYY-MM-DD` bleiben
 erhalten. Der führende aktuelle Vertrag steht in
 [FIREBASE-ANDROID-EINRICHTUNG.md](FIREBASE-ANDROID-EINRICHTUNG.md), seine synthetischen
-Gegenstellenprüfungen unter `functions-publish/test/`.
+Gegenstellenprüfungen unter `functions-publish/tests/funktionen/knuddels-relay/`.
 
 Der Knuddels-Status-POST verwendet unverändert den HMAC-signierten Body
 `{payload, ts, nonce, sig}`; Inhalt und Antwort folgen dem

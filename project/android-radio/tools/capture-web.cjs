@@ -13,9 +13,10 @@ for (const [base, location] of [[output, work], [root, target], [output, backup]
 }
 if (fs.existsSync(work)) fs.rmSync(work, { recursive: true, force: true });
 fs.mkdirSync(work, { recursive: true });
-const extraConfig=process.env.MISCHWERK_WEB_TEST_CONFIG?['--config',path.resolve(process.env.MISCHWERK_WEB_TEST_CONFIG)]:[];
-const result = spawnSync(process.execPath, [require.resolve('@playwright/test/cli'), 'test',...extraConfig], {
-  cwd: __dirname, stdio: 'inherit', env: { ...process.env, CAPTURE_WEB_SCREENSHOTS: 'true' }, timeout: 300_000,
+// Die Browserprüfungen der Abnahme (tests/abnahme/web/) erzeugen mit CAPTURE_WEB_SCREENSHOTS die Aufnahmen;
+// sie teilen sich den Vorschauserver auf Port 18765 und laufen deshalb nacheinander.
+const result = spawnSync(process.execPath, ['--test', '--test-concurrency=1', 'tests/abnahme/web/*.test.cjs'], {
+  cwd: __dirname, stdio: 'inherit', env: { ...process.env, CAPTURE_WEB_SCREENSHOTS: 'true' }, timeout: 900_000,
 });
 if (result.error) console.error(result.error.message);
 if (result.status !== 0) process.exit(result.status ?? 1);

@@ -3,7 +3,7 @@
 Der geltende Vertrag für Sendung, Wunschqueue und Knuddels-Kanal steht ausschließlich in [STUDIO-SENDUNGSVERTRAG.md](STUDIO-SENDUNGSVERTRAG.md). Die frühere Wunschregie zwischen Live Studio und Knuddels ist entfallen. Dieses Dokument bleibt, weil Code und Tests folgende Teile weiterhin verwenden:
 
 - die Nick-Zuordnung `setDjKnuddelsLink`, unverändert gültig;
-- die Prüfung der zulässigen V1-Felder `studioWishControl` und `studioWishResults` in [studio-wish-control.js](../firebase/functions-publish/studio-wish-control.js) mit [Tests](../firebase/functions-publish/test/studio-wish-control.test.js) für ältere Knuddels-Pakete;
+- die Prüfung der zulässigen V1-Felder `studioWishControl` und `studioWishResults` in [studio-wish-control.js](../firebase/functions-publish/studio-wish-control.js) mit [Tests](../firebase/functions-publish/tests/funktionen/knuddels-relay/studio-wish-control.test.js) für ältere Knuddels-Pakete;
 - die sechs historischen Aktionsnamen in gespeicherten Belegen von Firebase, Live Studio und MischWerk-UserApp.
 
 ## Dauerhafte DJ-Zuordnung über den Nick

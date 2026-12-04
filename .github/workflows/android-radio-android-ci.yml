@@ -52,11 +52,8 @@ jobs:
       - name: Teststufen 1 und 2 (Grundtest), Lint, Modulgrenzen und beide Debug-Apps prüfen
         run: |
           chmod +x gradlew
-          ./gradlew --no-daemon :build-logic:test :core-model:test testDebugUnitTest lintDebug verifyModuleDependencies :app:assembleDebug :wear:assembleDebug :app:assembleDebugAndroidTest :core-player-ui:assembleDebugAndroidTest :core-player-wear-ui:assembleDebugAndroidTest
-          python3 -m unittest discover -s tools -p test_store_apk.py
+          ./gradlew --no-daemon :core-model:test testDebugUnitTest lintDebug verifyModuleDependencies :app:assembleDebug :wear:assembleDebug :app:assembleDebugAndroidTest :core-player-ui:assembleDebugAndroidTest :core-player-wear-ui:assembleDebugAndroidTest
           python3 -m unittest discover -s tools -p test_r8_apk.py
-          python3 tools/verify_store_apk.py --module app ../../build/android-radio/app/outputs/apk/debug/app-debug.apk
-          python3 tools/verify_store_apk.py --module wear ../../build/android-radio/wear/outputs/apk/debug/wear-debug.apk
       - name: Teststufe 3 – Funktionstests der geänderten Einheiten (Baustein testauswahl)
         env:
           TEST_BASIS: ${{ github.event_name == 'push' && github.event.before || github.event_name == 'pull_request' && github.event.pull_request.base.sha || '' }}

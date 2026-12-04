@@ -11,7 +11,7 @@ const ROOT = path.resolve(__dirname, '..');
 // Erlaubte Einträge je Ordner; nicht aufgeführte Dateien und Ordner sind falsch abgelegt.
 const LOCATIONS = [
   ['firebase', ['.firebase', 'functions', 'functions-read', 'functions-publish', 'functions-desktop', 'hosting',
-    'rules-tests', 'test-support'], ['.firebaserc', 'firebase.json', 'firestore.rules',
+    'test-support'], ['.firebaserc', 'firebase.json', 'firestore.rules',
     'firestore.indexes.json', 'storage.rules', 'storage-cors.json', 'ANDROID-RELAY-SHARED-STATE.json']],
   ['firebase/hosting', ['preview', 'public', 'templates'], []],
   ['assets', ['logos', 'icons', 'backgrounds', 'fonts', 'team', 'licenses'], ['manifest.json']],
@@ -39,13 +39,13 @@ function areaFindings(root = ROOT) {
 if (require.main === module) {
   const findings = checkAreaStructure('android-radio', {
     allowedRoot: ['.gitignore', '.gradle', 'UEBERBLICK.md', 'CHANGELOG.md', 'testplan.json', 'build.gradle.kts', 'settings.gradle.kts',
-      'gradle.properties', 'gradlew', 'gradlew.bat', 'local.properties', 'gradle', 'build-logic', 'app', 'wear', 'core-design',
+      'gradle.properties', 'gradlew', 'gradlew.bat', 'local.properties', 'gradle', 'app', 'wear', 'core-design',
       'core-model', 'core-playback', 'core-player-ui', 'core-player-wear-ui', 'core-relay', 'core-station', 'core-wishbox',
       'firebase', 'signing', 'tools', 'docs', 'assets'],
     required: ['UEBERBLICK.md', 'CHANGELOG.md', 'testplan.json', 'signing/release.json', 'firebase/firebase.json'],
     // Werkzeugeigene ignorierte Orte: Gradle-Projektcaches, lokale SDK- und Firebase-Clientkonfiguration,
     // Paketabhängigkeiten und der nicht versionierte Knuddels-Zugang der Homepage.
-    allowedIgnored: ['.gradle/', 'local.properties', 'app/google-services.json', 'build-logic/.gradle/', 'build-logic/.kotlin/',
+    allowedIgnored: ['.gradle/', 'local.properties', 'app/google-services.json',
       'firebase/.firebase/', 'firebase/hosting/public/knuddelsAccess.txt', 'tools/node_modules/', 'tools/__pycache__/',
       'firebase/functions/node_modules/', 'firebase/functions-read/node_modules/', 'firebase/functions-publish/node_modules/',
       'firebase/functions-desktop/node_modules/'],

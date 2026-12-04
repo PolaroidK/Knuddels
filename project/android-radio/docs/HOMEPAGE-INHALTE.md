@@ -272,12 +272,12 @@ Aus der Bereichswurzel `project/android-radio`:
 ```powershell
 npm --prefix tools run check
 npm --prefix firebase/functions test
-npm --prefix firebase/functions-read test
-npm --prefix firebase/functions-publish test
+npm --prefix firebase/functions-read run test:all
+npm --prefix firebase/functions-publish run test:all
 npm --prefix tools test
 npm --prefix tools run capture:web
-npm --prefix tools run test:rules
-npm --prefix tools run test:team-firebase
+npm --prefix tools run test:changed
+npm --prefix tools run test:acceptance
 ```
 
 Emulatoren benötigen Node 22 und JDK 21 oder neuer. Unter Windows wird das

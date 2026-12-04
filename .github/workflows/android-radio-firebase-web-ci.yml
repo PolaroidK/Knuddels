@@ -27,7 +27,7 @@ concurrency:
 jobs:
   verify:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 45
     defaults:
       run:
         working-directory: project/android-radio
@@ -56,36 +56,27 @@ jobs:
           for directory in tools firebase/functions firebase/functions-read firebase/functions-publish firebase/functions-desktop; do
             npm ci --prefix "$directory" --ignore-scripts --no-audit --no-fund
           done
-      - name: Syntax und alle vier Functions-Codebases prüfen
+      - name: Struktur, Syntax und abgeleitete Dateien prüfen
+        run: npm --prefix tools run check
+      - name: Stufe 1 und 2 aller npm-Pakete (Baustein npm-tests)
         run: |
           set -euo pipefail
-          npm --prefix tools run check
-          for directory in firebase/functions firebase/functions-read firebase/functions-publish firebase/functions-desktop; do
+          for directory in tools firebase/functions firebase/functions-read firebase/functions-publish firebase/functions-desktop; do
             npm test --prefix "$directory"
           done
-      - name: Firestore-Regeln und Wunschübermittlung isoliert prüfen
-        run: npm --prefix tools run test:rules
-      - name: Studio-Vertrag und paginierte Wunschqueue isoliert prüfen
-        run: npm --prefix tools run test:studio-v2
-      - name: Drei Wunschaktionen und kleine Queueabfragen prüfen
-        run: node tools/test-studio-wishes.cjs
-      - name: Werkzeugpaket Stufe 1 und 2 (Grundlagen und Grundtest, Baustein npm-tests)
-        run: npm --prefix tools test
-      - name: Werkzeugpaket Stufe 3 – Funktionstests der geänderten Einheiten
+      - name: Funktionstests (Stufe 3) – geänderte Einheiten, Regeln gegen eigene Firebase-Emulatoren
         env:
           TEST_BASIS: ${{ github.event_name == 'push' && github.event.before || github.event_name == 'pull_request' && github.event.pull_request.base.sha || '' }}
-        run: npm --prefix tools run test:changed
-      - name: Werkzeugpaket Stufe 4 – Betreiberfreigaben gegen eigene Auth- und Firestore-Emulatoren
-        run: npm --prefix tools run test:acceptance
+        run: |
+          set -euo pipefail
+          for directory in tools firebase/functions firebase/functions-read firebase/functions-publish firebase/functions-desktop; do
+            npm run test:changed --prefix "$directory"
+          done
       - name: Headless-Browser bereitstellen
         working-directory: project/android-radio/tools
         run: npx --no-install playwright install --with-deps chromium
-      - name: Homepage-Vorschau mit synthetischen Daten prüfen
-        run: npm --prefix tools run test:web
-      - name: Teamprofile mit Auth, Functions, Firestore und Storage isoliert prüfen
-        run: npm --prefix tools run test:team-firebase
-      - name: Gemeinsame Hörercharts-Schnittstelle mit Firebase-Emulatoren prüfen
-        run: npm --prefix tools run test:charts-firebase
+      - name: Abnahme (Stufe 4) – Betreiberfreigaben, Homepage im Browser, Teamprofile und Hörercharts gegen eigene Emulatoren
+        run: npm --prefix tools run test:acceptance
       - name: Abhängigkeiten auf bekannte Probleme prüfen
         run: |
           set -euo pipefail

@@ -6,7 +6,9 @@
     "node": "22"
   },
   "scripts": {
-    "test": "node --test test/*.test.js"
+    "test": "node ../../../tools/test-runner.mjs android-radio",
+    "test:changed": "node ../../../tools/test-runner.mjs android-radio --stufe funktionen --geaendert",
+    "test:all": "node ../../../tools/test-runner.mjs android-radio --stufe alle"
   },
   "dependencies": {
     "firebase-admin": "^14.5.0",

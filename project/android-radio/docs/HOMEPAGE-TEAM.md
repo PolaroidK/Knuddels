@@ -125,13 +125,13 @@ zurück.
 
 Die Bildausrichtung wird mit Hoch- und Querformaten, Größen-/Positionsänderungen,
 bewusster Übernahme und Speicherung, Ladefehlern sowie verspäteten Bildantworten
-nach einem Profilwechsel in `team-photo.spec.cjs` geprüft. Eine synthetische
+nach einem Profilwechsel in `team-photo.test.cjs` geprüft. Eine synthetische
 [Aufnahme der Bildpflege](screenshots/web/team-photo-desktop-alignment.png)
 zeigt die Bedienelemente. Wiederholbarer Aufnahmeweg in PowerShell:
 
 ```powershell
 $env:CAPTURE_WEB_SCREENSHOTS = 'true'
-npm --prefix tools run test:web -- team-photo.spec.cjs
+node --test tools/tests/abnahme/web/team-photo.test.cjs
 ```
 
 Die Aufnahmen entstehen unter `build/android-radio/web-screenshots/`; nur das geprüfte oben

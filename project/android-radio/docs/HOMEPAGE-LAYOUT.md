@@ -84,8 +84,8 @@ erhalten; eine aus dem Fenster gefallene Auswahl wechselt auf den heutigen Tag.
 Seitenende verwirft ausstehende Zustellungen und den Lesecache; Wiederöffnung
 bestätigt das neue Fenster.
 
-Die Gegenfälle stehen in `tools/web-tests/schedule-cache.spec.cjs` und
-laufen mit `npm --prefix tools run test:web`. Sie prüfen Abrufzahlen,
+Die Gegenfälle stehen in `tools/tests/abnahme/web/schedule-cache.test.cjs` und
+laufen mit `npm --prefix tools run test:acceptance`. Sie prüfen Abrufzahlen,
 gleichzeitige Anforderungen, eigene Speicherung, Wochenwechsel, beide
 Zeitumstellungen, Fehler, Fokus, Scrollposition und Seiten-Lifecycle mit
 synthetischen Daten auf Desktop und Smartphone.
@@ -123,7 +123,7 @@ nutzt bei mittlerer Breite eine flache Zeile. Die untere Weihnachtsdekoration li
 hinter dem Inhalt und verlängert kurze Unterseiten nicht um einen eigenen Block.
 Bei viel Inhalt oder sehr kleinen Fenstern bleibt der Dokumentlauf erhalten.
 
-Isolierte Größenprüfung: `fluid-layout.spec.cjs` prüft alle sechs Besucherseiten
+Isolierte Größenprüfung: `fluid-layout.test.cjs` prüft alle sechs Besucherseiten
 von 1440 × 900 über QHD, Ultrawide und 4K bis 5120 × 1440, einschließlich
 zusätzlicher Höhe bei gleicher Breite, zusätzlicher Breite bei gleicher Höhe
 und Rückkehr zum Ausgangsfenster. Die vorhandene Matrix prüft weiterhin kleine
@@ -138,7 +138,7 @@ Aufnahmeweg aus der Bereichswurzel `project/android-radio` in PowerShell:
 
 ```powershell
 $env:CAPTURE_WEB_SCREENSHOTS = 'true'
-npm --prefix tools run test:web -- fluid-layout.spec.cjs --project=desktop
+node --test --test-name-pattern="\[desktop\]" tools/tests/abnahme/web/fluid-layout.test.cjs
 ```
 
 Die Aufnahmen entstehen unter `build/android-radio/web-screenshots/`. Nur die oben verlinkten
@@ -345,7 +345,7 @@ abgeleitet. Synthetische Aufnahmen:
 [Desktop](screenshots/web/player-autodj-desktop.png) und
 [Mobil](screenshots/web/player-autodj-mobile.png), erzeugt mit
 `CAPTURE_WEB_SCREENSHOTS=true` und dem Browserfall „Bestätigter AutoDJ“ in
-`player-native.spec.cjs`. Inhaltskennungen am Einstieg
+`player-native.test.cjs`. Inhaltskennungen am Einstieg
 und Stationsmodul umgehen alte Browserkopien; HTML, JavaScript und CSS werden
 vor erneuter Verwendung mit dem Server abgeglichen.
 
@@ -386,7 +386,7 @@ Auswertung bleiben erhalten.
 
 ## Lokale Prüfung
 
-Die Größenprüfung in `tools/web-tests/homepage-layout.spec.cjs` prüft die
+Die Größenprüfung in `tools/tests/abnahme/web/homepage-layout.test.cjs` prüft die
 Seiten bei 1920 × 1080, 1440 × 900, 1366 × 768, 1024 × 768 und 1440 × 650 Pixel.
 Alle fünf Seiten mit synthetischen Standardinhalten passen bei den beiden großen
 Fenstergrößen ohne Seiten- oder Inhaltslauf; die fünf normalen
@@ -442,7 +442,7 @@ Anzeige nicht. Die Statistik liefert keinen DJ; Moderation, Thema und
 Wunschbox bleiben beim zentralen Firebase-Statusweg. Die Historie
 bleibt ebenfalls unabhängig und schreibt den aktuellen Titel nicht um.
 
-`current-statistics.spec.cjs` prüft den sofortigen Abruf, die Grenze bei exakt
+`current-statistics.test.cjs` prüft den sofortigen Abruf, die Grenze bei exakt
 1000 Millisekunden, ausbleibende Cookies und Cachenutzung, Streamidentität,
 Mehrdeutigkeiten, Statuswidersprüche, Backupbetrieb, Titelaufteilung, Erholung
 nach Fehlern, Firebase-Unabhängigkeit und den Zehn-Sekunden-Timeout.

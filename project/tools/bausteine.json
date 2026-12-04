@@ -53,6 +53,16 @@
       ]
     },
     {
+      "name": "android-store-inhalte",
+      "leading": "Apps-Normal",
+      "files": [
+        {
+          "path": "project/gradle/android-store-inhalte.gradle",
+          "sha256": "671647812532ebe133ecdeb17af7b773376eeb627bdbb791d0c4187c3c1ced45"
+        }
+      ]
+    },
+    {
       "name": "artefaktbereinigung",
       "leading": "Apps-Normal",
       "files": [

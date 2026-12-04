@@ -1,0 +1,214 @@
+// Baustein android-store-inhalte: erzeugt beim Build die Store-Inhalte im Paket.
+// Jedes App-Modul bindet diese Datei nach dem Android-Plugin ein; eigene
+// Erzeugung gibt es nicht. Das Solvex-Dashboard übernimmt die Inhalte beim
+// Hochladen der APK in den Store-Eintrag.
+//
+// Handy-App (Modul app):
+//   assets/changelog.txt          oberster Versionsabschnitt von CHANGELOG.md; ein
+//                                 Abschnitt „## Noch nicht veröffentlicht“ darüber
+//                                 wird übersprungen. Die Überschrift des Versions-
+//                                 abschnitts muss „Version <versionName> – …“ lauten.
+//   assets/store-description.txt  Abschnitt „## Beschreibung“ aus UEBERBLICK.md
+//   assets/store-icon.png         store-icon.png des Moduls
+//   assets/store-screenshots/     Bilder aus docs/screenshots/store/ (ohne Unterordner)
+// Uhr-App (Modul wear): nur Store-Icon und Bilder aus docs/screenshots/store/wear/.
+// Changelog und Beschreibung führt allein die Handy-App. Andere Bilder unter
+// docs/screenshots/ (Vorschauen, Web-Ansichten) gelangen nicht in die APK.
+//
+// Parameter: ext.storeIcon vor der Einbindung setzen, wenn das Icon nicht als
+// store-icon.png im Modul liegt.
+
+import org.gradle.api.file.ConfigurableFileCollection
+import org.gradle.api.file.DirectoryProperty
+import org.gradle.api.provider.Property
+import org.gradle.api.tasks.*
+
+abstract class StoreChangelogTask extends DefaultTask {
+    @InputFiles @PathSensitive(PathSensitivity.RELATIVE)
+    abstract ConfigurableFileCollection getChangelog()
+    @Input abstract Property<String> getAppVersion()
+    @OutputDirectory abstract DirectoryProperty getAssetsDirectory()
+
+    @TaskAction void generate() {
+        def quelle = changelog.singleFile
+        if (!quelle.isFile()) {
+            throw new GradleException("CHANGELOG.md fehlt unter ${quelle.absolutePath}.")
+        }
+        def abschnitte = []
+        quelle.getText('UTF-8').readLines().each { zeile ->
+            if (zeile.startsWith('## ')) abschnitte << [titel: zeile.substring(3).trim(), zeilen: []]
+            else if (abschnitte) abschnitte.last().zeilen << zeile
+        }
+        // Unveröffentlichte Änderungen stehen zuoberst und gehören noch zu keiner Version.
+        def oberster = abschnitte.find { !(it.titel ==~ /Noch nicht veröffentlicht( – .+)?/) }
+        def version = appVersion.get()
+        if (oberster == null || !(oberster.titel ==~ /Version ${java.util.regex.Pattern.quote(version)} – .+/)) {
+            throw new GradleException("Der oberste Versionsabschnitt der CHANGELOG.md gehört nicht zu Version ${version}: " +
+                "„## ${oberster?.titel ?: ''}“. Unter einem etwaigen „## Noch nicht veröffentlicht“ muss " +
+                "„## Version ${version} – <Datum>“ folgen; sonst käme ein fremder Changelog in die APK und " +
+                'von dort in den Store-Eintrag.')
+        }
+        def punkte = StoreText.bloecke(oberster.zeilen).findAll { it.punkt }*.text
+        if (!punkte) {
+            throw new GradleException("Der Abschnitt „## ${oberster.titel}“ der CHANGELOG.md enthält keine Aufzählungspunkte.")
+        }
+        def ziel = assetsDirectory.get().asFile
+        ziel.mkdirs()
+        new File(ziel, 'changelog.txt').setText(punkte.collect { "- ${it}" }.join('\n') + '\n', 'UTF-8')
+    }
+}
+
+abstract class StoreDescriptionTask extends DefaultTask {
+    @InputFiles @PathSensitive(PathSensitivity.RELATIVE)
+    abstract ConfigurableFileCollection getOverview()
+    @OutputDirectory abstract DirectoryProperty getAssetsDirectory()
+
+    @TaskAction void generate() {
+        def quelle = overview.singleFile
+        if (!quelle.isFile()) {
+            throw new GradleException("UEBERBLICK.md fehlt unter ${quelle.absolutePath}.")
+        }
+        def zeilen = []
+        def drin = false
+        quelle.getText('UTF-8').readLines().each { zeile ->
+            if (zeile.trim() == '## Beschreibung') drin = true
+            else if (drin && zeile.startsWith('## ')) drin = false
+            else if (drin) zeilen << zeile
+        }
+        def bloecke = StoreText.bloecke(zeilen)
+        if (!bloecke) {
+            throw new GradleException('UEBERBLICK.md enthält keinen gefüllten Abschnitt „## Beschreibung“.')
+        }
+        // Absätze trennt eine Leerzeile, aufeinanderfolgende Punkte nur ein Umbruch.
+        def text = new StringBuilder()
+        bloecke.eachWithIndex { block, index ->
+            if (index > 0) text << (block.punkt && bloecke[index - 1].punkt ? '\n' : '\n\n')
+            text << (block.punkt ? "- ${block.text}" : block.text)
+        }
+        def ziel = assetsDirectory.get().asFile
+        ziel.mkdirs()
+        new File(ziel, 'store-description.txt').setText(text.toString() + '\n', 'UTF-8')
+    }
+}
+
+abstract class StoreIconTask extends DefaultTask {
+    @InputFiles @PathSensitive(PathSensitivity.RELATIVE)
+    abstract ConfigurableFileCollection getIcon()
+    @OutputDirectory abstract DirectoryProperty getAssetsDirectory()
+
+    @TaskAction void generate() {
+        def ziel = assetsDirectory.get().asFile
+        ziel.deleteDir()
+        def quelle = icon.files.find { it.isFile() && it.length() > 0 }
+        if (quelle == null) {
+            logger.lifecycle('Kein Store-Icon im Modul; assets/store-icon.png entfällt.')
+            return
+        }
+        ziel.mkdirs()
+        quelle.withInputStream { new File(ziel, 'store-icon.png').bytes = it.bytes }
+    }
+}
+
+abstract class StoreScreenshotsTask extends DefaultTask {
+    @InputFiles @PathSensitive(PathSensitivity.RELATIVE)
+    abstract ConfigurableFileCollection getScreenshots()
+    @OutputDirectory abstract DirectoryProperty getAssetsDirectory()
+
+    @TaskAction void generate() {
+        // Neu aufbauen: Ein gelöschtes Quellbild verschwindet auch aus der APK.
+        def ziel = new File(assetsDirectory.get().asFile, 'store-screenshots')
+        ziel.deleteDir()
+        def quellen = screenshots.files
+            .findAll { it.isFile() && it.length() > 0 && it.name.tokenize('.').last().toLowerCase() in ['png', 'jpg', 'jpeg', 'webp'] }
+            .sort { it.name.toLowerCase() }
+        if (!quellen) {
+            logger.lifecycle('Keine Store-Bilder; assets/store-screenshots/ entfällt.')
+            return
+        }
+        if (quellen.size() > 8) {
+            logger.lifecycle("${quellen.size()} Store-Bilder; nur die ersten 8 wandern in die APK.")
+        }
+        ziel.mkdirs()
+        // Die laufende Nummer im Zielnamen legt die Reihenfolge im Store fest; eine
+        // Nummer im Quellnamen hat nur sortiert und entfällt.
+        quellen.take(8).eachWithIndex { quelle, index ->
+            def endung = quelle.name.tokenize('.').last().toLowerCase()
+            def stamm = quelle.name.substring(0, quelle.name.length() - endung.length() - 1).toLowerCase()
+                .replaceFirst(/^[0-9]+[-_ ]*/, '')
+                .replace('ä', 'ae').replace('ö', 'oe').replace('ü', 'ue').replace('ß', 'ss')
+                .replaceAll(/[^a-z0-9]+/, '-')
+                .replaceAll(/^-+|-+$/, '')
+            def nummer = String.format('%02d', index + 1)
+            new File(ziel, stamm ? "${nummer}-${stamm}.${endung}" : "${nummer}.${endung}").bytes = quelle.bytes
+        }
+    }
+}
+
+/** Markdown-Abschnitt in Absätze und Punkte zerlegen; der Store zeigt reinen Text. */
+class StoreText {
+    static List<Map> bloecke(List<String> zeilen) {
+        def bloecke = []
+        def neuerAbsatz = true
+        zeilen.each { roh ->
+            def zeile = roh.trim()
+            def punkt = zeile.startsWith('- ') || zeile.startsWith('* ')
+            if (zeile.isEmpty()) {
+                neuerAbsatz = true
+            } else if (zeile.startsWith('#')) {
+                neuerAbsatz = true
+            } else if (punkt || neuerAbsatz) {
+                bloecke << [punkt: punkt, text: new StringBuilder(punkt ? zeile.substring(2) : zeile)]
+                neuerAbsatz = false
+            } else {
+                bloecke.last().text << ' ' << zeile
+            }
+        }
+        bloecke.collect { [punkt: it.punkt, text: klartext(it.text.toString())] }.findAll { it.text }
+    }
+
+    static String klartext(String text) {
+        text.replaceAll(/\*\*(.+?)\*\*/, '$1')
+            .replaceAll(/\[([^\]]+)]\([^)]*\)/, '$1')
+            .replace('`', '')
+            .replaceAll(/\s+/, ' ')
+            .trim()
+    }
+}
+
+def istUhr = project.name == 'wear'
+def versionName = providers.gradleProperty('release.versionName').get()
+def bereich = rootProject.layout.projectDirectory
+def iconDatei = project.hasProperty('storeIcon') ? file(project.storeIcon) : file('store-icon.png')
+
+def erzeuger = []
+if (!istUhr) {
+    erzeuger << tasks.register('generateChangelogAsset', StoreChangelogTask) {
+        group = 'store'
+        description = 'Schreibt den obersten Versionsabschnitt der CHANGELOG.md nach assets/changelog.txt.'
+        changelog.from(bereich.file('CHANGELOG.md'))
+        appVersion.set(versionName)
+    }
+    erzeuger << tasks.register('generateDescriptionAsset', StoreDescriptionTask) {
+        group = 'store'
+        description = 'Schreibt „## Beschreibung“ aus UEBERBLICK.md nach assets/store-description.txt.'
+        overview.from(bereich.file('UEBERBLICK.md'))
+    }
+}
+erzeuger << tasks.register('generateStoreIconAsset', StoreIconTask) {
+    group = 'store'
+    description = 'Legt das Store-Icon als assets/store-icon.png in die APK.'
+    icon.from(iconDatei)
+}
+erzeuger << tasks.register('generateScreenshotAssets', StoreScreenshotsTask) {
+    group = 'store'
+    description = 'Legt die Store-Bilder nummeriert unter assets/store-screenshots/ in die APK.'
+    screenshots.from(fileTree(bereich.dir(istUhr ? 'docs/screenshots/store/wear' : 'docs/screenshots/store')) { include '*.*' })
+}
+
+androidComponents {
+    onVariants(selector().all()) { variant ->
+        erzeuger.each { aufgabe ->
+            variant.sources.assets?.addGeneratedSourceDirectory(aufgabe) { it.assetsDirectory }
+        }
+    }
+}

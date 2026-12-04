@@ -79,6 +79,6 @@ Phasen verbrauchen ihre Freigabekennung genau einmal und hinterlegen einen priva
 
 ## Abnahmegrenze
 
-Die Schutz-/Negativfälle laufen ausschließlich über `node tools/test-studio-operator.cjs` im eigenen Demoprojekt `demo-studio-operator-guard` (Firestore 18380, Auth 19319). Sie prüfen Vorschau ohne Schreibwirkung, Projekt-/Operatorgrenzen, fehlende/abgelaufene/geänderte Freigaben, gebundene Delegation, Manifest-/Zielschutz, genau einmaligen Phasenbeleg, Originalbackup und Abbruchsperre. Dies ist keine neue allgemeine Backend-/Browser-/Androidsuite und kein produktiver Migrationstest.
+Die Schutz-/Negativfälle laufen ausschließlich über `npm --prefix tools run test:acceptance` (`tools/tests/abnahme/studio-operator.test.cjs`) im eigenen Demoprojekt `demo-studio-operator-guard` (Firestore 18380, Auth 19319). Sie prüfen Vorschau ohne Schreibwirkung, Projekt-/Operatorgrenzen, fehlende/abgelaufene/geänderte Freigaben, gebundene Delegation, Manifest-/Zielschutz, genau einmaligen Phasenbeleg, Originalbackup und Abbruchsperre. Dies ist keine neue allgemeine Backend-/Browser-/Androidsuite und kein produktiver Migrationstest.
 
 Der bestehende `studio-v2-migration.cjs`-Emulatorguard bleibt unverändert. Alte Abnahmeumgebungen und Nachweise werden weder zurückgesetzt noch als Produktionsdaten verwendet. Geprüfte Codebereitstellung, Datenmigration und tatsächliche Sendungsabnahme sind getrennte Nachweise.

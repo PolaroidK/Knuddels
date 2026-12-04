@@ -56,7 +56,7 @@ assert(!fs.existsSync(path.join(areaRoot, 'dist')), 'Der Emulator besitzt keine 
 for (const required of ['UEBERBLICK.md', 'CHANGELOG.md', 'THIRD_PARTY_NOTICES.md', 'Emulator/server.js', 'Emulator/package.json',
     'Emulator/package-lock.json', 'Emulator/emulator.apps.json', 'docs/LAUFZEIT.md',
     'docs/KOMPATIBILITAET.md', 'docs/FAEHIGKEITEN.md', 'docs/ENTWICKLUNG.md', 'docs/BEDIENUNG.md',
-    'docs/VORSCHAU.md', 'tools/audit-dependencies.mjs', 'tools/Publish-GitHubRelease.ps1', 'Directory.Build.props',
+    'docs/VORSCHAU.md', 'tools/audit-dependencies.mjs', 'Directory.Build.props',
     'installer/K-UserAppEmulator.Installer.wixproj', 'installer/Package.wxs']) {
     assert(tracked.has(required), 'Pflichtdatei fehlt oder ist nicht versioniert: ' + required);
 }

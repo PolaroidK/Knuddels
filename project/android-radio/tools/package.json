@@ -7,17 +7,12 @@
   "scripts": {
     "check": "node prepare-assets.cjs --check && node prepare-permissions.cjs --check && node prepare-studio-contract.cjs --check && node check-structure.cjs && node prepare-listener-charts.cjs --check && node prepare-page-content.cjs --check && node prepare-homepage-entry.cjs --check && node check-sources.cjs && node check-schedule-presentation.cjs",
     "test": "node ../../tools/test-runner.mjs android-radio",
-    "test:changed": "node ../../tools/test-runner.mjs android-radio --stufe funktionen --geaendert",
-    "test:acceptance": "node test-studio-operator.cjs \"node ../../tools/test-runner.mjs android-radio --stufe abnahme\"",
-    "test:web": "playwright test",
-    "test:charts-firebase": "node test-listener-charts-firebase.cjs",
+    "test:changed": "node firebase-emulators.cjs \"node ../../tools/test-runner.mjs android-radio --stufe funktionen --geaendert\"",
+    "test:acceptance": "node firebase-emulators.cjs --projekt demo-studio-operator-guard \"node ../../tools/test-runner.mjs android-radio --stufe abnahme\"",
     "capture:web": "node capture-web.cjs",
     "prepare:hosting": "node prepare-homepage-hosting.cjs",
     "prepare:homepage": "node prepare-homepage-entry.cjs",
-    "check:hosting": "node prepare-homepage-hosting.cjs --check",
-    "test:rules": "node test-firebase-rules.cjs",
-    "test:team-firebase": "node team-firebase.cjs test",
-    "test:studio-v2": "node test-studio-v2.cjs"
+    "check:hosting": "node prepare-homepage-hosting.cjs --check"
   },
   "devDependencies": {
     "@playwright/test": "1.65.0",

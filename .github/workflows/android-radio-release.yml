@@ -83,7 +83,7 @@ jobs:
           trap 'rm -f -- "$ANDROID_SIGNING_BACKUP_FILE"' EXIT
           printf '%s' "$ANDROID_SIGNING_BACKUP_BASE64" | base64 --decode > "$ANDROID_SIGNING_BACKUP_FILE"
           python3 -B project/tools/android-release/build_signed_release.py --area android-radio --password-env ANDROID_SIGNING_BACKUP_PASSWORD
-      - name: Mindest-SDK, Store-Inhalte und R8 beider APKs prüfen
+      - name: Mindest-SDK und R8 beider APKs prüfen (Store-Inhalte prüft der Baustein android-release)
         env:
           VERSION: ${{ steps.release.outputs.version }}
         run: |
@@ -95,7 +95,6 @@ jobs:
             metadata="$("$tools/aapt2" dump badging "$apk")"
             grep -Eq "^(minSdkVersion|sdkVersion):'$minimum'$" <<< "$metadata"
             if grep -Fq 'application-debuggable' <<< "$metadata"; then exit 1; fi
-            python3 tools/verify_store_apk.py --module "$module" "$apk"
             python3 tools/verify_r8_apk.py --module "$module" "$apk"
           done
       - name: Geprüfte APKs kurzzeitig bereitstellen

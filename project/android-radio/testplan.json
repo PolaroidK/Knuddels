@@ -1,6 +1,10 @@
 {
   "version": 1,
   "einheiten": {
+    "backend": [
+      "firebase/functions/**",
+      "firebase/test-support/**"
+    ],
     "charts": [
       "core-model/src/main/kotlin/de/solvex/radiomischwerk/model/SongRatings.kt",
       "core-station/src/main/java/de/solvex/radiomischwerk/data/station/DefaultSongRatingsRepository.kt",
@@ -9,6 +13,11 @@
       "tools/listener-charts-model.cjs",
       "tools/listener-charts-preview.cjs",
       "tools/tests/funktionen/charts/**"
+    ],
+    "desktop-admin": [
+      "firebase/functions-desktop/**",
+      "firebase/functions/permissions.js",
+      "firebase/test-support/**"
     ],
     "gestaltung": [
       "core-design/src/main/java/de/solvex/radiomischwerk/design/RadioHalo.kt",
@@ -30,9 +39,29 @@
       "core-station/src/main/java/de/solvex/radiomischwerk/data/station/PublicRadioResponseParser.kt",
       "core-station/src/test/java/de/solvex/radiomischwerk/funktionen/inhalte/**"
     ],
+    "knuddels-relay": [
+      "firebase/functions-publish/**",
+      "firebase/functions/permissions.js",
+      "firebase/test-support/**"
+    ],
     "navigation": [
       "core-model/src/main/kotlin/de/solvex/radiomischwerk/model/RadioPage.kt",
       "core-model/src/test/kotlin/de/solvex/radiomischwerk/funktionen/navigation/**"
+    ],
+    "regeln": [
+      "firebase/firestore.rules",
+      "firebase/storage.rules",
+      "firebase/firestore.indexes.json",
+      "firebase/functions/permissions.js",
+      "firebase/functions/studio-*.js",
+      "firebase/functions-publish/studio-relay-v2.js",
+      "firebase/functions-desktop/shared-*.js",
+      "firebase/functions-desktop/fingerprint-*.js",
+      "firebase/test-support/**",
+      "tools/firebase-emulators.cjs",
+      "tools/studio-v2-emulator-harness.cjs",
+      "tools/studio-v2-legacy-receipt.cjs",
+      "tools/tests/funktionen/regeln/**"
     ],
     "sendeplan": [
       "core-model/src/main/kotlin/de/solvex/radiomischwerk/model/ScheduleEditor.kt",
@@ -53,6 +82,12 @@
       "core-model/src/main/kotlin/de/solvex/radiomischwerk/model/BroadcastPresence.kt",
       "core-model/src/main/kotlin/de/solvex/radiomischwerk/model/RadioModels.kt",
       "core-model/src/test/kotlin/de/solvex/radiomischwerk/funktionen/sendung/**"
+    ],
+    "station-read": [
+      "firebase/functions-read/**",
+      "firebase/functions/permissions.js",
+      "firebase/functions/studio-access.js",
+      "firebase/test-support/**"
     ],
     "uhr": [
       "core-model/src/main/kotlin/de/solvex/radiomischwerk/model/WearDataContract.kt",
