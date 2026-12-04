@@ -1,0 +1,60 @@
+name: Musikredaktion – Release
+# Release-Weg: manuell auf dem Bereichstag starten (Use workflow from: Tag musikredaktion/v<Version>, Eingabe tag).
+# Prüft den Tag, ruft den Prüfweg musikredaktion-check.yml per workflow_call auf, baut und prüft die MSI
+# (Stufe 4, Installer-Abnahme) und veröffentlicht nur mit publish=true, wenn alles grün ist.
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Bereichstag, zum Beispiel musikredaktion/v1.0; den Lauf auf genau diesem Tag starten
+        required: true
+        type: string
+      publish:
+        description: GitHub-Release veröffentlichen; ohne Haken nur Abnahmelauf
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ inputs.tag }}
+  cancel-in-progress: false
+jobs:
+  build:
+    uses: ./.github/workflows/musikredaktion-check.yml
+    secrets: inherit
+
+  release:
+    name: GitHub-Release anlegen
+    needs: build
+    if: inputs.publish && github.ref == format('refs/tags/{0}', inputs.tag)
+    runs-on: windows-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
+        with:
+          name: musikredaktion-delivery
+          path: build/musikredaktion/release
+      - name: Geprüfte MSI am GitHub-Release veröffentlichen
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [xml]$props = Get-Content -LiteralPath project/musikredaktion/Directory.Build.props -Raw
+          $version = "$($props.Project.PropertyGroup.Version)".Trim()
+          $name = "$($props.Project.PropertyGroup.ReleaseAsset)".Trim().Replace('$(Version)', $version)
+          ./project/tools/Publish-WindowsInstaller.ps1 -Area musikredaktion -Version $version -Title 'MischWerk Musikredaktion' -Installer "build/musikredaktion/release/$name" -Notes 'project/musikredaktion/docs/RELEASE_NOTES.md'
+      - name: Veröffentlichtes Asset mit der geprüften MSI abgleichen (Baustein release-abgleich)
+        shell: pwsh
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          [xml]$props = Get-Content -LiteralPath project/musikredaktion/Directory.Build.props -Raw
+          $version = "$($props.Project.PropertyGroup.Version)".Trim()
+          $files = @("build/musikredaktion/release/$("$($props.Project.PropertyGroup.ReleaseAsset)".Trim().Replace('$(Version)', $version))")
+          python -B project/tools/release_assets.py --repo $env:GITHUB_REPOSITORY --tag $env:GITHUB_REF_NAME @files
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

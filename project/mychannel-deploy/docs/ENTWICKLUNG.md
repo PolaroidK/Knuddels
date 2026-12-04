@@ -146,7 +146,7 @@ und ersetzen keine Veröffentlichung.
 
 ## CI
 
-Der Workflow `.github/workflows/mychannel-deploy-windows.yml` prüft
+Der Workflow `.github/workflows/mychannel-deploy-check.yml` prüft
 Änderungen unter `project/mychannel-deploy/**`, an den Bausteinen
 `dotnet-tests` und `testauswahl` sowie an der eigenen Workflow-Datei: Job
 `check` mit dem Python-Strukturtest, den Stufen 1 bis 3 über

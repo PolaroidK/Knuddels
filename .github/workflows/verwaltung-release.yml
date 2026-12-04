@@ -1,34 +1,13 @@
-name: Verwaltung prüfen und paketieren
-# Prüfweg bei push auf main und Pull Requests: Build, Fach- und Oberflächenprüfungen, MSI ohne Produktionsverbindung
-# und Installer-Abnahme (Baustein windows-release).
+name: Verwaltung – Release
 # Release-Weg: manuell auf dem Bereichstag starten (Use workflow from: Tag verwaltung/v<Version>, Eingabe tag).
-# Prüft den Tag, baut das MSI mit der freigegebenen Clientverbindung, prüft es mit der Installer-Abnahme und
-# veröffentlicht nur mit publish=true, wenn Prüfweg und Release-Build grün sind.
+# Prüft den Tag, ruft den Prüfweg verwaltung-check.yml per workflow_call auf, baut und prüft die MSI
+# (Stufe 4, Installer-Abnahme) und veröffentlicht nur mit publish=true, wenn alles grün ist.
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'project/verwaltung/**'
-      - 'project/android-radio/firebase/functions/permissions.js'
-      - 'project/android-radio/firebase/functions-desktop/**'
-      - 'project/tools/windows-release/Test-WindowsInstaller.ps1'
-      - 'project/tools/dotnet-tests/**'
-      - 'project/tools/select_tests.py'
-      - '.github/workflows/verwaltung-ci.yml'
-  pull_request:
-    paths:
-      - 'project/verwaltung/**'
-      - 'project/android-radio/firebase/functions/permissions.js'
-      - 'project/android-radio/firebase/functions-desktop/**'
-      - 'project/tools/windows-release/Test-WindowsInstaller.ps1'
-      - 'project/tools/dotnet-tests/**'
-      - 'project/tools/select_tests.py'
-      - '.github/workflows/verwaltung-ci.yml'
   workflow_dispatch:
     inputs:
       tag:
-        description: Bereichstag für den Release-Weg, zum Beispiel verwaltung/v1.2; den Lauf auf genau diesem Tag starten. Leer lässt nur den Prüfweg laufen.
-        required: false
+        description: Bereichstag, zum Beispiel verwaltung/v1.0; den Lauf auf genau diesem Tag starten
+        required: true
         type: string
       publish:
         description: GitHub-Release veröffentlichen; ohne Haken nur Abnahmelauf
@@ -37,39 +16,16 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: verwaltung-ci-${{ github.ref }}
-  cancel-in-progress: ${{ !startsWith(github.ref, 'refs/tags/') }}
+  group: ${{ github.workflow }}-${{ inputs.tag }}
+  cancel-in-progress: false
 jobs:
   check:
-    name: Prüfen und MSI ohne Produktionsverbindung abnehmen
-    runs-on: windows-latest
-    timeout-minutes: 30
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-          fetch-depth: 0
-      - uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5.4.0
-        with:
-          global-json-file: project/verwaltung/global.json
-      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
-        with:
-          python-version: '3.13'
-      - name: Teststufen 1 bis 3 (Baustein dotnet-tests)
-        shell: pwsh
-        env:
-          TEST_BASIS: ${{ github.event_name == 'push' && github.event.before || github.event_name == 'pull_request' && github.event.pull_request.base.sha || '0' }}
-        run: |
-          ./project/tools/dotnet-tests/Test-Stufen.ps1 -Bereich verwaltung -Stufe 1
-          ./project/tools/dotnet-tests/Test-Stufen.ps1 -Bereich verwaltung -Stufe 2
-          ./project/tools/dotnet-tests/Test-Stufen.ps1 -Bereich verwaltung -Stufe 3
-      - name: MSI bauen, Installation, Update und Deinstallation prüfen (Baustein windows-release)
-        shell: pwsh
-        run: ./project/tools/windows-release/Test-WindowsInstaller.ps1 -Bereich verwaltung
+    needs: tag
+    uses: ./.github/workflows/verwaltung-check.yml
+    secrets: inherit
 
   tag:
     name: Bereichstag prüfen
-    if: github.event_name == 'workflow_dispatch' && inputs.tag != ''
     runs-on: ubuntu-latest
     timeout-minutes: 5
     env:
@@ -141,7 +97,7 @@ jobs:
 
   publish:
     name: GitHub-Release anlegen
-    if: github.event_name == 'workflow_dispatch' && inputs.tag != '' && inputs.publish
+    if: inputs.publish
     needs: [check, build]
     runs-on: ubuntu-latest
     timeout-minutes: 10

@@ -6,7 +6,7 @@
   <img src="https://img.shields.io/badge/Version-1.1-d9b864" alt="Version 1.1">
   <img src="https://img.shields.io/badge/Windows-x64-0078D4" alt="Windows x64">
   <img src="https://img.shields.io/badge/C%23-WPF%20%2F%20.NET%2010-512BD4" alt="C# und WPF">
-  <a href="https://github.com/PolaroidK/Knuddels/actions/workflows/verwaltung-ci.yml"><img src="https://github.com/PolaroidK/Knuddels/actions/workflows/verwaltung-ci.yml/badge.svg?branch=main" alt="MischWerk Verwaltung prüfen"></a>
+  <a href="https://github.com/PolaroidK/Knuddels/actions/workflows/verwaltung-check.yml"><img src="https://github.com/PolaroidK/Knuddels/actions/workflows/verwaltung-check.yml/badge.svg?branch=main" alt="MischWerk Verwaltung prüfen"></a>
 </p>
 
 Das eigenständige Verwaltungsprogramm für MischWerk bündelt Konten, DJ-Zugänge und einzelne Arbeitsfreigaben. Zugang erhält ausschließlich Alex’ bestehendes, serverseitig festgelegtes Inhaberkonto. Dieser Bereich gehört zum gemeinsamen Repository [Knuddels](../../README.md).

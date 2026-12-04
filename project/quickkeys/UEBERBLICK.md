@@ -8,7 +8,7 @@
   <img src="https://img.shields.io/badge/Platform-Windows-0078D6?logo=windows&logoColor=white" alt="Windows">
   <img src="https://img.shields.io/badge/C%23%20%2F%20.NET%2010-512BD4?logo=dotnet&logoColor=white" alt="C# / .NET 10">
   <img src="https://img.shields.io/badge/UI-WPF-512BD4?logo=windows&logoColor=white" alt="WPF">
-  <a href="https://github.com/PolaroidK/Knuddels/actions/workflows/quickkeys-windows.yml"><img src="https://github.com/PolaroidK/Knuddels/actions/workflows/quickkeys-windows.yml/badge.svg?branch=main" alt="Knuddels QuickKeys prüfen"></a>
+  <a href="https://github.com/PolaroidK/Knuddels/actions/workflows/quickkeys-check.yml"><img src="https://github.com/PolaroidK/Knuddels/actions/workflows/quickkeys-check.yml/badge.svg?branch=main" alt="Knuddels QuickKeys prüfen"></a>
 </p>
 
 Knuddels QuickKeys fügt wiederkehrende Texte über globale Tastenkombinationen
@@ -144,7 +144,7 @@ dauerhafter `dist/`-Ordner entfällt; der Installer ist ausschließlich ein
 Release-Asset. Der Quellstart mit SDK lautet
 `dotnet run --project src/KnuddelsHotkeys/KnuddelsHotkeys.csproj`. Die MSI allein entsteht mit
 `dotnet build installer/KnuddelsQuickKeys.Installer.wixproj -c Release -p:Version=<Version>`.
-Der Workflow `quickkeys-windows.yml` prüft jede Änderung des Bereichs mit den Teststufen 1
+Der Workflow `quickkeys-check.yml` prüft jede Änderung des Bereichs mit den Teststufen 1
 bis 3 und veröffentlicht, auf dem Tag `quickkeys/v<Version>` gestartet, nach Stufe 4 mit
 Installation, Update und Deinstallation auf einem GitHub-Runner die dabei abgenommene MSI.
 [Architektur](docs/ARCHITEKTUR.md),

@@ -3,13 +3,13 @@ on:
   workflow_run:
     # Genau die Workflows mit Artefakt-Uploads; die Stammprüfung vergleicht diese Liste mit den Workflow-Dateien.
     workflows:
-      - 'AntiExtremismusTool Windows'
+      - 'AntiExtremismusTool – Release'
       - 'K-UserAppEmulator – Release'
       - 'MischWerk Live Studio – Release'
-      - 'Musikredaktion prüfen und paketieren'
-      - 'MyChannel Deploy Windows'
+      - 'Musikredaktion prüfen'
+      - 'MyChannel Deploy – Release'
       - 'Signierter Radio-MischWerk-Release'
-      - 'Verwaltung prüfen und paketieren'
+      - 'Verwaltung – Release'
     types: [completed]
   workflow_dispatch:
 permissions:

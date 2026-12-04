@@ -186,7 +186,7 @@ gesonderte manuelle Nachweise.
 
 ## CI
 
-`.github/workflows/quickkeys-windows.yml` im Repository-Stamm prüft Änderungen
+`.github/workflows/quickkeys-check.yml` im Repository-Stamm prüft Änderungen
 unter `project/quickkeys/**` auf main und in Pull Requests im Job „Teststufen 1
 bis 3“ (Stufe 1, Stufe 2 und die nach `TEST_BASIS` ausgewählten
 Funktionstests) und danach, dass im Bereich keine Ausgaben entstanden sind und

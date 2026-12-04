@@ -114,7 +114,7 @@ Die Produktversion steht ausschließlich als `<Version>` in `Directory.Build.pro
 
 ### GitHub-Release und Forks
 
-Der zugehörige annotierte Tag lautet `verwaltung/v<Version>`, für Version 1.2 also `verwaltung/v1.2`; unpräfixierte Tags wie `v1.0` werden nicht neu angelegt. Der Release-Weg wird in `.github/workflows/verwaltung-ci.yml` manuell auf dem Tag gestartet (Use workflow from: Tag `verwaltung/v<Version>`, Eingabe `tag`, für die Veröffentlichung zusätzlich `publish`). Er prüft mit dem Baustein `release-stand`, dass der Lauf auf diesem Tag läuft, die Versionsstelle der Tag-Version entspricht und die erste Zeile von `docs/RELEASE_NOTES.md` „MischWerk Verwaltung <Version>“ lautet. Danach legt er die Clientverbindung aus dem Secret ab, baut und prüft die MSI mit der Installer-Abnahme und legt nur mit `publish` und grünem Prüfweg den GitHub-Release mit genau der MSI und den Release-Hinweisen an. Ein bereits vorhandener Release wird weder neu erstellt noch überschrieben.
+Der zugehörige annotierte Tag lautet `verwaltung/v<Version>`, für Version 1.2 also `verwaltung/v1.2`; unpräfixierte Tags wie `v1.0` werden nicht neu angelegt. Der Release-Weg wird in `.github/workflows/verwaltung-check.yml` manuell auf dem Tag gestartet (Use workflow from: Tag `verwaltung/v<Version>`, Eingabe `tag`, für die Veröffentlichung zusätzlich `publish`). Er prüft mit dem Baustein `release-stand`, dass der Lauf auf diesem Tag läuft, die Versionsstelle der Tag-Version entspricht und die erste Zeile von `docs/RELEASE_NOTES.md` „MischWerk Verwaltung <Version>“ lautet. Danach legt er die Clientverbindung aus dem Secret ab, baut und prüft die MSI mit der Installer-Abnahme und legt nur mit `publish` und grünem Prüfweg den GitHub-Release mit genau der MSI und den Release-Hinweisen an. Ein bereits vorhandener Release wird weder neu erstellt noch überschrieben.
 
 Der Release-Weg benötigt das Repository-Secret `MISCHWERK_FIREBASE_CLIENT` mit ausschließlich den vier öffentlichen Clientfeldern aus dem [Konfigurationsbeispiel](../config/firebase-config.example.json). Keine Konten, Sitzungstoken oder privaten Dienstkontoschlüssel hinterlegen. Lokal ersetzt `./tools/Set-FirebaseClient.ps1 -FirebaseConfigPath <externe-Clientdatei>` dieses CI-Secret vollständig; private Signierschlüssel sind nicht eingerichtet. Der temporäre CI-Eingang wird auch bei Fehlern entfernt. Prüfweg und Pull Requests benötigen dieses Secret nicht.
 
@@ -124,7 +124,7 @@ Ein lokaler Build veröffentlicht nichts und benötigt keine GitHub-Secrets. Die
 
 ## CI
 
-`.github/workflows/verwaltung-ci.yml` führt bei Push auf `main` und in Pull Requests den Prüfweg aus: die Teststufen 1 bis 3 über `project/tools/dotnet-tests/Test-Stufen.ps1` und die Installer-Abnahme mit einer MSI ohne Produktionsverbindung. Beim manuellen Start auf einem Bereichstag folgen Tag-Prüfung, Release-Build mit Clientverbindung samt Installer-Abnahme und auf Wunsch die Veröffentlichung.
+`.github/workflows/verwaltung-check.yml` führt bei Push auf `main` und in Pull Requests den Prüfweg aus: die Teststufen 1 bis 3 über `project/tools/dotnet-tests/Test-Stufen.ps1` und die Installer-Abnahme mit einer MSI ohne Produktionsverbindung. Beim manuellen Start auf einem Bereichstag folgen Tag-Prüfung, Release-Build mit Clientverbindung samt Installer-Abnahme und auf Wunsch die Veröffentlichung.
 
 ## Feste Installation, Aktualisierung und Entfernung
 

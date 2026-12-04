@@ -1,7 +1,7 @@
 name: Live Studio prüfen
 on:
   push:
-    branches: [main]
+    branches: ['**']
     paths:
       - 'project/live-studio/**'
       - 'project/docs/**'
@@ -11,7 +11,7 @@ on:
       - 'project/android-radio/firebase/firestore.rules'
       - 'project/android-radio/firebase/storage.rules'
       - 'project/tools/windows-release/Test-WindowsInstaller.ps1'
-      - '.github/workflows/live-studio-windows.yml'
+      - '.github/workflows/live-studio-check.yml'
   pull_request:
     paths:
       - 'project/live-studio/**'
@@ -22,14 +22,14 @@ on:
       - 'project/android-radio/firebase/firestore.rules'
       - 'project/android-radio/firebase/storage.rules'
       - 'project/tools/windows-release/Test-WindowsInstaller.ps1'
-      - '.github/workflows/live-studio-windows.yml'
+      - '.github/workflows/live-studio-check.yml'
   workflow_call:
   workflow_dispatch:
 permissions:
   contents: read
 concurrency:
-  group: live-studio-windows-${{ github.ref }}
-  cancel-in-progress: ${{ !startsWith(github.ref, 'refs/tags/') }}
+  group: live-studio-check-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   windows:
     runs-on: windows-latest

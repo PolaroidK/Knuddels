@@ -5,7 +5,7 @@
 # MischWerk Musikredaktion
 
 ![Version 1.2](https://img.shields.io/badge/Version-1.2-d9b864) ![Windows x64](https://img.shields.io/badge/Windows-10%2F11%20x64-0078D4) ![WPF und .NET 10](https://img.shields.io/badge/WPF-.NET%2010-512BD4)
-[![MischWerk Musikredaktion prüfen](https://github.com/PolaroidK/Knuddels/actions/workflows/musikredaktion-ci.yml/badge.svg?branch=main)](https://github.com/PolaroidK/Knuddels/actions/workflows/musikredaktion-ci.yml)
+[![MischWerk Musikredaktion prüfen](https://github.com/PolaroidK/Knuddels/actions/workflows/musikredaktion-check.yml/badge.svg?branch=main)](https://github.com/PolaroidK/Knuddels/actions/workflows/musikredaktion-check.yml)
 
 Ein eigenständiges Windows-Programm für eure gemeinsame Musikbibliothek. Aktive Arbeitskonten empfangen gemeinsame Musik und können ihre Dateien aufbereiten oder am Anfang und Ende schneiden. [Zurück zur gemeinsamen README](../../README.md)
 

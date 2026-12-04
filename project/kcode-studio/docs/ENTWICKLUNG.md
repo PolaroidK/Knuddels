@@ -165,7 +165,7 @@ GitHub-Release-Abgleich.
 
 ## CI
 
-Der GitHub-Workflow des Bereichs ist `.github/workflows/kcode-studio-windows.yml`
+Der GitHub-Workflow des Bereichs ist `.github/workflows/kcode-studio-check.yml`
 im Repository-Stamm. Bei Änderungen am Bereich auf dem Hauptbranch und in Pull
 Requests führt der Job „Teststufen 1 bis 3“ die Stufen 1 und 2 und die nach
 `TEST_BASIS` ausgewählten Funktionstests aus und prüft danach, dass im Bereich

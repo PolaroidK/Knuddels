@@ -1,11 +1,8 @@
-name: Musikredaktion prüfen und paketieren
-# Prüfweg bei Änderungen am Bereich: Fach- und Oberflächenprüfungen, MSI-Bau mit Installer-Abnahme des Bausteins
-# windows-release, Paketprüfung des verpackten Programmordners und Übergang vom früheren Inno-Setup.
-# Release: manuell auf dem Tag musikredaktion/v<Version> starten (Use workflow from: Tag), als Eingabe tag denselben Tag angeben und publish wählen;
-# veröffentlicht wird nur, wenn alle Prüfungen grün sind.
+name: Musikredaktion prüfen
+# Prüfweg des Bereichs bei jedem Push und Pull Request; der Release-Weg ruft ihn per workflow_call auf.
 on:
   push:
-    branches: [main]
+    branches: ['**']
     paths:
       - 'project/musikredaktion/**'
       - 'project/docs/**'
@@ -14,9 +11,9 @@ on:
       - 'project/android-radio/firebase/storage.rules'
       - 'project/tools/windows-release/Test-WindowsInstaller.ps1'
       - 'project/tools/Publish-WindowsInstaller.ps1'
-      - '.github/workflows/musikredaktion-ci.yml'
+      - '.github/workflows/musikredaktion-check.yml'
   pull_request:
-    branches: [main]
+    branches: ['**']
     paths:
       - 'project/musikredaktion/**'
       - 'project/docs/**'
@@ -25,24 +22,14 @@ on:
       - 'project/android-radio/firebase/storage.rules'
       - 'project/tools/windows-release/Test-WindowsInstaller.ps1'
       - 'project/tools/Publish-WindowsInstaller.ps1'
-      - '.github/workflows/musikredaktion-ci.yml'
+      - '.github/workflows/musikredaktion-check.yml'
+  workflow_call:
   workflow_dispatch:
-    inputs:
-      tag:
-        description: Bereichstag für den Release-Weg, zum Beispiel musikredaktion/v1.0; den Lauf auf genau diesem Tag starten
-        required: true
-        type: string
-      publish:
-        description: Auf einem Tag musikredaktion/v<Version> das GitHub-Release mit der MSI veröffentlichen; ohne Haken nur Prüflauf
-        type: boolean
-        default: false
-
 permissions:
   contents: read
-
 concurrency:
-  group: musikredaktion-ci-${{ github.ref }}
-  cancel-in-progress: ${{ !startsWith(github.ref, 'refs/tags/') }}
+  group: musikredaktion-check-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   build:
     runs-on: windows-latest
@@ -121,39 +108,3 @@ jobs:
           path: build/musikredaktion/dist/
           if-no-files-found: error
           retention-days: 1
-
-  release:
-    name: GitHub-Release anlegen
-    needs: build
-    if: github.event_name == 'workflow_dispatch' && inputs.publish && startsWith(github.ref, 'refs/tags/musikredaktion/v') && github.ref == format('refs/tags/{0}', inputs.tag)
-    runs-on: windows-latest
-    timeout-minutes: 10
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
-        with:
-          name: musikredaktion-delivery
-          path: build/musikredaktion/release
-      - name: Geprüfte MSI am GitHub-Release veröffentlichen
-        shell: pwsh
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          [xml]$props = Get-Content -LiteralPath project/musikredaktion/Directory.Build.props -Raw
-          $version = "$($props.Project.PropertyGroup.Version)".Trim()
-          $name = "$($props.Project.PropertyGroup.ReleaseAsset)".Trim().Replace('$(Version)', $version)
-          ./project/tools/Publish-WindowsInstaller.ps1 -Area musikredaktion -Version $version -Title 'MischWerk Musikredaktion' -Installer "build/musikredaktion/release/$name" -Notes 'project/musikredaktion/docs/RELEASE_NOTES.md'
-      - name: Veröffentlichtes Asset mit der geprüften MSI abgleichen (Baustein release-abgleich)
-        shell: pwsh
-        env:
-          GITHUB_TOKEN: ${{ github.token }}
-        run: |
-          [xml]$props = Get-Content -LiteralPath project/musikredaktion/Directory.Build.props -Raw
-          $version = "$($props.Project.PropertyGroup.Version)".Trim()
-          $files = @("build/musikredaktion/release/$("$($props.Project.PropertyGroup.ReleaseAsset)".Trim().Replace('$(Version)', $version))")
-          python -B project/tools/release_assets.py --repo $env:GITHUB_REPOSITORY --tag $env:GITHUB_REF_NAME @files
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

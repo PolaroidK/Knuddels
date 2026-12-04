@@ -41,7 +41,7 @@ jobs:
 
   check:
     needs: tag
-    uses: ./.github/workflows/live-studio-windows.yml
+    uses: ./.github/workflows/live-studio-check.yml
 
   build:
     name: MSI bauen und Installer-Abnahme

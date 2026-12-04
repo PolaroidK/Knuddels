@@ -3,7 +3,7 @@
 # MischWerk Live Studio
 
 ![Windows x64](https://img.shields.io/badge/Windows-x64-4b6675) ![Version 1.1](https://img.shields.io/badge/Version-1.1-bc7546) ![Electron und .NET](https://img.shields.io/badge/Electron-%2B%20.NET-665b75)
-[![MischWerk Live Studio prüfen](https://github.com/PolaroidK/Knuddels/actions/workflows/live-studio-windows.yml/badge.svg?branch=main)](https://github.com/PolaroidK/Knuddels/actions/workflows/live-studio-windows.yml)
+[![MischWerk Live Studio prüfen](https://github.com/PolaroidK/Knuddels/actions/workflows/live-studio-check.yml/badge.svg?branch=main)](https://github.com/PolaroidK/Knuddels/actions/workflows/live-studio-check.yml)
 
 Dein Radio-Studio für Windows: zwei Decks, Musikbibliothek, Warteschlange, Mikrofon und Hörerwünsche in einer gemeinsamen Oberfläche. Bereite deine Sendung vor, übernimm vom AutoDJ und sende mit persönlichen SPCast- oder Icecast-Zugängen. [Zurück zur gemeinsamen README](../../README.md)
 

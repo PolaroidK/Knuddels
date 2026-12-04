@@ -1,77 +1,31 @@
-name: Knuddels QuickKeys Windows
-# Prüfweg bei Änderungen am Bereich: Teststufen 1 bis 3 über den Baustein dotnet-tests und unveränderter Quellstand.
-# Release-Weg: manuell auf dem Tag quickkeys/v<Version> starten (Use workflow from: Tag), als Eingabe tag denselben Tag
-# angeben. Nach grünem Prüfweg prüft der Release-Job Versionsstelle und Release-Notes am Tag (Baustein release-stand),
-# führt Stufe 4 aus (Abnahme-Tests und Installer-Abnahme des Bausteins windows-release mit MSI-Bau) und veröffentlicht
-# nur mit publish genau die dort gebaute und abgenommene MSI; danach gleicht der Baustein release-abgleich sie ab.
+name: Knuddels QuickKeys – Release
+# Release-Weg: manuell auf dem Bereichstag starten (Use workflow from: Tag quickkeys/v<Version>, Eingabe tag).
+# Prüft den Tag, ruft den Prüfweg quickkeys-check.yml per workflow_call auf, baut und prüft die MSI
+# (Stufe 4, Installer-Abnahme) und veröffentlicht nur mit publish=true, wenn alles grün ist.
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'project/quickkeys/**'
-      - 'project/tools/dotnet-tests/**'
-      - 'project/tools/select_tests.py'
-      - 'project/tools/windows-release/Test-WindowsInstaller.ps1'
-      - '.github/workflows/quickkeys-windows.yml'
-  pull_request:
-    paths:
-      - 'project/quickkeys/**'
-      - 'project/tools/dotnet-tests/**'
-      - 'project/tools/select_tests.py'
-      - 'project/tools/windows-release/Test-WindowsInstaller.ps1'
-      - '.github/workflows/quickkeys-windows.yml'
   workflow_dispatch:
     inputs:
       tag:
-        description: Bereichstag für den Release-Weg, zum Beispiel quickkeys/v1.0; den Lauf auf genau diesem Tag starten
+        description: Bereichstag, zum Beispiel quickkeys/v1.0; den Lauf auf genau diesem Tag starten
         required: true
         type: string
       publish:
-        description: Auf einem Tag quickkeys/v<Version> das GitHub-Release mit der MSI veröffentlichen; ohne Haken nur Abnahmelauf
+        description: GitHub-Release veröffentlichen; ohne Haken nur Abnahmelauf
         type: boolean
         default: false
 permissions:
   contents: read
 concurrency:
-  group: quickkeys-${{ github.ref }}
-  cancel-in-progress: ${{ !startsWith(github.ref, 'refs/tags/') }}
+  group: ${{ github.workflow }}-${{ inputs.tag }}
+  cancel-in-progress: false
 jobs:
   checks:
-    name: Teststufen 1 bis 3
-    runs-on: windows-latest
-    timeout-minutes: 25
-    defaults:
-      run:
-        shell: pwsh
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-          fetch-depth: 0
-      - uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5.4.0
-        with:
-          global-json-file: project/quickkeys/global.json
-      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
-        with:
-          python-version: '3.13'
-      - name: Teststufen 1 bis 3 (Baustein dotnet-tests)
-        env:
-          TEST_BASIS: ${{ github.event_name == 'push' && github.event.before || github.event_name == 'pull_request' && github.event.pull_request.base.sha || '0' }}
-        run: |
-          foreach ($stufe in 1..3) {
-            ./project/tools/dotnet-tests/Test-Stufen.ps1 -Bereich quickkeys -Stufe $stufe
-            if ($LASTEXITCODE) { exit $LASTEXITCODE }
-          }
-      - name: Unveränderten Quellstand und Ausgabeorte des Bereichs prüfen
-        run: |
-          if (Get-ChildItem project/quickkeys -Directory -Recurse -Force | Where-Object { $_.Name -in @('bin', 'obj', 'build', 'dist', 'TestResults') }) { throw 'Werkzeugausgaben liegen im Bereich statt unter build/quickkeys/.' }
-          $changes = git status --porcelain --untracked-files=all -- project/quickkeys
-          if ($LASTEXITCODE -ne 0) { throw 'Git-Status konnte nicht gelesen werden.' }
-          if ($changes) { throw "Die Prüfung hat Dateien im Bereich erzeugt oder verändert: $changes" }
+    uses: ./.github/workflows/quickkeys-check.yml
+    secrets: inherit
 
   release:
     name: Stufe 4 und GitHub-Release
-    if: github.event_name == 'workflow_dispatch' && startsWith(github.ref, 'refs/tags/quickkeys/v') && github.ref == format('refs/tags/{0}', inputs.tag)
+    if: github.ref == format('refs/tags/{0}', inputs.tag)
     needs: checks
     runs-on: windows-latest
     timeout-minutes: 40

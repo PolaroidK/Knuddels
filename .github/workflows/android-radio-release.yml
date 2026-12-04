@@ -20,6 +20,14 @@ concurrency:
   group: radio-release-${{ github.ref }}
   cancel-in-progress: false
 jobs:
+  check:
+    uses: ./.github/workflows/android-radio-check.yml
+    secrets: inherit
+
+  check-firebase:
+    uses: ./.github/workflows/android-radio-check-firebase.yml
+    secrets: inherit
+
   signed-release:
     runs-on: ubuntu-24.04
     timeout-minutes: 45
@@ -111,7 +119,7 @@ jobs:
   publish:
     # Release nur manuell per workflow_dispatch auf dem Tag; Tag-Pushes starten keinen Lauf.
     if: github.event_name == 'workflow_dispatch' && inputs.publish && startsWith(github.ref, 'refs/tags/android-radio/v') && github.ref_name == inputs.tag
-    needs: signed-release
+    needs: [check, check-firebase, signed-release]
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:

@@ -8,7 +8,7 @@
   <img src="https://img.shields.io/badge/Platform-Windows-0078D6?logo=windows&logoColor=white" alt="Windows">
   <img src="https://img.shields.io/badge/C%23%20%2F%20.NET%2010-512BD4?logo=dotnet&logoColor=white" alt="C# / .NET 10">
   <img src="https://img.shields.io/badge/UI-WPF-512BD4?logo=windows&logoColor=white" alt="WPF">
-  <a href="https://github.com/PolaroidK/Knuddels/actions/workflows/kcode-studio-windows.yml"><img src="https://github.com/PolaroidK/Knuddels/actions/workflows/kcode-studio-windows.yml/badge.svg?branch=main" alt="KCode Studio prüfen"></a>
+  <a href="https://github.com/PolaroidK/Knuddels/actions/workflows/kcode-studio-check.yml"><img src="https://github.com/PolaroidK/Knuddels/actions/workflows/kcode-studio-check.yml/badge.svg?branch=main" alt="KCode Studio prüfen"></a>
 </p>
 
 KCode Studio ist ein lokaler Windows-Editor für Knuddels-KCode und ein Bereich
@@ -107,7 +107,7 @@ Paketierung und Prüfstände – entstehen ausschließlich unter `build/kcode-st
 im Repository-Stamm. Releases-Ablage: Brieftaube ruft den veröffentlichten
 GitHub-Release nach `<Dokumente>\Releases\Windows\KCode Studio\` ab; lokale Builds
 bleiben unter `build/kcode-studio/`.
-Ein `dist/`-Ordner entfällt. Der Workflow `kcode-studio-windows.yml` im
+Ein `dist/`-Ordner entfällt. Der Workflow `kcode-studio-check.yml` im
 Repository-Stamm prüft Bereichsänderungen mit den Teststufen 1 bis 3 und veröffentlicht,
 manuell auf dem Tag `kcode-studio/v<Version>` gestartet, nach Stufe 4 mit Installation,
 Update und Deinstallation ausschließlich die dabei abgenommene MSI. Einzelheiten

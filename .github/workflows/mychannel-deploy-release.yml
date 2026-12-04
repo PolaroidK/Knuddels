@@ -1,83 +1,31 @@
-name: MyChannel Deploy Windows
-# Prüfweg (Job check): Python-Strukturtest und Stufen 1 bis 3 über den Baustein dotnet-tests; Stufe 3 wählt die
-# Funktionseinheiten aus testplan.json gegen den vorherigen Stand (Baustein testauswahl), ohne Vergleichsstand alle.
-# Release-Weg: nur per workflow_dispatch auf dem Bereichstag (Use workflow from: Tag mychannel-deploy/v<Version>).
-# Prüft den Tag, führt den Prüfweg vollständig aus, baut die MSI selbst mit Stufe 4 (Abnahme-Tests und
-# Installer-Abnahme, Baustein windows-release), prüft die installierte Anwendung mit installer_integration.py und
-# veröffentlicht nur mit publish=true genau diese MSI. Artefakte anderer Läufe werden nicht übernommen.
+name: MyChannel Deploy – Release
+# Release-Weg: manuell auf dem Bereichstag starten (Use workflow from: Tag mychannel-deploy/v<Version>, Eingabe tag).
+# Prüft den Tag, ruft den Prüfweg mychannel-deploy-check.yml per workflow_call auf, baut und prüft die MSI
+# (Stufe 4, Installer-Abnahme) und veröffentlicht nur mit publish=true, wenn alles grün ist.
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'project/mychannel-deploy/**'
-      - 'project/tools/dotnet-tests/**'
-      - 'project/tools/select_tests.py'
-      - 'project/tools/windows-release/Test-WindowsInstaller.ps1'
-      - '.github/workflows/mychannel-deploy-windows.yml'
-  pull_request:
-    paths:
-      - 'project/mychannel-deploy/**'
-      - 'project/tools/dotnet-tests/**'
-      - 'project/tools/select_tests.py'
-      - 'project/tools/windows-release/Test-WindowsInstaller.ps1'
-      - '.github/workflows/mychannel-deploy-windows.yml'
   workflow_dispatch:
     inputs:
       tag:
-        description: Bereichstag für den Release-Weg, zum Beispiel mychannel-deploy/v1.0; den Lauf auf genau diesem Tag starten
-        required: false
+        description: Bereichstag, zum Beispiel mychannel-deploy/v1.0; den Lauf auf genau diesem Tag starten
+        required: true
         type: string
       publish:
-        description: Auf dem Tag den GitHub-Release veröffentlichen; ohne Haken nur Abnahmelauf
+        description: GitHub-Release veröffentlichen; ohne Haken nur Abnahmelauf
         type: boolean
         default: false
 permissions:
   contents: read
 concurrency:
-  group: mychannel-deploy-windows-${{ github.ref }}
-  cancel-in-progress: ${{ !startsWith(github.ref, 'refs/tags/') }}
+  group: ${{ github.workflow }}-${{ inputs.tag }}
+  cancel-in-progress: false
 jobs:
   check:
-    name: Stufen 1 bis 3
-    runs-on: windows-latest
-    timeout-minutes: 30
-    defaults:
-      run:
-        shell: pwsh
-    env:
-      # Vergleichsstand der Testauswahl; lauter Nullen wählen alle Einheiten (neuer Branch, Release, manueller Lauf).
-      TEST_BASIS: ${{ github.event_name == 'push' && github.event.before || github.event_name == 'pull_request' && github.event.pull_request.base.sha || '0' }}
-    steps:
-      # Die Testauswahl braucht die Historie bis zum Vergleichsstand.
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          fetch-depth: 0
-          persist-credentials: false
-      - uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5.4.0
-        with:
-          global-json-file: project/mychannel-deploy/global.json
-      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
-        with:
-          python-version: '3.14'
-      - name: Stufe 1 – Bereichsstruktur (Python)
-        run: python -B -m unittest discover -s project/mychannel-deploy/tests/grundlagen -t project/mychannel-deploy
-      - name: Stufe 1 – Grundlagen
-        run: ./project/tools/dotnet-tests/Test-Stufen.ps1 -Bereich mychannel-deploy -Stufe 1
-      - name: Stufe 2 – Grundtest
-        run: ./project/tools/dotnet-tests/Test-Stufen.ps1 -Bereich mychannel-deploy -Stufe 2
-      - name: Stufe 3 – geänderte Funktionen
-        run: ./project/tools/dotnet-tests/Test-Stufen.ps1 -Bereich mychannel-deploy -Stufe 3
-      - name: WPF-Vorschau ohne Benutzerprofil aufnehmen
-        run: python project/mychannel-deploy/tools/capture_preview.py
-      - name: Quellen des Bereichs unverändert bestätigen
-        run: |
-          $changes = git status --porcelain --untracked-files=all -- project/mychannel-deploy
-          if ($LASTEXITCODE -ne 0) { throw 'Git-Status konnte nicht gelesen werden.' }
-          if ($changes) { throw "Die Prüfung hat Dateien im Bereich erzeugt oder verändert: $changes" }
+    needs: tag
+    uses: ./.github/workflows/mychannel-deploy-check.yml
+    secrets: inherit
 
   tag:
     name: Bereichstag prüfen
-    if: github.event_name == 'workflow_dispatch' && startsWith(github.ref, 'refs/tags/mychannel-deploy/v')
     runs-on: ubuntu-latest
     timeout-minutes: 5
     env:

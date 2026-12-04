@@ -7,7 +7,7 @@
 <p align="center">
   <img src="https://img.shields.io/badge/Windows-x64-0078D6?logo=windows&logoColor=white" alt="Windows x64">
   <img src="https://img.shields.io/badge/.NET_10-WPF-512BD4?logo=dotnet&logoColor=white" alt=".NET 10 / WPF">
-  <a href="https://github.com/PolaroidK/Knuddels/actions/workflows/mychannel-deploy-windows.yml"><img src="https://github.com/PolaroidK/Knuddels/actions/workflows/mychannel-deploy-windows.yml/badge.svg?branch=main" alt="MyChannel Deploy prüfen"></a>
+  <a href="https://github.com/PolaroidK/Knuddels/actions/workflows/mychannel-deploy-check.yml"><img src="https://github.com/PolaroidK/Knuddels/actions/workflows/mychannel-deploy-check.yml/badge.svg?branch=main" alt="MyChannel Deploy prüfen"></a>
 </p>
 
 MyChannel Deploy ist eine Windows-App für Betreiber von Knuddels-UserApps und ein

@@ -8,7 +8,7 @@
   <img src="https://img.shields.io/badge/Platform-Windows%2011-0078D6?logo=windows&logoColor=white" alt="Windows 11">
   <img src="https://img.shields.io/badge/C%23%20%2F%20.NET%2010-512BD4?logo=dotnet&logoColor=white" alt="C# / .NET 10">
   <img src="https://img.shields.io/badge/UI-WPF-512BD4?logo=windows&logoColor=white" alt="WPF">
-  <a href="https://github.com/PolaroidK/Knuddels/actions/workflows/anti-extremismus-tool-windows.yml"><img src="https://github.com/PolaroidK/Knuddels/actions/workflows/anti-extremismus-tool-windows.yml/badge.svg?branch=main" alt="AntiExtremismusTool (AET) prüfen"></a>
+  <a href="https://github.com/PolaroidK/Knuddels/actions/workflows/anti-extremismus-tool-check.yml"><img src="https://github.com/PolaroidK/Knuddels/actions/workflows/anti-extremismus-tool-check.yml/badge.svg?branch=main" alt="AntiExtremismusTool (AET) prüfen"></a>
 </p>
 
 AntiExtremismusTool, ein Bereich des gemeinsamen Repositorys [Knuddels](../../README.md), unterstützt dich bei der lokalen Einordnung von Chattexten nach deinem vorhandenen Moderationskatalog. Die Windows-Anwendung zeigt passende Regeln, Fachbegriffe und Kontextsignale. Du prüfst den Zusammenhang selbst; AET führt keine Sanktionen aus und trifft keine automatische strafrechtliche Bewertung.
@@ -75,7 +75,7 @@ dotnet build installer/AntiExtremismusTool.Installer.wixproj -c Release -p:Versi
 
 Für einen festgelegten Stand `git clone --branch anti-extremismus-tool/v1.0 https://github.com/PolaroidK/Knuddels.git` verwenden. Stufe 1 prüft Katalog und Bereichsstruktur, Stufe 2 den Grundtest; der Build erzeugt die MSI `AntiExtremismusTool-<Version>.msi` unter `build/anti-extremismus-tool/package/`. Veröffentlichte EXE und MSI prüft Stufe 4; Installation, Update und Deinstallation prüft die gemeinsame Installer-Abnahme nur auf einem GitHub-Runner. Releases-Ablage: Brieftaube ruft den veröffentlichten GitHub-Release nach `<Dokumente>\Releases\Windows\AntiExtremismusTool\` ab; lokale Builds bleiben unter `build/anti-extremismus-tool/`.
 
-Quellen und Build-Eingaben liegen in der Bereichswurzel, sämtliche temporären SDK- und Paketierungsdateien im Repository-Stamm unter `build/anti-extremismus-tool/`. Ein dauerhafter `dist/`-Ordner entfällt; die MSI ist ausschließlich ein Release-Asset. Der Workflow `anti-extremismus-tool-windows.yml` prüft jede Änderung des Bereichs mit den Stufen 1 bis 3; sein Release-Weg, manuell auf dem Tag `anti-extremismus-tool/v<Version>` gestartet, führt Stufe 4 aus und veröffentlicht die dabei gebaute MSI. Die ausführliche Anleitung steht unter [Entwicklung und Auslieferung](docs/ENTWICKLUNG.md).
+Quellen und Build-Eingaben liegen in der Bereichswurzel, sämtliche temporären SDK- und Paketierungsdateien im Repository-Stamm unter `build/anti-extremismus-tool/`. Ein dauerhafter `dist/`-Ordner entfällt; die MSI ist ausschließlich ein Release-Asset. Der Workflow `anti-extremismus-tool-check.yml` prüft jede Änderung des Bereichs mit den Stufen 1 bis 3; sein Release-Weg, manuell auf dem Tag `anti-extremismus-tool/v<Version>` gestartet, führt Stufe 4 aus und veröffentlicht die dabei gebaute MSI. Die ausführliche Anleitung steht unter [Entwicklung und Auslieferung](docs/ENTWICKLUNG.md).
 
 ## Hilfe und Mitwirken
 
