@@ -8,8 +8,8 @@ Die Einhaltung der Plattformgrenzen (Persistenz, Ereignisgrößen, Auslieferungs
 
 | Quelle | Lokal | Zweck |
 | --- | --- | --- |
-| [Offizielles UserApps-Repository](https://github.com/knuddelsgmbh/UserApps) | [UserApps](../../extern/UserApps/README.md) | Beispiele und Vorlagen für JavaScript und TypeScript |
-| [Offizielles Entwickler-Wiki](https://github.com/knuddelsgmbh/UserApps/wiki) | [Wiki-Einstieg](../../extern/UserApps.wiki/Home.md) | Plattformkonzepte, Grenzen und Betriebsabläufe |
+| [Offizielles UserApps-Repository](https://github.com/knuddelsgmbh/UserApps) | [UserApps](https://github.com/knuddelsgmbh/UserApps#readme) | Beispiele und Vorlagen für JavaScript und TypeScript |
+| [Offizielles Entwickler-Wiki](https://github.com/knuddelsgmbh/UserApps/wiki) | [Wiki-Einstieg](https://github.com/knuddelsgmbh/UserApps/wiki) | Plattformkonzepte, Grenzen und Betriebsabläufe |
 | [Vollständige API-Dokumentation](https://developer.knuddels.de/docs/) | [Backend](../../extern/referenz/knuddels-userapp-backend-api.js) und [Frontend](../../extern/referenz/knuddels-webapp-frontend-api.js) | Konkrete Klassen und Methodensignaturen |
 
 Hauptrepository und Wiki sind zwei eigenständige Git-Repositories und deshalb getrennte Submodule. Sie liegen genau einmal im Repository-Stamm unter `project/extern/UserApps` und `project/extern/UserApps.wiki` (von der Bereichswurzel `project/only-men` aus `../extern/UserApps` und `../extern/UserApps.wiki`) und werden von allen UserApp-Bereichen gemeinsam genutzt. Die Signaturreferenzen liegen daneben als einzige gemeinsame Quelle aller UserApps unter `project/extern/referenz`, ohne Kopie im Bereich; der OnlyMen-Build übernimmt ausschließlich `src/`. Referenzcode wird nicht importiert, installiert oder als zusätzliche App ausgeliefert.

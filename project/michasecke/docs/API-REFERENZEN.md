@@ -8,8 +8,8 @@ Hauptrepository und Wiki sind genau einmal für alle Bereiche als Git-Submodule 
 
 | Quelle | Lokaler Einstieg | Online |
 |---|---|---|
-| Beispiele und Tutorials | [UserApps](../../extern/UserApps/README.md) | [knuddelsgmbh/UserApps](https://github.com/knuddelsgmbh/UserApps) |
-| Dokumentation | [Wiki-Startseite](../../extern/UserApps.wiki/Home.md) | [UserApps-Wiki](https://github.com/knuddelsgmbh/UserApps/wiki) |
+| Beispiele und Tutorials | [UserApps](https://github.com/knuddelsgmbh/UserApps#readme) | [knuddelsgmbh/UserApps](https://github.com/knuddelsgmbh/UserApps) |
+| Dokumentation | [Wiki-Startseite](https://github.com/knuddelsgmbh/UserApps/wiki) | [UserApps-Wiki](https://github.com/knuddelsgmbh/UserApps/wiki) |
 
 Das Wiki verwendet das eigene Git-Repository `https://github.com/knuddelsgmbh/UserApps.wiki.git`.
 Beide Submodule dienen ausschließlich als lokale Entwicklungsreferenzen. Der Build kopiert
