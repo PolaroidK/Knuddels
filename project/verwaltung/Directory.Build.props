@@ -4,6 +4,13 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
     <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+    <!-- Auf GitHub-Runnern stellt jeder Build der C#-Projekte (auch die Teststufen) nur exakt die gesperrten Pakete
+         wieder her; das WiX-Projekt hat keine Paketverweise und keine Sperrdatei. -->
+    <RestoreLockedMode Condition="'$(GITHUB_ACTIONS)' == 'true' And '$(MSBuildProjectExtension)' == '.csproj'">true</RestoreLockedMode>
+    <!-- NuGet-Sicherheitsprüfung beim Wiederherstellen, einschließlich transitiver Pakete; Funde sind Buildfehler. -->
+    <NuGetAudit>true</NuGetAudit>
+    <NuGetAuditMode>all</NuGetAuditMode>
+    <WarningsAsErrors>$(WarningsAsErrors);NU1901;NU1902;NU1903;NU1904</WarningsAsErrors>
     <RuntimeIdentifiers>win-x64</RuntimeIdentifiers>
     <!-- WPF baut Markup in einem Zwischenprojekt mit Zufallsnamen; es nutzt die Ordner seines Hauptprojekts. -->
     <OutputProjectName>$([System.Text.RegularExpressions.Regex]::Replace($(MSBuildProjectName), '_[a-z0-9]+_wpftmp$', ''))</OutputProjectName>

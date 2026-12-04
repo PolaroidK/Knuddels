@@ -1,0 +1,34 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <RuntimeFrameworkVersion>10.0.14</RuntimeFrameworkVersion>
+    <ApplicationIcon>Assets/verwaltung.ico</ApplicationIcon>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../MischWerk.Verwaltung.Core/MischWerk.Verwaltung.Core.csproj" />
+    <Resource Include="Assets/verwaltung.png" />
+    <Resource Include="Assets/verwaltung.ico" />
+    <None Remove="Assets/verwaltung.ico" />
+    <None Include="Assets/verwaltung.ico" Link="MischWerk-Verwaltung.ico" CopyToPublishDirectory="PreserveNewest" />
+    <None Include="../../../../build/verwaltung/config/firebase-client.json" Link="Einrichtung/firebase-client.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" Condition="Exists('../../../../build/verwaltung/config/firebase-client.json')" />
+    <None Include="../../THIRD_PARTY_NOTICES.md" Link="Lizenzen/DRITTKOMPONENTEN.md" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+  <!-- Die Laufzeitlizenzen kommen allein aus licenses/ (unveränderte Texte der Runtime-Packs in RuntimeFrameworkVersion).
+       Vor dem Kopieren sichert eine Gleichheitsprüfung (Zeilenenden ausgenommen) ab, dass sie zur tatsächlich
+       verwendeten Laufzeit passen. -->
+  <Target Name="IncludeRuntimeLicenses" AfterTargets="Publish" Condition="'$(SelfContained)' == 'true' And '$(RuntimeIdentifier)' == 'win-x64'">
+    <PropertyGroup>
+      <LicenseDirectory>$(MSBuildThisFileDirectory)../../licenses/</LicenseDirectory>
+      <RuntimePackageRoot>$([MSBuild]::EnsureTrailingSlash('$(NuGetPackageRoot)'))</RuntimePackageRoot>
+      <CoreRuntimePackage>$(RuntimePackageRoot)microsoft.netcore.app.runtime.win-x64/$(RuntimeFrameworkVersion)/</CoreRuntimePackage>
+      <DesktopRuntimePackage>$(RuntimePackageRoot)microsoft.windowsdesktop.app.runtime.win-x64/$(RuntimeFrameworkVersion)/</DesktopRuntimePackage>
+    </PropertyGroup>
+    <Error Condition="!Exists('$(CoreRuntimePackage)LICENSE.TXT') Or !Exists('$(CoreRuntimePackage)THIRD-PARTY-NOTICES.TXT') Or !Exists('$(DesktopRuntimePackage)LICENSE')" Text="Lizenzbeigaben der wiederhergestellten .NET-Laufzeit fehlen." />
+    <Error Condition="'$([System.IO.File]::ReadAllText(`$(LicenseDirectory)dotnet-LICENSE.txt`).Replace(`&#13;`, ``))' != '$([System.IO.File]::ReadAllText(`$(CoreRuntimePackage)LICENSE.TXT`).Replace(`&#13;`, ``))' Or '$([System.IO.File]::ReadAllText(`$(LicenseDirectory)dotnet-ThirdPartyNotices.txt`).Replace(`&#13;`, ``))' != '$([System.IO.File]::ReadAllText(`$(CoreRuntimePackage)THIRD-PARTY-NOTICES.TXT`).Replace(`&#13;`, ``))' Or '$([System.IO.File]::ReadAllText(`$(LicenseDirectory)windowsdesktop-LICENSE.txt`).Replace(`&#13;`, ``))' != '$([System.IO.File]::ReadAllText(`$(DesktopRuntimePackage)LICENSE`).Replace(`&#13;`, ``))'" Text="licenses/ entspricht nicht den Lizenztexten der .NET-Laufzeit $(RuntimeFrameworkVersion); Texte aus den Runtime-Packs übernehmen und THIRD_PARTY_NOTICES.md nachführen." />
+    <Copy SourceFiles="$(LicenseDirectory)dotnet-LICENSE.txt" DestinationFiles="$(PublishDir)LICENSE.txt" />
+    <Copy SourceFiles="$(LicenseDirectory)dotnet-ThirdPartyNotices.txt" DestinationFiles="$(PublishDir)ThirdPartyNotices.txt" />
+    <Copy SourceFiles="$(LicenseDirectory)windowsdesktop-LICENSE.txt" DestinationFiles="$(PublishDir)Lizenzen/WPF-LICENSE.txt" />
+  </Target>
+</Project>

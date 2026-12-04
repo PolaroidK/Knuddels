@@ -2,6 +2,13 @@
 
 Der Text des aktuellen Releases steht in den [Release-Hinweisen](docs/RELEASE_NOTES.md).
 
+## Noch nicht veröffentlicht
+
+- Die Lizenztexte der mitgelieferten .NET- und WPF-Laufzeit 10.0.14 liegen unverändert unter `licenses/`; der Publish übernimmt sie von dort statt direkt aus den NuGet-Laufzeitpaketen und bricht ab, wenn sie nicht zur verwendeten Laufzeit passen. `THIRD_PARTY_NOTICES.md` führt die Bestandteile als Tabelle mit Version, Lizenz und Lizenztext. Die installierten Lizenzdateien behalten Namen und Inhalt; nur die Zeilenenden folgen nun dem Repository (LF).
+- Neuer Installationsordner `C:\Program Files\Solvex\MischWerk Verwaltung` (bisher `C:\Program Files\Solvex\Verwaltung`), benannt nach dem Produktnamen. Das Update über den unveränderten UpgradeCode entfernt die bisherige Installation samt altem Ordner und alter Startmenüverknüpfung vollständig, bevor es den neuen Ordner anlegt; die Startmenüverknüpfung zeigt danach auf den neuen Ort. Die eigene Konfiguration unter `%LOCALAPPDATA%\de.solvex.verwaltung` bleibt unberührt.
+- Bereichsaufbau nach Standard: Anwendung und Core unter `src/`, Tests unter `tests/`, Werkzeuge unter `tools/` (`Set-FirebaseClient.ps1`, `Test-MusicPermissionsLive.ps1`).
+- Das STA-Prüfprogramm ist durch die xUnit-Projekte `tests/MischWerk.Verwaltung.Tests` und `tests/MischWerk.Verwaltung.UiTests` mit Kategorien und `testplan.json` ersetzt; Aufruf über den gemeinsamen Baustein `dotnet-tests` (`Test-Stufen.ps1`). Die bereichseigenen Skripte `Test-Repository.ps1` und `Check-Repository.ps1` entfallen; die NuGet-Sicherheitsprüfung läuft beim Wiederherstellen, auf GitHub-Runnern mit gesperrten Paketständen. Vorschaubilder entstehen über den Oberflächentest `Vorschau` (siehe `docs/VORSCHAU.md`).
+
 ## Version 1.2 – 4. Dezember 2026
 
 - Solvex-Identität: Hersteller in Programm und Setup ist Solvex, die Kennung `de.solvex.verwaltung` benennt den lokalen Datenordner `%LOCALAPPDATA%\de.solvex.verwaltung`. Der bisherige Ordner `%LOCALAPPDATA%\MischWerk\Verwaltung` wird beim ersten Start übernommen und danach entfernt; ein bereits belegter neuer Ordner bleibt maßgeblich.

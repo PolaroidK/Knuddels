@@ -8,7 +8,7 @@ if (!$UseExistingProtectedMusicSession) { throw 'Dieser separate Betreibercheck 
 $repositoryRoot = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
 $schemaVersion = 3
 # Erwarteter Katalog: dieselbe maßgebliche Liste wie im Verwaltungsclient (ExpectedPermissionKeys).
-$clientSource = Get-Content -LiteralPath (Join-Path $repositoryRoot 'MischWerk.Verwaltung.Core/Services/AdministrationClient.Permissions.cs') -Raw
+$clientSource = Get-Content -LiteralPath (Join-Path $repositoryRoot 'src/MischWerk.Verwaltung.Core/Services/AdministrationClient.Permissions.cs') -Raw
 $catalogMatch = [regex]::Match($clientSource, 'ExpectedPermissionKeys\s*=\s*\[(?<keys>[^\]]+)\]')
 if (!$catalogMatch.Success) { throw 'ExpectedPermissionKeys wurde im Verwaltungsclient nicht gefunden.' }
 $expected = @([regex]::Matches($catalogMatch.Groups['keys'].Value, '"(?<key>[A-Za-z]+)"') | ForEach-Object { $_.Groups['key'].Value })
@@ -17,9 +17,10 @@ if ($expected.Count -lt 1 -or @($expected | Select-Object -Unique).Count -ne $ex
 $profile = Join-Path $env:LOCALAPPDATA 'de.solvex.musikredaktion'
 if (!(Test-Path -LiteralPath (Join-Path $profile 'session.bin'))) { $profile = Join-Path $env:LOCALAPPDATA 'MischWerk/Musikredaktion' }
 $sessionPath = Join-Path $profile 'session.bin'
-# Installationsort der MSI ab 1.2; bis zum Update der bisherige benutzerbezogene Ort des Inno-Setups.
-$configPath = Join-Path $env:ProgramFiles 'Solvex/Verwaltung/Einrichtung/firebase-client.json'
-if (!(Test-Path -LiteralPath $configPath)) { $configPath = Join-Path $env:LOCALAPPDATA 'Programs/MischWerk Verwaltung/Einrichtung/firebase-client.json' }
+# Installationsort der MSI nach Version 1.2; bis zum Update der Ort der MSI 1.2 beziehungsweise des früheren Inno-Setups.
+$configPath = @('Solvex/MischWerk Verwaltung', 'Solvex/Verwaltung' | ForEach-Object { Join-Path $env:ProgramFiles "$_/Einrichtung/firebase-client.json" }) +
+    (Join-Path $env:LOCALAPPDATA 'Programs/MischWerk Verwaltung/Einrichtung/firebase-client.json') | Where-Object { Test-Path -LiteralPath $_ } | Select-Object -First 1
+if (!$configPath) { throw 'Keine installierte Clientverbindung der Verwaltung gefunden.' }
 $config = Get-Content -LiteralPath $configPath -Raw | ConvertFrom-Json
 if ($config.ProjectId -cne 'radio-mischwerk' -or $config.DatabaseId -cne '(default)' -or $config.StorageBucket -cne 'radio-mischwerk.firebasestorage.app') { throw 'Der Betreibercheck ist ausschließlich für das bestätigte Radio-Projekt bestimmt.' }
 $before = (Get-FileHash -LiteralPath $sessionPath).Hash

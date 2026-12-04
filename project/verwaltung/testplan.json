@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "einheiten": {
+    "rechte": [
+      "src/MischWerk.Verwaltung.Core/Models/AccountPermissions.cs",
+      "src/MischWerk.Verwaltung.Core/Models/AdministrationModels.cs",
+      "src/MischWerk.Verwaltung.Core/Services/AdministrationClient.Permissions.cs",
+      "src/MischWerk.Verwaltung.Core/Services/AdministrationClient.Accounts.cs",
+      "tests/MischWerk.Verwaltung.Tests/RechteTests.cs"
+    ],
+    "profilzuordnung": [
+      "src/MischWerk.Verwaltung.Core/Models/EditorialBinding.cs",
+      "src/MischWerk.Verwaltung.Core/Services/AdministrationClient.EditorialBindings.cs",
+      "tests/MischWerk.Verwaltung.Tests/ProfilzuordnungTests.cs"
+    ],
+    "dj-zugaenge": [
+      "src/MischWerk.Verwaltung.Core/Services/AdministrationClient.DjAccess.cs",
+      "src/MischWerk.Verwaltung.Core/Services/AdministrationClient.DjKnuddels.cs",
+      "tests/MischWerk.Verwaltung.Tests/DjZugangTests.cs"
+    ],
+    "anmeldung": [
+      "src/MischWerk.Verwaltung.Core/Services/AdministrationClient.cs",
+      "src/MischWerk.Verwaltung.Core/Services/FirebaseIdentityClient.cs",
+      "src/MischWerk.Verwaltung.Core/Services/FirebaseOptions.cs",
+      "tests/MischWerk.Verwaltung.Tests/AnmeldungTests.cs"
+    ],
+    "sitzung": [
+      "src/MischWerk.Verwaltung.Core/Services/AdministrationSession.cs",
+      "src/MischWerk.Verwaltung.Core/Services/IAdministrationClient.cs",
+      "src/MischWerk.Verwaltung.Core/Services/ISessionReads.cs",
+      "tests/MischWerk.Verwaltung.Tests/SitzungTests.cs"
+    ],
+    "clientverbindung": [
+      "tools/Set-FirebaseClient.ps1",
+      "tests/MischWerk.Verwaltung.Tests/ClientverbindungTests.cs"
+    ],
+    "oberflaeche": [
+      "src/MischWerk.Verwaltung/**",
+      "src/MischWerk.Verwaltung.Core/Services/AdministrationSession.cs",
+      "tests/MischWerk.Verwaltung.UiTests/OberflaechenTests.cs",
+      "tests/MischWerk.Verwaltung.UiTests/VorschauTests.cs",
+      "tests/MischWerk.Verwaltung.UiTests/WpfHost.cs"
+    ]
+  },
+  "ignoriert": [
+    "docs/**",
+    "UEBERBLICK.md",
+    "CHANGELOG.md",
+    "THIRD_PARTY_NOTICES.md",
+    "licenses/**"
+  ]
+}

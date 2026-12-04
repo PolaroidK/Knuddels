@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+    <!-- Die Oberflächentests nutzen nur einen Teil der Fehlerschalter des gemeinsamen Fixture-Backends. -->
+    <NoWarn>$(NoWarn);CS0649</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.11.0" />
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="4.0.1">
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+    <ProjectReference Include="../../src/MischWerk.Verwaltung/MischWerk.Verwaltung.csproj" />
+    <!-- Dasselbe synthetische Backend wie die Kerntests, ohne Netzwerktransport. -->
+    <Compile Include="../MischWerk.Verwaltung.Tests/FixtureBackend.cs" Link="FixtureBackend.cs" />
+    <Using Include="Xunit" />
+  </ItemGroup>
+</Project>

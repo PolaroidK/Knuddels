@@ -240,6 +240,8 @@ for (const area of areas) {
     : fs.readdirSync(areaRoot, { withFileTypes: true })
       .filter(entry => entry.isDirectory() && fs.existsSync(path.join(areaRoot, entry.name, 'package.json')))
       .map(entry => path.join(areaRoot, entry.name));
+  // Bereiche ohne npm-Paket (etwa .NET mit testplan.json) prüft der Baustein dotnet-tests.
+  if (packages.length === 0) continue;
   if (packages.length !== 1) { fail(`project/${area}: kein eindeutiges npm-Arbeitsverzeichnis für das gemeinsame Testmodell.`); continue; }
   testAreas.push(area);
   for (const problem of checkTestLayout(area, { root: ROOT, files: own, projectRoot: packages[0] })) fail(problem);

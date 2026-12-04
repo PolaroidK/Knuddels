@@ -1,5 +1,10 @@
 <Solution>
-  <Project Path="MischWerk.Verwaltung.Core/MischWerk.Verwaltung.Core.csproj" />
-  <Project Path="MischWerk.Verwaltung/MischWerk.Verwaltung.csproj" />
-  <Project Path="MischWerk.Verwaltung.Tests/MischWerk.Verwaltung.Tests.csproj" />
+  <Folder Name="/src/">
+    <Project Path="src/MischWerk.Verwaltung.Core/MischWerk.Verwaltung.Core.csproj" />
+    <Project Path="src/MischWerk.Verwaltung/MischWerk.Verwaltung.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/MischWerk.Verwaltung.Tests/MischWerk.Verwaltung.Tests.csproj" />
+    <Project Path="tests/MischWerk.Verwaltung.UiTests/MischWerk.Verwaltung.UiTests.csproj" />
+  </Folder>
 </Solution>

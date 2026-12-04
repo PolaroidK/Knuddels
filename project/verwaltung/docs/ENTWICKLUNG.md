@@ -1,6 +1,6 @@
 # MischWerk Verwaltung – Entwicklung
 
-Alle Befehle in der Bereichswurzel `project/verwaltung` ausführen.
+Alle Befehle in der Bereichswurzel `project/verwaltung` ausführen, soweit nicht ausdrücklich der Repository-Stamm genannt ist.
 
 ## Voraussetzungen
 
@@ -13,8 +13,8 @@ Ein frischer Stand benötigt keine private Signierung und keine Firebase-Verbind
 ```powershell
 git clone https://github.com/PolaroidK/Knuddels.git
 cd Knuddels/project/verwaltung
-./scripts/Test-Repository.ps1
-dotnet run --project MischWerk.Verwaltung -c Release
+dotnet build MischWerk.Verwaltung.slnx -c Release
+dotnet run --project src/MischWerk.Verwaltung -c Release
 ```
 
 ### Clientverbindung
@@ -27,10 +27,12 @@ Die nötigen Clientfelder müssen vom Firebase-Projektverantwortlichen bereitges
 
 ## Aufbau
 
-- `MischWerk.Verwaltung.Core`: Kontenmodelle, Anmeldung, Sitzungstransport und `AdministrationClient`, ohne Abhängigkeit von WPF.
-- `MischWerk.Verwaltung`: WPF-Anwendung mit Ansichten, Stilen und Ressourcen.
-- `MischWerk.Verwaltung.Tests`: ausführbares STA-Prüfprogramm.
-- `config`, `installer`, `scripts`: Beispielkonfiguration, WiX-Projekt `installer/MischWerk.Verwaltung.Installer.wixproj` mit `Package.wxs` und Skripte.
+- `src/MischWerk.Verwaltung.Core`: Kontenmodelle, Anmeldung, Sitzungstransport und `AdministrationClient`, ohne Abhängigkeit von WPF.
+- `src/MischWerk.Verwaltung`: WPF-Anwendung mit Ansichten, Stilen und Ressourcen.
+- `tests/MischWerk.Verwaltung.Tests`: xUnit-Tests des Core und der Bereichswerkzeuge mit dem synthetischen `FixtureBackend.cs`.
+- `tests/MischWerk.Verwaltung.UiTests`: xUnit-Tests der echten WPF-Ansichten auf einem eigenen STA-Thread, einschließlich der Vorschauaufnahmen.
+- `testplan.json`: Zuordnung der Pfade zu den Funktionstests (Stufe 3).
+- `config`, `installer`, `tools`, `licenses`: Beispielkonfiguration, WiX-Projekt `installer/MischWerk.Verwaltung.Installer.wixproj` mit `Package.wxs`, die Bereichswerkzeuge `Set-FirebaseClient.ps1` und `Test-MusicPermissionsLive.ps1` sowie die unveränderten Lizenztexte der Laufzeit.
 
 Einzelheiten stehen in der [Architektur](ARCHITEKTUR.md) und im [Schnittstellenvertrag](INTEGRATION.md).
 
@@ -47,30 +49,41 @@ die vollständige, unsignierte MSI `MischWerk-Verwaltung-<Version>.msi` (Name au
 Ohne weitere Vorbereitung entsteht ein Prüfpaket ohne Produktionsverbindung. Ein nutzbares Paket mit den vier Feldern der [Clientverbindung](#clientverbindung) entsteht, wenn vor dem Bau die Clientverbindung abgelegt wird:
 
 ```powershell
-./scripts/Set-FirebaseClient.ps1 -FirebaseConfigPath <externe-Clientdatei>
+./tools/Set-FirebaseClient.ps1 -FirebaseConfigPath <externe-Clientdatei>
 ```
 
-Das Skript übernimmt aus der Clientdatei ausschließlich die vier freigegebenen Clientfelder in die ignorierte Buildkopie `build/verwaltung/config/firebase-client.json` im Repository-Stamm; der Publish liefert sie als `Einrichtung/firebase-client.json` mit. Solange diese Buildkopie besteht, enthält jede gebaute MSI die Verbindung. Für einen neutralen Build sie mit `./scripts/Set-FirebaseClient.ps1 -Remove` wieder entfernen. Bestehende Nutzerkonfiguration und Sitzungen anderer Programme werden nicht übernommen.
+Das Skript übernimmt aus der Clientdatei ausschließlich die vier freigegebenen Clientfelder in die ignorierte Buildkopie `build/verwaltung/config/firebase-client.json` im Repository-Stamm; der Publish liefert sie als `Einrichtung/firebase-client.json` mit. Solange diese Buildkopie besteht, enthält jede gebaute MSI die Verbindung. Für einen neutralen Build sie mit `./tools/Set-FirebaseClient.ps1 -Remove` wieder entfernen. Bestehende Nutzerkonfiguration und Sitzungen anderer Programme werden nicht übernommen.
 
 Alle temporären Ausgaben liegen unter `build/verwaltung/` im Repository-Stamm: Build und Zwischenstände unter `build/verwaltung/bin/` und `build/verwaltung/obj/`, die Publish-Ausgabe des WiX-Projekts unter `build/verwaltung/obj/MischWerk.Verwaltung.Installer/publish/`, die MSI ohne `-o` unter `build/verwaltung/bin/MischWerk.Verwaltung.Installer/`. Der Build nimmt keine Installation vor und veröffentlicht nichts.
 
 ## Prüfen
 
+Vom Repository-Stamm über den gemeinsamen Baustein `dotnet-tests` (`project/tools/dotnet-tests/`):
+
 ```powershell
-./scripts/Test-Repository.ps1
+pwsh project/tools/dotnet-tests/Test-Stufen.ps1 -Bereich verwaltung -Stufe 1
+pwsh project/tools/dotnet-tests/Test-Stufen.ps1 -Bereich verwaltung -Stufe 2
+pwsh project/tools/dotnet-tests/Test-Stufen.ps1 -Bereich verwaltung -Stufe 3 -Alle
+pwsh project/tools/dotnet-tests/Test-Stufen.ps1 -Bereich verwaltung -Stufe 4
 ```
 
-`MischWerk.Verwaltung.Tests` ist ein ausführbares STA-Prüfprogramm. Es prüft den echten HTTP-Client über einen strikt simulierten Transport und dieselben WPF-Ansichten mit synthetischen Konten. Der simulierte Transport verlangt für Katalog, Kontenliste und Speicherung wie das Backend Rechteschema 3. Es besitzt keinen Zugang zu produktiven Sitzungen und keinen Netzwerktransport. `dotnet test` führt dieses Prüfprogramm nicht aus; der gemeinsame PowerShell-Prüfweg verwendet ausdrücklich `dotnet run`.
+Geprüft wird mit den xUnit-Projekten `tests/MischWerk.Verwaltung.Tests` und `tests/MischWerk.Verwaltung.UiTests`; jeder Test trägt genau eine Kategorie. Der Baustein baut beide Projekte in Release mit Warnungen als Fehlern. Beim Wiederherstellen prüft NuGet alle direkten und transitiven Pakete auf bekannte Sicherheitsprobleme; ein Fund bricht den Build ab. Auf GitHub-Runnern gelten dabei ausschließlich die Lockdateien (`RestoreLockedMode`).
 
-Der Prüfweg validiert die Grundstruktur des Bereichs, stellt die Projekte mit Lockdateien wieder her, baut Release mit Warnungen als Fehlern und führt die Fach- und Oberflächenprüfungen aus.
+- Stufe 1 (`Grundlagen`): Übernahme des Datenordners bis Version 1.1 an synthetischen Ordnern, keine Zugangs-, Sitzungs- oder Schlüsseldateien im Bereich, JSON ohne doppelte Schlüssel und syntaktisch gültige PowerShell-Werkzeuge.
+- Stufe 2 (`Grundtest`): Im echten Hauptfenster wird einem Konto über die Rechtekarte ein Fachrecht vergeben und gespeichert; nach einem Neustart (neues Fenster und neuer Client am selben simulierten Backend) ist es weiterhin freigegeben.
+- Stufe 3 (`Funktion:<einheit>`): die Einheiten aus `testplan.json`, ohne `-Alle` nur die seit `TEST_BASIS` beziehungsweise `origin/main` geänderten:
+  - `rechte`: Rechteschema 3 mit dem vollständigen Katalog aus `ExpectedPermissionKeys`, Kontenliste, unabhängige Fachrechte, Rechte- und Namensrevisionen, konkurrierende Änderung, Verlauf, Kontoanlage mit deutscher Passwort-E-Mail, Ablehnung gewöhnlicher Konten und entzogener Inhaberschaft, fehlerhafte Antworten, fremde und frühere Kataloge, wiederholte Paginierung und unvollständige Kontoantworten.
+  - `profilzuordnung`: vollständiges Laden, Revisionsschutz und unvollständige oder veraltete Bestätigungen.
+  - `dj-zugaenge`: unveränderter DJ-Zugang, ungültige Eingaben und Kennungen, serverseitige Speicherbestätigung, Nicknormalisierung und -aufhebung.
+  - `anmeldung`: Passwortanmeldung, Sitzungserneuerung nach 401 und Ablehnung einer abweichenden Token-UID.
+  - `sitzung`: wiederverwendeter Anmeldestand, gebündelte Abrufe, unabhängiges Vorladen, Gültigkeitsablauf mit steuerbarer Uhr, ausdrückliches Neuladen, Verwerfen nach Schreibvorgängen, Abbruch und Ablehnung nach Entzug der Inhaberschaft.
+  - `clientverbindung`: `tools/Set-FirebaseClient.ps1` übernimmt in einem eigenen Arbeitsordner ausschließlich die vier Clientfelder, entfernt sie mit `-Remove` und lehnt fremde Projekte ab.
+  - `oberflaeche`: Fensterhülle, Typografie, kompakte Anmeldung, getrennter Musikvertrag, gesperrte Inhaberfreigaben einschließlich des festen Arbeitszugangs (abgewiesene Umschaltung über die WPF-Automatisierung, Verwerfen, ausschließlich `setName` beim Namensspeichern, Rückwechsel zu bearbeitbaren Fremdkonten), Profilzuordnung, gesperrte Konten, Rechtekonflikt und Verwerfen, Passwortauge, überlagerungsfreie Navigation, erreichbare Speicheraktionen bei Mindestgröße, Verlaufsformat, sofort bedienbare Rechteansicht, zulässige Screenshot-Ziele und die Vorschauaufnahmen.
+- Stufe 4 (`Abnahme`): keine eigenen Abnahme-Tests; der Baustein führt die Installer-Abnahme aus (siehe unten).
 
-### Prüfumfang
+Der simulierte Transport verlangt für Katalog, Kontenliste und Speicherung wie das Backend Rechteschema 3. Die Tests besitzen keinen Zugang zu produktiven Sitzungen und keinen Netzwerktransport; Arbeitsordner entstehen unter `build/verwaltung/tests/` und werden danach gelöscht. Ramp erscheint im vom Server gelieferten sichtbaren Namen von `musicMetadataEdit`; die Oberfläche überschreibt keine Rechtenamen.
 
-Das Prüfprogramm gibt bei jedem Lauf die Anzahl der bestandenen Prüfungen aus; ohne erfolgreichen jeweiligen Lauf gilt ein Nachweis als offen. Die automatisierten Prüfungen bestätigen die Authentisierungsantwort, Ablehnung gewöhnlicher Konten, Rechteschema 3 mit dem vollständigen Katalog aus `ExpectedPermissionKeys`, unabhängige Fachrechte, Rechte-/Namensrevisionen, konkurrierende Änderung, Sitzungserneuerung, Ablehnung einer abweichenden Token-UID, fehlerhafte Antworten, wiederholte Paginierung, unvollständige Bestätigungen der Profilzuordnung, DJ-Eingaben, serverseitige Speicherbestätigung, Nicknormalisierung/-aufhebung, deutsche Passwort-E-Mails und zulässige Screenshot-Ziele.
-
-WPF-Prüfungen kontrollieren Fensterhülle, Typografie, kompakte Anmeldung, überlagerungsfreie Navigation, erreichbare Speicheraktionen, gesperrte Konten sowie das Verdecken und Leeren des DJ-Passworts. `PermissionsViewAudit` zeigt die Inhaberfreigaben einschließlich des festen Arbeitszugangs gesperrt an und prüft die Serverwerte, die abgewiesene Umschaltung über die WPF-Automatisierung, Verwerfen, ausschließliches `setName` beim Namensspeichern und den Rückwechsel zu bearbeitbaren Fremdkonten. Ramp erscheint im vom Server gelieferten sichtbaren Namen von `musicMetadataEdit`; die Oberfläche überschreibt keine Rechtenamen. Die Sitzungsprüfungen belegen wiederverwendete Anmeldedatenbestände, gebündelte Abrufe, unabhängiges Vorladen, Gültigkeitsablauf, ausdrückliches Neuladen, Verwerfung nach Schreibvorgängen, Kontentrennung, Abbruch und weiterhin abgewiesene Änderungen nach Entzug der Inhaberschaft.
-
-Die persönliche Passwortanmeldung bleibt der normale Nutzerablauf. Für den produktiven Rechtevertrag gibt es zusätzlich einen getrennten schreibfreien Betreibercheck, der nur auf ausdrücklichen Auftrag läuft: `Test-MusicPermissionsLive.ps1 -UseExistingProtectedMusicSession` liest die vorhandene geschützte Inhabersitzung der Musikredaktion ausschließlich im Arbeitsspeicher, fordert Katalog, Kontenliste und eine unveränderte Speicherung mit Rechteschema 3 an, erwartet genau den Katalog aus `ExpectedPermissionKeys` und prüft Authpflicht, neuen Tag-Patch, unveränderte Titelwiederholung und unveränderte Rechteauswahl. Er speichert keine Zugangsdaten und verändert weder die Sitzung noch Rechte oder Musik; sein Nachweis liegt unter `build/verwaltung/music-permissions-live.json`. Die Verwaltung selbst übernimmt weiterhin keine fremden Sitzungen. Backend- und gemeinsame Integrationsnachweise beschreibt die Integrationsdokumentation.
+Die persönliche Passwortanmeldung bleibt der normale Nutzerablauf. Für den produktiven Rechtevertrag gibt es zusätzlich einen getrennten schreibfreien Betreibercheck, der nur auf ausdrücklichen Auftrag läuft: `./tools/Test-MusicPermissionsLive.ps1 -UseExistingProtectedMusicSession` liest die vorhandene geschützte Inhabersitzung der Musikredaktion ausschließlich im Arbeitsspeicher, fordert Katalog, Kontenliste und eine unveränderte Speicherung mit Rechteschema 3 an, erwartet genau den Katalog aus `ExpectedPermissionKeys` und prüft Authpflicht, neuen Tag-Patch, unveränderte Titelwiederholung und unveränderte Rechteauswahl. Er speichert keine Zugangsdaten und verändert weder die Sitzung noch Rechte oder Musik; sein Nachweis liegt unter `build/verwaltung/music-permissions-live.json`. Die Verwaltung selbst übernimmt weiterhin keine fremden Sitzungen. Backend- und gemeinsame Integrationsnachweise beschreibt die Integrationsdokumentation.
 
 ### Installer-Abnahme
 
@@ -79,6 +92,15 @@ pwsh ../tools/windows-release/Test-WindowsInstaller.ps1 -Bereich verwaltung
 ```
 
 Der gemeinsame Baustein `windows-release` baut die MSI für die Version `0.0.1` und für die aktuelle Version aus `Directory.Build.props` unter `build/verwaltung/installer-abnahme/<Version>/`. Nur auf einem isolierten GitHub-Runner installiert er anschließend die ältere Version, aktualisiert auf die aktuelle (genau ein Uninstall-Eintrag „MischWerk Verwaltung“ mit der aktuellen Version) und deinstalliert vollständig. Lokal endet er nach dem Bauen mit dem Hinweis, dass nur auf einem GitHub-Runner installiert wird; den Inhalt einer gebauten MSI prüft eine administrative Entpackung (`msiexec /a <msi> /qn TARGETDIR=<Ordner unter build/verwaltung>`) ohne Installation.
+
+### Abnahme
+
+- [ ] Update einer installierten Version 1.2 unter `C:\Program Files\Solvex\Verwaltung`: danach genau ein Eintrag „MischWerk Verwaltung“ unter „Installierte Apps“, Programm unter `C:\Program Files\Solvex\MischWerk Verwaltung`, alter Ordner entfernt.
+- [ ] Der Startmenüeintrag „MischWerk Verwaltung“ startet das Programm aus dem neuen Ordner; die Seitenleiste zeigt die neue Version.
+- [ ] Die eigene Konfiguration unter `%LOCALAPPDATA%\de.solvex.verwaltung` ist nach dem Update unverändert vorhanden.
+- [ ] Anmeldung mit dem Inhaberkonto gegen das echte Backend; Konten und Rechte werden geladen.
+- [ ] Ohne Netz meldet die Anmeldung einen verständlichen Fehler statt eines Erfolgs.
+- [ ] Deinstallation entfernt Programmordner, Startmenüeintrag und Uninstall-Eintrag; die eigene Konfiguration bleibt erhalten.
 
 Die Anmelde-, Erneuerungs- und Passwort-E-Mail-Verträge sind außerdem in der offiziellen [Firebase-REST-Referenz](https://firebase.google.com/docs/reference/rest/auth) dokumentiert.
 
@@ -94,7 +116,7 @@ Die Produktversion steht ausschließlich als `<Version>` in `Directory.Build.pro
 
 Der zugehörige annotierte Tag lautet `verwaltung/v<Version>`, für Version 1.2 also `verwaltung/v1.2`; unpräfixierte Tags wie `v1.0` werden nicht neu angelegt. Der Release-Weg wird in `.github/workflows/verwaltung-ci.yml` manuell auf dem Tag gestartet (Use workflow from: Tag `verwaltung/v<Version>`, Eingabe `tag`, für die Veröffentlichung zusätzlich `publish`). Er prüft mit dem Baustein `release-stand`, dass der Lauf auf diesem Tag läuft, die Versionsstelle der Tag-Version entspricht und die erste Zeile von `docs/RELEASE_NOTES.md` „MischWerk Verwaltung <Version>“ lautet. Danach legt er die Clientverbindung aus dem Secret ab, baut und prüft die MSI mit der Installer-Abnahme und legt nur mit `publish` und grünem Prüfweg den GitHub-Release mit genau der MSI und den Release-Hinweisen an. Ein bereits vorhandener Release wird weder neu erstellt noch überschrieben.
 
-Der Release-Weg benötigt das Repository-Secret `MISCHWERK_FIREBASE_CLIENT` mit ausschließlich den vier öffentlichen Clientfeldern aus dem [Konfigurationsbeispiel](../config/firebase-config.example.json). Keine Konten, Sitzungstoken oder privaten Dienstkontoschlüssel hinterlegen. Lokal ersetzt `./scripts/Set-FirebaseClient.ps1 -FirebaseConfigPath <externe-Clientdatei>` dieses CI-Secret vollständig; private Signierschlüssel sind nicht eingerichtet. Der temporäre CI-Eingang wird auch bei Fehlern entfernt. Prüfweg und Pull Requests benötigen dieses Secret nicht.
+Der Release-Weg benötigt das Repository-Secret `MISCHWERK_FIREBASE_CLIENT` mit ausschließlich den vier öffentlichen Clientfeldern aus dem [Konfigurationsbeispiel](../config/firebase-config.example.json). Keine Konten, Sitzungstoken oder privaten Dienstkontoschlüssel hinterlegen. Lokal ersetzt `./tools/Set-FirebaseClient.ps1 -FirebaseConfigPath <externe-Clientdatei>` dieses CI-Secret vollständig; private Signierschlüssel sind nicht eingerichtet. Der temporäre CI-Eingang wird auch bei Fehlern entfernt. Prüfweg und Pull Requests benötigen dieses Secret nicht.
 
 In einem berechtigten Fork zuerst die eigene Clientkonfiguration bereitstellen, das genannte Secret dort setzen, einen passenden eigenen Versionstag `verwaltung/v<Version>` auf den geprüften Commit pushen und den Release-Weg auf diesem Tag starten. Repository und Uploadziel werden aus `GITHUB_REPOSITORY` abgeleitet. `GITHUB_TOKEN` erhält nur im Veröffentlichungsjob `contents: write`; alle anderen Jobs besitzen Leserechte. Checkout persistiert keine Anmeldedaten. Das geprüfte MSI wird nur für den Veröffentlichungsjob einen Tag lang als Actions-Artefakt bereitgestellt.
 
@@ -102,11 +124,11 @@ Ein lokaler Build veröffentlicht nichts und benötigt keine GitHub-Secrets. Die
 
 ## CI
 
-`.github/workflows/verwaltung-ci.yml` führt bei Push auf `main` und in Pull Requests den Prüfweg aus: `./scripts/Test-Repository.ps1` und die Installer-Abnahme mit einer MSI ohne Produktionsverbindung. Beim manuellen Start auf einem Bereichstag folgen Tag-Prüfung, Release-Build mit Clientverbindung samt Installer-Abnahme und auf Wunsch die Veröffentlichung.
+`.github/workflows/verwaltung-ci.yml` führt bei Push auf `main` und in Pull Requests den Prüfweg aus: die Teststufen 1 bis 3 über `project/tools/dotnet-tests/Test-Stufen.ps1` und die Installer-Abnahme mit einer MSI ohne Produktionsverbindung. Beim manuellen Start auf einem Bereichstag folgen Tag-Prüfung, Release-Build mit Clientverbindung samt Installer-Abnahme und auf Wunsch die Veröffentlichung.
 
 ## Feste Installation, Aktualisierung und Entfernung
 
-Die MSI (WiX, `WixToolset.Sdk/6.0.2`) installiert für alle Benutzer (perMachine) unter `%ProgramFiles%\Solvex\Verwaltung`; Hersteller ist Solvex, der Eintrag unter „Installierte Apps“ heißt „MischWerk Verwaltung“. Der feste UpgradeCode `F02467CD-42BA-473D-9224-E54585AE5C8A` führt jede neuere Version per MajorUpgrade zur bestehenden Installation; eine ältere Version lehnt das Paket ab. Es erzeugt den Startmenüeintrag „MischWerk Verwaltung“ und registriert die Deinstallation; eine Desktopverknüpfung legt die MSI nicht an.
+Die MSI (WiX, `WixToolset.Sdk/6.0.2`) installiert für alle Benutzer (perMachine) unter `%ProgramFiles%\Solvex\MischWerk Verwaltung` (Ordnername gleich `<Product>`; bis Version 1.2 `%ProgramFiles%\Solvex\Verwaltung`); Hersteller ist Solvex, der Eintrag unter „Installierte Apps“ heißt „MischWerk Verwaltung“. Der feste UpgradeCode `F02467CD-42BA-473D-9224-E54585AE5C8A` führt jede neuere Version per MajorUpgrade zur bestehenden Installation; eine ältere Version lehnt das Paket ab. Das MajorUpgrade (`afterInstallValidate`) entfernt dabei eine Installation bis Version 1.2 unter `%ProgramFiles%\Solvex\Verwaltung` vollständig samt alter Startmenüverknüpfung, bevor die neue Version in ihren Ordner kopiert wird; die neue Verknüpfung zeigt auf den neuen Ort. Es erzeugt den Startmenüeintrag „MischWerk Verwaltung“ und registriert die Deinstallation; eine Desktopverknüpfung legt die MSI nicht an.
 
 Übergang vom früheren Inno-Setup (AppId `{6F4EA9CC-1261-494E-A768-96AA4B4503CC}`): Ausgeliefert wurde es bis Version 1.1 benutzerbezogen unter `%LOCALAPPDATA%\Programs\MischWerk Verwaltung` mit dem Uninstall-Eintrag `HKCU\Software\Microsoft\Windows\CurrentVersion\Uninstall\{6F4EA9CC-1261-494E-A768-96AA4B4503CC}_is1`; lokal gebaute Vorabstände 1.2 registrierten denselben Schlüssel unter HKLM. Die MSI liest beide Stellen (HKLM 64 und 32 Bit, HKCU) und entfernt eine gefundene Altinstallation still mit deren eigenem Deinstallationsprogramm (`RemoveOldSetup`, `RemoveOldUserSetup`, Letztere unter dem installierenden Konto), bevor sie Dateien kopiert. Die eigene Konfiguration bleibt dabei erhalten.
 

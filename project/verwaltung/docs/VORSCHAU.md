@@ -1,15 +1,16 @@
 # Vorschau aufnehmen
 
-Befehle in der Bereichswurzel `project/verwaltung` ausführen.
+Vom Repository-Stamm auf Windows mit dem SDK aus `project/verwaltung/global.json`:
 
 ```powershell
-./scripts/Test-Repository.ps1 -Screenshots
-./scripts/Test-Repository.ps1 -PreviewScreenshots
+$env:VERWALTUNG_VORSCHAU = "$PWD/project/verwaltung/docs/screenshots"
+dotnet test project/verwaltung/tests/MischWerk.Verwaltung.UiTests -c Release --filter "FullyQualifiedName~VorschauTests.Vorschau"
+Remove-Item Env:VERWALTUNG_VORSCHAU
 ```
 
-`./scripts/Test-Repository.ps1 -Screenshots` rendert die tatsächlichen WPF-Ansichten einschließlich der eigenen Titelleiste mit `RenderTargetBitmap` bei 1280 × 800 nach `docs/screenshots/`: Übersicht, Berechtigungen, Profilzuordnung, Inhaberrechte, DJ-Zugänge, Wunschregie, Kontoerstellung und Anmeldung. `-PreviewScreenshots` schreibt dieselben Aufnahmen als reine Vorschau nach `build/verwaltung/screenshots/` im Repository-Stamm, ohne die versionierten Bilder zu verändern. Das Skript übergibt jeweils einen aus seinem eigenen Ort gebildeten absoluten Pfad; das Prüfprogramm lehnt relative Ziele und alle Ziele außerhalb dieser beiden Ablagen ab.
+Der Oberflächentest „Vorschau rendert alle Ansichten der echten Anwendung mit synthetischen Daten“ rendert die tatsächlichen WPF-Ansichten einschließlich der eigenen Titelleiste mit `RenderTargetBitmap` bei 1280 × 800 in den Ordner aus `VERWALTUNG_VORSCHAU`: Übersicht, Berechtigungen, Profilzuordnung, Inhaberrechte, DJ-Zugänge, Wunschregie, Kontoerstellung und Anmeldung. Für eine reine Vorschau ohne Änderung der versionierten Bilder `VERWALTUNG_VORSCHAU` auf einen Ordner unter `build/verwaltung/` setzen, etwa `"$PWD/build/verwaltung/screenshots"`. Zulässig sind nur absolute Ziele in diesen beiden Ablagen; relative und alle anderen Ziele lehnt der Test ab. Ohne die Variable entstehen die Aufnahmen in einem eigenen Prüfordner unter `build/verwaltung/tests/`, werden auf ihre Größe geprüft und wieder gelöscht.
 
-Die Anmeldung wird mit 460 Pixel Breite und ihrer tatsächlich benötigten Inhaltshöhe aufgenommen. Es wird kein aktiver Desktop aufgenommen. Ausschließlich die synthetischen `example.invalid`-Konten aus `FixtureBackend.cs` werden dargestellt. Das Prüfprogramm lädt dieselbe zentrale Stildatei wie die Anwendung. Die Prüfungen berücksichtigen außerdem die kleinere Inhaltsgröße 1040 × 660 und prüfen, dass Speicheraktionen bei der Mindestfenstergröße 1040 × 700 innerhalb der Arbeitsfläche bleiben. Eine manuelle Tastatur-, Bildschirmleser- und Mehrmonitorabnahme ersetzt das nicht.
+Die Anmeldung wird mit 460 Pixel Breite und ihrer tatsächlich benötigten Inhaltshöhe aufgenommen. Es wird kein aktiver Desktop aufgenommen. Ausschließlich die synthetischen `example.invalid`-Konten aus `tests/MischWerk.Verwaltung.Tests/FixtureBackend.cs` werden dargestellt. Der Test lädt dieselbe zentrale Stildatei wie die Anwendung. Die Oberflächentests berücksichtigen außerdem die kleinere Inhaltsgröße 1040 × 660 und prüfen, dass Speicheraktionen bei der Mindestfenstergröße 1040 × 700 innerhalb der Arbeitsfläche bleiben. Eine manuelle Tastatur-, Bildschirmleser- und Mehrmonitorabnahme ersetzt das nicht.
 
 ![Übersicht mit synthetischem Inhaberkonto](screenshots/verwaltung-uebersicht.png)
 

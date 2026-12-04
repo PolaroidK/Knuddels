@@ -1,4 +1,4 @@
-<p align="center"><img src="MischWerk.Verwaltung/Assets/verwaltung.png" alt="MischWerk Verwaltung" width="180"></p>
+<p align="center"><img src="src/MischWerk.Verwaltung/Assets/verwaltung.png" alt="MischWerk Verwaltung" width="180"></p>
 
 # MischWerk Verwaltung
 
@@ -39,7 +39,7 @@ Die Musikredaktion kann dadurch vollständig bei ihren Musikfunktionen bleiben. 
 
 Den [Installer für Version 1.1 herunterladen](https://github.com/PolaroidK/Knuddels/releases/download/verwaltung/v1.1/MischWerk-Verwaltung-Setup-1.1.exe). Das Repository und seine Downloads sind privat; du benötigst ein dafür freigeschaltetes GitHub-Konto.
 
-Ab Version 1.2 ist der Installer ein MSI-Paket `MischWerk-Verwaltung-<Version>.msi` mit der .NET-Laufzeit und der vorbereiteten MischWerk-Clientverbindung. Es installiert das Programm für alle Benutzer unter `C:\Program Files\Solvex\Verwaltung` und legt den Startmenüeintrag **MischWerk Verwaltung** an. Eine bisherige Installation des früheren Setups (bis Version 1.1 für das aktuelle Windows-Konto unter `%LOCALAPPDATA%\Programs\MischWerk Verwaltung`) entfernt das MSI dabei selbst. Voraussetzung ist Windows x64 ab Windows 10 Build 19045. Die Installation benötigt Administratorrechte, das Programm selbst nicht.
+Ab Version 1.2 ist der Installer ein MSI-Paket `MischWerk-Verwaltung-<Version>.msi` mit der .NET-Laufzeit und der vorbereiteten MischWerk-Clientverbindung. Es installiert das Programm für alle Benutzer unter `C:\Program Files\Solvex\MischWerk Verwaltung` (Version 1.2 noch unter `C:\Program Files\Solvex\Verwaltung`; das Update entfernt diesen Ordner) und legt den Startmenüeintrag **MischWerk Verwaltung** an. Eine bisherige Installation des früheren Setups (bis Version 1.1 für das aktuelle Windows-Konto unter `%LOCALAPPDATA%\Programs\MischWerk Verwaltung`) entfernt das MSI dabei selbst. Voraussetzung ist Windows x64 ab Windows 10 Build 19045. Die Installation benötigt Administratorrechte, das Programm selbst nicht.
 
 Die MSI-Datei per Doppelklick ausführen und die Installation abschließen.
 
@@ -66,14 +66,14 @@ Einrichtung, Build, Prüfungen und Release beschreibt die [Entwicklungsanleitung
 ```powershell
 git clone https://github.com/PolaroidK/Knuddels.git
 cd Knuddels/project/verwaltung
-./scripts/Test-Repository.ps1
-dotnet run --project MischWerk.Verwaltung -c Release
+pwsh ../tools/dotnet-tests/Test-Stufen.ps1 -Bereich verwaltung -Stufe 2
+dotnet run --project src/MischWerk.Verwaltung -c Release
 dotnet build installer/MischWerk.Verwaltung.Installer.wixproj -c Release -p:Version=1.2
 ```
 
-Der letzte Befehl erzeugt die MSI, ohne vorbereitete Clientverbindung als Prüfpaket ohne Produktionsverbindung. Ein nutzbarer Installer mit direkter Anmeldemöglichkeit entsteht, wenn vorher `./scripts/Set-FirebaseClient.ps1 -FirebaseConfigPath <externe-Clientdatei>` die Verbindung ablegt. Der Build nimmt keine Installation vor und veröffentlicht nichts.
+Der letzte Befehl erzeugt die MSI, ohne vorbereitete Clientverbindung als Prüfpaket ohne Produktionsverbindung. Ein nutzbarer Installer mit direkter Anmeldemöglichkeit entsteht, wenn vorher `./tools/Set-FirebaseClient.ps1 -FirebaseConfigPath <externe-Clientdatei>` die Verbindung ablegt. Der Build nimmt keine Installation vor und veröffentlicht nichts.
 
-Quellen und Ressourcen liegen in den Projektordnern `MischWerk.Verwaltung*` und im WiX-Projekt unter `installer/`, temporäre Ausgaben einschließlich der MSI unter `build/verwaltung/` im Repository-Stamm. Den Veröffentlichungsweg beschreibt [GitHub-Release und Forks](docs/ENTWICKLUNG.md#github-release-und-forks).
+Quellen und Ressourcen liegen unter `src/`, die Tests unter `tests/`, die Bereichswerkzeuge unter `tools/` und das WiX-Projekt unter `installer/`, temporäre Ausgaben einschließlich der MSI unter `build/verwaltung/` im Repository-Stamm. Den Veröffentlichungsweg beschreibt [GitHub-Release und Forks](docs/ENTWICKLUNG.md#github-release-und-forks).
 
 ## Hilfe und Mitwirken
 

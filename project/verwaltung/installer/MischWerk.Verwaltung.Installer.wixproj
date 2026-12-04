@@ -1,7 +1,7 @@
 <Project Sdk="WixToolset.Sdk/6.0.2">
   <!-- Baut die vollständige, unsignierte MSI: veröffentlicht die Anwendung eigenständig (win-x64) und verpackt sie
        (Baustein windows-release: dotnet build mit -p:Version=<Version> genügt). Liegt vor dem Bau
-       build/verwaltung/config/firebase-client.json vor (scripts/Set-FirebaseClient.ps1), enthält die MSI die
+       build/verwaltung/config/firebase-client.json vor (tools/Set-FirebaseClient.ps1), enthält die MSI die
        freigegebene Clientverbindung; sonst entsteht ein Prüfpaket ohne Produktionsverbindung. -->
   <PropertyGroup>
     <OutputName>MischWerk-Verwaltung-$(Version)</OutputName>
@@ -21,7 +21,7 @@
       <DotnetHost Condition="'$(DotnetHost)' == ''">dotnet</DotnetHost>
     </PropertyGroup>
     <RemoveDir Directories="$(AppPublishDir)" />
-    <Exec Command="&quot;$(DotnetHost)&quot; publish &quot;$(MSBuildThisFileDirectory)..\MischWerk.Verwaltung\MischWerk.Verwaltung.csproj&quot; -c Release -r win-x64 --self-contained true -p:RestoreLockedMode=true -p:DebugType=None -p:DebugSymbols=false -o &quot;$(AppPublishDir).&quot; --nologo" />
+    <Exec Command="&quot;$(DotnetHost)&quot; publish &quot;$(MSBuildThisFileDirectory)..\src\MischWerk.Verwaltung\MischWerk.Verwaltung.csproj&quot; -c Release -r win-x64 --self-contained true -p:RestoreLockedMode=true -p:DebugType=None -p:DebugSymbols=false -o &quot;$(AppPublishDir).&quot; --nologo" />
   </Target>
   <!-- Paketprüfung vor dem Verpacken: Programm, Laufzeit und Lizenzbeigaben vollständig, keine Entwicklungs- oder
        Sitzungsdateien; die tatsächliche EXE startet mit echter WPF-Laufzeit im Prüfmodus und beendet sich. -->

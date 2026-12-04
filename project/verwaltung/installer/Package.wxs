@@ -1,15 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Feste Installation von MischWerk Verwaltung für alle Benutzer unter Programme\Solvex\Verwaltung. Die eigene
+<!-- Feste Installation von MischWerk Verwaltung für alle Benutzer unter Programme\Solvex\MischWerk Verwaltung (Ordnername
+     gleich dem Produktnamen; bis Version 1.2 Programme\Solvex\Verwaltung). Die eigene
      Konfiguration unter %LOCALAPPDATA%\de.solvex.verwaltung (bis Version 1.1 %LOCALAPPDATA%\MischWerk\Verwaltung, vom
      Programm beim ersten Start übernommen) gehört nicht zur Installation und bleibt bei Update und Deinstallation erhalten.
      Die mitgelieferte Clientverbindung Einrichtung\firebase-client.json ist Teil des Pakets und wird mit ihm ersetzt. -->
 <Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
   <Package Name="$(var.ProductName)" Manufacturer="$(var.Manufacturer)" Version="$(var.ProductVersion)"
            UpgradeCode="F02467CD-42BA-473D-9224-E54585AE5C8A" Language="1031" Codepage="1252" Scope="perMachine">
-    <MajorUpgrade DowngradeErrorMessage="Eine neuere Version von [ProductName] ist bereits installiert." />
+    <!-- Der feste UpgradeCode führt auch die Installationen bis Version 1.2 unter Programme\Solvex\Verwaltung zu diesem
+         Paket. afterInstallValidate entfernt die alte Version vollständig, bevor Dateien in den neuen Ordner kopiert
+         werden: Programmdateien, leerer alter Ordner und alte Startmenüverknüpfung verschwinden, die neue Verknüpfung
+         zeigt auf den neuen Ort. Nutzerdaten unter %LOCALAPPDATA% gehören zu keiner Version und bleiben unberührt. -->
+    <MajorUpgrade Schedule="afterInstallValidate" DowngradeErrorMessage="Eine neuere Version von [ProductName] ist bereits installiert." />
     <MediaTemplate EmbedCab="yes" CompressionLevel="high" />
 
-    <Icon Id="AppIcon.ico" SourceFile="$(var.AreaDir)\MischWerk.Verwaltung\Assets\verwaltung.ico" />
+    <Icon Id="AppIcon.ico" SourceFile="$(var.AreaDir)\src\MischWerk.Verwaltung\Assets\verwaltung.ico" />
     <Property Id="ARPPRODUCTICON" Value="AppIcon.ico" />
     <Property Id="ARPNOMODIFY" Value="1" />
 
@@ -41,7 +46,7 @@
 
     <StandardDirectory Id="ProgramFiles64Folder">
       <Directory Id="SOLVEXFOLDER" Name="Solvex">
-        <Directory Id="INSTALLFOLDER" Name="Verwaltung" />
+        <Directory Id="INSTALLFOLDER" Name="$(var.ProductName)" />
       </Directory>
     </StandardDirectory>
     <StandardDirectory Id="ProgramMenuFolder" />

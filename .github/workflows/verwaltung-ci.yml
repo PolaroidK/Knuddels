@@ -12,6 +12,8 @@ on:
       - 'project/android-radio/firebase/functions/permissions.js'
       - 'project/android-radio/firebase/functions-desktop/**'
       - 'project/tools/windows-release/Test-WindowsInstaller.ps1'
+      - 'project/tools/dotnet-tests/**'
+      - 'project/tools/select_tests.py'
       - '.github/workflows/verwaltung-ci.yml'
   pull_request:
     paths:
@@ -19,6 +21,8 @@ on:
       - 'project/android-radio/firebase/functions/permissions.js'
       - 'project/android-radio/firebase/functions-desktop/**'
       - 'project/tools/windows-release/Test-WindowsInstaller.ps1'
+      - 'project/tools/dotnet-tests/**'
+      - 'project/tools/select_tests.py'
       - '.github/workflows/verwaltung-ci.yml'
   workflow_dispatch:
     inputs:
@@ -44,12 +48,21 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          fetch-depth: 0
       - uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5.4.0
         with:
           global-json-file: project/verwaltung/global.json
-      - name: Release-Build, Fach- und Oberflächenprüfungen
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.13'
+      - name: Teststufen 1 bis 3 (Baustein dotnet-tests)
         shell: pwsh
-        run: ./project/verwaltung/scripts/Test-Repository.ps1
+        env:
+          TEST_BASIS: ${{ github.event_name == 'push' && github.event.before || github.event_name == 'pull_request' && github.event.pull_request.base.sha || '0' }}
+        run: |
+          ./project/tools/dotnet-tests/Test-Stufen.ps1 -Bereich verwaltung -Stufe 1
+          ./project/tools/dotnet-tests/Test-Stufen.ps1 -Bereich verwaltung -Stufe 2
+          ./project/tools/dotnet-tests/Test-Stufen.ps1 -Bereich verwaltung -Stufe 3
       - name: MSI bauen, Installation, Update und Deinstallation prüfen (Baustein windows-release)
         shell: pwsh
         run: ./project/tools/windows-release/Test-WindowsInstaller.ps1 -Bereich verwaltung
@@ -101,7 +114,7 @@ jobs:
           $clientSource = Join-Path $PWD 'build/verwaltung/ci-client-source.json'
           try {
             $env:FIREBASE_CLIENT | Set-Content -LiteralPath $clientSource -Encoding utf8
-            ./project/verwaltung/scripts/Set-FirebaseClient.ps1 -FirebaseConfigPath $clientSource
+            ./project/verwaltung/tools/Set-FirebaseClient.ps1 -FirebaseConfigPath $clientSource
           }
           finally { Remove-Item -LiteralPath $clientSource -ErrorAction SilentlyContinue }
       - name: MSI aus dem Stand des Tags bauen, Installation, Update und Deinstallation prüfen (Baustein windows-release)
