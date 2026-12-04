@@ -17,9 +17,9 @@
     <BaseOutputPath>$(MSBuildThisFileDirectory)..\..\build\verwaltung\bin\$(OutputProjectName)\</BaseOutputPath>
     <BaseIntermediateOutputPath>$(MSBuildThisFileDirectory)..\..\build\verwaltung\obj\$(OutputProjectName)\</BaseIntermediateOutputPath>
     <!-- Versionsstelle und Produktdaten der Releaseablage (Baustein windows-release). -->
-    <Version>1.2</Version>
-    <AssemblyVersion>1.2.0.0</AssemblyVersion>
-    <FileVersion>1.2.0.0</FileVersion>
+    <Version>1.3</Version>
+    <AssemblyVersion>1.3.0.0</AssemblyVersion>
+    <FileVersion>1.3.0.0</FileVersion>
     <Product>MischWerk Verwaltung</Product>
     <ReleaseAsset>MischWerk-Verwaltung-$(Version).msi</ReleaseAsset>
     <Company>Solvex</Company>

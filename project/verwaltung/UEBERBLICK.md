@@ -68,7 +68,7 @@ git clone https://github.com/PolaroidK/Knuddels.git
 cd Knuddels/project/verwaltung
 pwsh ../tools/dotnet-tests/Test-Stufen.ps1 -Bereich verwaltung -Stufe 2
 dotnet run --project src/MischWerk.Verwaltung -c Release
-dotnet build installer/MischWerk.Verwaltung.Installer.wixproj -c Release -p:Version=1.2
+dotnet build installer/MischWerk.Verwaltung.Installer.wixproj -c Release -p:Version=1.3
 ```
 
 Der letzte Befehl erzeugt die MSI, ohne vorbereitete Clientverbindung als Prüfpaket ohne Produktionsverbindung. Ein nutzbarer Installer mit direkter Anmeldemöglichkeit entsteht, wenn vorher `./tools/Set-FirebaseClient.ps1 -FirebaseConfigPath <externe-Clientdatei>` die Verbindung ablegt. Der Build nimmt keine Installation vor und veröffentlicht nichts.

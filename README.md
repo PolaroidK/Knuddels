@@ -75,9 +75,9 @@ Besucher nutzen die Apps direkt im Knuddels-Client. Betreiber bauen einen geprü
     </td>
     <td width="50%" valign="top" align="center">
       <a href="project/verwaltung/UEBERBLICK.md"><img src="project/verwaltung/docs/screenshots/readme-vorschau.jpg" alt="Vorschau Verwaltung" width="100%"></a><br>
-      <b><a href="project/verwaltung/UEBERBLICK.md">Verwaltung</a></b> · 1.2<br>
+      <b><a href="project/verwaltung/UEBERBLICK.md">Verwaltung</a></b> · 1.3<br>
       Konten, Rechte und DJ-Zugänge<br>
-      <sub><a href="https://github.com/PolaroidK/Knuddels/releases/download/verwaltung/v1.2/MischWerk-Verwaltung-1.2.msi">Installer</a> · <a href="https://github.com/PolaroidK/Knuddels/releases/tag/verwaltung/v1.2">Release</a></sub>
+      <sub><a href="https://github.com/PolaroidK/Knuddels/releases/download/verwaltung/v1.3/MischWerk-Verwaltung-1.3.msi">Installer</a> · <a href="https://github.com/PolaroidK/Knuddels/releases/tag/verwaltung/v1.3">Release</a></sub>
     </td>
   </tr>
 </table>
