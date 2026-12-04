@@ -96,9 +96,9 @@ Zum Hören ist kein Konto nötig. Live Studio und Musikredaktion benötigen ein 
     </td>
     <td width="33%" valign="top" align="center">
       <a href="project/emulator/UEBERBLICK.md"><img src="project/emulator/docs/screenshots/readme-vorschau.jpg" alt="Vorschau K-UserAppEmulator" width="100%"></a><br>
-      <b><a href="project/emulator/UEBERBLICK.md">K-UserAppEmulator</a></b> · 1.2<br>
+      <b><a href="project/emulator/UEBERBLICK.md">K-UserAppEmulator</a></b> · 1.3<br>
       Führt die vier UserApps lokal aus<br>
-      <sub><a href="https://github.com/PolaroidK/Knuddels/releases/download/emulator/v1.2/K-UserAppEmulator-1.2.msi">Installer</a> · <a href="https://github.com/PolaroidK/Knuddels/releases/tag/emulator/v1.2">Release</a></sub>
+      <sub><a href="https://github.com/PolaroidK/Knuddels/releases/download/emulator/v1.3/K-UserAppEmulator-1.3.msi">Installer</a> · <a href="https://github.com/PolaroidK/Knuddels/releases/tag/emulator/v1.3">Release</a></sub>
     </td>
     <td width="33%" valign="top" align="center">
       <a href="project/kcode-studio/UEBERBLICK.md"><img src="project/kcode-studio/docs/screenshots/readme-vorschau.jpg" alt="Vorschau KCode Studio" width="100%"></a><br>

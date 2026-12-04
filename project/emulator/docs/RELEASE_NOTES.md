@@ -1,12 +1,10 @@
-K-UserAppEmulator 1.2
+K-UserAppEmulator 1.3
 
-Windows-Installer K-UserAppEmulator-1.2.msi (x64, unsigniert) aus dem geprüften Tag-Lauf.
+Windows-Installer K-UserAppEmulator-1.3.msi (x64, unsigniert) aus dem geprüften Tag-Lauf.
 
-Neu in 1.2:
+Neu in 1.3:
 
-- Installer jetzt MSI statt Setup-EXE. Das MSI installiert für alle Benutzer nach C:\Program Files\Solvex\K-UserAppEmulator und benötigt dafür Administratorrechte (bisher für das eigene Windows-Konto unter %LOCALAPPDATA%\Programs\K-UserAppEmulator). Eine Installation des bisherigen Setups wird dabei automatisch entfernt.
-- Hersteller ist jetzt Solvex. Registrierungen, Einstellungen, Profile und App-Daten ziehen beim ersten Start automatisch nach %LOCALAPPDATA%\de.solvex.userappemulator um; der bisherige Ordner %LOCALAPPDATA%\KnuddelsEmulator wird erst nach erfolgreicher Übernahme entfernt.
-- Die enthaltenen Abhängigkeiten sind frei von bekannten Sicherheitsmeldungen.
+- Die Lizenztexte aller mitgelieferten npm-Pakete liegen jetzt im Programmordner unter Lizenzen; bisher fehlten einzelne Texte, die beim Packen entfernt wurden.
 
 Deine Daten bleiben bei Update und Deinstallation erhalten; persönliche Testdaten werden nicht automatisch gelöscht.
 

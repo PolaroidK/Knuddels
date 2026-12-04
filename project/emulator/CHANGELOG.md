@@ -1,6 +1,6 @@
 # Änderungen
 
-## Noch nicht veröffentlicht
+## Version 1.3 – 4. Dezember 2026
 
 - Der Release-Weg veröffentlicht die geprüfte MSI wie die übrigen Windows-Bereiche direkt mit `gh release create`; das bereichseigene Veröffentlichungsskript `tools/Publish-GitHubRelease.ps1` entfällt.
 - Die MSI installiert die Lizenztexte aller mitgelieferten npm-Pakete in den Programmordner unter `Lizenzen\`. Bisher fehlten im Programmpaket Lizenztexte, die electron-builder beim Packen entfernt (etwa der im Readme stehende Text von cookie-signature). Quelle ist der neue Ordner `licenses/` mit den unveränderten Texten von Electron und allen produktiven npm-Paketen; `THIRD_PARTY_NOTICES.md` führt sie als Tabelle mit Version und Lizenz, ein Test sichert die Gleichheit mit den installierten Paketen ab.

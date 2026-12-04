@@ -1,7 +1,7 @@
 {
   "name": "knuddels-userapp-emulator",
-  "version": "1.2.0",
-  "displayVersion": "1.2",
+  "version": "1.3.0",
+  "displayVersion": "1.3",
   "description": "Lokaler Emulator für Knuddels UserApps - simuliert einen Chat-Channel zum Testen",
   "main": "app/main.js",
   "author": "Solvex",
@@ -36,7 +36,7 @@
   "build": {
     "appId": "de.solvex.userappemulator",
     "productName": "K-UserAppEmulator",
-    "buildVersion": "1.2",
+    "buildVersion": "1.3",
     "icon": "assets/emulator-icon.ico",
     "afterPack": "runtime/setWindowsIcon.js",
     "asar": false,
