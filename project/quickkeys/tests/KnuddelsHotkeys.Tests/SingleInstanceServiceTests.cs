@@ -1,75 +1,84 @@
 using KnuddelsHotkeys.Services;
-using Microsoft.VisualStudio.TestTools.UnitTesting;
 
 namespace KnuddelsHotkeys.Tests;
 
-[TestClass]
+[Trait(Kategorie.Name, Kategorie.Grundlagen)]
 public sealed class SingleInstanceServiceTests
 {
-    [TestMethod]
+    [Fact]
     public void SecondInstanceSignalsTheExistingInstance()
     {
         var identity = Guid.NewGuid().ToString("N");
         using var first = new SingleInstanceService($"Local\\KnuddelsHotkeys.Tests.{identity}",
             $"KnuddelsHotkeys.Tests.{identity}");
         using var received = new ManualResetEventSlim();
-        Assert.IsTrue(first.TryAcquire());
+        Assert.True(first.TryAcquire());
         first.StartListening(received.Set);
 
         using var second = new SingleInstanceService($"Local\\KnuddelsHotkeys.Tests.{identity}",
             $"KnuddelsHotkeys.Tests.{identity}");
-        var acquired = Task.Run(second.TryAcquire).GetAwaiter().GetResult();
+        var acquired = OnOtherThread(second.TryAcquire);
 
-        Assert.IsFalse(acquired);
-        Assert.IsTrue(second.SignalExisting());
-        Assert.IsTrue(received.Wait(TimeSpan.FromSeconds(2)));
+        Assert.False(acquired);
+        Assert.True(second.SignalExisting());
+        Assert.True(received.Wait(TimeSpan.FromSeconds(2)));
     }
 
-    [TestMethod]
+    [Fact]
     public void RunningLegacyVersionStaysLeadingAndIsWokenOverItsOwnChannel()
     {
         var names = TestNames();
         using var legacy = new SingleInstanceService(names.LegacyMutex, names.LegacyPipe);
         using var received = new ManualResetEventSlim();
-        Assert.IsTrue(legacy.TryAcquire());
+        Assert.True(legacy.TryAcquire());
         legacy.StartListening(received.Set);
 
         using var current = new SingleInstanceService(names.Mutex, names.Pipe, names.LegacyMutex, names.LegacyPipe);
-        var acquired = Task.Run(current.TryAcquire).GetAwaiter().GetResult();
+        var acquired = OnOtherThread(current.TryAcquire);
 
-        Assert.IsFalse(acquired);
-        Assert.IsTrue(current.SignalExisting());
-        Assert.IsTrue(received.Wait(TimeSpan.FromSeconds(2)));
+        Assert.False(acquired);
+        Assert.True(current.SignalExisting());
+        Assert.True(received.Wait(TimeSpan.FromSeconds(2)));
         // Die neue Sperre wurde wieder freigegeben, damit ein späterer Start nicht blockiert bleibt.
-        Assert.IsTrue(Task.Run(() =>
+        Assert.True(OnOtherThread(() =>
         {
             using var later = new SingleInstanceService(names.Mutex, names.Pipe);
             return later.TryAcquire();
-        }).GetAwaiter().GetResult());
+        }));
     }
 
-    [TestMethod]
+    [Fact]
     public void CurrentVersionBlocksLegacyStartAndListensOnLegacyChannel()
     {
         var names = TestNames();
         using var current = new SingleInstanceService(names.Mutex, names.Pipe, names.LegacyMutex, names.LegacyPipe);
         using var received = new ManualResetEventSlim();
-        Assert.IsTrue(current.TryAcquire());
+        Assert.True(current.TryAcquire());
         current.StartListening(received.Set);
 
         using var legacy = new SingleInstanceService(names.LegacyMutex, names.LegacyPipe);
-        var acquired = Task.Run(legacy.TryAcquire).GetAwaiter().GetResult();
+        var acquired = OnOtherThread(legacy.TryAcquire);
 
-        Assert.IsFalse(acquired);
-        Assert.IsTrue(legacy.SignalExisting());
-        Assert.IsTrue(received.Wait(TimeSpan.FromSeconds(2)));
+        Assert.False(acquired);
+        Assert.True(legacy.SignalExisting());
+        Assert.True(received.Wait(TimeSpan.FromSeconds(2)));
     }
 
-    [TestMethod]
+    [Fact]
     public void DefaultNamesUseSolvexIdentity()
     {
-        Assert.AreEqual(@"Local\de.solvex.quickkeys.SingleInstance", KnuddelsHotkeys.Core.AppIdentity.MutexName);
-        Assert.AreEqual("de.solvex.quickkeys.ShowWindow", KnuddelsHotkeys.Core.AppIdentity.PipeName);
+        Assert.Equal(@"Local\de.solvex.quickkeys.SingleInstance", KnuddelsHotkeys.Core.AppIdentity.MutexName);
+        Assert.Equal("de.solvex.quickkeys.ShowWindow", KnuddelsHotkeys.Core.AppIdentity.PipeName);
+    }
+
+    /// <summary>Führt die Sperrabfrage wie ein zweiter Prozess auf einem eigenen Thread aus; Mutexe sind threadgebunden.</summary>
+    private static bool OnOtherThread(Func<bool> action)
+    {
+        var result = false;
+        var thread = new Thread(() => result = action());
+        thread.Start();
+        Assert.True(thread.Join(TimeSpan.FromSeconds(5)), "Die Sperrabfrage muss enden.");
+        return result;
     }
 
     private static (string Mutex, string Pipe, string LegacyMutex, string LegacyPipe) TestNames()

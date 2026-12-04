@@ -1,27 +1,26 @@
 using KnuddelsHotkeys.Core;
 using KnuddelsHotkeys.Services;
-using Microsoft.VisualStudio.TestTools.UnitTesting;
 
 namespace KnuddelsHotkeys.Tests;
 
-[TestClass]
+[Trait(Kategorie.Name, Kategorie.Autostart)]
 public sealed class AutostartServiceTests
 {
-    [TestMethod]
+    [Fact]
     public void ExistingScheduledTaskTakesPriorityOverRegistryFallback()
     {
         var task = new FakeTaskClient(false);
         var registry = new FakeRunKeyStore { ValuePresent = true };
         var service = new WindowsAutostartService(task, registry);
 
-        Assert.IsFalse(service.IsEnabled());
+        Assert.False(service.IsEnabled());
         service.SetEnabled(true);
 
-        Assert.AreEqual(true, task.LastEnabled);
-        Assert.IsFalse(registry.SetCalled);
+        Assert.Equal(true, task.LastEnabled);
+        Assert.False(registry.SetCalled);
     }
 
-    [TestMethod]
+    [Fact]
     public void MissingScheduledTaskUsesRegistryFallback()
     {
         var registry = new FakeRunKeyStore();
@@ -29,12 +28,12 @@ public sealed class AutostartServiceTests
 
         service.SetEnabled(true);
 
-        Assert.IsTrue(registry.SetCalled);
-        StringAssert.Contains(registry.Command!, "--tray");
-        Assert.IsTrue(service.IsEnabled());
+        Assert.True(registry.SetCalled);
+        Assert.Contains("--tray", registry.Command!);
+        Assert.True(service.IsEnabled());
     }
 
-    [TestMethod]
+    [Fact]
     public void LegacyScheduledTaskRemainsControllableDuringMigration()
     {
         var task = new NamedTaskClient
@@ -47,13 +46,13 @@ public sealed class AutostartServiceTests
         };
         var service = new WindowsAutostartService(task, new FakeRunKeyStore());
 
-        Assert.IsTrue(service.IsEnabled());
+        Assert.True(service.IsEnabled());
         service.SetEnabled(false);
 
-        Assert.IsFalse(task.States["KnuddelsHotkeys"]!.Value);
+        Assert.False(task.States["KnuddelsHotkeys"]!.Value);
     }
 
-    [TestMethod]
+    [Fact]
     public void SolvexScheduledTaskTakesPriorityOverLegacyTasks()
     {
         var task = new NamedTaskClient
@@ -66,14 +65,14 @@ public sealed class AutostartServiceTests
         };
         var service = new WindowsAutostartService(task, new FakeRunKeyStore());
 
-        Assert.IsFalse(service.IsEnabled());
+        Assert.False(service.IsEnabled());
         service.SetEnabled(true);
 
-        Assert.IsTrue(task.States[AppIdentity.Id]!.Value);
-        Assert.IsTrue(task.States["KnuddelsQuickKeys"]!.Value);
+        Assert.True(task.States[AppIdentity.Id]!.Value);
+        Assert.True(task.States["KnuddelsQuickKeys"]!.Value);
     }
 
-    [TestMethod]
+    [Fact]
     public void EnablingRunValueRemovesLegacyRunValues()
     {
         var registry = new FakeRunKeyStore();
@@ -83,12 +82,12 @@ public sealed class AutostartServiceTests
 
         service.SetEnabled(true);
 
-        CollectionAssert.AreEquivalent(new[] { AppIdentity.Id }, registry.Values.Keys.ToArray());
+        Assert.Equal(new[] { AppIdentity.Id }, registry.Values.Keys.ToArray());
         service.SetEnabled(false);
-        Assert.AreEqual(0, registry.Values.Count);
+        Assert.Empty(registry.Values);
     }
 
-    [TestMethod]
+    [Fact]
     public void LegacyRunValueIsMigratedToSolvexIdentityInTestRegistryPath()
     {
         // Eigener Test-Schlüssel im Benutzerzweig statt des echten Run-Schlüssels.
@@ -100,15 +99,15 @@ public sealed class AutostartServiceTests
             store.SetValue("KnuddelsHotkeys", @"""C:\Alt\KnuddelsHotkeys.exe"" --tray");
             var service = new WindowsAutostartService(new NamedTaskClient(), store);
 
-            Assert.IsTrue(service.MigrateLegacyRunValues(() => @"""C:\Neu\KnuddelsQuickKeys.exe"" --tray"));
+            Assert.True(service.MigrateLegacyRunValues(() => @"""C:\Neu\KnuddelsQuickKeys.exe"" --tray"));
 
-            Assert.IsTrue(store.HasValue(AppIdentity.Id));
-            Assert.IsFalse(store.HasValue("KnuddelsQuickKeys"));
-            Assert.IsFalse(store.HasValue("KnuddelsHotkeys"));
+            Assert.True(store.HasValue(AppIdentity.Id));
+            Assert.False(store.HasValue("KnuddelsQuickKeys"));
+            Assert.False(store.HasValue("KnuddelsHotkeys"));
             using var key = Microsoft.Win32.Registry.CurrentUser.OpenSubKey(testKeyPath);
-            Assert.AreEqual(@"""C:\Neu\KnuddelsQuickKeys.exe"" --tray", key!.GetValue(AppIdentity.Id));
-            Assert.IsTrue(service.IsEnabled());
-            Assert.IsFalse(service.MigrateLegacyRunValues(() => throw new AssertFailedException("kein zweiter Lauf")));
+            Assert.Equal(@"""C:\Neu\KnuddelsQuickKeys.exe"" --tray", key!.GetValue(AppIdentity.Id));
+            Assert.True(service.IsEnabled());
+            Assert.False(service.MigrateLegacyRunValues(() => throw new Xunit.Sdk.XunitException("kein zweiter Lauf")));
         }
         finally
         {
@@ -118,7 +117,7 @@ public sealed class AutostartServiceTests
 
     private const string TestRegistryRoot = @"Software\de.solvex.quickkeys.Tests";
 
-    [TestMethod]
+    [Fact]
     public void ExistingSolvexRunValueIsKeptWhenLegacyValueIsRemoved()
     {
         var registry = new FakeRunKeyStore();
@@ -126,17 +125,17 @@ public sealed class AutostartServiceTests
         registry.Values["KnuddelsHotkeys"] = "\"alt.exe\" --tray";
         var service = new WindowsAutostartService(new NamedTaskClient(), registry);
 
-        Assert.IsTrue(service.MigrateLegacyRunValues(() => "\"falsch.exe\""));
+        Assert.True(service.MigrateLegacyRunValues(() => "\"falsch.exe\""));
 
-        Assert.AreEqual("\"neu.exe\" --tray", registry.Values[AppIdentity.Id]);
-        Assert.IsFalse(registry.Values.ContainsKey("KnuddelsHotkeys"));
+        Assert.Equal("\"neu.exe\" --tray", registry.Values[AppIdentity.Id]);
+        Assert.False(registry.Values.ContainsKey("KnuddelsHotkeys"));
     }
 
-    [TestMethod]
+    [Fact]
     public void ScheduledTaskXmlDefaultsToEnabledAndUnderstandsFalse()
     {
-        Assert.IsTrue(WindowsAutostartService.ParseTaskEnabled("<Task><Settings /></Task>"));
-        Assert.IsFalse(WindowsAutostartService.ParseTaskEnabled("<Task><Settings><Enabled>false</Enabled></Settings></Task>"));
+        Assert.True(WindowsAutostartService.ParseTaskEnabled("<Task><Settings /></Task>"));
+        Assert.False(WindowsAutostartService.ParseTaskEnabled("<Task><Settings><Enabled>false</Enabled></Settings></Task>"));
     }
 
     private sealed class FakeTaskClient(bool? enabled) : IScheduledTaskClient

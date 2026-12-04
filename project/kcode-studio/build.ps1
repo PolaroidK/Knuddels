@@ -4,6 +4,7 @@ Prüft und baut ausschließlich den Windows-Installer (MSI) von KCode Studio.
 Alle Ausgaben liegen ausschließlich unter build/kcode-studio/ im Repository-Stamm; die geprüfte MSI liegt danach
 allein unter build/kcode-studio/release-check/. Die MSI baut allein das WiX-Projekt
 installer/KCodeStudio.Installer.wixproj (dotnet build -p:Version=<Version>); installiert wird lokal nichts.
+Die Tests laufen getrennt über die Teststufen (project/tools/dotnet-tests/Test-Stufen.ps1 -Bereich kcode-studio).
 Releases werden nur auf GitHub gebaut und veröffentlicht; nach <Dokumente>\Releases legt sie Brieftaube ab.
 #>
 [CmdletBinding()]
@@ -17,8 +18,6 @@ Push-Location $area
 try {
     & "$PSScriptRoot/tools/check-structure.ps1"
     $product=Get-KCodeProductData
-    dotnet run --project tests/KCodeStudio.Checks/KCodeStudio.Checks.csproj -c Release
-    if($LASTEXITCODE -ne 0) { throw 'KCode-Fach- und Oberflächenprüfungen fehlgeschlagen.' }
     $package=Join-Path $buildRoot 'package'
     if(Test-Path -LiteralPath $package) { Remove-KCodePath -LiteralPath $package -AllowedRoot $buildRoot }
     dotnet build installer/KCodeStudio.Installer.wixproj -c Release --no-incremental "-p:Version=$($product.Version)" -o $package

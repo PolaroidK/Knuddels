@@ -125,12 +125,13 @@ lösen ihre Pfade selbst auf und können von überall aufgerufen werden.
 ```powershell
 git clone https://github.com/PolaroidK/Knuddels.git
 cd Knuddels/project/quickkeys
-dotnet test tests/KnuddelsHotkeys.Tests/KnuddelsHotkeys.Tests.csproj -c Release
+pwsh ../tools/dotnet-tests/Test-Stufen.ps1 -Bereich quickkeys -Stufe 2
 ./tools/build.ps1 -TestOutputDir build/quickkeys/release-check
 ```
 
 Für einen festgelegten Stand `git clone --branch quickkeys/v1.0 https://github.com/PolaroidK/Knuddels.git`
-verwenden. Der Build prüft Tests und das tatsächliche Paket und legt
+verwenden. Die Teststufen laufen über den gemeinsamen Baustein `dotnet-tests`
+([Entwicklung](docs/ENTWICKLUNG.md)). Der Build prüft das tatsächliche Paket und legt
 ausschließlich `KnuddelsQuickKeys-<Version>.msi` unter `build/quickkeys/release-check`
 ab; `-TestOutputDir` wählt ein anderes Ziel unter `build/quickkeys/` (relative
 Angaben gelten ab dem Repository-Stamm).

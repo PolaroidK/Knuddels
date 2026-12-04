@@ -93,12 +93,13 @@ KCode Studio liegt im gemeinsamen Repository `PolaroidK/Knuddels` unter
 ```powershell
 git clone https://github.com/PolaroidK/Knuddels.git
 cd Knuddels/project/kcode-studio
-dotnet run --project tests/KCodeStudio.Checks/KCodeStudio.Checks.csproj -c Release
+pwsh ../tools/dotnet-tests/Test-Stufen.ps1 -Bereich kcode-studio -Stufe 2
 ./build.ps1
 ```
 
-Der Quellstart mit SDK lautet `dotnet run --project KCodeStudio.csproj`. Der Build führt die Strukturprüfung und die
-Fachprüfungen aus, baut und prüft die MSI und legt sie unter
+Der Quellstart mit SDK lautet `dotnet run --project KCodeStudio.csproj`. Die Teststufen laufen über den
+gemeinsamen Baustein `dotnet-tests` ([Entwicklung](docs/ENTWICKLUNG.md)). Der Build führt die Strukturprüfung aus,
+baut und prüft die MSI und legt sie unter
 `build/kcode-studio/release-check/` im Repository-Stamm ab.
 
 Quellen und Build-Eingaben liegen in der Bereichswurzel. Alle Build-Ausgaben – SDK-Ausgaben,

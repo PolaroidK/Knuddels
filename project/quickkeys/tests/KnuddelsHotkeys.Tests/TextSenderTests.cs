@@ -1,13 +1,12 @@
 using KnuddelsHotkeys.Core;
 using KnuddelsHotkeys.Services;
-using Microsoft.VisualStudio.TestTools.UnitTesting;
 
 namespace KnuddelsHotkeys.Tests;
 
-[TestClass]
+[Trait(Kategorie.Name, Kategorie.QuickKeys)]
 public sealed class TextSenderTests
 {
-    [TestMethod]
+    [Fact]
     public void Type_WritesExactUtf16TextIncludingEmoji()
     {
         var input = new RecordingInput();
@@ -16,11 +15,11 @@ public sealed class TextSenderTests
         var result = sender.Send("Für 😀", false, SendMethod.Type,
             new SendSettings(AppendSpace: false), () => true);
 
-        Assert.IsTrue(result.Sent);
-        Assert.AreEqual("Für 😀", input.TypedText);
+        Assert.True(result.Sent);
+        Assert.Equal("Für 😀", input.TypedText);
     }
 
-    [TestMethod]
+    [Fact]
     public void Type_PreservesExistingTextBySendingControlEndFirst()
     {
         var input = new RecordingInput();
@@ -30,10 +29,10 @@ public sealed class TextSenderTests
 
         var firstUnicode = input.Strokes.FindIndex(stroke => stroke.Kind == InputStrokeKind.UnicodeDown);
         var end = input.Strokes.FindIndex(stroke => stroke.Value == 0x23);
-        Assert.IsTrue(end >= 0 && end < firstUnicode);
+        Assert.True(end >= 0 && end < firstUnicode);
     }
 
-    [TestMethod]
+    [Fact]
     public void Type_AbortsAfterWindowSwitchWithoutTextOrEnter()
     {
         var input = new RecordingInput();
@@ -43,12 +42,12 @@ public sealed class TextSenderTests
         var result = sender.Send("AB", true, SendMethod.Type,
             new SendSettings(AppendSpace: false, PreTypeDelayMilliseconds: 1), () => allowed);
 
-        Assert.IsFalse(result.Sent);
-        Assert.AreEqual(string.Empty, input.TypedText);
-        Assert.IsFalse(input.Strokes.Any(stroke => stroke.Value == 0x0D));
+        Assert.False(result.Sent);
+        Assert.Equal(string.Empty, input.TypedText);
+        Assert.DoesNotContain(input.Strokes, stroke => stroke.Value == 0x0D);
     }
 
-    [TestMethod]
+    [Fact]
     public void Paste_RestoresClipboardOnlyAfterPasteWait()
     {
         var input = new RecordingInput();
@@ -59,17 +58,17 @@ public sealed class TextSenderTests
         var result = sender.Send("Text", false, SendMethod.Paste,
             new SendSettings(AppendSpace: false), () => true);
 
-        Assert.IsTrue(result.Sent);
-        CollectionAssert.AreEqual(new[] { "Text", "Vorher" }, clipboard.Writes);
-        Assert.IsTrue(waits.Any(wait => wait >= TimeSpan.FromMilliseconds(450)));
-        Assert.IsTrue(input.Strokes.Any(stroke => stroke.Value == 0x56));
+        Assert.True(result.Sent);
+        Assert.Equal(new[] { "Text", "Vorher" }, clipboard.Writes);
+        Assert.Contains(waits, wait => wait >= TimeSpan.FromMilliseconds(450));
+        Assert.Contains(input.Strokes, stroke => stroke.Value == 0x56);
     }
 
-    [TestMethod]
+    [Fact]
     public void Separate_DoesNotBreakChatCommands()
     {
-        Assert.AreEqual("/admin ?time", TextSender.Separate("/admin ?time", appendSpace: true));
-        Assert.AreEqual(" Hinweis", TextSender.Separate("Hinweis", appendSpace: true));
+        Assert.Equal("/admin ?time", TextSender.Separate("/admin ?time", appendSpace: true));
+        Assert.Equal(" Hinweis", TextSender.Separate("Hinweis", appendSpace: true));
     }
 
     private static TextSender Sender(

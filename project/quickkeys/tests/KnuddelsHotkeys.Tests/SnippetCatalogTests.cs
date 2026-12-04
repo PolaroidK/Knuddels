@@ -1,12 +1,11 @@
 using KnuddelsHotkeys.Core;
-using Microsoft.VisualStudio.TestTools.UnitTesting;
 
 namespace KnuddelsHotkeys.Tests;
 
-[TestClass]
+[Trait(Kategorie.Name, Kategorie.QuickKeys)]
 public sealed class SnippetCatalogTests
 {
-    [TestMethod]
+    [Fact]
     public void FixedSnippetUpdateCannotChangeItsHotkey()
     {
         var original = DefaultSnippets.Create()[0];
@@ -14,13 +13,13 @@ public sealed class SnippetCatalogTests
 
         var updated = original with { Label = "Neu", Text = "Text", Modifiers = HotkeyNotation.Control, VirtualKey = 'X' };
 
-        Assert.IsTrue(catalog.TryUpdate(original, updated, out var error), error);
-        Assert.AreEqual(original.Modifiers, catalog.Items[0].Modifiers);
-        Assert.AreEqual(original.VirtualKey, catalog.Items[0].VirtualKey);
-        Assert.AreEqual("Neu", catalog.Items[0].Label);
+        Assert.True(catalog.TryUpdate(original, updated, out var error), error);
+        Assert.Equal(original.Modifiers, catalog.Items[0].Modifiers);
+        Assert.Equal(original.VirtualKey, catalog.Items[0].VirtualKey);
+        Assert.Equal("Neu", catalog.Items[0].Label);
     }
 
-    [TestMethod]
+    [Fact]
     public void CustomHotkeyMustBeUnique()
     {
         var existing = new Snippet("Vorhanden", HotkeyNotation.Alt, 'Q', "Text", false, SendMethod.Type);
@@ -28,50 +27,50 @@ public sealed class SnippetCatalogTests
 
         var accepted = catalog.TryAdd(existing with { Label = "Doppelt" }, out var error);
 
-        Assert.IsFalse(accepted);
-        StringAssert.Contains(error, "bereits belegt");
+        Assert.False(accepted);
+        Assert.Contains("bereits belegt", error);
     }
 
-    [TestMethod]
+    [Fact]
     public void FixedSnippetCannotBeDeleted()
     {
         var snippet = DefaultSnippets.Create()[0];
         var catalog = new SnippetCatalog([snippet]);
 
-        Assert.IsFalse(catalog.TryRemove(snippet, out var error));
-        StringAssert.Contains(error, "nicht gelöscht");
+        Assert.False(catalog.TryRemove(snippet, out var error));
+        Assert.Contains("nicht gelöscht", error);
     }
 
-    [TestMethod]
+    [Fact]
     public void HotkeyNotationParsesModifierCombinationsAndVirtualKeys()
     {
-        Assert.IsTrue(HotkeyNotation.TryParseModifiers("Strg+Shift", out var modifiers));
-        Assert.AreEqual(HotkeyNotation.Control | HotkeyNotation.Shift, modifiers);
-        Assert.IsTrue(HotkeyNotation.TryParseVirtualKey("0xBC", out var key));
-        Assert.AreEqual(0xBCu, key);
-        Assert.AreEqual("Alt+,", HotkeyNotation.Format(HotkeyNotation.Alt, key));
+        Assert.True(HotkeyNotation.TryParseModifiers("Strg+Shift", out var modifiers));
+        Assert.Equal(HotkeyNotation.Control | HotkeyNotation.Shift, modifiers);
+        Assert.True(HotkeyNotation.TryParseVirtualKey("0xBC", out var key));
+        Assert.Equal(0xBCu, key);
+        Assert.Equal("Alt+,", HotkeyNotation.Format(HotkeyNotation.Alt, key));
     }
 
-    [TestMethod]
+    [Fact]
     public void FixedModifierChangesAllFixedQuickkeysButNotCustomOnes()
     {
         var fixedSnippet = DefaultSnippets.Create()[0];
         var custom = new Snippet("Eigener", HotkeyNotation.Alt, 'Q', "Text", false, SendMethod.Type);
         var catalog = new SnippetCatalog([fixedSnippet, custom]);
 
-        Assert.IsTrue(catalog.TrySetFixedModifier(HotkeyNotation.Control, out var error), error);
-        Assert.AreEqual(HotkeyNotation.Control, catalog.Items[0].Modifiers);
-        Assert.AreEqual(HotkeyNotation.Alt, catalog.Items[1].Modifiers);
+        Assert.True(catalog.TrySetFixedModifier(HotkeyNotation.Control, out var error), error);
+        Assert.Equal(HotkeyNotation.Control, catalog.Items[0].Modifiers);
+        Assert.Equal(HotkeyNotation.Alt, catalog.Items[1].Modifiers);
     }
 
-    [TestMethod]
+    [Fact]
     public void FixedModifierRejectsCollisionWithCustomQuickkey()
     {
         var fixedSnippet = DefaultSnippets.Create()[0];
         var custom = new Snippet("Eigener", HotkeyNotation.Control, fixedSnippet.VirtualKey, "Text", false, SendMethod.Type);
         var catalog = new SnippetCatalog([fixedSnippet, custom]);
 
-        Assert.IsFalse(catalog.TrySetFixedModifier(HotkeyNotation.Control, out var error));
-        StringAssert.Contains(error, "bereits");
+        Assert.False(catalog.TrySetFixedModifier(HotkeyNotation.Control, out var error));
+        Assert.Contains("bereits", error);
     }
 }

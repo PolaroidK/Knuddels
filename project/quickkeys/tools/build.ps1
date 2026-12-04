@@ -3,9 +3,10 @@
    werden relativ zur Bereichswurzel project/quickkeys aufgelöst; alle Ausgaben bleiben im Repository-Stamm unter
    build/quickkeys/ (ohne -TestOutputDir: build/quickkeys/release-check). Hier wird weder installiert noch unter
    <Dokumente>\Releases abgelegt: Die Installer-Abnahme ist windows-release/Test-WindowsInstaller.ps1, die
-   Releases-Ablage füllt ausschließlich Brieftaube aus dem veröffentlichten GitHub-Release. #>
+   Releases-Ablage füllt ausschließlich Brieftaube aus dem veröffentlichten GitHub-Release. Die Tests laufen getrennt über
+   die Teststufen (project/tools/dotnet-tests/Test-Stufen.ps1 -Bereich quickkeys). #>
 [CmdletBinding()]
-param([switch]$SkipTests,[string]$TestOutputDir)
+param([string]$TestOutputDir)
 $ErrorActionPreference='Stop'
 Set-StrictMode -Version Latest
 Import-Module "$PSScriptRoot/ReleaseFiles.psm1" -Force
@@ -25,10 +26,6 @@ try {
     dotnet run --project tools/BrandAssets/BrandAssets.csproj -c Release -- src/knuddels_hotkeys/assets/app-quickkeys-wpf.png src/knuddels_hotkeys/assets/app-quickkeys-wpf.ico
     if($LASTEXITCODE -ne 0) { throw 'Windows-Symbol konnte nicht aus der PNG-Quelle erzeugt werden.' }
     $release=Get-QuickKeysRelease
-    if(-not $SkipTests) {
-        dotnet test tests/KnuddelsHotkeys.Tests/KnuddelsHotkeys.Tests.csproj -c Release --logger 'trx;LogFileName=QuickKeys.trx' --results-directory (Join-Path $buildRoot 'test-results')
-        if($LASTEXITCODE -ne 0) { throw 'Fach- und Oberflächenprüfungen fehlgeschlagen.' }
-    } else { Write-Warning 'Tests übersprungen; kein geprüfter Release-Build.' }
     # Der WiX-Build veröffentlicht die selbständige EXE samt Laufzeit-Lizenztexten und verpackt sie zur MSI.
     $package=Join-Path $buildRoot 'package'
     if(Test-Path -LiteralPath $package) { Remove-QuickKeysPath -LiteralPath $package -AllowedRoot $buildRoot }

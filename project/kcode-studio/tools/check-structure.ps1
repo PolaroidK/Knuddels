@@ -7,11 +7,11 @@ sowie keine Werkzeugausgaben außerhalb von build/kcode-studio/. Stammdateien pr
 $ErrorActionPreference='Stop'
 Import-Module "$PSScriptRoot/ReleaseFiles.psm1" -Force
 $area=Get-KCodeAreaRoot
-foreach($name in @('UEBERBLICK.md','CHANGELOG.md','LICENSE','Directory.Build.props','KCodeStudio.csproj','build.ps1','TargetProfile.cs','installer/INSTALLATION.txt','installer/KCodeStudio.Installer.wixproj','installer/Package.wxs','docs/KCODE-UNTERSTUETZUNG.md','docs/RELEASE_NOTES.md','docs/ENTWICKLUNG.md','docs/BEDIENUNG.md','docs/VORSCHAU.md','docs/screenshots/kcode-studio-vorschau.png','tests/KCodeStudio.Checks/KCodeStudio.Checks.csproj')) {
+foreach($name in @('UEBERBLICK.md','CHANGELOG.md','LICENSE','Directory.Build.props','KCodeStudio.csproj','build.ps1','TargetProfile.cs','installer/INSTALLATION.txt','installer/KCodeStudio.Installer.wixproj','installer/Package.wxs','docs/KCODE-UNTERSTUETZUNG.md','docs/RELEASE_NOTES.md','docs/ENTWICKLUNG.md','docs/BEDIENUNG.md','docs/VORSCHAU.md','docs/screenshots/kcode-studio-vorschau.png','testplan.json','tests/KCodeStudio.Tests/KCodeStudio.Tests.csproj','tests/KCodeStudio.UiTests/KCodeStudio.UiTests.csproj')) {
     if(-not (Test-Path -LiteralPath (Join-Path $area $name) -PathType Leaf)) { throw "Erforderliche Datei fehlt: $name" }
 }
 # Bestehende Restschuld: Quellen, Projekt und Buildskript liegen direkt in der Bereichswurzel (benannte Abweichung).
-$allowed=@('UEBERBLICK.md','CHANGELOG.md','LICENSE','THIRD_PARTY_NOTICES.md','.gitignore','global.json','NuGet.Config','Directory.Build.props','KCodeStudio.csproj','build.ps1','assets','docs','installer','tests','tools')
+$allowed=@('UEBERBLICK.md','CHANGELOG.md','LICENSE','THIRD_PARTY_NOTICES.md','.gitignore','global.json','NuGet.Config','Directory.Build.props','testplan.json','KCodeStudio.csproj','build.ps1','assets','docs','installer','tests','tools')
 $unexpected=@(Get-ChildItem -LiteralPath $area -Force | Where-Object { $_.Name -notin $allowed -and $_.Name -notlike '*.cs' })
 if($unexpected.Count) { throw "Unzulässige Einträge in der Bereichswurzel: $(($unexpected | ForEach-Object Name) -join ', ')" }
 $forbidden=@(Get-ChildItem -LiteralPath $area -Force -Recurse | Where-Object { $_.Name -match '^(?i)(readme(\..+)?|agents(\..+)?|agents?-rules\.json|\.github)$' })

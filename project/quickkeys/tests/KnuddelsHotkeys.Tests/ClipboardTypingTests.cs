@@ -1,11 +1,10 @@
 using System.Drawing;
 using KnuddelsHotkeys.Core;
 using KnuddelsHotkeys.Services;
-using Microsoft.VisualStudio.TestTools.UnitTesting;
 
 namespace KnuddelsHotkeys.Tests;
 
-[TestClass]
+[Trait(Kategorie.Name, Kategorie.Tastaturhelfer)]
 public sealed class ClipboardTypingTests
 {
     private static Task NoDelay(TimeSpan _, CancellationToken token)
@@ -14,7 +13,7 @@ public sealed class ClipboardTypingTests
         return Task.CompletedTask;
     }
 
-    [TestMethod]
+    [Fact]
     public async Task MacroKeyAcceptsMacroCommandsAndRejectsOtherClipboardContentBeforeTyping()
     {
         foreach (var text in new[] { "/macro bot:Prüfnick", "/macro warn:Prüfnick|Gültiger Kommentar|Hallo!", "/macro verifylock:Prüfnick|Prüfung|123", "/MACRO bot:Prüfnick" })
@@ -22,8 +21,8 @@ public sealed class ClipboardTypingTests
             var input = new RecordingInput();
             var result = await new ClipboardTypingService(input, new Modifiers(), new Clipboard(text), NoDelay)
                 .TypeAsync(new(), () => true);
-            Assert.IsTrue(result.Sent, result.Error);
-            Assert.AreEqual(text, input.Text);
+            Assert.True(result.Sent, result.Error);
+            Assert.Equal(text, input.Text);
         }
         foreach (var text in new[] { "Hallo", "Prüfnick", "/m Prüfnick:Text", "/comment Prüfnick:Text", "/go Channel", "/macro", "/macro ", " /macro bot:Prüfnick", "/macro :Prüfnick", "/macro bot extra:Prüfnick", "/macrobot:Prüfnick" })
         {
@@ -31,13 +30,13 @@ public sealed class ClipboardTypingTests
             var modifiers = new Modifiers();
             var result = await new ClipboardTypingService(input, modifiers, new Clipboard(text), NoDelay)
                 .TypeAsync(new(), () => true);
-            Assert.IsFalse(result.Sent, text);
-            Assert.AreEqual(0, input.Strokes.Count);
-            Assert.AreEqual(0, modifiers.Calls);
+            Assert.False(result.Sent, text);
+            Assert.Empty(input.Strokes);
+            Assert.Equal(0, modifiers.Calls);
         }
     }
 
-    [TestMethod]
+    [Fact]
     public async Task TypesExactClipboardSnapshotWithoutPasteEnterOrClipboardWrites()
     {
         const string text = "/macro warn:Prüfnick|Hinweis ÄÖÜß - MS: *1.234.567.890|Hallo 😀 ## °>/info<° \\_";
@@ -51,15 +50,15 @@ public sealed class ClipboardTypingTests
 
         var result = await sender.TypeAsync(new(), () => true);
 
-        Assert.IsTrue(result.Sent, result.Error);
-        Assert.AreEqual(text, input.Text);
-        Assert.IsTrue(input.Strokes.All(item => item.Kind is InputStrokeKind.UnicodeDown or InputStrokeKind.UnicodeUp));
-        Assert.AreEqual(text.Length * 2, input.Strokes.Count);
-        Assert.AreEqual(1, clipboard.Reads);
-        Assert.AreEqual(0, clipboard.Writes);
+        Assert.True(result.Sent, result.Error);
+        Assert.Equal(text, input.Text);
+        Assert.True(input.Strokes.All(item => item.Kind is InputStrokeKind.UnicodeDown or InputStrokeKind.UnicodeUp));
+        Assert.Equal(text.Length * 2, input.Strokes.Count);
+        Assert.Equal(1, clipboard.Reads);
+        Assert.Equal(0, clipboard.Writes);
     }
 
-    [TestMethod]
+    [Fact]
     public async Task RejectsEveryLineBreakAndControlCharacterBeforeAnyInput()
     {
         foreach (var invalid in new[] { "", " ", "A\r\nB", "A\nB", "A\rB", "A\tB", "A\0B", "A\u001bB", "A\u2028B", "A\u2029B", new string('A', 4097) })
@@ -67,34 +66,34 @@ public sealed class ClipboardTypingTests
             var input = new RecordingInput();
             var modifiers = new Modifiers();
             var sender = new ClipboardTypingService(input, modifiers, new Clipboard(invalid), NoDelay);
-            Assert.IsFalse((await sender.TypeAsync(new(), () => true)).Sent);
-            Assert.AreEqual(0, input.Strokes.Count);
-            Assert.AreEqual(0, modifiers.Calls);
+            Assert.False((await sender.TypeAsync(new(), () => true)).Sent);
+            Assert.Empty(input.Strokes);
+            Assert.Equal(0, modifiers.Calls);
         }
     }
 
-    [TestMethod]
+    [Fact]
     public async Task DeniedTargetAndDisabledHelperNeverReadClipboard()
     {
         var clipboard = new Clipboard("Text");
         var sender = new ClipboardTypingService(new RecordingInput(), new Modifiers(), clipboard, NoDelay);
-        Assert.IsFalse((await sender.TypeAsync(new(), () => false)).Sent);
-        Assert.IsFalse((await sender.TypeAsync(new(Enabled: false), () => true)).Sent);
-        Assert.AreEqual(0, clipboard.Reads);
+        Assert.False((await sender.TypeAsync(new(), () => false)).Sent);
+        Assert.False((await sender.TypeAsync(new(Enabled: false), () => true)).Sent);
+        Assert.Equal(0, clipboard.Reads);
     }
 
-    [TestMethod]
+    [Fact]
     public async Task FocusChangeStopsRemainingTextWithoutSubmitting()
     {
         var input = new RecordingInput();
         var sender = new ClipboardTypingService(input, new Modifiers(), new Clipboard("/macro bot:Prüfnick"), NoDelay);
         var result = await sender.TypeAsync(new(), () => input.Text.Length < 2);
-        Assert.IsFalse(result.Sent);
-        Assert.AreEqual("/m", input.Text);
-        Assert.IsFalse(sender.IsBusy);
+        Assert.False(result.Sent);
+        Assert.Equal("/m", input.Text);
+        Assert.False(sender.IsBusy);
     }
 
-    [TestMethod]
+    [Fact]
     public async Task CancellationStopsPendingTypingAndParallelInvocationDoesNotReadAgain()
     {
         var input = new RecordingInput();
@@ -108,52 +107,52 @@ public sealed class ClipboardTypingTests
         });
         var pending = sender.TypeAsync(new(), () => true, cancellation.Token);
         await entered.Task;
-        Assert.IsTrue(sender.IsBusy);
-        Assert.IsFalse((await sender.TypeAsync(new(), () => true)).Sent);
-        Assert.AreEqual(1, clipboard.Reads);
+        Assert.True(sender.IsBusy);
+        Assert.False((await sender.TypeAsync(new(), () => true)).Sent);
+        Assert.Equal(1, clipboard.Reads);
         cancellation.Cancel();
-        Assert.IsFalse((await pending).Sent);
-        Assert.AreEqual(0, input.Strokes.Count);
-        Assert.IsFalse(sender.IsBusy);
+        Assert.False((await pending).Sent);
+        Assert.Empty(input.Strokes);
+        Assert.False(sender.IsBusy);
     }
 
-    [TestMethod]
+    [Fact]
     public async Task ClipboardAndNativeInputFailuresAreReportedWithoutRetryingText()
     {
         var unreadable = new Clipboard("Text") { Readable = false };
         var sink = new RecordingInput();
-        Assert.IsFalse((await new ClipboardTypingService(sink, new Modifiers(), unreadable, NoDelay)
+        Assert.False((await new ClipboardTypingService(sink, new Modifiers(), unreadable, NoDelay)
             .TypeAsync(new(), () => true)).Sent);
-        Assert.AreEqual(0, sink.Strokes.Count);
+        Assert.Empty(sink.Strokes);
         var calls = 0;
         sink.BeforeSend = () => { calls++; throw new InputSendException("Windows verweigert die Eingabe."); };
         var result = await new ClipboardTypingService(sink, new Modifiers(), new Clipboard("/macro bot:Prüfnick"), NoDelay)
             .TypeAsync(new(), () => true);
-        Assert.IsFalse(result.Sent);
-        Assert.AreEqual(1, calls);
+        Assert.False(result.Sent);
+        Assert.Equal(1, calls);
     }
 
-    [TestMethod]
+    [Fact]
     public void TargetRequiresSameExternalWindowProcessAndFocusedControl()
     {
         var initial = new TargetWindow((nint)1, "Prüffenster", "fixture.exe", 42, Rectangle.Empty, (nint)2);
-        Assert.IsTrue(ClipboardTypingTarget.IsUnchanged(initial, initial, 99));
-        Assert.IsFalse(ClipboardTypingTarget.IsUnchanged(initial, initial, 42));
-        Assert.IsFalse(ClipboardTypingTarget.IsUnchanged(initial, initial with { Handle = (nint)3 }, 99));
-        Assert.IsFalse(ClipboardTypingTarget.IsUnchanged(initial, initial with { FocusHandle = (nint)4 }, 99));
-        Assert.IsFalse(ClipboardTypingTarget.IsUnchanged(initial, initial with { ProcessId = 43 }, 99));
-        Assert.IsFalse(ClipboardTypingTarget.IsUnchanged(initial with { FocusHandle = nint.Zero }, initial, 99));
+        Assert.True(ClipboardTypingTarget.IsUnchanged(initial, initial, 99));
+        Assert.False(ClipboardTypingTarget.IsUnchanged(initial, initial, 42));
+        Assert.False(ClipboardTypingTarget.IsUnchanged(initial, initial with { Handle = (nint)3 }, 99));
+        Assert.False(ClipboardTypingTarget.IsUnchanged(initial, initial with { FocusHandle = (nint)4 }, 99));
+        Assert.False(ClipboardTypingTarget.IsUnchanged(initial, initial with { ProcessId = 43 }, 99));
+        Assert.False(ClipboardTypingTarget.IsUnchanged(initial with { FocusHandle = nint.Zero }, initial, 99));
     }
 
-    [TestMethod]
+    [Fact]
     public void OwnHotkeyDefaultsToAltInsertAndDetectsNumpadCollisions()
     {
-        Assert.AreEqual("Alt+Einfg", new ClipboardTypingSettings().Hotkey);
-        Assert.IsTrue(new ClipboardTypingSettings().TryValidate(DefaultSnippets.Create(), out _));
-        Assert.IsFalse(new ClipboardTypingSettings(VirtualKey: 0x63).TryValidate(DefaultSnippets.Create(), out _));
-        Assert.IsFalse(new ClipboardTypingSettings(Modifiers: 0).TryValidate([], out _));
-        Assert.IsFalse(new ClipboardTypingSettings(VirtualKey: 0x0D).TryValidate([], out _));
-        Assert.IsFalse(new ClipboardTypingSettings(TypeDelayMilliseconds: 0).TryValidate([], out _));
+        Assert.Equal("Alt+Einfg", new ClipboardTypingSettings().Hotkey);
+        Assert.True(new ClipboardTypingSettings().TryValidate(DefaultSnippets.Create(), out _));
+        Assert.False(new ClipboardTypingSettings(VirtualKey: 0x63).TryValidate(DefaultSnippets.Create(), out _));
+        Assert.False(new ClipboardTypingSettings(Modifiers: 0).TryValidate([], out _));
+        Assert.False(new ClipboardTypingSettings(VirtualKey: 0x0D).TryValidate([], out _));
+        Assert.False(new ClipboardTypingSettings(TypeDelayMilliseconds: 0).TryValidate([], out _));
     }
 
     private sealed class Clipboard(string text) : IClipboardService

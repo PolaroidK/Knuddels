@@ -29,7 +29,8 @@ kann UAC auslösen und ist kein automatisierter Prüfweg.
 | `MainWindow.xaml`, `MainWindow.xaml.cs` | Ansicht und Sitzungs-/Sendekoordination |
 | `MainWindow.Settings.cs`, `MainWindow.Snippets.cs` | Konfiguration und Bausteinverwaltung |
 | `PreviewCapture.cs` | Passive tatsächliche WPF-Aufnahme und Selbsttest |
-| `tests/` | MSTest-Regressionstests mit isolierten Daten |
+| `tests/` | xUnit-Tests `KnuddelsHotkeys.Tests` und Oberflächentests `KnuddelsHotkeys.UiTests` mit isolierten Daten |
+| `testplan.json` | Zuordnung der Pfade zu den Funktionstest-Einheiten (Stufe 3) |
 | `installer/` | MSI-Paketierung: `KnuddelsQuickKeys.Installer.wixproj`, `Package.wxs` und die Autostart-Einrichtung `Set-AutostartTask.ps1` |
 | `tools/BrandAssets/` | Reproduzierbare Windows-Symbolgrößen aus der PNG-Logoquelle |
 | `tools/check-structure.ps1` | Prüfung der Bereichswurzel, der Linkziele von UEBERBLICK.md und der Ausgabeorte |
@@ -47,8 +48,8 @@ Logoquelle und Symbolgrößen in [BRANDING.md](BRANDING.md).
 ./tools/build.ps1 -TestOutputDir build/quickkeys/release-check
 ```
 
-Der Build führt die Fach-, Fehlerpfad-, Ressourcen- und passiven WPF-Tests aus und
-baut dann die MSI:
+Der Build prüft die Bereichsstruktur und baut dann die MSI; die Tests laufen
+getrennt über die Teststufen (siehe „Prüfen“):
 
 ```powershell
 dotnet build installer/KnuddelsQuickKeys.Installer.wixproj -c Release -p:Version=<Version>
@@ -65,17 +66,33 @@ ebenfalls unter `build/quickkeys/` liegen muss (relative Angaben gelten ab dem
 Repository-Stamm). Kein Build legt etwas unter `<Dokumente>\Releases` ab.
 Releases-Ablage: Brieftaube ruft den veröffentlichten GitHub-Release nach `<Dokumente>\Releases\Windows\Knuddels QuickKeys\` ab; lokale Builds bleiben unter `build/quickkeys/`.
 
-`-SkipTests` ist ausschließlich für lokale Zwischenbuilds zulässig. Diese
-Ergebnisse gelten nicht als geprüfte Auslieferungen; CI überspringt keine Tests.
 Gewöhnliche lokale Prüfstände werden über `Remove-QuickKeysPath` direkt gelöscht;
 ein Papierkorb ist nicht erforderlich. Produktive Sicherungsdateien sind keine Aufräumziele.
 
 ## Prüfen
 
-```powershell
-./tools/check-structure.ps1
-dotnet test tests/KnuddelsHotkeys.Tests/KnuddelsHotkeys.Tests.csproj -c Release
+Vom Repository-Stamm:
+
+```text
+pwsh project/tools/dotnet-tests/Test-Stufen.ps1 -Bereich quickkeys -Stufe 1
+pwsh project/tools/dotnet-tests/Test-Stufen.ps1 -Bereich quickkeys -Stufe 2
+pwsh project/tools/dotnet-tests/Test-Stufen.ps1 -Bereich quickkeys -Stufe 3 -Alle
+pwsh project/tools/dotnet-tests/Test-Stufen.ps1 -Bereich quickkeys -Stufe 4
 ```
+
+Geprüft wird mit den xUnit-Projekten `tests/KnuddelsHotkeys.Tests` und
+`tests/KnuddelsHotkeys.UiTests` über den Baustein `dotnet-tests`. Stufe 1
+(`Grundlagen`) prüft Speichern, Sicherung und Import der Konfiguration, die
+Übernahme des bisherigen Datenordners, Instanzsperre und Weckkanal, Neustart und
+den Plattformvertrag der Windows-Eingabe. Stufe 2 (`Grundtest`) speichert einen
+geänderten QuickKey, liest ihn nach einem Neustart wieder ein und sendet ihn
+vollständig; außerdem entsteht die passive WPF-Ansicht. Stufe 3 führt die
+Einheiten aus `testplan.json` aus: `quickkeys` (Hotkeys, Merkhilfe,
+Teamleiter-Menü, Bausteinkatalog und Sendewege), `tastaturhelfer`, `autostart`,
+`installer` (WiX-Vertrag, Versionsstelle und Symbol) und `oberflaeche`; ohne
+`-Alle` nur die seit `TEST_BASIS` beziehungsweise `origin/main` geänderten.
+Stufe 4 hat keine eigenen Abnahme-Tests und führt die Installer-Abnahme aus.
+`./tools/check-structure.ps1` prüft die Bereichsstruktur und läuft mit dem Build.
 
 Normale Tests und Paketprüfung senden keine Eingaben und verändern weder
 persönliche Konfiguration noch Registry, UAC, echte Hotkeys oder Windows-Aufgaben.
@@ -86,7 +103,8 @@ Steuerzeichen, Fokuswechsel, Abbruch, paralleles Auslösen, Lese-/Eingabefehler 
 Konfigurationsrundlauf mit Altdaten und Hotkeykonflikten sowie die Beschränkung
 auf Makrobefehle. Sämtliche Eingaben und Zwischenablagezugriffe sind dabei
 simuliert; keine echten Konten, Hotkeys oder persönlichen Texte werden
-verwendet. Beide echten WPF-Ansichten werden passiv gerendert. Die lokale MSI
+verwendet. Beide echten WPF-Ansichten werden passiv gerendert; die Oberflächentests teilen
+dazu eine nie gestartete Instanz der echten Anwendung auf einem eigenen WPF-Thread. Die lokale MSI
 wird ohne Installation extrahiert und ihr Inhalt per SHA-256 geprüft; der
 Selbsttest der enthaltenen EXE rendert auch den Reiter des Tastaturhelfers.
 

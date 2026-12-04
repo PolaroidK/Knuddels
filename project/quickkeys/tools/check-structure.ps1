@@ -6,14 +6,14 @@ $ErrorActionPreference='Stop'
 Set-StrictMode -Version Latest
 Import-Module "$PSScriptRoot/ReleaseFiles.psm1" -Force
 $root=(Get-QuickKeysPaths).AreaRoot
-foreach($name in @('UEBERBLICK.md','CHANGELOG.md','KnuddelsHotkeys.csproj','Directory.Build.props','installer/KnuddelsQuickKeys.Installer.wixproj','installer/Package.wxs','installer/Set-AutostartTask.ps1','src/knuddels_hotkeys/Core/AppConfiguration.cs','docs/ENTWICKLUNG.md','docs/BEDIENUNG.md','docs/ARCHITEKTUR.md','docs/VORSCHAU.md','docs/RELEASE_NOTES.md','docs/screenshots/quickkeys-1.0.png')) {
+foreach($name in @('UEBERBLICK.md','CHANGELOG.md','KnuddelsHotkeys.csproj','Directory.Build.props','installer/KnuddelsQuickKeys.Installer.wixproj','installer/Package.wxs','installer/Set-AutostartTask.ps1','src/knuddels_hotkeys/Core/AppConfiguration.cs','docs/ENTWICKLUNG.md','docs/BEDIENUNG.md','docs/ARCHITEKTUR.md','docs/VORSCHAU.md','docs/RELEASE_NOTES.md','docs/screenshots/quickkeys-1.0.png','testplan.json','tests/KnuddelsHotkeys.Tests/KnuddelsHotkeys.Tests.csproj','tests/KnuddelsHotkeys.UiTests/KnuddelsHotkeys.UiTests.csproj')) {
     if(-not (Test-Path -LiteralPath (Join-Path $root $name) -PathType Leaf)) { throw "Erforderliche Datei fehlt: $name" }
 }
 foreach($name in @('agents-rules.json','project','build','dist','docs/HISTORIE.md','tools/ci','installer/KnuddelsHotkeys.iss','tools/install-admin-autostart.ps1','tools/test-release-files.ps1')) {
     if(Test-Path -LiteralPath (Join-Path $root $name)) { throw "Abgelöste Datei oder Struktur: $name" }
 }
 # Bestehende Restschuld: KnuddelsHotkeys.csproj und KnuddelsHotkeys.slnx liegen in der Bereichswurzel (benannte Abweichung).
-$allowed=@('UEBERBLICK.md','CHANGELOG.md','LICENSE','THIRD_PARTY_NOTICES.md','.gitignore','global.json','NuGet.Config','Directory.Build.props','KnuddelsHotkeys.csproj','KnuddelsHotkeys.slnx','docs','installer','src','tests','tools')
+$allowed=@('UEBERBLICK.md','CHANGELOG.md','LICENSE','THIRD_PARTY_NOTICES.md','.gitignore','global.json','NuGet.Config','Directory.Build.props','testplan.json','KnuddelsHotkeys.csproj','KnuddelsHotkeys.slnx','docs','installer','src','tests','tools')
 foreach($entry in Get-ChildItem -LiteralPath $root -Force) {
     if($entry.Name -notin $allowed) { throw "Nicht erlaubter Eintrag in der Bereichswurzel: $($entry.Name)" }
 }

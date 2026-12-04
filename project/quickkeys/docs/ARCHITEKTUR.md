@@ -15,7 +15,9 @@ project/quickkeys/
     Interop/NativeMethods.cs         Alle P/Invoke-Deklarationen
     Services/                        Windows-Integration und Eingabe
     *.xaml, *.xaml.cs                WPF-Oberfläche
-  tests/KnuddelsHotkeys.Tests/       MSTest-Regressionstests
+  tests/KnuddelsHotkeys.Tests/       xUnit-Tests nach Teststufen
+  tests/KnuddelsHotkeys.UiTests/     xUnit-Oberflächentests der passiven Ansicht
+  testplan.json                      Funktionstest-Einheiten (Stufe 3)
   installer/                         WiX-Projekt der MSI und Autostart-Einrichtung
   tools/                             Build, Prüfung und Release
   docs/                              Fachanleitungen und Vorschaubilder
@@ -72,7 +74,7 @@ Ausgabe abbrechen. Der native Eingabesink meldet unvollständige `SendInput`-
 Übernahmen als Fehler, ohne Text automatisch zu wiederholen. Tests ersetzen
 Eingabesink, Zwischenablage, Modifierfreigabe und Wartezeiten vollständig.
 
-`tools/build.ps1` prüft die Tests und baut mit
+`tools/build.ps1` prüft die Bereichsstruktur und baut mit
 `installer/KnuddelsQuickKeys.Installer.wixproj` die MSI; das WiX-Projekt veröffentlicht
 dabei die selbständige `KnuddelsQuickKeys.exe` und verpackt sie.
 

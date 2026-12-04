@@ -9,8 +9,12 @@ $work=Join-Path $buildRoot ('preview-'+[guid]::NewGuid().ToString('N'))
 New-Item -ItemType Directory -Path $work -Force | Out-Null
 try {
     $source=Join-Path $work 'kcode-studio-vorschau.png'
-    dotnet run --project (Join-Path $area 'tests/KCodeStudio.Checks/KCodeStudio.Checks.csproj') -c Release -- --screenshot-output $source
-    if($LASTEXITCODE -ne 0) { throw 'Vorschauerzeugung fehlgeschlagen.' }
+    # Der Grundtest rendert die echte WPF-Ansicht und speichert sie nur mit gesetzter Variable an diesem Ziel.
+    $env:KCODE_STUDIO_VORSCHAU=$source
+    try {
+        dotnet test (Join-Path $area 'tests/KCodeStudio.UiTests/KCodeStudio.UiTests.csproj') -c Release --filter 'Category=Grundtest' --results-directory (Join-Path $work 'test-results')
+        if($LASTEXITCODE -ne 0) { throw 'Vorschauerzeugung fehlgeschlagen.' }
+    } finally { Remove-Item Env:\KCODE_STUDIO_VORSCHAU -ErrorAction SilentlyContinue }
     $bytes=[IO.File]::ReadAllBytes($source)
     if($bytes.Length -lt 10000 -or [Convert]::ToHexString($bytes[0..7]) -ne '89504E470D0A1A0A') { throw 'Keine vollständige PNG-Aufnahme.' }
     $directory=Join-Path $area 'docs/screenshots'

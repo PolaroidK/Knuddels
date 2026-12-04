@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "einheiten": {
+    "serialisierung": [
+      "KCodeSerializer*.cs",
+      "KCodeRun.cs",
+      "TargetProfile.cs",
+      "tests/KCodeStudio.Tests/SerialisierungTests.cs"
+    ],
+    "oberflaeche": [
+      "MainWindow*.cs",
+      "KCodeSerializer*.cs",
+      "KCodeRun.cs",
+      "TargetProfile.cs",
+      "tests/KCodeStudio.UiTests/**"
+    ]
+  },
+  "ignoriert": [
+    "docs/**",
+    "UEBERBLICK.md",
+    "CHANGELOG.md",
+    "THIRD_PARTY_NOTICES.md",
+    "licenses/**"
+  ]
+}

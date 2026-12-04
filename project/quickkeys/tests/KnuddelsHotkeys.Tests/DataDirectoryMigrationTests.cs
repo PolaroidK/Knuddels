@@ -1,26 +1,23 @@
 using KnuddelsHotkeys.Core;
 using KnuddelsHotkeys.Services;
-using Microsoft.VisualStudio.TestTools.UnitTesting;
 
 namespace KnuddelsHotkeys.Tests;
 
 /// <summary>Übernahme des bisherigen Datenordners, ausschließlich in Temp-Verzeichnissen.</summary>
-[TestClass]
-public sealed class DataDirectoryMigrationTests
+[Trait(Kategorie.Name, Kategorie.Grundlagen)]
+public sealed class DataDirectoryMigrationTests : IDisposable
 {
-    private string _root = string.Empty;
+    private readonly string _root;
     private string Legacy => Path.Combine(_root, AppIdentity.LegacyDataDirectoryName);
     private string Target => Path.Combine(_root, AppIdentity.Id);
 
-    [TestInitialize]
-    public void CreateRoot()
+    public DataDirectoryMigrationTests()
     {
         _root = Path.Combine(Path.GetTempPath(), "KnuddelsHotkeys.Tests", "migration-" + Guid.NewGuid().ToString("N"));
         Directory.CreateDirectory(_root);
     }
 
-    [TestCleanup]
-    public void RemoveRoot()
+    public void Dispose()
     {
         if (Directory.Exists(_root))
         {
@@ -28,7 +25,7 @@ public sealed class DataDirectoryMigrationTests
         }
     }
 
-    [TestMethod]
+    [Fact]
     public void LegacySnippetsMoveToSolvexDirectoryAndStayReadable()
     {
         var legacyStore = new ConfigurationStore(Legacy);
@@ -38,58 +35,58 @@ public sealed class DataDirectoryMigrationTests
         Directory.CreateDirectory(Path.Combine(Legacy, "unterordner"));
         File.WriteAllText(Path.Combine(Legacy, "unterordner", "notiz.txt"), "bleibt");
 
-        Assert.AreEqual(MigrationResult.Migrated, DataDirectoryMigration.Migrate(Legacy, Target));
+        Assert.Equal(MigrationResult.Migrated, DataDirectoryMigration.Migrate(Legacy, Target));
 
-        Assert.IsFalse(Directory.Exists(Legacy));
-        Assert.IsFalse(Directory.Exists(Target + ".migration"));
-        Assert.IsTrue(File.Exists(Path.Combine(Target, "snippets.bak.json")));
-        Assert.AreEqual("bleibt", File.ReadAllText(Path.Combine(Target, "unterordner", "notiz.txt")));
-        Assert.AreEqual(4321, new ConfigurationStore(Target).Load().RepeatGuardMilliseconds);
+        Assert.False(Directory.Exists(Legacy));
+        Assert.False(Directory.Exists(Target + ".migration"));
+        Assert.True(File.Exists(Path.Combine(Target, "snippets.bak.json")));
+        Assert.Equal("bleibt", File.ReadAllText(Path.Combine(Target, "unterordner", "notiz.txt")));
+        Assert.Equal(4321, new ConfigurationStore(Target).Load().RepeatGuardMilliseconds);
     }
 
-    [TestMethod]
+    [Fact]
     public void EmptyTargetDirectoryIsReplacedByLegacyData()
     {
         new ConfigurationStore(Legacy).Save(AppConfiguration.Default);
         Directory.CreateDirectory(Target);
 
-        Assert.AreEqual(MigrationResult.Migrated, DataDirectoryMigration.Migrate(Legacy, Target));
+        Assert.Equal(MigrationResult.Migrated, DataDirectoryMigration.Migrate(Legacy, Target));
 
-        Assert.IsTrue(File.Exists(Path.Combine(Target, "snippets.json")));
+        Assert.True(File.Exists(Path.Combine(Target, "snippets.json")));
     }
 
-    [TestMethod]
+    [Fact]
     public void UsedTargetIsNeverOverwrittenAndLegacyStays()
     {
         new ConfigurationStore(Legacy).Save(AppConfiguration.Default with { RepeatGuardMilliseconds = 1 });
         new ConfigurationStore(Target).Save(AppConfiguration.Default with { RepeatGuardMilliseconds = 2 });
 
-        Assert.AreEqual(MigrationResult.TargetInUse, DataDirectoryMigration.Migrate(Legacy, Target));
+        Assert.Equal(MigrationResult.TargetInUse, DataDirectoryMigration.Migrate(Legacy, Target));
 
-        Assert.AreEqual(2, new ConfigurationStore(Target).Load().RepeatGuardMilliseconds);
-        Assert.AreEqual(1, new ConfigurationStore(Legacy).Load().RepeatGuardMilliseconds);
+        Assert.Equal(2, new ConfigurationStore(Target).Load().RepeatGuardMilliseconds);
+        Assert.Equal(1, new ConfigurationStore(Legacy).Load().RepeatGuardMilliseconds);
     }
 
-    [TestMethod]
+    [Fact]
     public void MissingLegacyDirectoryChangesNothing()
     {
-        Assert.AreEqual(MigrationResult.NothingToMigrate, DataDirectoryMigration.Migrate(Legacy, Target));
-        Assert.IsFalse(Directory.Exists(Target));
+        Assert.Equal(MigrationResult.NothingToMigrate, DataDirectoryMigration.Migrate(Legacy, Target));
+        Assert.False(Directory.Exists(Target));
     }
 
-    [TestMethod]
+    [Fact]
     public void LeftoverStagingFromAnInterruptedRunIsDiscarded()
     {
         new ConfigurationStore(Legacy).Save(AppConfiguration.Default with { RepeatGuardMilliseconds = 77 });
         Directory.CreateDirectory(Target + ".migration");
         File.WriteAllText(Path.Combine(Target + ".migration", "snippets.json"), "halb");
 
-        Assert.AreEqual(MigrationResult.Migrated, DataDirectoryMigration.Migrate(Legacy, Target));
+        Assert.Equal(MigrationResult.Migrated, DataDirectoryMigration.Migrate(Legacy, Target));
 
-        Assert.AreEqual(77, new ConfigurationStore(Target).Load().RepeatGuardMilliseconds);
+        Assert.Equal(77, new ConfigurationStore(Target).Load().RepeatGuardMilliseconds);
     }
 
-    [TestMethod]
+    [Fact]
     public void LockedLegacyFileKeepsOldCopyButCompletesMigration()
     {
         new ConfigurationStore(Legacy).Save(AppConfiguration.Default with { RepeatGuardMilliseconds = 55 });
@@ -99,15 +96,15 @@ public sealed class DataDirectoryMigrationTests
             result = DataDirectoryMigration.Migrate(Legacy, Target);
         }
 
-        Assert.AreEqual(MigrationResult.MigratedLegacyKept, result);
-        Assert.AreEqual(55, new ConfigurationStore(Target).Load().RepeatGuardMilliseconds);
-        Assert.AreEqual(MigrationResult.TargetInUse, DataDirectoryMigration.Migrate(Legacy, Target));
+        Assert.Equal(MigrationResult.MigratedLegacyKept, result);
+        Assert.Equal(55, new ConfigurationStore(Target).Load().RepeatGuardMilliseconds);
+        Assert.Equal(MigrationResult.TargetInUse, DataDirectoryMigration.Migrate(Legacy, Target));
     }
 
-    [TestMethod]
+    [Fact]
     public void DefaultDataDirectoryUsesSolvexIdentity()
     {
-        StringAssert.EndsWith(ConfigurationStore.DefaultDataDirectory, Path.DirectorySeparatorChar + "de.solvex.quickkeys");
-        StringAssert.EndsWith(ConfigurationStore.LegacyDataDirectory, Path.DirectorySeparatorChar + "KnuddelsHotkeys");
+        Assert.EndsWith(Path.DirectorySeparatorChar + "de.solvex.quickkeys", ConfigurationStore.DefaultDataDirectory);
+        Assert.EndsWith(Path.DirectorySeparatorChar + "KnuddelsHotkeys", ConfigurationStore.LegacyDataDirectory);
     }
 }

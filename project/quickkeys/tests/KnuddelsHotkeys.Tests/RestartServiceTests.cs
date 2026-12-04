@@ -1,20 +1,19 @@
 using KnuddelsHotkeys.Services;
-using Microsoft.VisualStudio.TestTools.UnitTesting;
 
 namespace KnuddelsHotkeys.Tests;
 
-[TestClass]
+[Trait(Kategorie.Name, Kategorie.Grundlagen)]
 public sealed class RestartServiceTests
 {
-    [TestMethod]
+    [Fact]
     public void RestartCurrentLaunchesTheCurrentExecutableWithoutManuallyQuotedArguments()
     {
         var launcher = new RecordingLauncher();
 
         new RestartService(launcher).RestartCurrent();
 
-        Assert.AreEqual(Environment.ProcessPath, launcher.Executable);
-        CollectionAssert.AreEqual(Environment.GetCommandLineArgs().Skip(1).ToArray(), launcher.Arguments);
+        Assert.Equal(Environment.ProcessPath, launcher.Executable);
+        Assert.Equal(Environment.GetCommandLineArgs().Skip(1).ToArray(), launcher.Arguments);
     }
 
     private sealed class RecordingLauncher : IRestartLauncher

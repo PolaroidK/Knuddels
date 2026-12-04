@@ -32,7 +32,8 @@ Quellstart mit SDK, ohne Installation: `dotnet run --project KCodeStudio.csproj`
 | `TargetProfile.cs` | Bestätigte Zielprofile und Fähigkeiten |
 | `KCodeSerializer.cs`, `KCodeSerializer.Import.cs` | KCode-Ausgabe, Formatzustand und Parser |
 | `Directory.Build.props` | Versionsstelle `<Version>`, Hersteller, `<Product>`, `<ReleaseAsset>` und Ausgabeorte |
-| `tests/` | Vorhandene Fachprüfungen |
+| `tests/` | xUnit-Tests `KCodeStudio.Tests` und Oberflächentests `KCodeStudio.UiTests` |
+| `testplan.json` | Zuordnung der Pfade zu den Funktionstest-Einheiten (Stufe 3) |
 | `assets/` | Bestehendes Logo und Windows-Icon |
 | `installer/` | WiX-Projekt der MSI (`KCodeStudio.Installer.wixproj`, `Package.wxs`) und Offline-Kurzanleitung `INSTALLATION.txt` |
 | `tools/` | Struktur- und MSI-Prüfung, Vorschauaufnahme und Release-Skript |
@@ -49,7 +50,8 @@ Releases-Ablage: Brieftaube ruft den veröffentlichten GitHub-Release nach
 `Directory.Build.props` leitet `bin/` und `obj/` aller Projekte nach
 `build/kcode-studio/` im Repository-Stamm um; im Bereich entstehen keine
 Werkzeugausgaben. Das Hauptprojekt schließt die C#-Dateien des Prüfprojekts von
-seiner eigenen Kompilierung aus.
+seiner eigenen Kompilierung aus; Testergebnisse liegen unter
+`build/kcode-studio/test-results/`.
 
 ## Bauen
 
@@ -80,20 +82,33 @@ Paketversion; die Anwendung behält ihre Version aus `Directory.Build.props`.
 
 ## Prüfen
 
-```powershell
-./tools/check-structure.ps1
-dotnet run --project tests/KCodeStudio.Checks/KCodeStudio.Checks.csproj -c Release
+Vom Repository-Stamm:
+
+```text
+pwsh project/tools/dotnet-tests/Test-Stufen.ps1 -Bereich kcode-studio -Stufe 1
+pwsh project/tools/dotnet-tests/Test-Stufen.ps1 -Bereich kcode-studio -Stufe 2
+pwsh project/tools/dotnet-tests/Test-Stufen.ps1 -Bereich kcode-studio -Stufe 3 -Alle
+pwsh project/tools/dotnet-tests/Test-Stufen.ps1 -Bereich kcode-studio -Stufe 4
 ```
 
-Der Build führt zuerst die Bereichsstrukturprüfung (`tools/check-structure.ps1`)
-und dann alle eingerichteten Prüfungen der Zielprofile, Menü-Matrix,
-MyChannel-Größen, Formatierung, Links, Import, Vorschau, Zeilenumbrüche und
-Zeichengrenzen aus. Das Prüfprogramm liegt in `tests/KCodeStudio.Checks`.
-Es verarbeitet künstliche Texte und rendert eine Vorschau ohne ein Fenster
-anzuzeigen. Es verwendet keine persönliche Zwischenablage und keine echten
-Knuddels-Verbindungen.
+Geprüft wird mit den xUnit-Projekten `tests/KCodeStudio.Tests` (KCode-Ausgabe)
+und `tests/KCodeStudio.UiTests` (echtes, nie angezeigtes Hauptfenster) über den
+Baustein `dotnet-tests`. Stufe 1 (`Grundlagen`) prüft die Zeilenenden aller
+Zielprofile und die Zeichengrenzen der MyChannel-Ziele, Stufe 2 (`Grundtest`)
+den Import formatierten KCodes im Editor und das Rendern von Editor, Ausgabe
+und Vorschau. Stufe 3 führt die Einheiten aus `testplan.json` aus:
+`serialisierung` (Channelverweise, Formate, Erkennung formatierten KCodes) und
+`oberflaeche` (Menü-Matrix, MyChannel-Größen, Formatierungskorrekturen,
+Bausteine, Links, Ausrichtung, Einfügen, Zielwechsel, Vorschau und Regenbogen);
+ohne `-Alle` nur die seit `TEST_BASIS` beziehungsweise `origin/main`
+geänderten. Stufe 4 hat keine eigenen Abnahme-Tests und führt die
+Installer-Abnahme aus. Alle Tests verarbeiten künstliche Texte auf einem
+eigenen WPF-Thread, zeigen kein Fenster an und verwenden weder die persönliche
+Zwischenablage noch echte Knuddels-Verbindungen.
 
-Danach prüft `tools/test-msi.ps1` die gebaute MSI, ohne etwas zu installieren:
+`./build.ps1` prüft zuerst die Bereichsstruktur (`tools/check-structure.ps1`),
+führt keine Tests aus und baut danach die MSI. Anschließend prüft
+`tools/test-msi.ps1` die gebaute MSI, ohne etwas zu installieren:
 UpgradeCode, Produktname, Hersteller Solvex, Version, Installation für alle
 Benutzer, MajorUpgrade, genau eine Startmenüverknüpfung und das Entfernen des
 früheren Inno-Setups. Eine administrative Abbildung (`msiexec /a`) unter

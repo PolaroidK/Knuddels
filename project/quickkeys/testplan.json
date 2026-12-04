@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "einheiten": {
+    "quickkeys": [
+      "src/knuddels_hotkeys/Core/AppConfiguration.cs",
+      "src/knuddels_hotkeys/Core/HotkeyNotation.cs",
+      "src/knuddels_hotkeys/Core/HotkeyRegistrations.cs",
+      "src/knuddels_hotkeys/Core/Overlay*.cs",
+      "src/knuddels_hotkeys/Core/Send*.cs",
+      "src/knuddels_hotkeys/Core/Snippet*.cs",
+      "src/knuddels_hotkeys/Core/TeamCommands.cs",
+      "src/knuddels_hotkeys/Interop/**",
+      "src/knuddels_hotkeys/Services/InputPrimitives.cs",
+      "src/knuddels_hotkeys/Services/ModifierHoldState.cs",
+      "src/knuddels_hotkeys/Services/ModifierReleaser.cs",
+      "src/knuddels_hotkeys/Services/OverlayController.cs",
+      "src/knuddels_hotkeys/Services/RepeatGuard.cs",
+      "src/knuddels_hotkeys/Services/TargetWindowService.cs",
+      "src/knuddels_hotkeys/Services/TeamMenuController.cs",
+      "src/knuddels_hotkeys/Services/TextSender.cs",
+      "tests/KnuddelsHotkeys.Tests/HotkeyBehaviorTests.cs",
+      "tests/KnuddelsHotkeys.Tests/SnippetCatalogTests.cs",
+      "tests/KnuddelsHotkeys.Tests/TextSenderTests.cs"
+    ],
+    "tastaturhelfer": [
+      "src/knuddels_hotkeys/Core/ClipboardTyping*.cs",
+      "src/knuddels_hotkeys/Services/ClipboardTypingService.cs",
+      "src/knuddels_hotkeys/Services/InputPrimitives.cs",
+      "tests/KnuddelsHotkeys.Tests/ClipboardTypingTests.cs"
+    ],
+    "autostart": [
+      "src/knuddels_hotkeys/Core/AppIdentity.cs",
+      "src/knuddels_hotkeys/Services/AutostartService.cs",
+      "installer/Set-AutostartTask.ps1",
+      "tests/KnuddelsHotkeys.Tests/AutostartServiceTests.cs"
+    ],
+    "installer": [
+      "installer/**",
+      "Directory.Build.props",
+      "KnuddelsHotkeys.csproj",
+      "src/knuddels_hotkeys/Core/AppIdentity.cs",
+      "src/knuddels_hotkeys/assets/**",
+      "tools/BrandAssets/**",
+      "tests/KnuddelsHotkeys.Tests/InstallerConfigurationTests.cs"
+    ],
+    "oberflaeche": [
+      "src/knuddels_hotkeys/*.xaml",
+      "src/knuddels_hotkeys/*.xaml.cs",
+      "src/knuddels_hotkeys/MainWindow.*.cs",
+      "src/knuddels_hotkeys/PreviewCapture.cs",
+      "src/knuddels_hotkeys/assets/**",
+      "tests/KnuddelsHotkeys.UiTests/**"
+    ]
+  },
+  "ignoriert": [
+    "docs/**",
+    "UEBERBLICK.md",
+    "CHANGELOG.md",
+    "THIRD_PARTY_NOTICES.md",
+    "licenses/**"
+  ]
+}
