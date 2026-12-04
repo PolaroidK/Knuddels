@@ -61,9 +61,9 @@ Besucher nutzen die Apps direkt im Knuddels-Client. Betreiber bauen einen geprü
     </td>
     <td width="50%" valign="top" align="center">
       <a href="project/live-studio/UEBERBLICK.md"><img src="project/live-studio/docs/screenshots/readme-vorschau.jpg" alt="Vorschau Live Studio" width="100%"></a><br>
-      <b><a href="project/live-studio/UEBERBLICK.md">Live Studio</a></b> · 1.3<br>
+      <b><a href="project/live-studio/UEBERBLICK.md">Live Studio</a></b> · 1.2<br>
       Senden mit zwei Decks, Mikrofon und Wunschbox<br>
-      <sub><a href="https://github.com/PolaroidK/Knuddels/releases/download/live-studio/v1.3/MischWerk-Live-Studio-1.3.msi">Installer</a> · <a href="https://github.com/PolaroidK/Knuddels/releases/tag/live-studio/v1.3">Release</a></sub>
+      <sub><a href="https://github.com/PolaroidK/Knuddels/releases/download/live-studio/v1.2/MischWerk-Live-Studio-1.2.msi">Installer</a> · <a href="https://github.com/PolaroidK/Knuddels/releases/tag/live-studio/v1.2">Release</a></sub>
     </td>
   </tr>
   <tr>
