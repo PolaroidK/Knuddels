@@ -2,9 +2,9 @@ name: Hall of Games prüfen
 on:
   push:
     branches: ['**']
-    paths: ['project/hall-of-games/**', 'project/emulator/Emulator/**', 'project/extern/**', 'project/tools/userapp-**', 'project/tools/test-runner.mjs', 'project/tools/testing/**', '.github/workflows/hall-of-games-check.yml']
+    paths: ['project/hall-of-games/**', 'project/emulator/Emulator/**', 'project/extern/**', 'project/tools/userapp-**', 'project/tools/check-area-structure.cjs', 'project/tools/test-runner.mjs', 'project/tools/testing/**', '.github/workflows/hall-of-games-check.yml']
   pull_request:
-    paths: ['project/hall-of-games/**', 'project/emulator/Emulator/**', 'project/extern/**', 'project/tools/userapp-**', 'project/tools/test-runner.mjs', 'project/tools/testing/**', '.github/workflows/hall-of-games-check.yml']
+    paths: ['project/hall-of-games/**', 'project/emulator/Emulator/**', 'project/extern/**', 'project/tools/userapp-**', 'project/tools/check-area-structure.cjs', 'project/tools/test-runner.mjs', 'project/tools/testing/**', '.github/workflows/hall-of-games-check.yml']
   workflow_call:
   workflow_dispatch:
 permissions:

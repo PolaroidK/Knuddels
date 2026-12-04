@@ -74,12 +74,12 @@ CSS-Dateien bleiben innerhalb der 9.500-Zeichen-Grenze.
 ### Lokales Transportarchiv
 
 ```powershell
-python project/michasecke/tools/package-release.py --output-dir build/michasecke/release-check
+node project/tools/userapp-release-assets.cjs michasecke --output build/michasecke/release-check
 ```
 
-Das nur lokal verwendete Transportarchiv liegt unter
-`build/michasecke/release-check/Michasecke_1.1_FTP.zip`. Es enthält alle geprüften
-`dist/`-Dateien ohne zusätzliche Ordnerebene und wird byteweise mit ihnen verglichen.
+Das gemeinsame Werkzeug aller UserApps baut und prüft den Uploadstand und legt
+`michasecke-userapp.zip` (alle geprüften `dist/`-Dateien ohne zusätzliche
+Ordnerebene) und `michasecke-freigabe.json` unter `build/michasecke/release-check/` ab.
 Ein vorhandenes Archiv wird nicht ungeprüft überschrieben. Dieser lokale
 Prüfweg erzeugt keine zusätzlichen GitHub-Release-Assets.
 

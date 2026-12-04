@@ -2,7 +2,8 @@ import { mkdirSync, mkdtempSync, readFileSync, readdirSync, writeFileSync, renam
 import { resolve, join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
-import { removeBuild } from './remove-build.mjs';
+// Direktes Löschen eigener Ausgaben unter build/browser-scripts/ über den gemeinsamen Pfadhelfer (Baustein npm-tests).
+import { removeBuildPath } from '../../tools/testing/paths.cjs';
 import { bundleModules } from './bundle-modules.mjs';
 import { validateWarningCollection } from '../src/warning-format.mjs';
 
@@ -215,7 +216,7 @@ export function build({ check = false, directory = root } = {}) {
     }
     throw error;
   } finally {
-    if (!recoveryRequired) removeBuild(work, buildRoot);
+    if (!recoveryRequired) removeBuildPath('browser-scripts', work, { root: resolve(directory, '../..') });
   }
   console.log(`Auslieferung erstellt: ${sources.length} Dateien nach Kategorie unter dist/.`);
 }

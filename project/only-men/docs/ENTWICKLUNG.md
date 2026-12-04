@@ -91,7 +91,7 @@ Der Release-Weg startet nur manuell per `workflow_dispatch` auf dem Tag `only-me
 npm run emulator
 ```
 
-Der Startadapter `tools/start-emulator.js` wählt ausdrücklich den registrierten Alias **onlymen** aus. Er setzt die tatsächlich vom Emulator ausgewertete Variable `EMULATOR_RUNTIME_DATA_ROOT` auf `build/only-men/emulator-data/`, legt technische Berichte unter `build/only-men/emulator-reports/` ab und deaktiviert dabei die lokale Emulator-Verteilung. Die ausgegebene Loopback-Adresse im Browser öffnen; normalerweise ist dies Port 3104, bei Belegung wird ein freier Nachfolgeport verwendet. Die App-Registrierung samt Port pflegt der Emulator-Bereich in `project/emulator/Emulator/emulator.apps.json`.
+`npm run emulator` übernimmt zuerst einen früheren lokalen Bestand (`tools/migrate-local.cjs`), baut und startet dann über den gemeinsamen Startadapter `project/tools/userapp-start-emulator.cjs` den registrierten Alias **onlymen**. Er setzt die tatsächlich vom Emulator ausgewertete Variable `EMULATOR_RUNTIME_DATA_ROOT` auf `build/only-men/emulator-data/`, legt technische Berichte unter `build/only-men/emulator-reports/` ab und deaktiviert dabei die lokale Emulator-Verteilung. Die ausgegebene Loopback-Adresse im Browser öffnen; normalerweise ist dies Port 3104, bei Belegung wird ein freier Nachfolgeport verwendet. Die App-Registrierung samt Port pflegt der Emulator-Bereich in `project/emulator/Emulator/emulator.apps.json`.
 
 ## Persönliche Uploadablage und Freigabe
 

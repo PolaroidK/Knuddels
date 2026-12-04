@@ -114,7 +114,7 @@ Remove-Item Env:HOG_BUG_RECEIVER_CONFIG
 
 Eine Abnahmestufe (Stufe 4) gibt es nicht. Die eigene Testsuite der gemeinsamen Emulator-Laufzeit läuft nur im Workflow des Bereichs `emulator`.
 
-Die Bereichsstruktur prüft `tools/check-architecture.js`: Pflichtdateien, erlaubte Einträge der Bereichswurzel, Linkziele in `UEBERBLICK.md`, kein `dist/` in der Bereichswurzel, keine Ausgaben außerhalb `build/hall-of-games/` und die gepinnten bereichseigenen Workflows. Stammdateien wie `README.md`, `AGENTS.md` und `agent-rules.json` werden zentral geprüft.
+Die Bereichsstruktur prüft `tools/check-structure.js` über die gemeinsame Strukturprüfung `project/tools/check-area-structure.cjs`: Pflichtdateien, erlaubte Einträge der Bereichswurzel, Linkziele aller Markdown-Dateien, kein `dist/` in der Bereichswurzel, keine Ausgaben außerhalb `build/hall-of-games/` und die gemeinsamen Bezüge; danach die Modulgrenzen der Hall of Games. Stammdateien wie `README.md`, `AGENTS.md` und `agent-rules.json` sowie die Workflows werden zentral geprüft. `check:dist` vergleicht über `project/tools/userapp-dist.cjs`.
 
 ### Gemeinsame Emulator-Laufzeit
 
@@ -125,7 +125,7 @@ npm ci --ignore-scripts --prefix project/emulator/Emulator
 npm run emulator --prefix project/hall-of-games
 ```
 
-Der Startadapter `project/hall-of-games/tools/start-emulator.js` baut zuerst sicher und startet `project/emulator/Emulator/server.js` mit dem absoluten vollständigen `dist/`-Pfad des Bereichs. Er setzt `EMULATOR_RUNTIME_DATA_ROOT` auf `build/hall-of-games/emulator-data/`, `EMULATOR_REPORTS_DIR` auf `build/hall-of-games/emulator-reports/` sowie `EMULATOR_NO_BROWSER=1`. Vorhandene Benutzer-/Emulatordaten bleiben unangetastet. Bindung ist ausschließlich Loopback; den ausgegebenen Port verwenden, bei Bedarf zuvor `PORT` setzen. Andere Bereiche können dieselbe Laufzeit parallel mit eigenem Port nutzen.
+`npm run emulator` baut zuerst sicher und startet über den gemeinsamen Startadapter `project/tools/userapp-start-emulator.cjs` die Laufzeit `project/emulator/Emulator/server.js` mit dem registrierten Alias `hall-of-games` (FTP-Kandidat `build/hall-of-games/dist/`). Er setzt `EMULATOR_RUNTIME_DATA_ROOT` auf `build/hall-of-games/emulator-data/`, `EMULATOR_REPORTS_DIR` auf `build/hall-of-games/emulator-reports/` sowie `EMULATOR_NO_BROWSER=1`. Vorhandene Benutzer-/Emulatordaten bleiben unangetastet. Bindung ist ausschließlich Loopback; den ausgegebenen Port verwenden, bei Bedarf zuvor `PORT` setzen. Andere Bereiche können dieselbe Laufzeit parallel mit eigenem Port nutzen.
 
 Interaktiv ausschließlich den integrierten Browser des verwendeten Werkzeugs nutzen. Einstieg, Katalog, Lobby, mindestens drei echte Züge mit Gegnerantwort und ein erreichbarer Abschluss sind für die ausgewählten repräsentativen Abläufe nachzuweisen. Dies ist keine vollständige visuelle Abnahme sämtlicher Spiele oder echter Android-/iOS-Geräte.
 

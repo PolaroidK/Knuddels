@@ -29,4 +29,11 @@ function migrateLocal(source, destination) {
   }
   return true;
 }
+
+// Vor dem Emulatorstart (npm run emulator): früheren Bestand project/only-men/.local nach .local/only-men/ übernehmen.
+if (require.main === module) {
+  const area = path.resolve(__dirname, '..');
+  migrateLocal(path.join(area, '.local'), path.resolve(area, '..', '..', '.local', 'only-men'));
+}
+
 module.exports = { migrateLocal };

@@ -17,7 +17,7 @@ npm run build
 npm run capture:preview
 ```
 
-`capturePreview.js` findet den aktuellen HTML-Einstieg anhand seiner berechneten
+`capture-preview.js` findet den aktuellen HTML-Einstieg anhand seiner berechneten
 Cache-Kennung. Es startet einen nur an `127.0.0.1` gebundenen Dateiserver und einen
 frischen unsichtbaren Edge-Kontext ohne gespeichertes Benutzerprofil. Externe
 Browseranfragen werden blockiert. Die Aufnahme verwendet 760 × 780 Pixel bei

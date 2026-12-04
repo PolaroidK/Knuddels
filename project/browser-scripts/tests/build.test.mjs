@@ -4,7 +4,9 @@ import { mkdirSync, mkdtempSync, copyFileSync, writeFileSync, readFileSync, read
 import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { root, buildRoot, buildDirectory, distributionFiles, readDistributionEntries, distributionTree, build } from '../tools/build.mjs';
-import { removeBuild } from '../tools/remove-build.mjs';
+import { removeBuildPath } from '../../tools/testing/paths.cjs';
+
+const removeBuild = target => removeBuildPath('browser-scripts', target);
 
 mkdirSync(buildRoot, { recursive: true });
 function fixture(t) {
@@ -28,6 +30,11 @@ function fixture(t) {
   for (const file of ['Warntexts_default.json', 'warning-format.mjs', 'case-analysis.mjs', 'ac_base.css', 'ac_light.css', 'ac_dark.css', 'ems.css', 'photo.css', 'forum.css', 'forum-model.mjs']) copyFileSync(join(root, 'src', file), join(directory, 'src', file));
   return directory;
 }
+// Ein aus der Fixture gestarteter Build bezieht den gemeinsamen Pfadhelfer relativ zu project/tools/ der Fixture.
+function copySharedPaths(directory) {
+  mkdirSync(join(directory, '../tools/testing'), { recursive: true });
+  copyFileSync(join(root, '../tools/testing/paths.cjs'), join(directory, '../tools/testing/paths.cjs'));
+}
 function snapshot(directory) {
   const tree = distributionTree(join(directory, 'dist'));
   return { directories: tree.directories, files: Object.fromEntries(tree.files.map(path => [path, readFileSync(join(directory, 'dist', path)).toString('base64')])) };
@@ -35,7 +42,7 @@ function snapshot(directory) {
 function faultBuild(directory, fault, args = []) {
   mkdirSync(join(directory, 'tools'), { recursive: true });
   copyFileSync(join(root, 'tools/build.mjs'), join(directory, 'tools/build.mjs'));
-  for (const tool of ['remove-build.mjs', 'bundle-modules.mjs']) copyFileSync(join(root, 'tools', tool), join(directory, 'tools', tool));
+  copyFileSync(join(root, 'tools/bundle-modules.mjs'), join(directory, 'tools/bundle-modules.mjs')); copySharedPaths(directory);
   const preload = join(directory, 'fault.cjs'); writeFileSync(preload, fault);
   return spawnSync(process.execPath, ['--require', preload, join(directory, 'tools/build.mjs'), ...args], { encoding: 'utf8' });
 }
@@ -130,7 +137,7 @@ test('Kopierfehler während der Übernahme stellt die bisherigen Dateien wieder 
   for (const name of distributionFiles.filter(file => file.endsWith('.js') && file !== 'extended_admincall.js')) writeFileSync(join(directory, 'src', name), 'const text = "Neuer Stand"; /*__BROWSER_SCRIPTS_MODULES__*/');
   mkdirSync(join(directory, 'tools'), { recursive: true });
   copyFileSync(join(root, 'tools/build.mjs'), join(directory, 'tools/build.mjs'));
-  for (const tool of ['remove-build.mjs', 'bundle-modules.mjs']) copyFileSync(join(root, 'tools', tool), join(directory, 'tools', tool));
+  copyFileSync(join(root, 'tools/bundle-modules.mjs'), join(directory, 'tools/bundle-modules.mjs')); copySharedPaths(directory);
   const preload = join(directory, 'fault.cjs');
   writeFileSync(preload, "const fs=require('fs'),path=require('path');const rename=fs.renameSync;fs.renameSync=function(a,b){if(path.basename(String(a))==='next')throw Error('Testfehler');return rename(a,b)};");
   const result = spawnSync(process.execPath, ['--require', preload, join(directory, 'tools/build.mjs')], { encoding: 'utf8' });
@@ -275,13 +282,4 @@ test('fremde verschachtelte Dateien, leere Kategorien und Verknüpfungen bleiben
       assert.throws(() => build({ directory, check: true }), /Unerwartete/);
     }
   }
-});
-
-test('Bereinigung löscht eigene Buildausgaben direkt und weist Pfade außerhalb ab', () => {
-  const base = mkdtempSync(join(buildRoot, 'remove-build-'));
-  const folder = join(base, 'kandidat'); mkdirSync(folder); writeFileSync(join(folder, 'probe.txt'), 'x');
-  assert.throws(() => removeBuild(join(buildRoot, '..', 'fremd'), buildRoot), /Ungültiger/);
-  assert.throws(() => removeBuild(buildRoot, buildRoot), /Ungültiger/);
-  removeBuild(folder, buildRoot); assert(!existsSync(folder));
-  removeBuild(base, buildRoot); assert(!existsSync(base));
 });

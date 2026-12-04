@@ -5,14 +5,14 @@
   "private": true,
   "description": "Knuddels-UserApp OnlyMen Kontaktlounge",
   "scripts": {
-    "build": "node tools/buildDist.js",
-    "check:structure": "node tools/checkStructure.js",
-    "check:dist": "node tools/buildDist.js --check",
+    "build": "node tools/build-dist.js",
+    "check:structure": "node tools/check-structure.js",
+    "check:dist": "node tools/build-dist.js --check",
     "test": "node ../tools/test-runner.mjs only-men",
     "test:changed": "node ../tools/test-runner.mjs only-men --stufe funktionen --geaendert",
     "test:all": "node ../tools/test-runner.mjs only-men --stufe alle",
-    "capture:preview": "node tools/capturePreview.js",
-    "emulator": "node tools/start-emulator.js"
+    "capture:preview": "node tools/capture-preview.js",
+    "emulator": "node tools/migrate-local.cjs && npm run build && node ../tools/userapp-start-emulator.cjs only-men"
   },
   "license": "UNLICENSED",
   "engines": {

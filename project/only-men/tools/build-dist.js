@@ -5,6 +5,8 @@ const path = require('path');
 // Gemeinsame Ablageorte und sicheres Löschen unter build/only-men/ (project/tools/testing/paths.cjs).
 const { areaPaths, removeBuildPath } = require('../../tools/testing/paths.cjs');
 const { areaRoot: ROOT, buildRoot: BUILD, distRoot: DIST } = areaPaths('only-men');
+// Gemeinsamer Ausgabevergleich der UserApps (check:dist).
+const { checkDist, listFiles } = require('../../tools/userapp-dist.cjs');
 
 const SOURCE = path.join(ROOT, 'src');
 const BACKEND = path.join(SOURCE, 'backend');
@@ -34,16 +36,10 @@ function releaseMetadata() {
   return { schema: 1, version: version[1], buildNumber: metadata.buildNumber };
 }
 
-function files(root, base) {
-  return fs.readdirSync(root, { withFileTypes: true }).flatMap((entry) => {
-    const full = path.join(root, entry.name);
-    return entry.isDirectory() ? files(full, base) : [path.relative(base, full).split(path.sep).join('/')];
-  }).sort();
-}
 
 function revision() {
   const hash = crypto.createHash('sha256');
-  files(SOURCE, SOURCE).forEach((file) => hash.update(file).update(sourceBytes(path.join(SOURCE, file))));
+  listFiles(SOURCE, SOURCE).forEach((file) => hash.update(file).update(sourceBytes(path.join(SOURCE, file))));
   return 'r' + hash.digest('hex').slice(0, 12);
 }
 
@@ -75,22 +71,17 @@ function buildInto(target) {
   copy(path.join(BACKEND, 'app.config'), path.join(target, 'app.config'), value);
   fs.mkdirSync(path.join(target, 'server', 'core'), { recursive: true });
   fs.writeFileSync(path.join(target, 'server', 'core', 'OnlyMenAssetRevision.js'), "// Vom Build erzeugt.\nvar OM_ASSET_REVISION = '" + value + "';\n");
-  files(BACKEND, BACKEND).filter((file) => file !== 'main.js' && file !== 'app.config').forEach((file) => copy(path.join(BACKEND, file), path.join(target, 'server', file), value));
-  files(CLIENT, CLIENT).forEach((file) => {
+  listFiles(BACKEND, BACKEND).filter((file) => file !== 'main.js' && file !== 'app.config').forEach((file) => copy(path.join(BACKEND, file), path.join(target, 'server', file), value));
+  listFiles(CLIENT, CLIENT).forEach((file) => {
     const output = path.extname(file) === '.html' ? file.replace(/\.html$/, '.' + value + '.html') : file;
     copy(path.join(CLIENT, file), path.join(target, 'www', output), value);
   });
   const descriptor = 'server/core/OnlyMenRelease.js';
-  release.files = files(target, target).concat(descriptor).sort();
+  release.files = listFiles(target, target).concat(descriptor).sort();
   const probe = '// Vom Build erzeugte Versions- und Dateiprobe; lädt keine Fachmodule.\n' +
     'if (typeof OnlyMenReleaseProbe === "function") { OnlyMenReleaseProbe(' + JSON.stringify(release) + '); }\n';
   if (probe.length > MAX_CHARS) throw new Error('Versionsprobe überschreitet die Auslieferungsgrenze.');
   fs.writeFileSync(path.join(target, descriptor), probe);
-}
-
-function sameTrees(left, right) {
-  const a = files(left, left), b = fs.existsSync(right) ? files(right, right) : [];
-  return a.join('|') === b.join('|') && a.every((file) => fs.readFileSync(path.join(left, file)).equals(fs.readFileSync(path.join(right, file))));
 }
 
 function replaceDist(staged) {
@@ -107,20 +98,21 @@ function removeTemporary(directory) {
 
 function main() {
   fs.mkdirSync(BUILD, { recursive: true });
-  const temporary = fs.mkdtempSync(path.join(BUILD, 'onlymen-dist-'));
+  let temporary = null;
   try {
-    buildInto(temporary);
     if (process.argv.includes('--check')) {
-      if (!sameTrees(temporary, DIST)) throw new Error('dist/ weicht vom frischen Build ab. Bitte npm run build --prefix project in der Bereichswurzel project/only-men ausführen.');
+      checkDist('only-men', (target) => { fs.mkdirSync(target); buildInto(target); });
       console.log('dist/ entspricht dem frischen Build.');
       return;
     }
+    temporary = fs.mkdtempSync(path.join(BUILD, 'onlymen-dist-'));
+    buildInto(temporary);
     replaceDist(temporary);
-    console.log('dist/ gebaut (' + files(DIST, DIST).length + ' Dateien, ' + revision() + ').');
+    console.log('dist/ gebaut (' + listFiles(DIST).length + ' Dateien, ' + revision() + ').');
   } catch (error) {
     console.error('Build oder Bereinigung fehlgeschlagen: ' + error.message);
     process.exitCode = 1;
-  } finally { removeTemporary(temporary); }
+  } finally { if (temporary) removeTemporary(temporary); }
 }
 
 main();

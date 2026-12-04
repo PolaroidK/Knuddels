@@ -7,7 +7,7 @@ const path = require('node:path');
 const { tempDir } = require('../../../tools/testing/paths.cjs');
 const { synchronize } = require('../../tools/sync-upload');
 const verifyBuild = require('../../tools/verify-build');
-const { manifest } = require('../../tools/check-dist');
+const { distManifest: manifest } = require('../../../tools/userapp-dist.cjs');
 
 function write(root, file, content) {
   fs.mkdirSync(path.dirname(path.join(root, file)), { recursive: true });

@@ -2,9 +2,9 @@ name: Michasecke prüfen
 on:
   push:
     branches: ['**']
-    paths: ['project/michasecke/**', 'project/emulator/Emulator/**', 'project/extern/**', 'project/tools/userapp-**', 'project/tools/test-runner.mjs', 'project/tools/testing/**', '.github/workflows/michasecke-check.yml']
+    paths: ['project/michasecke/**', 'project/emulator/Emulator/**', 'project/extern/**', 'project/tools/userapp-**', 'project/tools/check-area-structure.cjs', 'project/tools/test-runner.mjs', 'project/tools/testing/**', '.github/workflows/michasecke-check.yml']
   pull_request:
-    paths: ['project/michasecke/**', 'project/emulator/Emulator/**', 'project/extern/**', 'project/tools/userapp-**', 'project/tools/test-runner.mjs', 'project/tools/testing/**', '.github/workflows/michasecke-check.yml']
+    paths: ['project/michasecke/**', 'project/emulator/Emulator/**', 'project/extern/**', 'project/tools/userapp-**', 'project/tools/check-area-structure.cjs', 'project/tools/test-runner.mjs', 'project/tools/testing/**', '.github/workflows/michasecke-check.yml']
   workflow_call:
   workflow_dispatch:
 permissions:

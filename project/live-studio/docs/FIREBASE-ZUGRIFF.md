@@ -1,4 +1,4 @@
-# Gemeinsames Firebase-Backend aus Sicht des Live Studios
+# Firebase-Zugriff des Live Studios
 
 Das Live Studio ist ein reiner Client des gemeinsamen Firebase-Projekts
 `radio-mischwerk` mit der Firestore-Datenbank `(default)`. Maßgeblich für

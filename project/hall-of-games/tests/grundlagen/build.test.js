@@ -39,8 +39,10 @@ function fixture(t) {
   ['build-dist.js', 'cache-revisions.js', 'build-player-news.js', 'bug-receiver-config.js', 'dist-inspection.js', 'build-release-metadata.js'].forEach((file) => {
     write(root, 'tools/' + file, fs.readFileSync(path.join(repository, 'tools', file)));
   });
-  // Der Build bildet seine Ablageorte über den gemeinsamen Pfadhelfer relativ zum Fixture-Stamm.
-  write(repositoryFixture, 'project/tools/testing/paths.cjs', fs.readFileSync(path.join(repositoryRoot, 'project/tools/testing/paths.cjs')));
+  // Der Build bildet seine Ablageorte über den gemeinsamen Pfadhelfer relativ zum Fixture-Stamm und vergleicht über userapp-dist.cjs.
+  ['testing/paths.cjs', 'userapp-dist.cjs'].forEach((file) => {
+    write(repositoryFixture, 'project/tools/' + file, fs.readFileSync(path.join(repositoryRoot, 'project/tools', file)));
+  });
   write(root, 'package.json', JSON.stringify({ version: '1.0', buildNumber: 1 }));
   write(root, 'src/backend/core/HogNamespace.js', "var HOG = { version: '1.0', buildNumber: 1 };\n");
   write(root, 'contracts/game-packages.js', 'module.exports = { sample: {} };');

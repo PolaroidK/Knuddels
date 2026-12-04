@@ -35,8 +35,10 @@ function files(root) {
 function fixture(t) {
   const root = tempDir('only-men', { t, prefix: 'build-' });
   const area = path.join(root, 'project', 'only-men');
-  write(path.join(area, 'tools/buildDist.js'), fs.readFileSync(path.join(areaRoot, 'tools/buildDist.js')));
-  write(path.join(root, 'project/tools/testing/paths.cjs'), fs.readFileSync(path.join(repositoryRoot, 'project/tools/testing/paths.cjs')));
+  write(path.join(area, 'tools/build-dist.js'), fs.readFileSync(path.join(areaRoot, 'tools/build-dist.js')));
+  for (const file of ['testing/paths.cjs', 'userapp-dist.cjs']) {
+    write(path.join(root, 'project/tools', file), fs.readFileSync(path.join(repositoryRoot, 'project/tools', file)));
+  }
   write(path.join(area, 'package.json'), JSON.stringify({ version: '1.0', buildNumber: 1 }));
   const dist = path.join(root, 'build', 'only-men', 'dist');
   return {
@@ -45,7 +47,7 @@ function fixture(t) {
       for (const [name, text] of sources) write(path.join(area, 'src', name), crlf ? text.replace(/\n/g, '\r\n') : text);
       write(path.join(area, 'src/client/image.png'), binary);
     },
-    build: () => spawnSync(process.execPath, [path.join(area, 'tools/buildDist.js')], { encoding: 'utf8' }),
+    build: () => spawnSync(process.execPath, [path.join(area, 'tools/build-dist.js')], { encoding: 'utf8' }),
     snapshot: () => JSON.stringify(files(dist).map(file => [path.relative(dist, file), fs.readFileSync(file).toString('base64')])),
   };
 }

@@ -105,7 +105,7 @@ Version **1.1** verwendet den annotierten Tag **`live-studio/v1.1`**; der Releas
 | [Ramp-Datenvertrag](../docs/RAMP-DATENVERTRAG.md) | Zeitbasis, Revisionen und Aufnahmebindung |
 | [Ramp im Studio](docs/RAMP-STUDIO.md) | Leser und Deckanzeige |
 | [Wunschregie](docs/WUNSCHREGIE.md) | Zustände, Bestätigungen und Synchronisierung |
-| [Gemeinsames Firebase](docs/GEMEINSAMES-FIREBASE.md) | Zuständigkeiten und gemeinsam genutzte Dienste |
+| [Firebase-Zugriff](docs/FIREBASE-ZUGRIFF.md) | Zugriff des Live Studios auf das gemeinsame Backend |
 
 ## Hilfe und Mitwirken
 

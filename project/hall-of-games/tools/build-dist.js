@@ -13,6 +13,8 @@ const { preparePlayerNews } = require('./build-player-news');
 const { releaseIdentity, writeReleaseMetadata } = require('./build-release-metadata');
 // Gemeinsame Ablageorte und sicheres Löschen unter build/hall-of-games/ (project/tools/testing/paths.cjs).
 const { areaPaths, removeBuildPath } = require('../../tools/testing/paths.cjs');
+// Gemeinsamer Ausgabevergleich der UserApps (check:dist).
+const { checkDist, listFiles } = require('../../tools/userapp-dist.cjs');
 const { areaRoot: AREA_ROOT, buildRoot: BUILD_ROOT } = areaPaths('hall-of-games');
 const removeBuild = target => removeBuildPath('hall-of-games', target);
 let preparedSources = new Map();
@@ -103,13 +105,6 @@ function copyChecked(from, to, revision) {
   fs.writeFileSync(to, sourceContent(from));
 }
 
-function listFiles(dir, base) {
-  return fs.readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
-    const full = path.join(dir, entry.name);
-    return entry.isDirectory() ? listFiles(full, base) : [path.relative(base, full).split(path.sep).join('/')];
-  }).sort();
-}
-
 function buildInto(target, receiver) {
   releaseIdentity(ROOT);
   const revisions = releaseRevision();
@@ -143,13 +138,6 @@ function buildInto(target, receiver) {
     copyChecked(path.join(BACKEND, module.source), path.join(target, 'www', module.target));
   });
   writeReleaseMetadata(ROOT, target);
-}
-
-function sameTrees(a, b) {
-  const left = listFiles(a, a);
-  const right = fs.existsSync(b) ? listFiles(b, b) : [];
-  if (left.join('|') !== right.join('|')) { return false; }
-  return left.every((f) => fs.readFileSync(path.join(a, f)).equals(fs.readFileSync(path.join(b, f))));
 }
 
 function removeUnexpectedFiles(target, source) {
@@ -226,9 +214,18 @@ function removeBuildTemporary(directory) {
   removeBuild(directory);
 }
 
+// Baut den vollständigen, geprüften FTP-Stand in target und liefert dessen Dateiliste.
+function buildCandidate(target, receiver) {
+  fs.mkdirSync(target, { recursive: true });
+  buildInto(target, receiver);
+  const manifest = listFiles(target);
+  inspectDist(target, manifest, receiver, APPROVED_3D_VENDOR_BUNDLES);
+  return manifest;
+}
+
 function main() {
   fs.mkdirSync(BUILD, { recursive: true });
-  const tmp = fs.mkdtempSync(path.join(BUILD, 'hog-dist-'));
+  let tmp = null;
   try {
     // Konfigurationsfehler vor Bundle-Erzeugung und jeder Änderung an dist/ melden.
     releaseIdentity(ROOT);
@@ -242,15 +239,15 @@ function main() {
     if (fs.existsSync(towerBuild) && fs.existsSync(path.join(CLIENT, 'games', 'knuddelturm', 'client', 'entry.js'))) {
       childProcess.execFileSync(process.execPath, [towerBuild], { stdio:'inherit' });
     }
-    buildInto(tmp, receiver);
-    const manifest = listFiles(tmp, tmp);
-    inspectDist(tmp, manifest, receiver, APPROVED_3D_VENDOR_BUNDLES);
     if (process.argv.includes('--check')) {
-      if (!sameTrees(tmp, DIST)) { throw new Error('dist/ weicht vom frischen Build ab (npm run build --prefix project/hall-of-games)'); }
+      let manifest = [];
+      checkDist('hall-of-games', (target) => { manifest = buildCandidate(target, receiver); });
       writeManifest(manifest);
       console.log('dist/ entspricht dem frischen Build.');
       return;
     }
+    tmp = fs.mkdtempSync(path.join(BUILD, 'hog-dist-'));
+    const manifest = buildCandidate(tmp, receiver);
     fs.mkdirSync(path.dirname(DIST), { recursive: true });
     writeManifest(manifest);
     replaceDist(tmp);
@@ -259,7 +256,7 @@ function main() {
     console.error('Build fehlgeschlagen: ' + error.message);
     process.exitCode = 1;
   } finally {
-    removeBuildTemporary(tmp);
+    if (tmp) { removeBuildTemporary(tmp); }
   }
 }
 

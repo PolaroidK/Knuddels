@@ -2,9 +2,9 @@ name: OnlyMen prüfen
 on:
   push:
     branches: ['**']
-    paths: ['project/only-men/**', 'project/emulator/Emulator/**', 'project/extern/**', 'project/tools/userapp-**', 'project/tools/test-runner.mjs', 'project/tools/testing/**', '.github/workflows/only-men-check.yml']
+    paths: ['project/only-men/**', 'project/emulator/Emulator/**', 'project/extern/**', 'project/tools/userapp-**', 'project/tools/check-area-structure.cjs', 'project/tools/test-runner.mjs', 'project/tools/testing/**', '.github/workflows/only-men-check.yml']
   pull_request:
-    paths: ['project/only-men/**', 'project/emulator/Emulator/**', 'project/extern/**', 'project/tools/userapp-**', 'project/tools/test-runner.mjs', 'project/tools/testing/**', '.github/workflows/only-men-check.yml']
+    paths: ['project/only-men/**', 'project/emulator/Emulator/**', 'project/extern/**', 'project/tools/userapp-**', 'project/tools/check-area-structure.cjs', 'project/tools/test-runner.mjs', 'project/tools/testing/**', '.github/workflows/only-men-check.yml']
   workflow_call:
   workflow_dispatch:
 

@@ -4,7 +4,7 @@ import { join, basename } from 'node:path';
 import { createRequire } from 'node:module';
 import { chromium } from 'playwright';
 import { root, distributionEntries, distributionPath, buildDirectory } from './build.mjs';
-import { removeBuild } from './remove-build.mjs';
+import { removeBuildPath } from '../../tools/testing/paths.cjs';
 import { checkCaseAnalysisInBrowser } from './test-case-analysis-browser.mjs';
 import { checkAdmincallWorkflow } from './test-admincall-workflow-browser.mjs';
 import { checkEmsInterface } from './test-ems-interface-browser.mjs';
@@ -28,7 +28,7 @@ const jqueryui = require.resolve('jquery-ui-dist/jquery-ui.min.js');
 const css = readFileSync(require.resolve('jquery-ui-dist/jquery-ui.min.css'), 'utf8');
 // Testbilder und Laufergebnisse liegen nur vorübergehend im Tempverzeichnis des Systems.
 const output = join(buildDirectory(), 'browser-tests', nativeOnly ? 'native' : forumOnly ? 'forum' : docsOnly ? 'docs' : photoOnly ? 'photo' : 'full');
-if (existsSync(output)) removeBuild(output);
+if (existsSync(output)) removeBuildPath('browser-scripts', output);
 mkdirSync(output, { recursive: true });
 const passed = [], pageErrors = [], consoles = [];
 const browser = await chromium.launch({ channel: 'msedge', headless: true });

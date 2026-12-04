@@ -5,12 +5,12 @@
   "description": "Knuddels-UserApp HOG für den Channel Hall of Games",
   "scripts": {
     "build": "node tools/build-dist.js",
-    "check:structure": "node tools/check-architecture.js",
+    "check:structure": "node tools/check-structure.js",
     "check:dist": "node tools/build-dist.js --check",
     "test": "node ../tools/test-runner.mjs hall-of-games",
     "test:changed": "node ../tools/test-runner.mjs hall-of-games --stufe funktionen --geaendert",
     "test:all": "node ../tools/test-runner.mjs hall-of-games --stufe alle",
-    "emulator": "node tools/start-emulator.js"
+    "emulator": "npm run build && node ../tools/userapp-start-emulator.cjs hall-of-games"
   },
   "devDependencies": {
     "esbuild": "0.28.2",

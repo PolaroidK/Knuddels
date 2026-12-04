@@ -2,9 +2,9 @@ name: BrowserScripts prüfen
 on:
   push:
     branches: ['**']
-    paths: ['project/browser-scripts/**', '.github/workflows/browser-scripts-check.yml']
+    paths: ['project/browser-scripts/**', 'project/tools/check-area-structure.cjs', 'project/tools/testing/paths.cjs', '.github/workflows/browser-scripts-check.yml']
   pull_request:
-    paths: ['project/browser-scripts/**', '.github/workflows/browser-scripts-check.yml']
+    paths: ['project/browser-scripts/**', 'project/tools/check-area-structure.cjs', 'project/tools/testing/paths.cjs', '.github/workflows/browser-scripts-check.yml']
   workflow_call:
   workflow_dispatch:
 permissions:
