@@ -21,9 +21,11 @@ function migrateLocal(source, destination) {
   const temporary = fs.mkdtempSync(path.join(parent, '.only-men-uebernahme-'));
   if (!path.resolve(temporary).startsWith(path.resolve(parent) + path.sep)) throw new Error('Ungültiger lokaler Übernahmepfad.');
   try {
-    fs.cpSync(source, temporary, { recursive: true, errorOnExist: true, force: false });
+    // Unter Linux meldet cpSync EEXIST, wenn das Ziel schon als Ordner existiert; deshalb in einen neuen Unterordner kopieren.
+    const copy = path.join(temporary, 'daten');
+    fs.cpSync(source, copy, { recursive: true, errorOnExist: true, force: false });
     if (fs.existsSync(destination)) throw new Error('Lokales OnlyMen-Ziel wurde zwischenzeitlich angelegt.');
-    fs.renameSync(temporary, destination);
+    fs.renameSync(copy, destination);
   } finally {
     if (fs.existsSync(temporary)) fs.rmSync(temporary, { recursive: true, force: true });
   }

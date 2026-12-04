@@ -191,7 +191,7 @@ Die offiziellen Knuddels-Quellen sind genau einmal als Git-Submodule im Reposito
 | Referenz | Lokaler Einstieg | Offizielle Quelle |
 | --- | --- | --- |
 | UserApps-Hauptrepository mit Beispielen | [UserApps](../../extern/UserApps) | [knuddelsgmbh/UserApps](https://github.com/knuddelsgmbh/UserApps) |
-| Entwickler-Wiki mit Plattformhinweisen und Best Practices | [Wiki-Startseite](../../extern/UserApps.wiki/Home.md) | [UserApps-Wiki](https://github.com/knuddelsgmbh/UserApps/wiki) |
+| Entwickler-Wiki mit Plattformhinweisen und Best Practices | [Wiki-Startseite](https://github.com/knuddelsgmbh/UserApps/wiki) | [UserApps-Wiki](https://github.com/knuddelsgmbh/UserApps/wiki) |
 
 Das Wiki hat ein eigenes Git-Repository (`https://github.com/knuddelsgmbh/UserApps.wiki.git`); ein Checkout des Hauptrepositorys enthält die Wiki-Seiten nicht. Zum Laden der im Repository festgehaltenen Stände im Repository-Stamm ausführen:
 
@@ -201,7 +201,7 @@ git submodule update --init -- project/extern
 
 Neue Upstream-Stände der Referenzen werden zentral für alle Bereiche übernommen (`git submodule update --remote -- project/extern`, Prüfung mit `git diff --submodule=log -- project/extern`); das Aktualisieren der Referenzen ändert keine App-Quellen und ersetzt keinen API-Abgleich.
 
-Die Signaturreferenzen liegen einmal für alle UserApps unter `project/extern/referenz/`: [knuddels-userapp-backend-api.js](../../extern/referenz/knuddels-userapp-backend-api.js) und [knuddels-webapp-frontend-api.js](../../extern/referenz/knuddels-webapp-frontend-api.js). Sie sind Suchhilfe und ohne Submodul-Initialisierung verfügbar. Maßgeblich für konkrete Signaturen, Rückgaben und Grenzen ist weiterhin die aktuelle [offizielle Online-API](https://developer.knuddels.de/docs/). Für betroffene Entwicklungsaufgaben zusätzlich die passenden Wiki-Kapitel und [Best Practices](../../extern/UserApps.wiki/Best-Practices.md) lesen; Beispiele vor der Übernahme gegen Online-API und HOG-Verträge prüfen.
+Die Signaturreferenzen liegen einmal für alle UserApps unter `project/extern/referenz/`: [knuddels-userapp-backend-api.js](../../extern/referenz/knuddels-userapp-backend-api.js) und [knuddels-webapp-frontend-api.js](../../extern/referenz/knuddels-webapp-frontend-api.js). Sie sind Suchhilfe und ohne Submodul-Initialisierung verfügbar. Maßgeblich für konkrete Signaturen, Rückgaben und Grenzen ist weiterhin die aktuelle [offizielle Online-API](https://developer.knuddels.de/docs/). Für betroffene Entwicklungsaufgaben zusätzlich die passenden Wiki-Kapitel und [Best Practices](https://github.com/knuddelsgmbh/UserApps/wiki/Best-Practices) lesen; Beispiele vor der Übernahme gegen Online-API und HOG-Verträge prüfen.
 
 Signaturreferenzen und Submodule unter `project/extern/` im Repository-Stamm dienen ausschließlich der Entwicklung. Referenzen und Beispiele weder zur Laufzeit importieren noch ausführen oder ausliefern. Der Build übernimmt App-Quellen aus `src/backend/` und `src/client/`; die Referenzen gehören nicht dazu. Die bestehende FTP-Inhaltsprüfung lehnt außerdem `API/`- und Git-Verzeichnisse in `dist/` ab.
 
