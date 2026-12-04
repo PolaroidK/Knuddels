@@ -1,33 +1,29 @@
-Knuddels QuickKeys 1.0 – Starter-Release
+Knuddels QuickKeys 1.1
 
-Vollständiger bisheriger C#/WPF-Funktionsstand als einheitlicher Starter 1.0:
-globale QuickKeys, bearbeitbare Textbausteine, Merkhilfe, Teamleiter-Menü,
-Tray, Sicherungen und Fokuswechselschutz. Die Funktionen früherer lokaler
-Arbeitsversionen bis 1.4 bleiben enthalten.
+Neu in 1.1:
 
-Das neue PNG-Q-Logo verwendet die bestehende Indigo-/Blaupalette und erscheint
-in Oberfläche, Fenstern, Merkhilfe, Teamleiter-Menü, Tray, Setup und Überblick.
-Passende Windows-Symbolgrößen werden aus derselben PNG-Quelle erzeugt.
-Einstellungen und Windows-Upgrade-Identitäten bleiben kompatibel.
+- Hersteller ist jetzt Solvex. Einstellungen und Textbausteine ziehen beim
+  ersten Start automatisch in den neuen Datenordner um; der bisherige Ordner
+  wird erst nach erfolgreicher Übernahme entfernt.
+- Der Installer ist jetzt **KnuddelsQuickKeys-1.1.msi** statt
+  KnuddelsQuickKeys-Setup.exe.
+- Eine noch laufende ältere Version und die neue Version starten nie gleichzeitig.
+- Die Deinstallation entfernt jetzt auch Anmeldeaufgabe und Autostart-Eintrag.
 
 ## Installation
 
-**KnuddelsQuickKeys-Setup.exe** herunterladen und ausführen. Windows x64 und
-Administratorrechte sind erforderlich. Die .NET-10-Laufzeit ist enthalten.
-Das Setup installiert nach `C:\Program Files\Knuddels QuickKeys` und erstellt
-Desktop- und Startmenü-Verknüpfungen. Den Autostart bei Bedarf in der App
-aktivieren. Normale QuickKeys senden in das aktive Programm; Alt+Z sendet
-standardmäßig `/admin ?time` mit Enter.
+Windows x64 und Administratorrechte sind erforderlich; die .NET-10-Laufzeit ist
+enthalten. Das MSI installiert für alle Benutzer nach
+`C:\Program Files\Solvex\QuickKeys` (bisher `C:\Program Files\Knuddels QuickKeys`)
+und legt eine Verknüpfung im Startmenü an, keine Desktop-Verknüpfung mehr. Eine
+Installation des bisherigen Setups wird dabei automatisch entfernt, eine laufende
+Instanz vorher beendet; Einstellungen und Textbausteine bleiben erhalten. Der
+Autostart behält bei einem Update seinen Zustand und zeigt auf den neuen Ort; bei
+einer Neuinstallation ist er aus und lässt sich in der App aktivieren. Normale
+QuickKeys senden in das aktive Programm; Alt+Z sendet standardmäßig
+`/admin ?time` mit Enter.
 
-Zusätzliche Manifest- und Prüfsummendateien werden nicht erzeugt.
-Die Ausgabe wurde mit den vorhandenen automatisierten Tests gebaut. Der
-Installer wurde zur Paketprüfung entpackt; eine echte Installation, globale
-Tasteneingaben und Änderungen an Benutzeraufgaben sind kein Teil dieser Tests.
-Die enthaltene Anwendung prüft die passive WPF-Ansicht ohne Windows-Integration.
-Die lokale Releaseablage ist `<Dokumente>\Releases\Windows\Knuddels QuickKeys`.
-Der tatsächlich veröffentlichte Download wird erneut geladen und bytegleich
-mit dem geprüften Bau sowie der lokalen Ablage verglichen.
-
+Das Teamleiter-Menü setzt den Knuddels-Java-Desktopclient mit einem als Knuddels
+erkennbaren Installationspfad voraus. Der Installer ist nicht digital signiert.
 Eine Projektlizenz ist weiterhin offen. Der Download setzt Zugriff auf das
-private Repository `PolaroidK/Knuddels` voraus; der Release gehört zum Tag
-`quickkeys/v1.0` des Bereichs `project/quickkeys`.
+private Repository `PolaroidK/Knuddels` voraus.

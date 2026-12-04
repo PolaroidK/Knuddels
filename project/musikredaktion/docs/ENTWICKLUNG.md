@@ -457,7 +457,7 @@ In einem eigenen Fork brauchen Branch- und PR-Prüfungen keine Secrets. Tag-Prü
 
 ## CI
 
-`.github/workflows/musikredaktion-ci.yml` führt für Branches und Pull Requests den gemeinsamen Prüfweg, den MSI-Bau mit Installer-Abnahme (`Test-WindowsInstaller.ps1`), die Paketprüfung des verpackten Programmordners und die Übergangsprüfung aus; manuell auf einem Tag `musikredaktion/v<Produktversion>` gestartet und mit `publish` veröffentlicht er zusätzlich genau die geprüfte MSI, sofern alle Prüfungen grün sind.
+`.github/workflows/musikredaktion-ci.yml` führt für Branches und Pull Requests den gemeinsamen Prüfweg, den MSI-Bau mit Installer-Abnahme (`Test-WindowsInstaller.ps1`), die Paketprüfung des verpackten Programmordners und die Übergangsprüfung aus; manuell auf einem Tag `musikredaktion/v<Produktversion>` mit demselben Tag als Eingabe `tag` gestartet und mit `publish` veröffentlicht er zusätzlich genau die geprüfte MSI, sofern alle Prüfungen grün sind.
 
 Actions sind an
 überprüfte vollständige Commit-SHAs gebunden; Prüfjobs haben Leserechte,

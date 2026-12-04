@@ -93,3 +93,11 @@ jobs:
           else
             gh release create "$GITHUB_REF_NAME" --verify-tag --title "BrowserScripts $version" --notes-file "$notes" "${scripts[@]}"
           fi
+      - name: Veröffentlichte Scriptdateien mit den geprüften abgleichen (Baustein release-abgleich)
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          mapfile -t scripts < <(node project/browser-scripts/build.mjs --list | sed 's#^#project/browser-scripts/#')
+          python -B project/tools/release_assets.py --repo "$GITHUB_REPOSITORY" --tag "$GITHUB_REF_NAME" "${scripts[@]}"

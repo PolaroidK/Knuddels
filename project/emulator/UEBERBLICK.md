@@ -31,13 +31,15 @@ Die [Vorschauanleitung](docs/VORSCHAU.md) beschreibt die unsichtbare, wiederholb
 
 ## Voraussetzungen und Installation
 
-Geprüfte Plattform: **Windows 11, x64**. Die Laufzeit ist im Setup enthalten; für das installierte Programm brauchst du keine eigene Node.js-Installation. Deine UserApp muss als vollständiger lokaler App-Ordner mit `main.js` vorliegen.
+Geprüfte Plattform: **Windows 11, x64**. Die Laufzeit ist im Installer enthalten; für das installierte Programm brauchst du keine eigene Node.js-Installation. Deine UserApp muss als vollständiger lokaler App-Ordner mit `main.js` vorliegen.
 
-1. [`K-UserAppEmulator-Setup-1.1.exe`](https://github.com/PolaroidK/Knuddels/releases/download/emulator/v1.1/K-UserAppEmulator-Setup-1.1.exe) ausführen.
-2. Die feste Installation abschließen. Voreingestellt ist `%LOCALAPPDATA%\Programs\K-UserAppEmulator`.
-3. **K-UserAppEmulator** über das Startmenü öffnen.
+1. [`K-UserAppEmulator-1.2.msi`](https://github.com/PolaroidK/Knuddels/releases/download/emulator/v1.2/K-UserAppEmulator-1.2.msi) ausführen. Der Installer ist nicht signiert; Windows kann deshalb vor dem Start warnen.
+2. Die Installation bestätigen. Sie gilt für alle Benutzer des PCs und liegt fest unter `C:\Program Files\Solvex\K-UserAppEmulator`; Windows fragt dafür nach Administratorrechten.
+3. **K-UserAppEmulator** über das Startmenü oder die Desktopverknüpfung öffnen.
 
-Freigegebene Setup-Dateien liegen als Release-Assets zum Tag `emulator/v<Version>` in der [Releaseübersicht](https://github.com/PolaroidK/Knuddels/releases). Das Repository ist privat; die Downloads benötigen entsprechende Zugriffsrechte. Persönlich ausgelieferte Installer liegen zusätzlich unter `<Dokumente>\Releases\Windows\K-UserAppEmulator`.
+Eine frühere Installation aus dem Setup bis Version 1.1 (`K-UserAppEmulator-Setup-<Version>.exe`) entfernt der Installer dabei still, sodass unter **Installierte Apps** genau ein Eintrag bleibt; Registrierungen, Einstellungen und App-Daten bleiben erhalten. Neuere Versionen installierst du einfach über die vorhandene.
+
+Freigegebene Installer liegen als Release-Assets zum Tag `emulator/v<Version>` in der [Releaseübersicht](https://github.com/PolaroidK/Knuddels/releases). Das Repository ist privat; die Downloads benötigen entsprechende Zugriffsrechte. Brieftaube legt veröffentlichte Installer zusätzlich unter `<Dokumente>\Releases\Windows\K-UserAppEmulator` ab.
 
 ## Erste Schritte
 
@@ -82,7 +84,7 @@ npm run app --prefix project/emulator/Emulator
 npm run build --prefix project/emulator/Emulator
 ```
 
-Das Arbeitsverzeichnis für Paketbefehle ist `project/emulator/Emulator`. `npm run build` erzeugt den unsignierten Installer unter `build/emulator/desktop-package/`, ohne private Schlüssel oder persönliche Ablagepfade zu benötigen. Die [Entwicklungsanleitung](docs/ENTWICKLUNG.md) beschreibt Prüfungen, Datenpfade, Installer-Abnahme und Veröffentlichung.
+Das Arbeitsverzeichnis für Paketbefehle ist `project/emulator/Emulator`. `npm run build` packt das Programmverzeichnis nach `build/emulator/desktop-package/win-unpacked`; den unsignierten MSI-Installer baut `dotnet build project/emulator/installer/K-UserAppEmulator.Installer.wixproj -c Release -p:Version=<Version>`, ohne private Schlüssel oder persönliche Ablagepfade zu benötigen. Die [Entwicklungsanleitung](docs/ENTWICKLUNG.md) beschreibt Prüfungen, Datenpfade, Installer-Abnahme und Veröffentlichung.
 
 ## Hilfe und Mitwirken
 

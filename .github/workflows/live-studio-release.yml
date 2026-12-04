@@ -117,3 +117,12 @@ jobs:
           [xml]$props = Get-Content -LiteralPath project/live-studio/Directory.Build.props -Raw
           $asset = $props.Project.PropertyGroup.ReleaseAsset.Replace('$(Version)', $version)
           ./project/tools/Publish-WindowsInstaller.ps1 -Area live-studio -Version $version -Title 'MischWerk Live Studio' -Installer "build/live-studio/delivery/$asset" -Notes 'project/live-studio/docs/RELEASE_NOTES.md'
+      - name: Veröffentlichtes Asset mit der geprüften MSI abgleichen (Baustein release-abgleich)
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          $version = $env:RELEASE_TAG -replace '^live-studio/v', ''
+          [xml]$props = Get-Content -LiteralPath project/live-studio/Directory.Build.props -Raw
+          $files = @("build/live-studio/delivery/$($props.Project.PropertyGroup.ReleaseAsset.Replace('$(Version)', $version))")
+          python -B project/tools/release_assets.py --repo $env:GITHUB_REPOSITORY --tag $env:RELEASE_TAG @files
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

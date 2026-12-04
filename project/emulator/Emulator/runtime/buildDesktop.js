@@ -16,21 +16,21 @@ function desktopBuildPaths(emulatorRoot) {
     return { root: repositoryRoot, areaRoot, source, buildRoot, output: path.join(buildRoot, 'desktop-package') };
 }
 
+// Packt das Programmverzeichnis (win-unpacked) für den WiX-Installer installer/K-UserAppEmulator.Installer.wixproj;
+// die MSI selbst baut ausschließlich dotnet build.
 async function buildDesktop() {
     const paths = desktopBuildPaths(path.join(__dirname, '..'));
     const { removePath } = require('./removePath');
     fs.mkdirSync(paths.buildRoot, { recursive: true });
     removePath(paths.output, { root: paths.buildRoot });
     const { build, Platform, Arch } = require('electron-builder');
-    const files = await build({ projectDir: paths.source, targets: Platform.WINDOWS.createTarget(['nsis'], Arch.x64), publish: 'never',
-        config: { directories: { output: paths.output }, afterPack: require('./setWindowsIcon').default,
-            nsis: { differentialPackage: false } } });
+    await build({ projectDir: paths.source, targets: Platform.WINDOWS.createTarget(['dir'], Arch.x64), publish: 'never',
+        config: { directories: { output: paths.output }, afterPack: require('./setWindowsIcon').default } });
     const metadata = require('../package.json');
-    const name = `${metadata.build.productName}-Setup-${metadata.displayVersion}.exe`;
-    const setup = files.find(file => path.basename(file) === name);
-    if (!setup || !fs.statSync(setup).isFile()) throw new Error('Die Setup-EXE fehlt.');
+    const executable = path.join(paths.output, 'win-unpacked', metadata.build.productName + '.exe');
+    if (!fs.existsSync(executable) || !fs.statSync(executable).isFile()) throw new Error('Die Programm-EXE fehlt: ' + executable);
     // Keine Ablage unter <Dokumente>\Releases: die übernimmt ausschließlich Brieftaube aus dem GitHub-Release.
-    console.log('Windows-Setup erstellt: ' + setup);
+    console.log('Programmverzeichnis erstellt: ' + path.dirname(executable));
 }
 
 if (require.main === module) buildDesktop().catch(error => { console.error(error.message); process.exitCode = 1; });

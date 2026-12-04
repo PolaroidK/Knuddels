@@ -46,7 +46,7 @@ visit(areaRoot);
 // Erlaubte Einträge der Bereichswurzel; keine versionierte dist/ (der Emulator hat keinen dist-Vertrag).
 // Wurzelkatalog (file_catalog.product_root); Emulator/ ist der Komponentenordner der Laufzeit.
 const allowedRootEntries = new Set(['UEBERBLICK.md', 'CHANGELOG.md', 'LICENSE', 'THIRD_PARTY_NOTICES.md', 'licenses',
-    'docs', 'assets', 'tools', 'Emulator', '.gitignore']);
+    'docs', 'assets', 'tools', 'Emulator', 'installer', 'Directory.Build.props', '.gitignore']);
 for (const entry of fs.readdirSync(areaRoot)) {
     assert(allowedRootEntries.has(entry), 'Unerlaubter Eintrag in der Bereichswurzel: ' + entry);
 }
@@ -56,7 +56,8 @@ assert(!fs.existsSync(path.join(areaRoot, 'dist')), 'Der Emulator besitzt keine 
 for (const required of ['UEBERBLICK.md', 'CHANGELOG.md', 'THIRD_PARTY_NOTICES.md', 'Emulator/server.js', 'Emulator/package.json',
     'Emulator/package-lock.json', 'Emulator/emulator.apps.json', 'docs/LAUFZEIT.md',
     'docs/KOMPATIBILITAET.md', 'docs/FAEHIGKEITEN.md', 'docs/ENTWICKLUNG.md', 'docs/BEDIENUNG.md',
-    'docs/VORSCHAU.md', 'tools/audit-dependencies.mjs', 'tools/Publish-GitHubRelease.ps1']) {
+    'docs/VORSCHAU.md', 'tools/audit-dependencies.mjs', 'tools/Publish-GitHubRelease.ps1', 'Directory.Build.props',
+    'installer/K-UserAppEmulator.Installer.wixproj', 'installer/Package.wxs']) {
     assert(tracked.has(required), 'Pflichtdatei fehlt oder ist nicht versioniert: ' + required);
 }
 
@@ -95,10 +96,22 @@ for (const app of registry.apps) {
 }
 assert.equal(registry.apps.length, 4, 'Genau vier UserApps sind vorregistriert.');
 
-// Version: genau eine maßgebliche Stelle (package.json displayVersion), konsistent mit npm-Version und Installer.
-assert.match(metadata.displayVersion, /^\d+\.\d+$/);
-assert.equal(metadata.displayVersion, metadata.build.buildVersion);
-assert.equal(metadata.version, metadata.displayVersion + '.0');
-assert.equal(metadata.build.artifactName, '${productName}-Setup-${buildVersion}.${ext}');
-assert.equal(metadata.build.productName, 'K-UserAppEmulator');
+// Version: genau eine maßgebliche Stelle (<Version> in Directory.Build.props); package.json führt sie für Anzeige
+// (displayVersion), Dateieigenschaften der EXE (build.buildVersion) und npm (version, dreiteilig).
+const props = fs.readFileSync(path.join(areaRoot, 'Directory.Build.props'), 'utf8');
+const property = name => {
+    const values = [...props.matchAll(new RegExp('<' + name + '>([^<]*)</' + name + '>', 'g'))].map(match => match[1]);
+    assert.equal(values.length, 1, 'Directory.Build.props braucht genau eine Eigenschaft <' + name + '>.');
+    return values[0];
+};
+const version = property('Version');
+assert.match(version, /^\d+\.\d+$/);
+assert.equal(metadata.displayVersion, version, 'displayVersion in package.json muss <Version> aus Directory.Build.props entsprechen.');
+assert.equal(metadata.build.buildVersion, version);
+assert.equal(metadata.version, version + '.0');
+assert.equal(property('Product'), 'K-UserAppEmulator');
+assert.equal(metadata.build.productName, property('Product'));
+assert.equal(property('ReleaseAsset'), 'K-UserAppEmulator-$(Version).msi');
+assert.deepEqual(fs.readdirSync(path.join(areaRoot, 'installer')).filter(name => name.endsWith('.wixproj')),
+    ['K-UserAppEmulator.Installer.wixproj'], 'Genau ein WiX-Projekt baut den Installer.');
 console.log('Bereichsstruktur project/emulator, Verweise, Ausgabeorte, App-Registry und Version geprüft.');

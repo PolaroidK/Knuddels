@@ -3,7 +3,8 @@
    im Repository PolaroidK/Knuddels (Release-Titel „AntiExtremismusTool <Version>“). -Preview zeigt Tag, Titel und
    Installer-Hash ohne GitHub-Zugriff; die eigentliche Veröffentlichung läuft nur im vorgesehenen gehosteten Tag-Lauf.
    Ohne -InstallerPath wird build/anti-extremismus-tool/package/<ReleaseAsset> (unsignierte MSI) im
-   Repository-Stamm verwendet. #>
+   Repository-Stamm verwendet. Den Abgleich des veröffentlichten Assets führt danach der Workflow mit dem
+   Baustein release-abgleich (project/tools/release_assets.py) aus. #>
 [CmdletBinding()]
 param([string]$InstallerPath,[switch]$Preview)
 $ErrorActionPreference='Stop'
@@ -54,24 +55,6 @@ $encodedTag=[Uri]::EscapeDataString($tag)
 $existing=& gh api "repos/$repository/releases/tags/$encodedTag" 2>&1
 $exists=$LASTEXITCODE -eq 0
 if(-not $exists -and ($existing -join "`n") -notmatch '404') { throw 'Vorhandene Releases konnten nicht geprüft werden.' }
-if($exists) {
-    & gh release upload $tag $setup --clobber --repo $repository
-    if($LASTEXITCODE -ne 0) { throw 'MSI-Upload fehlgeschlagen.' }
-    & gh release edit $tag --draft=false --target $commit --title $title --notes-file $notes --repo $repository
-} else {
-    & gh release create $tag $setup --verify-tag --target $commit --title $title --notes-file $notes --repo $repository
-}
+if($exists) { throw "Der Release $tag existiert bereits; bestehende Releases werden nicht überschrieben." }
+& gh release create $tag $setup --verify-tag --target $commit --title $title --notes-file $notes --repo $repository
 if($LASTEXITCODE -ne 0) { throw 'Release-Veröffentlichung fehlgeschlagen.' }
-$release=& gh api "repos/$repository/releases/tags/$encodedTag" | ConvertFrom-Json
-$assets=@($release.assets)
-if($LASTEXITCODE -ne 0 -or $assets.Count -ne 1 -or $assets[0].name -cne $name) { throw 'Der GitHub-Release enthält nicht genau den geprüften Installer.' }
-$work=Join-Path $paths.BuildRoot ('published-check-'+[guid]::NewGuid().ToString('N'))
-New-Item -ItemType Directory -Path $work -Force | Out-Null
-try {
-    & gh release download $tag --repo $repository --pattern $name --dir $work
-    if($LASTEXITCODE -ne 0) { throw 'Die veröffentlichte MSI konnte nicht erneut geladen werden.' }
-    $download=Join-Path $work $name
-    Assert-AetInstaller -LiteralPath $download -Version $version
-    if($hash -ne (Get-FileHash -LiteralPath $download).Hash) { throw 'Die veröffentlichte MSI ist nicht bytegleich zum geprüften Bau.' }
-    Write-Host "Tatsächliches GitHub-Release-Asset für $tag bytegleich geprüft."
-} finally { Remove-AetPath -LiteralPath $work -AllowedRoot $paths.BuildRoot }

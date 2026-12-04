@@ -96,7 +96,14 @@ jobs:
           $changes = git status --porcelain --untracked-files=all -- project/anti-extremismus-tool
           if ($LASTEXITCODE -ne 0) { throw 'Git-Status konnte nicht gelesen werden.' }
           if ($changes) { throw "Der Build hat Dateien im Bereich erzeugt oder verändert: $changes" }
-      - name: Ausschließlich geprüften Installer am Versionstag veröffentlichen und bytegleich prüfen
+      - name: Ausschließlich geprüften Installer am Versionstag veröffentlichen
         env:
           GH_TOKEN: ${{ github.token }}
         run: ./project/anti-extremismus-tool/tools/publish-github-release.ps1
+      - name: Veröffentlichtes Asset mit der geprüften MSI abgleichen (Baustein release-abgleich)
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          $files = @(Get-ChildItem build/anti-extremismus-tool/package -File -Recurse | ForEach-Object FullName)
+          python -B project/tools/release_assets.py --repo $env:GITHUB_REPOSITORY --tag $env:GITHUB_REF_NAME @files
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

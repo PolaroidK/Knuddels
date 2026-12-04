@@ -3,6 +3,8 @@
 Veröffentlicht ausschließlich die geprüfte MSI (<ReleaseAsset> aus Directory.Build.props) im GitHub-Release des Tags kcode-studio/v<Version>
 des Repositories PolaroidK/Knuddels (Release-Titel „KCode Studio <Version>“). -Preview zeigt Tag, Titel und
 Installer-Hash ohne GitHub-Zugriff; die eigentliche Veröffentlichung läuft nur im vorgesehenen Tag-Workflow.
+Den Abgleich des veröffentlichten Assets führt danach der Workflow mit dem Baustein release-abgleich
+(project/tools/release_assets.py) aus.
 #>
 [CmdletBinding()]
 param([string]$SetupPath,[switch]$Preview)
@@ -51,24 +53,6 @@ $encodedTag=[Uri]::EscapeDataString($tag)
 $existing=& gh api "repos/$repo/releases/tags/$encodedTag" 2>&1
 $exists=$LASTEXITCODE -eq 0
 if(-not $exists -and ($existing -join "`n") -notmatch '404') { throw 'Vorhandene Releases konnten nicht geprüft werden.' }
-if($exists) {
-    & gh release upload $tag $setup --clobber --repo $repo
-    if($LASTEXITCODE -ne 0) { throw 'MSI-Upload fehlgeschlagen.' }
-    & gh release edit $tag --draft=false --target $commit --title $title --notes-file $notes --repo $repo
-} else {
-    & gh release create $tag $setup --verify-tag --target $commit --title $title --notes-file $notes --repo $repo
-}
+if($exists) { throw "Der Release $tag existiert bereits; bestehende Releases werden nicht überschrieben." }
+& gh release create $tag $setup --verify-tag --target $commit --title $title --notes-file $notes --repo $repo
 if($LASTEXITCODE -ne 0) { throw 'Release-Veröffentlichung fehlgeschlagen.' }
-$release=& gh api "repos/$repo/releases/tags/$encodedTag" | ConvertFrom-Json
-$assets=@($release.assets)
-if($LASTEXITCODE -ne 0 -or $assets.Count -ne 1 -or $assets[0].name -cne $name) { throw 'Der GitHub-Release enthält nicht genau den geprüften Installer.' }
-$work=Join-Path $buildRoot ('published-check-'+[guid]::NewGuid().ToString('N'))
-New-Item -ItemType Directory -Path $work -Force | Out-Null
-try {
-    & gh release download $tag --repo $repo --pattern $name --dir $work
-    if($LASTEXITCODE -ne 0) { throw 'Veröffentlichte MSI konnte nicht erneut geladen werden.' }
-    $download=Join-Path $work $name
-    Assert-KCodeInstaller -LiteralPath $download -Version $version
-    if($hash -ne (Get-FileHash -LiteralPath $download).Hash) { throw 'Veröffentlichte MSI ist nicht bytegleich zum geprüften Bau.' }
-    Write-Host "Tatsächliches GitHub-Release-Asset für $tag bytegleich geprüft."
-} finally { Remove-KCodePath -LiteralPath $work -AllowedRoot $buildRoot }

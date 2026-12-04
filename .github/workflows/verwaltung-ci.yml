@@ -158,3 +158,9 @@ jobs:
           msi="build/verwaltung/delivery/MischWerk-Verwaltung-$version.msi"
           test -f "$msi"
           gh release create "$RELEASE_TAG" "$msi" --verify-tag --title "$product $version" --notes-file project/verwaltung/docs/RELEASE_NOTES.md --repo "$GITHUB_REPOSITORY"
+      - name: Veröffentlichtes Asset mit der geprüften MSI abgleichen (Baustein release-abgleich)
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 -B project/tools/release_assets.py --repo "$GITHUB_REPOSITORY" --tag "$RELEASE_TAG" "build/verwaltung/delivery/MischWerk-Verwaltung-${RELEASE_TAG#verwaltung/v}.msi"

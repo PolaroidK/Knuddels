@@ -11,4 +11,4 @@ for (const file of ['runtime/buildDesktop.js', 'test/packaged-release.test.js', 
     if (result.error) throw result.error;
     if (result.status !== 0) process.exit(result.status || 1);
 }
-console.log('Lokaler Installer, Paketinhalt und tatsächlich gebaute Desktop-EXE erfolgreich geprüft.');
+console.log('Programmverzeichnis, Paketinhalt und tatsächlich gebaute Desktop-EXE erfolgreich geprüft; die MSI baut dotnet build.');

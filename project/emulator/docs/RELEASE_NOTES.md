@@ -1,12 +1,13 @@
-K-UserAppEmulator 1.1
+K-UserAppEmulator 1.2
 
-Windows-Setup K-UserAppEmulator-Setup-1.1.exe (x64, unsigniert) aus dem geprüften Tag-Lauf. Es aktualisiert eine vorhandene Installation 1.0; deine Daten unter %LOCALAPPDATA%\KnuddelsEmulator bleiben erhalten.
+Windows-Installer K-UserAppEmulator-1.2.msi (x64, unsigniert) aus dem geprüften Tag-Lauf.
 
-Neu in 1.1:
+Neu in 1.2:
 
-- Die MischWerk-UserApp ist als vierte App `mischwerk` (Port 3105) eingebaut.
-- Die Installationskennung lautet jetzt `de.solvex.userappemulator`; das Setup erkennt die vorhandene Installation trotzdem als Update.
-- Abhängigkeiten sind wegen Sicherheitsmeldungen aktualisiert, darunter die im Setup enthaltene WebSocket-Bibliothek `ws`.
-- Die überholten Startskripte entfallen; die Desktopverknüpfung legt das Setup an.
+- Installer jetzt MSI statt Setup-EXE. Das MSI installiert für alle Benutzer nach C:\Program Files\Solvex\K-UserAppEmulator und benötigt dafür Administratorrechte (bisher für das eigene Windows-Konto unter %LOCALAPPDATA%\Programs\K-UserAppEmulator). Eine Installation des bisherigen Setups wird dabei automatisch entfernt.
+- Hersteller ist jetzt Solvex. Registrierungen, Einstellungen, Profile und App-Daten ziehen beim ersten Start automatisch nach %LOCALAPPDATA%\de.solvex.userappemulator um; der bisherige Ordner %LOCALAPPDATA%\KnuddelsEmulator wird erst nach erfolgreicher Übernahme entfernt.
+- Die enthaltenen Abhängigkeiten sind frei von bekannten Sicherheitsmeldungen.
+
+Deine Daten bleiben bei Update und Deinstallation erhalten; persönliche Testdaten werden nicht automatisch gelöscht.
 
 Installation und Nutzung: project/emulator/UEBERBLICK.md.

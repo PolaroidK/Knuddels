@@ -1,5 +1,6 @@
 name: Knuddels QuickKeys Windows
-# Prüfweg bei Änderungen; Release-Weg nach Standard: auf dem Bereichstag starten (Use workflow from: Tag quickkeys/v<Version>).
+# Prüfweg bei Änderungen; Release-Weg nach Standard: auf dem Bereichstag starten (Use workflow from: Tag quickkeys/v<Version>,
+# Eingabe tag gleich diesem Tag); veröffentlicht wird nur mit publish, sonst bleibt es ein Abnahmelauf.
 # Beide Wege bauen die MSI aus installer/KnuddelsQuickKeys.Installer.wixproj (WixToolset.Sdk aus NuGet, keine lokal
 # installierten Werkzeuge) und prüfen sie mit der Installer-Abnahme (Baustein windows-release).
 
@@ -14,6 +15,15 @@ on:
       - 'project/quickkeys/**'
       - '.github/workflows/quickkeys-windows.yml'
   workflow_dispatch:
+    inputs:
+      tag:
+        description: Bereichstag für den Release-Weg, zum Beispiel quickkeys/v1.0; den Lauf auf genau diesem Tag starten
+        required: true
+        type: string
+      publish:
+        description: Auf einem Tag quickkeys/v<Version> das GitHub-Release mit der MSI veröffentlichen; ohne Haken nur Abnahmelauf
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -52,7 +62,8 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw 'Build verändert getrackte Quellen des Bereichs.' }
 
   release:
-    if: github.event_name == 'workflow_dispatch' && startsWith(github.ref, 'refs/tags/quickkeys/v')
+    # Ohne publish ist der Lauf auf dem Tag ein reiner Abnahmelauf ohne Veröffentlichung.
+    if: github.event_name == 'workflow_dispatch' && startsWith(github.ref, 'refs/tags/quickkeys/v') && github.ref == format('refs/tags/{0}', inputs.tag)
     runs-on: windows-latest
     timeout-minutes: 40
     permissions:
@@ -81,7 +92,16 @@ jobs:
           if (Get-ChildItem project/quickkeys -Directory -Recurse -Force | Where-Object { $_.Name -in @('bin', 'obj', 'build') }) { throw 'Ausgaben liegen im Bereich statt unter build/quickkeys/.' }
           git diff --exit-code -- project/quickkeys
           if ($LASTEXITCODE -ne 0) { throw 'Build verändert getrackte Quellen des Bereichs.' }
-      - name: Ausschließlich geprüfte MSI am Tag veröffentlichen und bytegleich prüfen
+      - name: Ausschließlich geprüfte MSI am Tag veröffentlichen
+        if: inputs.publish
         env:
           GH_TOKEN: ${{ github.token }}
         run: ./project/quickkeys/tools/publish-github-release.ps1
+      - name: Veröffentlichtes Asset mit der geprüften MSI abgleichen (Baustein release-abgleich)
+        if: inputs.publish
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          $files = @(Get-ChildItem build/quickkeys/release-check -File -Recurse | ForEach-Object FullName)
+          python -B project/tools/release_assets.py --repo $env:GITHUB_REPOSITORY --tag $env:GITHUB_REF_NAME @files
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

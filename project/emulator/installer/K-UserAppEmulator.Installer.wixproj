@@ -1,0 +1,24 @@
+<Project Sdk="WixToolset.Sdk/6.0.2">
+  <!-- Baut die vollständige, unsignierte MSI: installiert die npm-Abhängigkeiten, packt die Anwendung mit
+       runtime/buildDesktop.js im Modus „dir“ nach build/emulator/desktop-package/win-unpacked (electron-builder
+       bezieht die Electron-Laufzeit aus seinem Cache) und verpackt dieses Programmverzeichnis
+       (Baustein windows-release: dotnet build mit -p:Version=<Version> genügt). -->
+  <PropertyGroup>
+    <OutputName>K-UserAppEmulator-$(Version)</OutputName>
+    <InstallerPlatform>x64</InstallerPlatform>
+    <!-- Die Installation gilt immer für alle Benutzer (ALLUSERS=1): Die Verknüpfungen liegen im gemeinsamen
+         Startmenü und auf dem gemeinsamen Desktop. ICE43/ICE57 setzen ein Benutzerprofil voraus. -->
+    <SuppressIces>ICE43;ICE57</SuppressIces>
+    <AreaDir>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..'))\</AreaDir>
+    <EmulatorDir>$(AreaDir)Emulator\</EmulatorDir>
+    <AppDir>$([System.IO.Path]::GetFullPath('$(AreaDir)..\..\build\emulator\desktop-package\win-unpacked'))\</AppDir>
+    <DefineConstants>ProductVersion=$(Version);ProductName=$(Product);Manufacturer=$(Company);AppDir=$(AppDir);EmulatorDir=$(EmulatorDir)</DefineConstants>
+  </PropertyGroup>
+  <!-- Die Anwendung behält ihre eigene Version aus package.json; die Paketversion kommt aus $(Version). -->
+  <Target Name="BuildApplication" BeforeTargets="CoreCompile">
+    <Exec Command="npm ci --no-audit --no-fund" WorkingDirectory="$(EmulatorDir)" />
+    <!-- electron@45 lädt sein Binary nicht per postinstall; nach npm ci bleibt der Quellstart (npm run app) so nutzbar. -->
+    <Exec Command="node node_modules/electron/install.js" WorkingDirectory="$(EmulatorDir)" />
+    <Exec Command="node runtime/buildDesktop.js" WorkingDirectory="$(EmulatorDir)" />
+  </Target>
+</Project>

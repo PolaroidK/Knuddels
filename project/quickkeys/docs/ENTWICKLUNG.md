@@ -148,8 +148,9 @@ Programmkennung `de.solvex.quickkeys`.
 Den Text des Releases enthält [RELEASE_NOTES.md](RELEASE_NOTES.md), den Verlauf
 [CHANGELOG.md](../CHANGELOG.md).
 
-Der tatsächliche Download wird nach der Veröffentlichung erneut geholt und
-bytegleich geprüft. Releases-Ablage: Brieftaube ruft den veröffentlichten GitHub-Release nach `<Dokumente>\Releases\Windows\Knuddels QuickKeys\` ab; lokale Builds bleiben unter `build/quickkeys/`. Ein lokaler Build
+Nach der Veröffentlichung gleicht der Baustein release-abgleich
+(`project/tools/release_assets.py`) das tatsächliche Asset per SHA-256 mit der
+geprüften MSI ab. Releases-Ablage: Brieftaube ruft den veröffentlichten GitHub-Release nach `<Dokumente>\Releases\Windows\Knuddels QuickKeys\` ab; lokale Builds bleiben unter `build/quickkeys/`. Ein lokaler Build
 bestätigt keinen aktuellen GitHub-Release-Abgleich. Installation, echte
 Knuddels-Eingabe und die Ursache der dort beobachteten Längenmeldung bleiben
 gesonderte manuelle Nachweise.
@@ -160,11 +161,14 @@ gesonderte manuelle Nachweise.
 unter `project/quickkeys/**` auf main und in Pull Requests mit demselben
 Buildskript, isolierter Ausgabe unter `build/quickkeys/release-check` und der
 Installer-Abnahme `Test-WindowsInstaller.ps1`. Für ein Release wird derselbe
-Workflow manuell auf dem Tag `quickkeys/v<Produktversion>` gestartet: Er baut und
-prüft erneut vollständig einschließlich Installer-Abnahme, prüft Tag,
-Workflow-Commit und Paketversion und veröffentlicht mit
+Workflow manuell auf dem Tag `quickkeys/v<Produktversion>` mit demselben Tag als
+Eingabe `tag` gestartet: Er baut und prüft erneut vollständig einschließlich
+Installer-Abnahme. Nur mit `publish` prüft er danach Tag, Workflow-Commit und
+Paketversion und veröffentlicht mit
 `tools/publish-github-release.ps1` genau die MSI `KnuddelsQuickKeys-<Version>.msi`
-als Release **Knuddels QuickKeys <Version>** im Repository `PolaroidK/Knuddels`.
+als Release **Knuddels QuickKeys <Version>** im Repository `PolaroidK/Knuddels`;
+ohne `publish` bleibt es ein Abnahmelauf. Ein bereits vorhandener Release zum Tag
+bricht den Lauf ab und wird nicht überschrieben.
 Die Workflows laden keine Actions-Artefakte hoch; die repositoryweite
 Artefaktbereinigung liegt zentral unter `project/tools/cleanup-artifacts.cjs`
 im Repository-Stamm.

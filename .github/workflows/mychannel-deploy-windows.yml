@@ -129,3 +129,11 @@ jobs:
           if ((Get-FileHash -LiteralPath $msi -Algorithm SHA256).Hash.ToLowerInvariant() -ne $manifest.sha256) { throw 'Auslieferung wurde verändert.' }
           gh release create $env:RELEASE_TAG $msi --verify-tag --title "MyChannel Deploy $($manifest.version)" --notes-file project/mychannel-deploy/docs/RELEASE_NOTES.md
           if ($LASTEXITCODE -ne 0) { throw 'Veröffentlichung fehlgeschlagen; bestehende Releases werden nicht überschrieben.' }
+      - name: Veröffentlichtes Asset mit der geprüften MSI abgleichen (Baustein release-abgleich)
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          $manifest = Get-Content build/mychannel-deploy/dist/release-manifest.json -Raw | ConvertFrom-Json
+          $files = @("build/mychannel-deploy/dist/$($manifest.asset)")
+          python -B project/tools/release_assets.py --repo $env:GITHUB_REPOSITORY --tag $env:GITHUB_REF_NAME @files
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

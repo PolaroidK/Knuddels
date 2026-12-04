@@ -140,8 +140,9 @@ Den Text des Releases enthält [RELEASE_NOTES.md](RELEASE_NOTES.md), den Verlauf
 
 Der Tag muss `kcode-studio/v` plus Produktversion lauten und auf genau den
 geprüften Commit zeigen. Der Release-Job prüft diese Zuordnung lokal und über
-die GitHub-API und lädt die veröffentlichte MSI zum SHA-256-Abgleich erneut
-herunter. `tools/publish-github-release.ps1 -Preview` zeigt Tag, Titel und
+die GitHub-API; danach gleicht der Baustein release-abgleich
+(`project/tools/release_assets.py`) das veröffentlichte Asset per SHA-256 mit
+der geprüften MSI ab. `tools/publish-github-release.ps1 -Preview` zeigt Tag, Titel und
 MSI-Hash ohne GitHub-Zugriff. Nach der Veröffentlichung legt Brieftaube die
 MSI aus dem GitHub-Release unter `<Dokumente>\Releases\Windows\KCode Studio\`
 ab. Ein lokal erfolgreicher Build belegt keinen aktuellen
@@ -155,10 +156,12 @@ Requests baut der Job „Prüfungen und MSI“ mit `build.ps1` in das isolierte
 Prüfziel und prüft genau eine MSI sowie den unveränderten Quellstand des
 Bereichs; der Job „Installer-Abnahme“ führt den Baustein windows-release aus.
 Zum Veröffentlichen wird der Workflow manuell auf dem Tag
-`kcode-studio/v<Version>` mit `publish` gestartet; nur wenn beide Prüfjobs grün
+`kcode-studio/v<Version>` mit demselben Tag als Eingabe `tag` und mit `publish`
+gestartet; ohne `publish` bleibt es ein Abnahmelauf. Nur wenn beide Prüfjobs grün
 sind, baut der Release-Job denselben Stand erneut und veröffentlicht mit
 `tools/publish-github-release.ps1` ausschließlich die MSI im privaten
-GitHub-Release `KCode Studio <Version>`. Zusätzliche Manifest- und
+GitHub-Release `KCode Studio <Version>`; ein bereits vorhandener Release zum
+Tag bricht den Lauf ab und wird nicht überschrieben. Zusätzliche Manifest- und
 Prüfsummendateien werden nicht erzeugt; Actions-Artefakte werden nicht
 hochgeladen.
 

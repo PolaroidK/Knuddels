@@ -48,10 +48,8 @@ function main() {
     if (version === '1.0') options.push('--prerelease');
     gh('release', 'create', tag, ...files, ...options);
   }
-  const verified=JSON.parse(gh('api',route));
-  if (readRemoteTagCommit() !== commit || !sameAssets(verified,assets)
-      || (previous && verified.id !== previous.id)) throw new Error('Der abschließende Release-Dateiabgleich ist fehlgeschlagen.');
-  console.log(JSON.stringify({releaseVerified:true,tag:tag,commit,assets,previousReleasePreserved:!!previous}));
+  // Den Abgleich der veröffentlichten Assets führt danach der Workflow mit dem Baustein release-abgleich aus.
+  console.log(JSON.stringify({release:plan,tag,commit,assets}));
 }
 if(require.main===module)try{main();}catch(error){console.error(error.message);process.exitCode=1;}
 module.exports={planRelease,sameAssets};

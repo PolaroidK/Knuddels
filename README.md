@@ -12,7 +12,7 @@
   <img src="https://img.shields.io/badge/Repository-privat-555555" alt="Privates Repository">
 </p>
 
-Ein Klick auf ein Bild führt zum Überblick mit Funktionen, Installation und Bedienung. Downloads benötigen ein freigeschaltetes GitHub-Konto. Die Windows-Programme werden als MSI installiert, der K-UserAppEmulator mit einem Setup; beide sind nicht signiert, Windows kann deshalb vor dem Start warnen. Alle Bilder zeigen echte Oberflächen mit Beispieldaten.
+Ein Klick auf ein Bild führt zum Überblick mit Funktionen, Installation und Bedienung. Downloads benötigen ein freigeschaltetes GitHub-Konto. Die Windows-Programme werden als MSI installiert, auch der K-UserAppEmulator; sie sind nicht signiert, Windows kann deshalb vor dem Start warnen. Alle Bilder zeigen echte Oberflächen mit Beispieldaten.
 
 ## UserApps
 
@@ -98,7 +98,7 @@ Zum Hören ist kein Konto nötig. Live Studio und Musikredaktion benötigen ein 
       <a href="project/emulator/UEBERBLICK.md"><img src="project/assets/previews/emulator.jpg" alt="Vorschau K-UserAppEmulator" width="100%"></a><br>
       <b><a href="project/emulator/UEBERBLICK.md">K-UserAppEmulator</a></b> · 1.2<br>
       Führt die vier UserApps lokal aus<br>
-      <sub><a href="https://github.com/PolaroidK/Knuddels/releases/download/emulator/v1.2/K-UserAppEmulator-Setup-1.2.exe">Installer</a> · <a href="https://github.com/PolaroidK/Knuddels/releases/tag/emulator/v1.2">Release</a></sub>
+      <sub><a href="https://github.com/PolaroidK/Knuddels/releases/download/emulator/v1.2/K-UserAppEmulator-1.2.msi">Installer</a> · <a href="https://github.com/PolaroidK/Knuddels/releases/tag/emulator/v1.2">Release</a></sub>
     </td>
     <td width="33%" valign="top" align="center">
       <a href="project/kcode-studio/UEBERBLICK.md"><img src="project/assets/previews/kcode-studio.jpg" alt="Vorschau KCode Studio" width="100%"></a><br>

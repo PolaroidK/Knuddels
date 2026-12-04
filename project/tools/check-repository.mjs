@@ -326,7 +326,7 @@ function versionOf(area) {
     'musikredaktion': () => /<Version>([^<]+)<\/Version>/.exec(read('project/musikredaktion/Directory.Build.props'))?.[1],
     'verwaltung': () => /<Version>([^<]+)<\/Version>/.exec(read('project/verwaltung/Directory.Build.props'))?.[1],
     'android-radio': () => /^release\.versionName\s*=\s*(\S+)/m.exec(read('project/android-radio/gradle.properties'))?.[1],
-    'emulator': () => JSON.parse(read('project/emulator/Emulator/package.json')).displayVersion,
+    'emulator': () => /<Version>([^<]+)<\/Version>/.exec(read('project/emulator/Directory.Build.props'))?.[1],
     'mychannel-deploy': () => /<Version>([^<]+)<\/Version>/.exec(read('project/mychannel-deploy/Directory.Build.props'))?.[1],
     'kcode-studio': () => /<Version>([^<]+)<\/Version>/.exec(read('project/kcode-studio/Directory.Build.props'))?.[1],
     'quickkeys': () => /<Version>([^<]+)<\/Version>/.exec(read('project/quickkeys/Directory.Build.props'))?.[1],

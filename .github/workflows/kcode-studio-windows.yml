@@ -1,7 +1,7 @@
 name: KCode Studio prüfen und veröffentlichen
 # Prüfweg bei Änderungen am Bereich: Struktur-, Fach- und Oberflächenprüfungen, MSI-Bau mit Inhaltsprüfung
 # (build.ps1) sowie Installer-Abnahme des Bausteins windows-release (Installation, Update, Deinstallation).
-# Release: manuell auf dem Tag kcode-studio/v<Version> starten (Use workflow from: Tag) und publish wählen;
+# Release: manuell auf dem Tag kcode-studio/v<Version> starten (Use workflow from: Tag), als Eingabe tag denselben Tag angeben und publish wählen;
 # veröffentlicht wird nur, wenn Prüfweg und Installer-Abnahme grün sind.
 on:
   push:
@@ -15,6 +15,10 @@ on:
       - '.github/workflows/kcode-studio-windows.yml'
   workflow_dispatch:
     inputs:
+      tag:
+        description: Bereichstag für den Release-Weg, zum Beispiel kcode-studio/v1.0; den Lauf auf genau diesem Tag starten
+        required: true
+        type: string
       publish:
         description: Auf einem Tag kcode-studio/v<Version> das GitHub-Release mit der MSI veröffentlichen; ohne Haken nur Prüflauf
         type: boolean
@@ -71,7 +75,7 @@ jobs:
 
   release:
     name: GitHub-Release anlegen
-    if: github.event_name == 'workflow_dispatch' && inputs.publish && startsWith(github.ref, 'refs/tags/kcode-studio/v')
+    if: github.event_name == 'workflow_dispatch' && inputs.publish && startsWith(github.ref, 'refs/tags/kcode-studio/v') && github.ref == format('refs/tags/{0}', inputs.tag)
     needs: [windows, installer]
     runs-on: windows-latest
     timeout-minutes: 25
@@ -94,3 +98,10 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: ./project/kcode-studio/tools/publish-github-release.ps1
+      - name: Veröffentlichtes Asset mit der geprüften MSI abgleichen (Baustein release-abgleich)
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          $files = @(Get-ChildItem build/kcode-studio/release-check -File -Recurse | ForEach-Object FullName)
+          python -B project/tools/release_assets.py --repo $env:GITHUB_REPOSITORY --tag $env:GITHUB_REF_NAME @files
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

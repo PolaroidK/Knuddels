@@ -21,7 +21,7 @@ Von einer App-Bereichswurzel `project/<app>/` aus lautet der Einstieg `../emulat
 
 ## Windows-Installer
 
-Die feste Installation wird mit `npm run build --prefix project/emulator/Emulator` erzeugt. Das einzige Nutzerartefakt ist `K-UserAppEmulator-Setup-<Version>.exe`; die Paketierung liegt unter `build/emulator/desktop-package` im Repository-Stamm. Freigegebene Installer sind Release-Assets zum Tag `emulator/v<Version>`.
+Die feste Installation baut das WiX-Projekt `project/emulator/installer/K-UserAppEmulator.Installer.wixproj` mit `dotnet build -c Release -p:Version=<Version>`; es packt vorher mit `npm run build --prefix project/emulator/Emulator` das Programmverzeichnis nach `build/emulator/desktop-package/win-unpacked` im Repository-Stamm. Das einzige Nutzerartefakt ist die unsignierte `K-UserAppEmulator-<Version>.msi`; sie installiert für alle Benutzer nach `C:\Program Files\Solvex\K-UserAppEmulator`. Freigegebene Installer sind Release-Assets zum Tag `emulator/v<Version>`.
 
 ## Referenzen
 

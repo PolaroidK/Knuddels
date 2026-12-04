@@ -5,11 +5,13 @@ on:
     paths:
       - 'project/emulator/**'
       - 'project/extern/**'
+      - 'project/tools/windows-release/Test-WindowsInstaller.ps1'
       - '.github/workflows/emulator-check.yml'
   pull_request:
     paths:
       - 'project/emulator/**'
       - 'project/extern/**'
+      - 'project/tools/windows-release/Test-WindowsInstaller.ps1'
       - '.github/workflows/emulator-check.yml'
   workflow_dispatch:
     inputs:
@@ -30,7 +32,7 @@ jobs:
   windows:
     if: ${{ !startsWith(github.ref, 'refs/tags/emulator/v') }}
     runs-on: windows-latest
-    timeout-minutes: 40
+    timeout-minutes: 60
     defaults:
       run:
         shell: pwsh
@@ -62,7 +64,7 @@ jobs:
         run: npm run test:build --prefix project/emulator/Emulator
       - name: Laufzeit und Projektverträge prüfen
         run: npm test --prefix project/emulator/Emulator
-      - name: Windows-Installer nach build/emulator bauen
+      - name: Programmverzeichnis nach build/emulator/desktop-package packen
         run: npm run build --prefix project/emulator/Emulator
       - name: Gepackten Server prüfen
         run: node project/emulator/Emulator/test/packaged-release.test.js
@@ -70,15 +72,22 @@ jobs:
         run: |
           $env:EMULATOR_TEST_EXECUTABLE = Join-Path $env:GITHUB_WORKSPACE 'build/emulator/desktop-package/win-unpacked/K-UserAppEmulator.exe'
           npm run test:desktop --prefix project/emulator/Emulator
-      - name: Installation und Deinstallation isoliert prüfen
-        run: npm run test:installation --prefix project/emulator/Emulator
+      - uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5.4.0
+        with:
+          dotnet-version: '10.0.x'
+      - name: MSI bauen, Installation, Update und Deinstallation prüfen (Baustein windows-release)
+        run: ./project/tools/windows-release/Test-WindowsInstaller.ps1 -Bereich emulator
       - name: Unveränderte Quelldateien des Bereichs bestätigen
-        run: git diff --exit-code -- project/emulator
+        run: |
+          git diff --exit-code -- project/emulator
+          if ($LASTEXITCODE -ne 0) { throw 'Der Build hat Quelldateien des Bereichs verändert.' }
+          $untracked = git status --porcelain --untracked-files=all -- project/emulator
+          if ($untracked) { throw "Der Build hat Dateien im Bereich erzeugt: $untracked" }
   release:
     # Release nur manuell per workflow_dispatch auf dem Tag; Tag-Pushes starten keinen Lauf.
     if: github.event_name == 'workflow_dispatch' && inputs.publish && startsWith(github.ref, 'refs/tags/emulator/v') && github.ref_name == inputs.tag
     runs-on: windows-latest
-    timeout-minutes: 40
+    timeout-minutes: 60
     permissions:
       contents: write
     defaults:
@@ -115,20 +124,33 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw 'Buildvertrag fehlgeschlagen.' }
           npm test --prefix project/emulator/Emulator
           if ($LASTEXITCODE -ne 0) { throw 'Laufzeittests fehlgeschlagen.' }
-      - name: Windows-Installer nach build/emulator bauen
-        run: npm run build --prefix project/emulator/Emulator
-      - name: Gepackten Server und gebaute Desktop-Anwendung prüfen
+      - uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5.4.0
+        with:
+          dotnet-version: '10.0.x'
+      - name: MSI aus dem Stand des Tags bauen, Installation, Update und Deinstallation prüfen (Baustein windows-release)
+        run: ./project/tools/windows-release/Test-WindowsInstaller.ps1 -Bereich emulator
+      - name: Verpacktes Programmverzeichnis der MSI prüfen (Server und Desktop-Anwendung)
         run: |
           node project/emulator/Emulator/test/packaged-release.test.js
           if ($LASTEXITCODE -ne 0) { throw 'Paketprüfung fehlgeschlagen.' }
           $env:EMULATOR_TEST_EXECUTABLE = Join-Path $env:GITHUB_WORKSPACE 'build/emulator/desktop-package/win-unpacked/K-UserAppEmulator.exe'
           npm run test:desktop --prefix project/emulator/Emulator
           if ($LASTEXITCODE -ne 0) { throw 'Desktopprüfung fehlgeschlagen.' }
-      - name: Installation und Deinstallation isoliert prüfen
-        run: npm run test:installation --prefix project/emulator/Emulator
       - name: Unveränderte Quelldateien des Bereichs bestätigen
-        run: git diff --exit-code -- project/emulator
-      - name: Geprüfte Setup-EXE am Versionstag veröffentlichen und bytegleich herunterladen
+        run: |
+          git diff --exit-code -- project/emulator
+          if ($LASTEXITCODE -ne 0) { throw 'Der Build hat Quelldateien des Bereichs verändert.' }
+      - name: Geprüfte MSI am Versionstag veröffentlichen
         env:
           GH_TOKEN: ${{ github.token }}
         run: ./project/emulator/tools/Publish-GitHubRelease.ps1
+      - name: Veröffentlichte Assets mit der geprüften MSI abgleichen (Baustein release-abgleich)
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ inputs.tag }}
+        run: |
+          [xml]$props = Get-Content -LiteralPath project/emulator/Directory.Build.props -Raw
+          $version = $props.Project.PropertyGroup.Version
+          $asset = $props.Project.PropertyGroup.ReleaseAsset.Replace('$(Version)', $version)
+          python -B project/tools/release_assets.py --repo $env:GITHUB_REPOSITORY --tag $env:RELEASE_TAG "build/emulator/installer-abnahme/$version/$asset"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

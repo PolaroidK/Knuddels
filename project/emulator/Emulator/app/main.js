@@ -7,13 +7,14 @@ const path = require('path');
 const { loadAppRegistry, findRegisteredApp, getUserRegistryPath, loadUserApps, saveUserApps, mergeAppRegistries } = require('../runtime/emulatorApps');
 const { getStartupPlan } = require('./startup');
 const { watchDist } = require('../runtime/watchDist');
-const { getDesktopDataRoot, migrateLegacyDesktopData } = require('../runtime/desktopDataLocation');
+const { DATA_DIRECTORY_NAME, getDesktopDataRoot, migrateLegacyDesktopData } = require('../runtime/desktopDataLocation');
 const packageMetadata = require('../package.json');
 
 const emulatorRoot = path.resolve(__dirname, '..');
 app.setName('K-UserAppEmulator');
-// Gleiche AppUserModelID wie die Verknüpfungen des Installers (build.appId), damit Windows Fenster und Taskleiste zuordnet.
-app.setAppUserModelId(packageMetadata.build.appId);
+// Gleiche AppUserModelID wie die Verknüpfungen des Installers (build.appId, gleich dem Datenordnernamen), damit Windows
+// Fenster und Taskleiste zuordnet. Das gepackte package.json enthält keinen build-Abschnitt mehr.
+app.setAppUserModelId(DATA_DIRECTORY_NAME);
 app.setAboutPanelOptions({ applicationName: 'K-UserAppEmulator', applicationVersion: packageMetadata.displayVersion });
 const localAppData = process.env.LOCALAPPDATA || path.join(app.getPath('home'), 'AppData', 'Local');
 // Daten bis Version 1.1 (%LOCALAPPDATA%\KnuddelsEmulator) vor dem ersten Zugriff einmalig übernehmen. Scheitert die

@@ -1,0 +1,15 @@
+<Project>
+  <PropertyGroup>
+    <!-- Versionsstelle und Produktdaten der Releaseablage (Baustein windows-release). Die Anwendung zeigt
+         displayVersion aus Emulator/package.json; check:structure und test:build halten beide Stellen gleich. -->
+    <Version>1.2</Version>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <Company>Solvex</Company>
+    <Authors>Solvex</Authors>
+    <Copyright>© Solvex</Copyright>
+    <Product>K-UserAppEmulator</Product>
+    <ReleaseAsset>K-UserAppEmulator-$(Version).msi</ReleaseAsset>
+    <BaseOutputPath>$(MSBuildThisFileDirectory)../../build/emulator/bin/$(MSBuildProjectName)/</BaseOutputPath>
+    <BaseIntermediateOutputPath>$(MSBuildThisFileDirectory)../../build/emulator/obj/$(MSBuildProjectName)/</BaseIntermediateOutputPath>
+  </PropertyGroup>
+</Project>

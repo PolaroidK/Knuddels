@@ -1,7 +1,9 @@
 #requires -Version 7.0
 <# Veröffentlicht ausschließlich den vollständig geprüften Installer als GitHub-Release am Tag quickkeys/v<Version>
    im Repository PolaroidK/Knuddels. Läuft nur im vorgesehenen gehosteten GitHub-Tag-Lauf; ohne -InstallerPath wird
-   build/quickkeys/release-check/<ReleaseAsset> (Name aus Directory.Build.props) im Repository-Stamm verwendet. #>
+   build/quickkeys/release-check/<ReleaseAsset> (Name aus Directory.Build.props) im Repository-Stamm verwendet.
+   Den Abgleich des veröffentlichten Assets führt danach der Workflow mit dem Baustein release-abgleich
+   (project/tools/release_assets.py) aus. #>
 [CmdletBinding()]
 param([string]$InstallerPath)
 $ErrorActionPreference='Stop'
@@ -32,21 +34,6 @@ $existing=@(& gh api --paginate "repos/$repository/releases?per_page=100" --jq '
 if($LASTEXITCODE -ne 0) { throw 'Vorhandene Releases konnten nicht geprüft werden.' }
 $notes=Join-Path $root 'docs/RELEASE_NOTES.md'
 $title="Knuddels QuickKeys $version"
-if($tag -in $existing) {
-    & gh release upload $tag $setup --clobber --repo $repository
-    if($LASTEXITCODE -ne 0) { throw 'MSI-Upload fehlgeschlagen.' }
-    & gh release edit $tag --draft=false --target $commit --title $title --notes-file $notes --repo $repository
-} else {
-    & gh release create $tag $setup --verify-tag --target $commit --title $title --notes-file $notes --repo $repository
-}
+if($tag -in $existing) { throw "Der Release $tag existiert bereits; bestehende Releases werden nicht überschrieben." }
+& gh release create $tag $setup --verify-tag --target $commit --title $title --notes-file $notes --repo $repository
 if($LASTEXITCODE -ne 0) { throw 'Release-Veröffentlichung fehlgeschlagen.' }
-$work=Join-Path $paths.BuildRoot ('published-check-'+[guid]::NewGuid().ToString('N'))
-New-Item -ItemType Directory -Path $work -Force | Out-Null
-try {
-    & gh release download $tag --repo $repository --pattern $name --dir $work
-    if($LASTEXITCODE -ne 0) { throw 'Veröffentlichte MSI konnte nicht erneut geladen werden.' }
-    $download=Join-Path $work $name
-    Assert-QuickKeysInstaller -LiteralPath $download -Version $version
-    if((Get-FileHash -LiteralPath $setup).Hash -ne (Get-FileHash -LiteralPath $download).Hash) { throw 'Veröffentlichte MSI ist nicht bytegleich zum geprüften Bau.' }
-    Write-Host "Tatsächliches GitHub-Release-Asset $tag bytegleich geprüft."
-} finally { Remove-QuickKeysPath -LiteralPath $work -AllowedRoot $paths.BuildRoot }

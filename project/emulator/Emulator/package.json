@@ -12,7 +12,6 @@
     "dev": "node server.js --watch",
     "test": "node runtime/runTests.js",
     "test:desktop": "node test/desktop-integration.test.js",
-    "test:installation": "pwsh -NoProfile -File launcher/Test-Installation.ps1",
     "verify:release": "node runtime/verifyRelease.js",
     "check:structure": "node runtime/checkStructure.js",
     "capture:preview": "node runtime/createPreview.js",
@@ -38,7 +37,6 @@
     "appId": "de.solvex.userappemulator",
     "productName": "K-UserAppEmulator",
     "buildVersion": "1.2",
-    "artifactName": "${productName}-Setup-${buildVersion}.${ext}",
     "icon": "assets/emulator-icon.ico",
     "afterPack": "runtime/setWindowsIcon.js",
     "asar": false,
@@ -71,23 +69,9 @@
     ],
     "win": {
       "target": [
-        "nsis"
+        "dir"
       ],
       "signAndEditExecutable": false
-    },
-    "nsis": {
-      "guid": "cbd4eef0-b369-5c3b-ae37-6ac22f50c2ad",
-      "differentialPackage": false,
-      "include": "assets/installer.nsh",
-      "oneClick": false,
-      "perMachine": false,
-      "allowToChangeInstallationDirectory": true,
-      "createDesktopShortcut": true,
-      "createStartMenuShortcut": true,
-      "shortcutName": "K-UserAppEmulator",
-      "uninstallDisplayName": "K-UserAppEmulator",
-      "installerIcon": "assets/emulator-icon.ico",
-      "uninstallerIcon": "assets/emulator-icon.ico"
     }
   },
   "engines": {
