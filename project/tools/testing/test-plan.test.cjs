@@ -7,23 +7,23 @@ const { tempDir } = require('./paths.cjs');
 const { readPlan, discoverTests, selectUnits, checkTestLayout } = require('./test-plan.cjs');
 
 const PASS = "require('node:test').test('besteht', () => {});\n";
-const PLAN = { version: 1, einheiten: { billard: ['project/src/billard/**'], wuerfel: ['project/src/wuerfel/*.js', 'app/**'] }, ignoriert: ['docs/**'] };
+const PLAN = { version: 1, einheiten: { billard: ['src/billard/**'], wuerfel: ['src/wuerfel/*.js', 'app/**'] }, ignoriert: ['docs/**'] };
 
-// Beispielbereich project/probe mit npm-Paket project/probe/project und Testplan in der Produktwurzel.
+// Beispielbereich project/probe, zugleich npm-Paket, mit Testplan in der Produktwurzel.
 function fakeArea(t, { plan = PLAN, scripts, extra = {} } = {}) {
   const root = tempDir('tools', { t, prefix: 'testplan-' });
   const area = path.join(root, 'project', 'probe');
-  const project = path.join(area, 'project');
-  const base = 'node ../../tools/test-runner.mjs probe';
+  const project = area;
+  const base = 'node ../tools/test-runner.mjs probe';
   const files = {
-    'project/package.json': JSON.stringify({ scripts: scripts ?? { test: base, 'test:changed': `${base} --stufe funktionen --geaendert`, 'test:acceptance': `${base} --stufe abnahme` } }),
+    'package.json': JSON.stringify({ scripts: scripts ?? { test: base, 'test:changed': `${base} --stufe funktionen --geaendert`, 'test:acceptance': `${base} --stufe abnahme` } }),
     'testplan.json': plan === null ? null : JSON.stringify(plan),
-    'project/tests/grundlagen/speichern.test.js': PASS,
-    'project/tests/grundtest/ablauf.test.cjs': PASS,
-    'project/tests/funktionen/billard/billard-regeln.test.js': PASS,
-    'project/tests/funktionen/wuerfel/wuerfel-regeln.test.mts': "import { test } from 'node:test'; const wurf: number = 6; test('besteht', () => {});\n",
-    'project/tests/abnahme/simulation.test.js': PASS,
-    'project/tests/hilfen/app.cjs': 'module.exports = {};\n',
+    'tests/grundlagen/speichern.test.js': PASS,
+    'tests/grundtest/ablauf.test.cjs': PASS,
+    'tests/funktionen/billard/billard-regeln.test.js': PASS,
+    'tests/funktionen/wuerfel/wuerfel-regeln.test.mts': "import { test } from 'node:test'; const wurf: number = 6; test('besteht', () => {});\n",
+    'tests/abnahme/simulation.test.js': PASS,
+    'tests/hilfen/app.cjs': 'module.exports = {};\n',
     ...extra,
   };
   for (const [file, content] of Object.entries(files)) {
@@ -68,15 +68,15 @@ test('Auswahl nach Änderung über den Baustein testauswahl; unbekannter Stand w
 test('Strukturprüfung erzwingt Stufenordner, Grundtest, Einheiten des Plans, Testorte und npm-Skripte', t => {
   assert.deepEqual(checkTestLayout('probe', { root: fakeArea(t).root }), []);
   const broken = fakeArea(t, {
-    plan: { version: 1, einheiten: { billard: ['project/src/billard/**'] } },
-    scripts: { test: 'node tools/runTests.js', 'test:changed': 'node ../../tools/test-runner.mjs probe --stufe funktionen --geaendert' },
-    extra: { 'project/tests/grundtest/ablauf.test.cjs': null, 'project/tests/backend/alt.test.js': PASS, 'project/tests/hilfen/vergessen.test.js': PASS },
+    plan: { version: 1, einheiten: { billard: ['src/billard/**'] } },
+    scripts: { test: 'node tools/runTests.js', 'test:changed': 'node ../tools/test-runner.mjs probe --stufe funktionen --geaendert' },
+    extra: { 'tests/grundtest/ablauf.test.cjs': null, 'tests/backend/alt.test.js': PASS, 'tests/hilfen/vergessen.test.js': PASS },
   });
   fs.rmSync(path.join(broken.project, 'tests', 'abnahme'), { recursive: true });
-  const problems = checkTestLayout('probe', { root: broken.root, files: ['project/probe/project/src/verstreut.test.js'] }).join('\n');
+  const problems = checkTestLayout('probe', { root: broken.root, files: ['project/probe/src/verstreut.test.js'] }).join('\n');
   for (const expected of [/tests\/backend: erlaubt sind nur/, /tests\/grundtest\/ fehlt/, /hilfen\/vergessen\.test\.js: Testhelfer/,
     /src\/verstreut\.test\.js: Testdateien liegen/, /funktionen\/wuerfel: Einheit fehlt in project\/probe\/testplan\.json/,
-    /Skript "test" muss "node \.\.\/\.\.\/tools\/test-runner\.mjs probe" ausführen/]) {
+    /Skript "test" muss "node \.\.\/tools\/test-runner\.mjs probe" ausführen/]) {
     assert.match(problems, expected);
   }
   assert.doesNotMatch(problems, /test:changed|test:acceptance/);

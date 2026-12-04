@@ -1,0 +1,121 @@
+name: MischWerk – Release
+# Release-Weg nach Standard: auf dem Bereichstag starten (Use workflow from: Tag mischwerk/v<Version>).
+# Prüft den Tag, führt den Prüfweg des Bereichs vollständig per workflow_call aus, führt die Abnahme (Stufe 4) in
+# Edge und Rhino aus und legt nur mit publish=true den GitHub-Release ohne Datei-Assets an.
+# Den Baustein release-stand nutzt der Tag-Job nicht: Die Version ist dreiteilig und liegt in userapp/package.json.
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Bereichstag, zum Beispiel mischwerk/v0.1.473; den Lauf auf genau diesem Tag starten
+        required: true
+        type: string
+      publish:
+        description: GitHub-Release veröffentlichen; ohne Haken nur Abnahmelauf
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ inputs.tag }}
+  cancel-in-progress: false
+jobs:
+  tag:
+    name: Bereichstag prüfen
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      RELEASE_TAG: ${{ inputs.tag }}
+    steps:
+      - name: Lauf auf dem Bereichstag verlangen
+        run: |
+          case "$RELEASE_TAG" in
+            mischwerk/v*) ;;
+            *) echo "Der Tag $RELEASE_TAG gehört nicht zum Bereich mischwerk." >&2; exit 1 ;;
+          esac
+          if [ "$GITHUB_REF" != "refs/tags/$RELEASE_TAG" ]; then
+            echo "Den Lauf auf dem Tag $RELEASE_TAG starten, damit Prüfung und Release denselben Stand nutzen." >&2
+            exit 1
+          fi
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Versionsstelle und Release-Notes am Tag prüfen
+        run: |
+          version="${RELEASE_TAG#mischwerk/v}"
+          actual="$(python3 -c "import json; print(json.load(open('project/mischwerk/userapp/package.json', encoding='utf-8'))['version'])")"
+          test "$version" = "$actual" || { echo "Tag $RELEASE_TAG passt nicht zur Appversion $actual." >&2; exit 1; }
+          first="$(head -n 1 project/mischwerk/docs/RELEASE_NOTES.md | tr -d '\r')"
+          case "$first" in
+            "MischWerk-UserApp $version"|"MischWerk-UserApp $version – "*) ;;
+            *) echo "Die erste Zeile von RELEASE_NOTES.md muss „MischWerk-UserApp $version“ lauten." >&2; exit 1 ;;
+          esac
+
+  check:
+    needs: tag
+    uses: ./.github/workflows/mischwerk-check.yml
+
+  acceptance:
+    name: Abnahme in Edge und Rhino (Stufe 4)
+    needs: tag
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - name: Reproduzierbare Zeilenenden verwenden
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: |
+            project/mischwerk/userapp/package-lock.json
+            project/emulator/Emulator/package-lock.json
+      # Rhino 1.9.1 der Abnahme braucht Java 11 oder neuer.
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5.7.0
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: App-Abhängigkeiten installieren
+        run: npm ci --ignore-scripts --prefix project/mischwerk/userapp
+      - name: Gemeinsame Emulator-Laufzeit installieren
+        run: npm ci --ignore-scripts --prefix project/emulator/Emulator
+      - name: Abnahme in Edge über den zentralen Emulator und in beiden Rhino-Engines
+        run: npm run test:acceptance --prefix project/mischwerk/userapp
+      - name: Unveränderten Bereichsstand bestätigen
+        run: git diff --exit-code -- project/mischwerk
+
+  publish:
+    name: GitHub-Release anlegen
+    if: inputs.publish
+    needs: [tag, check, acceptance]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    env:
+      RELEASE_TAG: ${{ inputs.tag }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Release mit Release-Notes ohne Datei-Assets anlegen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo 'Der Release existiert bereits; vorhandene Releases werden nicht ersetzt.' >&2
+            exit 1
+          fi
+          version="${RELEASE_TAG#mischwerk/v}"
+          gh release create "$RELEASE_TAG" --verify-tag --title "MischWerk-UserApp $version" --notes-file project/mischwerk/docs/RELEASE_NOTES.md --repo "$GITHUB_REPOSITORY"
+      - name: Veröffentlichten Release ohne Datei-Assets bestätigen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          count="$(gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets | length')"
+          test "$count" = 0 || { echo "Der Release $RELEASE_TAG enthält $count unerwartete Datei-Assets." >&2; exit 1; }

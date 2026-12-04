@@ -1,0 +1,81 @@
+name: Hall of Games – Release
+# Release-Weg nach Standard: auf dem Bereichstag starten (Use workflow from: Tag hall-of-games/v<Version>).
+# Prüft den Tag, führt den Prüfweg des Bereichs vollständig per workflow_call aus und legt nur mit publish=true
+# den GitHub-Release ohne Datei-Assets an. Eine Abnahme (Stufe 4) gibt es für die UserApp nicht.
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Bereichstag, zum Beispiel hall-of-games/v1.1; den Lauf auf genau diesem Tag starten
+        required: true
+        type: string
+      publish:
+        description: GitHub-Release veröffentlichen; ohne Haken nur Abnahmelauf
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ inputs.tag }}
+  cancel-in-progress: false
+jobs:
+  tag:
+    name: Bereichstag prüfen
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      RELEASE_TAG: ${{ inputs.tag }}
+    steps:
+      - name: Lauf auf dem Bereichstag verlangen
+        run: |
+          if [ "$GITHUB_REF" != "refs/tags/$RELEASE_TAG" ]; then
+            echo "Den Lauf auf dem Tag $RELEASE_TAG starten, damit Prüfung und Release denselben Stand nutzen." >&2
+            exit 1
+          fi
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Versionsstelle und Release-Notes am Tag prüfen (Baustein release-stand)
+        run: python3 -B project/tools/release_state.py --root . --area hall-of-games --tag "$RELEASE_TAG" --release
+      - name: Tag gegen die maßgebliche appVersion prüfen
+        run: |
+          version="${RELEASE_TAG#hall-of-games/v}"
+          configured="$(sed -n 's/^appVersion *= *//p' project/hall-of-games/src/backend/app.config | tr -d '\r')"
+          test "$version" = "$configured" || { echo "Tag $RELEASE_TAG passt nicht zu appVersion $configured." >&2; exit 1; }
+
+  check:
+    needs: tag
+    uses: ./.github/workflows/hall-of-games-check.yml
+
+  publish:
+    name: GitHub-Release anlegen
+    if: inputs.publish
+    needs: [tag, check]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    env:
+      RELEASE_TAG: ${{ inputs.tag }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Release mit Release-Notes ohne Datei-Assets anlegen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo 'Der Release existiert bereits; vorhandene Releases werden nicht ersetzt.' >&2
+            exit 1
+          fi
+          version="${RELEASE_TAG#hall-of-games/v}"
+          gh release create "$RELEASE_TAG" --verify-tag --title "Knuddels-UserApp HOG $version" --notes-file project/hall-of-games/docs/RELEASE_NOTES.md --repo "$GITHUB_REPOSITORY"
+      - name: Veröffentlichten Release ohne Datei-Assets bestätigen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          count="$(gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets | length')"
+          test "$count" = 0 || { echo "Der Release $RELEASE_TAG enthält $count unerwartete Datei-Assets." >&2; exit 1; }

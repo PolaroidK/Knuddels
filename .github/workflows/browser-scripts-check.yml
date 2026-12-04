@@ -1,32 +1,19 @@
-name: BrowserScripts prüfen und veröffentlichen
+name: BrowserScripts prüfen
 on:
   push:
-    branches: [main]
-    paths:
-      - 'project/browser-scripts/**'
-      - '.github/workflows/browser-scripts-check.yml'
+    branches: ['**']
+    paths: ['project/browser-scripts/**', '.github/workflows/browser-scripts-check.yml']
   pull_request:
-    paths:
-      - 'project/browser-scripts/**'
-      - '.github/workflows/browser-scripts-check.yml'
+    paths: ['project/browser-scripts/**', '.github/workflows/browser-scripts-check.yml']
+  workflow_call:
   workflow_dispatch:
-    inputs:
-      tag:
-        description: Bereichstag für den Release-Weg, zum Beispiel browser-scripts/v1.0; den Lauf auf genau diesem Tag starten
-        required: false
-        type: string
-      publish:
-        description: Auf dem Tag den GitHub-Release veröffentlichen; ohne Haken kein Release
-        type: boolean
-        default: false
 permissions:
   contents: read
 concurrency:
-  group: browser-scripts-${{ github.ref }}
-  cancel-in-progress: ${{ !startsWith(github.ref, 'refs/tags/') }}
+  group: browser-scripts-check-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   verify:
-    if: ${{ !startsWith(github.ref, 'refs/tags/browser-scripts/v') }}
     runs-on: windows-latest
     timeout-minutes: 15
     steps:
@@ -46,58 +33,3 @@ jobs:
       - run: npm run test:browser --prefix project/browser-scripts
       - run: npm audit --prefix project/browser-scripts --audit-level=moderate
       - run: git diff --exit-code -- project/browser-scripts
-  release:
-    # Release nur manuell per workflow_dispatch auf dem Tag; Tag-Pushes starten keinen Lauf.
-    if: github.event_name == 'workflow_dispatch' && inputs.publish && startsWith(github.ref, 'refs/tags/browser-scripts/v') && github.ref_name == inputs.tag
-    runs-on: windows-latest
-    timeout-minutes: 20
-    permissions:
-      contents: write
-    steps:
-      - run: git config --global core.autocrlf false
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
-        with:
-          node-version: 24
-          cache: npm
-          cache-dependency-path: project/browser-scripts/package-lock.json
-      - name: Tag und Produktversionen vergleichen
-        shell: bash
-        run: |
-          node -e "const v=Object.values(require('./project/browser-scripts/package.json').userscriptVersions);if(v.some(e=>'browser-scripts/v'+e.version!==process.env.GITHUB_REF_NAME))throw new Error('Tag und Produktversion weichen ab: '+process.env.GITHUB_REF_NAME)"
-      - name: Vollständige Prüfung des Versionsstands
-        shell: bash
-        run: |
-          set -euo pipefail
-          npm ci --ignore-scripts --prefix project/browser-scripts
-          npm run check:structure --prefix project/browser-scripts
-          npm run check:dist --prefix project/browser-scripts
-          npm test --prefix project/browser-scripts
-          npm run test:browser --prefix project/browser-scripts
-          npm audit --prefix project/browser-scripts --audit-level=moderate
-          git diff --exit-code -- project/browser-scripts
-      - name: Geprüfte Scriptdateien veröffentlichen
-        env:
-          GH_TOKEN: ${{ github.token }}
-        shell: bash
-        run: |
-          set -euo pipefail
-          version="${GITHUB_REF_NAME#browser-scripts/v}"
-          mapfile -t scripts < <(node project/browser-scripts/build.mjs --list | sed 's#^#project/browser-scripts/#')
-          notes=project/browser-scripts/docs/RELEASE_NOTES.md
-          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
-            gh release edit "$GITHUB_REF_NAME" --title "BrowserScripts $version" --notes-file "$notes" --target "$GITHUB_SHA"
-            gh release upload "$GITHUB_REF_NAME" "${scripts[@]}" --clobber
-          else
-            gh release create "$GITHUB_REF_NAME" --verify-tag --title "BrowserScripts $version" --notes-file "$notes" "${scripts[@]}"
-          fi
-      - name: Veröffentlichte Scriptdateien mit den geprüften abgleichen (Baustein release-abgleich)
-        env:
-          GITHUB_TOKEN: ${{ github.token }}
-        shell: bash
-        run: |
-          set -euo pipefail
-          mapfile -t scripts < <(node project/browser-scripts/build.mjs --list | sed 's#^#project/browser-scripts/#')
-          python -B project/tools/release_assets.py --repo "$GITHUB_REPOSITORY" --tag "$GITHUB_REF_NAME" "${scripts[@]}"

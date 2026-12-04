@@ -13,16 +13,13 @@ function checkAreaName(area) {
   return area;
 }
 
-// Arbeitsverzeichnis eines Bereichs ist der Ort seiner package.json: project/<bereich>/project oder,
-// bei dokumentierter tieferer Ebene (etwa mischwerk/project/userapp), der einzige direkte Unterordner damit.
+// Arbeitsverzeichnis eines Bereichs ist der Ort seiner package.json: die Bereichswurzel project/<bereich>/ selbst
+// oder, bei dokumentierter tieferer Ebene (etwa mischwerk/userapp), der einzige direkte Unterordner damit.
 function findProjectRoot(areaRoot) {
-  const inner = path.join(areaRoot, 'project');
-  if (fs.existsSync(path.join(inner, 'package.json'))) return inner;
-  const candidates = fs.existsSync(inner)
-    ? fs.readdirSync(inner, { withFileTypes: true })
-      .filter(entry => entry.isDirectory() && fs.existsSync(path.join(inner, entry.name, 'package.json')))
-      .map(entry => path.join(inner, entry.name))
-    : [];
+  if (fs.existsSync(path.join(areaRoot, 'package.json'))) return areaRoot;
+  const candidates = fs.readdirSync(areaRoot, { withFileTypes: true })
+    .filter(entry => entry.isDirectory() && fs.existsSync(path.join(areaRoot, entry.name, 'package.json')))
+    .map(entry => path.join(areaRoot, entry.name));
   return candidates.length === 1 ? candidates[0] : null;
 }
 
@@ -33,6 +30,18 @@ function chosenProjectRoot(areaRoot, projectRoot) {
     throw new Error(`Kein npm-Paket des Bereichs: ${resolved}`);
   }
   return resolved;
+}
+
+// Gemeinsame Bezüge desselben Repositorys, unabhängig vom Bereich: die Emulator-Laufzeit des Bereichs emulator
+// und die unveränderten Knuddels-Referenzen unter project/extern/. Nur Repositorys mit diesen Bereichen haben sie.
+function repositoryPaths({ root = REPOSITORY_ROOT } = {}) {
+  const repositoryRoot = path.resolve(root);
+  const externRoot = path.join(repositoryRoot, 'project', 'extern');
+  return {
+    emulatorRoot: path.join(repositoryRoot, 'project', 'emulator', 'Emulator'),
+    externRoot,
+    apiReferenceRoot: path.join(externRoot, 'referenz'),
+  };
 }
 
 // Feste Orte eines Bereichs. projectRoot ist das gewählte npm-Paket oder, ohne Wahl, das einzige Paket des
@@ -52,10 +61,7 @@ function areaPaths(area, { root = REPOSITORY_ROOT, projectRoot = null } = {}) {
     buildRoot,
     distRoot: path.join(buildRoot, 'dist'),
     testTempRoot: path.join(buildRoot, 'test-temp'),
-    // Gemeinsame Bezüge desselben Repositorys: Emulator-Laufzeit und Knuddels-API-Referenzen.
-    emulatorRoot: path.join(repositoryRoot, 'project', 'emulator', 'project', 'Emulator'),
-    apiRoot: path.join(repositoryRoot, 'project', 'api'),
-    apiReferenceRoot: path.join(repositoryRoot, 'project', 'api', 'referenz'),
+    ...repositoryPaths({ root: repositoryRoot }),
   };
 }
 
@@ -97,4 +103,4 @@ function tempDir(area, { t, prefix = 'test-', root = REPOSITORY_ROOT } = {}) {
   return directory;
 }
 
-module.exports = { REPOSITORY_ROOT, areaPaths, removeBuildPath, tempDir };
+module.exports = { REPOSITORY_ROOT, areaPaths, repositoryPaths, removeBuildPath, tempDir };

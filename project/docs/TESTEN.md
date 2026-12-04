@@ -8,7 +8,7 @@ Getestet wird nur das Allernötigste (`common_standard.prompt.testing_standard`)
 
 ## Stufen und Ordner
 
-Alle Pfade gelten relativ zum Arbeitsverzeichnis des Bereichs, also zum Ort seiner `package.json` (meist `project/<bereich>/project`, bei MischWerk `project/mischwerk/userapp`).
+Alle Pfade gelten relativ zum Arbeitsverzeichnis des Bereichs, also zum Ort seiner `package.json` (meist die Bereichswurzel `project/<bereich>/`, bei MischWerk `project/mischwerk/userapp`).
 
 | Ordner | Stufe | Läuft |
 | --- | --- | --- |
@@ -58,7 +58,7 @@ Geänderte Dateien sind `git diff <git-ref>...HEAD` zuzüglich geänderter und n
 
 `project/tools/testing/` enthält, nutzbar aus CommonJS und ESM:
 
-- `paths.cjs`: `areaPaths(bereich)` mit Arbeitsverzeichnis, `build/<bereich>/`, `dist`, Emulator und API; `tempDir(bereich, { t })` mit Aufräumen nach dem Test; `removeBuildPath(bereich, ziel)` löscht nur unter `build/<bereich>/` und folgt keinen Verknüpfungen.
+- `paths.cjs`: `areaPaths(bereich)` mit Arbeitsverzeichnis, `build/<bereich>/`, `dist` sowie den Orten aus `repositoryPaths()`: Emulator-Laufzeit `project/emulator/Emulator`, `project/extern` und Signaturreferenzen `project/extern/referenz` (die UserApps lesen sie über `project/tools/userapp-paths.cjs`); `tempDir(bereich, { t })` mit Aufräumen nach dem Test; `removeBuildPath(bereich, ziel)` löscht nur unter `build/<bereich>/` und folgt keinen Verknüpfungen.
 - `clock.cjs`: `createClock()` mit `Date`, Timern und `advance(ms)` statt echter Wartezeit.
 - `version-gate.cjs`: `defineVersionGateTest(adapter)` prüft das Versionstor einer UserApp am echten AppRunner auf einer Kopie ihres gebauten Stands.
 

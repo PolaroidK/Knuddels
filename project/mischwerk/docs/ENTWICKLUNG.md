@@ -75,11 +75,11 @@ Den Aufnahmeweg der Vorschaubilder beschreibt [VORSCHAU.md](VORSCHAU.md).
 
 ## Version und Release
 
-Version und Build stehen im [App-Paket](../userapp/package.json). Der Tag `mischwerk/v<Version>` löst ausschließlich den Release dieses Bereichs aus und muss zur Version im App-Paket passen. Der Release verweist auf die geprüften Quellen; der persönliche Uploadstand wird gesondert gebaut und freigegeben.
+Version und Build stehen im [App-Paket](../userapp/package.json). Der Release-Weg `.github/workflows/mischwerk-release.yml` startet nur manuell per `workflow_dispatch` auf dem Tag `mischwerk/v<Version>` mit den Eingaben `tag` und `publish`; der Tag muss zur Version im App-Paket und zur ersten Zeile der Release-Notes passen. Er führt den Prüfweg per `workflow_call` vollständig aus, danach die Abnahme, und legt nur mit `publish` den GitHub-Release ohne Dateianhänge an; ein vorhandener Release bleibt unverändert. Der Release verweist auf die geprüften Quellen; der persönliche Uploadstand wird gesondert gebaut und freigegeben.
 
 ## CI
 
-`.github/workflows/mischwerk-check.yml` führt unter Windows mit Node.js 24 die reproduzierbare Installation mit npm, die Abhängigkeitsprüfung, `check:structure`, `check:dist`, `npm test` und die Funktionstests der geänderten Einheiten aus. Die Abnahme in Edge und Rhino läuft nur am Versionstag vor dem Release in `.github/workflows/mischwerk-release.yml`; Paketprüfungen laufen lokal.
+`.github/workflows/mischwerk-check.yml` läuft bei Pushes auf allen Branches, bei Pull Requests, bei Aufrufen per `workflow_call` aus dem Release-Weg sowie manuell und führt unter Windows mit Node.js 24 die reproduzierbare Installation mit npm, die Abhängigkeitsprüfung, `check:structure`, `check:dist`, `npm test` und die Funktionstests der geänderten Einheiten aus. Die Abnahme in Edge und Rhino läuft nur im Release-Weg `.github/workflows/mischwerk-release.yml`; Paketprüfungen laufen lokal.
 
 ## Anbindungen
 

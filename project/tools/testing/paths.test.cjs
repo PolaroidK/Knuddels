@@ -2,31 +2,53 @@ const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const { REPOSITORY_ROOT, areaPaths, removeBuildPath, tempDir } = require('./paths.cjs');
+const { REPOSITORY_ROOT, areaPaths, repositoryPaths, removeBuildPath, tempDir } = require('./paths.cjs');
 
 // Werkzeugtests schreiben nur unter build/tools/test-temp/.
 function fakeRepository(t) {
   const root = tempDir('tools', { t, prefix: 'pfade-' });
-  fs.mkdirSync(path.join(root, 'project', 'flach', 'project'), { recursive: true });
-  fs.writeFileSync(path.join(root, 'project', 'flach', 'project', 'package.json'), '{}');
-  fs.mkdirSync(path.join(root, 'project', 'tief', 'project', 'userapp'), { recursive: true });
-  fs.writeFileSync(path.join(root, 'project', 'tief', 'project', 'userapp', 'package.json'), '{}');
+  fs.mkdirSync(path.join(root, 'project', 'flach', 'web'), { recursive: true });
+  fs.writeFileSync(path.join(root, 'project', 'flach', 'package.json'), '{}');
+  fs.writeFileSync(path.join(root, 'project', 'flach', 'web', 'package.json'), '{}');
+  fs.mkdirSync(path.join(root, 'project', 'tief', 'userapp'), { recursive: true });
+  fs.writeFileSync(path.join(root, 'project', 'tief', 'userapp', 'package.json'), '{}');
+  fs.mkdirSync(path.join(root, 'project', 'mehrdeutig', 'eins'), { recursive: true });
+  fs.mkdirSync(path.join(root, 'project', 'mehrdeutig', 'zwei'), { recursive: true });
+  fs.writeFileSync(path.join(root, 'project', 'mehrdeutig', 'eins', 'package.json'), '{}');
+  fs.writeFileSync(path.join(root, 'project', 'mehrdeutig', 'zwei', 'package.json'), '{}');
+  fs.mkdirSync(path.join(root, 'project', 'ohne', 'src'), { recursive: true });
   return root;
 }
 
-test('areaPaths findet das npm-Arbeitsverzeichnis auch eine Ebene tiefer und bildet build/<bereich>/', t => {
+test('areaPaths nimmt zuerst die Bereichswurzel, sonst ein eindeutiges Paket eine Ebene tiefer, und bildet build/<bereich>/', t => {
   const root = fakeRepository(t);
-  assert.equal(areaPaths('flach', { root }).projectRoot, path.join(root, 'project', 'flach', 'project'));
-  assert.equal(areaPaths('tief', { root }).projectRoot, path.join(root, 'project', 'tief', 'project', 'userapp'));
+  // Die package.json der Bereichswurzel geht einem Unterpaket wie web/ vor.
+  assert.equal(areaPaths('flach', { root }).projectRoot, path.join(root, 'project', 'flach'));
+  assert.equal(areaPaths('tief', { root }).projectRoot, path.join(root, 'project', 'tief', 'userapp'));
+  // Ohne package.json in der Wurzel und ohne genau ein Unterpaket gibt es kein Arbeitsverzeichnis.
+  assert.equal(areaPaths('mehrdeutig', { root }).projectRoot, null);
+  assert.equal(areaPaths('ohne', { root }).projectRoot, null);
   assert.equal(areaPaths('flach', { root }).testTempRoot, path.join(root, 'build', 'flach', 'test-temp'));
   // Ausdrücklich gewähltes Paket (Arbeitsverzeichnis von npm run) muss im Bereich liegen und package.json haben.
   const web = path.join(root, 'project', 'flach', 'web');
-  fs.mkdirSync(web);
-  fs.writeFileSync(path.join(web, 'package.json'), '{}');
   assert.equal(areaPaths('flach', { root, projectRoot: web }).projectRoot, web);
-  assert.throws(() => areaPaths('flach', { root, projectRoot: path.join(root, 'project', 'tief', 'project', 'userapp') }), /Kein npm-Paket des Bereichs/);
+  assert.throws(() => areaPaths('flach', { root, projectRoot: path.join(root, 'project', 'tief', 'userapp') }), /Kein npm-Paket des Bereichs/);
   assert.throws(() => areaPaths('fehlt', { root }), /Bereich fehlt/);
   assert.throws(() => areaPaths('../flach', { root }), /Ungültiger Bereichsname/);
+});
+
+test('repositoryPaths liefert Emulator-Laufzeit und Knuddels-Referenzen am abgeflachten Ort, auch über areaPaths', t => {
+  const root = fakeRepository(t);
+  const erwartet = {
+    emulatorRoot: path.join(root, 'project', 'emulator', 'Emulator'),
+    externRoot: path.join(root, 'project', 'extern'),
+    apiReferenceRoot: path.join(root, 'project', 'extern', 'referenz'),
+  };
+  assert.deepEqual(repositoryPaths({ root }), erwartet);
+  const bereich = areaPaths('flach', { root });
+  for (const [name, ort] of Object.entries(erwartet)) assert.equal(bereich[name], ort);
+  assert.equal('apiRoot' in bereich, false);
+  assert.equal(repositoryPaths().emulatorRoot, path.join(REPOSITORY_ROOT, 'project', 'emulator', 'Emulator'));
 });
 
 test('tempDir legt einen eigenen Ordner unter build/<bereich>/test-temp an und räumt ihn nach dem Test auf', async t => {

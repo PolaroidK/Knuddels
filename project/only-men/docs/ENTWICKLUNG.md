@@ -81,7 +81,9 @@ Der Tag dieses Bereichs lautet `only-men/v<Version>`, aktuell `only-men/v1.0`; d
 
 ## CI
 
-Der Workflow `.github/workflows/only-men-check.yml` läuft bei Änderungen an `project/only-men/**`, `project/emulator/**`, `project/extern/**`, `project/tools/userapp-**`, am gemeinsamen Testrunner `project/tools/test-runner.mjs` mit `project/tools/testing/**` und an der eigenen Workflow-Datei sowie für den Tag `only-men/v*`. Er initialisiert die API-Referenzen, installiert App und Emulator-Laufzeit aus den Lockdateien, prüft Abhängigkeiten, Struktur und Dist-Bytegleichheit, führt `npm test` sowie die Funktionstests der geänderten Einheiten (`test:changed` gegen den vorigen Stand) aus und bestätigt mit `git diff --exit-code -- project/only-men` einen unveränderten Build. Es werden keine Secrets benötigt und keine Actions-Artefakte hochgeladen.
+Der Workflow `.github/workflows/only-men-check.yml` läuft bei Pushes auf allen Branches und in Pull Requests mit Änderungen an `project/only-men/**`, `project/emulator/Emulator/**`, `project/extern/**`, `project/tools/userapp-**`, am gemeinsamen Testrunner `project/tools/test-runner.mjs` mit `project/tools/testing/**` und an der eigenen Workflow-Datei, außerdem manuell und per `workflow_call` aus dem Release-Weg `.github/workflows/only-men-release.yml`. Er initialisiert die API-Referenzen, installiert App und Emulator-Laufzeit aus den Lockdateien, prüft Abhängigkeiten, Struktur und Dist-Bytegleichheit, führt `npm test` sowie die Funktionstests der geänderten Einheiten (`test:changed` gegen den vorigen Stand) aus und bestätigt mit `git diff --exit-code -- project/only-men` einen unveränderten Build. Es werden keine Secrets benötigt und keine Actions-Artefakte hochgeladen.
+
+Der Release-Weg startet nur manuell per `workflow_dispatch` auf dem Tag `only-men/v<Version>` mit den Eingaben `tag` und `publish`. Er prüft Tag, `appVersion` und Release-Notes, führt den Prüfweg vollständig aus und legt nur mit `publish` den GitHub-Release ohne Datei-Assets an; ein vorhandener Release bleibt unverändert.
 
 ## Emulator
 

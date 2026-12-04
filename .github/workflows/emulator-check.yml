@@ -1,36 +1,19 @@
-name: K-UserAppEmulator prüfen und paketieren
+name: K-UserAppEmulator prüfen
 on:
   push:
-    branches: [main]
-    paths:
-      - 'project/emulator/**'
-      - 'project/extern/**'
-      - 'project/tools/windows-release/Test-WindowsInstaller.ps1'
-      - '.github/workflows/emulator-check.yml'
+    branches: ['**']
+    paths: ['project/emulator/**', 'project/extern/**', 'project/tools/windows-release/Test-WindowsInstaller.ps1', '.github/workflows/emulator-check.yml']
   pull_request:
-    paths:
-      - 'project/emulator/**'
-      - 'project/extern/**'
-      - 'project/tools/windows-release/Test-WindowsInstaller.ps1'
-      - '.github/workflows/emulator-check.yml'
+    paths: ['project/emulator/**', 'project/extern/**', 'project/tools/windows-release/Test-WindowsInstaller.ps1', '.github/workflows/emulator-check.yml']
+  workflow_call:
   workflow_dispatch:
-    inputs:
-      tag:
-        description: Bereichstag für den Release-Weg, zum Beispiel emulator/v1.0; den Lauf auf genau diesem Tag starten
-        required: false
-        type: string
-      publish:
-        description: Auf dem Tag den GitHub-Release veröffentlichen; ohne Haken kein Release
-        type: boolean
-        default: false
 permissions:
   contents: read
 concurrency:
-  group: emulator-check-${{ github.ref }}
-  cancel-in-progress: ${{ !startsWith(github.ref, 'refs/tags/') }}
+  group: emulator-check-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   windows:
-    if: ${{ !startsWith(github.ref, 'refs/tags/emulator/v') }}
     runs-on: windows-latest
     timeout-minutes: 60
     defaults:
@@ -83,74 +66,3 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw 'Der Build hat Quelldateien des Bereichs verändert.' }
           $untracked = git status --porcelain --untracked-files=all -- project/emulator
           if ($untracked) { throw "Der Build hat Dateien im Bereich erzeugt: $untracked" }
-  release:
-    # Release nur manuell per workflow_dispatch auf dem Tag; Tag-Pushes starten keinen Lauf.
-    if: github.event_name == 'workflow_dispatch' && inputs.publish && startsWith(github.ref, 'refs/tags/emulator/v') && github.ref_name == inputs.tag
-    runs-on: windows-latest
-    timeout-minutes: 60
-    permissions:
-      contents: write
-    defaults:
-      run:
-        shell: pwsh
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          fetch-depth: 0
-          persist-credentials: false
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
-        with:
-          node-version: 24
-          cache: npm
-          cache-dependency-path: project/emulator/Emulator/package-lock.json
-      - name: Eindeutige temporäre Testpfade unter build/emulator vorbereiten
-        run: |
-          $testRoot = Join-Path $env:GITHUB_WORKSPACE 'build/emulator/test-work'
-          New-Item -ItemType Directory -Path $testRoot -Force | Out-Null
-          "TEMP=$testRoot" >> $env:GITHUB_ENV
-          "TMP=$testRoot" >> $env:GITHUB_ENV
-      - run: npm ci --prefix project/emulator/Emulator
-      - name: Electron-Binary laden (das Paket besitzt kein Postinstall)
-        run: node project/emulator/Emulator/node_modules/electron/install.js
-      - name: Sicherheitsprüfung, Struktur, Laufzeit und Paketgrenzen prüfen
-        run: |
-          node --test project/emulator/tools/audit-dependencies.test.mjs
-          if ($LASTEXITCODE -ne 0) { throw 'Audit-Prüfung fehlgeschlagen.' }
-          node project/emulator/tools/audit-dependencies.mjs
-          if ($LASTEXITCODE -ne 0) { throw 'Sicherheitsprüfung fehlgeschlagen.' }
-          npm run check:structure --prefix project/emulator/Emulator
-          if ($LASTEXITCODE -ne 0) { throw 'Strukturprüfung fehlgeschlagen.' }
-          npm run test:build --prefix project/emulator/Emulator
-          if ($LASTEXITCODE -ne 0) { throw 'Buildvertrag fehlgeschlagen.' }
-          npm test --prefix project/emulator/Emulator
-          if ($LASTEXITCODE -ne 0) { throw 'Laufzeittests fehlgeschlagen.' }
-      - uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5.4.0
-        with:
-          global-json-file: project/emulator/global.json
-      - name: MSI aus dem Stand des Tags bauen, Installation, Update und Deinstallation prüfen (Baustein windows-release)
-        run: ./project/tools/windows-release/Test-WindowsInstaller.ps1 -Bereich emulator
-      - name: Verpacktes Programmverzeichnis der MSI prüfen (Server und Desktop-Anwendung)
-        run: |
-          node project/emulator/Emulator/test/packaged-release.test.js
-          if ($LASTEXITCODE -ne 0) { throw 'Paketprüfung fehlgeschlagen.' }
-          $env:EMULATOR_TEST_EXECUTABLE = Join-Path $env:GITHUB_WORKSPACE 'build/emulator/desktop-package/win-unpacked/K-UserAppEmulator.exe'
-          npm run test:desktop --prefix project/emulator/Emulator
-          if ($LASTEXITCODE -ne 0) { throw 'Desktopprüfung fehlgeschlagen.' }
-      - name: Unveränderte Quelldateien des Bereichs bestätigen
-        run: |
-          git diff --exit-code -- project/emulator
-          if ($LASTEXITCODE -ne 0) { throw 'Der Build hat Quelldateien des Bereichs verändert.' }
-      - name: Geprüfte MSI am Versionstag veröffentlichen
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: ./project/emulator/tools/Publish-GitHubRelease.ps1
-      - name: Veröffentlichte Assets mit der geprüften MSI abgleichen (Baustein release-abgleich)
-        env:
-          GITHUB_TOKEN: ${{ github.token }}
-          RELEASE_TAG: ${{ inputs.tag }}
-        run: |
-          [xml]$props = Get-Content -LiteralPath project/emulator/Directory.Build.props -Raw
-          $version = $props.Project.PropertyGroup.Version
-          $asset = $props.Project.PropertyGroup.ReleaseAsset.Replace('$(Version)', $version)
-          python -B project/tools/release_assets.py --repo $env:GITHUB_REPOSITORY --tag $env:RELEASE_TAG "build/emulator/installer-abnahme/$version/$asset"
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

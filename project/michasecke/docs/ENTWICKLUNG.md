@@ -150,10 +150,15 @@ zunächst den erzeugten FTP-Kandidaten, führt Grundlagen, Grundtest und die Fun
 der geänderten Einheiten aus und bestätigt danach mit
 `git diff --exit-code -- project/michasecke` den reproduzierten Stand. Alle
 npm-Aufrufe und Cachepfade verwenden `project/michasecke`. Der Workflow läuft
-nur bei Änderungen an diesem Bereich, an `project/emulator`, `project/extern`,
+bei Pushes auf allen Branches und in Pull Requests nur bei Änderungen an diesem Bereich, an
+`project/emulator/Emulator`, `project/extern`,
 `project/tools/userapp-**`, am gemeinsamen Testrunner `project/tools/test-runner.mjs`
 und `project/tools/testing/**` oder an der eigenen Workflow-Datei
-(`.github/workflows/michasecke-check.yml`). Der CI-Badge im
+(`.github/workflows/michasecke-check.yml`), außerdem manuell und per `workflow_call`
+aus dem Release-Weg `.github/workflows/michasecke-release.yml`. Dieser startet nur manuell per
+`workflow_dispatch` auf dem Tag `michasecke/v<Version>` mit den Eingaben `tag` und `publish`, prüft
+Tag, `appVersion` und Release-Notes, führt den Prüfweg vollständig aus und legt nur mit `publish`
+den GitHub-Release ohne Datei-Assets an; ein vorhandener Release bleibt unverändert. Der CI-Badge im
 [Überblick](../UEBERBLICK.md) zeigt den letzten Lauf dieses Workflows, der
 ausschließlich diesen Bereich prüft.
 

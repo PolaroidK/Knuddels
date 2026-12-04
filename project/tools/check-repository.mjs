@@ -285,13 +285,18 @@ for (const name of workflows) {
   if (retention < uploads) fail(`${name}: jeder Artefakt-Upload benötigt retention-days: 1.`);
   const permissions = /^permissions:\n((?:[ \t]+.*\n)+)/m.exec(content);
   if (!permissions || !/^\s+contents:\s*read\s*$/m.test(permissions[1])) fail(`${name}: Standardrechte permissions.contents müssen read sein.`);
-  if (owner && /\bpaths\s*:/.test(content) && !new RegExp(`^\\s+-\\s+'project/${owner}/[^']*'\\s*$`, 'm').test(content)) fail(`${name}: Pfadfilter für project/${owner}/ fehlt.`);
+  // Pfadfilter in der Inline-Form des Standards (paths: ['a', 'b']) oder als Liste mit einem Eintrag je Zeile.
+  const filters = [...content.matchAll(/^    paths:[ \t]*(?:\[([^\]\n]*)\][ \t]*\n|\n((?:      - .*\n)+))/gm)]
+    .map(match => (match[1] !== undefined ? match[1].split(',') : match[2].split('\n').map(line => line.trim().replace(/^- /, '')))
+      .map(item => item.trim()).filter(Boolean));
+  const quoted = filters.every(filter => filter.every(item => /^'[^']+'$/.test(item)));
+  const entriesOf = filter => filter.map(item => item.slice(1, -1));
+  if (owner && /\bpaths\s*:/.test(content) && !filters.some(filter => entriesOf(filter).some(entry => entry.startsWith(`project/${owner}/`)))) fail(`${name}: Pfadfilter für project/${owner}/ fehlt.`);
   if (!/^concurrency:/m.test(content)) fail(`${name}: concurrency auf Workflow-Ebene fehlt.`);
   // Ein Bereich reagiert nur auf seine Eingaben und seine eigene Workflow-Datei. Regeldatei und fremde Workflows prüft die Stammprüfung.
   if (owner) {
-    const filters = [...content.matchAll(/^    paths:\n((?:      - .*\n)+)/gm)].map(match => match[1]);
     for (const filter of filters) {
-      const entries = [...filter.matchAll(/- '([^']+)'/g)].map(match => match[1]);
+      const entries = entriesOf(filter);
       if (!entries.includes(`${workflowDir}/${name}`)) fail(`${name}: Pfadfilter für die eigene Workflow-Datei fehlt.`);
       for (const entry of entries) {
         if (entry === 'agent-rules.json' || entry === '**' || (entry.startsWith('.github/') && entry !== `${workflowDir}/${name}`)) {
@@ -299,8 +304,8 @@ for (const name of workflows) {
         }
       }
     }
-    if (filters.length > 1 && new Set(filters).size !== 1) fail(`${name}: Pfadfilter für push und pull_request weichen voneinander ab.`);
-    if (filters.length !== (content.match(/\bpaths\s*:/g) || []).length) fail(`${name}: Pfadfilter sind nicht in der einheitlichen Listenform geschrieben.`);
+    if (filters.length > 1 && new Set(filters.map(filter => filter.join(','))).size !== 1) fail(`${name}: Pfadfilter für push und pull_request weichen voneinander ab.`);
+    if (!quoted || filters.length !== (content.match(/\bpaths\s*:/g) || []).length) fail(`${name}: Pfadfilter sind nicht in Listen- oder Inline-Form mit einfachen Anführungszeichen geschrieben.`);
   }
 }
 // Die Artefaktbereinigung startet genau nach den Workflows, die Artefakte hochladen.

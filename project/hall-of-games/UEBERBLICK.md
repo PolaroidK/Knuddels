@@ -98,7 +98,7 @@ npm run emulator --prefix project/hall-of-games
 Remove-Item Env:HOG_BUG_RECEIVER_CONFIG
 ```
 
-Quellen, Tests, Werkzeuge und Fachanleitungen liegen unter `project/hall-of-games/`; der FTP-Kandidat entsteht unter `build/hall-of-games/dist/`. Der Workflow `hall-of-games-check.yml` prüft Struktur, Reproduzierbarkeit und Tests nach dem gemeinsamen Testmodell mit synthetischem Empfänger; ein Versionstag `hall-of-games/v<Version>` legt zusätzlich den GitHub-Release ohne Dateianhänge an.
+Quellen, Tests, Werkzeuge und Fachanleitungen liegen unter `project/hall-of-games/`; der FTP-Kandidat entsteht unter `build/hall-of-games/dist/`. Der Workflow `hall-of-games-check.yml` prüft Struktur, Reproduzierbarkeit und Tests nach dem gemeinsamen Testmodell mit synthetischem Empfänger; der manuell auf dem Versionstag `hall-of-games/v<Version>` gestartete Release-Weg `hall-of-games-release.yml` legt den GitHub-Release ohne Dateianhänge an.
 
 ## Hilfe und Mitwirken
 

@@ -48,7 +48,7 @@
         },
         {
           "path": "project/tools/test-runner.test.mjs",
-          "sha256": "48d1b90957815c01efd7b5e2dbf95c38399f4dcb87f2b7a6fd2f03efeec1491f"
+          "sha256": "e92b53c83a28d17821c236c064e827c031a0f73cad358e7a14f114dc9638c212"
         },
         {
           "path": "project/tools/testing/clock.cjs",
@@ -60,11 +60,11 @@
         },
         {
           "path": "project/tools/testing/paths.cjs",
-          "sha256": "12fad79c2ce42942e5d735e3c86d1da1ced9881189acd2e19a339ad95093cef1"
+          "sha256": "c2e01938af770c337bf38c044f9a705c1662f49f7e068918182883a40055cad2"
         },
         {
           "path": "project/tools/testing/paths.test.cjs",
-          "sha256": "ef77354d39972fb570aa7c71535da77e127ebd0eff04b9b7c09831bcdaff81f3"
+          "sha256": "04df63e741fe7b58a4193b0fdc7ee20ba7dd6666e772c5901beaa60d2e73d9c7"
         },
         {
           "path": "project/tools/testing/test-plan.cjs",
@@ -72,7 +72,7 @@
         },
         {
           "path": "project/tools/testing/test-plan.test.cjs",
-          "sha256": "eda2cbf31188f417630a19d4c3408843106077b728f7e720aa4b54bbed481c2a"
+          "sha256": "c38127e6d11b633418527cf961d6da520c33a26fb15b681e49fb074e63b40d82"
         }
       ]
     },
@@ -110,11 +110,11 @@
       "files": [
         {
           "path": "project/tools/check_repository.py",
-          "sha256": "578dc27737ee50beb9780d0a898a606d02b9c681577ec0767c3e2b6f2f08ae7d"
+          "sha256": "161fb10addf25ba09473198018f8cc41ed446c7348aa193873143e0e26ed97f3"
         },
         {
           "path": "project/tools/test_check_repository.py",
-          "sha256": "b774e74e0f3eb0e3ba7219d9d48c52e5639fbae2250eb132cd458932ef2c8ed7"
+          "sha256": "a0911078ee312050b48c064a76fa056d12fda2a90b1c4be3e43fafb1a9dc1610"
         }
       ]
     },

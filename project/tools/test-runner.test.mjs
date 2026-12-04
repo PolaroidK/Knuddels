@@ -5,12 +5,12 @@ import path from 'node:path';
 import { parseArguments, run } from './test-runner.mjs';
 import { tempDir } from './testing/paths.cjs';
 
-// Beispielbereich project/probe mit Paket project/probe/project; der Grundtest schreibt seinen TEMP-Ort, damit der Lauf ihn prüfen kann.
+// Beispielbereich project/probe, zugleich npm-Paket; der Grundtest schreibt seinen TEMP-Ort, damit der Lauf ihn prüfen kann.
 function fakeArea(t, { failing = false } = {}) {
   const root = tempDir('tools', { t, prefix: 'runner-' });
-  const project = path.join(root, 'project', 'probe', 'project');
+  const project = path.join(root, 'project', 'probe');
   fs.mkdirSync(project, { recursive: true });
-  fs.writeFileSync(path.join(root, 'project', 'probe', 'testplan.json'), JSON.stringify({ version: 1, einheiten: { billard: ['project/src/billard/**'] } }));
+  fs.writeFileSync(path.join(project, 'testplan.json'), JSON.stringify({ version: 1, einheiten: { billard: ['src/billard/**'] } }));
   const files = {
     'package.json': '{}',
     'tests/grundlagen/basis.test.js': `require('node:test').test('besteht', () => { require('node:assert').ok(${!failing}); });\n`,
@@ -54,8 +54,8 @@ test('nicht auflösbarer Vergleichsstand wählt alle Funktionstests, fehlende ve
   assert.equal(await run(['probe', '--stufe', 'funktionen', '--geaendert', 'gibt-es-nicht/zweig', '--liste'], { root }), 0);
   assert.match(logged.join('\n'), /nicht verfügbar: alle Funktionstests[\s\S]*tests\/funktionen\/billard\/billard-regeln\.test\.js/);
   assert.throws(() => run(['probe', '--stufe', 'abnahme'], { root }), /Keine Testdateien für abnahme/);
-  fs.rmSync(path.join(root, 'project', 'probe', 'project', 'tests', 'grundlagen'), { recursive: true });
-  fs.rmSync(path.join(root, 'project', 'probe', 'project', 'tests', 'grundtest'), { recursive: true });
+  fs.rmSync(path.join(root, 'project', 'probe', 'tests', 'grundlagen'), { recursive: true });
+  fs.rmSync(path.join(root, 'project', 'probe', 'tests', 'grundtest'), { recursive: true });
   assert.equal(await run(['probe'], { root }), 0);
   assert.match(logged.at(-1), /Keine Tests der Stufen grundlagen, grundtest in diesem Paket/);
 });

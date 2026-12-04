@@ -1,21 +1,16 @@
 'use strict';
 // Gemeinsame Bezüge der UserApp-Bereiche: Emulator-Laufzeit (verantwortet vom Bereich emulator) und die
-// unveränderten Knuddels-Referenzen unter project/extern/. Der Baustein npm-tests (project/tools/testing/paths.cjs)
-// führt dafür noch die Orte vor der Abflachung (emulatorRoot, apiRoot, apiReferenceRoot); bis zu seiner
-// Korrektur im führenden Repository lesen die UserApps diese Orte hier.
+// unveränderten Knuddels-Referenzen unter project/extern/. Die Orte selbst führt der Baustein npm-tests
+// (project/tools/testing/paths.cjs, repositoryPaths); hier kommen nur die UserApp-eigenen Submodule hinzu.
 const path = require('node:path');
-
-const REPOSITORY_ROOT = path.resolve(__dirname, '..', '..');
+const { REPOSITORY_ROOT, repositoryPaths } = require('./testing/paths.cjs');
 
 function userappPaths(root = REPOSITORY_ROOT) {
-  const repositoryRoot = path.resolve(root);
-  const externRoot = path.join(repositoryRoot, 'project', 'extern');
+  const shared = repositoryPaths({ root });
   return {
-    emulatorRoot: path.join(repositoryRoot, 'project', 'emulator', 'Emulator'),
-    externRoot,
-    apiReferenceRoot: path.join(externRoot, 'referenz'),
-    userAppsRoot: path.join(externRoot, 'UserApps'),
-    userAppsWikiRoot: path.join(externRoot, 'UserApps.wiki'),
+    ...shared,
+    userAppsRoot: path.join(shared.externRoot, 'UserApps'),
+    userAppsWikiRoot: path.join(shared.externRoot, 'UserApps.wiki'),
   };
 }
 

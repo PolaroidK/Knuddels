@@ -1,0 +1,142 @@
+name: K-UserAppEmulator – Release
+# Release-Weg nach Standard: auf dem Bereichstag starten (Use workflow from: Tag emulator/v<Version>).
+# Prüft den Tag, führt den Prüfweg des Bereichs vollständig per workflow_call aus, baut die MSI aus dem Stand des Tags,
+# prüft sie mit der Installer-Abnahme (Stufe 4) und veröffentlicht nur mit publish=true.
+# Nach der Tag-Prüfung laufen Prüfweg und Build parallel; publish wartet auf beide und veröffentlicht nur, wenn beide grün sind.
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Bereichstag, zum Beispiel emulator/v1.2; den Lauf auf genau diesem Tag starten
+        required: true
+        type: string
+      publish:
+        description: GitHub-Release veröffentlichen; ohne Haken nur Abnahmelauf
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ inputs.tag }}
+  cancel-in-progress: false
+jobs:
+  tag:
+    name: Bereichstag prüfen
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      RELEASE_TAG: ${{ inputs.tag }}
+    steps:
+      - name: Lauf auf dem Bereichstag verlangen
+        run: |
+          if [ "$GITHUB_REF" != "refs/tags/$RELEASE_TAG" ]; then
+            echo "Den Lauf auf dem Tag $RELEASE_TAG starten, damit Prüfung und Build denselben Stand nutzen." >&2
+            exit 1
+          fi
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Versionsstelle und Release-Notes am Tag prüfen (Baustein release-stand)
+        run: python3 -B project/tools/release_state.py --root . --area emulator --tag "$RELEASE_TAG" --release
+
+  check:
+    needs: tag
+    uses: ./.github/workflows/emulator-check.yml
+
+  build:
+    name: MSI bauen und Installer-Abnahme
+    needs: tag
+    runs-on: windows-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: pwsh
+    env:
+      RELEASE_TAG: ${{ inputs.tag }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: project/emulator/Emulator/package-lock.json
+      - uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5.4.0
+        with:
+          global-json-file: project/emulator/global.json
+      - name: Eindeutige temporäre Testpfade unter build/emulator vorbereiten
+        run: |
+          $testRoot = Join-Path $env:GITHUB_WORKSPACE 'build/emulator/test-work'
+          New-Item -ItemType Directory -Path $testRoot -Force | Out-Null
+          "TEMP=$testRoot" >> $env:GITHUB_ENV
+          "TMP=$testRoot" >> $env:GITHUB_ENV
+      - name: MSI aus dem Stand des Tags bauen, Installation, Update und Deinstallation prüfen (Baustein windows-release)
+        run: ./project/tools/windows-release/Test-WindowsInstaller.ps1 -Bereich emulator
+      - name: Verpacktes Programmverzeichnis der MSI prüfen (Server und Desktop-Anwendung)
+        run: |
+          node project/emulator/Emulator/test/packaged-release.test.js
+          if ($LASTEXITCODE -ne 0) { throw 'Paketprüfung fehlgeschlagen.' }
+          $env:EMULATOR_TEST_EXECUTABLE = Join-Path $env:GITHUB_WORKSPACE 'build/emulator/desktop-package/win-unpacked/K-UserAppEmulator.exe'
+          npm run test:desktop --prefix project/emulator/Emulator
+          if ($LASTEXITCODE -ne 0) { throw 'Desktopprüfung fehlgeschlagen.' }
+      - name: Unveränderte Quelldateien des Bereichs bestätigen
+        run: |
+          git diff --exit-code -- project/emulator
+          if ($LASTEXITCODE -ne 0) { throw 'Der Build hat Quelldateien des Bereichs verändert.' }
+      - name: Geprüfte MSI zur Auslieferung zusammenstellen
+        run: |
+          $version = $env:RELEASE_TAG -replace '^emulator/v', ''
+          [xml]$props = Get-Content -LiteralPath project/emulator/Directory.Build.props -Raw
+          $asset = $props.Project.PropertyGroup.ReleaseAsset.Replace('$(Version)', $version)
+          $delivery = (New-Item -ItemType Directory -Path build/emulator/delivery -Force).FullName
+          Copy-Item -LiteralPath "build/emulator/installer-abnahme/$version/$asset" -Destination $delivery
+      - name: Geprüfte Auslieferung kurzzeitig bereitstellen
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        with:
+          name: emulator-delivery
+          path: build/emulator/delivery/
+          if-no-files-found: error
+          retention-days: 1
+
+  publish:
+    name: GitHub-Release anlegen
+    if: inputs.publish
+    needs: [check, build]
+    runs-on: windows-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    defaults:
+      run:
+        shell: pwsh
+    env:
+      RELEASE_TAG: ${{ inputs.tag }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
+        with:
+          name: emulator-delivery
+          path: build/emulator/delivery
+      - name: Geprüfte MSI am Ort der Installer-Abnahme bereitlegen
+        run: |
+          [xml]$props = Get-Content -LiteralPath project/emulator/Directory.Build.props -Raw
+          $version = $props.Project.PropertyGroup.Version
+          $asset = $props.Project.PropertyGroup.ReleaseAsset.Replace('$(Version)', $version)
+          $target = (New-Item -ItemType Directory -Path "build/emulator/installer-abnahme/$version" -Force).FullName
+          Copy-Item -LiteralPath "build/emulator/delivery/$asset" -Destination $target
+      - name: Release mit Release-Notes und MSI anlegen (vorhandene Releases bleiben unverändert)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: ./project/emulator/tools/Publish-GitHubRelease.ps1
+      - name: Veröffentlichtes Asset mit der geprüften MSI abgleichen (Baustein release-abgleich)
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          [xml]$props = Get-Content -LiteralPath project/emulator/Directory.Build.props -Raw
+          $version = $props.Project.PropertyGroup.Version
+          $asset = $props.Project.PropertyGroup.ReleaseAsset.Replace('$(Version)', $version)
+          python -B project/tools/release_assets.py --repo $env:GITHUB_REPOSITORY --tag $env:RELEASE_TAG "build/emulator/delivery/$asset"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

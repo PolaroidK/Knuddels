@@ -1,49 +1,24 @@
 name: OnlyMen prüfen
-
 on:
   push:
-    branches: [main]
-    paths:
-      - 'project/only-men/**'
-      - 'project/emulator/**'
-      - 'project/extern/**'
-      - 'project/tools/userapp-**'
-      - 'project/tools/test-runner.mjs'
-      - 'project/tools/testing/**'
-      - '.github/workflows/only-men-check.yml'
+    branches: ['**']
+    paths: ['project/only-men/**', 'project/emulator/Emulator/**', 'project/extern/**', 'project/tools/userapp-**', 'project/tools/test-runner.mjs', 'project/tools/testing/**', '.github/workflows/only-men-check.yml']
   pull_request:
-    paths:
-      - 'project/only-men/**'
-      - 'project/emulator/**'
-      - 'project/extern/**'
-      - 'project/tools/userapp-**'
-      - 'project/tools/test-runner.mjs'
-      - 'project/tools/testing/**'
-      - '.github/workflows/only-men-check.yml'
+    paths: ['project/only-men/**', 'project/emulator/Emulator/**', 'project/extern/**', 'project/tools/userapp-**', 'project/tools/test-runner.mjs', 'project/tools/testing/**', '.github/workflows/only-men-check.yml']
+  workflow_call:
   workflow_dispatch:
-    inputs:
-      tag:
-        description: Bereichstag für den Release-Weg, zum Beispiel only-men/v1.0; den Lauf auf genau diesem Tag starten
-        required: false
-        type: string
-      publish:
-        description: Auf dem Tag den GitHub-Release veröffentlichen; ohne Haken kein Release
-        type: boolean
-        default: false
 
 permissions:
   contents: read
 
 concurrency:
-  group: only-men-check-${{ github.ref }}
-  cancel-in-progress: ${{ !startsWith(github.ref, 'refs/tags/') }}
+  group: only-men-check-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   # OnlyMen veröffentlicht keine Release-Dateien (der FTP-Kandidat entsteht aus den Quellen unter build/only-men/dist und ist nicht versioniert).
-  # Der Prüfjob läuft ohne Tag; der Release-Job prüft am Tag only-men/v* den Tag-Commit kurz nach und legt den Release
-  # ohne Datei-Assets an, wie bei den drei anderen UserApps.
+  # Der Release-Weg only-men-release.yml ruft diesen Prüfweg per workflow_call auf dem Tag only-men/v* auf.
   verify:
-    if: ${{ !startsWith(github.ref, 'refs/tags/only-men/v') }}
     name: Tests, Struktur und erzeugter FTP-Kandidat
     runs-on: windows-latest
     timeout-minutes: 25
@@ -82,57 +57,3 @@ jobs:
         run: npm run test:changed --prefix project/only-men -- ${{ github.event_name == 'pull_request' && format('origin/{0}', github.base_ref) || github.event.before }}
       - name: Unveränderten Bereichsstand bestätigen
         run: git diff --exit-code -- project/only-men
-  release:
-    # Release nur manuell per workflow_dispatch auf dem Tag; Tag-Pushes starten keinen Lauf.
-    if: github.event_name == 'workflow_dispatch' && inputs.publish && startsWith(github.ref, 'refs/tags/only-men/v') && github.ref_name == inputs.tag
-    name: Release am Versionstag
-    runs-on: windows-latest
-    timeout-minutes: 25
-    permissions:
-      contents: write
-    steps:
-      - name: Reproduzierbare Zeilenenden verwenden
-        run: git config --global core.autocrlf false
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - name: Festgelegte öffentliche API-Referenzen laden
-        run: git submodule update --init --depth 1 -- project/extern
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
-        with:
-          node-version: 24
-          cache: npm
-          cache-dependency-path: |
-            project/only-men/package-lock.json
-            project/emulator/Emulator/package-lock.json
-      - name: App-Abhängigkeiten installieren
-        run: npm ci --ignore-scripts --prefix project/only-men
-      - name: Gemeinsame Emulator-Laufzeit installieren
-        run: npm ci --ignore-scripts --prefix project/emulator/Emulator
-      - name: FTP-Kandidat bauen
-        run: npm run build --prefix project/only-men
-      # Kurze Prüfung des Tag-Commits; Funktionstests liefen bereits im Prüfweg, eine Abnahme (Stufe 4) gibt es nicht.
-      - name: Bereichsstruktur prüfen
-        run: npm run check:structure --prefix project/only-men
-      - name: Reproduzierbaren FTP-Stand vergleichen
-        run: npm run check:dist --prefix project/only-men
-      - name: Grundlagen und Grundtest (Stufe 1 und 2)
-        run: npm test --prefix project/only-men
-      - name: Unveränderten Bereichsstand bestätigen
-        run: git diff --exit-code -- project/only-men
-      - name: Tag gegen Produktversion prüfen und Release ohne Datei-Assets anlegen
-        shell: pwsh
-        env:
-          GH_TOKEN: ${{ github.token }}
-          RELEASE_TAG: ${{ github.ref_name }}
-        run: |
-          $ErrorActionPreference = 'Stop'
-          $metadata = Get-Content -Raw -LiteralPath project/only-men/src/backend/app.config
-          $version = ([regex]::Match($metadata, '(?m)^appVersion\s*=\s*(\S+)\s*$')).Groups[1].Value
-          if ([string]::IsNullOrWhiteSpace($version)) { throw 'appVersion fehlt in app.config.' }
-          if ($env:RELEASE_TAG -cne "only-men/v$version") { throw "Tag $env:RELEASE_TAG passt nicht zur Produktversion $version." }
-          $title = "Knuddels-UserApp OnlyMen $version"
-          gh release view $env:RELEASE_TAG --repo $env:GITHUB_REPOSITORY *> $null
-          if ($LASTEXITCODE -eq 0) { Write-Host "Release $env:RELEASE_TAG existiert bereits; keine Änderung."; exit 0 }
-          gh release create $env:RELEASE_TAG --repo $env:GITHUB_REPOSITORY --title $title --notes-file project/only-men/docs/RELEASE_NOTES.md --verify-tag
-          if ($LASTEXITCODE -ne 0) { throw 'Release konnte nicht angelegt werden.' }

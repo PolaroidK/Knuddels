@@ -1,18 +1,20 @@
 name: Signiersicherung prüfen
 
+# Komponentenprüfweg der Signiersicherung von Radio MischWerk mit eigenem Pfadfilter.
 on:
   push:
-    branches: [main]
-    paths:
-      - 'project/android-radio/signing/**'
-      - '.github/workflows/android-radio-signing-backup.yml'
+    branches: ['**']
+    paths: ['project/android-radio/signing/**', '.github/workflows/android-radio-check-signing.yml']
+  pull_request:
+    paths: ['project/android-radio/signing/**', '.github/workflows/android-radio-check-signing.yml']
+  workflow_call:
   workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: signing-backup-${{ github.ref }}
+  group: android-radio-check-signing-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:

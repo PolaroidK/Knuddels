@@ -1,0 +1,92 @@
+name: BrowserScripts – Release
+# Release-Weg nach Standard: auf dem Bereichstag starten (Use workflow from: Tag browser-scripts/v<Version>).
+# Prüft den Tag, führt den Prüfweg des Bereichs vollständig per workflow_call aus (darin check:dist gegen die
+# versionierten Scriptdateien) und veröffentlicht nur mit publish=true genau die Scriptdateien aus
+# node project/browser-scripts/tools/build.mjs --list. Eine Abnahme (Stufe 4) gibt es für die Userscripts nicht.
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Bereichstag, zum Beispiel browser-scripts/v1.1; den Lauf auf genau diesem Tag starten
+        required: true
+        type: string
+      publish:
+        description: GitHub-Release veröffentlichen; ohne Haken nur Abnahmelauf
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ inputs.tag }}
+  cancel-in-progress: false
+jobs:
+  tag:
+    name: Bereichstag prüfen
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      RELEASE_TAG: ${{ inputs.tag }}
+    steps:
+      - name: Lauf auf dem Bereichstag verlangen
+        run: |
+          if [ "$GITHUB_REF" != "refs/tags/$RELEASE_TAG" ]; then
+            echo "Den Lauf auf dem Tag $RELEASE_TAG starten, damit Prüfung und Release denselben Stand nutzen." >&2
+            exit 1
+          fi
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Versionsstelle und Release-Notes am Tag prüfen (Baustein release-stand)
+        run: python3 -B project/tools/release_state.py --root . --area browser-scripts --tag "$RELEASE_TAG" --release
+      - name: Tag gegen die Versionen aller Userscripts prüfen
+        run: |
+          python3 - <<'PY'
+          import json, os
+          tag = os.environ['RELEASE_TAG']
+          scripts = json.load(open('project/browser-scripts/package.json', encoding='utf-8'))['userscriptVersions']
+          wrong = [name for name, entry in scripts.items() if f"browser-scripts/v{entry['version']}" != tag]
+          if wrong:
+              raise SystemExit(f'Tag {tag} und Produktversion weichen ab: {", ".join(wrong)}')
+          PY
+
+  check:
+    needs: tag
+    uses: ./.github/workflows/browser-scripts-check.yml
+
+  publish:
+    name: GitHub-Release anlegen
+    if: inputs.publish
+    needs: [tag, check]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    env:
+      RELEASE_TAG: ${{ inputs.tag }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: 24
+      - name: Release mit Release-Notes und geprüften Scriptdateien anlegen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo 'Der Release existiert bereits; vorhandene Releases werden nicht ersetzt.' >&2
+            exit 1
+          fi
+          version="${RELEASE_TAG#browser-scripts/v}"
+          mapfile -t scripts < <(node project/browser-scripts/tools/build.mjs --list | sed 's#^#project/browser-scripts/#')
+          test "${#scripts[@]}" -gt 0 || { echo 'Die Scriptliste ist leer.' >&2; exit 1; }
+          gh release create "$RELEASE_TAG" "${scripts[@]}" --verify-tag --title "BrowserScripts $version" --notes-file project/browser-scripts/docs/RELEASE_NOTES.md --repo "$GITHUB_REPOSITORY"
+      - name: Veröffentlichte Scriptdateien mit den geprüften abgleichen (Baustein release-abgleich)
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mapfile -t scripts < <(node project/browser-scripts/tools/build.mjs --list | sed 's#^#project/browser-scripts/#')
+          python3 -B project/tools/release_assets.py --repo "$GITHUB_REPOSITORY" --tag "$RELEASE_TAG" "${scripts[@]}"
