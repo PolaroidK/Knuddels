@@ -1,6 +1,6 @@
 # Änderungen
 
-## Noch nicht veröffentlicht
+## Version 1.3 – 4. Dezember 2026
 
 - Die Lizenztexte von .NET, NAudio, SoundFlow/WebRTC und FFmpeg liegen unter `licenses/` statt verstreut unter `audio-engine/`; das Paket übernimmt sie von dort unter unveränderten Namen. Die .NET- und SoundFlow-Hinweise entsprechen jetzt wieder bytegenau den Originaltexten der Pakete (zuvor fehlten Leerzeichen am Zeilenende, das Byte-Order-Mark und eine Leerzeile am Ende). Publish der Audioengine und Paketprüfung sichern die Gleichheit der Texte mit den tatsächlich verwendeten Paketen ab.
 

@@ -1,13 +1,11 @@
-MischWerk Live Studio 1.2
+MischWerk Live Studio 1.3
 
-Version 1.2 stellt Hersteller und Installation um:
+Version 1.3 ordnet die Lizenzbeigaben:
 
-- Hersteller ist jetzt Solvex. Profile und Einstellungen ziehen beim ersten Start in einem Schritt in den neuen Profilordner um.
-- Der Installer ist jetzt die MSI MischWerk-Live-Studio-1.2.msi statt MischWerk-Live-Studio-Setup.exe.
-- Die mitgelieferte Kurzanleitung (Anleitung.txt) ist in Abschnitte gegliedert.
+- Die Lizenztexte von .NET, NAudio, SoundFlow/WebRTC und FFmpeg kommen jetzt aus einer gemeinsamen Quelle und entsprechen bytegenau den mitgelieferten Bestandteilen.
 
-Das MSI installiert für alle Benutzer fest nach C:\Program Files\Solvex\Live-Studio (bisher C:\Program Files\MischWerk) und benötigt Administratorrechte. Die bisherige Installation wird dabei automatisch entfernt; unter „Installierte Apps“ bleibt genau ein Eintrag. Persönliche Profile, Zugänge und Einstellungen bleiben erhalten; Startmenü- und Desktopverknüpfung zeigen auf den neuen Ort.
+Das MSI installiert für alle Benutzer nach C:\Program Files\Solvex\Live-Studio und benötigt Administratorrechte. Persönliche Profile, Zugänge und Einstellungen bleiben erhalten.
 
-Decksteuerung, Mixpilot, optionale Intros und Outros, SPCast-/Icecast-Übertragung, DJ-Übergabe, Musikbibliothek, Playlists und Wunschregie bleiben wie in Version 1.1.
+Decksteuerung, Mixpilot, optionale Intros und Outros, SPCast-/Icecast-Übertragung, DJ-Übergabe, Musikbibliothek, Playlists und Wunschregie bleiben wie in Version 1.2.
 
 Der Installer enthält Electron, die selbstständige .NET-Audiolaufzeit und FFmpeg einschließlich DLLs und Lizenzhinweisen. Er ist entsprechend der bestehenden Projektentscheidung nicht digital signiert.
