@@ -202,9 +202,9 @@ function build() {
     environment: live.environment, appId: live.appId, installId: live.installId,
     channel: live.channelName, version, buildNumber, remotePath: live.ftp.remoteRoot + '/' + live.appKey,
     stationConfigured, ftpHost: live.ftp.host, ftpUser: live.ftp.username,
-    delivery: 'upload-directory', bundled:true, localUploadRoot: uploadRoot, fileCount: include.length, fileManifests: []
+    delivery: 'upload-directory', bundled:true, fileCount: include.length, fileManifests: []
   };
-  if (location.direct) { manifest.localUploadDirectory = upload; }
+  // Das lokale Uploadziel ist persönlich (deployment/live.json bzw. lokale Einstellung) und gehört nicht ins versionierte Manifest.
   // Getrennte, vollständige Dateinachweise für Server und Oberfläche statt eines übergroßen JSON.
   for (const [name, files] of Object.entries(manifestGroups(include, isBinary))) {
     const file = path.join(installation, name);

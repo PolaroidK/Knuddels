@@ -11,7 +11,6 @@
   "ftpUser": "30807196",
   "delivery": "upload-directory",
   "bundled": true,
-  "localUploadRoot": "C:\\Users\\alexk\\Documents\\Releases\\Knuddels User Apps\\MischWerk",
   "fileCount": 151,
   "fileManifests": [
     {
@@ -38,6 +37,5 @@
       "bytes": 7767,
       "sha256": "28720DEDEBFBBF29194D4472D50CDF5F23D843D8465CB50355E9CDA229786CA9"
     }
-  ],
-  "localUploadDirectory": "C:\\Users\\alexk\\Documents\\Releases\\Knuddels User Apps\\MischWerk"
+  ]
 }

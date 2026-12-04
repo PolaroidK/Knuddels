@@ -25,9 +25,8 @@ function checkUpload(options = {}) {
   checkText(manifestFile);
   const manifest = JSON.parse(fs.readFileSync(manifestFile, 'utf8'));
   assert.equal(manifest.delivery, 'upload-directory');
-  assert.equal(path.resolve(manifest.localUploadRoot), location.root, 'Falsches lokales Uploadziel');
-  assert.equal(path.resolve(manifest.localUploadDirectory || path.join(manifest.localUploadRoot, 'MischWerk')),
-    upload, 'Falscher lokaler Appordner');
+  assert.equal(manifest.localUploadRoot, undefined, 'Persönliches Uploadziel gehört nicht ins Manifest');
+  assert.equal(manifest.localUploadDirectory, undefined, 'Persönlicher Appordner gehört nicht ins Manifest');
   assert.equal(manifest.version, release.version);
   assert.equal(manifest.buildNumber, release.buildNumber, 'Upload-Buildnummer passt nicht zur Paketdatei');
   const files = [];
