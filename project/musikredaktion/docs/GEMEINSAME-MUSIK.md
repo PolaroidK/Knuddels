@@ -120,7 +120,7 @@ Der normale Programmprüflauf enthält Anfangssnapshot, Ereignisbündelung, eige
 
 ```powershell
 dotnet test tests/MischWerk.Musikredaktion.Tests -c Release --no-build --filter "FullyQualifiedName~GemeinsameMusikTests.Ruhe"
-./scripts/Test-SharedMetadataRules.ps1 -JavaPath <Java-21-oder-neuer/bin/java.exe> -Realtime
+./tools/Test-SharedMetadataRules.ps1 -JavaPath <Java-21-oder-neuer/bin/java.exe> -Realtime
 ```
 
 Beide Befehle setzen den vorherigen normalen Prüfbau voraus. Der zweite Befehl prüft echte gRPC-Ereignisse mit aktiven Firestore-Regeln, Tokenerneuerung und Abweisung eines unberechtigten synthetischen Kontos. Er berührt ausschließlich den lokalen Emulator. Die Windows-CI führt beide Prüfwege nach dem Build aus. Der lesende Live-Stream mit einer bereits vorhandenen persönlichen Anmeldung gehört ausschließlich zum Betreiberwerkzeug (`dotnet run --project MischWerk.Musikredaktion.Betrieb --configuration Release -- --live-katalogsignal`); er ist kein Teil normaler Prüfungen oder der CI und gibt keine Token aus.

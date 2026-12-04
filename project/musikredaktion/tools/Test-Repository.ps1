@@ -42,7 +42,7 @@ try {
         & (Join-Path $PSScriptRoot 'Prepare-FirebaseClient.ps1') -ConfigPath $FirebaseConfigPath -AllowPreview:$PreviewPackage
         # Jeder Lauf erhält einen neuen Ordner; vorhandene Dateien können keinen Erfolg vortäuschen.
         $publishDir = Join-Path $repositoryRoot ('../../build/musikredaktion/validation-publish-' + [Guid]::NewGuid().ToString('N'))
-        Invoke-Dotnet @('publish', 'MischWerk.Musikredaktion/MischWerk.Musikredaktion.csproj', '--configuration', 'Release', '--runtime', 'win-x64', '--self-contained', 'true', '--no-restore', '--output', $publishDir)
+        Invoke-Dotnet @('publish', 'src/MischWerk.Musikredaktion/MischWerk.Musikredaktion.csproj', '--configuration', 'Release', '--runtime', 'win-x64', '--self-contained', 'true', '--no-restore', '--output', $publishDir)
         & (Join-Path $PSScriptRoot 'Test-Publish.ps1') -PublishDirectory $publishDir -AllowPreview:$PreviewPackage
         $publishDir | Set-Content -LiteralPath (Join-Path $repositoryRoot '../../build/musikredaktion/validated-publish-path.txt') -Encoding utf8
     }

@@ -3,7 +3,7 @@ from pathlib import Path
 import hashlib, json, shutil, urllib.request, zipfile
 ROOT = Path(__file__).resolve().parents[1]
 DEST = ROOT / '../../build/musikredaktion' / 'download-tools'
-SOURCE = ROOT / 'MusikDownload'
+SOURCE = ROOT / 'src' / 'MusikDownload'
 CACHE = ROOT / '../../build/musikredaktion' / 'download-tool-cache'
 def sha(path):
     with path.open('rb') as stream: return hashlib.file_digest(stream, 'sha256').hexdigest()

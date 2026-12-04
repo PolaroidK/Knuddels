@@ -32,4 +32,4 @@ project/android-radio/firebase/hosting/preview/assets/*-OFL.txt -whitespace
 project/android-radio/firebase/hosting/public/assets/*-OFL.txt -whitespace
 project/mischwerk/userapp/app/www/fonts/rajdhani-OFL.txt -whitespace
 # Unveränderte Lizenztexte Dritter: Bytes exakt wie im Original (Gleichheitsprüfungen)
-project/*/licenses/** -text
+project/*/licenses/** binary

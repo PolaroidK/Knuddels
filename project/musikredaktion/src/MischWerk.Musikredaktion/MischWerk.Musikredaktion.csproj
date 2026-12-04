@@ -36,24 +36,24 @@
   <ItemGroup>
     <None Remove="Assets\MischWerk-Freigestellt.ico" />
     <None Include="Assets\MischWerk-Freigestellt.ico" Link="MischWerk-Musikredaktion.ico" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
-    <None Include="../../../build/musikredaktion/firebase-client.json" Link="Einrichtung/firebase-client.json" CopyToPublishDirectory="PreserveNewest" Condition="Exists('../../../build/musikredaktion/firebase-client.json')" />
-    <None Include="../../../build/musikredaktion/genre-auszug/discogs-genres.bin" Link="Genre/discogs-genres.bin" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" Condition="Exists('../../../build/musikredaktion/genre-auszug/discogs-genres.bin')" />
+    <None Include="../../../../build/musikredaktion/firebase-client.json" Link="Einrichtung/firebase-client.json" CopyToPublishDirectory="PreserveNewest" Condition="Exists('../../../../build/musikredaktion/firebase-client.json')" />
+    <None Include="../../../../build/musikredaktion/genre-auszug/discogs-genres.bin" Link="Genre/discogs-genres.bin" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" Condition="Exists('../../../../build/musikredaktion/genre-auszug/discogs-genres.bin')" />
     <!-- Alle Lizenztexte stammen aus licenses/ als einziger Quelle: die Texte der Wurzel hier, licenses/MusikDownload/
-         und licenses/MusikSchnitt/ über ihre Projekte, licenses/Ramp/ über scripts/Prepare-RampRuntime.py.
+         und licenses/MusikSchnitt/ über ihre Projekte, licenses/Ramp/ über tools/Prepare-RampRuntime.py.
          COPYING.TagLibSharp.txt ist nur eingebettet; die Auslieferung führt dafür LGPL-2.1.txt. -->
     <None Include="$(AreaLicenseDir)*.txt" Exclude="$(AreaLicenseDir)COPYING.TagLibSharp.txt"
           Link="Lizenzen\%(Filename)%(Extension)" CopyToPublishDirectory="PreserveNewest" />
-    <None Include="..\THIRD_PARTY_NOTICES.md" Link="Lizenzen\THIRD-PARTY-NOTICES.md" CopyToPublishDirectory="PreserveNewest" />
+    <None Include="..\..\THIRD_PARTY_NOTICES.md" Link="Lizenzen\THIRD-PARTY-NOTICES.md" CopyToPublishDirectory="PreserveNewest" />
     <None Include="$(AreaLicenseDir)sources\*.zip"
           Link="Lizenzen\Quellen\%(Filename)%(Extension)" CopyToPublishDirectory="PreserveNewest" />
-    <None Include="..\firebase\firebase-config.example.json" Link="Einrichtung\firebase-config.example.json" CopyToPublishDirectory="PreserveNewest" />
+    <None Include="..\..\firebase\firebase-config.example.json" Link="Einrichtung\firebase-config.example.json" CopyToPublishDirectory="PreserveNewest" />
   </ItemGroup>
   <!-- Externe isolierte Runtime erst am tatsächlichen App-Publish ergänzen.
        Der normale .NET-Abhängigkeitsabgleich darf ihre privaten DLLs nicht abflachen. -->
   <Target Name="PublishRampRuntime" AfterTargets="Publish" Condition="'$(DesignTimeBuild)' != 'true'">
-    <Exec Command="pwsh -NoProfile -File &quot;$(MSBuildThisFileDirectory)../scripts/Prepare-RampRuntime.ps1&quot;" />
+    <Exec Command="pwsh -NoProfile -File &quot;$(MSBuildThisFileDirectory)../../tools/Prepare-RampRuntime.ps1&quot;" />
     <ItemGroup>
-      <_RampPublishFile Include="../../../build/musikredaktion/ramp-runtime/**/*" Exclude="../../../build/musikredaktion/ramp-runtime/**/__pycache__/**;../../../build/musikredaktion/ramp-runtime/**/*.pyc" />
+      <_RampPublishFile Include="../../../../build/musikredaktion/ramp-runtime/**/*" Exclude="../../../../build/musikredaktion/ramp-runtime/**/__pycache__/**;../../../../build/musikredaktion/ramp-runtime/**/*.pyc" />
     </ItemGroup>
     <Copy SourceFiles="@(_RampPublishFile)" DestinationFiles="@(_RampPublishFile->'$(PublishDir)Ramp/%(RecursiveDir)%(Filename)%(Extension)')" SkipUnchangedFiles="true" />
   </Target>

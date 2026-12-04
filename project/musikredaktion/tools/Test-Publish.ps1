@@ -55,24 +55,24 @@ foreach ($entry in $licenseTargets) {
         }
     }
 }
-$iconSource = Join-Path $PSScriptRoot '../MischWerk.Musikredaktion/Assets/MischWerk-Freigestellt.ico'
+$iconSource = Join-Path $PSScriptRoot '../src/MischWerk.Musikredaktion/Assets/MischWerk-Freigestellt.ico'
 if ((Get-FileHash -LiteralPath (Join-Path $publishRoot 'MischWerk-Musikredaktion.ico')).Hash -ne (Get-FileHash -LiteralPath $iconSource).Hash) {
     throw 'Das ausdrücklich verwendete Verknüpfungssymbol weicht vom freigegebenen Windows-Symbol ab.'
 }
-$manifest = Get-Content -LiteralPath (Join-Path $PSScriptRoot '../MusikSchnitt/assets-manifest.json') -Raw -Encoding UTF8 | ConvertFrom-Json
+$manifest = Get-Content -LiteralPath (Join-Path $PSScriptRoot '../src/MusikSchnitt/assets-manifest.json') -Raw -Encoding UTF8 | ConvertFrom-Json
 foreach ($asset in $manifest) {
     if ((Get-FileHash -LiteralPath (Join-Path $publishRoot "Schnitt/Modelle/$($asset.name)") -Algorithm SHA256).Hash -ne $asset.sha256) {
         throw "Schnittmodell oder Audiowerkzeug stimmt nicht mit dem festgelegten Stand überein: $($asset.name)"
     }
 }
-$downloadManifest = Get-Content -LiteralPath (Join-Path $PSScriptRoot '../MusikDownload/tools-manifest.json') -Raw -Encoding UTF8 | ConvertFrom-Json
+$downloadManifest = Get-Content -LiteralPath (Join-Path $PSScriptRoot '../src/MusikDownload/tools-manifest.json') -Raw -Encoding UTF8 | ConvertFrom-Json
 foreach ($file in $downloadManifest.files.PSObject.Properties) {
     $binary = Join-Path $publishRoot ("Download/Werkzeuge/" + $file.Name)
     if (!(Test-Path -LiteralPath $binary) -or (Get-FileHash -LiteralPath $binary -Algorithm SHA256).Hash -ne $file.Value) {
         throw "Download-Werkzeug fehlt oder stimmt nicht mit dem Bezugsmanifest überein: $($file.Name)"
     }
 }
-$genreManifest = Get-Content -LiteralPath (Join-Path $PSScriptRoot '../Aufbereitung/discogs-manifest.json') -Raw -Encoding UTF8 | ConvertFrom-Json
+$genreManifest = Get-Content -LiteralPath (Join-Path $PSScriptRoot '../src/Aufbereitung.Core/discogs-manifest.json') -Raw -Encoding UTF8 | ConvertFrom-Json
 if ((Get-FileHash -LiteralPath (Join-Path $publishRoot 'Genre/discogs-genres.bin') -Algorithm SHA256).Hash -ne $genreManifest.index_sha256) {
     throw 'Der Discogs-Auszug stimmt nicht mit dem festgelegten Stand überein.'
 }
@@ -132,7 +132,7 @@ try {
         if ($null -eq $entry) { throw "Audio-Quellbeigabe unvollständig: $name" }
         $reader = [IO.StreamReader]::new($entry.Open())
         try {
-            $source = Join-Path $PSScriptRoot "../Aufbereitung.Audio/$name"
+            $source = Join-Path $PSScriptRoot "../src/Aufbereitung.Audio/$name"
             # Git kann auf Windows LF in CRLF umsetzen; der Quellinhalt muss dennoch übereinstimmen.
             $archivedSource = $reader.ReadToEnd().Replace("`r`n", "`n")
             $currentSource = [IO.File]::ReadAllText((Resolve-Path -LiteralPath $source)).Replace("`r`n", "`n")

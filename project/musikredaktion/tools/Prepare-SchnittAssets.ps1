@@ -2,7 +2,7 @@ $ErrorActionPreference = 'Stop'
 $repositoryRoot = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '..')).Path
 $assetRoot = Join-Path $repositoryRoot '../../build/musikredaktion/musikschnitt-assets'
 New-Item -ItemType Directory -Path $assetRoot -Force | Out-Null
-$manifest = Get-Content -LiteralPath (Join-Path $repositoryRoot 'MusikSchnitt/assets-manifest.json') -Raw -Encoding UTF8 | ConvertFrom-Json
+$manifest = Get-Content -LiteralPath (Join-Path $repositoryRoot 'src/MusikSchnitt/assets-manifest.json') -Raw -Encoding UTF8 | ConvertFrom-Json
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 foreach ($asset in $manifest) {
     if ([IO.Path]::GetFileName([string]$asset.name) -ne [string]$asset.name) { throw 'Ungültiger Modellname.' }

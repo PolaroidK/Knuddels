@@ -117,7 +117,9 @@ function checkTestLayout(area, { root, files, projectRoot: chosen, grundtest = t
   const problems = [];
   if (!fs.existsSync(tests)) return [`${label}/tests/ fehlt.`];
   for (const entry of fs.readdirSync(tests, { withFileTypes: true })) {
-    if (!entry.isDirectory() || ![...STAGES, HELPERS].includes(entry.name)) problems.push(`${label}/tests/${entry.name}: erlaubt sind nur ${[...STAGES, HELPERS].join('/, ')}/.`);
+    // Gemischte Produkte (npm und .NET): ein xUnit-Projekt tests/<Name>.Tests/ mit <Name>.Tests.csproj gehört zum Baustein dotnet-tests.
+    const dotnet = entry.isDirectory() && entry.name.endsWith('.Tests') && fs.existsSync(path.join(tests, entry.name, `${entry.name}.csproj`));
+    if (!dotnet && (!entry.isDirectory() || ![...STAGES, HELPERS].includes(entry.name))) problems.push(`${label}/tests/${entry.name}: erlaubt sind nur ${[...STAGES, HELPERS].join('/, ')}/.`);
   }
   for (const stage of STAGES) {
     if (fs.existsSync(path.join(tests, stage)) && !discoverTests(projectRoot, [stage]).length) problems.push(`${label}/tests/${stage}/ enthält keine Testdateien.`);

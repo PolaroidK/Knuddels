@@ -35,10 +35,10 @@ Musikordner. Frühere Desktop-Ablagen werden nicht automatisch übernommen.
 
 ```powershell
 # Mit angemeldetem Google-Cloud-Zugang; simulierte Anfragen gegen den Regelprüfdienst
-./scripts/Test-FirebaseRules.ps1
+./tools/Test-FirebaseRules.ps1
 
 # Lokaler Firestore-Emulator mit synthetischen Schreibzugriffen
-./scripts/Test-SharedMetadataRules.ps1 -JavaPath <Java-21-oder-neuer/bin/java.exe>
+./tools/Test-SharedMetadataRules.ps1 -JavaPath <Java-21-oder-neuer/bin/java.exe>
 ```
 
 Beide Prüfwege lesen die führenden Regeldateien, verwenden keine persönlichen

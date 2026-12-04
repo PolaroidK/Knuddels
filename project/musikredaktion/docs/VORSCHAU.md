@@ -24,7 +24,7 @@ der Vorschau-Steuerung beendet alle Vorschaufenster.
 ## Aufnahmen wiederholen
 
 ```powershell
-./scripts/Capture-Screenshots.ps1
+./tools/Capture-Screenshots.ps1
 ```
 
 Der Aufruf rendert echte WPF-Ansichten außerhalb des sichtbaren Desktops,

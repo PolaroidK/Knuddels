@@ -15,7 +15,7 @@ Für die Regelprüfung wird Java 21 oder neuer benötigt, für die Prüfung der 
 ```powershell
 git clone https://github.com/PolaroidK/Knuddels.git
 cd Knuddels/project/musikredaktion
-./scripts/Test-Repository.ps1 -Publish -PreviewPackage
+./tools/Test-Repository.ps1 -Publish -PreviewPackage
 ```
 
 Das Skript prüft jeden nativen Exitcode. Ein fehlender Testton, fehlerhafter
@@ -42,20 +42,19 @@ und der optionale öffentliche Metadatentest sind in [Vorschau](VORSCHAU.md) und
 
 | Pfad | Inhalt und Verantwortung | Build oder Verwendung |
 | --- | --- | --- |
-| `MischWerk.Musikredaktion/` | Eigenständige WPF-App, Ansichten, Firebase-Clients, Scanner, Sitzung und Tray. WinForms wird für das Tray-Symbol eingebunden. | Start- und Publish-Projekt. |
-| `Aufbereitung.Core/` | Projektdefinition der gemeinsamen MP3-Aufbereitung; erzeugt `Aufbereitung.dll`. | Referenziert Audio; bindet die Quellen unter `Aufbereitung/` ausdrücklich ein. |
-| `Aufbereitung/` | Implementierung und eingebettete Dokumente der Aufbereitung: Tags, Recherche, Wiederholung, Gain-Steuerung und lokale Zustände. | Wird durch `Aufbereitung.Core.csproj` gebaut; kein zweites auszulieferndes Programm. Lokal vorhandene alte WinForms-Ansichten sind ausgeschlossen. |
-| `Aufbereitung.Audio/` | MP3-Frameprüfung, ReplayGain-Analyse und verlustfreie Pegelanpassung; LGPL-Komponente. | Separate austauschbare Bibliothek; NLayer decodiert im Prozess. |
-| `MusikDownload/` | Eigenständiger Download-Kern mit Warteschlange, Tags und fest versionierten Hilfsprogrammen. | WPF-Ansicht in der Haupt-App; Tonspur ist die unveränderte externe Referenz. |
-| `MusikSchnitt/` | Lokale Randanalyse, Spracherkennung, Schnittplanung, Export und Prüflisten. | Eigene Kernbibliothek mit WPF-Ansichten in der Haupt-App; Modelle und FFmpeg werden beim Build geprüft. |
+| `src/MischWerk.Musikredaktion/` | Eigenständige WPF-App, Ansichten, Firebase-Clients, Scanner, Sitzung und Tray. WinForms wird für das Tray-Symbol eingebunden. | Start- und Publish-Projekt. |
+| `src/Aufbereitung.Core/` | Gemeinsame MP3-Aufbereitung mit Projektdatei, Implementierung und eingebetteten Dokumenten: Tags, Recherche, Wiederholung, Gain-Steuerung und lokale Zustände; erzeugt `Aufbereitung.dll`. | Referenziert Audio; kein zweites auszulieferndes Programm. Lokal vorhandene alte WinForms-Ansichten sind ausgeschlossen. |
+| `src/Aufbereitung.Audio/` | MP3-Frameprüfung, ReplayGain-Analyse und verlustfreie Pegelanpassung; LGPL-Komponente. | Separate austauschbare Bibliothek; NLayer decodiert im Prozess. |
+| `src/MusikDownload/` | Eigenständiger Download-Kern mit Warteschlange, Tags und fest versionierten Hilfsprogrammen. | WPF-Ansicht in der Haupt-App; Tonspur ist die unveränderte externe Referenz. |
+| `src/MusikSchnitt/` | Lokale Randanalyse, Spracherkennung, Schnittplanung, Export und Prüflisten. | Eigene Kernbibliothek mit WPF-Ansichten in der Haupt-App; Modelle und FFmpeg werden beim Build geprüft. |
 | `tests/MischWerk.Musikredaktion.Tests/` | xUnit-Testprojekt der Teststufen (Kategorien siehe [Prüfen](#prüfen)) mit simuliertem HTTP-Dienst; zugleich ausführbar für interaktive Vorschauen und Werkzeuge. `TestPaths` ermittelt Bereichswurzel und Repository-Stamm aus dem Ort der Testausgabe; die Werkzeugschalter stehen als Tabelle in `Program.cs`. | Tests mit `dotnet test` oder `Test-Stufen.ps1`, Vorschauen und Werkzeuge mit `dotnet run`; unabhängig vom Aufrufverzeichnis. |
-| `MischWerk.Musikredaktion.Betrieb/` | Betreiberwerkzeug für ausdrücklich beauftragte Diagnosen mit persönlicher Anmeldung. | Nicht im Prüfweg, nicht im Paket. |
+| `src/MischWerk.Musikredaktion.Betrieb/` | Betreiberwerkzeug für ausdrücklich beauftragte Diagnosen mit persönlicher Anmeldung. | Nicht im Prüfweg, nicht im Paket. |
 | `tests/MischWerk.Musikredaktion.Tests/Fixtures/` | In [Testdaten](TESTDATEN.md) dokumentierte synthetische Testtöne, keine persönlichen Audiodateien. | Wird nur in die Testausgabe kopiert. |
 | `firebase/` | Sichere Konfigurationsvorlage und Beschreibung des externen Backend-Vertrags. Die geprüften Regeln stammen aus der führenden Quelle `project/android-radio/firebase/` im Repository-Stamm. | Kein eigener Servercode und kein lokaler Webdienst. |
 | `installer/` | WiX-Projekt `MischWerk.Musikredaktion.Installer.wixproj` mit `Package.wxs`: MSI für alle Benutzer unter Programme\Solvex\MischWerk Musikredaktion. | Veröffentlicht die App selbst und verpackt den Publish-Ordner. |
-| `licenses/` | Einzige Quelle aller Lizenz- und Hinweistexte: Wurzel für App, Bibliotheken, .NET und Unicode, `MusikDownload/` und `MusikSchnitt/` für die Module, `Ramp/` für die Ramp-Runtime, Quellbeigaben unter `sources/` ([Herkunft](QUELLBEIGABEN.md)); Lizenzübersicht: [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md). | Werden nach `Lizenzen/`, `Lizenzen/MusikDownload/`, `Lizenzen/MusikSchnitt/`, `Ramp/Lizenzen/` und `Lizenzen/Quellen/` der App veröffentlicht; `scripts/Test-Publish.ps1` prüft die Kopien byte-genau. |
+| `licenses/` | Einzige Quelle aller Lizenz- und Hinweistexte: Wurzel für App, Bibliotheken, .NET und Unicode, `MusikDownload/` und `MusikSchnitt/` für die Module, `Ramp/` für die Ramp-Runtime, Quellbeigaben unter `sources/` ([Herkunft](QUELLBEIGABEN.md)); Lizenzübersicht: [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md). | Werden nach `Lizenzen/`, `Lizenzen/MusikDownload/`, `Lizenzen/MusikSchnitt/`, `Ramp/Lizenzen/` und `Lizenzen/Quellen/` der App veröffentlicht; `tools/Test-Publish.ps1` prüft die Kopien byte-genau. |
 | `docs/` | Bedienung, Fach- und Entwicklerdokumentation und aktuelle Screenshots. | Der Bereichsüberblick verlinkt die passenden Einstiege. |
-| `scripts/` | Gemeinsamer Prüfweg, Publish-Inhaltsprüfung und ausdrücklich aufzurufende Release-Kopie. | Keine automatische produktive Bereitstellung. |
+| `tools/` | Gemeinsamer Prüfweg, Publish-Inhaltsprüfung und ausdrücklich aufzurufende Release-Kopie. | Keine automatische produktive Bereitstellung. |
 | `build/musikredaktion/` im Repository-Stamm | `bin/<Projekt>`, `obj/<Projekt>`, isolierte Prüfprofile, Diagnose, temporäre Publish-Ausgaben und die kurzlebige CI-Übergabe `dist/`. | Ignoriert; kein Quellbestand und keine Auslieferungsablage. |
 | `<Dokumente>/Releases/Windows/MischWerk Musikredaktion/` | Releases-Ablage: Brieftaube ruft den veröffentlichten GitHub-Release dorthin ab. | Kein Skript dieses Bereichs legt dort ab; lokale Builds bleiben unter `build/musikredaktion/`. |
 
@@ -66,10 +65,10 @@ aktiviert die Lockdateien. `NuGet.Config` legt den öffentlichen Paketfeed fest.
 README, Git-Einstellungen, `AGENTS.md`, `agent-rules.json` und `.github/workflows/`
 liegen im Repository-Stamm; `global.json` bleibt als SDK-Einstieg in der Bereichswurzel.
 
-Das Quellverzeichnis `Aufbereitung/` bleibt bewusst von seiner schlanken
-Projektdefinition getrennt: Es enthält den bereits integrierten gemeinsamen
-Kern, dessen Einbindung in der Projektdatei sichtbar ist. Zusätzliche leere
-Plattformmodule sind nicht erforderlich. Alte lokale Prüfdateien unter
+Alle Produktprojekte liegen unter `src/<Projekt>/`, das Testprojekt unter
+`tests/`, Hilfs- und Prüfskripte unter `tools/`. Der gemeinsame Kern der
+Aufbereitung liegt mit seiner Projektdatei in `src/Aufbereitung.Core/`;
+die Projektdatei bindet die Quellen ihres Ordners ausdrücklich ein. Alte lokale Prüfdateien unter
 `Aufbereitung.Tests/` gehören nicht zum versionierten Prüfweg.
 
 ### Fachliche Komponenten im Musikabgleich
@@ -135,7 +134,7 @@ sind keine unabhängigen Quellen.
 
 ### Betreiberwerkzeug
 
-`MischWerk.Musikredaktion.Betrieb/` ist ausdrücklich **kein** Teil des
+`src/MischWerk.Musikredaktion.Betrieb/` ist ausdrücklich **kein** Teil des
 synthetischen Prüfwegs und nicht Teil des Programmpakets. Seine Modi verwenden
 die vorhandene persönliche Anmeldung und die Client-Verbindung des installierten
 Programms im produktiven Projekt und laufen nur auf ausdrücklichen Auftrag:
@@ -154,7 +153,7 @@ Schlüssel und Fingerabdrücke werden nicht ausgegeben.
 
 ### Programmsymbol
 
-Das Windows-Symbol verwendet nur das obere Plattenspieler-Emblem des vorhandenen transparenten Logos, ohne Schriftzug. Zur Ressourcenpflege erzeugt `python scripts/prepare-app-icon.py` mit Pillow 12.3.0 die versionierte ICO-Datei in sieben Größen (16–256 Pixel). Reguläre Builds benötigen dafür weder Python-Bildverarbeitung noch eine Neuerzeugung des Symbols. Das Publish liefert dieselbe Datei als `MischWerk-Musikredaktion.ico`; Desktop und Startmenü referenzieren sie ausdrücklich, damit Windows kein früheres EXE-Symbol aus dem Cache verwendet. Paketprüfung und der letzte Installer-Updatefall kontrollieren die Datei beziehungsweise die tatsächlichen Symbolzuordnungen.
+Das Windows-Symbol verwendet nur das obere Plattenspieler-Emblem des vorhandenen transparenten Logos, ohne Schriftzug. Zur Ressourcenpflege erzeugt `python tools/prepare-app-icon.py` mit Pillow 12.3.0 die versionierte ICO-Datei in sieben Größen (16–256 Pixel). Reguläre Builds benötigen dafür weder Python-Bildverarbeitung noch eine Neuerzeugung des Symbols. Das Publish liefert dieselbe Datei als `MischWerk-Musikredaktion.ico`; Desktop und Startmenü referenzieren sie ausdrücklich, damit Windows kein früheres EXE-Symbol aus dem Cache verwendet. Paketprüfung und der letzte Installer-Updatefall kontrollieren die Datei beziehungsweise die tatsächlichen Symbolzuordnungen.
 
 ### Recherche und Bibliotheksprüfung
 
@@ -206,11 +205,11 @@ Alle Musikrollen können neue Titel beitragen. Die Hauptbibliothek bestimmt geme
 
 ### Musikdownload
 
-Die Download-Logik liegt eigenständig unter `MusikDownload/`, die native WPF-Ansicht unter `Views/MusikDownloadView`. Der Build-Helfer `scripts/fetch_download_tools.py` bezieht die fest versionierten Werkzeuge aus `tools-manifest.json` und prüft alle Binärdateien. Download-Zustand und Warteschlange bleiben lokal pro Konto; es gibt keine Verbindung zum originalen Tonspur-Verzeichnis. Siehe [Musikdownload](MUSIKDOWNLOAD.md) für Bedienung, feste Ausgabevorgaben und isolierte Prüfaufrufe.
+Die Download-Logik liegt eigenständig unter `src/MusikDownload/`, die native WPF-Ansicht unter `Views/MusikDownloadView`. Der Build-Helfer `tools/fetch_download_tools.py` bezieht die fest versionierten Werkzeuge aus `tools-manifest.json` und prüft alle Binärdateien. Download-Zustand und Warteschlange bleiben lokal pro Konto; es gibt keine Verbindung zum originalen Tonspur-Verzeichnis. Siehe [Musikdownload](MUSIKDOWNLOAD.md) für Bedienung, feste Ausgabevorgaben und isolierte Prüfaufrufe.
 
 ### Discogs-Auszug
 
-Die Genrebelege liegen komprimiert unter `Aufbereitung/discogs-genres.pack`; `Prepare-GenreIndex.ps1` entpackt sie beim Publish ohne Netzzugriff und prüft beide SHA-256-Werte aus `discogs-manifest.json`. Einen neuen Monatsstand erzeugt `Prepare-GenreIndex.ps1 -Rebuild` nach Anpassung des Manifests lokal; Discogs sperrt automatische Abrufe von CI-Rechnern.
+Die Genrebelege liegen komprimiert unter `src/Aufbereitung.Core/discogs-genres.pack`; `Prepare-GenreIndex.ps1` entpackt sie beim Publish ohne Netzzugriff und prüft beide SHA-256-Werte aus `discogs-manifest.json`. Einen neuen Monatsstand erzeugt `Prepare-GenreIndex.ps1 -Rebuild` nach Anpassung des Manifests lokal; Discogs sperrt automatische Abrufe von CI-Rechnern.
 
 ## Bauen
 
@@ -225,7 +224,7 @@ der internen Audio-Quellbeigabe mit den tatsächlich gebauten Quellen.
 Die Audio-Quellbeigabe nach einer Änderung ihrer Quellen erneuern:
 
 ```powershell
-Compress-Archive -LiteralPath Aufbereitung.Audio/Mp3Frames.cs,Aufbereitung.Audio/ReplayGain.cs,Aufbereitung.Audio/ReplayGain.Filters.cs,Aufbereitung.Audio/Aufbereitung.Audio.csproj -DestinationPath licenses/sources/Audio-Quellcode.zip -Force
+Compress-Archive -LiteralPath src/Aufbereitung.Audio/Mp3Frames.cs,src/Aufbereitung.Audio/ReplayGain.cs,src/Aufbereitung.Audio/ReplayGain.Filters.cs,src/Aufbereitung.Audio/Aufbereitung.Audio.csproj -DestinationPath licenses/sources/Audio-Quellcode.zip -Force
 ```
 
 Den Installer baut allein das WiX-Projekt (Baustein `windows-release`, `WixToolset.Sdk` 6.0.2 aus NuGet, keine lokal installierten Werkzeuge):
@@ -242,7 +241,7 @@ Der vollständige lokale Build legt die MSI zuerst unter `build/musikredaktion/i
 
 ### Vollständiger lokaler Release
 
-Aus der Bereichswurzel `project/musikredaktion` führt `./scripts/Build-Release.ps1 -FirebaseConfigPath <externe Clientdatei>` den Restore-, Release-, Regressions- und NuGet-Prüfweg, den MSI-Bau über das WiX-Projekt sowie Paket- und Schutzprüfung des darin verpackten Programmordners aus. Die fertige MSI liegt unter `build/musikredaktion/installer/MischWerk-Musikredaktion-1.3.msi` im Repository-Stamm; Releases werden nur auf GitHub gebaut und veröffentlicht. Das Produkt besitzt derzeit keinen Authenticode-Signierschritt und benötigt keinen privaten Signierschlüssel. Echte Anmeldung und Synchronisierung setzen weiterhin ein freigeschaltetes Konto im vertraglich festgelegten Firebase-Projekt voraus. Die vier öffentlichen Clientfelder sind keine Kontoberechtigung; ihre lokale Bereitstellung ersetzt das nicht mitgeklonte CI-Secret.
+Aus der Bereichswurzel `project/musikredaktion` führt `./tools/Build-Release.ps1 -FirebaseConfigPath <externe Clientdatei>` den Restore-, Release-, Regressions- und NuGet-Prüfweg, den MSI-Bau über das WiX-Projekt sowie Paket- und Schutzprüfung des darin verpackten Programmordners aus. Die fertige MSI liegt unter `build/musikredaktion/installer/MischWerk-Musikredaktion-1.3.msi` im Repository-Stamm; Releases werden nur auf GitHub gebaut und veröffentlicht. Das Produkt besitzt derzeit keinen Authenticode-Signierschritt und benötigt keinen privaten Signierschlüssel. Echte Anmeldung und Synchronisierung setzen weiterhin ein freigeschaltetes Konto im vertraglich festgelegten Firebase-Projekt voraus. Die vier öffentlichen Clientfelder sind keine Kontoberechtigung; ihre lokale Bereitstellung ersetzt das nicht mitgeklonte CI-Secret.
 
 `-PreviewPackage` baut über denselben Weg ausdrücklich ohne Clientdatei. Die Vorschau dient lokalen Prüfungen und ist keine Nutzerauslieferung. Eine persönliche Installation wird nicht automatisch gestartet; lokal wird nichts installiert. Installation, Update und Deinstallation prüft die CI auf einem isolierten GitHub-Runner ([Installer-Abnahme](#installer-abnahme-und-quellstandprüfung)).
 
@@ -266,12 +265,12 @@ pwsh ../tools/dotnet-tests/Test-Stufen.ps1 -Bereich musikredaktion -Stufe 1   # 
 pwsh ../tools/dotnet-tests/Test-Stufen.ps1 -Bereich musikredaktion -Stufe 2   # Grundtest
 pwsh ../tools/dotnet-tests/Test-Stufen.ps1 -Bereich musikredaktion -Stufe 3   # Funktionstests nach Änderung (TEST_BASIS, sonst origin/main; -Alle für alle)
 pwsh ../tools/dotnet-tests/Test-Stufen.ps1 -Bereich musikredaktion -Stufe 4   # Abnahme samt Installer-Abnahme (installiert nur auf GitHub-Runnern)
-./scripts/Test-Repository.ps1                         # Restore, Build, Stufen 1 bis 3, NuGet-Prüfung
-./scripts/Test-Repository.ps1 -Publish -PreviewPackage # zusätzlich selbstständiger Publish mit Paket- und Startprüfung
-./scripts/Build-Release.ps1 -PreviewPackage           # vollständiger MSI-Bau ohne Produktionsverbindung
-./scripts/Test-SharedMetadataRules.ps1 -JavaPath <Java-21-oder-neuer/bin/java.exe>
-./scripts/Test-FirebaseRules.ps1                      # Regelprüfdienst mit angemeldetem Google-Cloud-Zugang
-./scripts/Test-DeliveryGuards.ps1
+./tools/Test-Repository.ps1                         # Restore, Build, Stufen 1 bis 3, NuGet-Prüfung
+./tools/Test-Repository.ps1 -Publish -PreviewPackage # zusätzlich selbstständiger Publish mit Paket- und Startprüfung
+./tools/Build-Release.ps1 -PreviewPackage           # vollständiger MSI-Bau ohne Produktionsverbindung
+./tools/Test-SharedMetadataRules.ps1 -JavaPath <Java-21-oder-neuer/bin/java.exe>
+./tools/Test-FirebaseRules.ps1                      # Regelprüfdienst mit angemeldetem Google-Cloud-Zugang
+./tools/Test-DeliveryGuards.ps1
 ```
 
 Die Tests sind xUnit-Tests im Testprojekt `tests/MischWerk.Musikredaktion.Tests/`
@@ -309,7 +308,7 @@ die Testtöne liegen unter `tests/MischWerk.Musikredaktion.Tests/Fixtures/`.
 Diagnosen mit persönlicher Anmeldung gehören ausschließlich zum getrennten
 [Betreiberwerkzeug](#betreiberwerkzeug).
 
-`python scripts/Check-Repository.py` prüft Regeln, eindeutige Einstiege, Projektreferenzen, lokale Dokumentationslinks, Action-SHAs und Artefaktfristen ohne Zugriff auf die zentrale Standarddatei. Die gemeinsame Artefaktbereinigung prüft der Stamm-Workflow `repository-check.yml`.
+`python tools/Check-Repository.py` prüft Regeln, eindeutige Einstiege, Projektreferenzen, lokale Dokumentationslinks, Action-SHAs und Artefaktfristen ohne Zugriff auf die zentrale Standarddatei. Die gemeinsame Artefaktbereinigung prüft der Stamm-Workflow `repository-check.yml`.
 
 Die Oberflächenabnahme (`Abnahme`) prüft WPF-Fokus, Tastaturnachrichten,
 Automation-Namen, vorhandene Monitore und Layoutgrößen ohne Änderung des
@@ -376,15 +375,15 @@ gRPC-Ereignisse. `Test-FirebaseRules.ps1` prüft simulierte Anfragen gegen den
 Regelprüfdienst sowie die Firestore-Regeldienstrolle des Storage-Dienstkontos.
 Dabei werden keine echten Benutzer oder Musikdateien angelegt.
 
-`./scripts/Test-SharedMetadataRules.ps1 -JavaPath <Java-21-oder-neuer/bin/java.exe>` prüft außerdem die unveränderte vollständige Firestore-Regeldatei mit einem ausschließlich lokalen Emulator und synthetischen Rollenprofilen. Der festgelegte Firestore-Emulator 1.22.0 wird bei Bedarf aus der offiziellen Firebase-Ablage nach `build/musikredaktion/tools` geladen und per SHA-256 geprüft; ein vorhandenes Exemplar lässt sich über `-EmulatorJar` übergeben. Der Prüflauf belegt neue Beiträge, gemeinsamen Prüfstand, den nur betreiberseitig vergebbaren Vorrang, gesperrte fremde Tag-/Dateiänderungen, Größenbegrenzung und den Schutz der Hauptkonto-Zuordnung. Er beendet seinen eigenen Emulator zuverlässig. Die Windows-CI führt denselben Prüflauf mit Java 21 aus.
+`./tools/Test-SharedMetadataRules.ps1 -JavaPath <Java-21-oder-neuer/bin/java.exe>` prüft außerdem die unveränderte vollständige Firestore-Regeldatei mit einem ausschließlich lokalen Emulator und synthetischen Rollenprofilen. Der festgelegte Firestore-Emulator 1.22.0 wird bei Bedarf aus der offiziellen Firebase-Ablage nach `build/musikredaktion/tools` geladen und per SHA-256 geprüft; ein vorhandenes Exemplar lässt sich über `-EmulatorJar` übergeben. Der Prüflauf belegt neue Beiträge, gemeinsamen Prüfstand, den nur betreiberseitig vergebbaren Vorrang, gesperrte fremde Tag-/Dateiänderungen, Größenbegrenzung und den Schutz der Hauptkonto-Zuordnung. Er beendet seinen eigenen Emulator zuverlässig. Die Windows-CI führt denselben Prüflauf mit Java 21 aus.
 
 ### Installer-Abnahme und Quellstandprüfung
 
 Die Installer-Abnahme übernimmt der Baustein `project/tools/windows-release/Test-WindowsInstaller.ps1 -Bereich musikredaktion`: Er baut die MSI für Version 0.0.1 und für die aktuelle Version aus `Directory.Build.props`, installiert nur auf einem isolierten GitHub-Runner die ältere, aktualisiert auf die aktuelle (genau ein Eintrag „MischWerk Musikredaktion“) und deinstalliert vollständig. Lokal baut er nur. `Test-SetupTransition.ps1 -PreviousInstaller <Inno-Starter 1.2> -Msi <MSI>` prüft danach ebenfalls nur auf dem Runner den Übergang: Der veröffentlichte Inno-Starter 1.2 wird benutzerbezogen mit Autostart installiert, die MSI entfernt ihn still, übernimmt den Autostart unter `de.solvex.musikredaktion` und hinterlässt nach ihrer Deinstallation weder Programm noch Eintrag noch Autostart. Die CI lädt den Starter vom Release `musikredaktion/v1.2` und prüft ihn gegen den GitHub-Digest. Die gesonderte Firebase-Regelprüfung erfolgt über `Test-FirebaseRules.ps1` ohne produktive Datenänderung. Umfang und Grenzen: [Grenzen der Prüfungen](#grenzen-der-prüfungen).
 
 ```powershell
-./scripts/Test-DeliveryGuards.ps1
-./scripts/Capture-SourceEvidence.ps1
+./tools/Test-DeliveryGuards.ps1
+./tools/Capture-SourceEvidence.ps1
 ```
 
 `--installationspruefung <Prüfordner>` startet die Diagnose aus der tatsächlichen EXE des verpackten Programmordners (`Test-Publish.ps1`). Sie lädt die gebündelte Client-Verbindung mit einem isolierten lokalen Profil, rendert die Anmeldeansicht außerhalb des Desktops, prüft die lokale Laufzeit und startet die vier Download-Hilfsprogramme. Der Netzwerktransport verweigert jeden Aufruf; echte Zugangsdaten und Musikordner werden nicht geöffnet. `--vorschaupaket` ist nur für ausdrücklich gekennzeichnete CI-Entwicklungsprüfungen zulässig. Die Diagnose ersetzt keine Anmeldung mit einem echten Konto und keinen Zwei-PC-Abgleich.

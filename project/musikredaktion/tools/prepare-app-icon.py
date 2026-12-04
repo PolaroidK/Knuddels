@@ -6,7 +6,7 @@ from pathlib import Path
 from PIL import Image
 
 project = Path(__file__).resolve().parents[1]
-assets = project / "MischWerk.Musikredaktion/Assets"
+assets = project / "src/MischWerk.Musikredaktion/Assets"
 source = Image.open(assets / "MischWerk-Logo-Freigestellt.png").convert("RGBA")
 emblem = source.crop((0, 0, source.width, round(source.height * 0.735)))
 emblem = emblem.crop(emblem.getchannel("A").point(lambda alpha: 255 if alpha > 8 else 0).getbbox())

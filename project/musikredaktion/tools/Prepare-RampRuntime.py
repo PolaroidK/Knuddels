@@ -72,7 +72,7 @@ def main():
     parser.add_argument('--root', required=True)
     args = parser.parse_args()
     root = Path(args.root).resolve()
-    manifest_path = root / 'MusikSchnitt/Ramp/runtime-manifest.json'
+    manifest_path = root / 'src/MusikSchnitt/Ramp/runtime-manifest.json'
     manifest = json.loads(manifest_path.read_text(encoding='utf-8-sig'))
     if any(asset['kind'] == 'model' and asset.get('redistributionApproved') is not True for asset in manifest):
         raise ValueError('Die Auslieferungsfreigabe der Modellgewichte fehlt.')
@@ -86,10 +86,10 @@ def prepare(root, manifest_path, manifest):
     build = root / '../../build/musikredaktion'
     cache = root / '../../build/musikredaktion/ramp-runtime-archives'
     output = root / '../../build/musikredaktion/ramp-runtime'
-    worker = root / 'MusikSchnitt/Ramp/SeparateVocals.py'
+    worker = root / 'src/MusikSchnitt/Ramp/SeparateVocals.py'
     notices = root / 'licenses/Ramp'
     inputs = hashlib.sha256()
-    for source in [manifest_path, Path(__file__), root / 'scripts/Prepare-RampRuntime.ps1', worker, *sorted(notices.rglob('*'))]:
+    for source in [manifest_path, Path(__file__), root / 'tools/Prepare-RampRuntime.ps1', worker, *sorted(notices.rglob('*'))]:
         if source.is_file():
             inputs.update(source.relative_to(root).as_posix().encode('utf-8') + b'\0' + source.read_bytes() + b'\0')
     fingerprint = inputs.hexdigest()

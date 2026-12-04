@@ -60,10 +60,10 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw 'Der Referenz-Installer für die Übergangsprüfung fehlt.' }
           if ((Get-FileHash build/musikredaktion/installer-reference/MischWerk-Musikredaktion-Setup-1.2.exe).Hash -ne $expected) { throw 'Die heruntergeladene Übergangsreferenz weicht vom GitHub-Prüfwert ab.' }
       - name: Regeln, Build, Fach- und Abnahmeprüfungen
-        run: ./project/musikredaktion/scripts/Test-Repository.ps1
+        run: ./project/musikredaktion/tools/Test-Repository.ps1
       - name: Entwicklungsstand ohne Produktionsverbindung vorbereiten
         if: ${{ !startsWith(github.ref, 'refs/tags/musikredaktion/v') }}
-        run: ./project/musikredaktion/scripts/Prepare-FirebaseClient.ps1 -AllowPreview
+        run: ./project/musikredaktion/tools/Prepare-FirebaseClient.ps1 -AllowPreview
       - name: Release mit direkter Anmeldung vorbereiten
         if: startsWith(github.ref, 'refs/tags/musikredaktion/v')
         env:
@@ -74,7 +74,7 @@ jobs:
           $source = Join-Path $PWD 'build/musikredaktion/ci-client-source.json'
           try {
             $env:FIREBASE_CLIENT | Set-Content -LiteralPath $source -Encoding utf8
-            ./project/musikredaktion/scripts/Prepare-FirebaseClient.ps1 -ConfigPath $source
+            ./project/musikredaktion/tools/Prepare-FirebaseClient.ps1 -ConfigPath $source
           } finally { Remove-Item -LiteralPath $source -ErrorAction SilentlyContinue }
       - name: MSI bauen, Installation, Update und Deinstallation prüfen (Baustein windows-release)
         run: ./project/tools/windows-release/Test-WindowsInstaller.ps1 -Bereich musikredaktion
@@ -82,12 +82,12 @@ jobs:
         run: |
           $preview = !$env:GITHUB_REF.StartsWith('refs/tags/musikredaktion/v')
           $publish = Join-Path $PWD 'build/musikredaktion/msi-paket'
-          ./project/musikredaktion/scripts/Test-Publish.ps1 -PublishDirectory $publish -AllowPreview:$preview
-          if (!$preview) { ./project/musikredaktion/scripts/Test-DeliveryGuards.ps1 -PublishDirectory $publish }
+          ./project/musikredaktion/tools/Test-Publish.ps1 -PublishDirectory $publish -AllowPreview:$preview
+          if (!$preview) { ./project/musikredaktion/tools/Test-DeliveryGuards.ps1 -PublishDirectory $publish }
       - name: Gemeinsame Tags und Vorrang mit echten Firestore-Regeln prüfen
         run: |
           if (!$env:JAVA_HOME_21_X64) { throw 'Java 21 für den isolierten Firestore-Emulator fehlt.' }
-          ./project/musikredaktion/scripts/Test-SharedMetadataRules.ps1 -JavaPath (Join-Path $env:JAVA_HOME_21_X64 'bin/java.exe') -Realtime
+          ./project/musikredaktion/tools/Test-SharedMetadataRules.ps1 -JavaPath (Join-Path $env:JAVA_HOME_21_X64 'bin/java.exe') -Realtime
       - name: Ruhe ohne periodische Musikscans prüfen
         working-directory: project/musikredaktion
         run: dotnet test tests/MischWerk.Musikredaktion.Tests -c Release --no-build --filter "FullyQualifiedName~GemeinsameMusikTests.Ruhe"
@@ -97,7 +97,7 @@ jobs:
           $version = "$($props.Project.PropertyGroup.Version)".Trim()
           $name = "$($props.Project.PropertyGroup.ReleaseAsset)".Trim().Replace('$(Version)', $version)
           $msi = "build/musikredaktion/installer-abnahme/$version/$name"
-          ./project/musikredaktion/scripts/Test-SetupTransition.ps1 -PreviousInstaller build/musikredaktion/installer-reference/MischWerk-Musikredaktion-Setup-1.2.exe -Msi $msi
+          ./project/musikredaktion/tools/Test-SetupTransition.ps1 -PreviousInstaller build/musikredaktion/installer-reference/MischWerk-Musikredaktion-Setup-1.2.exe -Msi $msi
           $delivery = (New-Item -ItemType Directory -Path build/musikredaktion/dist -Force).FullName
           Copy-Item -LiteralPath $msi -Destination $delivery
       - name: Installer für den Release bereitstellen

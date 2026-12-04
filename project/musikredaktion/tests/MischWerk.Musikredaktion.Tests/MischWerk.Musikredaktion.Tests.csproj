@@ -18,7 +18,7 @@
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
       <PrivateAssets>all</PrivateAssets>
     </PackageReference>
-    <ProjectReference Include="..\..\MischWerk.Musikredaktion\MischWerk.Musikredaktion.csproj" />
+    <ProjectReference Include="..\..\src\MischWerk.Musikredaktion\MischWerk.Musikredaktion.csproj" />
     <Using Include="Xunit" />
     <None Update="Fixtures\testton.mp3" CopyToOutputDirectory="PreserveNewest" />
     <None Update="Fixtures\schnitt-sprache.wav" CopyToOutputDirectory="PreserveNewest" />

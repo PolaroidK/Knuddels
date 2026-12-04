@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AssemblyName>MischWerk.MusikDownload</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Aufbereitung.Core/Aufbereitung.Core.csproj" />
+    <Content Include="../../../../build/musikredaktion/download-tools/avcodec-63.dll;../../../../build/musikredaktion/download-tools/avdevice-63.dll;../../../../build/musikredaktion/download-tools/avfilter-12.dll;../../../../build/musikredaktion/download-tools/avformat-63.dll;../../../../build/musikredaktion/download-tools/avutil-61.dll;../../../../build/musikredaktion/download-tools/deno.exe;../../../../build/musikredaktion/download-tools/ffmpeg.exe;../../../../build/musikredaktion/download-tools/ffprobe.exe;../../../../build/musikredaktion/download-tools/swresample-7.dll;../../../../build/musikredaktion/download-tools/swscale-10.dll;../../../../build/musikredaktion/download-tools/yt-dlp.exe;../../../../build/musikredaktion/download-tools/tools-manifest.json" Link="Download/Werkzeuge/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="$(AreaLicenseDir)MusikDownload\*" Link="Lizenzen/MusikDownload/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+  <Target Name="PrepareDownloadTools" BeforeTargets="PrepareForBuild" Condition="'$(DesignTimeBuild)' != 'true'">
+    <Exec Command="python &quot;$(MSBuildThisFileDirectory)../../tools/fetch_download_tools.py&quot; --verify" />
+  </Target>
+</Project>

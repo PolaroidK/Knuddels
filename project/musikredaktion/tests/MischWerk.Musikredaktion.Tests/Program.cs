@@ -80,7 +80,7 @@ internal static partial class Program
         try
         {
             PrepareRoot(args.Contains("--screenshots") || args.Contains("--download-screenshots")
-                ? Path.GetFullPath(Argument(args, "--screenshot-root", "Screenshots bitte über scripts/Capture-Screenshots.ps1 mit neutralem Testlaufwerk aufnehmen."))
+                ? Path.GetFullPath(Argument(args, "--screenshot-root", "Screenshots bitte über tools/Capture-Screenshots.ps1 mit neutralem Testlaufwerk aufnehmen."))
                 : null);
             var mode = Modes.FirstOrDefault(candidate => args.Contains(candidate.Switch));
             if (mode is null)

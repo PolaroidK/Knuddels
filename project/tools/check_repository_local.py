@@ -88,21 +88,13 @@ def test_model_findings(repo, run=subprocess.run):
     if not areas:
         return out
     module = str(repo.root / 'project' / 'tools' / 'testing' / 'test-plan.cjs')
-    # Gemischte Bereiche (npm und .NET in einer Produktwurzel): Ein xUnit-Projekt tests/<Name>.Tests/
-    # gehört zum Baustein dotnet-tests und nicht zum npm-Testmodell; die benannte Abweichung des Bereichs gilt dafür.
-    dotnet_dirs = {path.rsplit('/', 1)[0] + '/' for path in repo.files
-                   if path.endswith('.Tests.csproj') and '/tests/' in path}
-    files = [path for path in repo.files if not any(path.startswith(d) for d in dotnet_dirs)]
-    payload = json.dumps({'root': str(repo.root), 'files': files, 'areas': areas})
-    skipped = tuple(d.rstrip('/') + ':' for d in dotnet_dirs)
+    payload = json.dumps({'root': str(repo.root), 'files': repo.files, 'areas': areas})
     result = run(['node', '-e', NODE_SCRIPT, module], input=payload.encode('utf-8'), capture_output=True, check=False)
     if result.returncode != 0:
         message = result.stderr.decode('utf-8', errors='replace').strip().splitlines()[-1:] or ['ohne Meldung']
         return out + [Finding(TEST_MODEL, 'project/tools/testing/test-plan.cjs', f'checkTestLayout nicht ausführbar: {message[0]}')]
     for area, problems in sorted(json.loads(result.stdout.decode('utf-8')).items()):
         for problem in problems:
-            if problem.startswith(skipped):
-                continue
             out.append(Finding(TEST_MODEL, repo.units[area], problem))
     return out
 

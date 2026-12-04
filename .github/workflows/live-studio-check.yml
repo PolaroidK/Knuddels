@@ -94,11 +94,8 @@ jobs:
         run: |
           ./project/tools/dotnet-tests/Test-Stufen.ps1 -Bereich live-studio -Stufe 1
           ./project/tools/dotnet-tests/Test-Stufen.ps1 -Bereich live-studio -Stufe 2
-      - name: .NET-Funktionstests der Audioengine (Stufe 3, direkt; benannte Abweichung)
-        working-directory: project/live-studio
-        run: |
-          dotnet test tests/Mischwerk.AudioEngine.Tests -c Release --no-build --filter 'Category=Funktion:audio-engine|Category=Funktion:sprechtaste'
-          if ($LASTEXITCODE -ne 0) { throw 'Die .NET-Funktionstests der Audioengine sind fehlgeschlagen.' }
+      - name: .NET-Funktionstests der Audioengine (Stufe 3, Baustein dotnet-tests)
+        run: ./project/tools/dotnet-tests/Test-Stufen.ps1 -Bereich live-studio -Stufe 3
       - name: MSI bauen, Installation, Update und Deinstallation prüfen (Baustein windows-release)
         run: ./project/tools/windows-release/Test-WindowsInstaller.ps1 -Bereich live-studio
       - name: Unveränderte Quelldateien bestätigen

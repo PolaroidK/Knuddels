@@ -1,7 +1,7 @@
 #requires -Version 7.0
 $ErrorActionPreference = 'Stop'
 $repositoryRoot = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
-$manifest = Get-Content -LiteralPath (Join-Path $repositoryRoot 'MusikSchnitt/Ramp/runtime-manifest.json') -Raw | ConvertFrom-Json
+$manifest = Get-Content -LiteralPath (Join-Path $repositoryRoot 'src/MusikSchnitt/Ramp/runtime-manifest.json') -Raw | ConvertFrom-Json
 $pythonAsset = @($manifest | Where-Object kind -eq 'python')
 if ($pythonAsset.Count -ne 1) { throw 'Genau eine festgelegte Python-Runtime ist erforderlich.' }
 $cache = Join-Path $repositoryRoot '../../build/musikredaktion/ramp-runtime-archives'

@@ -82,7 +82,7 @@
       "files": [
         {
           "path": "project/tools/dotnet-tests/Test-Stufen.ps1",
-          "sha256": "79514b6ffb79a89ced2837cef99a928c42d2818bf00d1fabe33e10657c5a84f7"
+          "sha256": "1e3ba7e8e859e129eb00bcd2f3d78dbfdf5e153c5297e464151442733be708fe"
         },
         {
           "path": "project/tools/dotnet-tests/Test-DotnetStufen.ps1",
@@ -138,7 +138,7 @@
         },
         {
           "path": "project/tools/testing/test-plan.cjs",
-          "sha256": "fd33b1857d58308a1a7c5057f779f43642b76b2da3b9475df6710af2747820b8"
+          "sha256": "3d4c114ad9ddaa3a77d03e6092087f9169d517b1bb9dcc77d4f25aeb0f6ca2db"
         },
         {
           "path": "project/tools/testing/test-plan.test.cjs",

@@ -8,7 +8,7 @@
     <MajorUpgrade DowngradeErrorMessage="Eine neuere Version von [ProductName] ist bereits installiert." />
     <MediaTemplate EmbedCab="yes" CompressionLevel="high" />
 
-    <Icon Id="AppIcon.ico" SourceFile="$(var.AreaDir)MischWerk.Musikredaktion\Assets\MischWerk-Freigestellt.ico" />
+    <Icon Id="AppIcon.ico" SourceFile="$(var.AreaDir)src\MischWerk.Musikredaktion\Assets\MischWerk-Freigestellt.ico" />
     <Property Id="ARPPRODUCTICON" Value="AppIcon.ico" />
     <Property Id="ARPNOMODIFY" Value="1" />
     <StandardDirectory Id="System64Folder" />

@@ -29,9 +29,9 @@ Bereits erfolgreich geladene, unveränderte Dateien können anhand ihres SHA-256
 
 ## Aufbau und Werkzeuge
 
-`MusikDownload/` enthält die angepasste Logik: URL-Erkennung, Musikprüfung, Album-/Playlistabruf, Downloader, Encoder, Persistenz und Warteschlange. `MusikDownloadView` bindet diese Funktionen direkt in MischWerk ein. Im normalen Programm sind keine Beispielaufträge vorhanden.
+`src/MusikDownload/` enthält die angepasste Logik: URL-Erkennung, Musikprüfung, Album-/Playlistabruf, Downloader, Encoder, Persistenz und Warteschlange. `MusikDownloadView` bindet diese Funktionen direkt in MischWerk ein. Im normalen Programm sind keine Beispielaufträge vorhanden.
 
-Die unabhängigen Programme yt-dlp, FFmpeg/ffprobe und Deno werden mitinstalliert. `MusikDownload/tools-manifest.json` legt Versionen, Bezugsadressen, Archivprüfsummen und die SHA-256-Werte aller Werkzeugdateien fest. Der Build-Helfer `scripts/fetch_download_tools.py` verwendet ausschließlich `build/musikredaktion/` im Repository-Stamm für Werkzeuge und Zwischendateien, prüft die Dateien bei jedem Build und lädt fehlende Werkzeuge anhand dieses Manifests nach. Ein vorhandenes Tonspur-Verzeichnis wird dafür nicht benötigt. Lizenztexte sowie Bezugs- und Quellhinweise werden unter `Lizenzen/MusikDownload/` mitinstalliert.
+Die unabhängigen Programme yt-dlp, FFmpeg/ffprobe und Deno werden mitinstalliert. `src/MusikDownload/tools-manifest.json` legt Versionen, Bezugsadressen, Archivprüfsummen und die SHA-256-Werte aller Werkzeugdateien fest. Der Build-Helfer `tools/fetch_download_tools.py` verwendet ausschließlich `build/musikredaktion/` im Repository-Stamm für Werkzeuge und Zwischendateien, prüft die Dateien bei jedem Build und lädt fehlende Werkzeuge anhand dieses Manifests nach. Ein vorhandenes Tonspur-Verzeichnis wird dafür nicht benötigt. Lizenztexte sowie Bezugs- und Quellhinweise werden unter `Lizenzen/MusikDownload/` mitinstalliert.
 
 Private Inhalte, Kontologin bei YouTube, laufende Livestreams und das Aufteilen nach Kapiteln gehören nicht zum Umfang. Feste Sammlungen sind auf 1.000 Einträge begrenzt. Automatische YouTube-Mixe liefern eine aktuelle Auswahl von höchstens 100 Titeln; das Startvideo bleibt im Link erhalten. Ein Mix kann sich bei späteren Abrufen ändern. Die ausdrückliche Auswahl entscheidet; eine fehlende oder abweichende YouTube-Kategorie und fehlende Song-Tags führen nicht zur Ablehnung. Strukturierte Angaben oder ein lesbarer Titel wie Künstler - Titel liefern die Namen. Ein beliebiger Uploadkanal wird nicht als Interpret erfunden; unklare Angaben bleiben leer und gehören in die Aufbereitung. Eine akustische Klassifikation wird beim Download nicht ausgeführt. Änderungen beim Anbieter können eine Programmaktualisierung erforderlich machen.
 
@@ -57,7 +57,7 @@ Die isolierten Layout-Aufrufe bleiben für die Gestaltung verfügbar:
 
 ```powershell
 dotnet run --project tests/MischWerk.Musikredaktion.Tests --configuration Release -- --download-vorschau
-./scripts/Capture-Screenshots.ps1
+./tools/Capture-Screenshots.ps1
 ```
 
 Die Mehrfachlink-Aufnahme entsteht im isolierten Aufruf `--download` unter `build/musikredaktion/musikredaktion-regression/<ID>/download-mehrere-links.png`; die geprüfte Aufnahme wird nach `docs/screenshots/musikredaktion-mehrere-links.png` übernommen. Sie verwendet ausschließlich synthetische Video-IDs.

@@ -6,7 +6,7 @@
 param([switch]$Rebuild)
 $ErrorActionPreference = 'Stop'
 $repositoryRoot = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '..')).Path
-$source = Join-Path $repositoryRoot 'Aufbereitung'
+$source = Join-Path $repositoryRoot 'src/Aufbereitung.Core'
 $manifest = Get-Content -LiteralPath (Join-Path $source 'discogs-manifest.json') -Raw -Encoding UTF8 | ConvertFrom-Json
 $pack = Join-Path $source 'discogs-genres.pack'
 $root = [IO.Path]::GetFullPath((Join-Path $repositoryRoot '../../build/musikredaktion/genre-auszug'))

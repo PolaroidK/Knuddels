@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="MischWerk.Musikredaktion/Assets/MischWerk-Logo-Freigestellt.png" alt="MischWerk" width="180">
+  <img src="src/MischWerk.Musikredaktion/Assets/MischWerk-Logo-Freigestellt.png" alt="MischWerk" width="180">
 </p>
 
 # MischWerk Musikredaktion
@@ -107,10 +107,10 @@ Voraussetzungen: Windows x64, PowerShell 7, Python 3.11 oder neuer für den Buil
 ```powershell
 git clone https://github.com/PolaroidK/Knuddels.git
 cd Knuddels/project/musikredaktion
-./scripts/Test-Repository.ps1 -Publish -PreviewPackage
+./tools/Test-Repository.ps1 -Publish -PreviewPackage
 ```
 
-Ein vollständiger lokaler Installer (MSI über das WiX-Projekt unter `installer/`) entsteht mit `./scripts/Build-Release.ps1 -PreviewPackage`. Dieses ausdrücklich getrennte Prüfpaket benötigt weder Maintainer-Secrets noch persönliche Clientkonfiguration und erlaubt keine produktive Anmeldung. Für einen nutzbaren Installer dieselbe Anweisung ohne `-PreviewPackage` mit `-FirebaseConfigPath <eigene externe Clientdatei>` ausführen. Die [Entwicklungsanleitung](docs/ENTWICKLUNG.md#client-verbindung-für-den-installer) erklärt die vier öffentlichen Clientfelder, Rechte und den gemeinsamen Paketierungsweg. Es ist keine private Signierung eingerichtet; der Build veröffentlicht nichts.
+Ein vollständiger lokaler Installer (MSI über das WiX-Projekt unter `installer/`) entsteht mit `./tools/Build-Release.ps1 -PreviewPackage`. Dieses ausdrücklich getrennte Prüfpaket benötigt weder Maintainer-Secrets noch persönliche Clientkonfiguration und erlaubt keine produktive Anmeldung. Für einen nutzbaren Installer dieselbe Anweisung ohne `-PreviewPackage` mit `-FirebaseConfigPath <eigene externe Clientdatei>` ausführen. Die [Entwicklungsanleitung](docs/ENTWICKLUNG.md#client-verbindung-für-den-installer) erklärt die vier öffentlichen Clientfelder, Rechte und den gemeinsamen Paketierungsweg. Es ist keine private Signierung eingerichtet; der Build veröffentlicht nichts.
 
 Der gemeinsame Prüfweg führt Restore mit Lockdateien, Release-Build, synthetische Regressionstests, NuGet-Prüfung und einen selbstständigen Windows-x64-Publish samt Inhaltsprüfung aus. Fehlende Schnittmodelle werden beim Build anhand fester Revisionen und SHA-256-Werte vorbereitet. Arbeitsausgaben und Vorschaupakete liegen unter `build/musikredaktion/` im Repository-Stamm. Die lokal gebaute MSI liegt unter `build/musikredaktion/installer/`. Releases-Ablage: Brieftaube ruft den veröffentlichten GitHub-Release nach `<Dokumente>\Releases\Windows\MischWerk Musikredaktion\` ab; lokale Builds bleiben unter `build/musikredaktion/`. Die CI verwendet `build/musikredaktion/dist` ausschließlich als kurzlebige Übergabe.
 

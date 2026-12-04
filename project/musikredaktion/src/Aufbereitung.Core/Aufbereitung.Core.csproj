@@ -10,10 +10,10 @@
     <Description>MP3-Prüfung und redaktionelle Aufbereitung</Description>
   </PropertyGroup>
   <ItemGroup>
-    <Compile Include="..\Aufbereitung\*.cs" />
-    <EmbeddedResource Include="..\Aufbereitung\Unicode\emoji-data.txt" LogicalName="Aufbereitung.Unicode.emoji-data.txt" />
+    <Compile Include="*.cs" />
+    <EmbeddedResource Include="Unicode\emoji-data.txt" LogicalName="Aufbereitung.Unicode.emoji-data.txt" />
     <EmbeddedResource Include="$(AreaLicenseDir)UNICODE-LICENSE.txt" LogicalName="Aufbereitung.Unicode.LICENSE.txt" />
-    <EmbeddedResource Include="..\Aufbereitung\Hinweise.txt" LogicalName="Aufbereitung.Hinweise.txt" />
+    <EmbeddedResource Include="Hinweise.txt" LogicalName="Aufbereitung.Hinweise.txt" />
     <EmbeddedResource Include="$(AreaLicenseDir)Drittanbieter.txt" LogicalName="Aufbereitung.Drittanbieter.txt" />
     <EmbeddedResource Include="$(AreaLicenseDir)COPYING.AcoustID.txt" LogicalName="Aufbereitung.COPYING.AcoustID.txt" />
     <EmbeddedResource Include="$(AreaLicenseDir)COPYING.TagLibSharp.txt" LogicalName="Aufbereitung.COPYING.TagLibSharp.txt" />
