@@ -10,11 +10,9 @@
     "check:dist": "node tools/check-dist.js",
     "test": "node ../tools/test-runner.mjs michasecke",
     "test:changed": "node ../tools/test-runner.mjs michasecke --stufe funktionen --geaendert",
+    "test:acceptance": "node ../tools/test-runner.mjs michasecke --stufe abnahme",
     "test:all": "node ../tools/test-runner.mjs michasecke --stufe alle",
-    "dev": "npm run emulator",
     "emulator": "npm run build && node ../tools/userapp-start-emulator.cjs michasecke",
-    "sync:upload": "npm run build",
-    "ftp:upload": "powershell -NoProfile -ExecutionPolicy Bypass -File ./tools/Publish-Ftp.ps1",
     "capture:preview": "node tools/capture-preview.js"
   },
   "license": "UNLICENSED",

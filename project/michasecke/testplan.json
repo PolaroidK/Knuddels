@@ -22,21 +22,12 @@
       "package-lock.json",
       "tests/hilfen/**",
       "testplan.json"
-    ],
-    "ftp": [
-      "tests/funktionen/ftp/**",
-      "tools/create-ftp-deploy-plan.js",
-      "tools/check-powershell-syntax.js",
-      "tools/*.ps1",
-      "package.json",
-      "package-lock.json",
-      "tests/hilfen/**",
-      "testplan.json"
     ]
   },
   "ignoriert": [
     "docs/**",
     "UEBERBLICK.md",
-    "CHANGELOG.md"
+    "CHANGELOG.md",
+    "tests/abnahme/**"
   ]
 }

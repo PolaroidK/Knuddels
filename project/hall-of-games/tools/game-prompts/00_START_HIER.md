@@ -8,7 +8,7 @@ Die aktuelle Arbeitsliste ist **game-prompts.json**. Sie enthält alle Prompttex
 
 ## Dateinamen in den Prompttexten
 
-Die Prompttexte nennen ältere Dateinamen. Maßgeblich sind [SPIELKATALOG.md](../SPIELKATALOG.md) statt `game-catalog.md`, [AUDIO-ASSETS.md](../AUDIO-ASSETS.md) statt `audio-assets.md` und [FRANZOESISCHES-BLATT.md](../FRANZOESISCHES-BLATT.md) statt `card-deck.md`. Für die Umsetzung gelten die AGENTS.md im Repository-Stamm und die dort verwiesene agent-rules.json.
+Die Prompttexte nennen ältere Dateinamen. Maßgeblich sind [SPIELKATALOG.md](../../docs/SPIELKATALOG.md) statt `game-catalog.md`, [AUDIO-ASSETS.md](../../docs/AUDIO-ASSETS.md) statt `audio-assets.md` und [FRANZOESISCHES-BLATT.md](../../docs/FRANZOESISCHES-BLATT.md) statt `card-deck.md`. Für die Umsetzung gelten die AGENTS.md im Repository-Stamm und die dort verwiesene agent-rules.json.
 
 ## Einzeln abarbeiten
 

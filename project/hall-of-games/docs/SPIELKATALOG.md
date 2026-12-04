@@ -6,7 +6,7 @@ Neue Mehrspieler-Spiele werden mindestens für Partien gegen Computer geplant. S
 
 ## Umsetzungs-Prompts für geplante Spiele
 
-Die vollständigen Prompttexte, stabilen Spiel-IDs, Arbeitsnummern und Bearbeitungsstände stehen in der zentralen [game-prompts.json](game-prompts/game-prompts.json). Die [Startanleitung](game-prompts/00_START_HIER.md) erklärt die Auswahl. Maßgeblich ist deren Arbeitsreihenfolge; die Umfangsstufen dieser Katalogübersicht dienen der fachlichen Orientierung.
+Die vollständigen Prompttexte, stabilen Spiel-IDs, Arbeitsnummern und Bearbeitungsstände stehen in der zentralen [game-prompts.json](../tools/game-prompts/game-prompts.json). Die [Startanleitung](../tools/game-prompts/00_START_HIER.md) erklärt die Auswahl. Maßgeblich ist deren Arbeitsreihenfolge; die Umfangsstufen dieser Katalogübersicht dienen der fachlichen Orientierung.
 
 Die JSON führt 72 offene Spiele mit vollständigem Prompt, acht Spiele ohne Prompt und fünf integrierte Spiele als Historie. Knuddelwolf beginnt mit Arbeitsnummer 1, Knuddelreich endet bei 72. Die ursprüngliche Nummer bleibt als `ursprungsnummer` erhalten. In der JSON nach der verlinkten Arbeitsnummer oder dem Spielnamen suchen. Einen Abschluss samt Belegen direkt dort nachführen und abgeschlossene Einträge erhalten; keine entfernten Markdown-Prompts oder alte CSV-Arbeitsliste weiterpflegen.
 
@@ -86,80 +86,80 @@ Neue spielbezogene Katalogmotive liegen unter `game-art/`, Nicklisten-Icons unte
 | Mittel | Brettspiel | 1 gegen 1 oder Computer | Kamisado | Kamisado | Prompt folgt | geplant |
 | Mittel | Brettspiel | 1 gegen 1 oder Computer | Surakarta | Surakarta | Prompt folgt | geplant |
 | Mittel | Brettspiel | 1 gegen 1 oder Computer | Alquerque | Alquerque | Prompt folgt | geplant |
-| Mittel | Brettspiel | Mehrspieler oder Computer | Wolf und Schafe | Knuddelwolf | [Auftrag 1](game-prompts/game-prompts.json) | geplant |
-| Mittel | Brettspiel | Mehrspieler oder Computer | Hasami Shogi | Hasami Shogi | [Auftrag 2](game-prompts/game-prompts.json) | geplant |
-| Mittel | Brettspiel | Mehrspieler oder Computer | Frösche und Kröten | Knuddelsprung | [Auftrag 3](game-prompts/game-prompts.json) | geplant |
-| Mittel | Brettspiel | Mehrspieler oder Computer | Can't Stop-artiges Würfelspiel | Knuddelgipfel | [Auftrag 4](game-prompts/game-prompts.json) | geplant |
-| Mittel | Brettspiel | Mehrspieler oder Computer | Go | Go | [Auftrag 5](game-prompts/game-prompts.json) | geplant |
-| Mittel | Brettspiel | Mehrspieler oder Computer | Xiangqi | Xiangqi | [Auftrag 6](game-prompts/game-prompts.json) | geplant |
-| Mittel | Brettspiel | Mehrspieler oder Computer | Shogi | Shogi | [Auftrag 7](game-prompts/game-prompts.json) | geplant |
-| Mittel | Brettspiel | Mehrspieler oder Computer | Hnefatafl | Hnefatafl | [Auftrag 8](game-prompts/game-prompts.json) | geplant |
-| Mittel | Brettspiel | Mehrspieler oder Computer | Kalaha | Kalaha | [Auftrag 9](game-prompts/game-prompts.json) | geplant |
-| Mittel | Brettspiel | Mehrspieler oder Computer | Abalone | Abalone | [Auftrag 10](game-prompts/game-prompts.json) | geplant |
-| Mittel | Brettspiel | Mehrspieler oder Computer | Hive | Hive | [Auftrag 11](game-prompts/game-prompts.json) | geplant |
-| Mittel | Brettspiel | Mehrspieler oder Computer | Quoridor | Quoridor | [Auftrag 12](game-prompts/game-prompts.json) | geplant |
-| Mittel | Brettspiel | Mehrspieler oder Computer | Santorini | Santorini | [Auftrag 13](game-prompts/game-prompts.json) | geplant |
-| Mittel | Brettspiel | Mehrspieler oder Computer | Fanorona | Fanorona | [Auftrag 14](game-prompts/game-prompts.json) | geplant |
-| Mittel | Brettspiel | Mehrspieler oder Computer | Gomoku | Gomoku | [Auftrag 15](game-prompts/game-prompts.json) | geplant |
-| Mittel | Brettspiel | Mehrspieler oder Computer | Tablut | Tablut | [Auftrag 16](game-prompts/game-prompts.json) | geplant |
-| Mittel | Brettspiel | Mehrspieler oder Computer | Hex | Hex | [Auftrag 17](game-prompts/game-prompts.json) | geplant |
-| Mittel | Brettspiel | Mehrspieler oder Computer | Lines of Action | Lines of Action | [Auftrag 18](game-prompts/game-prompts.json) | geplant |
-| Mittel | Brettspiel | Mehrspieler oder Computer | Breakthrough | Breakthrough | [Auftrag 19](game-prompts/game-prompts.json) | geplant |
-| Mittel | Brettspiel | Mehrspieler oder Computer | Konane | Konane | [Auftrag 20](game-prompts/game-prompts.json) | geplant |
-| Groß | Legespiel | Mehrspieler oder Computer | Mosaik-Legespiel | Knuddelmosaik | [Auftrag 37](game-prompts/game-prompts.json) | geplant |
-| Groß | Legespiel | Mehrspieler oder Computer | Flicken-Legespiel | Knuddelflicken | [Auftrag 38](game-prompts/game-prompts.json) | geplant |
-| Groß | Denkspiel | Einzelspiel oder Duell | Tangram | Tangram | [Auftrag 39](game-prompts/game-prompts.json) | geplant |
-| Groß | Denkspiel | Einzelspiel oder Duell | Pentomino | Pentomino | [Auftrag 40](game-prompts/game-prompts.json) | geplant |
-| Mittel | Kartenspiel | Mehrspieler oder Computer | Set | Set | [Auftrag 21](game-prompts/game-prompts.json) | geplant |
-| Mittel | Denkspiel | Einzelspiel | Schiebepuzzle | Knuddelstau | [Auftrag 22](game-prompts/game-prompts.json) | geplant |
-| Mittel | Denkspiel | Einzelspiel | Stecksolitär | Knuddelstecker | [Auftrag 23](game-prompts/game-prompts.json) | geplant |
-| Mittel | Zahlenspiel | Mehrspieler oder Computer | Bingo | Bingo | [Auftrag 24](game-prompts/game-prompts.json) | geplant |
-| Mittel | Zahlenspiel | Mehrspieler oder Computer | Lotto | Lotto | [Auftrag 25](game-prompts/game-prompts.json) | geplant |
-| Mittel | Wortspiel | Mehrspieler oder Computer | Kreuzwortduell | Knuddelkreuzwort | [Auftrag 26](game-prompts/game-prompts.json) | geplant |
-| Mittel | Wortspiel | Mehrspieler oder Computer | Anagrammduell | Knuddelanagramm | [Auftrag 27](game-prompts/game-prompts.json) | geplant |
+| Mittel | Brettspiel | Mehrspieler oder Computer | Wolf und Schafe | Knuddelwolf | [Auftrag 1](../tools/game-prompts/game-prompts.json) | geplant |
+| Mittel | Brettspiel | Mehrspieler oder Computer | Hasami Shogi | Hasami Shogi | [Auftrag 2](../tools/game-prompts/game-prompts.json) | geplant |
+| Mittel | Brettspiel | Mehrspieler oder Computer | Frösche und Kröten | Knuddelsprung | [Auftrag 3](../tools/game-prompts/game-prompts.json) | geplant |
+| Mittel | Brettspiel | Mehrspieler oder Computer | Can't Stop-artiges Würfelspiel | Knuddelgipfel | [Auftrag 4](../tools/game-prompts/game-prompts.json) | geplant |
+| Mittel | Brettspiel | Mehrspieler oder Computer | Go | Go | [Auftrag 5](../tools/game-prompts/game-prompts.json) | geplant |
+| Mittel | Brettspiel | Mehrspieler oder Computer | Xiangqi | Xiangqi | [Auftrag 6](../tools/game-prompts/game-prompts.json) | geplant |
+| Mittel | Brettspiel | Mehrspieler oder Computer | Shogi | Shogi | [Auftrag 7](../tools/game-prompts/game-prompts.json) | geplant |
+| Mittel | Brettspiel | Mehrspieler oder Computer | Hnefatafl | Hnefatafl | [Auftrag 8](../tools/game-prompts/game-prompts.json) | geplant |
+| Mittel | Brettspiel | Mehrspieler oder Computer | Kalaha | Kalaha | [Auftrag 9](../tools/game-prompts/game-prompts.json) | geplant |
+| Mittel | Brettspiel | Mehrspieler oder Computer | Abalone | Abalone | [Auftrag 10](../tools/game-prompts/game-prompts.json) | geplant |
+| Mittel | Brettspiel | Mehrspieler oder Computer | Hive | Hive | [Auftrag 11](../tools/game-prompts/game-prompts.json) | geplant |
+| Mittel | Brettspiel | Mehrspieler oder Computer | Quoridor | Quoridor | [Auftrag 12](../tools/game-prompts/game-prompts.json) | geplant |
+| Mittel | Brettspiel | Mehrspieler oder Computer | Santorini | Santorini | [Auftrag 13](../tools/game-prompts/game-prompts.json) | geplant |
+| Mittel | Brettspiel | Mehrspieler oder Computer | Fanorona | Fanorona | [Auftrag 14](../tools/game-prompts/game-prompts.json) | geplant |
+| Mittel | Brettspiel | Mehrspieler oder Computer | Gomoku | Gomoku | [Auftrag 15](../tools/game-prompts/game-prompts.json) | geplant |
+| Mittel | Brettspiel | Mehrspieler oder Computer | Tablut | Tablut | [Auftrag 16](../tools/game-prompts/game-prompts.json) | geplant |
+| Mittel | Brettspiel | Mehrspieler oder Computer | Hex | Hex | [Auftrag 17](../tools/game-prompts/game-prompts.json) | geplant |
+| Mittel | Brettspiel | Mehrspieler oder Computer | Lines of Action | Lines of Action | [Auftrag 18](../tools/game-prompts/game-prompts.json) | geplant |
+| Mittel | Brettspiel | Mehrspieler oder Computer | Breakthrough | Breakthrough | [Auftrag 19](../tools/game-prompts/game-prompts.json) | geplant |
+| Mittel | Brettspiel | Mehrspieler oder Computer | Konane | Konane | [Auftrag 20](../tools/game-prompts/game-prompts.json) | geplant |
+| Groß | Legespiel | Mehrspieler oder Computer | Mosaik-Legespiel | Knuddelmosaik | [Auftrag 37](../tools/game-prompts/game-prompts.json) | geplant |
+| Groß | Legespiel | Mehrspieler oder Computer | Flicken-Legespiel | Knuddelflicken | [Auftrag 38](../tools/game-prompts/game-prompts.json) | geplant |
+| Groß | Denkspiel | Einzelspiel oder Duell | Tangram | Tangram | [Auftrag 39](../tools/game-prompts/game-prompts.json) | geplant |
+| Groß | Denkspiel | Einzelspiel oder Duell | Pentomino | Pentomino | [Auftrag 40](../tools/game-prompts/game-prompts.json) | geplant |
+| Mittel | Kartenspiel | Mehrspieler oder Computer | Set | Set | [Auftrag 21](../tools/game-prompts/game-prompts.json) | geplant |
+| Mittel | Denkspiel | Einzelspiel | Schiebepuzzle | Knuddelstau | [Auftrag 22](../tools/game-prompts/game-prompts.json) | geplant |
+| Mittel | Denkspiel | Einzelspiel | Stecksolitär | Knuddelstecker | [Auftrag 23](../tools/game-prompts/game-prompts.json) | geplant |
+| Mittel | Zahlenspiel | Mehrspieler oder Computer | Bingo | Bingo | [Auftrag 24](../tools/game-prompts/game-prompts.json) | geplant |
+| Mittel | Zahlenspiel | Mehrspieler oder Computer | Lotto | Lotto | [Auftrag 25](../tools/game-prompts/game-prompts.json) | geplant |
+| Mittel | Wortspiel | Mehrspieler oder Computer | Kreuzwortduell | Knuddelkreuzwort | [Auftrag 26](../tools/game-prompts/game-prompts.json) | geplant |
+| Mittel | Wortspiel | Mehrspieler oder Computer | Anagrammduell | Knuddelanagramm | [Auftrag 27](../tools/game-prompts/game-prompts.json) | geplant |
 | Mittel | Wortspiel | Mehrspieler oder Computer | Boggle | Knuddelbuchstaben | Prompt fehlt | geplant |
-| Mittel | Ratespiel | Mehrspieler oder Computer | Zwanzig Fragen | Knuddelzwanzig | [Auftrag 28](game-prompts/game-prompts.json) | geplant |
-| Mittel | Partyspiel | Mehrspieler | Malspiel | Knuddelmaler | [Auftrag 29](game-prompts/game-prompts.json) | geplant |
-| Mittel | Würfelspiel | Mehrspieler oder Computer | Teure Sieben | Teure Sieben | [Auftrag 30](game-prompts/game-prompts.json) | geplant |
-| Mittel | Würfelspiel | Mehrspieler oder Computer | Craps | Craps | [Auftrag 31](game-prompts/game-prompts.json) | geplant |
-| Mittel | Würfelspiel | Mehrspieler oder Computer | Chicago | Chicago | [Auftrag 32](game-prompts/game-prompts.json) | geplant |
-| Mittel | Würfelspiel | Mehrspieler oder Computer | Tausend | Tausend | [Auftrag 33](game-prompts/game-prompts.json) | geplant |
-| Mittel | Würfelspiel | Mehrspieler oder Computer | Verflixte 66 | Verflixte 66 | [Auftrag 34](game-prompts/game-prompts.json) | geplant |
-| Mittel | Würfelspiel | Mehrspieler oder Computer | Va banque | Va banque | [Auftrag 35](game-prompts/game-prompts.json) | geplant |
-| Mittel | Kartenspiel | Mehrspieler | Quartett | Knuddelquartett | [Auftrag 36](game-prompts/game-prompts.json) | geplant |
+| Mittel | Ratespiel | Mehrspieler oder Computer | Zwanzig Fragen | Knuddelzwanzig | [Auftrag 28](../tools/game-prompts/game-prompts.json) | geplant |
+| Mittel | Partyspiel | Mehrspieler | Malspiel | Knuddelmaler | [Auftrag 29](../tools/game-prompts/game-prompts.json) | geplant |
+| Mittel | Würfelspiel | Mehrspieler oder Computer | Teure Sieben | Teure Sieben | [Auftrag 30](../tools/game-prompts/game-prompts.json) | geplant |
+| Mittel | Würfelspiel | Mehrspieler oder Computer | Craps | Craps | [Auftrag 31](../tools/game-prompts/game-prompts.json) | geplant |
+| Mittel | Würfelspiel | Mehrspieler oder Computer | Chicago | Chicago | [Auftrag 32](../tools/game-prompts/game-prompts.json) | geplant |
+| Mittel | Würfelspiel | Mehrspieler oder Computer | Tausend | Tausend | [Auftrag 33](../tools/game-prompts/game-prompts.json) | geplant |
+| Mittel | Würfelspiel | Mehrspieler oder Computer | Verflixte 66 | Verflixte 66 | [Auftrag 34](../tools/game-prompts/game-prompts.json) | geplant |
+| Mittel | Würfelspiel | Mehrspieler oder Computer | Va banque | Va banque | [Auftrag 35](../tools/game-prompts/game-prompts.json) | geplant |
+| Mittel | Kartenspiel | Mehrspieler | Quartett | Knuddelquartett | [Auftrag 36](../tools/game-prompts/game-prompts.json) | geplant |
 | Groß | Brettspiel | 1 gegen 1 oder Computer | GIPF | GIPF | Prompt folgt; eigenständiges Reihen- und Reservenspiel | geplant |
-| Groß | Kartenspiel | Mehrspieler | Doppelkopf | Doppelkopf | [Auftrag 41](game-prompts/game-prompts.json) | geplant |
-| Sehr groß | Kartenspiel | Mehrspieler | Bridge | Bridge | [Auftrag 69](game-prompts/game-prompts.json) | geplant |
-| Groß | Kartenspiel | Einzelspiel | Solitär | Solitär | [Auftrag 42](game-prompts/game-prompts.json) | geplant |
-| Groß | Kartenspiel | Mehrspieler oder Computer | Hearts / Schwarze Dame | Schwarze Dame | [Auftrag 43](game-prompts/game-prompts.json) | geplant |
-| Groß | Kartenspiel | Mehrspieler oder Computer | Canasta | Canasta | [Auftrag 44](game-prompts/game-prompts.json) | geplant |
-| Groß | Kartenspiel | Mehrspieler oder Computer | Préférence | Préférence | [Auftrag 45](game-prompts/game-prompts.json) | geplant |
-| Groß | Kartenspiel | Mehrspieler oder Computer | Spitz, pass auf! | Spitz, pass auf! | [Auftrag 46](game-prompts/game-prompts.json) | geplant |
-| Groß | Kartenspiel | Mehrspieler oder Computer | Schnipp, Schnapp, Schnurr | Schnipp, Schnapp, Schnurr | [Auftrag 47](game-prompts/game-prompts.json) | geplant |
-| Groß | Kartenspiel | Mehrspieler oder Computer | Herzeln | Herzeln | [Auftrag 48](game-prompts/game-prompts.json) | geplant |
-| Groß | Kartenspiel | Mehrspieler oder Computer | Brandeln | Brandeln | [Auftrag 49](game-prompts/game-prompts.json) | geplant |
-| Groß | Kartenspiel | Mehrspieler oder Computer | Elfern | Elfern | [Auftrag 50](game-prompts/game-prompts.json) | geplant |
-| Groß | Kartenspiel | Mehrspieler oder Computer | Fünf dazu! | Fünf dazu! | [Auftrag 51](game-prompts/game-prompts.json) | geplant |
-| Groß | Kartenspiel | Mehrspieler oder Computer | Hund | Hund | [Auftrag 52](game-prompts/game-prompts.json) | geplant |
-| Groß | Kartenspiel | Mehrspieler oder Computer | Ecarté | Ecarté | [Auftrag 53](game-prompts/game-prompts.json) | geplant |
-| Groß | Kartenspiel | Mehrspieler oder Computer | Schlafmütze | Schlafmütze | [Auftrag 54](game-prompts/game-prompts.json) | geplant |
-| Groß | Kartenspiel | Mehrspieler oder Computer | Mogeln | Mogeln | [Auftrag 55](game-prompts/game-prompts.json) | geplant |
-| Groß | Kartenspiel | Mehrspieler oder Computer | Der letzte Stich gewinnt | Der letzte Stich gewinnt | [Auftrag 56](game-prompts/game-prompts.json) | geplant |
-| Groß | Kartenspiel | Mehrspieler oder Computer | Farbe oder Wert | Farbe oder Wert | [Auftrag 57](game-prompts/game-prompts.json) | geplant |
-| Groß | Legespiel | Mehrspieler oder Computer | Qwirkle-artiges Legespiel | Knuddelmuster | [Auftrag 58](game-prompts/game-prompts.json) | geplant |
-| Groß | Legespiel | Mehrspieler oder Computer | Rummikub-artiges Zahlenspiel | Knuddelsteine | [Auftrag 59](game-prompts/game-prompts.json) | geplant |
-| Groß | Legespiel | Mehrspieler oder Computer | Blokus-artiges Flächenspiel | Knuddelblöcke | [Auftrag 60](game-prompts/game-prompts.json) | geplant |
-| Groß | Brettspiel | Mehrspieler oder Computer | Routenbau-Spiel | Knuddelrouten | [Auftrag 61](game-prompts/game-prompts.json) | geplant |
-| Groß | Brettspiel | Einzelspiel | Schiffe versenken | Knuddelflotte | [Auftrag 62](game-prompts/game-prompts.json) | geplant |
-| Groß | Brettspiel | Einzelspiel | Backgammon | Backgammon | [Auftrag 63](game-prompts/game-prompts.json) | geplant |
-| Groß | Legespiel | Mehrspieler oder Computer | Mahjong | Knuddeljong | [Auftrag 64](game-prompts/game-prompts.json) | geplant |
-| Groß | Wortspiel | Mehrspieler oder Computer | Wortgitter | Knuddelwort | [Auftrag 65](game-prompts/game-prompts.json) | geplant |
-| Groß | Wissensspiel | Mehrspieler oder Computer | Quizspiel | Knuddelquiz | [Auftrag 66](game-prompts/game-prompts.json) | geplant |
-| Groß | Wortspiel | Mehrspieler | Stadt, Land, Fluss | Stadt–Land–Knuddel | [Auftrag 67](game-prompts/game-prompts.json) | geplant |
-| Groß | Kartenspiel | Mehrspieler oder Computer | Sechsundsechzig | Knuddel-66 | [Auftrag 68](game-prompts/game-prompts.json) | geplant |
-| Sehr groß | Kartenspiel | Einzelspiel | Rommé | Rommé | [Auftrag 70](game-prompts/game-prompts.json) | geplant |
-| Sehr groß | Kartenspiel | Mehrspieler oder Computer | Skat | Knuddelskat | [Auftrag 71](game-prompts/game-prompts.json) | geplant |
-| Sehr groß | Legespiel | Mehrspieler oder Computer | Kingdomino-artiger Landschaftsbau | Knuddelreich | [Auftrag 72](game-prompts/game-prompts.json) | geplant |
+| Groß | Kartenspiel | Mehrspieler | Doppelkopf | Doppelkopf | [Auftrag 41](../tools/game-prompts/game-prompts.json) | geplant |
+| Sehr groß | Kartenspiel | Mehrspieler | Bridge | Bridge | [Auftrag 69](../tools/game-prompts/game-prompts.json) | geplant |
+| Groß | Kartenspiel | Einzelspiel | Solitär | Solitär | [Auftrag 42](../tools/game-prompts/game-prompts.json) | geplant |
+| Groß | Kartenspiel | Mehrspieler oder Computer | Hearts / Schwarze Dame | Schwarze Dame | [Auftrag 43](../tools/game-prompts/game-prompts.json) | geplant |
+| Groß | Kartenspiel | Mehrspieler oder Computer | Canasta | Canasta | [Auftrag 44](../tools/game-prompts/game-prompts.json) | geplant |
+| Groß | Kartenspiel | Mehrspieler oder Computer | Préférence | Préférence | [Auftrag 45](../tools/game-prompts/game-prompts.json) | geplant |
+| Groß | Kartenspiel | Mehrspieler oder Computer | Spitz, pass auf! | Spitz, pass auf! | [Auftrag 46](../tools/game-prompts/game-prompts.json) | geplant |
+| Groß | Kartenspiel | Mehrspieler oder Computer | Schnipp, Schnapp, Schnurr | Schnipp, Schnapp, Schnurr | [Auftrag 47](../tools/game-prompts/game-prompts.json) | geplant |
+| Groß | Kartenspiel | Mehrspieler oder Computer | Herzeln | Herzeln | [Auftrag 48](../tools/game-prompts/game-prompts.json) | geplant |
+| Groß | Kartenspiel | Mehrspieler oder Computer | Brandeln | Brandeln | [Auftrag 49](../tools/game-prompts/game-prompts.json) | geplant |
+| Groß | Kartenspiel | Mehrspieler oder Computer | Elfern | Elfern | [Auftrag 50](../tools/game-prompts/game-prompts.json) | geplant |
+| Groß | Kartenspiel | Mehrspieler oder Computer | Fünf dazu! | Fünf dazu! | [Auftrag 51](../tools/game-prompts/game-prompts.json) | geplant |
+| Groß | Kartenspiel | Mehrspieler oder Computer | Hund | Hund | [Auftrag 52](../tools/game-prompts/game-prompts.json) | geplant |
+| Groß | Kartenspiel | Mehrspieler oder Computer | Ecarté | Ecarté | [Auftrag 53](../tools/game-prompts/game-prompts.json) | geplant |
+| Groß | Kartenspiel | Mehrspieler oder Computer | Schlafmütze | Schlafmütze | [Auftrag 54](../tools/game-prompts/game-prompts.json) | geplant |
+| Groß | Kartenspiel | Mehrspieler oder Computer | Mogeln | Mogeln | [Auftrag 55](../tools/game-prompts/game-prompts.json) | geplant |
+| Groß | Kartenspiel | Mehrspieler oder Computer | Der letzte Stich gewinnt | Der letzte Stich gewinnt | [Auftrag 56](../tools/game-prompts/game-prompts.json) | geplant |
+| Groß | Kartenspiel | Mehrspieler oder Computer | Farbe oder Wert | Farbe oder Wert | [Auftrag 57](../tools/game-prompts/game-prompts.json) | geplant |
+| Groß | Legespiel | Mehrspieler oder Computer | Qwirkle-artiges Legespiel | Knuddelmuster | [Auftrag 58](../tools/game-prompts/game-prompts.json) | geplant |
+| Groß | Legespiel | Mehrspieler oder Computer | Rummikub-artiges Zahlenspiel | Knuddelsteine | [Auftrag 59](../tools/game-prompts/game-prompts.json) | geplant |
+| Groß | Legespiel | Mehrspieler oder Computer | Blokus-artiges Flächenspiel | Knuddelblöcke | [Auftrag 60](../tools/game-prompts/game-prompts.json) | geplant |
+| Groß | Brettspiel | Mehrspieler oder Computer | Routenbau-Spiel | Knuddelrouten | [Auftrag 61](../tools/game-prompts/game-prompts.json) | geplant |
+| Groß | Brettspiel | Einzelspiel | Schiffe versenken | Knuddelflotte | [Auftrag 62](../tools/game-prompts/game-prompts.json) | geplant |
+| Groß | Brettspiel | Einzelspiel | Backgammon | Backgammon | [Auftrag 63](../tools/game-prompts/game-prompts.json) | geplant |
+| Groß | Legespiel | Mehrspieler oder Computer | Mahjong | Knuddeljong | [Auftrag 64](../tools/game-prompts/game-prompts.json) | geplant |
+| Groß | Wortspiel | Mehrspieler oder Computer | Wortgitter | Knuddelwort | [Auftrag 65](../tools/game-prompts/game-prompts.json) | geplant |
+| Groß | Wissensspiel | Mehrspieler oder Computer | Quizspiel | Knuddelquiz | [Auftrag 66](../tools/game-prompts/game-prompts.json) | geplant |
+| Groß | Wortspiel | Mehrspieler | Stadt, Land, Fluss | Stadt–Land–Knuddel | [Auftrag 67](../tools/game-prompts/game-prompts.json) | geplant |
+| Groß | Kartenspiel | Mehrspieler oder Computer | Sechsundsechzig | Knuddel-66 | [Auftrag 68](../tools/game-prompts/game-prompts.json) | geplant |
+| Sehr groß | Kartenspiel | Einzelspiel | Rommé | Rommé | [Auftrag 70](../tools/game-prompts/game-prompts.json) | geplant |
+| Sehr groß | Kartenspiel | Mehrspieler oder Computer | Skat | Knuddelskat | [Auftrag 71](../tools/game-prompts/game-prompts.json) | geplant |
+| Sehr groß | Legespiel | Mehrspieler oder Computer | Kingdomino-artiger Landschaftsbau | Knuddelreich | [Auftrag 72](../tools/game-prompts/game-prompts.json) | geplant |
 
 ## Zurückgestellt – physisches Interaktionsmodell noch zu klären
 

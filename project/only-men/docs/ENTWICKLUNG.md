@@ -5,7 +5,7 @@ OnlyMen ist der Bereich `project/only-men` im gemeinsamen privaten Repository `P
 ## Voraussetzungen
 
 - Git, Node.js 24 und npm.
-- Microsoft Edge für die Vorschau.
+- Microsoft Edge für die Vorschau und die Abnahme (Stufe 4).
 - Die initialisierten API-Submodule und die gemeinsamen Signaturreferenzen unter `project/extern/referenz` für die Strukturprüfung.
 - Die installierte Emulator-Laufzeit aus `project/emulator` für Grundtest, Versionstor, Kanalverbindung und den lokalen Emulatorstart.
 
@@ -22,7 +22,7 @@ npm ci --ignore-scripts
 npm ci --ignore-scripts --prefix ../emulator/Emulator
 ```
 
-Alle folgenden Befehle laufen in der Bereichswurzel `project/only-men`, in der Paket- und Lockdatei liegen; vom Repository-Stamm aus lauten sie gleich mit `--prefix project/only-men`. Die offiziellen Knuddels-Referenzen sind Submodule des Repository-Stamms und werden einmal nach dem Klonen geholt. Playwright ist eine festgelegte Entwicklungsabhängigkeit des Bereichs für die Vorschauaufnahme.
+Alle folgenden Befehle laufen in der Bereichswurzel `project/only-men`, in der Paket- und Lockdatei liegen; vom Repository-Stamm aus lauten sie gleich mit `--prefix project/only-men`. Die offiziellen Knuddels-Referenzen sind Submodule des Repository-Stamms und werden einmal nach dem Klonen geholt. Playwright ist eine festgelegte Entwicklungsabhängigkeit des Bereichs für Vorschauaufnahme und Abnahme; es steuert Microsoft Edge und lädt keine eigenen Browser.
 
 ## Aufbau
 
@@ -56,10 +56,22 @@ npm run check:structure    # Bereichsstruktur
 npm run check:dist         # Dist-Bytegleichheit
 npm test                   # Stufe 1 und 2: Grundlagen und Grundtest
 npm run test:changed       # Stufe 3: Funktionstests der seit origin/main geänderten Einheiten
-npm run test:all           # alle Stufen
+npm run test:acceptance    # Stufe 4: Abnahme des gebauten Stands im Emulator mit Microsoft Edge
+npm run test:all           # alle Stufen einschließlich Abnahme
 ```
 
-Die Tests verwenden ausschließlich künstliche Konten und Daten. Grundtest, Versionstor und Kanalverbindung laufen am echten AppRunner der gemeinsamen Emulator-Laufzeit; die übrigen Fälle führen den gebauten Stand mit den Knuddels-Grenzen für Persistenz und Ereignisse aus (`tests/hilfen/plattform.js`). Eine Abnahmestufe (Stufe 4) gibt es nicht. Eine echte Knuddels-Rhino-Ausführung, der offene iOS-Punkt (fehlende `appleDeveloperId`) und Geräteprüfungen auf Android/iOS sind dadurch nicht nachgewiesen; echte Knuddels-DEV- und Channeltests bleiben vor einem Live-Einsatz erforderlich. Die eigene Testsuite des Emulators läuft ausschließlich in dessen eigenem Workflow.
+Die Tests verwenden ausschließlich künstliche Konten und Daten. Grundtest, Versionstor und Kanalverbindung laufen am echten AppRunner der gemeinsamen Emulator-Laufzeit; die übrigen Fälle führen den gebauten Stand mit den Knuddels-Grenzen für Persistenz und Ereignisse aus (`tests/hilfen/plattform.js`). Die Abnahme (Stufe 4, `tests/abnahme/`) läuft vor einem Release oder auf ausdrücklichen Start: Sie startet die gemeinsame Emulator-Laufzeit mit dem gebauten Stand (vorher `npm run build`) nur auf 127.0.0.1 und bedient deren Channel-Oberfläche ohne Fenster mit Microsoft Edge. Zwei altersverifizierte Nutzer willigen ein; einer speichert seine Anzeige, der andere findet sie unter Entdecken; dazu wird die Versionsangabe geprüft. Laufzeitdaten liegen unter `build/only-men/test-temp/` und werden danach gelöscht. Eine echte Knuddels-Rhino-Ausführung, der offene iOS-Punkt (fehlende `appleDeveloperId`) und Geräteprüfungen auf Android/iOS sind dadurch nicht nachgewiesen; echte Knuddels-DEV- und Channeltests bleiben vor einem Live-Einsatz erforderlich. Die eigene Testsuite des Emulators läuft ausschließlich in dessen eigenem Workflow.
+
+### Abnahme
+
+Abgenommen wird der über MyChannel Deploy übertragene Release-Stand im echten Channel; das Ergebnis steht im Abschlussbericht.
+
+- [ ] Installation und Update: Upload über MyChannel Deploy und `/update` übernehmen die neue Version; Einwilligungen, Profile, Anzeigen und Momente bleiben erhalten.
+- [ ] Erststart und Versionsangabe: Nach dem Neustart erscheint die Headerbar nur für altersverifizierte Nutzer ab 18, und die App-Liste zeigt die neue Version und Buildnummer.
+- [ ] Hell- und Dunkelmodus: Headerbar, Einwilligung, Profil und Entdecken bleiben in beiden Knuddels-Darstellungen lesbar.
+- [ ] Echte Clients: Einwilligung, Profil speichern und Entdecken im Browser-Client, in der PC-App und in der Android-App bedienen.
+- [ ] Ohne Netz: Nach Verbindungsabbruch und Wiederverbindung des Clients steht die eigene Anzeige wieder unter Entdecken.
+- [ ] Rückkehr zur Vorversion: Die zuvor freigegebene Version lässt sich über MyChannel Deploy erneut bereitstellen, ohne gespeicherte Daten zu verlieren.
 
 ### Plattformabgleich und Prüfung der Verwaltung
 

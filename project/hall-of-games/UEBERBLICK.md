@@ -104,8 +104,8 @@ Quellen, Tests, Werkzeuge und Fachanleitungen liegen unter `project/hall-of-game
 
 - **Regelhilfe** im jeweiligen Spiel; Fehler über `/bug` mit nachvollziehbaren Schritten melden.
 - [Issue-Tracker](https://github.com/PolaroidK/Knuddels/issues) für Codefehler und Vorschläge. Keine Zugangsdaten, Empfängertokens oder privaten Nutzerdaten anhängen.
-- [Spielkatalog](docs/SPIELKATALOG.md), [Designentscheidungen](docs/DESIGNENTSCHEIDUNGEN.md) und [offene Spielaufträge](docs/game-prompts/00_START_HIER.md).
-- [Bugempfänger-Anleitung als PDF](docs/BUG-EMPFAENGER-ANLEITUNG.pdf).
+- [Spielkatalog](docs/SPIELKATALOG.md), [Architektur und Gestaltungsentscheidungen](docs/ARCHITEKTUR.md) und [offene Spielaufträge](tools/game-prompts/00_START_HIER.md).
+- [Bugempfänger-Anleitung](docs/BUG-EMPFAENGER-ANLEITUNG.md); das PDF erzeugt `tools/create_bug_receiver_guide.py` daraus unter `build/hall-of-games/`.
 
 Änderungen zunächst über den Issue-Tracker mit dem Maintainer abstimmen. Die Projektregeln des Repositories schützen bestätigte Spielregeln, vorhandene Assets und insbesondere den Billard-Stand. Für Tests künstliche Konten und Daten verwenden.
 

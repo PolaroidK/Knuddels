@@ -9,8 +9,7 @@ Regressionstests erhalten.
 ## Voraussetzungen
 
 - Git, Node.js 24 und npm.
-- PowerShell für die vorhandenen PowerShell-Werkzeuge und deren Syntaxprüfung.
-- Microsoft Edge für die [Vorschauaufnahme](VORSCHAU.md).
+- Microsoft Edge für die [Vorschauaufnahme](VORSCHAU.md) und die Abnahme (Stufe 4).
 - Python 3.9 oder neuer für das lokale Transportarchiv.
 
 Der Bereich nutzt die gemeinsame Emulator-Laufzeit unter
@@ -89,8 +88,7 @@ Eigene entbehrliche Build- und Prüfordner unter `build/michasecke/` werden übe
 gemeinsamen Helfer `removeBuildPath` aus `project/tools/testing/paths.cjs` im
 Repository-Stamm direkt gelöscht; ein Papierkorb ist nicht erforderlich.
 Das Werkzeug prüft vorher den aufgelösten absoluten Pfad, löscht nur unterhalb von
-`build/michasecke/` und folgt keinen Verknüpfungen. Geschützte Profile, vorhandene lokale
-FTP-Konfiguration und fremde offene Arbeit bleiben erhalten.
+`build/michasecke/` und folgt keinen Verknüpfungen. Geschützte Profile und fremde offene Arbeit bleiben erhalten.
 
 ## Prüfen
 
@@ -104,11 +102,12 @@ npm run check:structure --prefix project/michasecke         # Bereichsstruktur u
 npm run check:dist --prefix project/michasecke              # Dist-Bytegleichheit
 npm test --prefix project/michasecke                        # Stufe 1 und 2: Grundlagen und App-Grundtest
 npm run test:changed --prefix project/michasecke            # Stufe 3: Funktionstests der seit origin/main geänderten Einheiten
-npm run test:all --prefix project/michasecke                # alle Stufen
+npm run test:acceptance --prefix project/michasecke         # Stufe 4: Abnahme des gebauten Stands im Emulator mit Microsoft Edge
+npm run test:all --prefix project/michasecke                # alle Stufen einschließlich Abnahme
 npm audit --prefix project/michasecke --audit-level=low     # sämtliche Entwicklungsabhängigkeiten
 ```
 
-Eine Abnahmestufe (Stufe 4) gibt es nicht; die Vorschau mit Microsoft Edge bleibt ein eigenes Werkzeug. Die PowerShell-Prüfung der FTP-Werkzeuge parst die Skripte nur; sie lädt keine Zugangsdaten und baut keine Verbindung auf. Die eigene Testsuite der gemeinsamen Emulator-Laufzeit läuft nur im Workflow des Bereichs `emulator`.
+Die Abnahme (Stufe 4, `tests/abnahme/`) läuft vor einem Release oder auf ausdrücklichen Start: Sie startet die gemeinsame Emulator-Laufzeit mit dem gebauten Stand (vorher `npm run build`) nur auf 127.0.0.1, bedient deren Channel-Oberfläche ohne Fenster mit Microsoft Edge und prüft Versionsangabe, Kaffee-Aktion im Wohnzimmer und den erhaltenen Stand nach dem Wiedereintritt. Laufzeitdaten liegen unter `build/michasecke/test-temp/` und werden danach gelöscht. Die Vorschau mit Microsoft Edge bleibt ein eigenes Werkzeug. Die eigene Testsuite der gemeinsamen Emulator-Laufzeit läuft nur im Workflow des Bereichs `emulator`.
 
 Die Strukturprüfung betrachtet die Bereichswurzel: erlaubte Einträge, `UEBERBLICK.md`
 mit vorhandenen und versionierten Linkzielen, keine README-, AGENTS-, Regeldateien
@@ -117,6 +116,17 @@ gemeinsamen Bezüge (Emulator-Laufzeit, Signaturreferenzen, API-Submodule) sowie
 Fehlen ignorierter Rückstände außerhalb von `node_modules/`. Anschließend prüft
 `tools/audit-architecture.js` Schichten, Verdrahtung, Zyklen, Clientregeln und
 die Syntax von Client und Werkzeugen.
+
+### Abnahme
+
+Abgenommen wird der über MyChannel Deploy übertragene Release-Stand im echten Channel `michasecke`; das Ergebnis steht im Abschlussbericht.
+
+- [ ] Installation und Update: Der Upload über MyChannel Deploy und `/update` übernehmen die neue Version; Raumzustand, Gästebuch, Momente und Erfolge bleiben erhalten.
+- [ ] Erststart und Versionsangabe: Nach dem Neustart erscheint die Headerbar, und App-Liste sowie Verwaltung zeigen die neue Version und Buildnummer.
+- [ ] Hell- und Dunkelmodus: Headerbar und Inhalts-Overlays bleiben in beiden Knuddels-Darstellungen lesbar.
+- [ ] Echte Clients: Headerbar und Overlays im Browser-Client, in der PC-App und in der Android-App bedienen, darunter eine Kaffee-Aktion.
+- [ ] Ohne Netz: Nach Verbindungsabbruch und Wiederverbindung des Clients erscheint die Headerbar erneut mit dem gespeicherten Raumzustand.
+- [ ] Rückkehr zur Vorversion: Die zuvor freigegebene Version lässt sich über MyChannel Deploy erneut bereitstellen, ohne gespeicherte Daten zu verlieren.
 
 ## Vorschau
 
@@ -181,67 +191,38 @@ dabei nicht gelöscht oder verschoben. Bei belegtem Port einen freien Port wähl
 Danach `http://127.0.0.1:3103` öffnen. Der Emulator ersetzt keine Abnahme in den
 nativen Knuddels-Clients.
 
-## Persönliche Uploadablage und Freigabe
+## Upload über MyChannel Deploy
 
-Die persönliche geprüfte Kopie des vollständigen `dist/`-Stands liegt unter
-`<Dokumente>\Releases\Knuddels User Apps\Michasecke`. Den Dokumente-Ordner über die
-Windows-Known-Folder-Zuordnung ermitteln, etwa mit
-`[Environment]::GetFolderPath('MyDocuments')`; keinen Benutzernamen fest einbauen.
-Ein ausdrücklich konfigurierter Zielpfad hat Vorrang. Gewöhnliche Prüfbuilds und
-fremde Klone brauchen diese persönliche Ablage nicht.
-
-1. Buildvergleich, App-Tests und die passenden lokalen Prüfungen abschließen.
-2. Alle `dist/`-Dateien außerhalb des endgültigen App-Ordners vorbereiten und relative
-   Dateipfade, Größen und SHA-256 vollständig vergleichen. Verknüpfungen, absolute
-   Pfade, `..`, doppelte Namen und zusätzliche Dateien ablehnen.
-3. Den vollständigen geprüften App-Ordner bereitstellen und nochmals gegen `dist/`
-   abgleichen. Direkt darin liegen `app.config`, `config.js`, `main.js`, `server/`
-   und `www/`, ohne zusätzliche `dist`- oder Versionsebene. Keine ZIPs, Protokolle
-   oder neuen Freigabemetadaten in den Uploadordner legen.
-4. Erst danach die externe Freigabe unter
-   `<Dokumente>\Releases\Knuddels User Apps\.freigaben\Michasecke.json` erzeugen.
-   Sie enthält `schemaVersion: 1`, `appName: "Michasecke"`, tatsächliche `appVersion`
-   und `buildNumber`, eine eindeutige `releaseId` sowie das vollständige sortierte
-   `files`-Inventar mit `path` (relativ, mit `/`), `size` und `sha256`.
-5. Die JSON zuerst im selben Metadatenordner unter einem temporären Namen vollständig
-   schreiben und prüfen; danach atomar auf den endgültigen Namen umbenennen
-   beziehungsweise ersetzen. Bei Fehlern keine neue Freigabe veröffentlichen und
-   vorherige gültige Auslieferung erhalten. Version und Buildnummer bleiben dabei unverändert.
-
-MyChannel-Deploy soll später je Profil diese konkrete Freigabe beobachten, den
-App-Ordner vollständig dagegen prüfen und eine nochmals verifizierte lokale Kopie
-automatisch zum zugeordneten FTP-Ziel übertragen. Teilablagen, zusätzliche Dateien
-und abweichende Prüfsummen blockieren. Identische bereits übertragene Inhalte werden
-nicht erneut hochgeladen. Umsetzung, `ftp.md`-Zuordnung und Aktivierung bleiben ein
-gesonderter Auftrag. Die Freigabe wird nicht per FTP übertragen; die lokale
-FTP-Konfiguration bleibt bei dieser Einrichtung vollständig unberührt.
-
-## Live-FTP und native Aktualisierung
-
-Ein echter Upload, Verbindungstest und Live-Neustart sind eigene Aufträge. Die
-vorhandenen Werkzeuge bleiben verfügbar; sie werden bei dieser Prüfung nicht
-gegen den Produktivserver ausgeführt.
-
-Vorhandene FTP-Konfiguration liegt Windows-benutzergebunden unter
-`.local/michasecke/ftp/` im Repository-Stamm (ignoriert). Sie wird weder gelesen,
-verschoben noch ins Paket übernommen. Für eine später ausdrücklich beauftragte
-erstmalige Einrichtung dient `project/michasecke/tools/Import-FtpCredential.ps1`
-mit einem privaten Zugangsdokument.
-
-Ein später beauftragter Upload verwendet:
+Michasecke führt keine eigenen FTP-Werkzeuge. Hochgeladen wird ausschließlich über
+MyChannel Deploy (Bereich `project/mychannel-deploy`, [Projektimport](../../mychannel-deploy/docs/PROJEKTIMPORT.md)).
+Das fertige Paket erzeugt das gemeinsame Werkzeug aller UserApps aus dem Repository-Stamm:
 
 ```powershell
-npm run ftp:upload --prefix project/michasecke
+node project/tools/userapp-release.cjs michasecke --publish
 ```
 
-Das Skript baut zuerst, erstellt einen Vergleich zum vorhandenen Remote-Manifest
-und überträgt neue beziehungsweise geänderte Dateien. Nicht mehr vorhandene
-Manifest-Dateien werden gezielt entfernt; aktivierende Dateien werden zuletzt
-übertragen. Fehlt ein verlässliches Manifest, greift der vorhandene Vollspiegel-
-Rückfall. `-WhatIf` erlaubt die Planung ohne Remote-Änderung, benötigt aber die
-lokale FTP-Konfiguration und wird deshalb nicht automatisch gestartet.
+Es baut, führt `check:structure`, `check:dist` und `test:all` (einschließlich der Abnahme)
+aus und legt den vollständigen geprüften Inhalt von `build/michasecke/dist/` direkt unter
+`<Dokumente>\Releases\Knuddels User Apps\Michasecke` ab: `app.config`, `config.js`,
+`main.js`, `server/` und `www/`, ohne zusätzliche `dist`- oder Versionsebene und ohne ZIPs
+oder Metadaten. Erst danach entsteht atomar die Freigabe
+`<Dokumente>\Releases\Knuddels User Apps\.freigaben\Michasecke.json` mit `schemaVersion: 1`,
+`appName: "Michasecke"`, `appVersion`, `buildNumber`, eindeutiger `releaseId` und dem
+vollständigen sortierten Dateiinventar (`path`, `size`, `sha256`). `<Dokumente>` ermittelt das
+Werkzeug über die Windows-Dokumentablage. Für Prüfungen ohne persönliche Ablage
+`--test-root build/michasecke/<prüfordner>` verwenden.
 
-Die automatische Knuddels-Updateprüfung ist im vorhandenen App-Stand deaktiviert.
+In MyChannel Deploy ist Michasecke ein Knuddels-UserApp-Projekt mit diesem Releaseordner,
+dieser Freigabedatei, dem Appnamen `Michasecke`, dem Konto Polaroid und dem FTP-Ziel
+`/ftp/michasecke`. Bei aktiver Überwachung prüft MyChannel Deploy den App-Ordner vollständig
+gegen die Freigabe und überträgt eine nochmals verifizierte Kopie; Teilablagen, zusätzliche
+Dateien und abweichende Prüfsummen blockieren, identische Inhalte werden nicht erneut
+hochgeladen, und auf dem Server entfernte Dateien werden nach dem Inventar abgeglichen. Die
+Freigabedatei selbst wird nicht übertragen. Zugangsdaten verwaltet MyChannel Deploy
+verschlüsselt; nach dem Import des Kontos dort kann die frühere lokale FTP-Konfiguration
+unter `.local/michasecke/ftp/` im Repository-Stamm entfallen.
+
+Ein Upload aktiviert oder startet keine Knuddels-App. Die automatische Knuddels-Updateprüfung ist im vorhandenen App-Stand deaktiviert.
 Nach einer beauftragten Übertragung löst ein berechtigter Nutzer `/update` oder
 die manuelle Prüfung im Verwaltungsbereich aus. Ein GitHub-Push allein ändert
 keine produktive Knuddels-Installation.

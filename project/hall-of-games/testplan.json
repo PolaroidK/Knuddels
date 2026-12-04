@@ -584,6 +584,8 @@
   "ignoriert": [
     "docs/**",
     "UEBERBLICK.md",
-    "CHANGELOG.md"
+    "CHANGELOG.md",
+    "tests/abnahme/**",
+    "tools/game-prompts/**"
   ]
 }

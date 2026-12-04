@@ -54,9 +54,10 @@ appinterne Update-Neustarts.
    `app.config`, `config.js`, `main.js`, `server/` und `www/` ohne zusätzliche
    Verzeichnisebene.
 
-Die lokale Prüfung und ein GitHub-Push führen keinen FTP-Upload aus. Die
-[Entwicklungsanleitung](docs/ENTWICKLUNG.md#live-ftp-und-native-aktualisierung)
-beschreibt die vorhandenen Werkzeuge und die gesondert auszulösende Live-Aktualisierung.
+Die lokale Prüfung und ein GitHub-Push führen keinen FTP-Upload aus. Hochgeladen wird
+ausschließlich über MyChannel Deploy; die
+[Entwicklungsanleitung](docs/ENTWICKLUNG.md#upload-über-mychannel-deploy) beschreibt
+Upload und die gesondert auszulösende Live-Aktualisierung.
 
 ### Persönliche Uploadablage
 
@@ -98,9 +99,7 @@ Pfade ab `project/michasecke/`:
 - `config/app.config`: App-Version 1.1 und Installationsmetadaten.
 - `src/backend/config.js`: Channel- und Funktionskonfiguration.
 
-Eine vorhandene lokale FTP-Konfiguration liegt Windows-benutzergebunden unter
-`.local/michasecke/ftp/` im Repository-Stamm (ignoriert) und wird für eine normale
-Projektprüfung nicht benötigt. Den kontrollierten Updateablauf beschreibt
+FTP-Zugänge verwaltet allein MyChannel Deploy; Build und Prüfung benötigen keine. Den kontrollierten Updateablauf beschreibt
 [Versionierung und Updates](docs/UPDATES.md).
 
 ## Entwicklung

@@ -35,5 +35,4 @@ Pfade ab der Bereichswurzel `project/michasecke/`:
 Der vorbereitete Stand führt App-Version 1.1 / Build 2; npm führt ebenfalls 1.1.
 [Versionierung und kontrollierte Updates](UPDATES.md) beschreibt Fortschreibung
 und Versionssperre.
-Vorhandene lokale FTP-Konfiguration unter `.local/michasecke/ftp/` im
-Repository-Stamm bleibt unberührt.
+FTP-Zugänge verwaltet MyChannel Deploy; Michasecke selbst führt keine.

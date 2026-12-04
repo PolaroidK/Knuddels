@@ -9,11 +9,13 @@
     "check:dist": "node tools/build-dist.js --check",
     "test": "node ../tools/test-runner.mjs hall-of-games",
     "test:changed": "node ../tools/test-runner.mjs hall-of-games --stufe funktionen --geaendert",
+    "test:acceptance": "node ../tools/test-runner.mjs hall-of-games --stufe abnahme",
     "test:all": "node ../tools/test-runner.mjs hall-of-games --stufe alle",
     "emulator": "npm run build && node ../tools/userapp-start-emulator.cjs hall-of-games"
   },
   "devDependencies": {
     "esbuild": "0.28.2",
+    "playwright": "1.64.1",
     "three": "0.160.0"
   },
   "license": "UNLICENSED",

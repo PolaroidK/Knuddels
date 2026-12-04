@@ -10,6 +10,7 @@
     "check:dist": "node tools/build-dist.js --check",
     "test": "node ../tools/test-runner.mjs only-men",
     "test:changed": "node ../tools/test-runner.mjs only-men --stufe funktionen --geaendert",
+    "test:acceptance": "node ../tools/test-runner.mjs only-men --stufe abnahme",
     "test:all": "node ../tools/test-runner.mjs only-men --stufe alle",
     "capture:preview": "node tools/capture-preview.js",
     "emulator": "node tools/migrate-local.cjs && npm run build && node ../tools/userapp-start-emulator.cjs only-men"

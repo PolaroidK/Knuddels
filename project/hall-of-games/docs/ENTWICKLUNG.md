@@ -7,6 +7,7 @@ Diese Anleitung beschreibt Einrichtung, Build, Prüfung und Auslieferung von Hal
 - Node.js 24, npm und Git; der Workflow verwendet dieselbe Node-Version.
 - Die mit `npm ci` installierten Entwicklungsabhängigkeiten aus `project/hall-of-games/package-lock.json`.
 - Die gemeinsame Emulator-Laufzeit unter `project/emulator/Emulator/`; sie wird für die AppRunner-Integration der regulären Tests benötigt.
+- Microsoft Edge für die Abnahme (Stufe 4) sowie Python 3 mit `reportlab` für das PDF der Bug-Empfänger-Anleitung.
 - Eine ausdrücklich gewählte Bugempfänger-Konfiguration. Das synthetische Beispiel genügt für lokale Prüfbuilds und Tests ohne private Zugangsdaten.
 
 Für Build, Entwicklung und Tests ist keine private Signierung erforderlich; der Build benötigt keine geheime Datei vom ursprünglichen Rechner. Die offiziellen Knuddels-Repositories sind Submodule unter `project/extern/` (`git submodule update --init -- project/extern`); sie und die Signaturreferenzen unter `project/extern/referenz/` werden für Build und Tests nicht benötigt.
@@ -69,7 +70,7 @@ Der Dist-Vergleich bleibt für **alle** Dateien bytegenau, einschließlich des i
 - `project/hall-of-games/`: Paketdateien, Quellen, Tests, Werkzeuge und Fachanleitungen.
   - `src/backend/`: Backend-Quellen; `src/client/`: WebApp-Quellen.
   - `src/backend/games/<spiel-id>/` und `src/client/games/<spiel-id>/`: Spielpakete.
-  - `tests/` und `tools/`: Tests und Werkzeuge.
+  - `tests/` und `tools/`: Tests und Werkzeuge; `tools/game-prompts/` enthält die Arbeitsliste der geplanten Spiele (`game-prompts.json`) mit ihrer [Startanleitung](../tools/game-prompts/00_START_HIER.md).
 - `build/hall-of-games/` im Repository-Stamm: temporäre Kandidaten, Rollbackkopien, synthetische Testprojekte, Emulator-Testdaten und das interne FTP-Manifest. Werkzeuge bilden diesen Pfad über den gemeinsamen Helfer `project/tools/testing/paths.cjs` im Repository-Stamm, nie relativ zum Aufrufverzeichnis.
 - `build/hall-of-games/dist/`: temporärer FTP-Kandidat. Die fertige Ausgabe liegt mit Freigabe unter `<Dokumente>/Releases/Knuddels User Apps/Hall of Games`. Die einzelne notwendige Lizenzressource `www/assets/licenses/THIRD_PARTY_NOTICES.txt` gehört zum FTP-Paket; der Build erzeugt sie aus den unveränderten Texten unter `licenses/` (siehe [Drittanbieterhinweise](../THIRD_PARTY_NOTICES.md)); sonstige TXT-Beilagen sind verboten.
 - `project/hall-of-games/.local/`: vorhandene geschützte lokale Konfiguration; keine allgemeine Build-Ablage.
@@ -88,11 +89,22 @@ Der reproduzierbare Build erzeugt aus den Quellen unter `project/hall-of-games/`
 
 Beide Befehle prüfen den vorbereiteten vollständigen FTP-Inhalt auf Entwicklungsdateien, die Textgrößengrenze einschließlich injiziertem Header sowie die erlaubte Schlüsselstelle. Nach erfolgreicher Prüfung erzeugen sie `build/hall-of-games/ftp-manifest.txt` mit relativen, sortierten FTP-Pfaden. Das Manifest dient ausschließlich der internen Prüfung, enthält keine Schlüssel und wird nicht hochgeladen. `check:dist` vergleicht jede Datei einschließlich des erlaubten Empfängerheaders bytegenau und schreibt nie nach `dist/`.
 
-Der Build berechnet die Cache-Kennungen aus den tatsächlichen Spielquellen und Abhängigkeiten. Ein erneuertes 3D-Bundle invalidiert das zugehörige Spiel, nicht die übrigen Spiele. Kein zweiter Dist-Ordner, keine Transport-ZIPs und keine zusätzlichen Release-Beilagen.
+Der Build berechnet die Cache-Kennungen aus den tatsächlichen Spielquellen und Abhängigkeiten. Ein erneuertes 3D-Bundle invalidiert das zugehörige Spiel, nicht die übrigen Spiele. Kein zweiter Dist-Ordner und keine Transport-ZIPs; als einzige Release-Beilage ist das PDF der Bug-Empfänger-Anleitung vorgesehen.
 
 Der Build normalisiert CRLF in Textquellen vor Cache-Berechnung und Auslieferung auf LF; vorhandene Quelldateien im Arbeitsbaum werden dabei nicht umgeschrieben. Ein bisher aus gemischten Zeilenenden berechneter FTP-Stand muss einmal regulär neu gebaut werden. Dieser Übergang kann Cache-Kennungen und versionierte HTML-Dateinamen ändern, ohne Spielregeln oder Assets zu verändern. Geschützte Spielpfade bleiben dabei an die Freigaben in den Bereichsregeln (`agent-rules.json`) gebunden. Die Checkoutregeln für App-Quellen stehen in `.gitattributes`; binäre Assets werden nicht konvertiert. Das verwendet den dokumentierten [Git-Vertrag für `text=auto` und `eol=lf`](https://git-scm.com/docs/gitattributes#_eol).
 
-esbuild 0.28.2 und three.js 0.160.0 sind festgelegte Entwicklungsabhängigkeiten für die lokalen 3D-Bundles von Schach und Knuddelturm. Es wird kein esbuild-Entwicklungsserver gestartet.
+esbuild 0.28.2 und three.js 0.160.0 sind festgelegte Entwicklungsabhängigkeiten für die lokalen 3D-Bundles von Schach und Knuddelturm. Es wird kein esbuild-Entwicklungsserver gestartet. Playwright 1.64.1 steuert in der Abnahme Microsoft Edge und lädt keine eigenen Browser.
+
+### Bug-Empfänger-Anleitung als PDF
+
+Quelle ist [BUG-EMPFAENGER-ANLEITUNG.md](BUG-EMPFAENGER-ANLEITUNG.md). Das PDF entsteht daraus und wird nicht versioniert:
+
+```powershell
+python -m pip install reportlab==4.5.1                               # einmalig
+python project/hall-of-games/tools/create_bug_receiver_guide.py      # erzeugt build/hall-of-games/BUG-EMPFAENGER-ANLEITUNG.pdf
+```
+
+Das Werkzeug versteht den Markdown-Umfang der Quelle (Überschriften, Absätze, nummerierte Listen, Tabellen, **fett** und `Code`) und erzeugt bei gleicher Quelle ein bytegleiches PDF. Es ist zur Auslieferung als Datei-Asset des GitHub-Release bestimmt.
 
 ## Prüfen
 
@@ -107,14 +119,27 @@ npm run check:structure --prefix project/hall-of-games          # Bereichsstrukt
 npm run check:dist --prefix project/hall-of-games               # Dist-Bytegleichheit
 npm test --prefix project/hall-of-games                         # Stufe 1 und 2: Grundlagen und Spiel-Grundtest
 npm run test:changed --prefix project/hall-of-games             # Stufe 3: Funktionstests der seit origin/main geänderten Einheiten
-npm run test:all --prefix project/hall-of-games                 # alle Stufen
+npm run test:acceptance --prefix project/hall-of-games          # Stufe 4: Abnahme des gebauten Stands im Emulator mit Microsoft Edge
+npm run test:all --prefix project/hall-of-games                 # alle Stufen einschließlich Abnahme
 npm audit --prefix project/hall-of-games --audit-level=low      # sämtliche Entwicklungsabhängigkeiten
 Remove-Item Env:HOG_BUG_RECEIVER_CONFIG
 ```
 
-Eine Abnahmestufe (Stufe 4) gibt es nicht. Die eigene Testsuite der gemeinsamen Emulator-Laufzeit läuft nur im Workflow des Bereichs `emulator`.
+Die Abnahme (Stufe 4, `tests/abnahme/`) läuft vor einem Release oder auf ausdrücklichen Start: Sie startet die gemeinsame Emulator-Laufzeit mit dem gebauten Stand (vorher `npm run build`) nur auf 127.0.0.1, bedient deren Channel-Oberfläche ohne Fenster mit Microsoft Edge und prüft Versionsangabe sowie den Weg vom Katalog über die Lobby in eine laufende Knuddelminen-Partie mit einem ersten Zug. Laufzeitdaten liegen unter `build/hall-of-games/test-temp/` und werden danach gelöscht. Die eigene Testsuite der gemeinsamen Emulator-Laufzeit läuft nur im Workflow des Bereichs `emulator`.
 
 Die Bereichsstruktur prüft `tools/check-structure.js` über die gemeinsame Strukturprüfung `project/tools/check-area-structure.cjs`: Pflichtdateien, erlaubte Einträge der Bereichswurzel, Linkziele aller Markdown-Dateien, kein `dist/` in der Bereichswurzel, keine Ausgaben außerhalb `build/hall-of-games/` und die gemeinsamen Bezüge; danach die Modulgrenzen der Hall of Games. Stammdateien wie `README.md`, `AGENTS.md` und `agent-rules.json` sowie die Workflows werden zentral geprüft. `check:dist` vergleicht über `project/tools/userapp-dist.cjs`.
+
+### Abnahme
+
+Abgenommen wird der über MyChannel Deploy übertragene Release-Stand im echten Channel Hall of Games; das Ergebnis steht im Abschlussbericht.
+
+- [ ] Installation und Update: Upload über MyChannel Deploy und `/update` übernehmen die neue Version; Favoriten, Einstellungen, Statistiken, Ranglisten und Saisonstand bleiben erhalten.
+- [ ] Erststart und Versionsangabe: Nach dem Neustart erscheint die Katalogleiste, und App-Liste sowie Update-News zeigen die neue Version und Buildnummer.
+- [ ] Hell- und Dunkelmodus: Katalog, Lobby und eine Partie bleiben in beiden Knuddels-Darstellungen lesbar.
+- [ ] Echte Clients: Im Browser-Client, in der PC-App und in der Android-App eine Einzelpartie gegen den Computer und eine Lobby-Partie zweier Personen mit mindestens drei Zügen bis zum Ende spielen.
+- [ ] Ohne Netz: Nach Verbindungsabbruch und Wiederverbindung eines Spielers findet er seine laufende Partie wieder.
+- [ ] Bugmeldung: Eine Testmeldung über `/bug` erreicht den Bug-Empfänger nach der [Anleitung](BUG-EMPFAENGER-ANLEITUNG.md).
+- [ ] Rückkehr zur Vorversion: Die zuvor freigegebene Version lässt sich über MyChannel Deploy erneut bereitstellen, ohne gespeicherte Daten zu verlieren.
 
 ### Gemeinsame Emulator-Laufzeit
 
@@ -184,7 +209,7 @@ Signaturreferenzen und Submodule unter `project/extern/` im Repository-Stamm die
 
 Neue Spiele erhalten jeweils ein eigenes Paket unter `src/backend/games/<spiel-id>/` und `src/client/games/<spiel-id>/`. Die Registrierung erfolgt über die zentrale Kompositionsschicht. Ergänze passende Tests und führe anschließend vom Repository-Stamm `npm test --prefix project/hall-of-games`, `npm run build --prefix project/hall-of-games` und `npm run check:dist --prefix project/hall-of-games` aus.
 
-Offene Arbeitsaufträge stehen in der [erneuerten Prompt-Sammlung](game-prompts/00_START_HIER.md). Neue Katalogspiele benötigen außerdem den gemeinsamen [News-/Newsletter-Eintrag](SPIELER-NEWS.md); fehlende Angaben stoppen den Build.
+Offene Arbeitsaufträge stehen in der [erneuerten Prompt-Sammlung](../tools/game-prompts/00_START_HIER.md). Neue Katalogspiele benötigen außerdem den gemeinsamen [News-/Newsletter-Eintrag](SPIELER-NEWS.md); fehlende Angaben stoppen den Build.
 
 Gemeinsame Verträge für Spielpakete: [Asset-Regeln](ASSET-REGELN.md), [Gewinnanimation](GEWINNANIMATION.md), [KI-Standard](KI-STANDARD.md) und [Spielerfarben](SPIELERFARBEN.md). Spielbeschreibungen einzelner Spiele mit ihren verlinkten Assetnotizen: [4-Knuddel-Gewinnt](spiele/4-knuddel-gewinnt.md), [8-Ball](spiele/8-ball.md), [Domino](spiele/domino.md), [Knuddelcode](spiele/knuddelcode.md), [Knuddelkatapult](spiele/knuddelkatapult.md), [Knuddelmeister](spiele/knuddelmeister.md), [Knuddelnetz](spiele/knuddelnetz.md) und [Knuno](spiele/knuno.md).
 
@@ -198,7 +223,7 @@ Beim Betreten des Channels erscheint ein HOG-Reiter „Alle Spiele“. Die Spiel
 
 Alle sichtbaren HOG-Ansichten laden `src/client/app/channel-theme.js`. Die Komponente übernimmt die Channelfarben vom Backend als Quellwerte und setzt die sichtbaren Designvariablen aus einer festen, kontrastgeprüften Palette ([Kanaldesign](KANALDESIGN-FARBEN.md)). Spielpakete referenzieren sie über `../../app/channel-theme.js`; eigene Kopien oder abweichende Farbableitungen sind nicht zulässig.
 
-Kopfbereich und Lobbys verwenden PNG-Masken mit `currentColor`; allgemeine Symbole liegen unter `src/client/assets/icons/`. Die verbindlichen Produkt-, Darstellungs- und Verhaltensentscheidungen stehen in [DESIGNENTSCHEIDUNGEN.md](DESIGNENTSCHEIDUNGEN.md).
+Kopfbereich und Lobbys verwenden PNG-Masken mit `currentColor`; allgemeine Symbole liegen unter `src/client/assets/icons/`. Die verbindlichen Produkt-, Darstellungs- und Verhaltensentscheidungen stehen in [ARCHITEKTUR.md](ARCHITEKTUR.md).
 
 ### Spielbezogene 3D-Darstellung
 
