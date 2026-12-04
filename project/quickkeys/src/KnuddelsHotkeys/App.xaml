@@ -31,7 +31,7 @@
     <SolidColorBrush x:Key="Brush.Success" Color="{StaticResource Color.Success}" />
 
     <Style TargetType="{x:Type Window}">
-      <Setter Property="Icon" Value="/KnuddelsQuickKeys;component/src/knuddels_hotkeys/assets/app-quickkeys-wpf.ico" />
+      <Setter Property="Icon" Value="/KnuddelsQuickKeys;component/assets/app-quickkeys-wpf.ico" />
       <Setter Property="Background" Value="{StaticResource Brush.Background}" />
       <Setter Property="Foreground" Value="{StaticResource Brush.Text}" />
       <Setter Property="FontFamily" Value="Segoe UI Variable Text, Segoe UI" />

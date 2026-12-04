@@ -88,29 +88,29 @@ Zielregeln von unbestätigten Komponenten.
 KCode Studio liegt im gemeinsamen Repository `PolaroidK/Knuddels` unter
 `project/kcode-studio`. Für den Quellbuild werden **Windows x64**, das
 **.NET 10 SDK** und **PowerShell 7** benötigt; das WiX-Toolset für die MSI kommt
-über NuGet. Arbeitsverzeichnis für die Befehle ist `project/kcode-studio`.
+über NuGet. Die Teststufen laufen vom Repository-Stamm aus:
 
 ```powershell
 git clone https://github.com/PolaroidK/Knuddels.git
-cd Knuddels/project/kcode-studio
-pwsh ../tools/dotnet-tests/Test-Stufen.ps1 -Bereich kcode-studio -Stufe 2
-./build.ps1
+cd Knuddels
+pwsh project/tools/dotnet-tests/Test-Stufen.ps1 -Bereich kcode-studio -Stufe 2
 ```
 
-Der Quellstart mit SDK lautet `dotnet run --project KCodeStudio.csproj`. Die Teststufen laufen über den
-gemeinsamen Baustein `dotnet-tests` ([Entwicklung](docs/ENTWICKLUNG.md)). Der Build führt die Strukturprüfung aus,
-baut und prüft die MSI und legt sie unter
-`build/kcode-studio/release-check/` im Repository-Stamm ab.
+Der Quellstart mit SDK lautet `dotnet run --project src/KCodeStudio/KCodeStudio.csproj` im
+Arbeitsverzeichnis `project/kcode-studio`. Die Teststufen laufen über den gemeinsamen Baustein
+`dotnet-tests` ([Entwicklung](docs/ENTWICKLUNG.md)); Stufe 4 baut die MSI, prüft ihren Inhalt ohne Installation
+und führt die Installer-Abnahme aus.
 
-Quellen und Build-Eingaben liegen in der Bereichswurzel. Alle Build-Ausgaben – SDK-Ausgaben,
+Die Anwendung liegt unter `src/KCodeStudio/`, die Tests unter `tests/`, das WiX-Projekt unter `installer/`;
+`KCodeStudio.slnx` fasst die Projekte zusammen. Alle Build-Ausgaben – SDK-Ausgaben,
 Paketierung und Prüfstände – entstehen ausschließlich unter `build/kcode-studio/`
 im Repository-Stamm. Releases-Ablage: Brieftaube ruft den veröffentlichten
 GitHub-Release nach `<Dokumente>\Releases\Windows\KCode Studio\` ab; lokale Builds
 bleiben unter `build/kcode-studio/`.
 Ein `dist/`-Ordner entfällt. Der Workflow `kcode-studio-windows.yml` im
-Repository-Stamm prüft Bereichsänderungen einschließlich Installation, Update und
-Deinstallation der MSI und veröffentlicht, manuell auf dem Tag
-`kcode-studio/v<Version>` gestartet, ausschließlich die geprüfte MSI. Einzelheiten
+Repository-Stamm prüft Bereichsänderungen mit den Teststufen 1 bis 3 und veröffentlicht,
+manuell auf dem Tag `kcode-studio/v<Version>` gestartet, nach Stufe 4 mit Installation,
+Update und Deinstallation ausschließlich die dabei abgenommene MSI. Einzelheiten
 stehen unter [Entwicklung und Auslieferung](docs/ENTWICKLUNG.md) und im
 [Änderungsverlauf](CHANGELOG.md). Den Aufnahmeweg erklärt
 [Vorschau erneuern](docs/VORSCHAU.md).

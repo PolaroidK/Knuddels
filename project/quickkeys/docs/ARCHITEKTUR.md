@@ -2,15 +2,17 @@
 
 Knuddels QuickKeys ist eine C#/WPF-Anwendung für Windows und der Bereich
 `project/quickkeys` des gemeinsamen Knuddels-Repositories. Der kanonische
-Einstieg ist `KnuddelsHotkeys.csproj` in der Bereichswurzel;
-`dotnet run --project KnuddelsHotkeys.csproj` startet ihn im Entwicklungsmodus.
+Einstieg ist `src/KnuddelsHotkeys/KnuddelsHotkeys.csproj`;
+`dotnet run --project src/KnuddelsHotkeys/KnuddelsHotkeys.csproj` startet ihn im Entwicklungsmodus.
 
 ```text
 project/quickkeys/
   UEBERBLICK.md, CHANGELOG.md
-  KnuddelsHotkeys.csproj             WPF-Projekt
+  KnuddelsQuickKeys.slnx             Projektmappe aller .NET-Projekte
   Directory.Build.props              Leitet SDK-Ausgaben nach build/quickkeys/
-  src/knuddels_hotkeys/
+  src/KnuddelsHotkeys/
+    KnuddelsHotkeys.csproj           WPF-Projekt
+    assets/                          PNG-Logoquelle und Windows-ICO
     Core/                            Fachlogik ohne Windows-Zugriffe
     Interop/NativeMethods.cs         Alle P/Invoke-Deklarationen
     Services/                        Windows-Integration und Eingabe
@@ -19,14 +21,13 @@ project/quickkeys/
   tests/KnuddelsHotkeys.UiTests/     xUnit-Oberflächentests der passiven Ansicht
   testplan.json                      Funktionstest-Einheiten (Stufe 3)
   installer/                         WiX-Projekt der MSI und Autostart-Einrichtung
-  tools/                             Build, Prüfung und Release
+  tools/                             Symbolerzeugung (BrandAssets) und Vorschauaufnahme
   docs/                              Fachanleitungen und Vorschaubilder
 ```
 
-Das Projekt `KnuddelsHotkeys.csproj` liegt als dokumentierte Abweichung direkt in
-der Bereichswurzel statt unter `src/`; Arbeitsverzeichnis für
-.NET-Befehle ist `project/quickkeys`. Alle weiteren Pfade in diesem
-Dokument beziehen sich auf die Bereichswurzel `project/quickkeys/`.
+Arbeitsverzeichnis für .NET-Befehle ist `project/quickkeys`. Pfade wie
+`Core/` oder `Services/` beziehen sich auf `src/KnuddelsHotkeys/`, alle übrigen
+auf die Bereichswurzel `project/quickkeys/`.
 
 `TextSender` kennt weder Oberfläche noch globale Hotkeys. Tests ersetzen seine
 Eingabe-, Zwischenablage- und Wartezeit-Abhängigkeiten und senden daher keine
@@ -74,9 +75,8 @@ Ausgabe abbrechen. Der native Eingabesink meldet unvollständige `SendInput`-
 Übernahmen als Fehler, ohne Text automatisch zu wiederholen. Tests ersetzen
 Eingabesink, Zwischenablage, Modifierfreigabe und Wartezeiten vollständig.
 
-`tools/build.ps1` prüft die Bereichsstruktur und baut mit
-`installer/KnuddelsQuickKeys.Installer.wixproj` die MSI; das WiX-Projekt veröffentlicht
-dabei die selbständige `KnuddelsQuickKeys.exe` und verpackt sie.
+`installer/KnuddelsQuickKeys.Installer.wixproj` baut die MSI; das WiX-Projekt
+veröffentlicht dabei die selbständige `KnuddelsQuickKeys.exe` und verpackt sie.
 
 
 ## Ausgabe und Identitäten

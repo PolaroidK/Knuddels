@@ -1,7 +1,0 @@
-<Solution>
-  <Folder Name="/tests/">
-    <Project Path="tests/KnuddelsHotkeys.Tests/KnuddelsHotkeys.Tests.csproj" />
-    <Project Path="tests/KnuddelsHotkeys.UiTests/KnuddelsHotkeys.UiTests.csproj" />
-  </Folder>
-  <Project Path="KnuddelsHotkeys.csproj" />
-</Solution>

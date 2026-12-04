@@ -2,6 +2,9 @@
 
 ## Noch nicht veröffentlicht
 
+- Neuer Installationsordner `C:\Program Files\Solvex\Knuddels QuickKeys` (bisher `C:\Program Files\Solvex\QuickKeys`). Ein Update entfernt die bisherige Installation samt Ordner vollständig, bevor es am neuen Ort installiert; Startmenü-Verknüpfung und Anmeldeaufgabe zeigen danach auf die neue EXE, der Autostart-Zustand bleibt erhalten. UpgradeCode, Einstellungen und Textbausteine bleiben unverändert.
+- Die Anwendung liegt jetzt unter `src/KnuddelsHotkeys/` samt Projektdatei; die Projektmappe heißt `KnuddelsQuickKeys.slnx`, der Quellstart lautet `dotnet run --project src/KnuddelsHotkeys/KnuddelsHotkeys.csproj`.
+- Der Release-Weg nutzt die gemeinsamen Bausteine: Stufe 4 der Teststufen baut die MSI, prüft sie im neuen Abnahme-Test ohne Installation (Identität, MajorUpgrade, bytegleicher Paketinhalt, Selbsttest) und führt die Installer-Abnahme aus; veröffentlicht wird genau diese MSI per `gh release create`, danach gleicht der Baustein release-abgleich sie ab. `tools/build.ps1`, `tools/test-package.ps1`, `tools/publish-github-release.ps1`, `tools/check-structure.ps1` und `tools/ReleaseFiles.psm1` entfallen; die Neuerzeugung des Symbols aus der PNG-Quelle prüft ein Funktionstest, die Bereichsstruktur die Stammprüfung.
 - Die mitinstallierten Lizenztexte der .NET- und Windows-Desktop-Laufzeit 10.0.14 stammen aus `licenses/` statt direkt aus den NuGet-Paketen; der Publish prüft, dass sie den gebündelten Runtime-Packs entsprechen. Neu: `THIRD_PARTY_NOTICES.md`.
 
 ## Version 1.1 – 4. Dezember 2026

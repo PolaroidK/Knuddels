@@ -16,7 +16,7 @@ public sealed class OberflaechenTests
         foreach (var name in new[] { "app-quickkeys-wpf.ico", "app-quickkeys-wpf.png" })
         {
             using var stream = Application.GetResourceStream(new Uri(
-                "/KnuddelsQuickKeys;component/src/knuddels_hotkeys/assets/" + name, UriKind.Relative))?.Stream;
+                "/KnuddelsQuickKeys;component/assets/" + name, UriKind.Relative))?.Stream;
             Assert.NotNull(stream);
             Assert.True(stream.Length > 0, name);
         }

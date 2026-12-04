@@ -48,7 +48,7 @@ public sealed class TrayService : IDisposable
     private static Icon LoadIcon()
     {
         var resource = System.Windows.Application.GetResourceStream(
-            new Uri("/KnuddelsQuickKeys;component/src/knuddels_hotkeys/assets/app-quickkeys-wpf.ico", UriKind.Relative));
+            new Uri("/KnuddelsQuickKeys;component/assets/app-quickkeys-wpf.ico", UriKind.Relative));
         if (resource?.Stream is null)
         {
             return SystemIcons.Application;

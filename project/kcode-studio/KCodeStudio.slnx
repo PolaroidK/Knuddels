@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="src/KCodeStudio/KCodeStudio.csproj" />
+  <Project Path="tests/KCodeStudio.Tests/KCodeStudio.Tests.csproj" />
+  <Project Path="tests/KCodeStudio.UiTests/KCodeStudio.UiTests.csproj" />
+</Solution>

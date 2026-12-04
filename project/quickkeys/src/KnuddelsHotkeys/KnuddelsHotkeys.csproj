@@ -7,21 +7,16 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
-    <ApplicationIcon>src\knuddels_hotkeys\assets\app-quickkeys-wpf.ico</ApplicationIcon>
+    <ApplicationIcon>assets\app-quickkeys-wpf.ico</ApplicationIcon>
     <AssemblyName>KnuddelsQuickKeys</AssemblyName>
     <RootNamespace>KnuddelsHotkeys</RootNamespace>
     <AssemblyTitle>Knuddels QuickKeys</AssemblyTitle>
     <Description>Globale QuickKeys für Knuddels.</Description>
-    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
-    <EnableDefaultPageItems>false</EnableDefaultPageItems>
   </PropertyGroup>
 
   <ItemGroup>
-    <Compile Include="src\knuddels_hotkeys\**\*.cs" />
-    <ApplicationDefinition Include="src\knuddels_hotkeys\App.xaml" />
-    <Page Include="src\knuddels_hotkeys\**\*.xaml" Exclude="src\knuddels_hotkeys\App.xaml" />
-    <Resource Include="src\knuddels_hotkeys\assets\app-quickkeys-wpf.png" />
-    <Resource Include="src\knuddels_hotkeys\assets\app-quickkeys-wpf.ico" />
+    <Resource Include="assets\app-quickkeys-wpf.png" />
+    <Resource Include="assets\app-quickkeys-wpf.ico" />
   </ItemGroup>
 
   <!-- Eigenständige Veröffentlichung (Installer): Die Lizenz- und Drittherstellerhinweise der gebündelten .NET- und
@@ -34,7 +29,7 @@
     </ItemGroup>
     <Error Condition="'@(QuickKeysNetCorePack)' == '' or '@(QuickKeysDesktopPack)' == ''" Text="Gebündelte Runtime-Packs für die Lizenzprüfung fehlen." />
     <PropertyGroup>
-      <QuickKeysLicenseDir>$(MSBuildThisFileDirectory)licenses\</QuickKeysLicenseDir>
+      <QuickKeysLicenseDir>$(MSBuildThisFileDirectory)..\..\licenses\</QuickKeysLicenseDir>
       <QuickKeysNetCorePackage>@(QuickKeysNetCorePack->'%(PackageDirectory)')</QuickKeysNetCorePackage>
       <QuickKeysNetCoreDir>$([MSBuild]::EnsureTrailingSlash('$(QuickKeysNetCorePackage)'))</QuickKeysNetCoreDir>
       <QuickKeysDesktopPackage>@(QuickKeysDesktopPack->'%(PackageDirectory)')</QuickKeysDesktopPackage>

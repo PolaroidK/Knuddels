@@ -1,15 +1,19 @@
 #requires -Version 7.0
+<#
+Erneuert docs/screenshots/kcode-studio-vorschau.png aus der echten WPF-Ansicht: Der Grundtest rendert sie mit
+synthetischen Texten und speichert sie nur mit gesetzter Variable KCODE_STUDIO_VORSCHAU. Der Prüfstand liegt unter
+build/kcode-studio/ im Repository-Stamm und wird danach gelöscht.
+#>
 [CmdletBinding()]
 param()
 $ErrorActionPreference='Stop'
-Import-Module "$PSScriptRoot/ReleaseFiles.psm1" -Force
-$area=Get-KCodeAreaRoot
-$buildRoot=Get-KCodeBuildRoot
+Set-StrictMode -Version Latest
+$area=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
+$buildRoot=[IO.Path]::GetFullPath((Join-Path $area '../../build/kcode-studio'))
 $work=Join-Path $buildRoot ('preview-'+[guid]::NewGuid().ToString('N'))
 New-Item -ItemType Directory -Path $work -Force | Out-Null
 try {
     $source=Join-Path $work 'kcode-studio-vorschau.png'
-    # Der Grundtest rendert die echte WPF-Ansicht und speichert sie nur mit gesetzter Variable an diesem Ziel.
     $env:KCODE_STUDIO_VORSCHAU=$source
     try {
         dotnet test (Join-Path $area 'tests/KCodeStudio.UiTests/KCodeStudio.UiTests.csproj') -c Release --filter 'Category=Grundtest' --results-directory (Join-Path $work 'test-results')
@@ -24,4 +28,4 @@ try {
         [IO.File]::Replace($source,$target,(Join-Path $work 'previous.png'))
     } else { [IO.File]::Move($source,$target) }
     Write-Host "Aktuelle echte WPF-Vorschau: $target"
-} finally { Remove-KCodePath -LiteralPath $work -AllowedRoot $buildRoot }
+} finally { Remove-Item -LiteralPath $work -Recurse -Force -ErrorAction SilentlyContinue }

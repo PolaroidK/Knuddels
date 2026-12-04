@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="src/KnuddelsHotkeys/KnuddelsHotkeys.csproj" />
+  <Project Path="tests/KnuddelsHotkeys.Tests/KnuddelsHotkeys.Tests.csproj" />
+  <Project Path="tests/KnuddelsHotkeys.UiTests/KnuddelsHotkeys.UiTests.csproj" />
+  <Project Path="tools/BrandAssets/BrandAssets.csproj" />
+</Solution>

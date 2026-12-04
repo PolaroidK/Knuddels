@@ -10,4 +10,5 @@ internal static class Kategorie
     public const string Tastaturhelfer = "Funktion:tastaturhelfer";
     public const string Autostart = "Funktion:autostart";
     public const string Installer = "Funktion:installer";
+    public const string Abnahme = "Abnahme";
 }

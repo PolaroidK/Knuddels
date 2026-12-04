@@ -15,7 +15,7 @@
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
       <PrivateAssets>all</PrivateAssets>
     </PackageReference>
-    <ProjectReference Include="..\..\KnuddelsHotkeys.csproj" />
+    <ProjectReference Include="..\..\src\KnuddelsHotkeys\KnuddelsHotkeys.csproj" />
     <Using Include="Xunit" />
   </ItemGroup>
 </Project>

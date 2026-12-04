@@ -11,13 +11,13 @@
     <DefineConstants>ProductVersion=$(Version);ProductName=$(Product);PublishDir=$(AppPublishDir);AreaDir=$(MSBuildThisFileDirectory)..</DefineConstants>
   </PropertyGroup>
   <!-- Die Anwendung behält ihre eigene Version aus Directory.Build.props; die Paketversion kommt aus $(Version).
-       Die Veröffentlichung legt die Lizenztexte der gebündelten Laufzeit neben die EXE (KnuddelsHotkeys.csproj). -->
+       Die Veröffentlichung legt die Lizenztexte der gebündelten Laufzeit neben die EXE (src/KnuddelsHotkeys/KnuddelsHotkeys.csproj). -->
   <Target Name="PublishApplication" BeforeTargets="CoreCompile">
     <PropertyGroup>
       <DotnetHost>$(DOTNET_HOST_PATH)</DotnetHost>
       <DotnetHost Condition="'$(DotnetHost)' == ''">dotnet</DotnetHost>
     </PropertyGroup>
     <RemoveDir Directories="$(AppPublishDir)" />
-    <Exec Command="&quot;$(DotnetHost)&quot; publish &quot;$(MSBuildThisFileDirectory)..\KnuddelsHotkeys.csproj&quot; -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:DebugType=none -p:DebugSymbols=false -o &quot;$(AppPublishDir).&quot; --nologo" />
+    <Exec Command="&quot;$(DotnetHost)&quot; publish &quot;$(MSBuildThisFileDirectory)..\src\KnuddelsHotkeys\KnuddelsHotkeys.csproj&quot; -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:DebugType=none -p:DebugSymbols=false -o &quot;$(AppPublishDir).&quot; --nologo" />
   </Target>
 </Project>

@@ -5,7 +5,8 @@ namespace KnuddelsHotkeys.Tests;
 
 /// <summary>
 /// WiX-Vertrag des Installers (Baustein windows-release): Versionsstelle und Produktdaten aus Directory.Build.props,
-/// genau ein WiX-Projekt, MSI pro Maschine unter Programme\Solvex, Übergang vom früheren Inno-Setup und Autostart.
+/// genau ein WiX-Projekt, MSI pro Maschine unter Programme\Solvex\Knuddels QuickKeys, vollständiges Entfernen der
+/// Vorversion beim Update, Übergang vom früheren Inno-Setup und Autostart auf die installierte EXE.
 /// </summary>
 [Trait(Kategorie.Name, Kategorie.Installer)]
 public sealed class InstallerConfigurationTests
@@ -24,8 +25,8 @@ public sealed class InstallerConfigurationTests
         Assert.Equal("Solvex", properties.Descendants("Company").Single().Value);
         Assert.Equal("Knuddels QuickKeys", properties.Descendants("Product").Single().Value);
         Assert.Equal("KnuddelsQuickKeys-$(Version).msi", properties.Descendants("ReleaseAsset").Single().Value);
-        var project = XDocument.Load(Path.Combine(RepositoryFiles.Root, "KnuddelsHotkeys.csproj"));
-        Assert.False(project.Descendants().Any(element => element.Name.LocalName.EndsWith("Version", StringComparison.Ordinal)),
+        var project = XDocument.Load(Path.Combine(RepositoryFiles.Root, "src", "KnuddelsHotkeys", "KnuddelsHotkeys.csproj"));
+        Assert.False(project.Descendants().Any(element => element.Name.LocalName is "Version" or "VersionPrefix" or "VersionSuffix" or "AssemblyVersion" or "FileVersion" or "InformationalVersion"),
             "Die Anwendung übernimmt ihre Version aus Directory.Build.props.");
     }
 
@@ -48,10 +49,12 @@ public sealed class InstallerConfigurationTests
         Assert.Equal("$(var.ProductName)", package.Attribute("Name")!.Value);
         Assert.Equal("$(var.ProductVersion)", package.Attribute("Version")!.Value);
         Assert.Equal("867EA90E-30C1-437F-B220-6E05752DAF5A", package.Attribute("UpgradeCode")!.Value);
-        Assert.Single(package.Elements(Wix + "MajorUpgrade"));
+        // Die Vorversion (bis 1.1 unter Programme\Solvex\QuickKeys) wird vor der neuen Installation vollständig entfernt.
+        Assert.Equal("afterInstallValidate", package.Elements(Wix + "MajorUpgrade").Single().Attribute("Schedule")!.Value);
 
+        var product = XDocument.Load(Path.Combine(RepositoryFiles.Root, "Directory.Build.props")).Descendants("Product").Single().Value;
         var installFolder = package.Descendants(Wix + "Directory").Single(directory => (string?)directory.Attribute("Id") == "INSTALLFOLDER");
-        Assert.Equal("QuickKeys", installFolder.Attribute("Name")!.Value);
+        Assert.Equal(product, installFolder.Attribute("Name")!.Value);
         Assert.Equal("Solvex", installFolder.Parent!.Attribute("Name")!.Value);
         Assert.Equal("ProgramFiles64Folder", installFolder.Parent!.Parent!.Attribute("Id")!.Value);
     }
@@ -76,6 +79,8 @@ public sealed class InstallerConfigurationTests
         var package = LoadPackage();
         var configure = CustomAction(package, "ConfigureAutostart").Attribute("ExeCommand")!.Value;
         Assert.Contains("[#AutostartScript]", configure);
+        // Die Anmeldeaufgabe zeigt nach jeder Installation und jedem Update auf die EXE dieser Installation.
+        Assert.Contains("-ExecutablePath \"[#ApplicationExe]\"", configure);
         Assert.Contains("-UserSid [UserSID] [AUTOSTARTSWITCH]", configure);
         Assert.Equal("NOT REMOVE", Sequenced(package, "ConfigureAutostart").Attribute("Condition")!.Value);
 
@@ -98,7 +103,7 @@ public sealed class InstallerConfigurationTests
     {
         var repositoryRoot = RepositoryFiles.Root;
         var icon = File.ReadAllBytes(Path.Combine(repositoryRoot,
-            "src", "knuddels_hotkeys", "assets", "app-quickkeys-wpf.ico"));
+            "src", "KnuddelsHotkeys", "assets", "app-quickkeys-wpf.ico"));
 
         Assert.True(icon.Length > 6);
         var frameCount = BitConverter.ToUInt16(icon, 4);
@@ -110,6 +115,26 @@ public sealed class InstallerConfigurationTests
             var imageOffset = BitConverter.ToInt32(icon, entryOffset + 12);
             Assert.True(imageOffset >= 0 && imageOffset + 4 <= icon.Length);
             Assert.Equal(new byte[] { 40, 0, 0, 0 }, icon[imageOffset..(imageOffset + 4)]);
+        }
+    }
+
+    [Fact(DisplayName = "Windows-Symbol entsteht reproduzierbar aus der PNG-Quelle")]
+    public void InstallerIconIsReproducedFromPngSource()
+    {
+        var area = RepositoryFiles.Root;
+        var assets = Path.Combine(area, "src", "KnuddelsHotkeys", "assets");
+        var work = Path.Combine(Abnahme.Repository, "build", "quickkeys", "brand-assets-" + Guid.NewGuid().ToString("N"));
+        try
+        {
+            var icon = Path.Combine(work, "app-quickkeys-wpf.ico");
+            Abnahme.Dotnet(area, "BrandAssets konnte das Symbol nicht erzeugen.",
+                "run", "--project", "tools/BrandAssets/BrandAssets.csproj", "-c", "Release", "--", Path.Combine(assets, "app-quickkeys-wpf.png"), icon);
+            Assert.True(Abnahme.Hash(icon) == Abnahme.Hash(Path.Combine(assets, "app-quickkeys-wpf.ico")),
+                "Das versionierte Symbol weicht von der Erzeugung aus der PNG-Quelle ab (tools/BrandAssets, docs/BRANDING.md).");
+        }
+        finally
+        {
+            Abnahme.Entferne(work);
         }
     }
 

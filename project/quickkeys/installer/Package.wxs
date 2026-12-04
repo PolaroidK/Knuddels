@@ -1,14 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Feste Installation von Knuddels QuickKeys für alle Benutzer unter Programme\Solvex. Persönliche Konfiguration unter
+<!-- Feste Installation von Knuddels QuickKeys für alle Benutzer unter Programme\Solvex\Knuddels QuickKeys (bis Version 1.1
+     Programme\Solvex\QuickKeys). Persönliche Konfiguration unter
      %LOCALAPPDATA%\de.solvex.quickkeys (bis Version 1.0 %LOCALAPPDATA%\KnuddelsHotkeys) gehört nicht zur Installation
      und bleibt bei Update und Deinstallation erhalten. -->
 <Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
   <Package Name="$(var.ProductName)" Manufacturer="Solvex" Version="$(var.ProductVersion)"
            UpgradeCode="867EA90E-30C1-437F-B220-6E05752DAF5A" Language="1031" Codepage="1252" Scope="perMachine">
-    <MajorUpgrade DowngradeErrorMessage="Eine neuere Version von [ProductName] ist bereits installiert." />
+    <!-- Ein Update entfernt die vorherige Version vollständig, bevor die neue installiert wird (afterInstallValidate); so
+         verschwindet auch der bis Version 1.1 verwendete Ordner Programme\Solvex\QuickKeys samt Inhalt. Anmeldeaufgabe und
+         Run-Wert bleiben dabei erhalten (UPGRADINGPRODUCTCODE), ConfigureAutostart setzt sie danach auf die neue EXE. -->
+    <MajorUpgrade Schedule="afterInstallValidate" DowngradeErrorMessage="Eine neuere Version von [ProductName] ist bereits installiert." />
     <MediaTemplate EmbedCab="yes" CompressionLevel="high" />
 
-    <Icon Id="AppIcon.ico" SourceFile="$(var.AreaDir)\src\knuddels_hotkeys\assets\app-quickkeys-wpf.ico" />
+    <Icon Id="AppIcon.ico" SourceFile="$(var.AreaDir)\src\KnuddelsHotkeys\assets\app-quickkeys-wpf.ico" />
     <Property Id="ARPPRODUCTICON" Value="AppIcon.ico" />
     <Property Id="ARPNOMODIFY" Value="1" />
     <Property Id="ARPHELPLINK" Value="https://github.com/PolaroidK/Knuddels/issues" />
@@ -37,7 +41,8 @@
     <!-- Autostart wie im früheren Setup: Für das installierende Konto wird die erhöhte Anmeldeaufgabe
          de.solvex.quickkeys (Start ins Tray) eingerichtet. Bei einer neuen Installation ist sie deaktiviert, sofern
          nicht AUTOSTART=1 übergeben wird; bei einem Update bleibt der bisherige Zustand erhalten, auch aus den bis
-         Version 1.0 verwendeten Aufgaben und Run-Werten, die dabei ersetzt werden. -->
+         Version 1.0 verwendeten Aufgaben und Run-Werten, die dabei ersetzt werden. Die Aufgabe startet immer die EXE dieser
+         Installation, nach einem Update aus einem früheren Ordner also den neuen Ort. -->
     <Property Id="AUTOSTART" Secure="yes" />
     <SetProperty Id="AUTOSTARTSWITCH" Value="-EnableAutostart" Before="InstallInitialize" Sequence="execute" Condition="AUTOSTART = &quot;1&quot;" />
     <CustomAction Id="ConfigureAutostart" Directory="INSTALLFOLDER" Execute="deferred" Impersonate="no" Return="ignore"
@@ -58,7 +63,7 @@
 
     <StandardDirectory Id="ProgramFiles64Folder">
       <Directory Id="SOLVEXFOLDER" Name="Solvex">
-        <Directory Id="INSTALLFOLDER" Name="QuickKeys" />
+        <Directory Id="INSTALLFOLDER" Name="Knuddels QuickKeys" />
       </Directory>
     </StandardDirectory>
     <StandardDirectory Id="ProgramMenuFolder" />

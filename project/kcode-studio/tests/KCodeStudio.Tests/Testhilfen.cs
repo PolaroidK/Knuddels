@@ -16,6 +16,7 @@ internal static class Kategorie
     public const string Grundtest = "Grundtest";
     public const string Serialisierung = "Funktion:serialisierung";
     public const string Oberflaeche = "Funktion:oberflaeche";
+    public const string Abnahme = "Abnahme";
 }
 
 /// <summary>

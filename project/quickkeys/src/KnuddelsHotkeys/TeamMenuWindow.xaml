@@ -6,7 +6,7 @@
   <Border Background="#FF171B2A" BorderBrush="#FF343A52" BorderThickness="1" CornerRadius="10" Padding="18,12">
     <DockPanel>
       <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,8">
-        <Image Source="/KnuddelsQuickKeys;component/src/knuddels_hotkeys/assets/app-quickkeys-wpf.png" Width="24" Height="24" Margin="0,0,8,0" RenderOptions.BitmapScalingMode="HighQuality" />
+        <Image Source="/KnuddelsQuickKeys;component/assets/app-quickkeys-wpf.png" Width="24" Height="24" Margin="0,0,8,0" RenderOptions.BitmapScalingMode="HighQuality" />
         <TextBlock Text="TEAMLEITER-FUNKTIONEN  ·  Kontext + Taste  ·  kein Enter" Foreground="{StaticResource Brush.Dim}" FontSize="11" FontWeight="SemiBold" VerticalAlignment="Center" />
       </StackPanel>
       <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" MaxHeight="620">

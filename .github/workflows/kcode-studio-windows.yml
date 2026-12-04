@@ -1,8 +1,9 @@
 name: KCode Studio prüfen und veröffentlichen
-# Prüfweg bei Änderungen am Bereich: Struktur-, Fach- und Oberflächenprüfungen, MSI-Bau mit Inhaltsprüfung
-# (build.ps1) sowie Installer-Abnahme des Bausteins windows-release (Installation, Update, Deinstallation).
-# Release: manuell auf dem Tag kcode-studio/v<Version> starten (Use workflow from: Tag), als Eingabe tag denselben Tag angeben und publish wählen;
-# veröffentlicht wird nur, wenn Prüfweg und Installer-Abnahme grün sind.
+# Prüfweg bei Änderungen am Bereich: Teststufen 1 bis 3 über den Baustein dotnet-tests und unveränderter Quellstand.
+# Release-Weg: manuell auf dem Tag kcode-studio/v<Version> starten (Use workflow from: Tag), als Eingabe tag denselben Tag
+# angeben. Nach grünem Prüfweg prüft der Release-Job Versionsstelle und Release-Notes am Tag (Baustein release-stand),
+# führt Stufe 4 aus (Abnahme-Tests und Installer-Abnahme des Bausteins windows-release mit MSI-Bau) und veröffentlicht
+# nur mit publish genau die dort gebaute und abgenommene MSI; danach gleicht der Baustein release-abgleich sie ab.
 on:
   push:
     branches: [main]
@@ -10,12 +11,14 @@ on:
       - 'project/kcode-studio/**'
       - 'project/tools/dotnet-tests/**'
       - 'project/tools/select_tests.py'
+      - 'project/tools/windows-release/Test-WindowsInstaller.ps1'
       - '.github/workflows/kcode-studio-windows.yml'
   pull_request:
     paths:
       - 'project/kcode-studio/**'
       - 'project/tools/dotnet-tests/**'
       - 'project/tools/select_tests.py'
+      - 'project/tools/windows-release/Test-WindowsInstaller.ps1'
       - '.github/workflows/kcode-studio-windows.yml'
   workflow_dispatch:
     inputs:
@@ -24,7 +27,7 @@ on:
         required: true
         type: string
       publish:
-        description: Auf einem Tag kcode-studio/v<Version> das GitHub-Release mit der MSI veröffentlichen; ohne Haken nur Prüflauf
+        description: Auf einem Tag kcode-studio/v<Version> das GitHub-Release mit der MSI veröffentlichen; ohne Haken nur Abnahmelauf
         type: boolean
         default: false
 permissions:
@@ -33,8 +36,8 @@ concurrency:
   group: kcode-studio-${{ github.ref }}
   cancel-in-progress: ${{ !startsWith(github.ref, 'refs/tags/') }}
 jobs:
-  windows:
-    name: Prüfungen und MSI
+  checks:
+    name: Teststufen 1 bis 3
     runs-on: windows-latest
     timeout-minutes: 25
     defaults:
@@ -59,65 +62,67 @@ jobs:
             ./project/tools/dotnet-tests/Test-Stufen.ps1 -Bereich kcode-studio -Stufe $stufe
             if ($LASTEXITCODE) { exit $LASTEXITCODE }
           }
-      - name: Strukturprüfung, Fachprüfungen, MSI bauen und inhaltlich prüfen
-        run: ./project/kcode-studio/build.ps1
-      - name: MSI und unveränderten Quellstand des Bereichs prüfen
+      - name: Unveränderten Quellstand und Ausgabeorte des Bereichs prüfen
         run: |
-          $asset = ([xml](Get-Content -LiteralPath project/kcode-studio/Directory.Build.props -Raw)).Project.PropertyGroup.ReleaseAsset
-          $version = ([xml](Get-Content -LiteralPath project/kcode-studio/Directory.Build.props -Raw)).Project.PropertyGroup.Version
-          $files = @(Get-ChildItem build/kcode-studio/release-check -File -Recurse)
-          if ($files.Count -ne 1 -or $files[0].Name -cne $asset.Replace('$(Version)', $version)) { throw "Genau die MSI $asset wird erwartet, gefunden: $($files.Name -join ', ')" }
-          if (Get-ChildItem project/kcode-studio -Directory -Recurse -Force | Where-Object { $_.Name -in @('bin', 'obj', 'build', 'dist') }) { throw 'Werkzeugausgaben liegen im Bereich statt unter build/kcode-studio/.' }
-          git diff --exit-code -- project/kcode-studio
-          if ($LASTEXITCODE -ne 0) { throw 'Build verändert getrackte Quellen des Bereichs.' }
+          if (Get-ChildItem project/kcode-studio -Directory -Recurse -Force | Where-Object { $_.Name -in @('bin', 'obj', 'build', 'dist', 'TestResults') }) { throw 'Werkzeugausgaben liegen im Bereich statt unter build/kcode-studio/.' }
           $changes = git status --porcelain --untracked-files=all -- project/kcode-studio
           if ($LASTEXITCODE -ne 0) { throw 'Git-Status konnte nicht gelesen werden.' }
-          if ($changes) { throw "Der Build hat Dateien im Bereich erzeugt oder verändert: $changes" }
-
-  installer:
-    name: Installer-Abnahme
-    runs-on: windows-latest
-    timeout-minutes: 30
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5.4.0
-        with:
-          global-json-file: project/kcode-studio/global.json
-      - name: MSI in zwei Versionen bauen, Installation, Update und Deinstallation prüfen (Baustein windows-release)
-        shell: pwsh
-        run: ./project/tools/windows-release/Test-WindowsInstaller.ps1 -Bereich kcode-studio
+          if ($changes) { throw "Die Prüfung hat Dateien im Bereich erzeugt oder verändert: $changes" }
 
   release:
-    name: GitHub-Release anlegen
-    if: github.event_name == 'workflow_dispatch' && inputs.publish && startsWith(github.ref, 'refs/tags/kcode-studio/v') && github.ref == format('refs/tags/{0}', inputs.tag)
-    needs: [windows, installer]
+    name: Stufe 4 und GitHub-Release
+    if: github.event_name == 'workflow_dispatch' && startsWith(github.ref, 'refs/tags/kcode-studio/v') && github.ref == format('refs/tags/{0}', inputs.tag)
+    needs: checks
     runs-on: windows-latest
-    timeout-minutes: 25
+    timeout-minutes: 40
     permissions:
       contents: write
     defaults:
       run:
         shell: pwsh
+    env:
+      RELEASE_TAG: ${{ inputs.tag }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          fetch-depth: 0
           persist-credentials: false
       - uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5.4.0
         with:
           global-json-file: project/kcode-studio/global.json
-      - name: Strukturprüfung, Fachprüfungen, MSI bauen und inhaltlich prüfen
-        run: ./project/kcode-studio/build.ps1
-      - name: Ausschließlich die geprüfte MSI am Versionstag veröffentlichen
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.13'
+      - name: Versionsstelle und Release-Notes am Tag prüfen (Baustein release-stand)
+        run: |
+          python -B project/tools/release_state.py --root . --area kcode-studio --tag $env:RELEASE_TAG --release
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+      - name: Stufe 4 – Abnahme-Tests, MSI-Bau, Installation, Update und Deinstallation (Bausteine dotnet-tests und windows-release)
+        run: ./project/tools/dotnet-tests/Test-Stufen.ps1 -Bereich kcode-studio -Stufe 4
+      - name: Abgenommene MSI zur Auslieferung zusammenstellen
+        run: |
+          $props = [xml](Get-Content -LiteralPath project/kcode-studio/Directory.Build.props -Raw)
+          $version = $env:RELEASE_TAG -replace '^kcode-studio/v', ''
+          $asset = $props.Project.PropertyGroup.ReleaseAsset.Replace('$(Version)', $version)
+          $delivery = (New-Item -ItemType Directory -Path build/kcode-studio/delivery -Force).FullName
+          Copy-Item -LiteralPath "build/kcode-studio/installer-abnahme/$version/$asset" -Destination $delivery
+          if (@(Get-ChildItem $delivery -File).Count -ne 1) { throw "Genau die MSI $asset wird erwartet." }
+      - name: Release mit Release-Notes und MSI anlegen
+        if: inputs.publish
         env:
           GH_TOKEN: ${{ github.token }}
-        run: ./project/kcode-studio/tools/publish-github-release.ps1
-      - name: Veröffentlichtes Asset mit der geprüften MSI abgleichen (Baustein release-abgleich)
+        run: |
+          gh release view $env:RELEASE_TAG --repo $env:GITHUB_REPOSITORY *> $null
+          if ($LASTEXITCODE -eq 0) { throw 'Der Release existiert bereits; vorhandene Dateien bleiben unverändert.' }
+          $props = [xml](Get-Content -LiteralPath project/kcode-studio/Directory.Build.props -Raw)
+          $version = $env:RELEASE_TAG -replace '^kcode-studio/v', ''
+          $msi = @(Get-ChildItem build/kcode-studio/delivery -File)[0].FullName
+          gh release create $env:RELEASE_TAG $msi --verify-tag --title "$($props.Project.PropertyGroup.Product) $version" --notes-file project/kcode-studio/docs/RELEASE_NOTES.md --repo $env:GITHUB_REPOSITORY
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+      - name: Veröffentlichtes Asset mit der abgenommenen MSI abgleichen (Baustein release-abgleich)
+        if: inputs.publish
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: |
-          $files = @(Get-ChildItem build/kcode-studio/release-check -File -Recurse | ForEach-Object FullName)
-          python -B project/tools/release_assets.py --repo $env:GITHUB_REPOSITORY --tag $env:GITHUB_REF_NAME @files
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $files = @(Get-ChildItem build/kcode-studio/delivery -File | ForEach-Object FullName)
+          python -B project/tools/release_assets.py --repo $env:GITHUB_REPOSITORY --tag $env:RELEASE_TAG @files
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }

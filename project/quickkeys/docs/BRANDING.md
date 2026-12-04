@@ -1,7 +1,7 @@
 # Logo und Symbolgrößen
 
 Die verbindliche Logoquelle ist das echte Rasterbild
-`src/knuddels_hotkeys/assets/app-quickkeys-wpf.png` mit Alphakanal.
+`src/KnuddelsHotkeys/assets/app-quickkeys-wpf.png` mit Alphakanal.
 Es gibt keine SVG-Quelle. Das neue Q-Tastensymbol mit Ausgabe-Pfeil wurde
 mit der integrierten Bildgenerierung erstellt und anschließend auf die
 bereits vorhandene Indigo-/Blaupalette der Anwendung abgestimmt.
@@ -15,10 +15,11 @@ Die ursprünglichen Farben in App.xaml bleiben unverändert.
 | UEBERBLICK.md | PNG, 160 Pixel Breite |
 | Fenster, Desktop, Tray und Installer | Gemeinsames Windows-ICO mit passenden Größen |
 
-Der Build erzeugt das ICO reproduzierbar aus der PNG-Quelle (aus `project/quickkeys`):
+Das versionierte ICO entsteht reproduzierbar aus der PNG-Quelle (aus `project/quickkeys`); der
+Funktionstest der Einheit `installer` erzeugt es erneut und vergleicht es bytegleich:
 
 ```powershell
-dotnet run --project tools/BrandAssets/BrandAssets.csproj -c Release -- src/knuddels_hotkeys/assets/app-quickkeys-wpf.png src/knuddels_hotkeys/assets/app-quickkeys-wpf.ico
+dotnet run --project tools/BrandAssets/BrandAssets.csproj -c Release -- src/KnuddelsHotkeys/assets/app-quickkeys-wpf.png src/KnuddelsHotkeys/assets/app-quickkeys-wpf.ico
 ```
 
 Es enthält 32-Bit-Bildrahmen in 16, 20, 24, 32, 40, 48, 64, 128 und 256 Pixeln.

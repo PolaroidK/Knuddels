@@ -2,16 +2,16 @@
   "version": 1,
   "einheiten": {
     "serialisierung": [
-      "KCodeSerializer*.cs",
-      "KCodeRun.cs",
-      "TargetProfile.cs",
+      "src/KCodeStudio/KCodeSerializer*.cs",
+      "src/KCodeStudio/KCodeRun.cs",
+      "src/KCodeStudio/TargetProfile.cs",
       "tests/KCodeStudio.Tests/SerialisierungTests.cs"
     ],
     "oberflaeche": [
-      "MainWindow*.cs",
-      "KCodeSerializer*.cs",
-      "KCodeRun.cs",
-      "TargetProfile.cs",
+      "src/KCodeStudio/MainWindow*.cs",
+      "src/KCodeStudio/KCodeSerializer*.cs",
+      "src/KCodeStudio/KCodeRun.cs",
+      "src/KCodeStudio/TargetProfile.cs",
       "tests/KCodeStudio.UiTests/**"
     ]
   },

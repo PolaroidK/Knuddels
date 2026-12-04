@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="src/knuddels_hotkeys/assets/app-quickkeys-wpf.png" alt="Logo von Knuddels QuickKeys" width="160">
+  <img src="src/KnuddelsHotkeys/assets/app-quickkeys-wpf.png" alt="Logo von Knuddels QuickKeys" width="160">
 </p>
 
 # Knuddels QuickKeys
@@ -52,8 +52,10 @@ kein SDK erforderlich. Installer und Programm benötigen Administratorrechte.
    aus dem Release **Knuddels QuickKeys 1.1** (Tag `quickkeys/v1.1`) herunterladen.
    Bis Version 1.0 hieß die Auslieferung `KnuddelsQuickKeys-Setup.exe`.
 2. Den Installer ausführen und die Windows-Abfrage bestätigen. Er installiert für
-   alle Benutzer nach `C:\Program Files\Solvex\QuickKeys` und erstellt
-   eine Verknüpfung im Startmenü. Eine Installation des früheren
+   alle Benutzer nach `C:\Program Files\Solvex\Knuddels QuickKeys` (Version 1.1
+   noch nach `C:\Program Files\Solvex\QuickKeys`; das nächste Update entfernt
+   diesen Ordner und installiert am neuen Ort) und erstellt eine Verknüpfung im
+   Startmenü. Eine Installation des früheren
    Setups unter `C:\Program Files\Knuddels QuickKeys` entfernt er dabei selbst;
    Einstellungen und Textbausteine bleiben erhalten.
 3. **Knuddels QuickKeys** über eine Verknüpfung starten. Unter
@@ -118,35 +120,33 @@ Textbausteine und Einstellungen liegen lokal unter `%LOCALAPPDATA%\de.solvex.qui
 ## Entwicklung
 
 Für einen Quellbuild werden **Windows x64**, das **.NET 10 SDK** und
-**PowerShell 7** benötigt; der WiX-Installer kommt als NuGet-Paket. Arbeitsverzeichnis für
-die .NET-Befehle ist `project/quickkeys`; die Skripte unter `tools/`
-lösen ihre Pfade selbst auf und können von überall aufgerufen werden.
+**PowerShell 7** benötigt; der WiX-Installer kommt als NuGet-Paket. Die Teststufen
+laufen vom Repository-Stamm aus, die übrigen .NET-Befehle im Arbeitsverzeichnis
+`project/quickkeys`; die Werkzeuge unter `tools/` lösen ihre Pfade selbst auf.
 
 ```powershell
 git clone https://github.com/PolaroidK/Knuddels.git
-cd Knuddels/project/quickkeys
-pwsh ../tools/dotnet-tests/Test-Stufen.ps1 -Bereich quickkeys -Stufe 2
-./tools/build.ps1 -TestOutputDir build/quickkeys/release-check
+cd Knuddels
+pwsh project/tools/dotnet-tests/Test-Stufen.ps1 -Bereich quickkeys -Stufe 2
 ```
 
 Für einen festgelegten Stand `git clone --branch quickkeys/v1.0 https://github.com/PolaroidK/Knuddels.git`
 verwenden. Die Teststufen laufen über den gemeinsamen Baustein `dotnet-tests`
-([Entwicklung](docs/ENTWICKLUNG.md)). Der Build prüft das tatsächliche Paket und legt
-ausschließlich `KnuddelsQuickKeys-<Version>.msi` unter `build/quickkeys/release-check`
-ab; `-TestOutputDir` wählt ein anderes Ziel unter `build/quickkeys/` (relative
-Angaben gelten ab dem Repository-Stamm).
+([Entwicklung](docs/ENTWICKLUNG.md)); Stufe 4 baut die MSI, prüft das tatsächliche
+Paket ohne Installation und führt die Installer-Abnahme aus.
 Releases-Ablage: Brieftaube ruft den veröffentlichten GitHub-Release nach `<Dokumente>\Releases\Windows\Knuddels QuickKeys\` ab; lokale Builds bleiben unter `build/quickkeys/`.
 
 
-Quellen und Build-Eingaben liegen in der Bereichswurzel, sämtliche temporären SDK-
+Die Anwendung liegt unter `src/KnuddelsHotkeys/`, die Tests unter `tests/`, das WiX-Projekt
+unter `installer/`; `KnuddelsQuickKeys.slnx` fasst die Projekte zusammen. Sämtliche temporären SDK-
 und Paketierungsdateien im Repository-Stamm unter `build/quickkeys/`. Ein
 dauerhafter `dist/`-Ordner entfällt; der Installer ist ausschließlich ein
 Release-Asset. Der Quellstart mit SDK lautet
-`dotnet run --project KnuddelsHotkeys.csproj`. Die MSI allein entsteht mit
+`dotnet run --project src/KnuddelsHotkeys/KnuddelsHotkeys.csproj`. Die MSI allein entsteht mit
 `dotnet build installer/KnuddelsQuickKeys.Installer.wixproj -c Release -p:Version=<Version>`.
-Der Workflow `quickkeys-windows.yml` prüft jede Änderung des Bereichs einschließlich
-Installation, Update und Deinstallation auf einem GitHub-Runner und veröffentlicht,
-auf dem Tag `quickkeys/v<Version>` gestartet, die geprüfte MSI.
+Der Workflow `quickkeys-windows.yml` prüft jede Änderung des Bereichs mit den Teststufen 1
+bis 3 und veröffentlicht, auf dem Tag `quickkeys/v<Version>` gestartet, nach Stufe 4 mit
+Installation, Update und Deinstallation auf einem GitHub-Runner die dabei abgenommene MSI.
 [Architektur](docs/ARCHITEKTUR.md),
 [Entwicklung und Auslieferung](docs/ENTWICKLUNG.md) sowie der
 [Änderungsverlauf](CHANGELOG.md) enthalten die Einzelheiten.

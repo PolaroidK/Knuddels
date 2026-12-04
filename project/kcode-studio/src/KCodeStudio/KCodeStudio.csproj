@@ -6,16 +6,13 @@
     <UseWindowsForms>true</UseWindowsForms>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
-    <ApplicationIcon>assets\kcode-studio.ico</ApplicationIcon>
+    <ApplicationIcon>..\..\assets\kcode-studio.ico</ApplicationIcon>
     <AssemblyName>KCode-Studio</AssemblyName>
     <RootNamespace>KCodeStudio</RootNamespace>
     <!-- Version, Hersteller und Produktname stehen in Directory.Build.props. -->
     <AssemblyTitle>KCode Studio</AssemblyTitle>
     <Description>Lokaler Editor für Knuddels-KCode.</Description>
   </PropertyGroup>
-  <ItemGroup>
-    <Compile Remove="tests\**\*.cs" />
-  </ItemGroup>
   <!-- Eigenständige Veröffentlichung (Installer): Die Lizenz- und Drittherstellerhinweise der gebündelten .NET- und
        Windows-Desktop-Laufzeit stammen allein aus licenses/ und liegen neben der EXE; vorher wird geprüft, dass
        licenses/ den Texten der tatsächlich aufgelösten Runtime-Packs entspricht (Zeilenenden ausgenommen). -->
@@ -26,7 +23,7 @@
     </ItemGroup>
     <Error Condition="'@(KCodeNetCorePack)' == '' or '@(KCodeDesktopPack)' == ''" Text="Gebündelte Runtime-Packs für die Lizenzprüfung fehlen." />
     <PropertyGroup>
-      <KCodeLicenseDir>$(MSBuildThisFileDirectory)licenses\</KCodeLicenseDir>
+      <KCodeLicenseDir>$(MSBuildThisFileDirectory)..\..\licenses\</KCodeLicenseDir>
       <KCodeNetCorePackage>@(KCodeNetCorePack->'%(PackageDirectory)')</KCodeNetCorePackage>
       <KCodeNetCoreDir>$([MSBuild]::EnsureTrailingSlash('$(KCodeNetCorePackage)'))</KCodeNetCoreDir>
       <KCodeDesktopPackage>@(KCodeDesktopPack->'%(PackageDirectory)')</KCodeDesktopPackage>
