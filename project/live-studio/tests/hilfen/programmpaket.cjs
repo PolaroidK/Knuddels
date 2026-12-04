@@ -60,7 +60,7 @@ async function verifyReceivedGenres() {
   console.log(JSON.stringify(report,null,2));
 }
 async function main() {
-  await require("../../scripts/verify-runtime-resources.cjs").verifyRuntimeResources(path.join(appRoot, "resources"));
+  await require("../../tools/verify-runtime-resources.cjs").verifyRuntimeResources(path.join(appRoot, "resources"));
   await fs.mkdir(path.join(root, "../../build/live-studio/test-work"), {recursive:true});
   work = await fs.mkdtemp(path.join(root, "../../build/live-studio/test-work/packaged-"));
   music = path.join(work, "music"); jingles = path.join(work, "jingles");

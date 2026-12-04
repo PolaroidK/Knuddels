@@ -1,4 +1,12 @@
 #requires -Version 7.0
+<#
+.SYNOPSIS
+    Legt die öffentliche Firebase-Clientkonfiguration für Quellstart und MSI-Bau unter build/live-studio/config/ ab.
+.DESCRIPTION
+    Quelle ist MISCHWERK_FIREBASE_CONFIG_JSON, -ConfigPath oder die lokale ignorierte Datei
+    .local/live-studio/firebase-config.json im Repository-Stamm (Vorlage: firebase-config.json.example der
+    Bereichswurzel). Übernommen werden ausschließlich apiKey und projectId.
+#>
 [CmdletBinding()]
 param([string]$ConfigPath)
 $ErrorActionPreference='Stop'
@@ -8,7 +16,7 @@ try {
     if ($env:MISCHWERK_FIREBASE_CONFIG_JSON) { $text=$env:MISCHWERK_FIREBASE_CONFIG_JSON }
     else {
         $candidates=if ($ConfigPath) { @($ConfigPath) } else {
-            @($targetPath,(Join-Path $projectRoot 'firebase/firebase-config.json'),(Join-Path $env:APPDATA 'de.solvex.livestudio/firebase-config.json'),(Join-Path $env:APPDATA 'mischwerk/firebase-config.json'))
+            @($targetPath,(Join-Path $projectRoot '../../.local/live-studio/firebase-config.json'),(Join-Path $env:APPDATA 'de.solvex.livestudio/firebase-config.json'),(Join-Path $env:APPDATA 'mischwerk/firebase-config.json'))
         }
         $source=$candidates | Where-Object { Test-Path -LiteralPath $_ -PathType Leaf } | Select-Object -First 1
         if (-not $source) { throw 'missing' }

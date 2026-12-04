@@ -6,5 +6,5 @@ const { area, run, testTools } = require("../../hilfen/voraussetzungen.cjs");
 
 test("Die führenden Firestore-Regeln erlauben dem Studio genau seine Profil-, Musik- und Wunschzugriffe", () => {
   testTools();
-  run("pwsh", ["-NoProfile", "-File", path.join(area, "scripts", "test-firestore-rules.ps1")], "Die Firestore-Regelprüfung");
+  run("pwsh", ["-NoProfile", "-File", path.join(area, "tools", "Test-FirestoreRules.ps1")], "Die Firestore-Regelprüfung");
 });

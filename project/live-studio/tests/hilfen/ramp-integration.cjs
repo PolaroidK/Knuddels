@@ -180,7 +180,7 @@ async function main() {
   assert.equal(await audioIdentity(recipient), first.audioSha256);
   await fs.mkdir(control, { recursive: true });
   const work = await fs.mkdtemp(path.join(control, "studio-"));
-  await require("../../scripts/verify-runtime-resources.cjs").verifyRuntimeResources(path.join(appRoot, "resources"));
+  await require("../../tools/verify-runtime-resources.cjs").verifyRuntimeResources(path.join(appRoot, "resources"));
   await startPackage(work, folder);
   const catalog = await page.evaluate("window.mischwerk.chooseMusicFolder()");
   assert.ok(catalog.tracks.length);

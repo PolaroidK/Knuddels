@@ -1,7 +1,8 @@
 name: MischWerk Live Studio – Release
 # Release-Weg nach Standard: auf dem Bereichstag starten (Use workflow from: Tag live-studio/v<Version>).
 # Prüft den Tag, führt den Prüfweg des Bereichs vollständig per workflow_call aus, baut die MSI mit der
-# freigegebenen Firebase-Clientkonfiguration, prüft sie mit der Installer-Abnahme und veröffentlicht nur mit publish=true.
+# freigegebenen Firebase-Clientkonfiguration, prüft sie in Stufe 4 (.NET-Abnahme, Installer-Abnahme und Pakettest
+# des gebauten Programmpakets) und veröffentlicht nur mit publish=true.
 # Nach der Tag-Prüfung laufen Prüfweg und Build parallel; publish wartet auf beide und veröffentlicht nur, wenn beide grün sind.
 on:
   workflow_dispatch:
@@ -44,7 +45,7 @@ jobs:
     uses: ./.github/workflows/live-studio-check.yml
 
   build:
-    name: MSI bauen und Installer-Abnahme
+    name: MSI bauen und Stufe 4 (Abnahme)
     needs: tag
     runs-on: windows-latest
     timeout-minutes: 60
@@ -66,8 +67,11 @@ jobs:
       - uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5.4.0
         with:
           global-json-file: project/live-studio/global.json
-      - name: MSI aus dem Stand des Tags bauen, Installation, Update und Deinstallation prüfen (Baustein windows-release)
-        run: ./project/tools/windows-release/Test-WindowsInstaller.ps1 -Bereich live-studio
+      - name: Stufe 4 – .NET-Abnahme, MSI aus dem Stand des Tags bauen, Installation, Update und Deinstallation prüfen (Bausteine dotnet-tests und windows-release)
+        run: ./project/tools/dotnet-tests/Test-Stufen.ps1 -Bereich live-studio -Stufe 4
+      - name: Stufe 4 – Pakettest des gebauten Programmpakets (npm run test:acceptance)
+        working-directory: project/live-studio
+        run: npm run test:acceptance
       - name: Geprüfte MSI zur Auslieferung zusammenstellen
         run: |
           $version = $env:RELEASE_TAG -replace '^live-studio/v', ''

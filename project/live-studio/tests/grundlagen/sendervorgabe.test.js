@@ -9,7 +9,7 @@ const { createRequire } = require("node:module");
 const { createSettingsStore } = require("../../src/settings-store");
 const { validateBundledServerDefault, reconcileServerProfiles } = require("../../src/server-default-profile");
 const { mountpointForModeratorId, moderatorIdFromMountpoint } = require("../../src/spcast-access");
-const verifyPackage = require("../../scripts/verify-packaged-server-default");
+const verifyPackage = require("../../tools/verify-packaged-server-default");
 const bundled = require("../../assets/server-default.json");
 const root = path.resolve(__dirname, "../..");
 
@@ -163,7 +163,7 @@ async function main() {
     const packageConfig = require("../../package.json").build;
     assert.equal(packageConfig.extraResources.find((entry) => entry.to === "server-default.json").from, "assets/server-default.json");
     assert.ok(!JSON.stringify(packageConfig).includes("build-local"));
-    assert.equal(packageConfig.afterPack, "scripts/after-pack.cjs");
+    assert.equal(packageConfig.afterPack, "tools/after-pack.cjs");
   } finally {
     await fsp.rm(work, { recursive: true, force: true });
   }

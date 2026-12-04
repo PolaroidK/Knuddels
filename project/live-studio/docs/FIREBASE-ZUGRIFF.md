@@ -14,7 +14,8 @@ Regeln, Indizes, Functions und Bereitstellungskonfiguration liegen ausschließli
 unter `project/android-radio/firebase/` im Repository-Stamm; nur von dort
 wird bereitgestellt. Dieser Bereich enthält keine Kopien davon, sondern nur
 Clientcode und die sichere Vorlage
-[firebase-config.example.json](../firebase/firebase-config.example.json).
+[firebase-config.json.example](../firebase-config.json.example) in der Bereichswurzel; die lokale
+Konfiguration liegt ignoriert unter `.local/live-studio/firebase-config.json` im Repository-Stamm.
 Die lokale Regelprüfung `tests/funktionen/firebase-regeln/` liest die führenden Regeln direkt
 aus dieser Quelle; ein Tag oder Release des Live Studios stellt nichts bereit.
 

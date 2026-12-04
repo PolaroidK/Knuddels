@@ -1,9 +1,12 @@
 #requires -Version 7.0
+# Bereitet die Testwerkzeuge unter build/live-studio/test-tools/ vor: die in tools/firebase-cli/ festgelegte Firebase CLI
+# mit dem begrenzten node-gyp-Dateileser aus tools/node-gyp-glob/ sowie das Icecast-Testwerkzeug (install-icecast.js).
+# Das npm-Audit dieses Werkzeugs führt der Prüfweg .github/workflows/live-studio-check.yml aus.
 $ErrorActionPreference='Stop'
 $areaRoot=Split-Path -Parent $PSScriptRoot
 $cliRoot=Join-Path $areaRoot '../../build/live-studio/test-tools/firebase-cli'
-$toolSource=Join-Path (Split-Path -Parent $PSScriptRoot) 'tooling/firebase'
-$adapterSource=Join-Path (Split-Path -Parent $PSScriptRoot) 'tooling/node-gyp-glob'
+$toolSource=Join-Path $PSScriptRoot 'firebase-cli'
+$adapterSource=Join-Path $PSScriptRoot 'node-gyp-glob'
 $adapterTarget=Join-Path (Split-Path -Parent $cliRoot) 'node-gyp-glob'
 $matchingAdapter=$true
 foreach($name in @('package.json','index.cjs')) {
@@ -22,11 +25,6 @@ if($version -ne '15.36.0' -or -not $matchingLock -or -not $matchingAdapter) {
     npm ci --prefix $cliRoot --no-audit --no-fund
     if($LASTEXITCODE -ne 0) { throw 'Das deklarierte Firebase-Testwerkzeug konnte nicht vorbereitet werden.' }
 }
-$auditText=npm audit --prefix $cliRoot --json
-$auditCode=$LASTEXITCODE
-$auditJson=$auditText -join "`n"
-[IO.File]::WriteAllText((Join-Path $areaRoot '../../build/live-studio/npm-audit-tools.json'),$auditJson,[Text.UTF8Encoding]::new($false))
-if($auditCode -ne 0 -or ($auditJson | ConvertFrom-Json).metadata.vulnerabilities.total -ne 0) { throw 'Die Firebase-Testwerkzeuge enthalten offene Audit-Befunde.' }
 $env:FIREBASE_TEST_CLI=(Resolve-Path -LiteralPath (Join-Path $cliRoot 'node_modules/.bin/firebase.cmd')).Path
-node (Join-Path $PSScriptRoot 'prepare-test-tools.js')
+node (Join-Path $PSScriptRoot 'install-icecast.js')
 if($LASTEXITCODE -ne 0) { throw 'Das lokale Icecast-Testwerkzeug konnte nicht vorbereitet werden.' }

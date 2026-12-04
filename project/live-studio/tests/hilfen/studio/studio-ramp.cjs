@@ -5,7 +5,7 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs/promises");
 const path = require("node:path");
 // Gemeinsame Ramp-Testvektoren (project/contracts/ im Repository-Stamm).
-const { rampExamplesPath } = require("../../../scripts/studio-preview-session.cjs");
+const { rampExamplesPath } = require("../../../tools/studio-preview-session.cjs");
 
 // Ramp gehört zur geladenen Aufnahme und folgt der tatsächlichen Dateiposition.
 async function checkDeckRamp(ctx) {

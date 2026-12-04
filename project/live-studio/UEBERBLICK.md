@@ -84,13 +84,7 @@ npm run preview
 
 Die **Programmvorschau** nutzt ein isoliertes Profil, synthetische Titel und simuliertes Audio. Nur das separat geöffnete Liveinfo-Fenster greift auf öffentliche Quellen zu. Persönliche Profile und produktive Sendungen werden nicht verändert.
 
-Vollständige lokale Prüfung und Installerbau:
-
-```powershell
-./build.ps1
-```
-
-Der Bau führt alle Teststufen einschließlich der Abnahme des tatsächlich gebauten Windows-Pakets und beide vollständigen Abhängigkeitsaudits aus. Die MSI selbst baut das WiX-Projekt `installer/MischWerkLiveStudio.Installer.wixproj` (`dotnet build … -p:Version=<Version>`). Die geprüfte MSI liegt unter `build/live-studio/installer/`. Releases-Ablage: Brieftaube ruft den veröffentlichten GitHub-Release nach `<Dokumente>\Releases\Windows\MischWerk Live Studio\` ab; lokale Builds bleiben unter `build/live-studio/`. Der Build veröffentlicht nichts und benötigt keine privaten Signierschlüssel oder GitHub-Secrets.
+Die MSI baut allein das WiX-Projekt `installer/MischWerkLiveStudio.Installer.wixproj` (`dotnet build … -p:Version=<Version>`); Abhängigkeitsaudits, Teststufen, Installer-Abnahme und der Pakettest des tatsächlich gebauten Windows-Pakets laufen in den GitHub-Workflows. Releases-Ablage: Brieftaube ruft den veröffentlichten GitHub-Release nach `<Dokumente>\Releases\Windows\MischWerk Live Studio\` ab; lokale Builds bleiben unter `build/live-studio/`. Der Build veröffentlicht nichts und benötigt keine privaten Signierschlüssel oder GitHub-Secrets.
 
 Version **1.1** verwendet den annotierten Tag **`live-studio/v1.1`**; der Release-Workflow dieses Bereichs wird manuell auf einem solchen Tag gestartet. Veröffentlichungen erfolgen nur auf ausdrücklichen Auftrag. Lokale Tests ersetzen keinen persönlichen Mikrofon- oder produktiven Sendetest.
 

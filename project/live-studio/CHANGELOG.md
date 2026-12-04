@@ -1,5 +1,9 @@
 # Änderungen
 
+## Noch nicht veröffentlicht
+
+- Das installierte Programm enthält unter `resources/licenses/` die unveränderten Lizenztexte aller mitgelieferten fremden Bestandteile, darunter jetzt auch die der JavaScript-Laufzeitabhängigkeiten; `THIRD_PARTY_NOTICES.md` nennt Electron und diese Abhängigkeiten mit Version und Lizenz. Die Paketprüfung vergleicht die Texte mit dem, was im Programmpaket liegt.
+
 ## Version 1.3 – 4. Dezember 2026
 
 - Neuer Installationsordner `C:\Program Files\Solvex\MischWerk Live Studio` (bisher `C:\Program Files\Solvex\Live-Studio`), benannt nach dem Produktnamen. Das Update über den unveränderten UpgradeCode entfernt die bisherige Installation samt altem Ordner; Start- und Desktopverknüpfung zeigen danach auf den neuen Ort, Profile bleiben erhalten.

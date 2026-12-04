@@ -9,14 +9,14 @@ internal static class StudioTestPaths
     internal static string SourceDirectory { get; } = Path.Combine(AreaDirectory, "src");
     internal static string BuildDirectory { get; } = Path.Combine(Workspace, "build", "live-studio");
 
-    /// <summary>FFmpeg aus build/live-studio/ffmpeg-runtime; fehlt es, bereitet scripts/prepare-ffmpeg.ps1 es geprüft vor.</summary>
+    /// <summary>FFmpeg aus build/live-studio/ffmpeg-runtime; fehlt es, bereitet tools/Install-Ffmpeg.ps1 es geprüft vor.</summary>
     internal static string Ffmpeg => PreparedFfmpeg.Value;
 
     private static string PrepareFfmpeg()
     {
         var ffmpeg = Path.Combine(BuildDirectory, "ffmpeg-runtime", "ffmpeg.exe");
         if (File.Exists(ffmpeg)) return ffmpeg;
-        var start = new ProcessStartInfo("pwsh", ["-NoProfile", "-File", Path.Combine(AreaDirectory, "scripts", "prepare-ffmpeg.ps1")])
+        var start = new ProcessStartInfo("pwsh", ["-NoProfile", "-File", Path.Combine(AreaDirectory, "tools", "Install-Ffmpeg.ps1")])
             { WorkingDirectory = AreaDirectory, UseShellExecute = false, CreateNoWindow = true };
         using var process = Process.Start(start)!;
         process.WaitForExit();

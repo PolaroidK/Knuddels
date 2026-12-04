@@ -4,7 +4,7 @@ MischWerk Live Studio ist eine Windows-x64-Anwendung aus Electron-Oberfläche un
 
 ## Voraussetzungen
 
-Windows x64 ab Build 19041, Git, PowerShell 7, Node.js 24 mit npm, .NET SDK 10 und JDK 21. Für die Firestore-Regelprüfung wird `JAVA_HOME` verwendet; ist es nicht gesetzt, sucht `test-firestore-rules.ps1` ein JDK unter `build/live-studio/test-tools/` im Repository-Stamm. `java -version` muss Java 21 oder neuer melden. Downloads der deklarierten Entwicklungs- und Testwerkzeuge benötigen Internet. Die installierte Anwendung benötigt diese Werkzeuge nicht.
+Windows x64 ab Build 19041, Git, PowerShell 7, Node.js 24 mit npm, .NET SDK 10 und JDK 21. Für die Firestore-Regelprüfung wird `JAVA_HOME` verwendet; ist es nicht gesetzt, sucht `tools/Test-FirestoreRules.ps1` ein JDK unter `build/live-studio/test-tools/` im Repository-Stamm. `java -version` muss Java 21 oder neuer melden. Downloads der deklarierten Entwicklungs- und Testwerkzeuge benötigen Internet. Die installierte Anwendung benötigt diese Werkzeuge nicht.
 
 ## Einrichtung
 
@@ -16,16 +16,16 @@ npm test
 npm run preview
 ```
 
-Die Vorschau (`scripts/studio-preview.cjs`) verwendet ein isoliertes Profil, synthetische Titel und simuliertes Audio. Nur das Liveinfo-Fenster verwendet öffentliche Wetter- und Nachrichtenquellen. Sie ersetzt weder die echte Audioprüfung noch eine Firebase-Anmeldung. Für die wirkliche Anwendung werden zusätzlich die Laufzeiten und die öffentliche Firebase-Clientkonfiguration vorbereitet:
+Die Vorschau (`tools/studio-preview.cjs`) verwendet ein isoliertes Profil, synthetische Titel und simuliertes Audio. Nur das Liveinfo-Fenster verwendet öffentliche Wetter- und Nachrichtenquellen. Sie ersetzt weder die echte Audioprüfung noch eine Firebase-Anmeldung. Für die wirkliche Anwendung werden zusätzlich die Laufzeiten und die öffentliche Firebase-Clientkonfiguration vorbereitet:
 
 ```powershell
-./scripts/prepare-firebase-config.ps1 -ConfigPath "<eigene öffentliche Firebase-Clientkonfiguration.json>"
+./tools/New-FirebaseConfig.ps1
 npm run ffmpeg:prepare
 npm run audio:publish
 npm start
 ```
 
-Die Konfiguration enthält ausschließlich `apiKey` und `projectId` und wird nach `build/live-studio/config/firebase-config.json` geschrieben. Das feste Projekt heißt **radio-mischwerk**; seine öffentlichen Clienteinstellungen sind beim Projektverantwortlichen erhältlich. Die Anmeldung verlangt weiterhin ein freigegebenes Konto. Ein Fork erhält durch das Klonen keine Kontorechte. `MISCHWERK_FIREBASE_CONFIG_JSON` ist der alternative Konfigurationsweg. DJ-Passwörter, Sitzungstoken und private Signierschlüssel gehören nicht zu den Build-Eingaben.
+Das Werkzeug liest die eigene öffentliche Firebase-Clientkonfiguration aus der ignorierten Datei `.local/live-studio/firebase-config.json` im Repository-Stamm (Vorlage: `firebase-config.json.example` in der Bereichswurzel) oder aus `-ConfigPath "<Datei>"`. Die Konfiguration enthält ausschließlich `apiKey` und `projectId` und wird nach `build/live-studio/config/firebase-config.json` geschrieben. Das feste Projekt heißt **radio-mischwerk**; seine öffentlichen Clienteinstellungen sind beim Projektverantwortlichen erhältlich. Die Anmeldung verlangt weiterhin ein freigegebenes Konto. Ein Fork erhält durch das Klonen keine Kontorechte. `MISCHWERK_FIREBASE_CONFIG_JSON` ist der alternative Konfigurationsweg. DJ-Passwörter, Sitzungstoken und private Signierschlüssel gehören nicht zu den Build-Eingaben.
 
 ## Aufbau
 
@@ -65,21 +65,15 @@ Genres werden frei eingegeben. Bibliotheksfilter und Playlistvorschläge verwend
 
 ## Bauen
 
-```powershell
-./build.ps1
-```
-
-`npm run test:all` führt alle npm-Teststufen aus (siehe [Prüfen](#prüfen)). Der Installerbau führt selbst den vollständigen Prüfweg aus; ein unmittelbar vorgeschalteter identischer Testlauf ist dafür nicht nötig. Er prüft Regeln und öffentliche SPCast-Vorgabe, baut die MSI, verlangt `npm audit` ohne Befunde, bereitet Firebase CLI 15.36.0 und das ausschließlich entpackte Icecast 2.5.0 als Testwerkzeuge unter `build/live-studio/test-tools/` vor und führt alle npm-Teststufen sowie die .NET-Stufen 1 bis 3 aus. Das tatsächlich gepackte Programm (`build/live-studio/obj/MischWerkLiveStudio.Installer/electron/win-unpacked/`, genau der Inhalt der MSI) wird danach mit synthetischer Musik, lokalem Sendeserver und isoliertem Profil geprüft; das Ergebnis steht in `build/live-studio/packaged-app-results.json`. Erst nach erfolgreicher Abnahme wird die bisherige fertige Ausgabe atomar ersetzt und per SHA-256 verglichen.
-
 Die MSI baut allein das WiX-Projekt `installer/MischWerkLiveStudio.Installer.wixproj` (WixToolset.Sdk 6.0.2 aus NuGet, keine lokal installierten Installer-Werkzeuge):
 
 ```powershell
 dotnet build installer/MischWerkLiveStudio.Installer.wixproj -c Release -p:Version=1.2
 ```
 
-Sein Target `BuildApplication` installiert die gesperrten npm-Abhängigkeiten samt Electron-Binary, bereitet die Firebase-Clientkonfiguration (`MISCHWERK_FIREBASE_CONFIG_JSON` oder lokale Datei) und FFmpeg aus dem festen Manifest vor, veröffentlicht die selbstständige Audioengine, prüft deren Laufzeit und packt die Electron-Anwendung mit `scripts/package-electron.ps1` im Modus „dir“; `after-pack.cjs` prüft dabei Quellstand, Sendervorgabe, FFmpeg und Lizenzhinweise. `installer/Package.wxs` verpackt das vollständige Programmverzeichnis. Ausgabe: `build/live-studio/bin/MischWerkLiveStudio.Installer/Release/MischWerk-Live-Studio-<Version>.msi` beziehungsweise der mit `-o` gewählte Ordner.
+Sein Target `BuildApplication` installiert die gesperrten npm-Abhängigkeiten samt Electron-Binary, bereitet die Firebase-Clientkonfiguration (`MISCHWERK_FIREBASE_CONFIG_JSON` oder lokale Datei) und FFmpeg aus dem festen Manifest vor, veröffentlicht die selbstständige Audioengine, prüft deren Laufzeit und packt die Electron-Anwendung mit `tools/Build-ElectronPackage.ps1` im Modus „dir“; `tools/after-pack.cjs` prüft dabei Quellstand, Sendervorgabe, FFmpeg und alle Lizenztexte. `installer/Package.wxs` verpackt das vollständige Programmverzeichnis. Ausgabe: `build/live-studio/bin/MischWerkLiveStudio.Installer/Release/MischWerk-Live-Studio-<Version>.msi` beziehungsweise der mit `-o` gewählte Ordner.
 
-`./build.ps1` legt die geprüfte MSI unter `build/live-studio/installer/` ab und nirgends sonst; insbesondere legt kein lokaler Build etwas unter `<Dokumente>\Releases` ab. Der Build verlangt keine privaten Signierschlüssel und veröffentlicht nichts. Die Produktversion steht in `<Version>` von `Directory.Build.props`, daneben `<Product>` (Programmname der Releases-Ablage) und `<ReleaseAsset>` (`MischWerk-Live-Studio-$(Version).msi`); das Feld `version` von `package.json` führt denselben Wert für die Anwendung (geprüft durch `tests/grundlagen/installer-kennung.test.cjs`), die technische Paketierung verwendet die dreistellige Form. Authenticode-Signierung ist auf ausdrückliche Projektentscheidung nicht eingerichtet.
+Der MSI-Bau führt weder Tests noch Audit aus: npm-Audit, Teststufen, Installer-Abnahme und Pakettest laufen in den Workflows (siehe [Prüfen](#prüfen) und [CI](#ci)); maßgeblich ist der Bau auf GitHub. Kein Build legt etwas unter `<Dokumente>\Releases` ab. Der Build verlangt keine privaten Signierschlüssel und veröffentlicht nichts. Die Produktversion steht in `<Version>` von `Directory.Build.props`, daneben `<Product>` (Programmname der Releases-Ablage) und `<ReleaseAsset>` (`MischWerk-Live-Studio-$(Version).msi`); das Feld `version` von `package.json` führt denselben Wert für die Anwendung (geprüft durch `tests/grundlagen/installer-kennung.test.cjs`), die technische Paketierung verwendet die dreistellige Form. Authenticode-Signierung ist auf ausdrückliche Projektentscheidung nicht eingerichtet.
 
 ### Isolierter Prüfbau
 
@@ -87,18 +81,20 @@ Für einen isolierten Prüfbau ist folgende ausdrücklich synthetische Konfigura
 
 ```powershell
 $env:MISCHWERK_FIREBASE_CONFIG_JSON = '{"apiKey":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA","projectId":"radio-mischwerk"}'
-./build.ps1
+dotnet build installer/MischWerkLiveStudio.Installer.wixproj -c Release -p:Version=1.3
 ```
 
 Dieses Prüfpaket wird nicht als nutzbare Kontoinstallation verteilt. Die Konfiguration des echten Installers muss vor dem Bau aus der vorgesehenen öffentlichen Quelle stammen. Geheimwerte werden nicht in die Konfiguration aufgenommen.
 
 ### FFmpeg, Icecast und Lizenzhinweise
 
-FFmpeg ist Teil des fertigen Programms: EXE, alle benötigten DLLs und `LICENSE.txt` liegen unter `resources/audio-engine/ffmpeg`. Das SHA-256-Manifest prüft Archiv und Einzeldateien; `after-pack.cjs` prüft erneut die wirklichen Paketdateien und die nativen Lizenzhinweise. Die installierte App lädt FFmpeg nicht nach und braucht keine separate FFmpeg-Installation. Icecast wird nur für lokale Tests entpackt; es gibt keinen Icecast-Installationsschritt für Nutzer und keinen lokalen Server im Produktpaket. Vollständige Herkunft und mitgelieferte Hinweise: [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md).
+FFmpeg ist Teil des fertigen Programms: EXE, alle benötigten DLLs und `LICENSE.txt` liegen unter `resources/audio-engine/ffmpeg`. Das SHA-256-Manifest prüft Archiv und Einzeldateien; `tools/after-pack.cjs` prüft erneut die wirklichen Paketdateien und alle Lizenztexte. Die installierte App lädt FFmpeg nicht nach und braucht keine separate FFmpeg-Installation. Icecast wird nur für lokale Tests entpackt; es gibt keinen Icecast-Installationsschritt für Nutzer und keinen lokalen Server im Produktpaket. Vollständige Herkunft und mitgelieferte Hinweise: [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md).
+
+Die Lizenztexte von Electron und den npm-Laufzeitabhängigkeiten liegen unter `licenses/` und im installierten Programm unter `resources/licenses/`. Nach einer Änderung der Abhängigkeiten führt `node tools/update-licenses.mjs` (nach `npm ci` und `node node_modules/electron/install.js`) die Texte und die Tabelle in THIRD_PARTY_NOTICES.md nach; `tests/grundlagen/lizenztexte.test.cjs` meldet einen veralteten Stand, `tools/verify-runtime-resources.cjs` prüft beim Packen und im Pakettest die Gleichheit mit dem Programmpaket.
 
 ### Deklarierte Testwerkzeuge
 
-`tooling/firebase/package.json` und seine Lockdatei legen Firebase CLI 15.36.0 einschließlich der geprüften transitiven Sicherheitskorrekturen fest. `prepare-test-tools.ps1` installiert diesen Stand reproduzierbar unter `build/live-studio/test-tools/` im Repository-Stamm und verlangt auch dort einen Audit ohne Befunde. Damit hängt der lokale Build nicht von einer versteckten globalen Firebase-Installation ab. Die angehobenen Auflösungen betreffen ausschließlich das Testwerkzeug; die Demo-Emulatorprüfung bestätigt den benötigten Arbeitsweg. Produktionsbereitstellungen sind kein Bestandteil dieses Werkzeugs.
+`tools/firebase-cli/package.json` und seine Lockdatei legen Firebase CLI 15.36.0 einschließlich der geprüften transitiven Sicherheitskorrekturen fest. `tools/Install-TestTools.ps1` installiert diesen Stand reproduzierbar unter `build/live-studio/test-tools/` im Repository-Stamm; das Audit ohne Befunde verlangt der Prüfweg. Damit hängen die Teststufen nicht von einer versteckten globalen Firebase-Installation ab. Die angehobenen Auflösungen betreffen ausschließlich das Testwerkzeug; die Demo-Emulatorprüfung bestätigt den benötigten Arbeitsweg. Produktionsbereitstellungen sind kein Bestandteil dieses Werkzeugs.
 
 ### Begrenzter node-gyp-Dateileser
 
@@ -106,13 +102,13 @@ Die node-gyp-Werkzeugpfade verwenden einen ausdrücklich eigenen, auf die zwei f
 
 Der betroffene Globparser ist aus beiden Werkzeugständen entfernt. picomatch 4.0.7 besitzt laut [GHSA-fc5q-39xc-vjpf](https://github.com/advisories/GHSA-fc5q-39xc-vjpf) keinen bereinigten Release. Auch ein bloßer Wechsel auf node-gyp 13.1.0 entfernt dessen tinyglobby-Abhängigkeit nicht. Es gibt keine Audit-Ausnahme und keine als sicher ausgegebene fremde Versionsnummer.
 
-Die tatsächlichen Verbraucher [node-gyp 12.4.0](https://github.com/nodejs/node-gyp/blob/v12.4.0/lib/build.js) im Electron-Werkzeugweg und [13.1.0](https://github.com/nodejs/node-gyp/blob/v13.1.0/lib/build.js) im Firebase-CLI-Werkzeugweg benötigen ausschließlich `glob('build/*.sln', {expandDirectories:false})` und dasselbe für `build/*.mk`. Die eigene private Komponente `@mischwerk/node-gyp-glob` Version 1.0.0 unter tooling/node-gyp-glob implementiert genau diese Dateisuche mit readdir/stat. Sie ist kein picomatch- oder tinyglobby-Fork und kein allgemeiner Globersatz.
+Die tatsächlichen Verbraucher [node-gyp 12.4.0](https://github.com/nodejs/node-gyp/blob/v12.4.0/lib/build.js) im Electron-Werkzeugweg und [13.1.0](https://github.com/nodejs/node-gyp/blob/v13.1.0/lib/build.js) im Firebase-CLI-Werkzeugweg benötigen ausschließlich `glob('build/*.sln', {expandDirectories:false})` und dasselbe für `build/*.mk`. Die eigene private Komponente `@mischwerk/node-gyp-glob` Version 1.0.0 unter `tools/node-gyp-glob/` implementiert genau diese Dateisuche mit readdir/stat. Sie ist kein picomatch- oder tinyglobby-Fork und kein allgemeiner Globersatz.
 
 Beide npm-Projekte deklarieren den Adapter ausdrücklich unter dem Importnamen tinyglobby als lokale Werkzeugabhängigkeit. Der ausschließlich auf node-gyp begrenzte Override verweist mit `$tinyglobby` auf diese direkte Deklaration, entsprechend dem [npm-Override-Vertrag](https://docs.npmjs.com/cli/v11/configuring-npm/package-json/#overrides). Die Lockdateien nennen die echte eigene Paketidentität und den relativen Quellpfad. node-gyp, electron-builder, Firebase CLI und sämtliche übrigen Registryversionen bleiben erhalten; picomatch und fdir entfallen vollständig aus diesen Bäumen.
 
 Der Adapter erhält die Reihenfolge von readdir und relative build/-Pfade. Verzeichnisse und Punktdateien werden nicht zu Solution-/Make-Dateien. Dateilinks werden über stat geprüft; verschwundene oder defekte Linkziele werden ausgelassen, andere Dateifehler weitergegeben. Unbekannte Muster und zusätzliche Optionen scheitern ausdrücklich vor jedem Dateizugriff. Ein zukünftiger anderer Verbraucher muss zuerst bewusst geprüft und unterstützt werden.
 
-`prepare-test-tools.ps1` kopiert die beiden Adapterdateien aus derselben Quelle in den isolierten Werkzeugbereich. Hashabweichung oder neue Lockdatei erzwingen eine frische CLI-Installation. Die Aliasverweise, vollständigen Audits und tatsächlichen Importe werden nach npm ci geprüft; ein leeres Audit allein wäre kein Kompatibilitätsnachweis.
+`tools/Install-TestTools.ps1` kopiert die beiden Adapterdateien aus derselben Quelle in den isolierten Werkzeugbereich. Hashabweichung oder neue Lockdatei erzwingen eine frische CLI-Installation. Die Aliasverweise, vollständigen Audits und tatsächlichen Importe werden nach npm ci geprüft; ein leeres Audit allein wäre kein Kompatibilitätsnachweis.
 
 `tests/grundlagen/build-abhaengigkeiten.test.cjs` führt beide wirklichen node-gyp-build-Verbraucher mit synthetischem config.gypi und kontrolliertem Prozessstart aus. Es prüft Solutionauswahl, Make-Ausweichweg, Unicode, Reihenfolge, Verzeichnisse und unbekannte Muster. Der Unterprozess ist dabei kontrolliert; daraus folgt kein neuer C++-Compiler-Nachweis. Dateisymlink-Metadaten und ein zwischen Lesen und stat verschwundenes Ziel werden an einer kontrollierten FS-Grenze mit echten Zieldateien geprüft, weil Windows hier die Anlage von Dateisymlinks ohne zusätzliche Systemrechte ablehnt.
 
@@ -126,7 +122,7 @@ Die Tests folgen den vier Stufen des gemeinsamen Testmodells. npm-Tests liegen u
 
 | Aufruf | Stufe | Inhalt |
 | --- | --- | --- |
-| `npm test` | 1 und 2 | Grundlagen (Build-Abhängigkeiten, Installer- und Profilkennung, lokale Daten, Fehlertexte, Firebase-Konfiguration, Sendervorgabe, Geheimnis- und Tokenspeicher, Farbwelten) und der Grundtest: Studio-Start im echten Renderer mit isoliertem Profil |
+| `npm test` | 1 und 2 | Grundlagen (Build-Abhängigkeiten, Lizenztexte, Installer- und Profilkennung, lokale Daten, Fehlertexte, Firebase-Konfiguration, Sendervorgabe, Geheimnis- und Tokenspeicher, Farbwelten) und der Grundtest: Studio-Start im echten Renderer mit isoliertem Profil |
 | `npm run test:changed` | 3 | Funktionstests der seit `TEST_BASIS` (sonst `origin/main`) geänderten Einheiten |
 | `npm run test:acceptance` | 4 | Pakettest des gebauten Programmpakets (`LIVE_STUDIO_PAKET`, sonst `build/live-studio/obj/MischWerkLiveStudio.Installer/electron/win-unpacked`) |
 | `npm run test:all` | alle | alle npm-Stufen |
@@ -139,11 +135,11 @@ npm run test:all
 pwsh ../tools/dotnet-tests/Test-Stufen.ps1 -Bereich live-studio -Stufe 2
 ```
 
-Tests verlangen ihre Voraussetzungen selbst (`tests/hilfen/voraussetzungen.cjs` beziehungsweise `StudioTestPaths`): fehlendes FFmpeg bereitet `npm run ffmpeg:prepare` vor, eine ältere Audioengine `npm run audio:publish`, fehlende Firebase-CLI und Icecast-Testwerkzeuge `scripts/prepare-test-tools.ps1`. Die Firestore-Regelprüfung (`tests/funktionen/firebase-regeln/`) braucht ein JDK ab 21. `./build.ps1` baut die MSI und führt npm-Audit, alle npm-Stufen einschließlich Pakettest sowie die .NET-Stufen 1 bis 3 aus.
+Tests verlangen ihre Voraussetzungen selbst (`tests/hilfen/voraussetzungen.cjs` beziehungsweise `StudioTestPaths`): fehlendes FFmpeg bereitet `npm run ffmpeg:prepare` vor, eine ältere Audioengine `npm run audio:publish`, fehlende Firebase-CLI und Icecast-Testwerkzeuge `tools/Install-TestTools.ps1`. Die Firestore-Regelprüfung (`tests/funktionen/firebase-regeln/`) braucht ein JDK ab 21. Der Prüfweg führt npm-Audit, die npm-Stufen 1 bis 3, die .NET-Stufen 1 und 2 und die .NET-Funktionstests der Einheiten `audio-engine` und `sprechtaste` direkt mit `dotnet test --filter` aus, weil `Test-Stufen.ps1` in Stufe 3 zu jeder gewählten Einheit einen .NET-Test verlangt (benannte Abweichung); der Release-Weg ergänzt Stufe 4 mit .NET-Abnahme, Installer-Abnahme und Pakettest.
 
 Persönliche Musik, echte Mikrofone und produktive Sendestarts werden nicht verwendet; Netzwerkziele sind ausschließlich Loopback. Der Sprechtastentest prüft Hook-Registrierung und den echten Tastenverarbeitungspfad mit synthetischen Ereignissen, ohne Tasten auf dem aktiven Desktop zu erzeugen; die Prüfung mit echter Desktop-Eingabe (Kategorie `Abnahme`) läuft ausschließlich auf einem isolierten GitHub-Runner und wird sonst übersprungen.
 
-Die Studio-Simulation `tests/hilfen/studio-simulation.cjs` läuft im verborgenen Offscreen-Fenster; `--surface-only` beschränkt sie auf den Grundtest. `scripts/studio-preview-session.cjs` stellt Sitzung, isoliertes Profil unter `build/live-studio/test-work/` und Seitenhilfen bereit, `scripts/studio-preview-ipc.cjs` die simulierte Hauptprozessschnittstelle und `scripts/studio-qa-adapter.cjs` den Testadapter; die Szenarien liegen fachlich getrennt in `tests/hilfen/studio/`.
+Die Studio-Simulation `tests/hilfen/studio-simulation.cjs` läuft im verborgenen Offscreen-Fenster; `--surface-only` beschränkt sie auf den Grundtest. `tools/studio-preview-session.cjs` stellt Sitzung, isoliertes Profil unter `build/live-studio/test-work/` und Seitenhilfen bereit, `tools/studio-preview-ipc.cjs` die simulierte Hauptprozessschnittstelle und `tools/studio-qa-adapter.cjs` den Testadapter; die Szenarien liegen fachlich getrennt in `tests/hilfen/studio/`.
 
 Die Installer-Abnahme `project/tools/windows-release/Test-WindowsInstaller.ps1 -Bereich live-studio` (Baustein windows-release) baut eine ältere und die aktuelle MSI und prüft Installation, Update mit genau einem Uninstall-Eintrag und Deinstallation ausschließlich auf einem frischen GitHub-gehosteten Windows-Runner. Lokal werden die Installer nur gebaut; eine bestehende persönliche Installation wird nicht verändert.
 
@@ -212,7 +208,7 @@ Dieser Modus verwendet standardmäßig Marker unter `build/live-studio/test-work
 
 ### Tatsächlich empfangene freie Genres zusätzlich prüfen
 
-Der Pakettest `tests/hilfen/programmpaket.cjs` (Stufe 4 über `tests/abnahme/programmpaket.test.js`; direkt `node tests/hilfen/programmpaket.cjs <Paketordner> [Optionen]`) akzeptiert eine bereichsübergreifende Eingabe aus der Musikredaktion: `--genre-reference=<absoluter Pfad>` nennt eine MP3, die der wirkliche C#-Empfänger der Musikredaktion in deren isoliertem Prüfbereich unter `build/musikredaktion/` im Repository-Stamm erzeugt hat; der zugehörige Producerbeleg liegt daneben. Andere Orte lehnt der Test ab. `--genre-reference-only` führt ausschließlich diese gezielte Prüfung aus. Der Modus übernimmt eine bytegleiche Lesekopie in den eigenen Arbeitsordner unter `build/live-studio/test-work/`, prüft die beiden echten Genrewerte über Ordnerwächter, Filter, Oberfläche, Playlist und Cache-Neuladen und bindet Quelle sowie Producerbeleg per SHA-256. Ergebnisse: `build/live-studio/validation/open-genres-received-results.json` samt Aufnahme. Er schreibt weder in den Empfängerbestand noch in persönliche Musik. Ohne diesen Parameter benötigt der Pakettest keine Eingabe aus der Musikredaktion; die generische Paketprüfung im Installerbau bleibt eigenständig ausführbar.
+Der Pakettest `tests/hilfen/programmpaket.cjs` (Stufe 4 über `tests/abnahme/programmpaket.test.js`; direkt `node tests/hilfen/programmpaket.cjs <Paketordner> [Optionen]`) akzeptiert eine bereichsübergreifende Eingabe aus der Musikredaktion: `--genre-reference=<absoluter Pfad>` nennt eine MP3, die der wirkliche C#-Empfänger der Musikredaktion in deren isoliertem Prüfbereich unter `build/musikredaktion/` im Repository-Stamm erzeugt hat; der zugehörige Producerbeleg liegt daneben. Andere Orte lehnt der Test ab. `--genre-reference-only` führt ausschließlich diese gezielte Prüfung aus. Der Modus übernimmt eine bytegleiche Lesekopie in den eigenen Arbeitsordner unter `build/live-studio/test-work/`, prüft die beiden echten Genrewerte über Ordnerwächter, Filter, Oberfläche, Playlist und Cache-Neuladen und bindet Quelle sowie Producerbeleg per SHA-256. Ergebnisse: `build/live-studio/validation/open-genres-received-results.json` samt Aufnahme. Er schreibt weder in den Empfängerbestand noch in persönliche Musik. Ohne diesen Parameter benötigt der Pakettest keine Eingabe aus der Musikredaktion; die generische Paketprüfung im Release-Weg bleibt eigenständig ausführbar.
 
 ## Vorschau
 
@@ -232,7 +228,7 @@ Die `appId` lautet `de.solvex.livestudio` und bestimmt die AppUserModelID von Pr
 
 ## CI
 
-`.github/workflows/live-studio-check.yml` prüft Hauptbranch, Pull Requests, manuelle Läufe und Aufrufe per `workflow_call` mit synthetischer Konfiguration: `./project/live-studio/build.ps1` vom Repository-Stamm (MSI unter `build/live-studio/installer/`), danach die Installer-Abnahme `Test-WindowsInstaller.ps1 -Bereich live-studio`. `.github/workflows/live-studio-release.yml` startet manuell auf dem Tag `live-studio/v<Produktversion>` (Eingaben `tag` und `publish`), prüft Versionsstelle und Release-Notes am Tag (`project/tools/release_state.py`), ruft den Prüfweg per `workflow_call` auf, baut die MSI mit der öffentlichen Clientkonfiguration über die Installer-Abnahme und veröffentlicht nur mit `publish` über `project/tools/Publish-WindowsInstaller.ps1`. Artefakte gelten einen Tag; die gemeinsame Bereinigung `.github/workflows/repository-artifact-cleanup.yml` behält je Bereich nur den neuesten vollständigen Erfolg. Alle externen Actions sind an volle Commit-SHAs gebunden.
+`.github/workflows/live-studio-check.yml` prüft Hauptbranch, Pull Requests, manuelle Läufe und Aufrufe per `workflow_call` mit synthetischer Konfiguration: `npm ci` samt Electron-Binary, vollständige npm-Audits von Anwendung und Firebase-Testwerkzeug (`tools/firebase-cli/`), `npm test`, `npm run test:changed` gegen `TEST_BASIS`, die .NET-Stufen 1 und 2 über `Test-Stufen.ps1`, die .NET-Funktionstests der Audioengine direkt (benannte Abweichung) und die Installer-Abnahme `Test-WindowsInstaller.ps1 -Bereich live-studio`, die die MSI aus dem WiX-Projekt baut. `.github/workflows/live-studio-release.yml` startet manuell auf dem Tag `live-studio/v<Produktversion>` (Eingaben `tag` und `publish`), prüft Versionsstelle und Release-Notes am Tag (`project/tools/release_state.py`), ruft den Prüfweg per `workflow_call` auf, baut die MSI mit der öffentlichen Clientkonfiguration über Stufe 4 (`Test-Stufen.ps1 -Stufe 4`: .NET-Abnahme und Installer-Abnahme), führt den Pakettest `npm run test:acceptance` am gebauten Programmpaket aus und veröffentlicht nur mit `publish` über `project/tools/Publish-WindowsInstaller.ps1`. Artefakte gelten einen Tag; die gemeinsame Bereinigung `.github/workflows/repository-artifact-cleanup.yml` behält je Bereich nur den neuesten vollständigen Erfolg. Alle externen Actions sind an volle Commit-SHAs gebunden.
 
 Das Secret `MISCHWERK_FIREBASE_CONFIG_JSON` enthält öffentliche Clientfelder, keine Passwörter. Eigene Forks verwenden ihre eigenen Eingaben und ihr eigenes `github.repository`. Private Quellzugänge werden nicht mitgeklont. Veröffentlichung, Tag-Änderungen und Änderungen der Sichtbarkeit benötigen jeweils einen eigenen Auftrag.
 

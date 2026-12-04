@@ -3,7 +3,7 @@
 // Die Szenarien liegen fachlich gegliedert in studio-*-checks.cjs und laufen in fester Reihenfolge,
 // weil sie bewusst auf dem Zustand der vorherigen Schritte aufbauen.
 // --surface-only beendet nach den Oberflächenprüfungen; Vorschau und README-Aufnahme: studio-preview.cjs.
-const session = require("../../scripts/studio-preview-session.cjs");
+const session = require("../../tools/studio-preview-session.cjs");
 session.ensureElectron(__filename);
 
 const app = session.prepareIsolatedApp();

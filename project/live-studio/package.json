@@ -17,33 +17,32 @@
     "tar@<8.0.2": "8.0.5"
   },
   "scripts": {
-    "preview": "node scripts/studio-preview.cjs",
+    "preview": "node tools/studio-preview.cjs",
     "test": "node ../tools/test-runner.mjs live-studio",
     "test:changed": "node ../tools/test-runner.mjs live-studio --stufe funktionen --geaendert",
     "test:acceptance": "node ../tools/test-runner.mjs live-studio --stufe abnahme",
     "test:all": "node ../tools/test-runner.mjs live-studio --stufe alle",
     "verify:ramp-integration": "node tests/hilfen/ramp-integration.cjs",
     "verify:studio-integration": "node tests/hilfen/studio-v2-integration.cjs",
-    "prestart": "node scripts/migrate-local.cjs",
+    "prestart:migrate": "node tools/migrate-local.cjs",
     "start": "electron .",
-    "screenshots": "node scripts/studio-preview.cjs --screenshots",
-    "firebase:prepare": "pwsh -NoProfile -File scripts/prepare-firebase-config.ps1",
-    "ffmpeg:prepare": "pwsh -NoProfile -File scripts/prepare-ffmpeg.ps1",
-    "audio:publish": "pwsh -NoProfile -File scripts/publish-audio.ps1",
-    "dist:win": "pwsh -NoProfile -File build.ps1",
-    "ui:build": "node scripts/compose-ui.cjs",
-    "ui:check": "node scripts/compose-ui.cjs --check",
-    "prestart": "npm run ui:build"
+    "screenshots": "node tools/studio-preview.cjs --screenshots",
+    "firebase:prepare": "pwsh -NoProfile -File tools/New-FirebaseConfig.ps1",
+    "ffmpeg:prepare": "pwsh -NoProfile -File tools/Install-Ffmpeg.ps1",
+    "audio:publish": "pwsh -NoProfile -File tools/Publish-AudioEngine.ps1",
+    "ui:build": "node tools/compose-ui.cjs",
+    "ui:check": "node tools/compose-ui.cjs --check",
+    "prestart": "npm run prestart:migrate && npm run ui:build"
   },
   "devDependencies": {
-    "tinyglobby": "file:tooling/node-gyp-glob",
+    "tinyglobby": "file:tools/node-gyp-glob",
     "@firebase/rules-unit-testing": "^6.0.0",
     "electron": "^45.2.1",
     "electron-builder": "^26.18.0",
     "firebase": "^13.1.0"
   },
   "build": {
-    "afterPack": "scripts/after-pack.cjs",
+    "afterPack": "tools/after-pack.cjs",
     "appId": "de.solvex.livestudio",
     "productName": "MischWerk Live Studio",
     "copyright": "© Solvex",
@@ -102,6 +101,14 @@
       {
         "from": "THIRD_PARTY_NOTICES.md",
         "to": "THIRD_PARTY_NOTICES.md"
+      },
+      {
+        "from": "licenses",
+        "to": "licenses",
+        "filter": [
+          "**/*",
+          "!electron-*"
+        ]
       }
     ],
     "win": {

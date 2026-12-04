@@ -3,7 +3,7 @@
        und FFmpeg vor, veröffentlicht die selbstständige Audioengine, packt die Electron-Anwendung im Modus „dir“ und
        verpackt sie (Baustein windows-release: dotnet build mit -p:Version=<Version> genügt). Die Firebase-
        Clientkonfiguration kommt aus MISCHWERK_FIREBASE_CONFIG_JSON oder einer lokalen Datei
-       (scripts/prepare-firebase-config.ps1). -->
+       (tools/New-FirebaseConfig.ps1). -->
   <PropertyGroup>
     <OutputName>MischWerk-Live-Studio-$(Version)</OutputName>
     <InstallerPlatform>x64</InstallerPlatform>
@@ -21,10 +21,10 @@
     <Exec Command="npm ci --no-audit --no-fund" WorkingDirectory="$(AreaDir)" />
     <!-- electron@45 lädt sein Binary nicht mehr per postinstall; electron-builder verwendet node_modules/electron/dist. -->
     <Exec Command="node node_modules/electron/install.js" WorkingDirectory="$(AreaDir)" />
-    <Exec Command="pwsh -NoProfile -File scripts/prepare-firebase-config.ps1" WorkingDirectory="$(AreaDir)" />
-    <Exec Command="pwsh -NoProfile -File scripts/prepare-ffmpeg.ps1" WorkingDirectory="$(AreaDir)" />
-    <Exec Command="pwsh -NoProfile -File scripts/publish-audio.ps1" WorkingDirectory="$(AreaDir)" />
+    <Exec Command="pwsh -NoProfile -File tools/New-FirebaseConfig.ps1" WorkingDirectory="$(AreaDir)" />
+    <Exec Command="pwsh -NoProfile -File tools/Install-Ffmpeg.ps1" WorkingDirectory="$(AreaDir)" />
+    <Exec Command="pwsh -NoProfile -File tools/Publish-AudioEngine.ps1" WorkingDirectory="$(AreaDir)" />
     <Exec Command="&quot;$(AreaDir)..\..\build\live-studio\audio-engine\Mischwerk.AudioEngine.exe&quot; --verify-runtime" WorkingDirectory="$(AreaDir)" />
-    <Exec Command="pwsh -NoProfile -File scripts/package-electron.ps1 -OutputDirectory &quot;$(ElectronOutputDir)&quot;" WorkingDirectory="$(AreaDir)" />
+    <Exec Command="pwsh -NoProfile -File tools/Build-ElectronPackage.ps1 -OutputDirectory &quot;$(ElectronOutputDir)&quot;" WorkingDirectory="$(AreaDir)" />
   </Target>
 </Project>

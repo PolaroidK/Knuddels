@@ -4,7 +4,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const { tempDir } = require('../../../tools/testing/paths.cjs');
-const { migrateLocal } = require('../../scripts/migrate-local.cjs');
+const { migrateLocal } = require('../../tools/migrate-local.cjs');
 
 test('Lokale Altbestände werden einmalig verlegt und bei Konflikten erhalten', t => {
   const root = tempDir('live-studio', { t, prefix: 'lokale-uebernahme-' });

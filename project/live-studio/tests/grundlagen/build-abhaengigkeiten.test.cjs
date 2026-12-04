@@ -6,7 +6,7 @@ const path = require("node:path");
 const { createRequire } = require("node:module");
 const { EventEmitter } = require("node:events");
 const { spawnSync } = require("node:child_process");
-const { glob } = require("../../tooling/node-gyp-glob");
+const { glob } = require("../../tools/node-gyp-glob");
 const root = path.resolve(__dirname, "../..");
 
 test("node-gyp-Dateileser erhält Dateien und Reihenfolge; echte Verbraucher wählen Solution oder Make", async () => {
@@ -36,7 +36,7 @@ test("node-gyp-Dateileser erhält Dateien und Reihenfolge; echte Verbraucher wä
     assert.deepEqual(patterns,["build/*.sln","build/*.mk"],"Beide installierten node-gyp-Stände verwenden ausschließlich die geprüften festen Aufrufe");
     const installed=consumerRequire("tinyglobby");
     assert.equal(consumerRequire("tinyglobby/package.json").name,"@mischwerk/node-gyp-glob");
-    assert.equal(await fs.readFile(consumerRequire.resolve("tinyglobby"),"utf8"),await fs.readFile(path.join(root,"tooling/node-gyp-glob/index.cjs"),"utf8"));
+    assert.equal(await fs.readFile(consumerRequire.resolve("tinyglobby"),"utf8"),await fs.readFile(path.join(root,"tools/node-gyp-glob/index.cjs"),"utf8"));
     assert.deepEqual(await installed.glob("build/*.sln",{expandDirectories:false}),order);
     const build=consumerRequire("./lib/build.js"),calls=[];
     const gyp={opts:{make:process.execPath},spawn(command,args){calls.push({command,args:[...args]});const child=new EventEmitter();setImmediate(()=>child.emit("exit",0,null));return child;}};
@@ -80,7 +80,7 @@ test("Unbekannte Muster, Optionen und Extglob-Angriffe scheitern vor einem Parse
 });
 
 test("Beide Lockdateien enthalten keinen verwundbaren Globparser und echte Adaptermetadaten", async () => {
-  for(const filename of ["package-lock.json","tooling/firebase/package-lock.json"]){
+  for(const filename of ["package-lock.json","tools/firebase-cli/package-lock.json"]){
     const lock=JSON.parse(await fs.readFile(path.join(root,filename),"utf8"));
     assert.ok(!Object.keys(lock.packages).some(key=>key.endsWith("/picomatch")||key.endsWith("/fdir")));
     const adapters=Object.values(lock.packages).filter(value=>value.name==="@mischwerk/node-gyp-glob");

@@ -5,7 +5,6 @@ node_modules/
 /.build/
 **/.build/preview-userdata/
 /build-local/
-/firebase/firebase-config.json
 /work/
 /out/
 /artifacts/
@@ -14,6 +13,9 @@ node_modules/
 /logs/
 
 # Lokale Einstellungen und Zugangsdaten
+# Echte Firebase-Clientkonfiguration nie neben ihrer Vorlage firebase-config.json.example ablegen;
+# ihr Ort ist .local/live-studio/firebase-config.json im Repository-Stamm.
+/firebase-config.json
 .env
 .env.*
 !.env.example

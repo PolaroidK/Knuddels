@@ -1,6 +1,6 @@
 # Hinweise zu Drittanbieterkomponenten
 
-Die vollständigen, unveränderten Lizenztexte der mitgelieferten FFmpeg-, Audio- und .NET-Bestandteile liegen unter `licenses/`. electron-builder übernimmt sie von dort in das Programmverzeichnis `resources/`; die Paketprüfung (`scripts/verify-runtime-resources.cjs`) bestätigt die bytegleiche Mitlieferung, und der Publish der Audioengine bricht ab, wenn die Texte nicht zu den verwendeten Paketversionen passen.
+Die vollständigen, unveränderten Lizenztexte aller mitgelieferten fremden Bestandteile liegen unter `licenses/`. electron-builder übernimmt die Texte der FFmpeg-, Audio- und .NET-Bestandteile von dort in das Programmverzeichnis `resources/` (Tabelle unten) und alle Texte außer denen von Electron nach `resources/licenses/`. Die Paketprüfung (`tools/verify-runtime-resources.cjs`) bestätigt beim Packen und im Pakettest die gleiche Mitlieferung, und der Publish der Audioengine bricht ab, wenn die nativen Texte nicht zu den verwendeten Paketversionen passen.
 
 | Bestandteil | Version | Lizenz | Lizenztext | Quelle des Textes | Im installierten Programm |
 | --- | --- | --- | --- | --- | --- |
@@ -25,7 +25,29 @@ NAudio 3.3.0 ist über NuGet festgelegt; das Paket enthält keinen Lizenztext. D
 
 ## Electron und JavaScript
 
-Electron und seine Chromium-/Drittanbieterhinweise liegen im gepackten Programm als `LICENSE.electron.txt` und `LICENSES.chromium.html`. JavaScript-Abhängigkeiten werden anhand der Lockdatei installiert; ihre mitgelieferten Lizenzdateien bleiben Bestandteil der Paketierung. Die eigene Projektlizenz bleibt davon unabhängig als `UNLICENSED` gekennzeichnet.
+Electron mit Chromium und Node.js liegt im installierten Programm mit seinen Lizenzdateien `LICENSE.electron.txt` und `LICENSES.chromium.html` im Programmordner; ihre Kopien `licenses/electron-LICENSE.txt` und `licenses/electron-LICENSES.chromium.html` müssen ihnen gleichen. Die JavaScript-Laufzeitabhängigkeiten werden anhand der Lockdatei installiert und in `resources/app.asar` gepackt; ihre Lizenztexte liegen unverändert unter `licenses/` und im installierten Programm zusätzlich unter `resources/licenses/`. Ein Paket ohne eigene Lizenzdatei führt seinen Lizenztext im Readme; dieses Readme wird unverändert übernommen.
+
+`tools/update-licenses.mjs` führt diese Texte und die folgende Tabelle aus den installierten Paketen nach (`npm ci` und `node node_modules/electron/install.js`). `tests/grundlagen/lizenztexte.test.cjs` prüft sie gegen die installierten Pakete, `tools/verify-runtime-resources.cjs` beim Packen und im Pakettest gegen das, was electron-builder ins Programmpaket legt. Die eigene Projektlizenz bleibt davon unabhängig als `UNLICENSED` gekennzeichnet.
+
+<!-- Lizenztabelle: von tools/update-licenses.mjs erzeugt -->
+| Bestandteil | Version | Lizenz | Lizenztext |
+| --- | --- | --- | --- |
+| Electron (mit Chromium und Node.js) | 45.2.1 | MIT; Chromium und enthaltene Bestandteile mit eigenen Lizenzen | `licenses/electron-LICENSE.txt`, `licenses/electron-LICENSES.chromium.html` |
+| @borewit/text-codec | 0.2.3 | MIT | `licenses/borewit__text-codec-0.2.3-LICENSE.txt` |
+| @tokenizer/inflate | 0.6.0 | MIT | `licenses/tokenizer__inflate-0.6.0-LICENSE.txt` |
+| @tokenizer/token | 0.3.0 | MIT (Lizenztext im Readme des Pakets) | `licenses/tokenizer__token-0.3.0-README.md.txt` |
+| content-type | 3.1.1 | MIT | `licenses/content-type-3.1.1-LICENSE.txt` |
+| debug | 4.4.3 | MIT | `licenses/debug-4.4.3-LICENSE.txt` |
+| file-type | 22.3.0 | MIT | `licenses/file-type-22.3.0-LICENSE.txt` |
+| ieee754 | 1.2.1 | BSD-3-Clause | `licenses/ieee754-1.2.1-LICENSE.txt` |
+| media-typer | 2.0.0 | MIT | `licenses/media-typer-2.0.0-LICENSE.txt` |
+| ms | 2.1.3 | MIT | `licenses/ms-2.1.3-LICENSE.txt` |
+| music-metadata | 12.3.3 | MIT | `licenses/music-metadata-12.3.3-LICENSE.txt` |
+| strtok3 | 10.6.3 | MIT | `licenses/strtok3-10.6.3-LICENSE.txt` |
+| token-types | 6.1.2 | MIT | `licenses/token-types-6.1.2-LICENSE.txt` |
+| uint8array-extras | 1.6.0 | MIT | `licenses/uint8array-extras-1.6.0-LICENSE.txt` |
+| win-guid | 0.2.1 | MIT | `licenses/win-guid-0.2.1-LICENSE.txt` |
+<!-- Ende der Lizenztabelle -->
 
 ## Icecast als Prüfwerkzeug
 

@@ -11,6 +11,10 @@ on:
       - 'project/android-radio/firebase/firestore.rules'
       - 'project/android-radio/firebase/storage.rules'
       - 'project/tools/windows-release/Test-WindowsInstaller.ps1'
+      - 'project/tools/dotnet-tests/**'
+      - 'project/tools/test-runner.mjs'
+      - 'project/tools/testing/**'
+      - 'project/tools/select_tests.py'
       - '.github/workflows/live-studio-check.yml'
   pull_request:
     paths:
@@ -22,6 +26,10 @@ on:
       - 'project/android-radio/firebase/firestore.rules'
       - 'project/android-radio/firebase/storage.rules'
       - 'project/tools/windows-release/Test-WindowsInstaller.ps1'
+      - 'project/tools/dotnet-tests/**'
+      - 'project/tools/test-runner.mjs'
+      - 'project/tools/testing/**'
+      - 'project/tools/select_tests.py'
       - '.github/workflows/live-studio-check.yml'
   workflow_call:
   workflow_dispatch:
@@ -39,10 +47,12 @@ jobs:
         shell: pwsh
     env:
       MISCHWERK_FIREBASE_CONFIG_JSON: '{"apiKey":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA","projectId":"radio-mischwerk"}'
+      TEST_BASIS: ${{ github.event_name == 'push' && github.event.before || github.event_name == 'pull_request' && github.event.pull_request.base.sha || '0' }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          fetch-depth: 0
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
         with:
           node-version: '24'
@@ -55,8 +65,40 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
-      - name: Vollständig prüfen, MSI bauen und gebautes Programmpaket prüfen
-        run: ./project/live-studio/build.ps1
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.13'
+      - name: Abhängigkeiten und Electron-Binary installieren
+        working-directory: project/live-studio
+        run: |
+          npm ci --no-audit --no-fund
+          if ($LASTEXITCODE -ne 0) { throw 'npm ci ist fehlgeschlagen.' }
+          node node_modules/electron/install.js
+          if ($LASTEXITCODE -ne 0) { throw 'Das Electron-Binary konnte nicht geladen werden.' }
+      - name: Vollständige npm-Audits von Anwendung und Firebase-Testwerkzeug
+        working-directory: project/live-studio
+        run: |
+          foreach ($package in @('.', 'tools/firebase-cli')) {
+            $report = npm audit --prefix $package --json
+            $code = $LASTEXITCODE
+            $total = ($report -join "`n" | ConvertFrom-Json).metadata.vulnerabilities.total
+            if ($code -ne 0 -or $total -ne 0) { throw "npm audit meldet $total offene Befunde in $package." }
+          }
+      - name: Teststufen 1 und 2 (npm, Baustein npm-tests)
+        working-directory: project/live-studio
+        run: npm test
+      - name: Funktionstests (Stufe 3)
+        working-directory: project/live-studio
+        run: npm run test:changed
+      - name: .NET-Teststufen 1 und 2 der Audioengine (Baustein dotnet-tests)
+        run: |
+          ./project/tools/dotnet-tests/Test-Stufen.ps1 -Bereich live-studio -Stufe 1
+          ./project/tools/dotnet-tests/Test-Stufen.ps1 -Bereich live-studio -Stufe 2
+      - name: .NET-Funktionstests der Audioengine (Stufe 3, direkt; benannte Abweichung)
+        working-directory: project/live-studio
+        run: |
+          dotnet test tests/Mischwerk.AudioEngine.Tests -c Release --no-build --filter 'Category=Funktion:audio-engine|Category=Funktion:sprechtaste'
+          if ($LASTEXITCODE -ne 0) { throw 'Die .NET-Funktionstests der Audioengine sind fehlgeschlagen.' }
       - name: MSI bauen, Installation, Update und Deinstallation prüfen (Baustein windows-release)
         run: ./project/tools/windows-release/Test-WindowsInstaller.ps1 -Bereich live-studio
       - name: Unveränderte Quelldateien bestätigen

@@ -7,7 +7,7 @@
     Firebase-Clientkonfiguration, FFmpeg und Audioengine vorbereitet sind. electron-builder verlangt eine
     dreistellige Version; die Versionsstelle package.json führt X.Y. Deshalb steht während des Packens
     vorübergehend X.Y.0 in package.json; die Quelldatei wird danach bytegenau wiederhergestellt, auch bei Fehlern.
-    afterPack (scripts/after-pack.cjs) prüft Quellstand, Sendervorgabe, FFmpeg und Lizenzhinweise im Paket.
+    afterPack (tools/after-pack.cjs) prüft Quellstand, Sendervorgabe, FFmpeg und Lizenzhinweise im Paket.
 #>
 [CmdletBinding()]
 param([Parameter(Mandatory)][string]$OutputDirectory)
