@@ -9,11 +9,11 @@
 *.log
 *.mp3
 # Ausschließlich die dokumentierten selbst erzeugten Testtöne werden versioniert.
-!/MischWerk.Musikredaktion.Tests/Fixtures/testton.mp3
-!/MischWerk.Musikredaktion.Tests/Fixtures/ramp-clock-2000ms.mp3
+!/tests/MischWerk.Musikredaktion.Tests/Fixtures/testton.mp3
+!/tests/MischWerk.Musikredaktion.Tests/Fixtures/ramp-clock-2000ms.mp3
 *.flac
 *.wav
-!/MischWerk.Musikredaktion.Tests/Fixtures/schnitt-sprache.wav
+!/tests/MischWerk.Musikredaktion.Tests/Fixtures/schnitt-sprache.wav
 *.m4a
 *.m4b
 *.m4p
