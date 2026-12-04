@@ -186,7 +186,7 @@ fachliche Warteschlange.
 
 Die Musikredaktion enthält keine Kontenanlage, fremden DJ-Zugänge, privaten Namen, Nickzuordnungen oder Rechteänderungen mehr. Dafür bestehen weder WPF-Ansichten noch schreibende Repository-APIs oder lokale Namensmigrationen. `--musik-ohne-verwaltung` prüft diese Grenze für Haupt-, Zweit- und künftige Musikkonten; der vollständige Prüfweg enthält dieselben Fälle. Bestehende Sitzungen, Musik und private Altnamensdateien bleiben erhalten.
 
-Die Clientsicht auf das gemeinsame Backend beschreibt [GEMEINSAMES-FIREBASE.md](GEMEINSAMES-FIREBASE.md); maßgeblich ist die Fassung im Bereich `project/android-radio`.
+Den Zugriff der Musikredaktion auf das gemeinsame Backend beschreibt [FIREBASE-ZUGRIFF.md](FIREBASE-ZUGRIFF.md); das Backend selbst beschreibt die [gemeinsame Übersicht](../../android-radio/docs/GEMEINSAMES-FIREBASE.md).
 
 ### Daten und Schnittstellen
 

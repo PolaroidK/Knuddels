@@ -88,7 +88,7 @@ Die Sitzung bleibt durch Windows-Benutzerschutz gespeichert. **X** blendet die A
 
 <p align="center"><img src="docs/screenshots/musikredaktion-einstellungen.png" alt="Musikordner-Einstellungen ohne Verwaltungsbereiche" width="820"></p>
 
-Die [Clientsicht auf das gemeinsame Firebase-Backend](docs/GEMEINSAMES-FIREBASE.md)
+Die [Clientsicht auf das gemeinsame Firebase-Backend](docs/FIREBASE-ZUGRIFF.md)
 nennt die von der Musikredaktion genutzten Schnittstellen in `radio-mischwerk`
 und verweist auf die führende Übersicht im Bereich android-radio.
 

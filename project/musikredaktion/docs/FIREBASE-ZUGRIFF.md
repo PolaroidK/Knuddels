@@ -1,4 +1,4 @@
-# Gemeinsames Firebase-Backend aus Sicht der Musikredaktion
+# Firebase-Zugriff der Musikredaktion
 
 Die Musikredaktion ist ein reiner Client des gemeinsamen Firebase-Projekts
 `radio-mischwerk` mit der Firestore-Datenbank `(default)`. Maßgeblich für
