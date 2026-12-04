@@ -86,11 +86,14 @@ public sealed class SingleInstanceService : IDisposable
         {
             return;
         }
-        _listeners.Add(Task.Run(() => ListenAsync(_pipeName, onSecondStart)));
+        // Der erste Kanal entsteht sofort, damit ein zweiter Start ihn auch bei verzögertem Hintergrundstart erreicht.
+        var server = CreateServer(_pipeName);
+        _listeners.Add(Task.Run(() => ListenAsync(_pipeName, server, onSecondStart)));
         if (_ownsLegacyMutex && _legacyPipeName is not null)
         {
             // Ältere Versionen wecken die laufende Instanz über ihren bisherigen Kanal.
-            _listeners.Add(Task.Run(() => ListenAsync(_legacyPipeName, onSecondStart)));
+            var legacyServer = CreateServer(_legacyPipeName);
+            _listeners.Add(Task.Run(() => ListenAsync(_legacyPipeName, legacyServer, onSecondStart)));
         }
     }
 
@@ -141,13 +144,16 @@ public sealed class SingleInstanceService : IDisposable
         _mutex.Dispose();
     }
 
-    private async Task ListenAsync(string pipeName, Action onSecondStart)
+    private static NamedPipeServerStream CreateServer(string pipeName) =>
+        new(pipeName, PipeDirection.In, 1, PipeTransmissionMode.Byte, PipeOptions.Asynchronous);
+
+    private async Task ListenAsync(string pipeName, NamedPipeServerStream firstServer, Action onSecondStart)
     {
+        NamedPipeServerStream? next = firstServer;
         while (!_cancellation.IsCancellationRequested)
         {
-            using var server = new NamedPipeServerStream(
-                pipeName, PipeDirection.In, 1, PipeTransmissionMode.Byte,
-                PipeOptions.Asynchronous);
+            using var server = next ?? CreateServer(pipeName);
+            next = null;
             try
             {
                 await server.WaitForConnectionAsync(_cancellation.Token).ConfigureAwait(false);
@@ -159,7 +165,9 @@ public sealed class SingleInstanceService : IDisposable
             }
             catch (IOException)
             {
-                // A disconnected second process is harmless; keep listening.
+                // Der zweite Start verbindet sich nur und schließt sofort wieder. War er damit schneller als das Warten,
+                // meldet Windows den bereits getrennten Kanal als Fehler; auch das ist ein Weckruf.
+                onSecondStart();
             }
         }
     }
