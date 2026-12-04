@@ -15,4 +15,4 @@ In der Radioleiste öffnet **Sendeplan** die Tagesübersicht. Die Pfeile wechsel
 
 ## Verbindung zum Live Studio
 
-Einstieg in Knuddels ist `/mw admin → Verbindung`: Schlüssel speichern, dann ausdrücklich aktivieren. Die Regeln für den Abgleich stehen im Abschnitt „Zentrale Anbindung“ der [Projektregeln](../../../agent-rules.json). Offene Schritte stehen in der [LIVE-Abnahme](LIVE-ABNAHME.md).
+Einstieg in Knuddels ist `/mw admin → Verbindung`: Schlüssel speichern, dann ausdrücklich aktivieren. Die Regeln für den Abgleich stehen im Abschnitt „Zentrale Anbindung“ der [Projektregeln](../../../agent-rules.json). Offene Schritte stehen in der [Abnahme](ENTWICKLUNG.md#abnahme).

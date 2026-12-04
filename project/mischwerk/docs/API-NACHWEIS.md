@@ -71,6 +71,6 @@ Die konkrete Konfiguration steht in [src/backend/config.js](../userapp/src/backe
 | Signaturen | `npm run check:structure` | Aufrufe passen zu den Referenzstubs |
 | Fachlogik | `npm test`, `npm run test:changed` | Verhalten in modellierter Plattform und im zentralen AppRunner |
 | Laufzeit und Oberfläche | `npm run test:acceptance` | Rhino 1.7.7.2 und 1.9.1, Edge im zentralen Emulator |
-| Plattform | [LIVE-Abnahme](LIVE-ABNAHME.md) | Native Darstellung und Betrieb, gesondert abzunehmen |
+| Plattform | [Abnahme](ENTWICKLUNG.md#abnahme) | Native Darstellung und Betrieb, gesondert abzunehmen |
 
 Lokale Modelle und Emulator belegen keine native Plattformausführung.

@@ -73,7 +73,7 @@ Der Emulator ist unter `127.0.0.1:3105` erreichbar und verwendet die gemeinsame 
 
 ## Hilfe und Mitwirken
 
-[Bedienung](docs/BEDIENUNG.md) · [Installation und Updates](docs/UPDATES.md) · [Architektur](docs/ARCHITEKTUR.md) · [Schnittstellen](docs/API-NACHWEIS.md) · [Design](docs/DESIGN.md) · [Native Abnahme](docs/LIVE-ABNAHME.md) · [Projektregeln](../../agent-rules.json)
+[Bedienung](docs/BEDIENUNG.md) · [Installation und Updates](docs/UPDATES.md) · [Architektur](docs/ARCHITEKTUR.md) · [Schnittstellen](docs/API-NACHWEIS.md) · [Design](docs/DESIGN.md) · [Native Abnahme](docs/ENTWICKLUNG.md#abnahme) · [Projektregeln](../../agent-rules.json)
 
 ## Lizenz und Verantwortliche
 

@@ -80,4 +80,4 @@ console.log(lengths.length + ' Textdateien im App-Arbeitsbestand: jeweils strikt
 assert.ok(backend.includes('AppContent.headerbarContent'), 'Radio benötigt die Channelleiste.');
 assert.ok(backend.includes('AppContent.overlayContent') && !backend.includes('AppContent.popupContent'), 'Die verbleibenden Channelansichten benötigen echte Overlays.');
 assert.ok(frontendApi.includes('Client.HostFrame.prototype.setSize'), 'Headerbar-Höhenanpassung fehlt in Referenz.');
-console.log('Echte Knuddels-/K3-Abnahme: ../docs/LIVE-ABNAHME.md.');
+console.log('Echte Knuddels-/K3-Abnahme: ../docs/ENTWICKLUNG.md, Abschnitt „Prüfen › Abnahme“.');
