@@ -1,10 +1,9 @@
 import assert from 'node:assert/strict';
-import { readFileSync, writeFileSync, mkdirSync, existsSync, copyFileSync, realpathSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { readFileSync, writeFileSync, mkdirSync, existsSync, copyFileSync } from 'node:fs';
 import { join, basename } from 'node:path';
 import { createRequire } from 'node:module';
 import { chromium } from 'playwright';
-import { root, distributionEntries, distributionPath } from './build.mjs';
+import { root, distributionEntries, distributionPath, buildDirectory } from './build.mjs';
 import { removeBuild } from './remove-build.mjs';
 import { checkCaseAnalysisInBrowser } from './test-case-analysis-browser.mjs';
 import { checkAdmincallWorkflow } from './test-admincall-workflow-browser.mjs';
@@ -28,9 +27,8 @@ const jquery = require.resolve('jquery/dist/jquery.min.js');
 const jqueryui = require.resolve('jquery-ui-dist/jquery-ui.min.js');
 const css = readFileSync(require.resolve('jquery-ui-dist/jquery-ui.min.css'), 'utf8');
 // Testbilder und Laufergebnisse liegen nur vorübergehend im Tempverzeichnis des Systems.
-const temporary = realpathSync(tmpdir());
-const output = join(temporary, 'browser-scripts-tests', nativeOnly ? 'native' : forumOnly ? 'forum' : docsOnly ? 'docs' : photoOnly ? 'photo' : 'full');
-if (existsSync(output)) removeBuild(output, temporary);
+const output = join(buildDirectory(), 'browser-tests', nativeOnly ? 'native' : forumOnly ? 'forum' : docsOnly ? 'docs' : photoOnly ? 'photo' : 'full');
+if (existsSync(output)) removeBuild(output);
 mkdirSync(output, { recursive: true });
 const passed = [], pageErrors = [], consoles = [];
 const browser = await chromium.launch({ channel: 'msedge', headless: true });
