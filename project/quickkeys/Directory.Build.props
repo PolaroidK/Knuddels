@@ -1,0 +1,17 @@
+<Project>
+  <PropertyGroup>
+    <!-- Temporäre SDK-Ausgaben aller Projekte liegen im Repository-Stamm unter build/quickkeys/,
+         aufgelöst relativ zu dieser Datei (project/quickkeys/), nie zum Aufrufverzeichnis. -->
+    <QuickKeysBuildRoot>$(MSBuildThisFileDirectory)..\..\build\quickkeys\</QuickKeysBuildRoot>
+    <BaseOutputPath>$(QuickKeysBuildRoot)bin\$(MSBuildProjectName)\</BaseOutputPath>
+    <BaseIntermediateOutputPath>$(QuickKeysBuildRoot)obj\$(MSBuildProjectName)\</BaseIntermediateOutputPath>
+    <VSTestResultsDirectory>$(QuickKeysBuildRoot)test-results\</VSTestResultsDirectory>
+    <!-- Versionsstelle und Produktdaten der Releaseablage (Baustein windows-release). AssemblyVersion, FileVersion
+         und InformationalVersion der Anwendung leiten sich aus <Version> ab. -->
+    <Version>1.1</Version>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <Company>Solvex</Company>
+    <Product>Knuddels QuickKeys</Product>
+    <ReleaseAsset>KnuddelsQuickKeys-$(Version).msi</ReleaseAsset>
+  </PropertyGroup>
+</Project>

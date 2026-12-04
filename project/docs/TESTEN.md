@@ -8,7 +8,7 @@ Getestet wird nur das Allernötigste (`common_standard.prompt.testing_standard`)
 
 ## Stufen und Ordner
 
-Alle Pfade gelten relativ zum Arbeitsverzeichnis des Bereichs, also zum Ort seiner `package.json` (meist `project/<bereich>/project`, bei MischWerk `project/mischwerk/project/userapp`).
+Alle Pfade gelten relativ zum Arbeitsverzeichnis des Bereichs, also zum Ort seiner `package.json` (meist `project/<bereich>/project`, bei MischWerk `project/mischwerk/userapp`).
 
 | Ordner | Stufe | Läuft |
 | --- | --- | --- |
@@ -34,7 +34,7 @@ Testdateien heißen `*.test.js`, `*.test.cjs` oder `*.test.mjs` und werden autom
 ```
 
 - Jede Einheit hat genau einen Ordner `tests/funktionen/<einheit>/` mit mindestens einem Test und umgekehrt.
-- Muster gelten relativ zum Arbeitsverzeichnis; ein führender `/` bezieht sich auf den Repository-Stamm (etwa `/project/emulator/project/Emulator/runtime/**`). `**` umfasst beliebig viele Ordner, `*` und `?` gelten innerhalb eines Pfadteils.
+- Muster gelten relativ zum Arbeitsverzeichnis; ein führender `/` bezieht sich auf den Repository-Stamm (etwa `/project/emulator/Emulator/runtime/**`). `**` umfasst beliebig viele Ordner, `*` und `?` gelten innerhalb eines Pfadteils.
 - Eine Änderung unter `tests/funktionen/<einheit>/` oder an einem Muster der Einheit wählt deren Funktionstests. Eine Änderung an einem Muster aus `alle_bei` oder an `tests/testplan.json` wählt alle Funktionstests. Sonstige Änderungen wählen keine Funktionstests; die Stufen 1 und 2 laufen ohnehin.
 
 ## Befehle

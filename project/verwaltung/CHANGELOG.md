@@ -1,11 +1,14 @@
 # Änderungen
 
-Der Text des aktuellen Releases steht in den [Release-Hinweisen](project/docs/RELEASE_NOTES.md).
+Der Text des aktuellen Releases steht in den [Release-Hinweisen](docs/RELEASE_NOTES.md).
 
-## Noch nicht veröffentlicht
+## Version 1.2 – 4. Dezember 2026
 
+- Solvex-Identität: Hersteller in Programm und Setup ist Solvex, die Kennung `de.solvex.verwaltung` benennt den lokalen Datenordner `%LOCALAPPDATA%\de.solvex.verwaltung`. Der bisherige Ordner `%LOCALAPPDATA%\MischWerk\Verwaltung` wird beim ersten Start übernommen und danach entfernt; ein bereits belegter neuer Ordner bleibt maßgeblich.
+- MSI-Installer statt Inno-Setup: `MischWerk-Verwaltung-<Version>.msi` aus genau einem WiX-Projekt (`installer/MischWerk.Verwaltung.Installer.wixproj`, `WixToolset.Sdk` aus NuGet) installiert für alle Benutzer unter `C:\Program Files\Solvex\Verwaltung` mit Administratorrechten (bisher benutzerbezogen unter `%LOCALAPPDATA%\Programs\MischWerk Verwaltung`). Eine Installation des früheren Setups entfernt das MSI vor dem Kopieren still über ihren Uninstall-Eintrag; die eigene Konfiguration bleibt erhalten. Die MSI legt nur den Startmenüeintrag an, keine Desktopverknüpfung mehr.
+- Installer-Abnahme über den gemeinsamen Baustein `windows-release` (`Test-WindowsInstaller.ps1`); die bereichseigenen Skripte `Build-Release.ps1`, `Test-Installer.ps1`, `Prepare-InstallerCompiler.ps1` und `Publish-GitHubRelease.ps1` entfallen. Die Clientverbindung für den MSI-Bau legt `scripts/Set-FirebaseClient.ps1` ab.
+- Die innere `project/`-Ebene ist aufgelöst; Projekte, Skripte und Dokumentation liegen direkt in der Bereichswurzel. Prüf- und Release-Weg laufen über `verwaltung-ci.yml`; der Release wird manuell auf dem Bereichstag gestartet.
 - Bereichseigene `.gitattributes` entfernt und `.gitignore` auf bereichseigene Ergänzungen verkürzt; die Prüfskripte enthalten keine Stammprüfungen der `agent-rules.json` und `AGENTS.md` mehr, diese übernimmt die zentrale Stammprüfung.
-- Der Hinweis bei vorhandener Client-Buildkopie verlangt nur noch das Löschen von `build/verwaltung/config`; ein Papierkorb ist nicht erforderlich.
 
 ## Version 1.1 – 28. November 2026 – Feinere Rechtevergabe
 

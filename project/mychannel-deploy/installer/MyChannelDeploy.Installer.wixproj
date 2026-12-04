@@ -1,0 +1,25 @@
+<Project Sdk="WixToolset.Sdk/6.0.2">
+  <!-- Baut die vollständige, unsignierte MSI: veröffentlicht die Anwendung selbständig für win-x64 und verpackt sie
+       (Baustein windows-release: dotnet build mit -p:Version=<Version> genügt). -->
+  <PropertyGroup>
+    <OutputName>MyChannel-Deploy-$(Version)</OutputName>
+    <InstallerPlatform>x64</InstallerPlatform>
+    <!-- Die Installation gilt immer für alle Benutzer (ALLUSERS=1); nur der Autostart-Wert gehört dem installierenden
+         Konto. ICE43/ICE57 setzen ein Benutzerprofil voraus. -->
+    <SuppressIces>ICE43;ICE57</SuppressIces>
+    <AppPublishDir>$(BaseIntermediateOutputPath)publish\</AppPublishDir>
+    <DefineConstants>ProductVersion=$(Version);ProductName=$(Product);PublishDir=$(AppPublishDir);AreaDir=$(MSBuildThisFileDirectory)..</DefineConstants>
+  </PropertyGroup>
+  <!-- Die Anwendung behält ihre eigene Version aus Directory.Build.props; die Paketversion kommt aus $(Version).
+       Eigene Zwischenausgaben unter obj/MyChannelDeploy.Installer/app/ halten den RID-spezifischen Publish von den
+       gewöhnlichen Builds der Anwendung und der Tests getrennt. -->
+  <Target Name="PublishApplication" BeforeTargets="CoreCompile">
+    <PropertyGroup>
+      <DotnetHost>$(DOTNET_HOST_PATH)</DotnetHost>
+      <DotnetHost Condition="'$(DotnetHost)' == ''">dotnet</DotnetHost>
+      <AppBuildRoot>$(BaseIntermediateOutputPath)app/</AppBuildRoot>
+    </PropertyGroup>
+    <RemoveDir Directories="$(AppPublishDir)" />
+    <Exec Command="&quot;$(DotnetHost)&quot; publish &quot;$(MSBuildThisFileDirectory)..\src\MyChannelDeploy.csproj&quot; -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:IncludeAllContentForSelfExtract=true &quot;-p:MyChannelBuildRoot=$(AppBuildRoot)&quot; -o &quot;$(AppPublishDir).&quot; --nologo" />
+  </Target>
+</Project>

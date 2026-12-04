@@ -1,0 +1,19 @@
+<Project>
+  <PropertyGroup>
+    <!-- Versionsstelle und Produktdaten der Releaseablage (Baustein windows-release). -->
+    <Version>1.3</Version>
+    <Company>Solvex</Company>
+    <Product>MischWerk Musikredaktion</Product>
+    <ReleaseAsset>MischWerk-Musikredaktion-$(Version).msi</ReleaseAsset>
+    <Copyright>© Solvex</Copyright>
+    <!-- WPF baut Markup in einem Zwischenprojekt mit Zufallsnamen; es nutzt die Ordner seines Hauptprojekts. -->
+    <OutputProjectName>$([System.Text.RegularExpressions.Regex]::Replace($(MSBuildProjectName), '_[a-z0-9]+_wpftmp$', ''))</OutputProjectName>
+    <BaseOutputPath>$(MSBuildThisFileDirectory)..\..\build\musikredaktion\bin\$(OutputProjectName)\</BaseOutputPath>
+    <BaseIntermediateOutputPath>$(MSBuildThisFileDirectory)..\..\build\musikredaktion\obj\$(OutputProjectName)\</BaseIntermediateOutputPath>
+  </PropertyGroup>
+  <!-- Das WiX-Projekt hat keine Paketverweise und kein .NET-Laufzeitziel; keine Sperrdatei neben den Quellen. -->
+  <PropertyGroup Condition="'$(MSBuildProjectExtension)' == '.csproj'">
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+    <RuntimeIdentifiers>win-x64</RuntimeIdentifiers>
+  </PropertyGroup>
+</Project>

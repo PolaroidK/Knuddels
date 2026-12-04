@@ -27,7 +27,7 @@ jobs:
       - name: Inventar für UserApp-Freigaben prüfen
         run: node --test project/tools/userapp-inventory.test.cjs project/tools/userapp-publish.test.cjs
       - name: Gemeinsame Emulator-Laufzeit für den Versionstor-Vertrag installieren
-        run: npm ci --ignore-scripts --prefix project/emulator/project/Emulator
+        run: npm ci --ignore-scripts --prefix project/emulator/Emulator
       - name: Gemeinsamen Testunterbau prüfen
         run: node --test project/tools/test-runner.test.mjs "project/tools/testing/*.test.*"
   userapp-freigabe:

@@ -7,9 +7,8 @@ on:
       - 'Musikredaktion prüfen und paketieren'
       - 'MyChannel Deploy Windows'
       - 'Signierter Radio-MischWerk-Release'
+      - 'Verwaltung prüfen und paketieren'
     types: [completed]
-  schedule:
-    - cron: '23 3 * * *'
   workflow_dispatch:
 permissions:
   contents: read

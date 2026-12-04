@@ -1,0 +1,37 @@
+<Project Sdk="WixToolset.Sdk/6.0.2">
+  <!-- Baut die vollständige, unsignierte MSI: veröffentlicht die Anwendung self-contained (win-x64) mit allen mitgelieferten
+       Werkzeugen, Modellen, der Ramp-Runtime und den Lizenzen und verpackt sie
+       (Baustein windows-release: dotnet build mit -p:Version=<Version> genügt). -->
+  <PropertyGroup>
+    <OutputName>MischWerk-Musikredaktion-$(Version)</OutputName>
+    <InstallerPlatform>x64</InstallerPlatform>
+    <!-- Die Installation gilt immer für alle Benutzer (ALLUSERS=1): Die Startmenüverknüpfung liegt im gemeinsamen
+         Startmenü, HKCU wird nur für den Übergang vom früheren Setup und den Autostart angesprochen.
+         ICE43/ICE57 setzen ein Benutzerprofil voraus. ICE60 bemängelt nur die fehlende Sprachangabe von e_sqlite3.dll. -->
+    <SuppressIces>ICE43;ICE57;ICE60</SuppressIces>
+    <!-- Kurze, normalisierte Pfade: Die tiefsten Dateien der Ramp-Runtime sind 143 Zeichen lang, und der Cabinet-Bau
+         von WiX hält sich an die Windows-Pfadgrenze von 260 Zeichen. -->
+    <AppPublishDir>$([MSBuild]::NormalizeDirectory('$(MSBuildThisFileDirectory)..\..\..\build\musikredaktion\msi-paket'))</AppPublishDir>
+    <RampLockFile>$(BaseIntermediateOutputPath)Ramp.lock</RampLockFile>
+    <AreaDir>$([MSBuild]::NormalizeDirectory('$(MSBuildThisFileDirectory)..'))</AreaDir>
+    <DefineConstants>ProductVersion=$(Version);ProductName=$(Product);PublishDir=$(AppPublishDir);RampLockFile=$(RampLockFile);AreaDir=$(AreaDir)</DefineConstants>
+  </PropertyGroup>
+  <!-- Die Anwendung behält ihre eigene Version aus Directory.Build.props; die Paketversion kommt aus $(Version).
+       Wie bisher: Discogs-Auszug aus der versionierten Fassung, Client-Verbindung nur, wenn
+       scripts/Prepare-FirebaseClient.ps1 sie unter build/musikredaktion/firebase-client.json vorbereitet hat
+       (sonst Vorschaupaket), Download-Werkzeuge, Schnittmodelle und Ramp-Runtime über die Ziele der Projekte. -->
+  <Target Name="PublishApplication" BeforeTargets="CoreCompile">
+    <PropertyGroup>
+      <DotnetHost>$(DOTNET_HOST_PATH)</DotnetHost>
+      <DotnetHost Condition="'$(DotnetHost)' == ''">dotnet</DotnetHost>
+    </PropertyGroup>
+    <RemoveDir Directories="$(AppPublishDir)" />
+    <Exec Command="&quot;$(DotnetHost)&quot; build &quot;$(AreaDir)MischWerk.Musikredaktion.Tests\MischWerk.Musikredaktion.Tests.csproj&quot; -c Release -p:RestoreLockedMode=true --nologo" />
+    <Exec Command="pwsh -NoProfile -File &quot;$(AreaDir)scripts\Prepare-GenreIndex.ps1&quot;" />
+    <Exec Command="&quot;$(DotnetHost)&quot; publish &quot;$(AreaDir)MischWerk.Musikredaktion\MischWerk.Musikredaktion.csproj&quot; -c Release -r win-x64 --self-contained true -p:RestoreLockedMode=true -o &quot;$(AppPublishDir).&quot; --nologo" />
+    <!-- Die Ramp-Analyse öffnet Ramp.lock im Programmordner als gemeinsame Lesesperre; unter Programme dürfen
+         gewöhnliche Benutzer die Datei nicht selbst anlegen. Die Installation liefert sie deshalb leer mit. -->
+    <Delete Files="$(RampLockFile)" />
+    <Touch Files="$(RampLockFile)" AlwaysCreate="true" />
+  </Target>
+</Project>

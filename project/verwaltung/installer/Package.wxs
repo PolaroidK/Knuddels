@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Feste Installation von MischWerk Verwaltung für alle Benutzer unter Programme\Solvex\Verwaltung. Die eigene
+     Konfiguration unter %LOCALAPPDATA%\de.solvex.verwaltung (bis Version 1.1 %LOCALAPPDATA%\MischWerk\Verwaltung, vom
+     Programm beim ersten Start übernommen) gehört nicht zur Installation und bleibt bei Update und Deinstallation erhalten.
+     Die mitgelieferte Clientverbindung Einrichtung\firebase-client.json ist Teil des Pakets und wird mit ihm ersetzt. -->
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <Package Name="$(var.ProductName)" Manufacturer="$(var.Manufacturer)" Version="$(var.ProductVersion)"
+           UpgradeCode="F02467CD-42BA-473D-9224-E54585AE5C8A" Language="1031" Codepage="1252" Scope="perMachine">
+    <MajorUpgrade DowngradeErrorMessage="Eine neuere Version von [ProductName] ist bereits installiert." />
+    <MediaTemplate EmbedCab="yes" CompressionLevel="high" />
+
+    <Icon Id="AppIcon.ico" SourceFile="$(var.AreaDir)\MischWerk.Verwaltung\Assets\verwaltung.ico" />
+    <Property Id="ARPPRODUCTICON" Value="AppIcon.ico" />
+    <Property Id="ARPNOMODIFY" Value="1" />
+
+    <!-- Übergang vom früheren Inno-Setup (AppId {6F4EA9CC-1261-494E-A768-96AA4B4503CC}): Ausgeliefert wurde es bis
+         Version 1.1 nur für das Konto unter %LOCALAPPDATA%\Programs\MischWerk Verwaltung (Eintrag in HKCU); lokal
+         gebaute Vorabstände 1.2 installierten für alle Benutzer (HKLM, 64 und 32 Bit). Es wird mit seinem eigenen
+         Deinstallationsprogramm still entfernt, damit kein zweiter Eintrag unter „Installierte Apps“ bleibt; die
+         Kontoinstallation unter dem installierenden Konto (Impersonate="yes"). Die erste Phase des
+         Inno-Deinstallationsprogramms kehrt vor dem eigentlichen Entfernen zurück; gewartet wird deshalb, bis sein
+         Eintrag verschwunden ist (höchstens eine Minute). Persönliche Daten bleiben erhalten. -->
+    <StandardDirectory Id="System64Folder" />
+    <Property Id="OLDSETUPKEY" Value="HKLM\Software\Microsoft\Windows\CurrentVersion\Uninstall\{6F4EA9CC-1261-494E-A768-96AA4B4503CC}_is1" />
+    <Property Id="OLDUSERSETUPKEY" Value="HKCU\Software\Microsoft\Windows\CurrentVersion\Uninstall\{6F4EA9CC-1261-494E-A768-96AA4B4503CC}_is1" />
+    <Property Id="OLDSETUPUNINSTALL" Secure="yes">
+      <RegistrySearch Root="HKLM" Key="Software\Microsoft\Windows\CurrentVersion\Uninstall\{6F4EA9CC-1261-494E-A768-96AA4B4503CC}_is1" Name="UninstallString" Type="raw" Bitness="always64" />
+      <RegistrySearch Root="HKLM" Key="Software\Microsoft\Windows\CurrentVersion\Uninstall\{6F4EA9CC-1261-494E-A768-96AA4B4503CC}_is1" Name="UninstallString" Type="raw" Bitness="always32" />
+    </Property>
+    <Property Id="OLDUSERSETUPUNINSTALL" Secure="yes">
+      <RegistrySearch Root="HKCU" Key="Software\Microsoft\Windows\CurrentVersion\Uninstall\{6F4EA9CC-1261-494E-A768-96AA4B4503CC}_is1" Name="UninstallString" Type="raw" />
+    </Property>
+    <CustomAction Id="RemoveOldSetup" Directory="System64Folder" Execute="deferred" Impersonate="no" Return="ignore"
+                  ExeCommand="&quot;[System64Folder]cmd.exe&quot; /d /c &quot;[OLDSETUPUNINSTALL] /VERYSILENT /SUPPRESSMSGBOXES /NORESTART&amp;for /l %i in (1,1,60) do @((reg query &quot;[OLDSETUPKEY]&quot; /reg:64||reg query &quot;[OLDSETUPKEY]&quot; /reg:32||exit /b 0)&gt;nul 2&gt;&amp;1&amp;ping -n 2 127.0.0.1&gt;nul)&quot;" />
+    <CustomAction Id="RemoveOldUserSetup" Directory="System64Folder" Execute="deferred" Impersonate="yes" Return="ignore"
+                  ExeCommand="&quot;[System64Folder]cmd.exe&quot; /d /c &quot;[OLDUSERSETUPUNINSTALL] /VERYSILENT /SUPPRESSMSGBOXES /NORESTART&amp;for /l %i in (1,1,60) do @((reg query &quot;[OLDUSERSETUPKEY]&quot;||exit /b 0)&gt;nul 2&gt;&amp;1&amp;ping -n 2 127.0.0.1&gt;nul)&quot;" />
+    <InstallExecuteSequence>
+      <Custom Action="RemoveOldSetup" After="InstallInitialize" Condition="OLDSETUPUNINSTALL AND NOT REMOVE" />
+      <Custom Action="RemoveOldUserSetup" After="RemoveOldSetup" Condition="OLDUSERSETUPUNINSTALL AND NOT REMOVE" />
+    </InstallExecuteSequence>
+
+    <StandardDirectory Id="ProgramFiles64Folder">
+      <Directory Id="SOLVEXFOLDER" Name="Solvex">
+        <Directory Id="INSTALLFOLDER" Name="Verwaltung" />
+      </Directory>
+    </StandardDirectory>
+    <StandardDirectory Id="ProgramMenuFolder" />
+
+    <!-- Der Publish enthält Programm, .NET-Laufzeit, MischWerk-Verwaltung.ico, Lizenzen\ (DRITTKOMPONENTEN.md,
+         WPF-LICENSE.txt), LICENSE.txt, ThirdPartyNotices.txt und gegebenenfalls Einrichtung\firebase-client.json. -->
+    <ComponentGroup Id="ApplicationFiles" Directory="INSTALLFOLDER">
+      <Component>
+        <File Id="ApplicationExe" Source="$(var.PublishDir)MischWerk.Verwaltung.exe" KeyPath="yes">
+          <Shortcut Id="StartMenuShortcut" Directory="ProgramMenuFolder" Name="MischWerk Verwaltung"
+                    Description="Konten, Rechte und DJ-Zugänge von Radio MischWerk verwalten" WorkingDirectory="INSTALLFOLDER" Advertise="no" />
+        </File>
+      </Component>
+      <Files Include="$(var.PublishDir)**">
+        <Exclude Files="$(var.PublishDir)MischWerk.Verwaltung.exe" />
+      </Files>
+    </ComponentGroup>
+
+    <Feature Id="Main">
+      <ComponentGroupRef Id="ApplicationFiles" />
+    </Feature>
+  </Package>
+</Wix>

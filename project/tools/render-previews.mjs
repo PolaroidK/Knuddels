@@ -9,7 +9,7 @@ import { createRequire } from 'node:module';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
-const require = createRequire(path.join(ROOT, 'project', 'browser-scripts', 'project', 'package.json'));
+const require = createRequire(path.join(ROOT, 'project', 'browser-scripts', 'package.json'));
 const { chromium } = require('playwright');
 
 // Anordnung: row nebeneinander, column untereinander. fit "top" zeigt bei hohen Aufnahmen den oberen Teil.

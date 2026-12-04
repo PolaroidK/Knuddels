@@ -1,6 +1,6 @@
 [CmdletBinding()]
 param(
-    [Parameter(Mandatory)][ValidateSet('live-studio', 'musikredaktion', 'verwaltung')][string]$Area,
+    [Parameter(Mandatory)][ValidateSet('live-studio', 'musikredaktion')][string]$Area,
     [Parameter(Mandatory)][ValidatePattern('^\d+\.\d+(\.\d+)?$')][string]$Version,
     [Parameter(Mandatory)][string]$Title,
     [Parameter(Mandatory)][string]$Installer,
@@ -8,7 +8,7 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 $tag = "$Area/v$Version"
-if ($env:GITHUB_ACTIONS -cne 'true' -or $env:GITHUB_EVENT_NAME -cne 'push' -or
+if ($env:GITHUB_ACTIONS -cne 'true' -or $env:GITHUB_EVENT_NAME -cne 'workflow_dispatch' -or
     $env:GITHUB_REF -cne "refs/tags/$tag" -or !$env:GITHUB_REPOSITORY) {
     throw 'Nur der vorgesehene GitHub-Tag-Lauf darf veröffentlichen.'
 }

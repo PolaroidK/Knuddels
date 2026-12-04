@@ -1,0 +1,14 @@
+# Gemeinsame Android-Plattformwerte aller Produktbereiche.
+# Jeder Android-Build bindet diese Datei als Version Catalog „androidCommon“ ein.
+[versions]
+# Smartphone-App und Smartphone-Module (Android 12)
+minSdk = "31"
+# Wear-OS-App und Module mit Wear-Untergrenze (Wear OS 3)
+wearMinSdk = "30"
+compileSdk = "36"
+compileSdkMinor = "1"
+targetSdk = "36"
+# Java-Sprach- und Bytecodestand der Module
+java = "11"
+# JDK-Toolchain der reinen JVM-Module
+jdk = "21"

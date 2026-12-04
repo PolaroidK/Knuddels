@@ -1,2 +1,0 @@
-# Die Bitmap des Installerassistenten ist binär; alles Übrige regelt die .gitattributes im Repository-Stamm.
-*.bmp binary

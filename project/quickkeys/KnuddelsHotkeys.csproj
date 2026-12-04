@@ -1,0 +1,39 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <ApplicationIcon>src\knuddels_hotkeys\assets\app-quickkeys-wpf.ico</ApplicationIcon>
+    <AssemblyName>KnuddelsQuickKeys</AssemblyName>
+    <RootNamespace>KnuddelsHotkeys</RootNamespace>
+    <AssemblyTitle>Knuddels QuickKeys</AssemblyTitle>
+    <Description>Globale QuickKeys für Knuddels.</Description>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <EnableDefaultPageItems>false</EnableDefaultPageItems>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="src\knuddels_hotkeys\**\*.cs" />
+    <ApplicationDefinition Include="src\knuddels_hotkeys\App.xaml" />
+    <Page Include="src\knuddels_hotkeys\**\*.xaml" Exclude="src\knuddels_hotkeys\App.xaml" />
+    <Resource Include="src\knuddels_hotkeys\assets\app-quickkeys-wpf.png" />
+    <Resource Include="src\knuddels_hotkeys\assets\app-quickkeys-wpf.ico" />
+  </ItemGroup>
+
+  <!-- Die selbständige EXE enthält die .NET- und Windows-Desktop-Laufzeit; deren Lizenztexte aus den tatsächlich
+       aufgelösten Runtime-Packs gehören neben die EXE in die Veröffentlichung und damit in die Installation. -->
+  <Target Name="CopyRuntimeLicenseTexts" AfterTargets="Publish" Condition="'$(SelfContained)' == 'true'">
+    <ItemGroup>
+      <QuickKeysNetRuntimePack Include="@(ResolvedRuntimePack)" Condition="'%(Identity)' == 'Microsoft.NETCore.App.Runtime.$(RuntimeIdentifier)'" />
+      <QuickKeysDesktopRuntimePack Include="@(ResolvedRuntimePack)" Condition="'%(Identity)' == 'Microsoft.WindowsDesktop.App.Runtime.$(RuntimeIdentifier)'" />
+    </ItemGroup>
+    <Error Condition="'@(QuickKeysNetRuntimePack)' == '' or '@(QuickKeysDesktopRuntimePack)' == ''" Text="Gebündelte Runtime-Packs fehlen." />
+    <Copy SourceFiles="%(QuickKeysNetRuntimePack.PackageDirectory)\LICENSE.TXT" DestinationFiles="$(PublishDir)dotnet-LICENSE.TXT" />
+    <Copy SourceFiles="%(QuickKeysNetRuntimePack.PackageDirectory)\THIRD-PARTY-NOTICES.TXT" DestinationFiles="$(PublishDir)dotnet-THIRD-PARTY-NOTICES.TXT" />
+    <Copy SourceFiles="%(QuickKeysDesktopRuntimePack.PackageDirectory)\LICENSE" DestinationFiles="$(PublishDir)windowsdesktop-LICENSE.txt" />
+  </Target>
+</Project>

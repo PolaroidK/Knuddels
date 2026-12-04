@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
     paths:
-      - 'project/android-radio/project/signing/**'
+      - 'project/android-radio/signing/**'
       - '.github/workflows/android-radio-signing-backup.yml'
   workflow_dispatch:
 
@@ -31,7 +31,7 @@ jobs:
       - name: Entschlüsseln, CI-Kopie vergleichen und echte Signierprobe prüfen
         run: |
           set -euo pipefail
-          archive=project/android-radio/project/signing/solvex-release-backup.tar.gpg
+          archive=project/android-radio/signing/solvex-release-backup.tar.gpg
           if [[ ! -f "$archive" ]]; then
             : "${ANDROID_SIGNING_BACKUP_BASE64:?Geschützte Signiersicherung fehlt.}"
             umask 077
@@ -39,7 +39,7 @@ jobs:
             trap 'rm -f -- "$archive"' EXIT
             printf '%s' "$ANDROID_SIGNING_BACKUP_BASE64" | base64 --decode > "$archive"
           fi
-          python3 project/android-radio/project/signing/verify-signing-backup.py --archive "$archive"
+          python3 project/android-radio/signing/verify-signing-backup.py --archive "$archive"
         env:
           ANDROID_SIGNING_BACKUP_BASE64: ${{ secrets.ANDROID_SIGNING_BACKUP_BASE64 }}
           ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}

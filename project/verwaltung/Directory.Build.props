@@ -1,0 +1,22 @@
+<Project>
+  <PropertyGroup>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+    <RuntimeIdentifiers>win-x64</RuntimeIdentifiers>
+    <!-- WPF baut Markup in einem Zwischenprojekt mit Zufallsnamen; es nutzt die Ordner seines Hauptprojekts. -->
+    <OutputProjectName>$([System.Text.RegularExpressions.Regex]::Replace($(MSBuildProjectName), '_[a-z0-9]+_wpftmp$', ''))</OutputProjectName>
+    <BaseOutputPath>$(MSBuildThisFileDirectory)..\..\build\verwaltung\bin\$(OutputProjectName)\</BaseOutputPath>
+    <BaseIntermediateOutputPath>$(MSBuildThisFileDirectory)..\..\build\verwaltung\obj\$(OutputProjectName)\</BaseIntermediateOutputPath>
+    <!-- Versionsstelle und Produktdaten der Releaseablage (Baustein windows-release). -->
+    <Version>1.2</Version>
+    <AssemblyVersion>1.2.0.0</AssemblyVersion>
+    <FileVersion>1.2.0.0</FileVersion>
+    <Product>MischWerk Verwaltung</Product>
+    <ReleaseAsset>MischWerk-Verwaltung-$(Version).msi</ReleaseAsset>
+    <Company>Solvex</Company>
+    <Authors>Solvex</Authors>
+    <Copyright>© Solvex</Copyright>
+  </PropertyGroup>
+</Project>

@@ -1,14 +1,10 @@
 <p align="center">
-  <img src="project/src/client/assets/cat/michascat-coffee.png" alt="MichasCat – Michasecke" width="200">
+  <img src="src/client/assets/cat/michascat-coffee.png" alt="MichasCat – Michasecke" width="200">
 </p>
 
 # Michasecke
-
-<p align="center">
-  <img src="https://img.shields.io/badge/Platform-Knuddels%20UserApp-0079D3" alt="Knuddels UserApp">
-  <img src="https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&amp;logoColor=black" alt="JavaScript">
-  <a href="https://github.com/PolaroidK/Knuddels/actions/workflows/michasecke-ci.yml"><img src="https://github.com/PolaroidK/Knuddels/actions/workflows/michasecke-ci.yml/badge.svg" alt="Michasecke CI"></a>
-</p>
+![Knuddels UserApp](https://img.shields.io/badge/Platform-Knuddels%20UserApp-0079D3) ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black)
+[![Michasecke prüfen](https://github.com/PolaroidK/Knuddels/actions/workflows/michasecke-check.yml/badge.svg?branch=main)](https://github.com/PolaroidK/Knuddels/actions/workflows/michasecke-check.yml)
 
 Die Knuddels-UserApp Michasecke, Version 1.1 / Build 2, ist das digitale Wohnzimmer
 für die Gemeinschaft im Knuddels-Channel `michasecke`. Besucher trinken gemeinsam
@@ -19,7 +15,7 @@ gemeinsamen Repository [Knuddels](../../README.md).
 ## Vorschau
 
 <p align="center">
-  <img src="project/docs/screenshots/wohnzimmer-vorschau.png" alt="Michasecke: gebauter Client mit synthetischem BeispielGast und echter AppRunner-Wohnzimmeraktion" width="820">
+  <img src="docs/screenshots/wohnzimmer-vorschau.png" alt="Michasecke: gebauter Client mit synthetischem BeispielGast und echter AppRunner-Wohnzimmeraktion" width="820">
 </p>
 
 ## Funktionen
@@ -48,8 +44,8 @@ appinterne Update-Neustarts.
 
 1. Den festgelegten Stand beziehen:
    `git clone --branch michasecke/v1.1 --single-branch https://github.com/PolaroidK/Knuddels.git`
-   Danach im Repository-Stamm `npm ci --ignore-scripts --prefix project/michasecke/project` und
-   `npm ci --ignore-scripts --prefix project/emulator/project/Emulator` ausführen.
+   Danach im Repository-Stamm `npm ci --ignore-scripts --prefix project/michasecke` und
+   `npm ci --ignore-scripts --prefix project/emulator/Emulator` ausführen.
 2. Die Installationsberechtigungen und Channel-Zuordnung in der App-Konfiguration
    prüfen. Knuddels-Installationsrechte und FTP-Zugang werden benötigt.
 3. Den geprüften Stand mit `node project/tools/userapp-release.cjs michasecke --publish`
@@ -59,7 +55,7 @@ appinterne Update-Neustarts.
    Verzeichnisebene.
 
 Die lokale Prüfung und ein GitHub-Push führen keinen FTP-Upload aus. Die
-[Entwicklungsanleitung](project/docs/ENTWICKLUNG.md#live-ftp-und-native-aktualisierung)
+[Entwicklungsanleitung](docs/ENTWICKLUNG.md#live-ftp-und-native-aktualisierung)
 beschreibt die vorhandenen Werkzeuge und die gesondert auszulösende Live-Aktualisierung.
 
 ### Persönliche Uploadablage
@@ -70,7 +66,7 @@ bekannte Dokumentablage des jeweiligen Windows-Benutzers. Direkt im App-Ordner l
 alle Dateien und Unterordner aus `build/michasecke/dist/`, ohne zusätzliche `dist`- oder Versionsebene.
 Erst nach vollständigem Pfad-/Größen-/SHA-256-Abgleich entsteht die externe Freigabe
 `<Dokumente>\Releases\Knuddels User Apps\.freigaben\Michasecke.json`.
-Der [Freigabeablauf](project/docs/ENTWICKLUNG.md#persönliche-uploadablage-und-freigabe)
+Der [Freigabeablauf](docs/ENTWICKLUNG.md#persönliche-uploadablage-und-freigabe)
 kann bei aktiv eingerichteter Überwachung eine Übertragung durch MyChannel Deploy auslösen.
 
 ## Erste Schritte
@@ -99,27 +95,27 @@ Repository nicht bestätigt.
 
 Pfade ab `project/michasecke/`:
 
-- `project/config/app.config`: App-Version 1.1 und Installationsmetadaten.
-- `project/src/backend/config.js`: Channel- und Funktionskonfiguration.
+- `config/app.config`: App-Version 1.1 und Installationsmetadaten.
+- `src/backend/config.js`: Channel- und Funktionskonfiguration.
 
 Eine vorhandene lokale FTP-Konfiguration liegt Windows-benutzergebunden unter
 `.local/michasecke/ftp/` im Repository-Stamm (ignoriert) und wird für eine normale
 Projektprüfung nicht benötigt. Den kontrollierten Updateablauf beschreibt
-[Versionierung und Updates](project/docs/UPDATES.md).
+[Versionierung und Updates](docs/UPDATES.md).
 
 ## Entwicklung
 
-Die [Entwicklungsanleitung](project/docs/ENTWICKLUNG.md) beschreibt Einrichtung, Aufbau,
+Die [Entwicklungsanleitung](docs/ENTWICKLUNG.md) beschreibt Einrichtung, Aufbau,
 Build, Prüfungen, Emulator, Version und Release.
 
-- [Architektur](project/docs/ARCHITEKTUR.md) und [API-Referenzen](project/docs/API-REFERENZEN.md)
-- [Plattformvertrag und Berechtigungen](project/docs/PLATTFORM-UND-BERECHTIGUNGEN.md)
-- [Vorschauaufnahme](project/docs/VORSCHAU.md)
-- [Änderungsprotokoll](CHANGELOG.md) und [Versionshinweise](project/docs/RELEASE_NOTES.md)
+- [Architektur](docs/ARCHITEKTUR.md) und [API-Referenzen](docs/API-REFERENZEN.md)
+- [Plattformvertrag und Berechtigungen](docs/PLATTFORM-UND-BERECHTIGUNGEN.md)
+- [Vorschauaufnahme](docs/VORSCHAU.md)
+- [Änderungsprotokoll](CHANGELOG.md) und [Versionshinweise](docs/RELEASE_NOTES.md)
 
 ## Hilfe und Mitwirken
 
-- [Bedienung und Konfiguration](project/docs/BEDIENUNG.md)
+- [Bedienung und Konfiguration](docs/BEDIENUNG.md)
 - [Fehler und Fragen im Issue-Tracker](https://github.com/PolaroidK/Knuddels/issues)
 
 Fehlerberichte sollten nachvollziehbare Schritte nennen und keine echten

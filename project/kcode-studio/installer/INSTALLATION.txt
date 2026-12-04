@@ -1,0 +1,36 @@
+KCode Studio 1.1
+
+Lokaler Windows-Editor für Knuddels-KCode.
+
+1. Oben den Zielkontext wählen, zum Beispiel MyChannel-Thema.
+2. Text im oberen Bereich eingeben, markieren und per Rechtsklick formatieren.
+3. Live-Vorschau und erzeugten KCode prüfen.
+4. Mit „KCode kopieren“ die Ausgabe in das passende Knuddels-Feld übernehmen.
+   „Vorschau als PNG“ exportiert stattdessen ein Bild.
+
+Der Eingabetext erscheint bewusst unformatiert; die Formatierungen bleiben
+im Dokument erhalten. Beim Start ist Bot-Nachricht als Ziel ausgewählt.
+KCode beim Einfügen wird standardmäßig automatisch erkannt.
+
+MyChannel-Thema und Zusatzinfo unterstützen echte Umbrüche und Channelverweise
+wie #CHANNELNAME. Die Grenzen von 250 bzw. 2.000 Zeichen werden angezeigt;
+überschrittene Ausgabe wird nicht abgeschnitten.
+
+Arbeitsstände werden nicht automatisch gespeichert. Den KCode vor dem
+Schließen kopieren und bei Bedarf extern sichern. Ein PNG ist ein Bild.
+Der Editor sendet selbst nichts an Knuddels und baut keine Netzwerkverbindung auf.
+Die tatsächliche Anzeige im Knuddels-Ziel wird nicht live geprüft.
+
+Starten: KCode Studio im Startmenü.
+Deinstallieren: KCode Studio unter den installierten Windows-Apps.
+Die .NET-Laufzeit ist enthalten. Das MSI installiert für alle Benutzer unter
+C:\Program Files\Solvex\KCode Studio und benötigt Administratorrechte.
+
+Anleitung, Downloads und Hilfe (privates Repository, Zugriff erforderlich;
+KCode Studio ist der Bereich project/kcode-studio):
+https://github.com/PolaroidK/Knuddels
+https://github.com/PolaroidK/Knuddels/releases/tag/kcode-studio/v1.1
+https://github.com/PolaroidK/Knuddels/issues
+
+MIT-Lizenz: siehe beiliegende LICENSE.txt.
+Copyright (c) 2026 KCode Studio contributors.

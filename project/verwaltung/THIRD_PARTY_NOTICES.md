@@ -4,7 +4,7 @@ Die Oberfläche verwendet die vom Nutzer bereitgestellten Dateien `verwaltung.ic
 
 Es werden keine zusätzlichen NuGet-Laufzeitpakete verwendet. .NET und WPF stammen von Microsoft. Der selbstständige Publish übernimmt die zugehörigen Laufzeitlizenztexte `LICENSE.txt`, `ThirdPartyNotices.txt` und `Lizenzen/WPF-LICENSE.txt` aus den festgelegten Runtimepaketen; diese bleiben im installierten Programm erhalten.
 
-Der Installer wird mit Inno Setup 6.7.1 von Jordan Russell und Martijn Laan gebaut. Der Compiler ist ein automatisch bezogenes Buildwerkzeug und wird nicht als eigene Projektquelle verteilt. Bezugsweg, Version und SHA-256 stehen in `project/scripts/Prepare-InstallerCompiler.ps1`; die ursprünglichen Copyright- und Webseitenhinweise der Installerengine bleiben erhalten. Die Lizenz des bezogenen Pakets erlaubt Nutzung einschließlich kommerzieller Anwendungen unter ihren genannten Bedingungen. Die Compiler-Lizenztexte bleiben im wiederhergestellten Werkzeugpaket lesbar.
+Das WiX Toolset (`WixToolset.Sdk` 6.0.2 aus NuGet) erstellt das MSI-Paket; es gehört zur Entwicklungsumgebung und wird nicht mitgeliefert.
 
 Bahnschrift und Segoe MDL2 Assets sind vorhandene Windows-Systemschriften und werden nicht als Schriftdateien verteilt. Die Navigationssymbole werden als WPF-Vektorpfade beschrieben. Firebase ist ein externer Dienst; es wird kein Firebase-Server oder Admin-SDK mitgeliefert.
 

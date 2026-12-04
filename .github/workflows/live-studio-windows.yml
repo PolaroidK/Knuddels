@@ -5,22 +5,25 @@ on:
     paths:
       - 'project/live-studio/**'
       - 'project/docs/**'
-      - 'project/android-radio/project/docs/STUDIO-SENDUNGSVERTRAG.md'
-      - 'project/android-radio/project/firebase/test-support/studio-v2*.json'
+      - 'project/android-radio/docs/STUDIO-SENDUNGSVERTRAG.md'
+      - 'project/android-radio/firebase/test-support/studio-v2*.json'
       - 'project/contracts/**'
-      - 'project/android-radio/project/firebase/firestore.rules'
-      - 'project/android-radio/project/firebase/storage.rules'
+      - 'project/android-radio/firebase/firestore.rules'
+      - 'project/android-radio/firebase/storage.rules'
+      - 'project/tools/windows-release/Test-WindowsInstaller.ps1'
       - '.github/workflows/live-studio-windows.yml'
   pull_request:
     paths:
       - 'project/live-studio/**'
       - 'project/docs/**'
-      - 'project/android-radio/project/docs/STUDIO-SENDUNGSVERTRAG.md'
-      - 'project/android-radio/project/firebase/test-support/studio-v2*.json'
+      - 'project/android-radio/docs/STUDIO-SENDUNGSVERTRAG.md'
+      - 'project/android-radio/firebase/test-support/studio-v2*.json'
       - 'project/contracts/**'
-      - 'project/android-radio/project/firebase/firestore.rules'
-      - 'project/android-radio/project/firebase/storage.rules'
+      - 'project/android-radio/firebase/firestore.rules'
+      - 'project/android-radio/firebase/storage.rules'
+      - 'project/tools/windows-release/Test-WindowsInstaller.ps1'
       - '.github/workflows/live-studio-windows.yml'
+  workflow_call:
   workflow_dispatch:
 permissions:
   contents: read
@@ -30,7 +33,7 @@ concurrency:
 jobs:
   windows:
     runs-on: windows-latest
-    timeout-minutes: 45
+    timeout-minutes: 90
     defaults:
       run:
         shell: pwsh
@@ -44,7 +47,7 @@ jobs:
         with:
           node-version: '24'
           cache: npm
-          cache-dependency-path: project/live-studio/project/package-lock.json
+          cache-dependency-path: project/live-studio/package-lock.json
       - uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5.4.0
         with:
           dotnet-version: '10.0.x'
@@ -52,10 +55,10 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
-      - name: Vollständig prüfen und Installer bauen
-        run: ./project/live-studio/project/build.ps1 -OutputDirectory "$PWD/build/live-studio/ci-release"
-      - name: Systeminstallation, App-Start, Update und Deinstallation isoliert prüfen
-        run: ./project/live-studio/project/scripts/Test-Installer.ps1
+      - name: Vollständig prüfen, MSI bauen und gebautes Programmpaket prüfen
+        run: ./project/live-studio/build.ps1
+      - name: MSI bauen, Installation, Update und Deinstallation prüfen (Baustein windows-release)
+        run: ./project/tools/windows-release/Test-WindowsInstaller.ps1 -Bereich live-studio
       - name: Unveränderte Quelldateien bestätigen
         run: |
           $changes = git status --porcelain --untracked-files=normal

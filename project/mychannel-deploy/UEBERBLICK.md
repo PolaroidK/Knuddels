@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="project/src/assets/mychannel_deploy_icon.png" alt="MyChannel Deploy – Upload- und Serversymbol" width="180">
+  <img src="src/assets/mychannel_deploy_icon.png" alt="MyChannel Deploy – Upload- und Serversymbol" width="180">
 </p>
 
 # MyChannel Deploy
@@ -7,7 +7,7 @@
 <p align="center">
   <img src="https://img.shields.io/badge/Windows-x64-0078D6?logo=windows&logoColor=white" alt="Windows x64">
   <img src="https://img.shields.io/badge/.NET_10-WPF-512BD4?logo=dotnet&logoColor=white" alt=".NET 10 / WPF">
-  <a href="https://github.com/PolaroidK/Knuddels/actions/workflows/mychannel-deploy-windows.yml"><img src="https://github.com/PolaroidK/Knuddels/actions/workflows/mychannel-deploy-windows.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/PolaroidK/Knuddels/actions/workflows/mychannel-deploy-windows.yml"><img src="https://github.com/PolaroidK/Knuddels/actions/workflows/mychannel-deploy-windows.yml/badge.svg?branch=main" alt="MyChannel Deploy prüfen"></a>
 </p>
 
 MyChannel Deploy ist eine Windows-App für Betreiber von Knuddels-UserApps und ein
@@ -19,7 +19,7 @@ Das Dashboard zeigt Überwachung und letzte Bereitstellungen je App.
 ## Vorschau
 
 <p align="center">
-  <img src="project/docs/screenshots/dashboard-beispiel.png" alt="Echte WPF-Oberfläche mit fünf synthetischen App-Zuordnungen und umbrochenem Bereitstellungsverlauf" width="820">
+  <img src="docs/screenshots/dashboard-beispiel.png" alt="Echte WPF-Oberfläche mit fünf synthetischen App-Zuordnungen und umbrochenem Bereitstellungsverlauf" width="820">
 </p>
 
 ## Funktionen
@@ -35,23 +35,26 @@ Das Dashboard zeigt Überwachung und letzte Bereitstellungen je App.
 ## Voraussetzungen und Installation
 
 Benötigt werden **Windows x64** sowie eigene vollständige FTP-Zugangsdaten.
-Die .NET-Laufzeit ist im Setup enthalten. Python und das .NET-SDK werden nur
-für den Eigenbau benötigt. Das Setup benötigt Administratorrechte und richtet
-Startmenü, Desktop-Verknüpfung sowie den Anmeldestart im Infobereich ein.
+Die .NET-Laufzeit ist im Installer enthalten. Python und das .NET-SDK werden nur
+für den Eigenbau benötigt. Der Installer (MSI) benötigt Administratorrechte,
+installiert für alle Benutzer nach `C:\Program Files\Solvex\MyChannel Deploy`
+und richtet Startmenü, Desktop-Verknüpfung sowie den Anmeldestart im
+Infobereich ein. Ein früheres Setup bis Version 1.1 entfernt er dabei still;
+Profile und Verlauf bleiben erhalten.
 
 [MyChannel-Deploy-Setup.exe aus dem Release 1.1 herunterladen](https://github.com/PolaroidK/Knuddels/releases/download/mychannel-deploy/v1.1/MyChannel-Deploy-Setup.exe)
 (Release-Seite: [mychannel-deploy/v1.1](https://github.com/PolaroidK/Knuddels/releases/tag/mychannel-deploy/v1.1)).
+Ab Version 1.2 heißt die Auslieferung `MyChannel-Deploy-<Version>.msi`.
 Das Repository ist privat; der Download benötigt ein berechtigtes GitHub-Konto.
 Der Installer enthält keine FTP-Konten; eigene Profile werden nach der
 Installation lokal eingerichtet oder aus der privaten Quelle übernommen.
-Die Ausgabe heißt lokal `build/mychannel-deploy/dist/MyChannel Deploy Setup.exe`
-(im Repository-Stamm), im Release `MyChannel-Deploy-Setup.exe`. Die Anwendung
-ist bisher nicht Authenticode-signiert.
+Die Ausgabe liegt lokal unter `build/mychannel-deploy/dist/MyChannel-Deploy-<Version>.msi`
+(im Repository-Stamm). Der Installer ist bisher nicht Authenticode-signiert.
 
 ## Erste Schritte
 
 1. **ftp.md importieren** öffnen und die eigene private Quelldatei wählen.
-   Die [Vorlage](project/docs/ftp.example.md) zeigt das Format.
+   Die [Vorlage](contracts/ftp.example.md) zeigt das Format.
 2. Projekt und zugehörigen Zugang prüfen. Unvollständige Zugänge bleiben als
    Einrichtungsfälle sichtbar. **Quelle pausiert übernehmen** speichert den
    Stand ohne Verbindung oder Upload.
@@ -73,8 +76,10 @@ sichtbar und wird erneut abgeglichen. Ein Upload startet die Knuddels-App nicht.
 
 ## Konfiguration und Daten
 
-Profile und Zuordnungen werden unter `%LOCALAPPDATA%\MyChannel Deploy` mit
-Windows-DPAPI für das aktuelle Konto geschützt. Die ausgewählte `ftp.md` bleibt
+Profile und Zuordnungen werden unter `%LOCALAPPDATA%\de.solvex.mychanneldeploy` mit
+Windows-DPAPI für das aktuelle Konto geschützt. Ab Version 1.2 übernimmt der
+erste Start den bisherigen Ordner `%LOCALAPPDATA%\MyChannel Deploy` geprüft
+und entfernt ihn danach; der Installer ersetzt den alten Autostart-Eintrag. Die ausgewählte `ftp.md` bleibt
 eine private Klartextquelle und benötigt passende Zugriffsrechte. Sie gehört
 in keine Veröffentlichung. Gleichnamige widersprüchliche Konten und doppelte
 Konto-/Zielzuordnungen blockieren die Übernahme.
@@ -87,8 +92,9 @@ verschlüsselt aber nicht die FTP-Verbindung.
 
 ## Entwicklung
 
-Aus einem frischen Klon unter Windows werden **.NET-10-SDK**, **Python 3.14** und
-**Inno Setup 6** benötigt. Es werden keine privaten Build-Secrets benötigt.
+Aus einem frischen Klon unter Windows werden **.NET-10-SDK** und **Python 3.14**
+benötigt; das WiX-Toolset kommt als NuGet-SDK über `dotnet`. Es werden keine
+privaten Build-Secrets benötigt.
 
 ```powershell
 git clone https://github.com/PolaroidK/Knuddels.git
@@ -96,32 +102,33 @@ cd Knuddels
 ```
 
 Für einen festgelegten Stand zusätzlich `--branch mychannel-deploy/v1.1`.
-Die Quellen liegen unter `project/mychannel-deploy/project/`; alle Befehle
+Die Quellen liegen unter `project/mychannel-deploy/`; alle Befehle
 gelten aus dem Repository-Stamm, temporäre Ausgaben entstehen ausschließlich
 unter `build/mychannel-deploy/`:
 
 ```powershell
-dotnet run --project project/mychannel-deploy/project/src/MyChannelDeploy.csproj
-python project/mychannel-deploy/project/tools/build_exe.py
-python project/mychannel-deploy/project/tools/build_exe.py --verify-release
+dotnet run --project project/mychannel-deploy/src/MyChannelDeploy.csproj
+python project/mychannel-deploy/tools/build_exe.py
+python project/mychannel-deploy/tools/build_exe.py --verify-release
+dotnet build project/mychannel-deploy/installer/MyChannelDeploy.Installer.wixproj -c Release -p:Version=1.2
 ```
 
 Die App beim Entwickeln mit echten gespeicherten Zuordnungen startet deren
 vorhandene Überwachung. Für eine isolierte Vorschau ohne Benutzerprofil
-([Aufnahmeweg](project/docs/VORSCHAU.md)) gilt:
+([Aufnahmeweg](docs/VORSCHAU.md)) gilt:
 
 ```powershell
-python project/mychannel-deploy/project/tools/capture_preview.py
+python project/mychannel-deploy/tools/capture_preview.py
 ```
 
-[Entwicklung, Prüfungen und Auslieferung](project/docs/ENTWICKLUNG.md) beschreibt
+[Entwicklung, Prüfungen und Auslieferung](docs/ENTWICKLUNG.md) beschreibt
 sämtliche Prüfbefehle, Ausgabeorte und die sichere Veröffentlichung.
 
 ## Hilfe und Mitwirken
 
-- [Bedienung und Fehlerhilfe](project/docs/BEDIENUNG.md)
-- [Importformat und Zuordnungen](project/docs/PROJEKTIMPORT.md)
-- [Architektur und Freigabevertrag](project/docs/ARCHITEKTUR.md)
+- [Bedienung und Fehlerhilfe](docs/BEDIENUNG.md)
+- [Importformat und Zuordnungen](docs/PROJEKTIMPORT.md)
+- [Architektur und Freigabevertrag](docs/ARCHITEKTUR.md)
 - [Änderungen](CHANGELOG.md)
 - [Fehler melden oder Beiträge abstimmen](https://github.com/PolaroidK/Knuddels/issues)
 

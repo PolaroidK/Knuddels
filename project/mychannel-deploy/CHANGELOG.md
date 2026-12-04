@@ -1,9 +1,13 @@
 # Änderungen
 
-## Noch nicht veröffentlicht
+## Version 1.2 – 4. Dezember 2026
 
-- `.gitignore` und `.gitattributes` des Bereichs enthalten nur noch bereichseigene Ergänzungen (`*.v1`, `*.bmp binary`); alles Übrige regeln die Stammdateien.
-- Entwicklungswerkzeuge und Tests löschen eigene Arbeitsdaten, Prüfordner und ersetzte Vorschaubilder direkt; `project/tools/recycle.py` ist durch `project/tools/remove_path.py` ersetzt, Pfadgrenzen und Verknüpfungsschutz bleiben erhalten.
+- Solvex-Identität: Hersteller und Installer-Herausgeber sind „Solvex“, die technische Kennung ist `de.solvex.mychanneldeploy` (Programmdatenordner `%LOCALAPPDATA%\de.solvex.mychanneldeploy`, Instanz- und Importsperre, Autostart-Wert). Der erste Start übernimmt den bisherigen Ordner `%LOCALAPPDATA%\MyChannel Deploy` vollständig und SHA-256-geprüft und entfernt ihn erst danach; der Installer entfernt den alten Autostart-Wert „MyChannel Deploy“. Der Freigabe-Ablageort `<Dokumente>\Releases\Knuddels User Apps` bleibt unverändert.
+- Neuer Installationsordner `C:\Program Files\Solvex\MyChannel Deploy` (bisher `C:\Program Files\MyChannel Deploy`). Der Installer entfernt das bisherige Setup vor dem Kopieren still über seinen Uninstall-Eintrag; der Autostart-Wert zeigt danach auf den neuen Ort, Profile und Verlauf bleiben erhalten.
+- Windows-Installer ist ein MSI (WiX-Toolset `WixToolset.Sdk/6.0.2` aus NuGet, `installer/MyChannelDeploy.Installer.wixproj`) statt Inno Setup: Installation für alle Benutzer, Hersteller Solvex, Aktualisierung per MajorUpgrade, Auslieferung als `MyChannel-Deploy-<Version>.msi` statt `MyChannel-Deploy-Setup.exe`. Das Inno-Setup bis Version 1.1 wird beim Installieren still entfernt. Für den Eigenbau ist Inno Setup nicht mehr nötig; `tools/mychannel_deploy.iss` und das Assistentenbild sind entfallen. Die CI prüft den Installer zusätzlich mit der Installer-Abnahme des Bausteins windows-release.
+- Die innere `project/`-Ebene ist aufgelöst; Quellen, Tests, Werkzeuge und Anleitungen liegen direkt in der Bereichswurzel, die Vorlage der privaten `ftp.md` unter `contracts/ftp.example.md`. Prüf- und Releaseweg laufen weiter über `mychannel-deploy-windows.yml`; der Tag-Lauf übernimmt den Installer aus dem Main-Lauf desselben Workflows.
+- `.gitignore` des Bereichs enthält nur noch bereichseigene Ergänzungen (`*.v1`); die bereichseigene `.gitattributes` ist entfallen, `*.bmp binary` und alles Übrige regeln die Stammdateien.
+- Entwicklungswerkzeuge und Tests löschen eigene Arbeitsdaten, Prüfordner und ersetzte Vorschaubilder direkt; `tools/recycle.py` ist durch `tools/remove_path.py` ersetzt, Pfadgrenzen und Verknüpfungsschutz bleiben erhalten.
 
 ## Version 1.1 – 1. Dezember 2026
 

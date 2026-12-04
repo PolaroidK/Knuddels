@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Feste Installation von KCode Studio für alle Benutzer unter Programme\Solvex\KCode Studio. KCode Studio speichert
+     keine Nutzerdaten; Update und Deinstallation betreffen nur den Programmordner und die Startmenüverknüpfung. -->
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <Package Name="$(var.ProductName)" Manufacturer="Solvex" Version="$(var.ProductVersion)"
+           UpgradeCode="F07EDAD1-FC94-47D1-B037-9E3AE85AFDA8" Language="1031" Codepage="1252" Scope="perMachine">
+    <MajorUpgrade DowngradeErrorMessage="Eine neuere Version von [ProductName] ist bereits installiert." />
+    <MediaTemplate EmbedCab="yes" CompressionLevel="high" />
+
+    <Icon Id="AppIcon.ico" SourceFile="$(var.AreaDir)\assets\kcode-studio.ico" />
+    <Property Id="ARPPRODUCTICON" Value="AppIcon.ico" />
+    <Property Id="ARPNOMODIFY" Value="1" />
+
+    <!-- Übergang vom früheren Inno-Setup (bis Version 1.0 unter Programme\KCode Studio, AppId
+         {F11345C7-B0C6-431A-8D20-0DECD0594C78}): Es wird mit seinem eigenen Deinstallationsprogramm still entfernt, damit
+         kein zweiter Eintrag unter „Installierte Apps“ bleibt. Ausgeliefert wurde es für alle Benutzer (HKLM, 64-Bit-Ansicht);
+         gesucht wird zusätzlich in der 32-Bit-Ansicht und in HKCU, weil das Setup per /CURRENTUSER auch nur für das Konto
+         installieren konnte. Die erste Phase des Inno-Deinstallationsprogramms kehrt vor dem eigentlichen Entfernen
+         zurück; gewartet wird deshalb, bis sein Eintrag verschwunden ist (höchstens eine Minute), damit es die
+         gleichnamige neue Startmenüverknüpfung nicht nachträglich löscht. Nutzerdaten gibt es nicht; die Registry wird
+         nur gelesen. -->
+    <StandardDirectory Id="System64Folder" />
+    <Property Id="OLDSETUPKEY" Value="HKLM\Software\Microsoft\Windows\CurrentVersion\Uninstall\{F11345C7-B0C6-431A-8D20-0DECD0594C78}_is1" />
+    <Property Id="OLDUSERSETUPKEY" Value="HKCU\Software\Microsoft\Windows\CurrentVersion\Uninstall\{F11345C7-B0C6-431A-8D20-0DECD0594C78}_is1" />
+    <Property Id="OLDSETUPUNINSTALL" Secure="yes">
+      <RegistrySearch Root="HKLM" Key="Software\Microsoft\Windows\CurrentVersion\Uninstall\{F11345C7-B0C6-431A-8D20-0DECD0594C78}_is1" Name="UninstallString" Type="raw" Bitness="always64" />
+      <RegistrySearch Root="HKLM" Key="Software\Microsoft\Windows\CurrentVersion\Uninstall\{F11345C7-B0C6-431A-8D20-0DECD0594C78}_is1" Name="UninstallString" Type="raw" Bitness="always32" />
+    </Property>
+    <Property Id="OLDUSERSETUPUNINSTALL" Secure="yes">
+      <RegistrySearch Root="HKCU" Key="Software\Microsoft\Windows\CurrentVersion\Uninstall\{F11345C7-B0C6-431A-8D20-0DECD0594C78}_is1" Name="UninstallString" Type="raw" />
+    </Property>
+    <CustomAction Id="RemoveOldSetup" Directory="System64Folder" Execute="deferred" Impersonate="no" Return="ignore"
+                  ExeCommand="&quot;[System64Folder]cmd.exe&quot; /d /c &quot;[OLDSETUPUNINSTALL] /VERYSILENT /SUPPRESSMSGBOXES /NORESTART&amp;for /l %i in (1,1,60) do @((reg query &quot;[OLDSETUPKEY]&quot; /reg:64||reg query &quot;[OLDSETUPKEY]&quot; /reg:32||exit /b 0)&gt;nul 2&gt;&amp;1&amp;ping -n 2 127.0.0.1&gt;nul)&quot;" />
+    <CustomAction Id="RemoveOldUserSetup" Directory="System64Folder" Execute="deferred" Impersonate="yes" Return="ignore"
+                  ExeCommand="&quot;[System64Folder]cmd.exe&quot; /d /c &quot;[OLDUSERSETUPUNINSTALL] /VERYSILENT /SUPPRESSMSGBOXES /NORESTART&amp;for /l %i in (1,1,60) do @((reg query &quot;[OLDUSERSETUPKEY]&quot;||exit /b 0)&gt;nul 2&gt;&amp;1&amp;ping -n 2 127.0.0.1&gt;nul)&quot;" />
+    <InstallExecuteSequence>
+      <Custom Action="RemoveOldSetup" After="InstallInitialize" Condition="OLDSETUPUNINSTALL AND NOT REMOVE" />
+      <Custom Action="RemoveOldUserSetup" After="RemoveOldSetup" Condition="OLDUSERSETUPUNINSTALL AND NOT REMOVE" />
+    </InstallExecuteSequence>
+
+    <StandardDirectory Id="ProgramFiles64Folder">
+      <Directory Id="SOLVEXFOLDER" Name="Solvex">
+        <Directory Id="INSTALLFOLDER" Name="KCode Studio" />
+      </Directory>
+    </StandardDirectory>
+    <StandardDirectory Id="ProgramMenuFolder" />
+
+    <!-- Dateien wie im früheren Setup: Ein-Datei-EXE mit Laufzeit, Offline-Kurzanleitung als README.txt, MIT-Lizenz
+         als LICENSE.txt sowie die Lizenz- und Drittherstellerhinweise der gebündelten .NET- und WPF-Laufzeit. -->
+    <Feature Id="Application" Title="KCode Studio">
+      <Component Id="Application" Directory="INSTALLFOLDER">
+        <File Id="ApplicationExe" Source="$(var.PublishDir)KCode-Studio.exe" KeyPath="yes">
+          <Shortcut Id="StartMenuShortcut" Directory="ProgramMenuFolder" Name="KCode Studio"
+                    Description="Lokaler Editor für Knuddels-KCode" WorkingDirectory="INSTALLFOLDER" Advertise="no" />
+        </File>
+      </Component>
+      <File Directory="INSTALLFOLDER" Name="README.txt" Source="$(var.AreaDir)\installer\INSTALLATION.txt" />
+      <File Directory="INSTALLFOLDER" Name="LICENSE.txt" Source="$(var.AreaDir)\LICENSE" />
+      <File Directory="INSTALLFOLDER" Source="$(var.PublishDir)dotnet-LICENSE.TXT" />
+      <File Directory="INSTALLFOLDER" Source="$(var.PublishDir)dotnet-THIRD-PARTY-NOTICES.TXT" />
+      <File Directory="INSTALLFOLDER" Source="$(var.PublishDir)windowsdesktop-LICENSE.txt" />
+    </Feature>
+  </Package>
+</Wix>

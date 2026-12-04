@@ -22,7 +22,9 @@
 - Sechs aktuelle Aufnahmen zeigen Startseite, Team, Wunschbox, Sendeplan, Historie und Chartstürmer. Sie entstehen mit künstlichen Beispieldaten im unsichtbaren Android-Emulator und werden platzsparend als WEBP mitgeliefert.
 - Die Wear-OS-Begleitapp enthält ebenfalls den aktuellen Changelog und das gemeinsame Store-Icon. Die Smartphone-Beschreibung und ihre Bilder werden nicht ungefragt durch Watch-Inhalte ersetzt.
 
-## Version 1.0 / Build 1 – 18. November 2026 – AutoDJ-Anzeige
+## Version 1.0 – 18. November 2026 – AutoDJ-Anzeige
+
+Build 1.
 
 - Homepage und Android zeigen bei bestätigtem AutoDJ automatisch „MischWerk am Pult“, auch ohne aktuellen Studio-Moderationsstatus. Der eigene frische Sendeservernachweis ersetzt weder eine bestätigte Studiomoderation noch die Wunschboxfreigabe.
 - HTML, JavaScript und CSS vor erneuter Verwendung mit dem Server abgleichen; Inhaltskennungen am Homepage-Einstieg und Stationsmodul umgehen bisherige Browserkopien nach dem Neuladen.
@@ -76,14 +78,18 @@
 - Ungenutzten Encoder-Schreibendpunkt `publishCurrentTrack` einschließlich Cloud-Run-Dienst und alter Aufruferfreigabe auf ausdrücklichen Nutzerauftrag entfernt. Die übrigen 27 Functions bleiben unverändert; Titel-Leseverträge und bestehende Apps bleiben kompatibel.
 - Alle sechs Wunschaktionen laut Nutzer live abgenommen; gemeinsame Firebase-Dokumentation in den drei Repositories nachgeführt. Diese anschließende Bereinigung ist noch nicht auf GitHub veröffentlicht.
 
-## Version 1.0 / Build 1 – Starter mit gemeinsamem Firebase und Wunschregie
+## Version 1.0 – 1. Dezember 2026 – Starter mit gemeinsamem Firebase und Wunschregie
+
+Build 1. Der ursprüngliche Eintrag trug kein Datum; das Datum ist das der Übernahme ins Repository laut Git.
 
 - Geschützte zentrale DJ-Nick-Zuordnung und sechs bidirektionale Wunschaktionen über den vorhandenen signierten Knuddels-Kanal. Aktuelle Sitzung, Zuordnungsrevision, erwarteter Wunschstand, Auftragsfrist und dauerhafte Quittung werden geprüft. Native Ankunftsreihenfolge bleibt erhalten.
 - Gemeinsame Firestore-Regeln und siebentägige TTL für private Wunschauftragsbelege. Die drei alten Desktop-Functions und ungenutztes projektübergreifendes Routing sind gezielt entfernt; Rollen und bestehende Secrets bleiben erhalten.
 - Herkunft und Anzeigenamen bleiben zwischen Web, Android, Knuddels und Studio erhalten. Bestätigte native Quittung und aktuelle Wunschprojektion werden gemeinsam geprüft; Rückmeldungen werden nicht vor dem dauerhaften Fachcommit als Erfolg ausgegeben.
 - Die gemeinsamen Projekt- und Schnittstellenbeschreibungen dokumentieren den tatsächlichen Datenweg. Annahme und Abschluss wurden zusätzlich mit dem aktuellen Studio live geprüft. Kürzerer Knuddels-Takt und erweitertes Sendeplan-Vorladen bleiben ein separater Auftrag.
 
-## Version 1.0 / Build 1 – Bisheriger lokaler Quellstand
+## Version 1.0 – 1. Dezember 2026 – Bisheriger lokaler Quellstand
+
+Build 1. Der ursprüngliche Eintrag trug kein Datum; das Datum ist das der Übernahme ins Repository laut Git.
 
 - Wear: vollständiges Vinyl und sichere mittige Titelanzeige; eigene wischbare Seiten für Status, Programm und Wunsch. Große Schrift, Motivgrenzen und Textüberläufe werden auf einer runden Wear-OS-Instanz geprüft.
 
@@ -94,12 +100,14 @@
 - Kompakter nativer Vinylplayer mit Titel-/Interpretlauftext, Timer und größerem Informationsdialog für Titel, Interpret, Sendung und Moderation.
 - Sichtbaren Lautstärkeregler entfernt; internen App-Startpegel auf 100 Prozent gesetzt. Gerätelautstärke und Timer-Ausblendung erhalten.
 - Gemeinsame hellere Bühne für Homepage, Android-Startszene und Startseite; natürliche Texthöhe und ausgeglichener Freiraum in Android, bündige Text-/Bildspalten am PC.
-- Gemeinsame Originalressourcen unter `project/assets/` geordnet; technische Kopien und Lizenzen nachvollziehbar zugeordnet. Nicht mehr verwendete native Bausteine und Ressourcenkopien in den Papierkorb verschoben.
+- Gemeinsame Originalressourcen unter `assets/` geordnet; technische Kopien und Lizenzen nachvollziehbar zugeordnet. Nicht mehr verwendete native Bausteine und Ressourcenkopien in den Papierkorb verschoben.
 - Wear-Steuerung bei getrennter oder unbekannter Handyverbindung gesperrt, Wiederverbindung und kleine Ansichten gesondert geprüft.
 - Android-CI-Artefakte auf einen Tag begrenzt und eine automatische, getestete Bereinigung mit Schutz laufender Übergaben ergänzt. GitHub-Ausführung bleibt separat offen.
 - Die neue Bühne und ihre Homepage-Anordnung wurden auf ausdrücklichen Auftrag über Hosting veröffentlicht. Dieser Quellstand ist noch kein neuer APK-Release.
 
-## Version 1.0 / Build 1 – 5. November 2026 – Starter-Vorabversion
+## Version 1.0 – 5. November 2026 – Starter-Vorabversion
+
+Build 1.
 
 - Nativer Handyplayer mit Media3, Mediensteuerung, Senderstatus, Titelanzeige und begrenzter Titelhistorie.
 - Wear-OS-Begleitapp zur Fernsteuerung und Zustandsanzeige des Handyplayers.

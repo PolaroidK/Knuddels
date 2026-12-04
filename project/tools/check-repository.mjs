@@ -8,7 +8,6 @@ import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { checkTestLayout, PLAN_FILE } from './testing/test-plan.cjs';
-import { areaPaths } from './testing/paths.cjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const failures = [];
@@ -105,12 +104,12 @@ if (rules) {
     if (area.includes_descendants !== true) fail(`area_rules ${area.scope}: includes_descendants muss true sein.`);
     checkSections(`area_rules ${area.scope}`, area.sections);
     if (!Array.isArray(area.sections) || !area.sections.length) fail(`area_rules ${area.scope}: sections fehlen.`);
-    else if (area.sections[0].title !== 'Bereich, Struktur und Auslieferung') {
-      fail(`area_rules ${area.scope}: erster Abschnitt muss „Bereich, Struktur und Auslieferung“ heißen.`);
+    else if (area.sections[0].title !== 'Bereich und Auslieferung') {
+      fail(`area_rules ${area.scope}: erster Abschnitt muss „Bereich und Auslieferung“ heißen.`);
     }
     if (!fs.existsSync(at(area.scope)) || !fs.statSync(at(area.scope)).isDirectory()) fail(`Bereichswurzel ${area.scope} fehlt.`);
   }
-  const shared = new Set(['api', 'assets', 'tools', 'docs', 'contracts']);
+  const shared = new Set(['assets', 'contracts', 'docs', 'extern', 'gradle', 'tools']);
   for (const entry of fs.readdirSync(at('project'), { withFileTypes: true })) {
     if (entry.isDirectory() && !shared.has(entry.name) && !areas.includes(entry.name)) {
       fail(`project/${entry.name} ist weder Bereich mit area_rules-Eintrag noch ein festgelegter gemeinsamer Ort.`);
@@ -132,11 +131,12 @@ for (const file of own.filter(file => /(^|\/)agents?-rules\.json$/.test(file) &&
 for (const file of own.filter(file => /^project\/[^/]+\/.*(^|\/)\.github(\/|$)/.test(file))) fail(`Bereichseigene .github-Dateien sind nicht erlaubt: ${file}`);
 
 // Stammdateien
-const allowedStem = new Set(['README.md', 'AGENTS.md', 'agent-rules.json', '.gitignore', '.gitattributes', '.gitmodules', '.github', 'project']);
+const allowedStem = new Set(['README.md', 'AGENTS.md', 'agent-rules.json', 'SECURITY.md', '.gitignore', '.gitattributes', '.editorconfig',
+  '.gitmodules', '.github', 'project']);
 for (const name of new Set(own.map(file => file.split('/')[0]))) {
   if (!allowedStem.has(name)) fail(`Nicht erlaubter Eintrag im Repository-Stamm: ${name}`);
 }
-for (const required of ['README.md', 'AGENTS.md', 'agent-rules.json', '.gitignore', '.gitattributes', '.gitmodules']) {
+for (const required of ['README.md', 'AGENTS.md', 'agent-rules.json', '.gitignore', '.gitattributes', '.editorconfig', '.gitmodules']) {
   if (!tracked.has(required)) fail(`Pflichtdatei im Stamm fehlt oder ist ignoriert: ${required}`);
 }
 
@@ -152,11 +152,11 @@ for (const area of areas) {
   }
 }
 
-// Die Knuddels-Signaturreferenzen liegen genau einmal unter project/api/referenz.
+// Die Knuddels-Signaturreferenzen liegen genau einmal unter project/extern/referenz.
 const API_REFERENCES = ['knuddels-userapp-backend-api.js', 'knuddels-webapp-frontend-api.js'];
 for (const name of API_REFERENCES) {
-  if (!tracked.has(`project/api/referenz/${name}`)) fail(`Gemeinsame API-Referenz fehlt: project/api/referenz/${name}`);
-  for (const file of own.filter(entry => exists(entry) && path.posix.basename(entry) === name && entry !== `project/api/referenz/${name}`)) {
+  if (!tracked.has(`project/extern/referenz/${name}`)) fail(`Gemeinsame API-Referenz fehlt: project/extern/referenz/${name}`);
+  for (const file of own.filter(entry => exists(entry) && path.posix.basename(entry) === name && entry !== `project/extern/referenz/${name}`)) {
     fail(`Kopie der gemeinsamen API-Referenz: ${file}`);
   }
 }
@@ -171,7 +171,7 @@ const OVERVIEW_EXTRA = { 'android-radio': ['Beschreibung'] };
 // Fachdokumente je Objekt mit stabiler Kennung.
 const DOC_FOLDERS = new Set(['screenshots', 'games', 'game-prompts']);
 for (const area of areas) {
-  const docs = `project/${area}/project/docs/`;
+  const docs = `project/${area}/docs/`;
   if (!tracked.has(`${docs}ENTWICKLUNG.md`)) fail(`${docs}ENTWICKLUNG.md fehlt oder ist nicht im Bestand.`);
   if (!exists(`project/${area}/CHANGELOG.md`)) fail(`project/${area}/CHANGELOG.md fehlt.`);
   else {
@@ -189,18 +189,18 @@ for (const area of areas) {
     const first = read(`${docs}RELEASE_NOTES.md`).replace(/^﻿/, '').split(/\r?\n/, 1)[0];
     if (/^#/.test(first) || !/\d+\.\d+/.test(first)) fail(`${docs}RELEASE_NOTES.md: erste Zeile nennt Produkt und Version ohne Überschrift, gefunden: „${first}“.`);
   }
-  // Keine Startdateien: Der Quellstart steht als Befehl in ENTWICKLUNG.md.
-  for (const name of fs.readdirSync(at(`project/${area}`)).filter(name => /\.(?:cmd|bat)$/i.test(name))) {
+  // Keine Startdateien: Der Quellstart steht als Befehl in ENTWICKLUNG.md. Der Gradle-Wrapper ist zulässig.
+  for (const name of fs.readdirSync(at(`project/${area}`)).filter(name => /\.(?:cmd|bat)$/i.test(name) && name !== 'gradlew.bat')) {
     fail(`project/${area}/${name}: keine Startdateien in der Bereichswurzel; den Quellstart in ENTWICKLUNG.md beschreiben.`);
   }
   for (const file of own.filter(entry => entry.startsWith(`project/${area}/`) && exists(entry))) {
     const name = path.posix.basename(file);
     if (FORBIDDEN_DOCS.test(name)) fail(`Uneinheitlicher Dokumentname: ${file}`);
     if (name === 'CHANGELOG.md' && file !== `project/${area}/CHANGELOG.md`) fail(`CHANGELOG.md gehört in die Bereichswurzel: ${file}`);
-    if (name === 'RELEASE_NOTES.md' && file !== `${docs}RELEASE_NOTES.md`) fail(`RELEASE_NOTES.md gehört nach project/docs/: ${file}`);
+    if (name === 'RELEASE_NOTES.md' && file !== `${docs}RELEASE_NOTES.md`) fail(`RELEASE_NOTES.md gehört nach ${docs}: ${file}`);
     if (!file.startsWith(docs)) continue;
     const rest = file.slice(docs.length).split('/');
-    if (rest.length > 1 && !DOC_FOLDERS.has(rest[0])) fail(`Unterordner in project/docs/ ist nicht vorgesehen: ${file}`);
+    if (rest.length > 1 && !DOC_FOLDERS.has(rest[0])) fail(`Unterordner in ${docs} ist nicht vorgesehen: ${file}`);
     if (rest.length === 1 && name.endsWith('.md') && !DOC_NAME.test(name) && !name.endsWith('.example.md')) fail(`Dokumentname entspricht nicht dem Schema: ${file}`);
   }
   if (!exists(`project/${area}/UEBERBLICK.md`)) continue;
@@ -228,21 +228,27 @@ for (const entry of git('ls-files', '--eol', '-z').split('\0').filter(Boolean)) 
   if (index === 'crlf' || index === 'mixed') fail(`${file}: versionierte Textdatei mit ${index === 'crlf' ? 'CRLF' : 'gemischten Zeilenenden'} im Index; laut .gitattributes normalisiert einchecken (git add --renormalize).`);
 }
 
-// Gemeinsames Testmodell: Bereiche mit tests/testplan.json folgen Stufenordnern, Testplan und einheitlichen npm-Skripten.
-// Bereiche ohne Testplan sind noch nicht umgestellt und bleiben hier unberührt.
+// Gemeinsames Testmodell: npm-Bereiche mit testplan.json in der Bereichswurzel folgen Stufenordnern, Testplan und
+// einheitlichen npm-Skripten. Bereiche ohne Testplan sind noch nicht umgestellt und bleiben hier unberührt.
 const testAreas = [];
 for (const area of areas) {
-  let projectRoot = null;
-  try { projectRoot = areaPaths(area, { root: ROOT }).projectRoot; } catch { continue; }
-  if (!projectRoot || !fs.existsSync(path.join(projectRoot, 'tests', PLAN_FILE))) continue;
+  if (!exists(`project/${area}/${PLAN_FILE}`)) continue;
+  // npm-Paket des Bereichs: die flache Bereichswurzel oder ihr einziger direkter Unterordner mit package.json
+  // (mischwerk/userapp). Die Suche von areaPaths im Baustein npm-tests kennt nur die frühere innere project/-Ebene.
+  const areaRoot = at(`project/${area}`);
+  const packages = fs.existsSync(path.join(areaRoot, 'package.json')) ? [areaRoot]
+    : fs.readdirSync(areaRoot, { withFileTypes: true })
+      .filter(entry => entry.isDirectory() && fs.existsSync(path.join(areaRoot, entry.name, 'package.json')))
+      .map(entry => path.join(areaRoot, entry.name));
+  if (packages.length !== 1) { fail(`project/${area}: kein eindeutiges npm-Arbeitsverzeichnis für das gemeinsame Testmodell.`); continue; }
   testAreas.push(area);
-  for (const problem of checkTestLayout(area, { root: ROOT, files: own })) fail(problem);
+  for (const problem of checkTestLayout(area, { root: ROOT, files: own, projectRoot: packages[0] })) fail(problem);
 }
 
 // Submodule
 for (const sub of declaredSubmodules) {
   if (!gitlinks.has(sub)) fail(`Submodul ${sub} ist in .gitmodules eingetragen, aber weder Gitlink im Index noch geklonte Arbeitskopie.`);
-  if (!sub.startsWith('project/api/')) fail(`Submodul außerhalb von project/api/: ${sub}`);
+  if (!sub.startsWith('project/extern/')) fail(`Submodul außerhalb von project/extern/: ${sub}`);
 }
 
 // Workflows: Bereichspräfix oder repository-, einheitliche Pins, Leserechte, retention-days
@@ -265,6 +271,9 @@ for (const name of workflows) {
   if (!owner && !name.startsWith('repository-')) fail(`Workflow ohne Bereichs- oder repository-Präfix: ${name}`);
   const content = read(`${workflowDir}/${name}`);
   for (const match of content.matchAll(/^\s*-?\s*uses:\s*([^\s#]+)/gm)) {
+    // Lokale wiederverwendbare Workflows laufen im selben Commit und tragen keinen Pin; die Datei muss existieren.
+    const local = /^\.\/\.github\/workflows\/([^/@]+\.ya?ml)$/.exec(match[1]);
+    if (local) { if (!workflows.includes(local[1])) fail(`${name}: aufgerufener Workflow ${match[1]} fehlt.`); continue; }
     if (!PINS.has(match[1])) fail(`${name}: Action ${match[1]} ist nicht auf den einheitlichen Pin festgelegt.`);
   }
   const checkouts = (content.match(/uses:\s*actions\/checkout@/g) || []).length;
@@ -309,21 +318,21 @@ for (const required of ['repository-structure.yml', 'repository-artifact-cleanup
 // Maßgebliche Versionsstellen je Bereich
 function versionOf(area) {
   const sources = {
-    'hall-of-games': () => /^appVersion\s*=\s*(\S+)/m.exec(read('project/hall-of-games/project/src/backend/app.config'))?.[1],
-    'michasecke': () => /^appVersion\s*=\s*(\S+)/m.exec(read('project/michasecke/project/config/app.config'))?.[1],
-    'only-men': () => /^appVersion\s*=\s*(\S+)/m.exec(read('project/only-men/project/src/backend/app.config'))?.[1],
-    'mischwerk': () => JSON.parse(read('project/mischwerk/project/userapp/package.json')).version,
-    'live-studio': () => JSON.parse(read('project/live-studio/project/package.json')).version,
-    'musikredaktion': () => /<Version>([^<]+)<\/Version>/.exec(read('project/musikredaktion/project/MischWerk.Musikredaktion/MischWerk.Musikredaktion.csproj'))?.[1],
-    'verwaltung': () => /<Version>([^<]+)<\/Version>/.exec(read('project/verwaltung/project/Directory.Build.props'))?.[1],
-    'android-radio': () => /^release\.versionName\s*=\s*(\S+)/m.exec(read('project/android-radio/project/gradle.properties'))?.[1],
-    'emulator': () => JSON.parse(read('project/emulator/project/Emulator/package.json')).displayVersion,
-    'mychannel-deploy': () => /<Version>([^<]+)<\/Version>/.exec(read('project/mychannel-deploy/project/Directory.Build.props'))?.[1],
-    'kcode-studio': () => /<Version>([^<]+)<\/Version>/.exec(read('project/kcode-studio/project/KCodeStudio.csproj'))?.[1],
-    'quickkeys': () => /<Version>([^<]+)<\/Version>/.exec(read('project/quickkeys/project/KnuddelsHotkeys.csproj'))?.[1],
-    'anti-extremismus-tool': () => /<Version>([^<]+)<\/Version>/.exec(read('project/anti-extremismus-tool/project/Directory.Build.props'))?.[1],
+    'hall-of-games': () => /^appVersion\s*=\s*(\S+)/m.exec(read('project/hall-of-games/src/backend/app.config'))?.[1],
+    'michasecke': () => /^appVersion\s*=\s*(\S+)/m.exec(read('project/michasecke/config/app.config'))?.[1],
+    'only-men': () => /^appVersion\s*=\s*(\S+)/m.exec(read('project/only-men/src/backend/app.config'))?.[1],
+    'mischwerk': () => JSON.parse(read('project/mischwerk/userapp/package.json')).version,
+    'live-studio': () => JSON.parse(read('project/live-studio/package.json')).version,
+    'musikredaktion': () => /<Version>([^<]+)<\/Version>/.exec(read('project/musikredaktion/Directory.Build.props'))?.[1],
+    'verwaltung': () => /<Version>([^<]+)<\/Version>/.exec(read('project/verwaltung/Directory.Build.props'))?.[1],
+    'android-radio': () => /^release\.versionName\s*=\s*(\S+)/m.exec(read('project/android-radio/gradle.properties'))?.[1],
+    'emulator': () => JSON.parse(read('project/emulator/Emulator/package.json')).displayVersion,
+    'mychannel-deploy': () => /<Version>([^<]+)<\/Version>/.exec(read('project/mychannel-deploy/Directory.Build.props'))?.[1],
+    'kcode-studio': () => /<Version>([^<]+)<\/Version>/.exec(read('project/kcode-studio/Directory.Build.props'))?.[1],
+    'quickkeys': () => /<Version>([^<]+)<\/Version>/.exec(read('project/quickkeys/Directory.Build.props'))?.[1],
+    'anti-extremismus-tool': () => /<Version>([^<]+)<\/Version>/.exec(read('project/anti-extremismus-tool/Directory.Build.props'))?.[1],
     'browser-scripts': () => {
-      const versions = Object.values(JSON.parse(read('project/browser-scripts/project/package.json')).userscriptVersions || {}).map(entry => entry.version);
+      const versions = Object.values(JSON.parse(read('project/browser-scripts/package.json')).userscriptVersions || {}).map(entry => entry.version);
       return versions.length && versions.every(version => version === versions[0]) ? versions[0] : undefined;
     },
   };

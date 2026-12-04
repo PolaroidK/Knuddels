@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="project/assets/backgrounds/radio-header.png" alt="Radio MischWerk – Die Mischung macht’s. Android, Wear OS und Web in der MischWerk-Werkstatt." width="820">
+  <img src="assets/backgrounds/radio-header.png" alt="Radio MischWerk – Die Mischung macht’s. Android, Wear OS und Web in der MischWerk-Werkstatt." width="820">
 </p>
 
 # Radio MischWerk
@@ -8,12 +8,39 @@
   <img src="https://img.shields.io/badge/Android-12%2B-3DDC84?logo=android&amp;logoColor=white" alt="Android 12 oder neuer">
   <img src="https://img.shields.io/badge/Wear_OS-3%2B-4285F4?logo=wearos&amp;logoColor=white" alt="Wear OS 3 oder neuer">
   <img src="https://img.shields.io/badge/Version-1.1_%C2%B7_Build_2-d9b864" alt="Version 1.1, Build 2">
-  <a href="https://github.com/PolaroidK/Knuddels/actions/workflows/android-radio-android-ci.yml"><img src="https://github.com/PolaroidK/Knuddels/actions/workflows/android-radio-android-ci.yml/badge.svg" alt="Android CI"></a>
+  <a href="https://github.com/PolaroidK/Knuddels/actions/workflows/android-radio-android-ci.yml"><img src="https://github.com/PolaroidK/Knuddels/actions/workflows/android-radio-android-ci.yml/badge.svg?branch=main" alt="Radio MischWerk prüfen"></a>
 </p>
 
 **Dein Sender. Auf dem Handy, am Handgelenk und im Browser.** Radio hören, Songs
 entdecken und deinen Musikwunsch direkt ins Studio schicken.
 [Zurück zur gemeinsamen README](../../README.md)
+
+## Vorschau
+
+Frisch im unsichtbaren Android-Emulator aufgenommen – mit echten App-Oberflächen
+und künstlichen Beispieldaten.
+
+<p align="center">
+  <a href="android/screenshots/01_start.webp"><img src="android/screenshots/01_start.webp" alt="Startseite mit kompaktem Player, Timer und MischWerk-Bühne" width="200"></a>
+  <a href="android/screenshots/03_wunschbox.webp"><img src="android/screenshots/03_wunschbox.webp" alt="Geöffnete Wunschbox mit Interpret, Titel und optionalem Namen" width="200"></a>
+  <a href="android/screenshots/04_sendeplan.webp"><img src="android/screenshots/04_sendeplan.webp" alt="Sendeplan mit Tagesnavigation und gemeinsamer Programmübersicht" width="200"></a>
+</p>
+
+<p align="center"><sub>Startseite · Wunschbox · Sendeplan — Bilder zum Vergrößern anklicken.</sub></p>
+
+<details>
+<summary><strong>Team, Historie und Chartstürmer ansehen</strong></summary>
+
+<p align="center">
+  <a href="android/screenshots/02_team.webp"><img src="android/screenshots/02_team.webp" alt="Teamseite mit synthetischen Moderationsprofilen" width="200"></a>
+  <a href="android/screenshots/05_historie.webp"><img src="android/screenshots/05_historie.webp" alt="Titelhistorie mit Uhrzeit, Titel und Interpret" width="200"></a>
+  <a href="android/screenshots/06_chartstuermer.webp"><img src="android/screenshots/06_chartstuermer.webp" alt="Hörercharts mit Songbewertung über Sterne" width="200"></a>
+</p>
+
+[Weitere Ansichten und Aufnahmewege](docs/VORSCHAU.md)
+zeigen auch die Homepage und die runde Wear-Oberfläche.
+
+</details>
 
 ## Beschreibung
 
@@ -31,34 +58,9 @@ Für das Radiohören ist kein Konto nötig. Wünsche und Bewertungen verwenden
 eine gespeicherte Hörerkennung. Die App benötigt eine Internetverbindung;
 die Uhr steuert das Handy und spielt selbst keinen eigenen Audiostream ab.
 
-## Vorschau
+## Voraussetzungen und Installation
 
-Frisch im unsichtbaren Android-Emulator aufgenommen – mit echten App-Oberflächen
-und künstlichen Beispieldaten.
-
-<p align="center">
-  <a href="project/android/screenshots/01_start.webp"><img src="project/android/screenshots/01_start.webp" alt="Startseite mit kompaktem Player, Timer und MischWerk-Bühne" width="200"></a>
-  <a href="project/android/screenshots/03_wunschbox.webp"><img src="project/android/screenshots/03_wunschbox.webp" alt="Geöffnete Wunschbox mit Interpret, Titel und optionalem Namen" width="200"></a>
-  <a href="project/android/screenshots/04_sendeplan.webp"><img src="project/android/screenshots/04_sendeplan.webp" alt="Sendeplan mit Tagesnavigation und gemeinsamer Programmübersicht" width="200"></a>
-</p>
-
-<p align="center"><sub>Startseite · Wunschbox · Sendeplan — Bilder zum Vergrößern anklicken.</sub></p>
-
-<details>
-<summary><strong>Team, Historie und Chartstürmer ansehen</strong></summary>
-
-<p align="center">
-  <a href="project/android/screenshots/02_team.webp"><img src="project/android/screenshots/02_team.webp" alt="Teamseite mit synthetischen Moderationsprofilen" width="200"></a>
-  <a href="project/android/screenshots/05_historie.webp"><img src="project/android/screenshots/05_historie.webp" alt="Titelhistorie mit Uhrzeit, Titel und Interpret" width="200"></a>
-  <a href="project/android/screenshots/06_chartstuermer.webp"><img src="project/android/screenshots/06_chartstuermer.webp" alt="Hörercharts mit Songbewertung über Sterne" width="200"></a>
-</p>
-
-[Weitere Ansichten und Aufnahmewege](project/docs/VORSCHAU.md)
-zeigen auch die Homepage und die runde Wear-Oberfläche.
-
-</details>
-
-## Funktionen
+### Zugänge
 
 | Dein Zugang | Das steckt drin |
 | --- | --- |
@@ -68,9 +70,9 @@ zeigen auch die Homepage und die runde Wear-Oberfläche.
 
 Öffentliche Inhalte und Radiohören benötigen kein Konto. Erst eigene Wünsche und
 Bewertungen verwenden eine gespeicherte Hörerkennung. Die Wunschbox öffnet nur
-bei frisch bestätigter Freigabe. [Anmeldung und Aufbewahrung](project/docs/HOERERKENNUNGEN.md).
+bei frisch bestätigter Freigabe. [Anmeldung und Aufbewahrung](docs/HOERERKENNUNGEN.md).
 
-## Voraussetzungen und Installation
+### Installation
 
 Beide APKs gehören zum [Release 1.1 / Build 2](https://github.com/PolaroidK/Knuddels/releases/tag/android-radio/v1.1)
 und verwenden dieselbe bestehende Signieridentität. Für private Downloads mit
@@ -98,13 +100,13 @@ Die APK-Downloads liegen im privaten GitHub-Release und benötigen Repository-Zu
 
 Homepage, Android, Live Studio und Musikredaktion verwenden das gemeinsame
 Firebase-Projekt. Sendung, Thema, Wunschbox und Wünsche folgen dem
-[zentralen Studiovertrag](project/docs/STUDIO-SENDUNGSVERTRAG.md).
+[zentralen Studiovertrag](docs/STUDIO-SENDUNGSVERTRAG.md).
 Sendeplan und redaktionelle Inhalte bleiben über die vorhandenen geschützten
 Verwaltungswege pflegbar; Android enthält ausschließlich die freigegebene
 Sendeplanredaktion. Die Apps behalten ihren eigenständigen Player und Timer.
 
-[Firebase und Berechtigungen](project/docs/GEMEINSAMES-FIREBASE.md) ·
-[Android-Sendeplanredaktion](project/docs/ANDROID-SENDEPLANREDAKTION.md)
+[Firebase und Berechtigungen](docs/GEMEINSAMES-FIREBASE.md) ·
+[Android-Sendeplanredaktion](docs/ANDROID-SENDEPLANREDAKTION.md)
 
 ## Entwicklung
 
@@ -113,8 +115,8 @@ getrennt gebaut. Für einen eigenen Klon sind Repository-Zugriff, JDK 21,
 Android SDK 36.1, Node.js 22 und Python ab 3.11 vorgesehen.
 
 Der vollständige Weg von Klonen und Debug-Start bis zu Tests und lokalem Release
-steht in [Entwicklung und Release](project/docs/ENTWICKLUNG.md).
-Die [Signieranleitung](project/signing/SIGNING.md) erklärt den lokalen Build mit
+steht in [Entwicklung und Release](docs/ENTWICKLUNG.md).
+Die [Signieranleitung](signing/SIGNING.md) erklärt den lokalen Build mit
 der verschlüsselten Sicherung und dem berechtigt bekannten Passwort. Die passende
 Firebase-Clientkonfiguration ist eine unabhängige Voraussetzung; GitHub-Secrets
 werden nicht mitgeklont.
@@ -123,13 +125,13 @@ werden nicht mitgeklont.
 
 Icon, Beschreibung, aktuelle Versionsänderungen und sechs Store-Bilder werden
 bereits beim Android-Build in die APK eingebettet. Quellen, frische Aufnahmen im Emulator und die Prüfung des fertigen Pakets beschreibt
-[Android-Store-Inhalte](project/docs/ANDROID-STORE-INHALTE.md).
+[Android-Store-Inhalte](docs/ANDROID-STORE-INHALTE.md).
 
 ## Hilfe und Mitwirken
 
-[Bedienung und Fehlerhilfe](project/docs/BEDIENUNG.md) ·
+[Bedienung und Fehlerhilfe](docs/BEDIENUNG.md) ·
 [Issue-Tracker](https://github.com/PolaroidK/Knuddels/issues) ·
-[Firebase-Einrichtung](project/docs/FIREBASE-ANDROID-EINRICHTUNG.md) ·
+[Firebase-Einrichtung](docs/FIREBASE-ANDROID-EINRICHTUNG.md) ·
 [Änderungen](CHANGELOG.md)
 
 Beiträge vorher im Issue-Tracker abstimmen und die [Projektregeln](../../AGENTS.md)
@@ -141,4 +143,4 @@ und persönliche Wunschtexte gehören nicht hinein.
 Verantwortlich: [PolaroidK](https://github.com/PolaroidK).
 Eine eigene Projektlizenz ist noch nicht festgelegt. MischWerk-Marken und
 Referenzmaterial bleiben den jeweiligen Rechteinhabern zugeordnet.
-[Schrift- und Fremdlizenzen](project/assets/licenses) gelten für ihre Ressourcen.
+[Schrift- und Fremdlizenzen](assets/licenses) gelten für ihre Ressourcen.

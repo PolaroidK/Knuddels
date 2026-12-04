@@ -34,11 +34,11 @@ jobs:
           node-version: '22'
           cache: npm
           cache-dependency-path: |
-            project/android-radio/project/tools/package-lock.json
-            project/android-radio/project/firebase/functions/package-lock.json
-            project/android-radio/project/firebase/functions-read/package-lock.json
-            project/android-radio/project/firebase/functions-publish/package-lock.json
-            project/android-radio/project/firebase/functions-desktop/package-lock.json
+            project/android-radio/tools/package-lock.json
+            project/android-radio/firebase/functions/package-lock.json
+            project/android-radio/firebase/functions-read/package-lock.json
+            project/android-radio/firebase/functions-publish/package-lock.json
+            project/android-radio/firebase/functions-desktop/package-lock.json
       - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5.7.0
         with:
           distribution: temurin
@@ -79,7 +79,7 @@ jobs:
       - name: Lokale Stimmen und automatische Monatsabschlüsse prüfen
         run: npm --prefix project/tools run test:charts
       - name: Headless-Browser bereitstellen
-        working-directory: project/android-radio/project/tools
+        working-directory: project/android-radio/tools
         run: npx --no-install playwright install --with-deps chromium
       - name: Homepage-Vorschau mit synthetischen Daten prüfen
         run: npm --prefix project/tools run test:web

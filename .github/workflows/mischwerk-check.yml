@@ -1,0 +1,130 @@
+name: MischWerk prüfen
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'project/mischwerk/**'
+      - 'project/android-radio/assets/backgrounds/xmas-player.json'
+      - 'project/emulator/**'
+      - 'project/extern/**'
+      - 'project/tools/test-runner.mjs'
+      - 'project/tools/testing/**'
+      - '.github/workflows/mischwerk-check.yml'
+  pull_request:
+    paths:
+      - 'project/mischwerk/**'
+      - 'project/android-radio/assets/backgrounds/xmas-player.json'
+      - 'project/emulator/**'
+      - 'project/extern/**'
+      - 'project/tools/test-runner.mjs'
+      - 'project/tools/testing/**'
+      - '.github/workflows/mischwerk-check.yml'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Bereichstag für den Release-Weg, zum Beispiel mischwerk/v1.0; den Lauf auf genau diesem Tag starten
+        required: false
+        type: string
+      publish:
+        description: Auf dem Tag den GitHub-Release veröffentlichen; ohne Haken kein Release
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: mischwerk-check-${{ github.ref }}
+  cancel-in-progress: ${{ !startsWith(github.ref, 'refs/tags/') }}
+jobs:
+  pruefung:
+    if: ${{ !startsWith(github.ref, 'refs/tags/mischwerk/v') }}
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - name: Reproduzierbare Zeilenenden verwenden
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          # Historie für die Auswahl der Funktionstests nach Änderung.
+          fetch-depth: 0
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: |
+            project/mischwerk/userapp/package-lock.json
+            project/emulator/Emulator/package-lock.json
+      - name: App-Abhängigkeiten installieren
+        run: npm ci --ignore-scripts --prefix project/mischwerk/userapp
+      - name: Gemeinsame Emulator-Laufzeit installieren
+        run: npm ci --ignore-scripts --prefix project/emulator/Emulator
+      - name: Abhängigkeiten prüfen
+        run: npm audit --prefix project/mischwerk/userapp --audit-level=moderate
+      - name: Struktur, Syntax, API-Signaturen und Inventar
+        run: npm run check:structure --prefix project/mischwerk/userapp
+      - name: Servermodule gegen frischen Build vergleichen
+        run: npm run check:dist --prefix project/mischwerk/userapp
+      - name: Grundlagen und Grundtest (Stufe 1 und 2)
+        run: npm test --prefix project/mischwerk/userapp
+      - name: Funktionstests der geänderten Einheiten (Stufe 3)
+        run: npm run test:changed --prefix project/mischwerk/userapp -- ${{ github.event_name == 'pull_request' && format('origin/{0}', github.base_ref) || github.event.before }}
+      - name: Unveränderten Bereichsstand bestätigen
+        run: git diff --exit-code -- project/mischwerk
+  release:
+    # Release nur manuell per workflow_dispatch auf dem Tag; Tag-Pushes starten keinen Lauf.
+    if: github.event_name == 'workflow_dispatch' && inputs.publish && startsWith(github.ref, 'refs/tags/mischwerk/v') && github.ref_name == inputs.tag
+    runs-on: windows-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - name: Reproduzierbare Zeilenenden verwenden
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: |
+            project/mischwerk/userapp/package-lock.json
+            project/emulator/Emulator/package-lock.json
+      # Rhino 1.9.1 der Abnahme braucht Java 11 oder neuer.
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5.7.0
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Versionstag prüfen
+        shell: bash
+        run: |
+          version="${GITHUB_REF_NAME#mischwerk/v}"
+          actual="$(node -p "require('./project/mischwerk/userapp/package.json').version")"
+          test "$version" = "$actual" || { echo 'Versionstag und Appversion stimmen nicht überein.'; exit 1; }
+          head -n 1 project/mischwerk/docs/RELEASE_NOTES.md | grep -qF " $version" || { echo "RELEASE_NOTES.md nennt nicht die Version $version."; exit 1; }
+      - name: App-Abhängigkeiten installieren
+        run: npm ci --ignore-scripts --prefix project/mischwerk/userapp
+      - name: Gemeinsame Emulator-Laufzeit installieren
+        run: npm ci --ignore-scripts --prefix project/emulator/Emulator
+      - name: Struktur, Syntax, API-Signaturen und Inventar
+        run: npm run check:structure --prefix project/mischwerk/userapp
+      - name: Servermodule gegen frischen Build vergleichen
+        run: npm run check:dist --prefix project/mischwerk/userapp
+      - name: Grundlagen und Grundtest (Stufe 1 und 2)
+        run: npm test --prefix project/mischwerk/userapp
+      # Abnahme (Stufe 4): Edge über den zentralen Emulator und beide Rhino-Engines.
+      - name: Abnahme in Edge und Rhino (Stufe 4)
+        run: npm run test:acceptance --prefix project/mischwerk/userapp
+      - name: Unveränderten Bereichsstand bestätigen
+        run: git diff --exit-code -- project/mischwerk
+      - name: GitHub-Release anlegen
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version="${GITHUB_REF_NAME#mischwerk/v}"
+          if gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo 'Der Release existiert bereits.'
+            exit 0
+          fi
+          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag             --title "MischWerk-UserApp $version"             --notes-file project/mischwerk/docs/RELEASE_NOTES.md

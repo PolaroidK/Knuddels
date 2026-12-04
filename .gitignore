@@ -28,3 +28,6 @@ tmp/
 Thumbs.db
 desktop.ini
 *.user
+
+# Agentenordner
+.claude/

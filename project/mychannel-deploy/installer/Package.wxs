@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Feste Installation von MyChannel Deploy für alle Benutzer unter Programme\Solvex. Profile, Zuordnungen, Verlauf und
+     Zugangsdaten unter %LOCALAPPDATA%\de.solvex.mychanneldeploy (bis Version 1.1 %LOCALAPPDATA%\MyChannel Deploy) sowie
+     private ftp.md-Quellen gehören nicht zur Installation und bleiben bei Installation, Update und Deinstallation erhalten. -->
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <Package Name="$(var.ProductName)" Manufacturer="Solvex" Version="$(var.ProductVersion)"
+           UpgradeCode="DBCA380C-18CF-409F-B3F0-DA7AD09D635F" Language="1031" Codepage="1252" Scope="perMachine">
+    <MajorUpgrade DowngradeErrorMessage="Eine neuere Version von [ProductName] ist bereits installiert." />
+    <MediaTemplate EmbedCab="yes" CompressionLevel="high" />
+
+    <Icon Id="AppIcon.ico" SourceFile="$(var.AreaDir)\src\assets\mychannel_deploy.ico" />
+    <Property Id="ARPPRODUCTICON" Value="AppIcon.ico" />
+    <Property Id="ARPNOMODIFY" Value="1" />
+    <StandardDirectory Id="System64Folder" />
+
+    <!-- Übergang vom früheren Inno-Setup (bis Version 1.1, AppId {D7B23B42-0C98-47CD-8A2A-DAC3072F53A1}, stets für alle
+         Benutzer unter Programme\MyChannel Deploy bzw. Programme\Solvex\MyChannel Deploy): Es wird mit seinem eigenen
+         Deinstallationsprogramm still entfernt, damit kein zweiter Eintrag unter „Installierte Apps“ bleibt. Dessen erste
+         Phase kehrt vor dem eigentlichen Entfernen zurück; gewartet wird deshalb, bis sein Eintrag verschwunden ist
+         (höchstens eine Minute), damit es die gleichnamigen neuen Verknüpfungen nicht nachträglich löscht.
+         Benutzerdaten bleiben erhalten. -->
+    <Property Id="OLDSETUPKEY" Value="HKLM\Software\Microsoft\Windows\CurrentVersion\Uninstall\{D7B23B42-0C98-47CD-8A2A-DAC3072F53A1}_is1" />
+    <Property Id="OLDSETUPUNINSTALL" Secure="yes">
+      <RegistrySearch Root="HKLM" Key="Software\Microsoft\Windows\CurrentVersion\Uninstall\{D7B23B42-0C98-47CD-8A2A-DAC3072F53A1}_is1" Name="UninstallString" Type="raw" />
+    </Property>
+    <CustomAction Id="RemoveOldSetup" Directory="System64Folder" Execute="deferred" Impersonate="no" Return="ignore"
+                  ExeCommand="&quot;[System64Folder]cmd.exe&quot; /d /c &quot;[OLDSETUPUNINSTALL] /VERYSILENT /SUPPRESSMSGBOXES /NORESTART &amp; for /l %i in (1,1,60) do @((&quot;[System64Folder]reg.exe&quot; query &quot;[OLDSETUPKEY]&quot; &gt;nul 2&gt;&amp;1 || exit /b 0) &amp; &quot;[System64Folder]PING.EXE&quot; -n 2 127.0.0.1 &gt;nul)&quot;" />
+    <InstallExecuteSequence>
+      <Custom Action="RemoveOldSetup" After="InstallInitialize" Condition="OLDSETUPUNINSTALL AND NOT REMOVE" />
+    </InstallExecuteSequence>
+
+    <StandardDirectory Id="ProgramFiles64Folder">
+      <Directory Id="SOLVEXFOLDER" Name="Solvex">
+        <Directory Id="INSTALLFOLDER" Name="MyChannel Deploy" />
+      </Directory>
+    </StandardDirectory>
+    <StandardDirectory Id="ProgramMenuFolder" />
+    <StandardDirectory Id="DesktopFolder" />
+
+    <Feature Id="Application" Title="MyChannel Deploy">
+      <Component Id="Application" Directory="INSTALLFOLDER">
+        <File Id="ApplicationExe" Source="$(var.PublishDir)MyChannel Deploy.exe" KeyPath="yes">
+          <Shortcut Id="StartMenuShortcut" Directory="ProgramMenuFolder" Name="MyChannel Deploy"
+                    Description="Knuddels-UserApps per FTP ausliefern" WorkingDirectory="INSTALLFOLDER" Advertise="no" />
+          <Shortcut Id="DesktopShortcut" Directory="DesktopFolder" Name="MyChannel Deploy"
+                    Description="Knuddels-UserApps per FTP ausliefern" WorkingDirectory="INSTALLFOLDER" Advertise="no" />
+        </File>
+      </Component>
+      <!-- Start im Infobereich nach der Windows-Anmeldung des installierenden Kontos wie beim früheren Setup; die
+           Deinstallation entfernt den Wert wieder. Der Autostart-Wert bis Version 1.1 wird bei der Installation entfernt. -->
+      <Component Id="Autostart" Directory="INSTALLFOLDER">
+        <RegistryValue Root="HKCU" Key="Software\Microsoft\Windows\CurrentVersion\Run" Name="de.solvex.mychanneldeploy"
+                       Type="string" Value="&quot;[INSTALLFOLDER]MyChannel Deploy.exe&quot; --background" KeyPath="yes" />
+        <RemoveRegistryValue Root="HKCU" Key="Software\Microsoft\Windows\CurrentVersion\Run" Name="MyChannel Deploy" />
+      </Component>
+    </Feature>
+  </Package>
+</Wix>

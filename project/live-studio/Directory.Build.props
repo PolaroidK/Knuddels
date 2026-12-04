@@ -1,0 +1,15 @@
+<Project>
+  <PropertyGroup>
+    <!-- Versionsstelle und Produktdaten der Releaseablage (Baustein windows-release). Die Anwendung liest ihre
+         Version aus package.json; test:installer-identity hält beide Stellen gleich. -->
+    <Version>1.2</Version>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <Company>Solvex</Company>
+    <Authors>Solvex</Authors>
+    <Copyright>© Solvex</Copyright>
+    <Product>MischWerk Live Studio</Product>
+    <ReleaseAsset>MischWerk-Live-Studio-$(Version).msi</ReleaseAsset>
+    <BaseOutputPath>$(MSBuildThisFileDirectory)../../build/live-studio/bin/$(MSBuildProjectName)/</BaseOutputPath>
+    <BaseIntermediateOutputPath>$(MSBuildThisFileDirectory)../../build/live-studio/obj/$(MSBuildProjectName)/</BaseIntermediateOutputPath>
+  </PropertyGroup>
+</Project>

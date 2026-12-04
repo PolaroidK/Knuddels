@@ -1,0 +1,16 @@
+<Project>
+  <PropertyGroup>
+    <!-- Temporäre SDK- und WiX-Ausgaben des Bereichs kcode-studio liegen im Repository-Stamm unter build/kcode-studio/. -->
+    <KCodeStudioBuildRoot>$([MSBuild]::NormalizeDirectory('$(MSBuildThisFileDirectory)..\..\build\kcode-studio\'))</KCodeStudioBuildRoot>
+    <BaseOutputPath>$(KCodeStudioBuildRoot)bin\$(MSBuildProjectName)\</BaseOutputPath>
+    <BaseIntermediateOutputPath>$(KCodeStudioBuildRoot)obj\$(MSBuildProjectName)\</BaseIntermediateOutputPath>
+    <MSBuildProjectExtensionsPath>$(BaseIntermediateOutputPath)</MSBuildProjectExtensionsPath>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <!-- Versionsstelle und Produktdaten (Baustein windows-release; Brieftaube legt das Release-Asset ab). AssemblyVersion und
+         FileVersion leitet das SDK vierstellig aus der Version ab. -->
+    <Version>1.1</Version>
+    <Company>Solvex</Company>
+    <Product>KCode Studio</Product>
+    <ReleaseAsset>KCode-Studio-$(Version).msi</ReleaseAsset>
+  </PropertyGroup>
+</Project>

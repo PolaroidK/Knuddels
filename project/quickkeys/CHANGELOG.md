@@ -1,8 +1,17 @@
 # Änderungen
 
-## Noch nicht veröffentlicht
+## Version 1.1 – 4. Dezember 2026
 
-- Die Startdatei in der Bereichswurzel ist entfernt; der Quellstart steht als Befehl `dotnet run --project project/KnuddelsHotkeys.csproj` in `project/docs/ENTWICKLUNG.md`.
+- Knuddels QuickKeys führt die Solvex-Identität: Hersteller in EXE und Installer ist „Solvex“, die Programmkennung `de.solvex.quickkeys` gilt für Datenordner (`%LOCALAPPDATA%\de.solvex.quickkeys`), Instanzsperre, Weckkanal, Autostart-Wert und Anmeldeaufgabe. Updates von Version 1.0 und die Deinstallation funktionieren weiter.
+- Der Installer ist jetzt eine unsignierte MSI `KnuddelsQuickKeys-<Version>.msi` aus dem WiX-Projekt `installer/KnuddelsQuickKeys.Installer.wixproj` (WixToolset.Sdk aus NuGet) statt `KnuddelsQuickKeys-Setup.exe` aus Inno Setup; `dotnet build` des WiX-Projekts erzeugt sie allein. Sie installiert pro Maschine nach `C:\Program Files\Solvex\QuickKeys` (bisher `C:\Program Files\Knuddels QuickKeys`), Hersteller Solvex, Verknüpfung im gemeinsamen Startmenü (keine Desktop-Verknüpfung), Aktualisierung per MajorUpgrade.
+- Übergang: Die MSI entfernt ein installiertes früheres Inno-Setup (AppId `{90358DB3-7C82-4B21-8E9F-36D8B0D8F96D}`) still über dessen Deinstallationsprogramm und beendet eine laufende Instanz vor dem Ersetzen. Einstellungen und Textbausteine bleiben erhalten.
+- Die erhöhte Anmeldeaufgabe wird wie bisher für das installierende Konto eingerichtet (neu deaktiviert, bei Update unverändert, mit `AUTOSTART=1` eingeschaltet) und auf den neuen Ort gesetzt; die endgültige Deinstallation entfernt sie jetzt samt Run-Wert.
+- Versionsstelle ist `<Version>` in `Directory.Build.props` (mit `<Company>`, `<Product>` und `<ReleaseAsset>`); Assembly-, Datei- und Produktversion der EXE leiten sich daraus ab. Der Workflow prüft Installation, Update und Deinstallation der MSI mit der Installer-Abnahme `Test-WindowsInstaller.ps1`; die Paketprüfung extrahiert die MSI ohne Installation statt des Inno-Unpackers.
+- `tools/build.ps1` legt nichts mehr unter `<Dokumente>\Releases` ab; die geprüfte MSI bleibt unter `build/quickkeys/release-check`. Releases-Ablage: Brieftaube ruft den veröffentlichten GitHub-Release nach `<Dokumente>\Releases\Windows\Knuddels QuickKeys\` ab. Die Ablagefunktion `Publish-QuickKeysInstaller`, `test-release-files.ps1` und die Schalter `-SkipDesktopExport` und `-DesktopReleaseDirectory` entfallen.
+- Beim ersten Start übernimmt die App den bisherigen Ordner `%LOCALAPPDATA%\KnuddelsHotkeys` vollständig, wenn der neue Ordner noch leer ist, und entfernt ihn erst nach erfolgreicher Übernahme; ein alter Run-Wert `KnuddelsQuickKeys` oder `KnuddelsHotkeys` wird durch `de.solvex.quickkeys` ersetzt. Der Installer ersetzt die bisherigen Anmeldeaufgaben unter Beibehaltung des Aktivierungszustands.
+- Eine noch laufende ältere Version und die neue Version starten nie gleichzeitig: die neue Version hält zusätzlich die bisherige Instanzsperre und nimmt Weckrufe auf beiden Kanälen an.
+- Die innere `project/`-Ebene ist aufgelöst; Quellen, Tests, Installer, Werkzeuge und Anleitungen liegen direkt in der Bereichswurzel. Prüf- und Releaseweg laufen über `quickkeys-check.yml` und `quickkeys-release.yml`.
+- Die Startdatei in der Bereichswurzel ist entfernt; der Quellstart steht als Befehl `dotnet run --project KnuddelsHotkeys.csproj` in `docs/ENTWICKLUNG.md`.
 - Die `.gitignore` des Bereichs enthält nur noch die persönlichen Textbausteine; vom Stamm abgedeckte und überholte Einträge (Python-Caches, `app.ico`, `*.manifest`) sind entfernt.
 - Entwicklungswerkzeuge und Tests löschen eigene Zwischenstände, Prüfordner und ersetzte Installer direkt über `Remove-QuickKeysPath` statt über den Windows-Papierkorb; Pfadgrenzen und Verknüpfungsschutz bleiben erhalten.
 

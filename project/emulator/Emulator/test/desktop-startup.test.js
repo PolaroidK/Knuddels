@@ -1,0 +1,28 @@
+const { removePath } = require('../runtime/removePath');
+const assert = require('assert');
+const fs = require('fs');
+const os = require('os');
+const path = require('path');
+const packageJson = require('../package.json');
+const { getStartupPlan } = require('../app/startup');
+const { AppRunner } = require('../runtime/appRunner');
+assert.match(packageJson.displayVersion, /^\d+\.\d+$/, 'Sichtbare Versionen müssen aus zwei Bestandteilen bestehen.');
+assert.strictEqual(packageJson.version, packageJson.displayVersion + '.0', 'Die npm-Paketversion normalisiert nur die sichtbare Version.');
+assert.strictEqual(packageJson.build.buildVersion, packageJson.displayVersion);
+
+const plan = getStartupPlan({ alias: 'hall-of-games', port: 3101 }, 'C:\\Users\\Test\\AppData\\Local');
+assert.strictEqual(plan.port, 3101, 'Der feste App-Port muss erhalten bleiben.');
+assert.strictEqual(plan.singleInstanceKey, 'knuddels-emulator-desktop', 'Der Desktop verwendet eine gemeinsame Single-Instance-Sperre.');
+assert(plan.profilePath.endsWith(path.join('de.solvex.userappemulator', 'profil-hall-of-games')), 'Der Profilpfad muss dauerhaft und app-spezifisch sein.');
+assert(plan.runtimeDataPath.endsWith(path.join('de.solvex.userappemulator', 'app-data')), 'Laufzeitdaten müssen dauerhaft im beschreibbaren Benutzerprofil liegen.');
+assert.strictEqual(plan.partition, 'persist:profil-hall-of-games');
+const temporaryRuntimeRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'knuddels-emulator-runtime-'));
+const runner = new AppRunner('C:\\Test\\dist', { appName: 'Hall of Games' }, { persistenceRoot: temporaryRuntimeRoot });
+assert.strictEqual(runner.persistenceDir, path.join(temporaryRuntimeRoot, 'Hall-of-Games'), 'Der Desktop muss App-Laufzeitdaten außerhalb des Installationsordners ablegen.');
+assert(fs.existsSync(runner.persistenceDir), 'Der benutzerbeschreibbare Laufzeitordner muss beim Start erstellt werden.');
+removePath(temporaryRuntimeRoot, { recursive: true, force: true });
+const packagedResources = packageJson.build.extraResources || [];
+assert(!packagedResources.some(function(resource) { return String(resource.from || '').includes('/dist') || String(resource.from || '').includes('\\dist'); }), 'Der Installer darf keine eingefrorenen dist-Ordner enthalten.');
+assert(packagedResources.some(function(resource) { return String(resource.to || '').includes('vendor/three/examples/jsm/loaders/GLTFLoader.js'); }), 'Der Desktop-Installer muss den GLTFLoader enthalten.');
+assert(packagedResources.some(function(resource) { return String(resource.to || '').includes('vendor/three/examples/jsm/libs/meshopt_decoder.module.js'); }), 'Der Desktop-Installer muss den Meshopt-Decoder enthalten.');
+console.log('Desktop startup tests passed.');

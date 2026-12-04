@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "apps": [
+    {
+      "name": "Hall of Games",
+      "alias": "hall-of-games",
+      "aliases": ["hog", "hallofgames"],
+      "path": "../../../build/hall-of-games/dist",
+      "port": 3101
+    },
+    {
+      "name": "Michasecke",
+      "alias": "michasecke",
+      "path": "../../../build/michasecke/dist",
+      "port": 3103
+    },
+    {
+      "name": "OnlyMen",
+      "alias": "onlymen",
+      "aliases": ["only-men"],
+      "path": "../../../build/only-men/dist",
+      "port": 3104
+    },
+    {
+      "name": "MischWerk",
+      "alias": "mischwerk",
+      "path": "../../mischwerk/userapp/app",
+      "port": 3105
+    }
+  ]
+}

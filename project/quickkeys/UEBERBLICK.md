@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="project/src/knuddels_hotkeys/assets/app-quickkeys-wpf.png" alt="Logo von Knuddels QuickKeys" width="160">
+  <img src="src/knuddels_hotkeys/assets/app-quickkeys-wpf.png" alt="Logo von Knuddels QuickKeys" width="160">
 </p>
 
 # Knuddels QuickKeys
@@ -8,7 +8,7 @@
   <img src="https://img.shields.io/badge/Platform-Windows-0078D6?logo=windows&logoColor=white" alt="Windows">
   <img src="https://img.shields.io/badge/C%23%20%2F%20.NET%2010-512BD4?logo=dotnet&logoColor=white" alt="C# / .NET 10">
   <img src="https://img.shields.io/badge/UI-WPF-512BD4?logo=windows&logoColor=white" alt="WPF">
-  <a href="https://github.com/PolaroidK/Knuddels/actions/workflows/quickkeys-windows.yml"><img src="https://github.com/PolaroidK/Knuddels/actions/workflows/quickkeys-windows.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/PolaroidK/Knuddels/actions/workflows/quickkeys-windows.yml"><img src="https://github.com/PolaroidK/Knuddels/actions/workflows/quickkeys-windows.yml/badge.svg?branch=main" alt="Knuddels QuickKeys prüfen"></a>
 </p>
 
 Knuddels QuickKeys fügt wiederkehrende Texte über globale Tastenkombinationen
@@ -16,12 +16,12 @@ in das aktive Windows-Fenster ein. Die C#/WPF-Anwendung richtet sich besonders
 an die Knuddels-Moderation und bringt bearbeitbare Hinweise, eine Merkhilfe und
 ein Teamleiter-Menü mit. Sie ist der Bereich `quickkeys` im gemeinsamen
 Repository [Knuddels](../../README.md); Quellen, Tests und Anleitungen liegen
-unter `project/`.
+in der Bereichswurzel.
 
 ## Vorschau
 
 <p align="center">
-  <img src="project/docs/screenshots/quickkeys-1.0.png" alt="Knuddels QuickKeys mit den integrierten Beispielbausteinen und Tastenkombinationen" width="820">
+  <img src="docs/screenshots/quickkeys-1.0.png" alt="Knuddels QuickKeys mit den integrierten Beispielbausteinen und Tastenkombinationen" width="820">
 </p>
 
 ## Funktionen
@@ -45,20 +45,24 @@ unter `project/`.
 
 Benötigt wird **Windows x64**. Für Knuddels ist der Java-Desktopclient
 mit einem als Knuddels erkennbaren Installationspfad Voraussetzung für das
-Teamleiter-Menü. Die .NET-10-Laufzeit ist im Setup enthalten; zur Benutzung ist
-kein SDK erforderlich. Setup und Programm benötigen Administratorrechte.
+Teamleiter-Menü. Die .NET-10-Laufzeit ist im Installer enthalten; zur Benutzung ist
+kein SDK erforderlich. Installer und Programm benötigen Administratorrechte.
 
-1. Die Datei [KnuddelsQuickKeys-Setup.exe](https://github.com/PolaroidK/Knuddels/releases/download/quickkeys/v1.0/KnuddelsQuickKeys-Setup.exe)
-   aus dem Release **Knuddels QuickKeys 1.0** (Tag `quickkeys/v1.0`) herunterladen.
-2. Setup ausführen und die Windows-Abfrage bestätigen. Es installiert nach
-   `C:\Program Files\Knuddels QuickKeys` und erstellt Verknüpfungen auf dem
-   persönlichen Desktop und im Startmenü.
+1. Die Datei [KnuddelsQuickKeys-1.1.msi](https://github.com/PolaroidK/Knuddels/releases/download/quickkeys/v1.1/KnuddelsQuickKeys-1.1.msi)
+   aus dem Release **Knuddels QuickKeys 1.1** (Tag `quickkeys/v1.1`) herunterladen.
+   Bis Version 1.0 hieß die Auslieferung `KnuddelsQuickKeys-Setup.exe`.
+2. Den Installer ausführen und die Windows-Abfrage bestätigen. Er installiert für
+   alle Benutzer nach `C:\Program Files\Solvex\QuickKeys` und erstellt
+   eine Verknüpfung im Startmenü. Eine Installation des früheren
+   Setups unter `C:\Program Files\Knuddels QuickKeys` entfernt er dabei selbst;
+   Einstellungen und Textbausteine bleiben erhalten.
 3. **Knuddels QuickKeys** über eine Verknüpfung starten. Unter
    **Einstellungen → Allgemein** lässt sich der Autostart aktivieren.
-   Bei einer neuen Installation ist er zunächst ausgeschaltet.
+   Bei einer neuen Installation ist er zunächst ausgeschaltet, bei einem Update
+   bleibt die bisherige Wahl erhalten.
 
 Das Repository ist privat; für den Download ist ein GitHub-Konto mit Zugriff
-erforderlich. Zum Aktualisieren das neue Setup ausführen; zur Deinstallation
+erforderlich. Zum Aktualisieren die neue MSI ausführen; zur Deinstallation
 den Eintrag **Knuddels QuickKeys** in den installierten Windows-Apps verwenden.
 
 ## Erste Schritte
@@ -82,7 +86,7 @@ Text, aktives Eingabefeld und Enter-Einstellung vor dem Auslösen.
 Das Schließen des Fensters lässt die App im Tray weiterlaufen. Über das
 Tray-Symbol lassen sich **Fenster öffnen**, **Hotkeys aktiv/pausiert**,
 **Neu starten** und **Beenden** wählen. Weitere Bedienwege und die
-[lokale Datenablage](project/docs/BEDIENUNG.md) sind separat beschrieben.
+[lokale Datenablage](docs/BEDIENUNG.md) sind separat beschrieben.
 
 ### Makros mit dem Tastaturhelfer tippen
 
@@ -101,7 +105,7 @@ Knuddels-Eingabefeld **Alt+Einfg** oder die eigene Belegung drücken. Die
 Zwischenablage ist die einzige Übergabe; beide Programme bleiben unabhängig.
 
 <p align="center">
-  <img src="project/docs/screenshots/quickkeys-tastaturhelfer.png" alt="Tastaturhelfer mit eigener Hotkey-Belegung und ohne automatisches Absenden" width="820">
+  <img src="docs/screenshots/quickkeys-tastaturhelfer.png" alt="Tastaturhelfer mit eigener Hotkey-Belegung und ohne automatisches Absenden" width="820">
 </p>
 
 Ob dieser Eingabeweg eine konkrete Knuddels-Fehlermeldung vermeidet, ist nicht
@@ -109,43 +113,44 @@ nachgewiesen; Längenbeschränkungen der Zielanwendung gelten weiterhin.
 
 ## Konfiguration und Daten
 
-Textbausteine und Einstellungen liegen lokal unter `%LOCALAPPDATA%\KnuddelsHotkeys\snippets.json`. Die [Bedienungsanleitung](project/docs/BEDIENUNG.md) beschreibt Einstellungen und Sicherung.
+Textbausteine und Einstellungen liegen lokal unter `%LOCALAPPDATA%\de.solvex.quickkeys\snippets.json`; der bis Version 1.0 genutzte Ordner `%LOCALAPPDATA%\KnuddelsHotkeys` wird beim ersten Start übernommen. Die [Bedienungsanleitung](docs/BEDIENUNG.md) beschreibt Einstellungen und Sicherung.
 
 ## Entwicklung
 
-Für einen Quellbuild werden **Windows x64**, das **.NET 10 SDK**,
-**PowerShell 7** und **Inno Setup ab 6.5.2** benötigt. Arbeitsverzeichnis für
-die .NET-Befehle ist `project/quickkeys/project`; die Skripte unter `tools/`
+Für einen Quellbuild werden **Windows x64**, das **.NET 10 SDK** und
+**PowerShell 7** benötigt; der WiX-Installer kommt als NuGet-Paket. Arbeitsverzeichnis für
+die .NET-Befehle ist `project/quickkeys`; die Skripte unter `tools/`
 lösen ihre Pfade selbst auf und können von überall aufgerufen werden.
 
 ```powershell
 git clone https://github.com/PolaroidK/Knuddels.git
-cd Knuddels/project/quickkeys/project
+cd Knuddels/project/quickkeys
 dotnet test tests/KnuddelsHotkeys.Tests/KnuddelsHotkeys.Tests.csproj -c Release
 ./tools/build.ps1 -TestOutputDir build/quickkeys/release-check
 ```
 
 Für einen festgelegten Stand `git clone --branch quickkeys/v1.0 https://github.com/PolaroidK/Knuddels.git`
-verwenden. Der Build prüft Tests und das tatsächliche Paket und legt ohne
-`-TestOutputDir` ausschließlich `KnuddelsQuickKeys-Setup.exe` unter
-`<Dokumente>\Releases\Windows\Knuddels QuickKeys` ab. Windows ermittelt den
-Dokumente-Ordner einschließlich Umleitungen. `-TestOutputDir` wählt ein
-isoliertes Prüfziel; relative Angaben gelten ab dem Repository-Stamm und müssen
-unter `build/quickkeys/` liegen. Der erhaltene Schalter `-SkipDesktopExport`
-ist ein Alias für `build/quickkeys/release-check`.
+verwenden. Der Build prüft Tests und das tatsächliche Paket und legt
+ausschließlich `KnuddelsQuickKeys-<Version>.msi` unter `build/quickkeys/release-check`
+ab; `-TestOutputDir` wählt ein anderes Ziel unter `build/quickkeys/` (relative
+Angaben gelten ab dem Repository-Stamm).
+Releases-Ablage: Brieftaube ruft den veröffentlichten GitHub-Release nach `<Dokumente>\Releases\Windows\Knuddels QuickKeys\` ab; lokale Builds bleiben unter `build/quickkeys/`.
 
-Quellen und Build-Eingaben liegen unter `project/`, sämtliche temporären SDK-
+
+Quellen und Build-Eingaben liegen in der Bereichswurzel, sämtliche temporären SDK-
 und Paketierungsdateien im Repository-Stamm unter `build/quickkeys/`. Ein
 dauerhafter `dist/`-Ordner entfällt; der Installer ist ausschließlich ein
 Release-Asset. Der Quellstart mit SDK lautet
-`dotnet run --project project/KnuddelsHotkeys.csproj`. Der Workflow `quickkeys-windows.yml` prüft
-jede Änderung des Bereichs und veröffentlicht bei einem Tag `quickkeys/v<Version>`
-das geprüfte Setup.
-[Architektur](project/docs/ARCHITEKTUR.md),
-[Entwicklung und Auslieferung](project/docs/ENTWICKLUNG.md) sowie der
+`dotnet run --project KnuddelsHotkeys.csproj`. Die MSI allein entsteht mit
+`dotnet build installer/KnuddelsQuickKeys.Installer.wixproj -c Release -p:Version=<Version>`.
+Der Workflow `quickkeys-windows.yml` prüft jede Änderung des Bereichs einschließlich
+Installation, Update und Deinstallation auf einem GitHub-Runner und veröffentlicht,
+auf dem Tag `quickkeys/v<Version>` gestartet, die geprüfte MSI.
+[Architektur](docs/ARCHITEKTUR.md),
+[Entwicklung und Auslieferung](docs/ENTWICKLUNG.md) sowie der
 [Änderungsverlauf](CHANGELOG.md) enthalten die Einzelheiten.
-Die [Vorschau-Anleitung](project/docs/VORSCHAU.md) beschreibt die sichere Neuerzeugung des Bilds.
-Logoquelle und Symbolgrößen stehen unter [Logo und Branding](project/docs/BRANDING.md).
+Die [Vorschau-Anleitung](docs/VORSCHAU.md) beschreibt die sichere Neuerzeugung des Bilds.
+Logoquelle und Symbolgrößen stehen unter [Logo und Branding](docs/BRANDING.md).
 
 ## Hilfe und Mitwirken
 
@@ -162,5 +167,5 @@ Windows-Einstellungen verändern.
 ## Lizenz und Verantwortliche
 
 Repository-Inhaber ist [PolaroidK](https://github.com/PolaroidK);
-die Anwendung nennt **Polaroid** als Ersteller. Eine Projektlizenz wurde bisher
+die Anwendung nennt **Solvex** als Hersteller. Eine Projektlizenz wurde bisher
 nicht festgelegt. Die Bedingungen für Weitergabe und Wiederverwendung sind offen.

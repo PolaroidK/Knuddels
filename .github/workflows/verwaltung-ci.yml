@@ -1,30 +1,45 @@
 name: Verwaltung prüfen und paketieren
+# Prüfweg bei push auf main und Pull Requests: Build, Fach- und Oberflächenprüfungen, MSI ohne Produktionsverbindung
+# und Installer-Abnahme (Baustein windows-release).
+# Release-Weg: manuell auf dem Bereichstag starten (Use workflow from: Tag verwaltung/v<Version>, Eingabe tag).
+# Prüft den Tag, baut das MSI mit der freigegebenen Clientverbindung, prüft es mit der Installer-Abnahme und
+# veröffentlicht nur mit publish=true, wenn Prüfweg und Release-Build grün sind.
 on:
   push:
     branches: [main]
-    tags: ['verwaltung/v*']
     paths:
       - 'project/verwaltung/**'
-      - 'project/android-radio/project/firebase/functions/permissions.js'
-      - 'project/android-radio/project/firebase/functions-desktop/**'
+      - 'project/android-radio/firebase/functions/permissions.js'
+      - 'project/android-radio/firebase/functions-desktop/**'
+      - 'project/tools/windows-release/Test-WindowsInstaller.ps1'
       - '.github/workflows/verwaltung-ci.yml'
   pull_request:
     paths:
       - 'project/verwaltung/**'
-      - 'project/android-radio/project/firebase/functions/permissions.js'
-      - 'project/android-radio/project/firebase/functions-desktop/**'
+      - 'project/android-radio/firebase/functions/permissions.js'
+      - 'project/android-radio/firebase/functions-desktop/**'
+      - 'project/tools/windows-release/Test-WindowsInstaller.ps1'
       - '.github/workflows/verwaltung-ci.yml'
   workflow_dispatch:
+    inputs:
+      tag:
+        description: Bereichstag für den Release-Weg, zum Beispiel verwaltung/v1.2; den Lauf auf genau diesem Tag starten. Leer lässt nur den Prüfweg laufen.
+        required: false
+        type: string
+      publish:
+        description: GitHub-Release veröffentlichen; ohne Haken nur Abnahmelauf
+        type: boolean
+        default: false
 permissions:
   contents: read
 concurrency:
   group: verwaltung-ci-${{ github.ref }}
   cancel-in-progress: ${{ !startsWith(github.ref, 'refs/tags/') }}
 jobs:
-  windows:
-    if: ${{ !startsWith(github.ref, 'refs/tags/verwaltung/v') }}
+  check:
+    name: Prüfen und MSI ohne Produktionsverbindung abnehmen
     runs-on: windows-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -32,39 +47,114 @@ jobs:
       - uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5.4.0
         with:
           global-json-file: project/verwaltung/global.json
-      - name: Release, Fachprüfungen, Oberfläche und Installer ohne Produktionsverbindung
+      - name: Release-Build, Fach- und Oberflächenprüfungen
         shell: pwsh
-        run: ./project/verwaltung/project/scripts/Build-Release.ps1 -PreviewPackage
-  release:
-    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/verwaltung/v')
-    runs-on: windows-latest
-    timeout-minutes: 20
-    permissions:
-      contents: write
+        run: ./project/verwaltung/scripts/Test-Repository.ps1
+      - name: MSI bauen, Installation, Update und Deinstallation prüfen (Baustein windows-release)
+        shell: pwsh
+        run: ./project/tools/windows-release/Test-WindowsInstaller.ps1 -Bereich verwaltung
+
+  tag:
+    name: Bereichstag prüfen
+    if: github.event_name == 'workflow_dispatch' && inputs.tag != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      RELEASE_TAG: ${{ inputs.tag }}
     steps:
+      - name: Lauf auf dem Bereichstag verlangen
+        run: |
+          case "$RELEASE_TAG" in verwaltung/v*) ;; *) echo "Der Tag muss verwaltung/v<Version> lauten." >&2; exit 1 ;; esac
+          if [ "$GITHUB_REF" != "refs/tags/$RELEASE_TAG" ]; then
+            echo "Den Lauf auf dem Tag $RELEASE_TAG starten, damit Prüfung und Build denselben Stand nutzen." >&2
+            exit 1
+          fi
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
           persist-credentials: false
+      - name: Versionsstelle und Release-Notes am Tag prüfen (Baustein release-stand)
+        run: python3 -B project/tools/release_state.py --root . --area verwaltung --tag "$RELEASE_TAG" --release
+
+  build:
+    name: MSI mit Clientverbindung bauen und Installer-Abnahme
+    needs: tag
+    runs-on: windows-latest
+    timeout-minutes: 30
+    env:
+      RELEASE_TAG: ${{ inputs.tag }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5.4.0
         with:
           global-json-file: project/verwaltung/global.json
-      - name: Nutzbaren Installer mit freigegebener Clientverbindung vollständig prüfen
+      - name: Freigegebene Clientverbindung für den MSI-Bau ablegen
         shell: pwsh
         env:
           FIREBASE_CLIENT: ${{ secrets.MISCHWERK_FIREBASE_CLIENT }}
         run: |
           $ErrorActionPreference = 'Stop'
-          if ([string]::IsNullOrWhiteSpace($env:FIREBASE_CLIENT)) { throw 'MISCHWERK_FIREBASE_CLIENT fehlt.' }
+          if ([string]::IsNullOrWhiteSpace($env:FIREBASE_CLIENT)) { throw 'MISCHWERK_FIREBASE_CLIENT fehlt; kein Release ohne Clientverbindung.' }
           New-Item -ItemType Directory -Path build/verwaltung -Force | Out-Null
           $clientSource = Join-Path $PWD 'build/verwaltung/ci-client-source.json'
           try {
             $env:FIREBASE_CLIENT | Set-Content -LiteralPath $clientSource -Encoding utf8
-            ./project/verwaltung/project/scripts/Build-Release.ps1 -FirebaseConfigPath $clientSource
+            ./project/verwaltung/scripts/Set-FirebaseClient.ps1 -FirebaseConfigPath $clientSource
           }
           finally { Remove-Item -LiteralPath $clientSource -ErrorAction SilentlyContinue }
-      - name: Geprüfte Setup-EXE am passenden Versionstag veröffentlichen und herunterladen
+      - name: MSI aus dem Stand des Tags bauen, Installation, Update und Deinstallation prüfen (Baustein windows-release)
         shell: pwsh
+        run: ./project/tools/windows-release/Test-WindowsInstaller.ps1 -Bereich verwaltung
+      - name: Geprüftes MSI zur Auslieferung zusammenstellen
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $version = $env:RELEASE_TAG -replace '^verwaltung/v', ''
+          [xml]$props = Get-Content -LiteralPath project/verwaltung/Directory.Build.props -Raw
+          $name = "$($props.Project.PropertyGroup.ReleaseAsset)".Trim().Replace('$(Version)', $version)
+          $msi = "build/verwaltung/installer-abnahme/$version/$name"
+          if (!(Test-Path -LiteralPath $msi -PathType Leaf)) { throw "Das geprüfte MSI $name fehlt." }
+          $delivery = (New-Item -ItemType Directory -Path build/verwaltung/delivery -Force).FullName
+          Copy-Item -LiteralPath $msi -Destination $delivery
+      - name: Geprüfte Auslieferung kurzzeitig bereitstellen
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        with:
+          name: verwaltung-delivery
+          path: build/verwaltung/delivery/
+          if-no-files-found: error
+          retention-days: 1
+
+  publish:
+    name: GitHub-Release anlegen
+    if: github.event_name == 'workflow_dispatch' && inputs.tag != '' && inputs.publish
+    needs: [check, build]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    env:
+      RELEASE_TAG: ${{ inputs.tag }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
+        with:
+          name: verwaltung-delivery
+          path: build/verwaltung/delivery
+      - name: Release mit Release-Notes und MSI anlegen
         env:
           GH_TOKEN: ${{ github.token }}
-        run: ./project/verwaltung/project/scripts/Publish-GitHubRelease.ps1
+        run: |
+          set -euo pipefail
+          if gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo 'Der Release existiert bereits; vorhandene Dateien bleiben unverändert.' >&2
+            exit 1
+          fi
+          version="${RELEASE_TAG#verwaltung/v}"
+          product="$(sed -n 's/^# //p' project/verwaltung/UEBERBLICK.md | head -n 1)"
+          msi="build/verwaltung/delivery/MischWerk-Verwaltung-$version.msi"
+          test -f "$msi"
+          gh release create "$RELEASE_TAG" "$msi" --verify-tag --title "$product $version" --notes-file project/verwaltung/docs/RELEASE_NOTES.md --repo "$GITHUB_REPOSITORY"

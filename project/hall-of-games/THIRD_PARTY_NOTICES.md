@@ -1,6 +1,6 @@
 # Third-party notices
 
-The interface PNG icons in `project/src/client/assets/icons/` are selected
+The interface PNG icons in `src/client/assets/icons/` are selected
 from Tabler Icons 3.46.0 and are used under the MIT License.
 
 ```text
@@ -29,4 +29,4 @@ SOFTWARE.
 
 ## three.js and delivered license notices
 
-The chess and Knuddelturm renderer bundles include three.js 0.160.0 under the MIT License, Copyright © 2010-2023 three.js authors. Their existing reproducible bundles remain unchanged. The complete shared MIT notice for three.js and Tabler Icons is maintained in [the delivery source](project/src/client/assets/licenses/THIRD_PARTY_NOTICES.txt) and copied to `dist/www/assets/licenses/THIRD_PARTY_NOTICES.txt`. This notice is part of the FTP package. esbuild is a build-time development tool; its package includes its own MIT license and is not shipped as a runtime dependency.
+The chess and Knuddelturm renderer bundles include three.js 0.160.0 under the MIT License, Copyright © 2010-2023 three.js authors. Their existing reproducible bundles remain unchanged. The complete shared MIT notice for three.js and Tabler Icons is maintained in [the delivery source](src/client/assets/licenses/THIRD_PARTY_NOTICES.txt) and copied to `dist/www/assets/licenses/THIRD_PARTY_NOTICES.txt`. This notice is part of the FTP package. esbuild is a build-time development tool; its package includes its own MIT license and is not shipped as a runtime dependency.

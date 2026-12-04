@@ -2,10 +2,10 @@
 node_modules/
 **/bin/
 **/obj/
-/project/.build/
+/.build/
 **/.build/preview-userdata/
-/project/build-local/
-/project/firebase/firebase-config.json
+/build-local/
+/firebase/firebase-config.json
 /work/
 /out/
 /artifacts/

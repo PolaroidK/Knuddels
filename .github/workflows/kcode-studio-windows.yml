@@ -1,8 +1,11 @@
 name: KCode Studio prüfen und veröffentlichen
+# Prüfweg bei Änderungen am Bereich: Struktur-, Fach- und Oberflächenprüfungen, MSI-Bau mit Inhaltsprüfung
+# (build.ps1) sowie Installer-Abnahme des Bausteins windows-release (Installation, Update, Deinstallation).
+# Release: manuell auf dem Tag kcode-studio/v<Version> starten (Use workflow from: Tag) und publish wählen;
+# veröffentlicht wird nur, wenn Prüfweg und Installer-Abnahme grün sind.
 on:
   push:
     branches: [main]
-    tags: ['kcode-studio/v*']
     paths:
       - 'project/kcode-studio/**'
       - '.github/workflows/kcode-studio-windows.yml'
@@ -11,6 +14,11 @@ on:
       - 'project/kcode-studio/**'
       - '.github/workflows/kcode-studio-windows.yml'
   workflow_dispatch:
+    inputs:
+      publish:
+        description: Auf einem Tag kcode-studio/v<Version> das GitHub-Release mit der MSI veröffentlichen; ohne Haken nur Prüflauf
+        type: boolean
+        default: false
 permissions:
   contents: read
 concurrency:
@@ -18,7 +26,7 @@ concurrency:
   cancel-in-progress: ${{ !startsWith(github.ref, 'refs/tags/') }}
 jobs:
   windows:
-    if: ${{ !startsWith(github.ref, 'refs/tags/kcode-studio/v') }}
+    name: Prüfungen und MSI
     runs-on: windows-latest
     timeout-minutes: 25
     defaults:
@@ -31,28 +39,40 @@ jobs:
       - uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5.4.0
         with:
           dotnet-version: '10.0.x'
-      - name: Installer-Compiler bereitstellen
+      - name: Strukturprüfung, Fachprüfungen, MSI bauen und inhaltlich prüfen
+        run: ./project/kcode-studio/build.ps1
+      - name: MSI und unveränderten Quellstand des Bereichs prüfen
         run: |
-          $candidates = @("$env:LOCALAPPDATA\Programs\Inno Setup 6\ISCC.exe", 'C:\Program Files (x86)\Inno Setup 6\ISCC.exe', 'C:\Program Files\Inno Setup 6\ISCC.exe')
-          if (-not ($candidates | Where-Object { Test-Path -LiteralPath $_ })) {
-            choco install innosetup --yes --no-progress
-            if ($LASTEXITCODE -ne 0) { throw 'Inno Setup konnte nicht installiert werden.' }
-          }
-      - name: Strukturprüfung, Fachprüfungen, Programm und Installer bauen
-        run: ./project/kcode-studio/project/build.ps1 -TestOutputDir build/kcode-studio/release-check
-      - name: Installer und unveränderten Quellstand des Bereichs prüfen
-        run: |
-          $setups = @(Get-ChildItem 'build/kcode-studio/release-check/KCode-Studio-Setup.exe' -File)
-          if ($setups.Count -ne 1) { throw 'Genau ein Installer wird erwartet.' }
-          if (Get-ChildItem build/kcode-studio/release-check -File -Recurse | Where-Object Extension -ne '.exe') { throw 'Unerwünschte Auslieferungsbeilage.' }
+          $asset = ([xml](Get-Content -LiteralPath project/kcode-studio/Directory.Build.props -Raw)).Project.PropertyGroup.ReleaseAsset
+          $version = ([xml](Get-Content -LiteralPath project/kcode-studio/Directory.Build.props -Raw)).Project.PropertyGroup.Version
+          $files = @(Get-ChildItem build/kcode-studio/release-check -File -Recurse)
+          if ($files.Count -ne 1 -or $files[0].Name -cne $asset.Replace('$(Version)', $version)) { throw "Genau die MSI $asset wird erwartet, gefunden: $($files.Name -join ', ')" }
           if (Get-ChildItem project/kcode-studio -Directory -Recurse -Force | Where-Object { $_.Name -in @('bin', 'obj', 'build', 'dist') }) { throw 'Werkzeugausgaben liegen im Bereich statt unter build/kcode-studio/.' }
           git diff --exit-code -- project/kcode-studio
           if ($LASTEXITCODE -ne 0) { throw 'Build verändert getrackte Quellen des Bereichs.' }
           $changes = git status --porcelain --untracked-files=all -- project/kcode-studio
           if ($LASTEXITCODE -ne 0) { throw 'Git-Status konnte nicht gelesen werden.' }
           if ($changes) { throw "Der Build hat Dateien im Bereich erzeugt oder verändert: $changes" }
+
+  installer:
+    name: Installer-Abnahme
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5.4.0
+        with:
+          dotnet-version: '10.0.x'
+      - name: MSI in zwei Versionen bauen, Installation, Update und Deinstallation prüfen (Baustein windows-release)
+        shell: pwsh
+        run: ./project/tools/windows-release/Test-WindowsInstaller.ps1 -Bereich kcode-studio
+
   release:
-    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/kcode-studio/v')
+    name: GitHub-Release anlegen
+    if: github.event_name == 'workflow_dispatch' && inputs.publish && startsWith(github.ref, 'refs/tags/kcode-studio/v')
+    needs: [windows, installer]
     runs-on: windows-latest
     timeout-minutes: 25
     permissions:
@@ -68,16 +88,9 @@ jobs:
       - uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5.4.0
         with:
           dotnet-version: '10.0.x'
-      - name: Installer-Compiler bereitstellen
-        run: |
-          $candidates = @("$env:LOCALAPPDATA\Programs\Inno Setup 6\ISCC.exe", 'C:\Program Files (x86)\Inno Setup 6\ISCC.exe', 'C:\Program Files\Inno Setup 6\ISCC.exe')
-          if (-not ($candidates | Where-Object { Test-Path -LiteralPath $_ })) {
-            choco install innosetup --yes --no-progress
-            if ($LASTEXITCODE -ne 0) { throw 'Inno Setup konnte nicht installiert werden.' }
-          }
-      - name: Strukturprüfung, Fachprüfungen, Programm und Installer bauen
-        run: ./project/kcode-studio/project/build.ps1 -TestOutputDir build/kcode-studio/release-check
-      - name: Ausschließlich geprüften Installer am Versionstag veröffentlichen
+      - name: Strukturprüfung, Fachprüfungen, MSI bauen und inhaltlich prüfen
+        run: ./project/kcode-studio/build.ps1
+      - name: Ausschließlich die geprüfte MSI am Versionstag veröffentlichen
         env:
           GH_TOKEN: ${{ github.token }}
-        run: ./project/kcode-studio/project/tools/publish-github-release.ps1
+        run: ./project/kcode-studio/tools/publish-github-release.ps1

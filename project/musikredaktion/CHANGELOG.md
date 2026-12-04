@@ -1,5 +1,11 @@
 # Änderungen
 
+## Version 1.3 – 4. Dezember 2026
+
+- Solvex-Identität: Hersteller in Programm und Installer ist Solvex, die Kennung `de.solvex.musikredaktion` benennt Datenordner (`%LOCALAPPDATA%\de.solvex.musikredaktion`), Einstellungsschlüssel (`HKCU\Software\de.solvex.musikredaktion`), Autostart-Wert und Prozesssperre.
+- Der Installer ist eine MSI (`MischWerk-Musikredaktion-1.3.msi`, WiX) statt der Setup-EXE: Installation für alle Benutzer unter `C:\Program Files\Solvex\Musikredaktion` mit Administratorrechten (bisher benutzerbezogen unter `%LOCALAPPDATA%\Programs\MischWerk Musikredaktion`) und Startmenüverknüpfung; eine Desktopverknüpfung bietet sie nicht mehr an. Die MSI entfernt das bisherige Inno-Setup still über seinen Uninstall-Eintrag; ein aktiver Autostart zeigt danach auf den neuen Ort. Daten, Sitzung und Einstellungen bleiben erhalten. Die Lesesperre `Ramp.lock` der Ramp-Analyse liefert die MSI mit, weil gewöhnliche Benutzer im Programmordner keine Dateien anlegen dürfen.
+- Beim ersten Start werden Datenordner `%LOCALAPPDATA%\MischWerk\Musikredaktion`, Registry-Schlüssel `HKCU\Software\MischWerk\Musikredaktion` und der Autostart-Wert „MischWerk Musikredaktion“ übernommen und danach entfernt; ein bereits belegter neuer Datenordner bleibt maßgeblich. Eine noch laufende ältere Version wird erkannt und nach vorn geholt. Die Deinstallation entfernt beide Autostart-Werte.
+
 ## Version 1.2 – 2. Dezember 2026 – Weniger Firebase-Abfragen beim Musikabgleich
 
 - Version 1.2: Der gemeinsame Musikkatalog liegt dauerhaft in einer lokalen SQLite-Datenbank. Nach Programmstart, Offlinezeit oder Verbindungsunterbrechung werden nur die seit dem gespeicherten Stand geänderten Titel über das vorhandene Feld `updatedAt` nachgeholt; eine Zählabfrage erkennt fehlende oder hart gelöschte Einträge und führt dann zum vollständigen Abgleich. Der Änderungsstream beobachtet nur Dokumente ab diesem Stand. Täglich sowie bei „Synchronisieren“ wird vollständig abgeglichen; ein offline verpasster täglicher Abgleich wird beim nächsten Lauf nach dem Start nachgeholt.
@@ -13,7 +19,7 @@
 
 ## Version 1.2 – 2. Dezember 2026 – Eine Bedienungsanleitung
 
-- Anmeldung, Programmstart und Aufbereitung stehen gemeinsam in `project/docs/BEDIENUNG.md`; `PROGRAMMSTART.md` und `AUFBEREITUNG-BEDIENUNG.md` entfallen. Die Prüfbefehle daraus stehen in `ENTWICKLUNG.md` unter „Prüfen“.
+- Anmeldung, Programmstart und Aufbereitung stehen gemeinsam in `docs/BEDIENUNG.md`; `PROGRAMMSTART.md` und `AUFBEREITUNG-BEDIENUNG.md` entfallen. Die Prüfbefehle daraus stehen in `ENTWICKLUNG.md` unter „Prüfen“.
 - `RAMP-ANALYSE.md` beschreibt nur noch das aktuelle Analyseverfahren; Erprobungsberichte sind entfernt, `TESTDATEN.md` nennt die Herkunft der Ramp-Referenz neutral.
 - Die Build- und Aufnahmewerkzeuge (`Prepare-FirebaseClient.ps1`, `Prepare-RampRuntime.ps1`/`.py`, Screenshot-Aufnahme) löschen eigene Zwischenstände direkt statt über den Windows-Papierkorb. Das Verschieben aussortierter oder entfernter Musikdateien in den Papierkorb durch das Programm bleibt unverändert.
 
@@ -230,14 +236,14 @@
 - Vollständige E-Mail-Kontenauswahl, ausschließlich für die feste Kontoinhaberschaft lesbare interne Namen auf allen PCs, atomare Revisionen und Änderungsverlauf. Eigene Befugnisse und Bibliotheksleitung bleiben fest geschützt.
 - Gemeinsame serverseitige Rechteprüfung und interne Quittungsauswertung, ohne neue Knuddels-Endpunkte oder Timer. Firebase, Homepage und persönliche Windows-Installationen nach erfolgreicher Prüfung aktualisiert. Diese Folgeänderung ist Teil des erneut beauftragten Starterstands 1.0 / v1.0.
 
-## Version 1.0 – Knuddels-Nick bei DJ-Konten bereitgestellt
+## Version 1.0 – 1. Dezember 2026 – Knuddels-Nick bei DJ-Konten bereitgestellt
 
 - Konten und DJ-Zugänge: Knuddels-Nick zentral und dauerhaft beim ausgewählten DJ speichern oder durch leeres Speichern lösen. Nur die bestehende Redaktionsverwaltung darf diese geschützte Wunschregie-Zuordnung ändern; der interne lokale Name bleibt unabhängig.
 - Speicherung und Kontowechsel laufen unabhängig vom Musikabgleich. Verspätete Antworten überschreiben die neue Auswahl nicht. Die minimale Fenstergröße hält alle Eingaben und Speichern-Schaltflächen erreichbar.
 - Neue Serveroperation und geschützte Regeln sind bereitgestellt; die Musikredaktion ist beim Nutzer installiert. Die gemeinsame Live-Abnahme der Wunschregie bleibt offen.
 
 
-## Version 1.0 – Starter
+## Version 1.0 – 1. Dezember 2026 – Starter
 
 - Vorhandene Genres aus der festen 29er-Liste bleiben bei Online-Recherche erhalten. „Angaben bestätigen“ schreibt die geprüften Werte und erhält die Bestätigung nach Neustart sowie bei anderen Konten. Bereits erfolgter Gain wird gemeinsam übernommen.
 - Tagänderungen, Bestätigungen und Umbenennungen synchronisieren ohne erneute Audioübertragung. Andere PCs schreiben die Tags tatsächlich in ihre MP3 und prüfen die vollständige Datei. Die Hauptbibliothek gibt ihre Dateien und Tags vor; die Berechtigungsregeln schützen diesen Vorrang auch gegenüber fremden und älteren Clients. Aufeinanderfolgende Umbenennungen bleiben demselben Titel zugeordnet.

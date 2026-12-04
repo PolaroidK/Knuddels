@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <ApplicationIcon>assets\kcode-studio.ico</ApplicationIcon>
+    <AssemblyName>KCode-Studio</AssemblyName>
+    <RootNamespace>KCodeStudio</RootNamespace>
+    <!-- Version, Hersteller und Produktname stehen in Directory.Build.props. -->
+    <AssemblyTitle>KCode Studio</AssemblyTitle>
+    <Description>Lokaler Editor für Knuddels-KCode.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Remove="tests\**\*.cs" />
+  </ItemGroup>
+  <!-- Eigenständige Veröffentlichung (Installer): Lizenz- und Drittherstellerhinweise der tatsächlich gebündelten
+       Laufzeitpakete liegen neben der EXE und werden mitinstalliert. -->
+  <Target Name="CopyRuntimeLicenses" AfterTargets="Publish" Condition="'$(SelfContained)' == 'true'">
+    <ItemGroup>
+      <KCodeNetCorePack Include="@(ResolvedRuntimePack)" Condition="'%(Identity)' == 'Microsoft.NETCore.App.Runtime.$(RuntimeIdentifier)'" />
+      <KCodeDesktopPack Include="@(ResolvedRuntimePack)" Condition="'%(Identity)' == 'Microsoft.WindowsDesktop.App.Runtime.$(RuntimeIdentifier)'" />
+    </ItemGroup>
+    <Error Condition="'@(KCodeNetCorePack)' == '' or '@(KCodeDesktopPack)' == ''" Text="Gebündelte Runtime-Packs für die Lizenztexte fehlen." />
+    <Copy SourceFiles="@(KCodeNetCorePack->'%(PackageDirectory)\LICENSE.TXT')" DestinationFiles="$(PublishDir)dotnet-LICENSE.TXT" />
+    <Copy SourceFiles="@(KCodeNetCorePack->'%(PackageDirectory)\THIRD-PARTY-NOTICES.TXT')" DestinationFiles="$(PublishDir)dotnet-THIRD-PARTY-NOTICES.TXT" />
+    <Copy SourceFiles="@(KCodeDesktopPack->'%(PackageDirectory)\LICENSE')" DestinationFiles="$(PublishDir)windowsdesktop-LICENSE.txt" />
+  </Target>
+</Project>

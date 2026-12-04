@@ -1,9 +1,11 @@
 name: Knuddels QuickKeys Windows
+# Prüfweg bei Änderungen; Release-Weg nach Standard: auf dem Bereichstag starten (Use workflow from: Tag quickkeys/v<Version>).
+# Beide Wege bauen die MSI aus installer/KnuddelsQuickKeys.Installer.wixproj (WixToolset.Sdk aus NuGet, keine lokal
+# installierten Werkzeuge) und prüfen sie mit der Installer-Abnahme (Baustein windows-release).
 
 on:
   push:
     branches: [main]
-    tags: ['quickkeys/v*']
     paths:
       - 'project/quickkeys/**'
       - '.github/workflows/quickkeys-windows.yml'
@@ -24,7 +26,7 @@ jobs:
   windows:
     if: ${{ !startsWith(github.ref, 'refs/tags/quickkeys/v') }}
     runs-on: windows-latest
-    timeout-minutes: 25
+    timeout-minutes: 30
     defaults:
       run:
         shell: pwsh
@@ -35,28 +37,24 @@ jobs:
       - uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5.4.0
         with:
           dotnet-version: '10.0.x'
-      - name: Installer-Compiler bereitstellen
-        run: |
-          $candidates = @("$env:LOCALAPPDATA\Programs\Inno Setup 6\ISCC.exe", 'C:\Program Files (x86)\Inno Setup 6\ISCC.exe', 'C:\Program Files\Inno Setup 6\ISCC.exe')
-          if (-not ($candidates | Where-Object { Test-Path -LiteralPath $_ })) {
-            choco install innosetup --yes --no-progress
-            if ($LASTEXITCODE -ne 0) { throw 'Inno Setup konnte nicht installiert werden.' }
-          }
-      - name: Bereichsstruktur, Tests, Programm und Installer prüfen
-        run: ./project/quickkeys/project/tools/build.ps1 -TestOutputDir build/quickkeys/release-check
+      - name: Bereichsstruktur, Tests, Programm und MSI prüfen
+        run: ./project/quickkeys/tools/build.ps1 -TestOutputDir build/quickkeys/release-check
+      - name: MSI-Installation, Update und Deinstallation prüfen (Baustein windows-release)
+        run: ./project/tools/windows-release/Test-WindowsInstaller.ps1 -Bereich quickkeys
       - name: Installer und Quellstand prüfen
         run: |
-          $setups = @(Get-ChildItem 'build/quickkeys/release-check/KnuddelsQuickKeys-Setup.exe' -File)
-          if ($setups.Count -ne 1) { throw 'Genau ein Installer wird erwartet.' }
-          if (Get-ChildItem build/quickkeys/release-check -File -Recurse | Where-Object Extension -ne '.exe') { throw 'Unerwünschte Auslieferungsbeilage.' }
+          Import-Module ./project/quickkeys/tools/ReleaseFiles.psm1 -Force
+          $asset = (Get-QuickKeysRelease).Asset
+          $files = @(Get-ChildItem build/quickkeys/release-check -File -Recurse)
+          if ($files.Count -ne 1 -or $files[0].Name -cne $asset) { throw "Genau die MSI $asset wird erwartet." }
           if (Get-ChildItem project/quickkeys -Directory -Recurse -Force | Where-Object { $_.Name -in @('bin', 'obj', 'build') }) { throw 'Ausgaben liegen im Bereich statt unter build/quickkeys/.' }
           git diff --exit-code -- project/quickkeys
           if ($LASTEXITCODE -ne 0) { throw 'Build verändert getrackte Quellen des Bereichs.' }
 
   release:
-    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/quickkeys/v')
+    if: github.event_name == 'workflow_dispatch' && startsWith(github.ref, 'refs/tags/quickkeys/v')
     runs-on: windows-latest
-    timeout-minutes: 30
+    timeout-minutes: 40
     permissions:
       contents: write
     defaults:
@@ -70,24 +68,20 @@ jobs:
       - uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5.4.0
         with:
           dotnet-version: '10.0.x'
-      - name: Installer-Compiler bereitstellen
-        run: |
-          $candidates = @("$env:LOCALAPPDATA\Programs\Inno Setup 6\ISCC.exe", 'C:\Program Files (x86)\Inno Setup 6\ISCC.exe', 'C:\Program Files\Inno Setup 6\ISCC.exe')
-          if (-not ($candidates | Where-Object { Test-Path -LiteralPath $_ })) {
-            choco install innosetup --yes --no-progress
-            if ($LASTEXITCODE -ne 0) { throw 'Inno Setup konnte nicht installiert werden.' }
-          }
-      - name: Bereichsstruktur, Tests, Programm und Installer vollständig prüfen
-        run: ./project/quickkeys/project/tools/build.ps1 -TestOutputDir build/quickkeys/release-check
+      - name: Bereichsstruktur, Tests, Programm und MSI vollständig prüfen
+        run: ./project/quickkeys/tools/build.ps1 -TestOutputDir build/quickkeys/release-check
+      - name: MSI-Installation, Update und Deinstallation prüfen (Baustein windows-release)
+        run: ./project/tools/windows-release/Test-WindowsInstaller.ps1 -Bereich quickkeys
       - name: Installer und Quellstand prüfen
         run: |
-          $setups = @(Get-ChildItem 'build/quickkeys/release-check/KnuddelsQuickKeys-Setup.exe' -File)
-          if ($setups.Count -ne 1) { throw 'Genau ein Installer wird erwartet.' }
-          if (Get-ChildItem build/quickkeys/release-check -File -Recurse | Where-Object Extension -ne '.exe') { throw 'Unerwünschte Auslieferungsbeilage.' }
+          Import-Module ./project/quickkeys/tools/ReleaseFiles.psm1 -Force
+          $asset = (Get-QuickKeysRelease).Asset
+          $files = @(Get-ChildItem build/quickkeys/release-check -File -Recurse)
+          if ($files.Count -ne 1 -or $files[0].Name -cne $asset) { throw "Genau die MSI $asset wird erwartet." }
           if (Get-ChildItem project/quickkeys -Directory -Recurse -Force | Where-Object { $_.Name -in @('bin', 'obj', 'build') }) { throw 'Ausgaben liegen im Bereich statt unter build/quickkeys/.' }
           git diff --exit-code -- project/quickkeys
           if ($LASTEXITCODE -ne 0) { throw 'Build verändert getrackte Quellen des Bereichs.' }
-      - name: Ausschließlich geprüften Installer am Tag veröffentlichen und bytegleich prüfen
+      - name: Ausschließlich geprüfte MSI am Tag veröffentlichen und bytegleich prüfen
         env:
           GH_TOKEN: ${{ github.token }}
-        run: ./project/quickkeys/project/tools/publish-github-release.ps1
+        run: ./project/quickkeys/tools/publish-github-release.ps1

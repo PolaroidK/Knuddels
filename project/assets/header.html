@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Knuddels – Kopfbild der README</title>
+<style>
+  html, body { margin: 0; background: #0b1626; }
+  .header {
+    width: 1600px; height: 360px; box-sizing: border-box; padding: 0 64px;
+    display: flex; align-items: center; justify-content: space-between; gap: 48px;
+    background: linear-gradient(120deg, #0b1626 0%, #13284a 55%, #0f3d63 100%);
+    font-family: "Segoe UI", "Segoe UI Variable", Arial, sans-serif; color: #ffffff;
+  }
+  .title h1 { margin: 0; font-size: 92px; font-weight: 700; letter-spacing: -1px; line-height: 1; }
+  .title h1 span { color: #ffb347; }
+  .title p { margin: 18px 0 0; font-size: 26px; color: #c7d5e8; }
+  .tiles { display: grid; grid-template-columns: repeat(5, 112px); gap: 18px; }
+  .tile {
+    width: 112px; height: 112px; border-radius: 22px; background: rgba(255, 255, 255, 0.10);
+    border: 1px solid rgba(255, 255, 255, 0.18); display: flex; align-items: center; justify-content: center; overflow: hidden;
+  }
+  .tile img { max-width: 84px; max-height: 84px; object-fit: contain; }
+  .tile img.wide { max-width: 100px; }
+  .tile.light { background: rgba(255, 255, 255, 0.92); }
+</style>
+</head>
+<body>
+<div class="header">
+  <div class="title">
+    <h1>Knuddels<span>.</span></h1>
+    <p>UserApps · MischWerk · Emulator · Werkzeuge · Userscripts</p>
+  </div>
+  <div class="tiles">
+    <div class="tile"><img src="../hall-of-games/src/client/assets/brand/hall-of-games-emblem-silver-v3.png" alt="Hall of Games"></div>
+    <div class="tile"><img src="../michasecke/src/client/assets/cat/michascat-coffee.png" alt="Michasecke"></div>
+    <div class="tile light"><img class="wide" src="../only-men/src/client/assets/onlymen-logo-header-18-v1.png" alt="OnlyMen"></div>
+    <div class="tile"><img src="../emulator/Emulator/assets/emulator-icon.png" alt="K-UserAppEmulator"></div>
+    <div class="tile"><img src="../mychannel-deploy/src/assets/mychannel_deploy_icon.png" alt="MyChannel Deploy"></div>
+    <div class="tile"><img src="../kcode-studio/assets/kcode-studio.png" alt="KCode Studio"></div>
+    <div class="tile"><img src="../quickkeys/src/knuddels_hotkeys/assets/app-quickkeys-wpf.png" alt="Knuddels QuickKeys"></div>
+    <div class="tile"><img src="../browser-scripts/assets/browser-scripts.png" alt="BrowserScripts"></div>
+    <div class="tile"><img src="../anti-extremismus-tool/assets/aet.png" alt="AntiExtremismusTool"></div>
+    <div class="tile"><img src="../mischwerk/assets/logos/MischWerk-Logo-Freigestellt.png" alt="MischWerk: Knuddels-App, Radio, Live Studio, Musikredaktion und Verwaltung"></div>
+  </div>
+</div>
+</body>
+</html>

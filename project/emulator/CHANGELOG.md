@@ -1,12 +1,14 @@
 # Änderungen
 
-## Noch nicht veröffentlicht
+## Version 1.2 – 4. Dezember 2026
 
+- Einheitliche Solvex-Identität: Hersteller (`author`, Publisher im Installer, CompanyName der EXE) ist Solvex. Der Programmdatenordner folgt der Kennung `de.solvex.userappemulator` (`%LOCALAPPDATA%\de.solvex.userappemulator`); der bisherige Ordner `%LOCALAPPDATA%\KnuddelsEmulator` mit Registrierungen, Einstellungen, Profilen und App-Daten wird beim ersten Start übernommen, sofern der neue Ort leer ist, und erst nach erfolgreicher Übernahme entfernt. Der Prozess verwendet dieselbe AppUserModelID wie die Verknüpfungen. App-ID, Installer-GUID und Installationspfad bleiben unverändert.
+- Der Bereich liegt ohne innere `project/`-Ebene direkt unter `project/emulator/`; die Laufzeit liegt unverändert im Komponentenordner `Emulator/` und wird weiter über `project/emulator/Emulator/server.js` genutzt. Buildstarter, Strukturprüfung und Tests sind auf die neue Lage umgestellt.
 - Die Sicherheitsprüfung der Abhängigkeiten kennt keine Ausnahme mehr: Die Freigabe für GHSA-fc5q-39xc-vjpf ist entfallen, weil die Buildkette den Befund nicht mehr enthält. Ausgelieferter und vollständiger Abhängigkeitsbaum müssen frei von bekannten Funden sein.
 
 ## Version 1.1 – 2. Dezember 2026
 
-Tag `emulator/v1.1`, Release „K-UserAppEmulator 1.1“ mit Windows-Setup (x64, unsigniert). Ausführlich in [RELEASE_NOTES.md](project/docs/RELEASE_NOTES.md).
+Tag `emulator/v1.1`, Release „K-UserAppEmulator 1.1“ mit Windows-Setup (x64, unsigniert). Ausführlich in [RELEASE_NOTES.md](docs/RELEASE_NOTES.md).
 
 - Die MischWerk-UserApp ist als App `mischwerk` (Port 3105) registriert und nutzt die gemeinsame Emulator-Laufzeit.
 - Die Installationskennung lautet bewusst `de.solvex.userappemulator` statt `de.knuddels.userapp-emulator` (einheitliche Kennung `de.solvex.<name>`); Autor ist PolaroidK. Die Installer-GUID ist festgeschrieben, damit eine vorhandene Installation 1.0 weiter als Update erkannt wird.
@@ -18,6 +20,6 @@ Tag `emulator/v1.1`, Release „K-UserAppEmulator 1.1“ mit Windows-Setup (x64,
 
 ## Version 1.0 – 30. November 2026
 
-Tag `emulator/v1.0`, Release „K-UserAppEmulator 1.0“ mit Windows-Setup (x64, unsigniert). Ausführlich in [RELEASE_NOTES.md](project/docs/RELEASE_NOTES.md).
+Tag `emulator/v1.0`, Release „K-UserAppEmulator 1.0“ mit Windows-Setup (x64, unsigniert). Ausführlich in [RELEASE_NOTES.md](docs/RELEASE_NOTES.md).
 
 - Erste Veröffentlichung im gemeinsamen Repository `PolaroidK/Knuddels`.

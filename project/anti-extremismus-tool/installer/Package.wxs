@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Feste Installation von AntiExtremismusTool (AET) für alle Benutzer unter Programme\Solvex\Anti-Extremismus-Tool
+     (Ordnername bewusst abweichend vom Produktnamen AntiExtremismusTool).
+     Eigenes Wissen unter %LOCALAPPDATA%\de.solvex.antiextremismustool gehört nicht zur Installation und bleibt bei
+     Update und Deinstallation erhalten; die Anwendung übernimmt frühere Datenordner beim ersten Start selbst. -->
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <Package Name="$(var.ProductName)" Manufacturer="$(var.Manufacturer)" Version="$(var.ProductVersion)"
+           UpgradeCode="D04497E2-4550-4164-8501-D60353567EDE" Language="1031" Codepage="1252" Scope="perMachine">
+    <MajorUpgrade DowngradeErrorMessage="Eine neuere Version von [ProductName] ist bereits installiert." />
+    <MediaTemplate EmbedCab="yes" CompressionLevel="high" />
+
+    <Icon Id="AppIcon.ico" SourceFile="$(var.AreaDir)\assets\aet.ico" />
+    <Property Id="ARPPRODUCTICON" Value="AppIcon.ico" />
+    <Property Id="ARPNOMODIFY" Value="1" />
+    <StandardDirectory Id="System64Folder" />
+
+    <!-- Übergang vom früheren Inno-Setup (AppId {B143052B-D171-46F8-9CBA-32ED47DD786E}, ausgeliefert bis Version 1.0
+         unter Programme\AntiExtremismusTool): Es wird mit seinem eigenen Deinstallationsprogramm still entfernt, damit
+         kein zweiter Eintrag unter „Installierte Apps“ bleibt. Standard war die Installation für alle Benutzer (HKLM,
+         64-Bit-Ansicht); gesucht wird zusätzlich in der 32-Bit-Ansicht und in HKCU, weil das Setup per /CURRENTUSER
+         auch nur für das Konto installieren konnte. Die erste Phase des Inno-Deinstallationsprogramms kehrt vor dem
+         eigentlichen Entfernen zurück; gewartet wird deshalb, bis sein Eintrag verschwunden ist (höchstens eine Minute).
+         Eigenes Wissen bleibt erhalten; die Registry wird nur gelesen. -->
+    <Property Id="OLDSETUPKEY" Value="HKLM\Software\Microsoft\Windows\CurrentVersion\Uninstall\{B143052B-D171-46F8-9CBA-32ED47DD786E}_is1" />
+    <Property Id="OLDUSERSETUPKEY" Value="HKCU\Software\Microsoft\Windows\CurrentVersion\Uninstall\{B143052B-D171-46F8-9CBA-32ED47DD786E}_is1" />
+    <Property Id="OLDSETUPUNINSTALL" Secure="yes">
+      <RegistrySearch Root="HKLM" Key="Software\Microsoft\Windows\CurrentVersion\Uninstall\{B143052B-D171-46F8-9CBA-32ED47DD786E}_is1" Name="UninstallString" Type="raw" Bitness="always64" />
+      <RegistrySearch Root="HKLM" Key="Software\Microsoft\Windows\CurrentVersion\Uninstall\{B143052B-D171-46F8-9CBA-32ED47DD786E}_is1" Name="UninstallString" Type="raw" Bitness="always32" />
+    </Property>
+    <Property Id="OLDUSERSETUPUNINSTALL" Secure="yes">
+      <RegistrySearch Root="HKCU" Key="Software\Microsoft\Windows\CurrentVersion\Uninstall\{B143052B-D171-46F8-9CBA-32ED47DD786E}_is1" Name="UninstallString" Type="raw" />
+    </Property>
+    <CustomAction Id="RemoveOldSetup" Directory="System64Folder" Execute="deferred" Impersonate="no" Return="ignore"
+                  ExeCommand="&quot;[System64Folder]cmd.exe&quot; /d /c &quot;[OLDSETUPUNINSTALL] /VERYSILENT /SUPPRESSMSGBOXES /NORESTART&amp;for /l %i in (1,1,60) do @((reg query &quot;[OLDSETUPKEY]&quot; /reg:64||reg query &quot;[OLDSETUPKEY]&quot; /reg:32||exit /b 0)&gt;nul 2&gt;&amp;1&amp;ping -n 2 127.0.0.1&gt;nul)&quot;" />
+    <CustomAction Id="RemoveOldUserSetup" Directory="System64Folder" Execute="deferred" Impersonate="yes" Return="ignore"
+                  ExeCommand="&quot;[System64Folder]cmd.exe&quot; /d /c &quot;[OLDUSERSETUPUNINSTALL] /VERYSILENT /SUPPRESSMSGBOXES /NORESTART&amp;for /l %i in (1,1,60) do @((reg query &quot;[OLDUSERSETUPKEY]&quot;||exit /b 0)&gt;nul 2&gt;&amp;1&amp;ping -n 2 127.0.0.1&gt;nul)&quot;" />
+
+    <!-- Optionaler Anmeldestart als Aufgabe de.solvex.antiextremismustool des installierenden Kontos (UserSID), ohne
+         gespeichertes Kennwort und wie bisher mit höchstem Runlevel. AUTOSTART=1 richtet ihn ein, AUTOSTART=0 entfernt
+         ihn; ohne Angabe bleibt eine vorhandene Aufgabe erhalten und wird auf den aktuellen Programmordner übernommen,
+         auch die Aufgabe „AntiExtremismusTool (AET)“ des früheren Setups. Das geschieht vor dem Entfernen des früheren
+         Setups, weil dessen Deinstallation diese Aufgabe löscht. Ein Fehler bricht die Installation nicht ab. -->
+    <Property Id="AUTOSTART" Secure="yes" />
+    <Property Id="AutostartMode" Value="keep" />
+    <SetProperty Id="AutostartMode" Action="SetAutostartOn" Value="on" After="AppSearch" Condition="AUTOSTART = &quot;1&quot;" Sequence="execute" />
+    <SetProperty Id="AutostartMode" Action="SetAutostartOff" Value="off" After="AppSearch" Condition="AUTOSTART = &quot;0&quot;" Sequence="execute" />
+    <CustomAction Id="ConfigureAutostart" FileRef="ApplicationExe" ExeCommand="--configure-autostart [AutostartMode] [UserSID]"
+                  Execute="deferred" Impersonate="no" Return="ignore" />
+    <!-- Bei der endgültigen Deinstallation entfällt der Anmeldestart, auch unter dem Namen des früheren Setups. -->
+    <CustomAction Id="RemoveAutostart" Directory="System64Folder" Execute="deferred" Impersonate="no" Return="ignore"
+                  ExeCommand="&quot;[System64Folder]cmd.exe&quot; /d /c &quot;for %v in (de.solvex.antiextremismustool &quot;AntiExtremismusTool (AET)&quot;) do @&quot;[System64Folder]schtasks.exe&quot; /Delete /TN %v /F&quot;" />
+    <InstallExecuteSequence>
+      <Custom Action="ConfigureAutostart" After="InstallFiles" Condition="NOT REMOVE" />
+      <Custom Action="RemoveOldSetup" After="ConfigureAutostart" Condition="OLDSETUPUNINSTALL AND NOT REMOVE" />
+      <Custom Action="RemoveOldUserSetup" After="RemoveOldSetup" Condition="OLDUSERSETUPUNINSTALL AND NOT REMOVE" />
+      <Custom Action="RemoveAutostart" Before="RemoveFiles" Condition="REMOVE ~= &quot;ALL&quot; AND NOT UPGRADINGPRODUCTCODE" />
+    </InstallExecuteSequence>
+
+    <StandardDirectory Id="ProgramFiles64Folder">
+      <Directory Id="SOLVEXFOLDER" Name="Solvex">
+        <Directory Id="INSTALLFOLDER" Name="Anti-Extremismus-Tool">
+          <Directory Id="LICENSEFOLDER" Name="Lizenzen" />
+        </Directory>
+      </Directory>
+    </StandardDirectory>
+    <StandardDirectory Id="ProgramMenuFolder" />
+
+    <!-- Dateien wie im früheren Setup: Ein-Datei-EXE mit .NET- und WPF-Laufzeit sowie deren Lizenz- und
+         Drittherstellerhinweise unter Lizenzen\. -->
+    <Feature Id="Application" Title="AntiExtremismusTool">
+      <Component Id="Application" Directory="INSTALLFOLDER">
+        <File Id="ApplicationExe" Source="$(var.PublishDir)AntiExtremismusTool.exe" KeyPath="yes">
+          <Shortcut Id="StartMenuShortcut" Directory="ProgramMenuFolder" Name="AntiExtremismusTool"
+                    Description="Chattexte lokal nach dem Moderationskatalog einordnen" WorkingDirectory="INSTALLFOLDER" Advertise="no" />
+        </File>
+      </Component>
+      <Files Directory="LICENSEFOLDER" Include="$(var.AreaDir)\licenses\*.txt" />
+    </Feature>
+  </Package>
+</Wix>

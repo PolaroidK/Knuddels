@@ -4,21 +4,21 @@ Diese Übersicht nennt die fremden Bestandteile von MischWerk mit Herkunft und L
 
 ## Mit der Knuddels-App ausgeliefert
 
-Alle Dateien liegen unter [project/userapp/app/www/fonts/](project/userapp/app/www/fonts).
+Alle Dateien liegen unter [userapp/app/www/fonts/](userapp/app/www/fonts).
 
 | Schrift | Datei | Urheber | Lizenz | Lizenztext |
 | --- | --- | --- | --- | --- |
-| Schrift Outfit | `outfit-latin.woff2` | The Outfit Project Authors | SIL Open Font License 1.1 | [outfit-OFL.txt](project/userapp/app/www/fonts/outfit-OFL.txt) |
-| Schrift Fraunces | `fraunces-latin.woff2` | The Fraunces Project Authors | SIL Open Font License 1.1 | [fraunces-OFL.txt](project/userapp/app/www/fonts/fraunces-OFL.txt) |
-| Schrift Rajdhani Medium | `rajdhani-medium-latin.woff2` | Indian Type Foundry | SIL Open Font License 1.1 | [rajdhani-OFL.txt](project/userapp/app/www/fonts/rajdhani-OFL.txt) |
-| Schrift Josefin Sans | `josefin-sans-semibold-latin.woff2` | The Josefin Sans Project Authors | SIL Open Font License 1.1 | [josefin-sans-OFL.txt](project/userapp/app/www/fonts/josefin-sans-OFL.txt) |
-| Schrift Petit Formal Script | `petit-formal-script-latin.woff2` | Pablo Impallari, Brenda Gallo, Rodrigo Fuenzalida | SIL Open Font License 1.1 | [petit-formal-script-OFL.txt](project/userapp/app/www/fonts/petit-formal-script-OFL.txt) |
+| Schrift Outfit | `outfit-latin.woff2` | The Outfit Project Authors | SIL Open Font License 1.1 | [outfit-OFL.txt](userapp/app/www/fonts/outfit-OFL.txt) |
+| Schrift Fraunces | `fraunces-latin.woff2` | The Fraunces Project Authors | SIL Open Font License 1.1 | [fraunces-OFL.txt](userapp/app/www/fonts/fraunces-OFL.txt) |
+| Schrift Rajdhani Medium | `rajdhani-medium-latin.woff2` | Indian Type Foundry | SIL Open Font License 1.1 | [rajdhani-OFL.txt](userapp/app/www/fonts/rajdhani-OFL.txt) |
+| Schrift Josefin Sans | `josefin-sans-semibold-latin.woff2` | The Josefin Sans Project Authors | SIL Open Font License 1.1 | [josefin-sans-OFL.txt](userapp/app/www/fonts/josefin-sans-OFL.txt) |
+| Schrift Petit Formal Script | `petit-formal-script-latin.woff2` | Pablo Impallari, Brenda Gallo, Rodrigo Fuenzalida | SIL Open Font License 1.1 | [petit-formal-script-OFL.txt](userapp/app/www/fonts/petit-formal-script-OFL.txt) |
 
 Die Schriften sind unveränderte Latin-Untermengen und werden lokal ausgeliefert, ohne externe Fontabrufe.
 
 ## Nur für Entwicklung und Prüfung
 
-Diese Pakete werden nicht ausgeliefert: playwright 1.57.0 (Apache-2.0) und ws 8.22.1 (MIT). Der gemeinsame Emulator unter `project/emulator` besitzt eigene Drittanbieterhinweise.
+Diese Pakete werden nicht ausgeliefert: playwright 1.57.0 (Apache-2.0) und ws 8.23.1 (MIT). Der gemeinsame Emulator unter `project/emulator` besitzt eigene Drittanbieterhinweise.
 
 ## Eigene Inhalte
 

@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Feste Installation von MischWerk Live Studio für alle Benutzer unter Programme\Solvex\Live-Studio. Profil und
+     Einstellungen unter %APPDATA%\de.solvex.livestudio gehören nicht zur Installation und bleiben bei Update und
+     Deinstallation erhalten; den früheren Profilordner %APPDATA%\mischwerk übernimmt die Anwendung beim ersten Start
+     (src/user-data-migration.js). -->
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <Package Name="$(var.ProductName)" Manufacturer="$(var.Manufacturer)" Version="$(var.ProductVersion)"
+           UpgradeCode="40024D2C-D01D-4753-AECC-C2C9A2DE16D9" Language="1031" Codepage="1252" Scope="perMachine">
+    <MajorUpgrade DowngradeErrorMessage="Eine neuere Version von [ProductName] ist bereits installiert." />
+    <MediaTemplate EmbedCab="yes" CompressionLevel="high" />
+
+    <Icon Id="AppIcon.ico" SourceFile="$(var.AreaDir)assets\radio.ico" />
+    <Property Id="ARPPRODUCTICON" Value="AppIcon.ico" />
+    <Property Id="ARPNOMODIFY" Value="1" />
+    <StandardDirectory Id="System64Folder" />
+
+    <!-- Übergang vom früheren electron-builder/NSIS-Setup (bis Version 1.1 unter Programme\MischWerk, unveröffentlichte
+         NSIS-Stände unter Programme\Solvex\MischWerk Live Studio): Es wird mit seinem eigenen Deinstallationsprogramm
+         still entfernt (QuietUninstallString, /S), damit kein zweiter Eintrag unter „Installierte Apps“ bleibt. Gesucht
+         wird der Eintrag der festen Installations-GUID 06e1bc87-d9f8-5fb7-9d27-0682499685f5 in der 64- und 32-Bit-
+         Ansicht von HKLM sowie in HKCU (Installation nur für das Konto unter %LOCALAPPDATA%\Programs). Das NSIS-
+         Deinstallationsprogramm kopiert sich zuerst nach %TEMP% und kehrt sofort zurück; gewartet wird deshalb, bis sein
+         Eintrag verschwunden ist (höchstens zwei Minuten). Es löscht ihn als letzten Schritt, nach Dateien und den
+         gleichnamigen Verknüpfungen, die die MSI erst danach anlegt. Das Profil bleibt erhalten, weil die früheren
+         Setups ohne deleteAppDataOnUninstall gebaut wurden. -->
+    <Property Id="OLDSETUPKEY" Value="HKLM\Software\Microsoft\Windows\CurrentVersion\Uninstall\06e1bc87-d9f8-5fb7-9d27-0682499685f5" />
+    <Property Id="OLDUSERSETUPKEY" Value="HKCU\Software\Microsoft\Windows\CurrentVersion\Uninstall\06e1bc87-d9f8-5fb7-9d27-0682499685f5" />
+    <Property Id="OLDSETUPUNINSTALL" Secure="yes">
+      <RegistrySearch Root="HKLM" Key="Software\Microsoft\Windows\CurrentVersion\Uninstall\06e1bc87-d9f8-5fb7-9d27-0682499685f5" Name="QuietUninstallString" Type="raw" Bitness="always64" />
+      <RegistrySearch Root="HKLM" Key="Software\Microsoft\Windows\CurrentVersion\Uninstall\06e1bc87-d9f8-5fb7-9d27-0682499685f5" Name="QuietUninstallString" Type="raw" Bitness="always32" />
+    </Property>
+    <Property Id="OLDUSERSETUPUNINSTALL" Secure="yes">
+      <RegistrySearch Root="HKCU" Key="Software\Microsoft\Windows\CurrentVersion\Uninstall\06e1bc87-d9f8-5fb7-9d27-0682499685f5" Name="QuietUninstallString" Type="raw" />
+    </Property>
+    <CustomAction Id="RemoveOldSetup" Directory="System64Folder" Execute="deferred" Impersonate="no" Return="ignore"
+                  ExeCommand="&quot;[System64Folder]cmd.exe&quot; /d /c &quot;[OLDSETUPUNINSTALL]&amp;for /l %i in (1,1,120) do @((reg query &quot;[OLDSETUPKEY]&quot; /reg:64||reg query &quot;[OLDSETUPKEY]&quot; /reg:32||exit /b 0)&gt;nul 2&gt;&amp;1&amp;ping -n 2 127.0.0.1&gt;nul)&quot;" />
+    <CustomAction Id="RemoveOldUserSetup" Directory="System64Folder" Execute="deferred" Impersonate="yes" Return="ignore"
+                  ExeCommand="&quot;[System64Folder]cmd.exe&quot; /d /c &quot;[OLDUSERSETUPUNINSTALL]&amp;for /l %i in (1,1,120) do @((reg query &quot;[OLDUSERSETUPKEY]&quot;||exit /b 0)&gt;nul 2&gt;&amp;1&amp;ping -n 2 127.0.0.1&gt;nul)&quot;" />
+    <InstallExecuteSequence>
+      <Custom Action="RemoveOldSetup" After="InstallInitialize" Condition="OLDSETUPUNINSTALL AND NOT REMOVE" />
+      <Custom Action="RemoveOldUserSetup" After="RemoveOldSetup" Condition="OLDUSERSETUPUNINSTALL AND NOT REMOVE" />
+    </InstallExecuteSequence>
+
+    <StandardDirectory Id="ProgramFiles64Folder">
+      <Directory Id="SOLVEXFOLDER" Name="Solvex">
+        <Directory Id="INSTALLFOLDER" Name="Live-Studio" />
+      </Directory>
+    </StandardDirectory>
+    <StandardDirectory Id="ProgramMenuFolder" />
+    <StandardDirectory Id="DesktopFolder" />
+
+    <ComponentGroup Id="ApplicationFiles" Directory="INSTALLFOLDER">
+      <Component Id="Application">
+        <File Id="ApplicationExe" Source="$(var.AppDir)MischWerk Live Studio.exe" KeyPath="yes">
+          <!-- Wie bisher Startmenü und Desktop; die AppUserModelID folgt der appId (Taskleiste, Benachrichtigungen). -->
+          <Shortcut Id="StartMenuShortcut" Directory="ProgramMenuFolder" Name="MischWerk Live Studio"
+                    Description="Sendestudio für Live-Sendungen von Radio MischWerk" WorkingDirectory="INSTALLFOLDER" Advertise="no">
+            <ShortcutProperty Key="System.AppUserModel.ID" Value="de.solvex.livestudio" />
+          </Shortcut>
+          <Shortcut Id="DesktopShortcut" Directory="DesktopFolder" Name="MischWerk Live Studio"
+                    Description="Sendestudio für Live-Sendungen von Radio MischWerk" WorkingDirectory="INSTALLFOLDER" Advertise="no">
+            <ShortcutProperty Key="System.AppUserModel.ID" Value="de.solvex.livestudio" />
+          </Shortcut>
+        </File>
+      </Component>
+      <!-- Vollständiges Electron-Programmpaket einschließlich Audioengine, FFmpeg, Anleitung und aller Lizenzhinweise
+           (LICENSE.electron.txt, LICENSES.chromium.html, resources\THIRD_PARTY_NOTICES.md, resources\*NOTICES*.txt,
+           resources\LICENSE-DotNet.txt, resources\audio-engine\ffmpeg\LICENSE.txt). -->
+      <Files Include="$(var.AppDir)**">
+        <Exclude Files="$(var.AppDir)MischWerk Live Studio.exe" />
+      </Files>
+    </ComponentGroup>
+
+    <Feature Id="Main">
+      <ComponentGroupRef Id="ApplicationFiles" />
+    </Feature>
+  </Package>
+</Wix>

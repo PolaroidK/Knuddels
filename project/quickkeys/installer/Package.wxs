@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Feste Installation von Knuddels QuickKeys für alle Benutzer unter Programme\Solvex. Persönliche Konfiguration unter
+     %LOCALAPPDATA%\de.solvex.quickkeys (bis Version 1.0 %LOCALAPPDATA%\KnuddelsHotkeys) gehört nicht zur Installation
+     und bleibt bei Update und Deinstallation erhalten. -->
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <Package Name="$(var.ProductName)" Manufacturer="Solvex" Version="$(var.ProductVersion)"
+           UpgradeCode="867EA90E-30C1-437F-B220-6E05752DAF5A" Language="1031" Codepage="1252" Scope="perMachine">
+    <MajorUpgrade DowngradeErrorMessage="Eine neuere Version von [ProductName] ist bereits installiert." />
+    <MediaTemplate EmbedCab="yes" CompressionLevel="high" />
+
+    <Icon Id="AppIcon.ico" SourceFile="$(var.AreaDir)\src\knuddels_hotkeys\assets\app-quickkeys-wpf.ico" />
+    <Property Id="ARPPRODUCTICON" Value="AppIcon.ico" />
+    <Property Id="ARPNOMODIFY" Value="1" />
+    <Property Id="ARPHELPLINK" Value="https://github.com/PolaroidK/Knuddels/issues" />
+    <Property Id="ARPURLUPDATEINFO" Value="https://github.com/PolaroidK/Knuddels/releases" />
+    <StandardDirectory Id="System64Folder" />
+
+    <!-- Eine laufende Instanz (auch unter dem bis Version 1.0 verwendeten EXE-Namen) wird vor dem Ersetzen beendet,
+         damit Update und Deinstallation keine gesperrten Dateien vorfinden (eine frühere MSI-Version beendet sie bei ihrer eigenen Entfernung ebenso). Die Anwendung läuft erhöht; deshalb
+         beendet eine verzögerte Aktion mit Systemrechten sie. -->
+    <CustomAction Id="CloseApplication" Directory="System64Folder" Execute="deferred" Impersonate="no" Return="ignore"
+                  ExeCommand="&quot;[System64Folder]taskkill.exe&quot; /F /IM KnuddelsQuickKeys.exe /IM KnuddelsHotkeys.exe" />
+
+    <!-- Übergang vom früheren Inno-Setup (bis Version 1.0, AppId {90358DB3-7C82-4B21-8E9F-36D8B0D8F96D}, mit
+         Administratorrechten unter Programme\Knuddels QuickKeys, Eintrag in HKLM): Es wird mit seinem eigenen
+         Deinstallationsprogramm still entfernt, damit kein zweiter Eintrag unter „Installierte Apps“ bleibt. Dessen
+         erste Phase kehrt vor dem eigentlichen Entfernen zurück; gewartet wird deshalb, bis sein Eintrag verschwunden
+         ist (höchstens eine Minute), damit es die neuen gleichnamigen Verknüpfungen nicht nachträglich löscht.
+         Persönliche Daten und die Anmeldeaufgabe bleiben erhalten; ConfigureAutostart setzt sie danach neu. -->
+    <Property Id="OLDSETUPKEY" Value="HKLM\Software\Microsoft\Windows\CurrentVersion\Uninstall\{90358DB3-7C82-4B21-8E9F-36D8B0D8F96D}_is1" />
+    <Property Id="OLDSETUPUNINSTALL" Secure="yes">
+      <RegistrySearch Root="HKLM" Key="Software\Microsoft\Windows\CurrentVersion\Uninstall\{90358DB3-7C82-4B21-8E9F-36D8B0D8F96D}_is1" Name="UninstallString" Type="raw" />
+    </Property>
+    <CustomAction Id="RemoveOldSetup" Directory="System64Folder" Execute="deferred" Impersonate="no" Return="ignore"
+                  ExeCommand="&quot;[System64Folder]cmd.exe&quot; /d /c &quot;[OLDSETUPUNINSTALL] /VERYSILENT /SUPPRESSMSGBOXES /NORESTART &amp; for /l %i in (1,1,60) do @((&quot;[System64Folder]reg.exe&quot; query &quot;[OLDSETUPKEY]&quot; &gt;nul 2&gt;&amp;1 || exit /b 0) &amp; &quot;[System64Folder]PING.EXE&quot; -n 2 127.0.0.1 &gt;nul)&quot;" />
+
+    <!-- Autostart wie im früheren Setup: Für das installierende Konto wird die erhöhte Anmeldeaufgabe
+         de.solvex.quickkeys (Start ins Tray) eingerichtet. Bei einer neuen Installation ist sie deaktiviert, sofern
+         nicht AUTOSTART=1 übergeben wird; bei einem Update bleibt der bisherige Zustand erhalten, auch aus den bis
+         Version 1.0 verwendeten Aufgaben und Run-Werten, die dabei ersetzt werden. -->
+    <Property Id="AUTOSTART" Secure="yes" />
+    <SetProperty Id="AUTOSTARTSWITCH" Value="-EnableAutostart" Before="InstallInitialize" Sequence="execute" Condition="AUTOSTART = &quot;1&quot;" />
+    <CustomAction Id="ConfigureAutostart" Directory="INSTALLFOLDER" Execute="deferred" Impersonate="no" Return="ignore"
+                  ExeCommand="&quot;[System64Folder]WindowsPowerShell\v1.0\powershell.exe&quot; -NoProfile -NonInteractive -ExecutionPolicy Bypass -File &quot;[#AutostartScript]&quot; -ExecutablePath &quot;[#ApplicationExe]&quot; -UserSid [UserSID] [AUTOSTARTSWITCH]" />
+    <!-- Bei der endgültigen Deinstallation entfernen sie Anmeldeaufgabe und Run-Wert des Kontos, auch unter den
+         früheren Namen. -->
+    <CustomAction Id="RemoveAutostart" Directory="System64Folder" Execute="deferred" Impersonate="no" Return="ignore"
+                  ExeCommand="&quot;[System64Folder]cmd.exe&quot; /d /c &quot;for %v in (de.solvex.quickkeys KnuddelsQuickKeys KnuddelsHotkeys) do @&quot;[System64Folder]schtasks.exe&quot; /Delete /TN %v /F&quot;" />
+    <CustomAction Id="RemoveAutostartValue" Directory="System64Folder" Execute="deferred" Impersonate="no" Return="ignore"
+                  ExeCommand="&quot;[System64Folder]cmd.exe&quot; /d /c &quot;for %v in (de.solvex.quickkeys KnuddelsQuickKeys KnuddelsHotkeys) do @&quot;[System64Folder]reg.exe&quot; delete HKU\[UserSID]\Software\Microsoft\Windows\CurrentVersion\Run /v %v /f&quot;" />
+    <InstallExecuteSequence>
+      <Custom Action="CloseApplication" After="InstallInitialize" />
+      <Custom Action="RemoveOldSetup" After="CloseApplication" Condition="OLDSETUPUNINSTALL AND NOT REMOVE" />
+      <Custom Action="ConfigureAutostart" After="InstallFiles" Condition="NOT REMOVE" />
+      <Custom Action="RemoveAutostart" Before="RemoveFiles" Condition="REMOVE ~= &quot;ALL&quot; AND NOT UPGRADINGPRODUCTCODE" />
+      <Custom Action="RemoveAutostartValue" After="RemoveAutostart" Condition="REMOVE ~= &quot;ALL&quot; AND NOT UPGRADINGPRODUCTCODE" />
+    </InstallExecuteSequence>
+
+    <StandardDirectory Id="ProgramFiles64Folder">
+      <Directory Id="SOLVEXFOLDER" Name="Solvex">
+        <Directory Id="INSTALLFOLDER" Name="QuickKeys" />
+      </Directory>
+    </StandardDirectory>
+    <StandardDirectory Id="ProgramMenuFolder" />
+
+    <Feature Id="Application" Title="Knuddels QuickKeys">
+      <Component Id="Application" Directory="INSTALLFOLDER">
+        <File Id="ApplicationExe" Source="$(var.PublishDir)KnuddelsQuickKeys.exe" KeyPath="yes">
+          <Shortcut Id="StartMenuShortcut" Directory="ProgramMenuFolder" Name="Knuddels QuickKeys"
+                    Description="Globale QuickKeys für Knuddels" WorkingDirectory="INSTALLFOLDER" Advertise="no" />
+        </File>
+      </Component>
+      <File Id="AutostartScript" Directory="INSTALLFOLDER" Source="$(var.AreaDir)\installer\Set-AutostartTask.ps1" />
+      <File Directory="INSTALLFOLDER" Source="$(var.PublishDir)dotnet-LICENSE.TXT" />
+      <File Directory="INSTALLFOLDER" Source="$(var.PublishDir)dotnet-THIRD-PARTY-NOTICES.TXT" />
+      <File Directory="INSTALLFOLDER" Source="$(var.PublishDir)windowsdesktop-LICENSE.txt" />
+    </Feature>
+  </Package>
+</Wix>

@@ -2,13 +2,13 @@
 .gradle
 /build
 /dist
-/project/.gradle
-/project/.kotlin/
-/project/build-logic/.kotlin/
-/project/.idea/
-/project/local.properties
-/project/keystore.properties
-/project/android/google-services.json
+/.gradle
+/.kotlin/
+/build-logic/.kotlin/
+/.idea/
+/local.properties
+/keystore.properties
+/android/google-services.json
 /local.properties
 /.idea/caches
 /.idea/libraries
@@ -25,20 +25,17 @@ local.properties
 node_modules/
 __pycache__/
 *.pyc
-/project/tools/playwright-report/
-/project/tools/test-results/
-/project/firebase/.firebase/
-/project/firebase/firebase-debug.log
-/project/firebase/firebase-debug.*.log
-/project/firebase/hosting/public/knuddelsAccess.txt
-/project/firebase/functions-publish/.env.*
-/project/firebase/**/.env
-/project/firebase/**/.env.*
-/project/firebase/**/.secret.local
-!/project/firebase/**/.env.example
-
-# Persönliche Auslieferungsziele ohne Geheimnisse
-release-export.properties
+/tools/playwright-report/
+/tools/test-results/
+/firebase/.firebase/
+/firebase/firebase-debug.log
+/firebase/firebase-debug.*.log
+/firebase/hosting/public/knuddelsAccess.txt
+/firebase/functions-publish/.env.*
+/firebase/**/.env
+/firebase/**/.env.*
+/firebase/**/.secret.local
+!/firebase/**/.env.example
 
 /build/
 /dist/
@@ -54,4 +51,4 @@ release-export.properties
 session.bin
 
 # Eclipse-/VS-Code-Java-Ausgaben
-/project/**/bin/
+/**/bin/

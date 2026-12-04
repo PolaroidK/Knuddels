@@ -26,8 +26,18 @@ function findProjectRoot(areaRoot) {
   return candidates.length === 1 ? candidates[0] : null;
 }
 
-// Feste Orte eines Bereichs. projectRoot ist null, wenn der Bereich kein eindeutiges npm-Arbeitsverzeichnis hat.
-function areaPaths(area, { root = REPOSITORY_ROOT } = {}) {
+// Ein ausdrücklich gewähltes npm-Paket (etwa das Arbeitsverzeichnis von npm run) muss im Bereich liegen.
+function chosenProjectRoot(areaRoot, projectRoot) {
+  const resolved = path.resolve(projectRoot), relative = path.relative(areaRoot, resolved);
+  if (relative.startsWith('..') || path.isAbsolute(relative) || !fs.existsSync(path.join(resolved, 'package.json'))) {
+    throw new Error(`Kein npm-Paket des Bereichs: ${resolved}`);
+  }
+  return resolved;
+}
+
+// Feste Orte eines Bereichs. projectRoot ist das gewählte npm-Paket oder, ohne Wahl, das einzige Paket des
+// Bereichs; null, wenn der Bereich kein eindeutiges npm-Arbeitsverzeichnis hat.
+function areaPaths(area, { root = REPOSITORY_ROOT, projectRoot = null } = {}) {
   checkAreaName(area);
   const repositoryRoot = path.resolve(root);
   const areaRoot = path.join(repositoryRoot, 'project', area);
@@ -37,7 +47,7 @@ function areaPaths(area, { root = REPOSITORY_ROOT } = {}) {
     area,
     repositoryRoot,
     areaRoot,
-    projectRoot: findProjectRoot(areaRoot),
+    projectRoot: projectRoot ? chosenProjectRoot(areaRoot, projectRoot) : findProjectRoot(areaRoot),
     // Temporäre Ausgaben liegen ausschließlich unter build/<bereich>/ im Repository-Stamm.
     buildRoot,
     distRoot: path.join(buildRoot, 'dist'),

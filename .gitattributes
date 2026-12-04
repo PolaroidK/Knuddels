@@ -1,11 +1,7 @@
-# Einheitliche LF-Zeilenenden für reproduzierbare Builds unter Windows und Linux.
+# Einheitliche Zeilenenden; nur Windows-Batchdateien bleiben CRLF.
 * text=auto eol=lf
-.github/workflows/*.yml text eol=lf
-
-# Windows-Batchdateien benötigen CRLF.
-*.cmd text eol=crlf
 *.bat text eol=crlf
-
+*.cmd text eol=crlf
 # Binärdateien
 *.png binary
 *.jpg binary
@@ -13,12 +9,28 @@
 *.gif binary
 *.webp binary
 *.ico binary
-*.exe binary
 *.pdf binary
+*.zip binary
+*.jar binary
+*.exe binary
+*.dll binary
+*.gpg binary
+*.ttf binary
+*.otf binary
+*.woff binary
+*.woff2 binary
 *.mp3 binary
 *.wav binary
 *.ogg binary
-*.woff binary
-*.woff2 binary
-*.ttf binary
+# Weitere Binärdateien der Bereiche
 *.pack binary
+*.bmp binary
+# Unverändert übernommene fremde Lizenztexte (Leerzeichen am Zeilenende bleiben erhalten)
+project/android-radio/assets/licenses/* -whitespace
+project/android-radio/firebase/hosting/preview/assets/*-OFL.txt -whitespace
+project/android-radio/firebase/hosting/public/assets/*-OFL.txt -whitespace
+project/mischwerk/userapp/app/www/fonts/rajdhani-OFL.txt -whitespace
+project/musikredaktion/MusikDownload/Lizenzen/yt-dlp-THIRD_PARTY_LICENSES.txt -whitespace
+project/musikredaktion/MusikSchnitt/Ramp/Lizenzen/Microsoft-Visual-C-Runtime-License.txt -whitespace
+project/musikredaktion/MusikSchnitt/Lizenzen/NAudio-LICENSE.txt -whitespace
+project/musikredaktion/licenses/Apache-2.0.txt -whitespace

@@ -8,6 +8,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 const { areaPaths, removeBuildPath, tempDir } = require('./paths.cjs');
+const { emulatorRoot } = require('../userapp-paths.cjs');
 
 const REQUIRED = ['area', 'appName', 'descriptors', 'probe', 'runningVersion', 'runningBuild', 'requiredFile'];
 
@@ -28,7 +29,7 @@ function checkVersionGate(options) {
   const missing = REQUIRED.filter(key => options[key] === undefined);
   if (missing.length) throw new Error(`Versionstor-Adapter unvollständig: ${missing.join(', ')}`);
   const paths = areaPaths(options.area, options.root ? { root: options.root } : {});
-  const { AppRunner } = require(path.join(options.emulatorRoot ?? paths.emulatorRoot, 'runtime', 'appRunner'));
+  const { AppRunner } = require(path.join(options.emulatorRoot ?? emulatorRoot, 'runtime', 'appRunner'));
   const dist = options.dist ?? paths.distRoot;
   assert.ok(fs.existsSync(dist), `Gebauter Stand fehlt: ${dist} (vorher bauen).`);
   const temporary = tempDir(options.area, { prefix: 'versionstor-', root: options.root });

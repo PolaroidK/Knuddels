@@ -1,8 +1,12 @@
 # Änderungen
 
+## Noch nicht veröffentlicht
+
+- Der Bereich liegt ohne innere `project/`-Ebene direkt unter `project/browser-scripts/`; der Build liegt als Werkzeug unter `tools/build.mjs` (`npm run build` und `npm run check:dist` bleiben unverändert). Die Paketversion lautet wie die Scriptversionen `1.1`. Die Scripts selbst sind unverändert.
+
 ## Version 1.1 – 2. Dezember 2026
 
-Tag `browser-scripts/v1.1`, Release „BrowserScripts 1.1“. Ausführlich in [RELEASE_NOTES.md](project/docs/RELEASE_NOTES.md).
+Tag `browser-scripts/v1.1`, Release „BrowserScripts 1.1“. Ausführlich in [RELEASE_NOTES.md](docs/RELEASE_NOTES.md).
 
 - Alle vier Scripts tragen Version 1.1.
 - Der `@namespace` aller vier Scripts lautet bewusst `de.solvex.browserscripts` statt der früheren GitHub-Adresse (einheitliche Kennung `de.solvex.<name>`). Scriptmanager ordnen Scripts über Name und Namespace zu und behandeln die neue Fassung deshalb als eigenes Script; die alte Installation ist danach zu entfernen.
@@ -12,7 +16,7 @@ Tag `browser-scripts/v1.1`, Release „BrowserScripts 1.1“. Ausführlich in [R
 
 ## Version 1.0 – 30. November 2026
 
-Tag `browser-scripts/v1.0`, Release „BrowserScripts 1.0“. Ausführlich in [RELEASE_NOTES.md](project/docs/RELEASE_NOTES.md).
+Tag `browser-scripts/v1.0`, Release „BrowserScripts 1.0“. Ausführlich in [RELEASE_NOTES.md](docs/RELEASE_NOTES.md).
 
 - Extended Admincall, Extended EMS, Extended Photo Administration und Extended Forum in einem gemeinsamen, unabhängig installierbaren Stand.
 - Erste Veröffentlichung im gemeinsamen Repository `PolaroidK/Knuddels`.

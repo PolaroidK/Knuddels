@@ -1,9 +1,15 @@
 # Änderungen
 
-## Noch nicht veröffentlicht
+## Version 1.1 – 4. Dezember 2026
 
-- Die Startdatei in der Bereichswurzel ist entfernt; der Quellstart steht als Befehl `dotnet run --project project/KCodeStudio.csproj` in `project/docs/ENTWICKLUNG.md`.
-- Entwicklungswerkzeuge löschen eigene Zwischenstände, Prüfordner und ersetzte Installer direkt über `Remove-KCodePath` statt über den Windows-Papierkorb; Pfadgrenzen und Verknüpfungsschutz bleiben erhalten.
+- Der Installer ist jetzt ein Windows-Installationspaket `KCode-Studio-<Version>.msi` (WiX-Projekt `installer/KCodeStudio.Installer.wixproj`, gebaut über NuGet ohne lokal installierten Installer-Compiler) statt des Inno-Setups `KCode-Studio-Setup.exe`. Es installiert immer für alle Benutzer, ersetzt bei Updates die vorhandene Installation (MajorUpgrade) und legt einen Startmenü-Eintrag an; die optionale Desktop-Verknüpfung und der Startknopf am Ende des Setups entfallen.
+- Hersteller ist jetzt Solvex: Programm (`Company`) und Installer (`Manufacturer`) tragen „Solvex“ statt „KCode Studio“. Der EXE-Name bleibt. KCode Studio speichert keine Daten und setzt weder Instanzsperre noch Autostart; daher gibt es nichts zu übernehmen.
+- Neuer Installationsordner `C:\Program Files\Solvex\KCode Studio` (bisher `C:\Program Files\KCode Studio`). Das MSI entfernt eine Installation des früheren Setups (für alle Benutzer oder nur für das Konto) vor dem Kopieren still mit deren eigenem Deinstallationsprogramm.
+- Versionsstelle, Hersteller, Produktname und Release-Asset stehen in `Directory.Build.props`.
+- `build.ps1` legt nichts mehr unter `<Dokumente>\Releases` ab und hat keine Ausgabeparameter mehr; die geprüfte MSI bleibt unter `build/kcode-studio/release-check/`. Releases werden nur auf GitHub gebaut und veröffentlicht; Brieftaube ruft sie nach `<Dokumente>\Releases\Windows\KCode Studio\` ab.
+- Die innere `project/`-Ebene ist aufgelöst; Quellen, Prüfprogramm und Werkzeuge liegen direkt in der Bereichswurzel, die als README.txt mitgelieferte Kurzanleitung liegt unter `installer/INSTALLATION.txt`. Prüfweg, Installer-Abnahme und Release laufen über `kcode-studio-windows.yml`; veröffentlicht wird manuell auf dem Versionstag.
+- Die Startdatei in der Bereichswurzel ist entfernt; der Quellstart steht als Befehl `dotnet run --project KCodeStudio.csproj` in `docs/ENTWICKLUNG.md`.
+- Entwicklungswerkzeuge löschen eigene Zwischenstände und Prüfordner direkt über `Remove-KCodePath` statt über den Windows-Papierkorb; Pfadgrenzen und Verknüpfungsschutz bleiben erhalten.
 
 ## Version 1.0 – 24. November 2026 – Starter-Release
 

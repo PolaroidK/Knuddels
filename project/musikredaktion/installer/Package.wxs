@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Feste Installation von MischWerk Musikredaktion für alle Benutzer unter Programme\Solvex\Musikredaktion. Anmeldung,
+     Einstellungen, Musik und Arbeitsstände unter %LOCALAPPDATA%\de.solvex.musikredaktion, HKCU\Software\de.solvex.musikredaktion
+     und im Musikordner gehören nicht zur Installation und bleiben bei Update und Deinstallation erhalten. -->
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <Package Name="$(var.ProductName)" Manufacturer="Solvex" Version="$(var.ProductVersion)"
+           UpgradeCode="B6681C82-9E7A-4627-ABF9-05A6912AC7EF" Language="1031" Codepage="1252" Scope="perMachine">
+    <MajorUpgrade DowngradeErrorMessage="Eine neuere Version von [ProductName] ist bereits installiert." />
+    <MediaTemplate EmbedCab="yes" CompressionLevel="high" />
+
+    <Icon Id="AppIcon.ico" SourceFile="$(var.AreaDir)MischWerk.Musikredaktion\Assets\MischWerk-Freigestellt.ico" />
+    <Property Id="ARPPRODUCTICON" Value="AppIcon.ico" />
+    <Property Id="ARPNOMODIFY" Value="1" />
+    <StandardDirectory Id="System64Folder" />
+
+    <!-- Übergang vom früheren Inno-Setup (AppId {9E87C1D6-EEB0-4CC5-BB93-56AC18A4B293}): Die veröffentlichten Fassungen bis 1.2
+         installierten nur für das Konto unter %LOCALAPPDATA%\Programs\MischWerk Musikredaktion (Eintrag in HKCU); eine
+         Administratorinstallation (HKLM, 64 und 32 Bit) wird ebenso entfernt. Das jeweilige Deinstallationsprogramm läuft still;
+         seine erste Phase kehrt vor dem eigentlichen Entfernen zurück, gewartet wird deshalb, bis sein Eintrag verschwunden ist
+         (höchstens eine Minute). Persönliche Daten bleiben erhalten; das Programm übernimmt sie beim ersten Start
+         (LegacyIdentityMigration). -->
+    <Property Id="OLDSETUPKEY" Value="HKLM\Software\Microsoft\Windows\CurrentVersion\Uninstall\{9E87C1D6-EEB0-4CC5-BB93-56AC18A4B293}_is1" />
+    <Property Id="OLDUSERSETUPKEY" Value="HKCU\Software\Microsoft\Windows\CurrentVersion\Uninstall\{9E87C1D6-EEB0-4CC5-BB93-56AC18A4B293}_is1" />
+    <Property Id="OLDSETUPUNINSTALL" Secure="yes">
+      <RegistrySearch Root="HKLM" Key="Software\Microsoft\Windows\CurrentVersion\Uninstall\{9E87C1D6-EEB0-4CC5-BB93-56AC18A4B293}_is1" Name="UninstallString" Type="raw" Bitness="always64" />
+      <RegistrySearch Root="HKLM" Key="Software\Microsoft\Windows\CurrentVersion\Uninstall\{9E87C1D6-EEB0-4CC5-BB93-56AC18A4B293}_is1" Name="UninstallString" Type="raw" Bitness="always32" />
+    </Property>
+    <Property Id="OLDUSERSETUPUNINSTALL" Secure="yes">
+      <RegistrySearch Root="HKCU" Key="Software\Microsoft\Windows\CurrentVersion\Uninstall\{9E87C1D6-EEB0-4CC5-BB93-56AC18A4B293}_is1" Name="UninstallString" Type="raw" />
+    </Property>
+    <CustomAction Id="RemoveOldSetup" Directory="System64Folder" Execute="deferred" Impersonate="no" Return="ignore"
+                  ExeCommand="&quot;[System64Folder]cmd.exe&quot; /d /c &quot;[OLDSETUPUNINSTALL] /VERYSILENT /SUPPRESSMSGBOXES /NORESTART&amp;for /l %i in (1,1,60) do @((reg query &quot;[OLDSETUPKEY]&quot; /reg:64||reg query &quot;[OLDSETUPKEY]&quot; /reg:32||exit /b 0)&gt;nul 2&gt;&amp;1&amp;ping -n 2 127.0.0.1&gt;nul)&quot;" />
+    <CustomAction Id="RemoveOldUserSetup" Directory="System64Folder" Execute="deferred" Impersonate="yes" Return="ignore"
+                  ExeCommand="&quot;[System64Folder]cmd.exe&quot; /d /c &quot;[OLDUSERSETUPUNINSTALL] /VERYSILENT /SUPPRESSMSGBOXES /NORESTART&amp;for /l %i in (1,1,60) do @((reg query &quot;[OLDUSERSETUPKEY]&quot;||exit /b 0)&gt;nul 2&gt;&amp;1&amp;ping -n 2 127.0.0.1&gt;nul)&quot;" />
+
+    <!-- Das frühere Deinstallationsprogramm löscht einen auf seinen Ordner zeigenden Autostart des Kontos. War er eingerichtet
+         (Wertname „MischWerk Musikredaktion“ bis 1.2, „de.solvex.musikredaktion“ ab 1.3), zeigt er danach auf die neue
+         Installation. Eine in der App getroffene Wahl verändern Updates sonst nicht; die App führt ihn selbst nach. -->
+    <Property Id="OLDAUTOSTART">
+      <RegistrySearch Root="HKCU" Key="Software\Microsoft\Windows\CurrentVersion\Run" Name="MischWerk Musikredaktion" Type="raw" />
+    </Property>
+    <Property Id="OLDSOLVEXAUTOSTART">
+      <RegistrySearch Root="HKCU" Key="Software\Microsoft\Windows\CurrentVersion\Run" Name="de.solvex.musikredaktion" Type="raw" />
+    </Property>
+    <CustomAction Id="MoveAutostart" Directory="System64Folder" Execute="deferred" Impersonate="yes" Return="ignore"
+                  ExeCommand="&quot;[System64Folder]reg.exe&quot; add HKCU\Software\Microsoft\Windows\CurrentVersion\Run /v de.solvex.musikredaktion /t REG_SZ /d &quot;\&quot;[INSTALLFOLDER]MischWerk.Musikredaktion.exe\&quot; --tray&quot; /f" />
+    <!-- Bei der endgültigen Deinstallation entfällt der Autostart des Kontos, auch unter dem früheren Namen. -->
+    <CustomAction Id="RemoveAutostart" Directory="System64Folder" Execute="deferred" Impersonate="yes" Return="ignore"
+                  ExeCommand="&quot;[System64Folder]cmd.exe&quot; /d /c &quot;for %v in (de.solvex.musikredaktion &quot;MischWerk Musikredaktion&quot;) do &quot;[System64Folder]reg.exe&quot; delete HKCU\Software\Microsoft\Windows\CurrentVersion\Run /v %v /f&quot;" />
+    <InstallExecuteSequence>
+      <Custom Action="RemoveOldSetup" After="InstallInitialize" Condition="OLDSETUPUNINSTALL AND NOT REMOVE" />
+      <Custom Action="RemoveOldUserSetup" After="RemoveOldSetup" Condition="OLDUSERSETUPUNINSTALL AND NOT REMOVE" />
+      <Custom Action="MoveAutostart" After="RemoveOldUserSetup"
+              Condition="(OLDAUTOSTART OR OLDSOLVEXAUTOSTART) AND (OLDSETUPUNINSTALL OR OLDUSERSETUPUNINSTALL) AND NOT REMOVE" />
+      <Custom Action="RemoveAutostart" Before="RemoveFiles" Condition="REMOVE ~= &quot;ALL&quot; AND NOT UPGRADINGPRODUCTCODE" />
+    </InstallExecuteSequence>
+
+    <StandardDirectory Id="ProgramFiles64Folder">
+      <Directory Id="SOLVEXFOLDER" Name="Solvex">
+        <Directory Id="INSTALLFOLDER" Name="Musikredaktion" />
+      </Directory>
+    </StandardDirectory>
+    <StandardDirectory Id="ProgramMenuFolder" />
+
+    <!-- Inhalt wie beim früheren Setup: der vollständige geprüfte Publish-Ordner ohne Symboldateien, darin Download-Werkzeuge,
+         Schnittmodelle, Ramp-Runtime, Discogs-Auszug, Einrichtung und Lizenzen samt Quellbeigaben. -->
+    <ComponentGroup Id="ApplicationFiles" Directory="INSTALLFOLDER">
+      <Component>
+        <File Id="ApplicationExe" Source="$(var.PublishDir)MischWerk.Musikredaktion.exe" KeyPath="yes">
+          <!-- Eigenes Symbol statt des EXE-Symbols, damit ein alter Windows-Symbolcache nicht das frühere Logo zeigt. -->
+          <Shortcut Id="StartMenuShortcut" Directory="ProgramMenuFolder" Name="MischWerk Musikredaktion" Icon="AppIcon.ico"
+                    Description="Gemeinsame Musik, Download, Aufbereitung, Ramp und Musikschnitt" WorkingDirectory="INSTALLFOLDER" Advertise="no" />
+        </File>
+      </Component>
+      <Files Include="$(var.PublishDir)**">
+        <Exclude Files="$(var.PublishDir)MischWerk.Musikredaktion.exe" />
+        <Exclude Files="$(var.PublishDir)**\*.pdb" />
+      </Files>
+      <File Id="RampLock" Name="Ramp.lock" Source="$(var.RampLockFile)" />
+    </ComponentGroup>
+
+    <Feature Id="Main">
+      <ComponentGroupRef Id="ApplicationFiles" />
+    </Feature>
+  </Package>
+</Wix>

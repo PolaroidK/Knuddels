@@ -12,4 +12,4 @@ Lokale Prüfpakete verwenden die dokumentierten Vorschau- und Debug-Wege der jew
 
 GitHub gibt bestehende Secret-Werte über seine Verwaltungsoberfläche und API nicht zurück.
 
-Die [Android-Signieranleitung](../android-radio/project/signing/SIGNING.md) beschreibt den lokalen Release mit verdeckter Passwortabfrage. Die verschlüsselte Sicherung dient der Wiederherstellung und wird weder in die APKs noch in Release-Assets eingebunden.
+Die [Android-Signieranleitung](../android-radio/signing/SIGNING.md) beschreibt den lokalen Release mit verdeckter Passwortabfrage. Die verschlüsselte Sicherung dient der Wiederherstellung und wird weder in die APKs noch in Release-Assets eingebunden.

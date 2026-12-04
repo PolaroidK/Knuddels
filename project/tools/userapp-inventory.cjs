@@ -45,7 +45,7 @@ function inventory(root) {
 }
 
 function createManifest(root, { appName, appVersion, buildNumber, releaseId = crypto.randomUUID() }) {
-  if (!['Hall of Games', 'Michasecke', 'OnlyMen'].includes(appName) ||
+  if (!['Hall of Games', 'Michasecke', 'OnlyMen', 'MischWerk'].includes(appName) ||
       typeof appVersion !== 'string' || !/^[0-9]+\.[0-9]+(?:\.[0-9]+)?$/.test(appVersion) || /\s/.test(appVersion) ||
       !Number.isSafeInteger(buildNumber) || buildNumber < 1 ||
       typeof releaseId !== 'string' || !releaseId.trim()) {

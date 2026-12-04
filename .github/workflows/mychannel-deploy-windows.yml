@@ -2,7 +2,6 @@ name: MyChannel Deploy Windows
 on:
   push:
     branches: [main]
-    tags: ['mychannel-deploy/v*']
     paths:
       - 'project/mychannel-deploy/**'
       - '.github/workflows/mychannel-deploy-windows.yml'
@@ -11,6 +10,15 @@ on:
       - 'project/mychannel-deploy/**'
       - '.github/workflows/mychannel-deploy-windows.yml'
   workflow_dispatch:
+    inputs:
+      tag:
+        description: Bereichstag für den Release-Weg, zum Beispiel mychannel-deploy/v1.0; den Lauf auf genau diesem Tag starten
+        required: false
+        type: string
+      publish:
+        description: Auf dem Tag den GitHub-Release veröffentlichen; ohne Haken kein Release
+        type: boolean
+        default: false
 permissions:
   contents: read
 # Der Release wartet auf den vollständigen Main-Lauf seines Commits; deshalb nur Läufe desselben Pull Requests ablösen.
@@ -35,38 +43,34 @@ jobs:
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
         with:
           python-version: '3.14'
-      - name: Installer-Compiler bereitstellen
-        run: |
-          if (-not (Test-Path "$env:LOCALAPPDATA\Programs\Inno Setup 6\ISCC.exe") -and
-              -not (Test-Path 'C:\Program Files (x86)\Inno Setup 6\ISCC.exe') -and
-              -not (Test-Path 'C:\Program Files\Inno Setup 6\ISCC.exe')) {
-            choco install innosetup --yes --no-progress
-            if ($LASTEXITCODE -ne 0) { throw 'Inno Setup fehlt.' }
-          }
       - name: Bereichsstruktur, Paketierungsfehler und Geheimnisgrenzen prüfen
-        run: python -m unittest discover -s project/mychannel-deploy/project/tests -p "test_*.py"
-      - name: Core-Tests und kontenfreien Installer bauen
-        run: python project/mychannel-deploy/project/tools/build_exe.py
+        run: python -m unittest discover -s project/mychannel-deploy/tests -p "test_*.py"
+      - name: Core-Tests und kontenfreie MSI bauen (WiX aus NuGet)
+        run: python project/mychannel-deploy/tools/build_exe.py
       - name: Reale FTP-Verträge isoliert prüfen
-        run: python project/mychannel-deploy/project/tests/ftp_integration.py
+        run: python project/mychannel-deploy/tests/ftp_integration.py
       - name: WPF-Vorschau ohne Benutzerprofil aufnehmen
-        run: python project/mychannel-deploy/project/tools/capture_preview.py
+        run: python project/mychannel-deploy/tools/capture_preview.py
       - name: Installer gegen Quellnachweis prüfen
-        run: python project/mychannel-deploy/project/tools/build_exe.py --verify-release
+        run: python project/mychannel-deploy/tools/build_exe.py --verify-release
+      # Der Schrittname ist der Installationsnachweis, den verified-candidate.py vor dem Release verlangt.
       - name: Installation, Start, Update und Deinstallation isoliert prüfen
-        timeout-minutes: 5
-        run: python project/mychannel-deploy/project/tests/installer_integration.py
+        timeout-minutes: 15
+        run: |
+          ./project/tools/windows-release/Test-WindowsInstaller.ps1 -Bereich mychannel-deploy
+          python project/mychannel-deploy/tests/installer_integration.py
+          if ($LASTEXITCODE -ne 0) { throw 'Die Installationsprüfung der MSI ist fehlgeschlagen.' }
       - name: Installer für passenden Versionstag vormerken
         if: github.ref == 'refs/heads/main'
         id: candidate
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python project/mychannel-deploy/project/tools/ci/verified-candidate.py mark
+        run: python project/mychannel-deploy/tools/ci/verified-candidate.py mark
       - name: Tatsächlich installierten Releasekandidaten übergeben
         if: steps.candidate.outputs.release_ready == 'true'
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
         with:
-          name: MyChannel-Deploy-Setup
+          name: MyChannel-Deploy-Installer
           path: build/mychannel-deploy/dist/*
           if-no-files-found: error
           overwrite: true
@@ -75,7 +79,8 @@ jobs:
         run: git diff --exit-code -- project/mychannel-deploy
 
   release:
-    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/mychannel-deploy/v')
+    # Release nur manuell per workflow_dispatch auf dem Tag; Tag-Pushes starten keinen Lauf.
+    if: github.event_name == 'workflow_dispatch' && inputs.publish && startsWith(github.ref, 'refs/tags/mychannel-deploy/v') && github.ref_name == inputs.tag
     runs-on: windows-latest
     timeout-minutes: 30
     concurrency:
@@ -98,15 +103,15 @@ jobs:
         id: proof
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python project/mychannel-deploy/project/tools/ci/verified-candidate.py wait
+        run: python project/mychannel-deploy/tools/ci/verified-candidate.py wait
       - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
         with:
-          name: MyChannel-Deploy-Setup
+          name: MyChannel-Deploy-Installer
           path: build/mychannel-deploy/dist
           run-id: ${{ steps.proof.outputs.run_id }}
           github-token: ${{ github.token }}
       - name: Übergebenes Paket erneut prüfen
-        run: python project/mychannel-deploy/project/tools/build_exe.py --verify-release
+        run: python project/mychannel-deploy/tools/build_exe.py --verify-release
       - name: Ausschließlich geprüften Installer veröffentlichen
         env:
           GH_TOKEN: ${{ github.token }}
@@ -116,8 +121,11 @@ jobs:
           $ErrorActionPreference = 'Stop'
           $manifest = Get-Content build/mychannel-deploy/dist/release-manifest.json -Raw | ConvertFrom-Json
           if ($env:RELEASE_TAG -cne "mychannel-deploy/v$($manifest.version)" -or $manifest.embeddedProfiles -ne $false) { throw 'Unzulässige Auslieferung.' }
-          New-Item -ItemType Directory -Path build/mychannel-deploy/release -Force > $null
-          Copy-Item -LiteralPath 'build/mychannel-deploy/dist/MyChannel Deploy Setup.exe' -Destination 'build/mychannel-deploy/release/MyChannel-Deploy-Setup.exe'
-          if ((Get-FileHash 'build/mychannel-deploy/release/MyChannel-Deploy-Setup.exe' -Algorithm SHA256).Hash.ToLowerInvariant() -ne $manifest.sha256) { throw 'Auslieferung wurde verändert.' }
-          gh release create $env:RELEASE_TAG 'build/mychannel-deploy/release/MyChannel-Deploy-Setup.exe' --verify-tag --title "MyChannel Deploy $($manifest.version)" --notes-file project/mychannel-deploy/project/docs/RELEASE_NOTES.md
+          # Asset-Name ist <ReleaseAsset> aus Directory.Build.props (MyChannel-Deploy-<Version>.msi).
+          [xml]$props = Get-Content project/mychannel-deploy/Directory.Build.props -Raw
+          $asset = $props.Project.PropertyGroup.ReleaseAsset.Replace('$(Version)', $manifest.version)
+          if ($manifest.asset -cne $asset) { throw 'Der Nachweis gehört nicht zur Auslieferung aus <ReleaseAsset>.' }
+          $msi = "build/mychannel-deploy/dist/$asset"
+          if ((Get-FileHash -LiteralPath $msi -Algorithm SHA256).Hash.ToLowerInvariant() -ne $manifest.sha256) { throw 'Auslieferung wurde verändert.' }
+          gh release create $env:RELEASE_TAG $msi --verify-tag --title "MyChannel Deploy $($manifest.version)" --notes-file project/mychannel-deploy/docs/RELEASE_NOTES.md
           if ($LASTEXITCODE -ne 0) { throw 'Veröffentlichung fehlgeschlagen; bestehende Releases werden nicht überschrieben.' }

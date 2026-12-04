@@ -6,8 +6,8 @@ const { REPOSITORY_ROOT, tempDir } = require('./paths.cjs');
 const { checkVersionGate } = require('./version-gate.cjs');
 const { writeVersionGateApp, adapter } = require('./version-gate.fixture.cjs');
 
-// Benötigt die installierte gemeinsame Emulator-Laufzeit (npm ci --ignore-scripts --prefix project/emulator/project/Emulator).
-const emulatorRoot = path.join(REPOSITORY_ROOT, 'project', 'emulator', 'project', 'Emulator');
+// Benötigt die installierte gemeinsame Emulator-Laufzeit (npm ci --ignore-scripts --prefix project/emulator/Emulator).
+const emulatorRoot = path.join(REPOSITORY_ROOT, 'project', 'emulator', 'Emulator');
 
 function probeArea(t, options) {
   const root = tempDir('tools', { t, prefix: 'versionstor-' });

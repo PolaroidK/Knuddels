@@ -1,21 +1,58 @@
 name: MischWerk Live Studio – Release
+# Release-Weg nach Standard: auf dem Bereichstag starten (Use workflow from: Tag live-studio/v<Version>).
+# Prüft den Tag, führt den Prüfweg des Bereichs vollständig per workflow_call aus, baut die MSI mit der
+# freigegebenen Firebase-Clientkonfiguration, prüft sie mit der Installer-Abnahme und veröffentlicht nur mit publish=true.
+# Nach der Tag-Prüfung laufen Prüfweg und Build parallel; publish wartet auf beide und veröffentlicht nur, wenn beide grün sind.
 on:
-  push:
-    tags: ['live-studio/v*']
   workflow_dispatch:
+    inputs:
+      tag:
+        description: Bereichstag, zum Beispiel live-studio/v1.2; den Lauf auf genau diesem Tag starten
+        required: true
+        type: string
+      publish:
+        description: GitHub-Release veröffentlichen; ohne Haken nur Abnahmelauf
+        type: boolean
+        default: false
 permissions:
   contents: read
 concurrency:
-  group: live-studio-release-${{ github.ref }}
+  group: ${{ github.workflow }}-${{ inputs.tag }}
   cancel-in-progress: false
 jobs:
-  windows:
+  tag:
+    name: Bereichstag prüfen
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      RELEASE_TAG: ${{ inputs.tag }}
+    steps:
+      - name: Lauf auf dem Bereichstag verlangen
+        run: |
+          if [ "$GITHUB_REF" != "refs/tags/$RELEASE_TAG" ]; then
+            echo "Den Lauf auf dem Tag $RELEASE_TAG starten, damit Prüfung und Build denselben Stand nutzen." >&2
+            exit 1
+          fi
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Versionsstelle und Release-Notes am Tag prüfen (Baustein release-stand)
+        run: python3 -B project/tools/release_state.py --root . --area live-studio --tag "$RELEASE_TAG" --release
+
+  check:
+    needs: tag
+    uses: ./.github/workflows/live-studio-windows.yml
+
+  build:
+    name: MSI bauen und Installer-Abnahme
+    needs: tag
     runs-on: windows-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
     defaults:
       run:
         shell: pwsh
     env:
+      RELEASE_TAG: ${{ inputs.tag }}
       MISCHWERK_FIREBASE_CONFIG_JSON: ${{ secrets.MISCHWERK_FIREBASE_CONFIG_JSON }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -25,51 +62,58 @@ jobs:
         with:
           node-version: '24'
           cache: npm
-          cache-dependency-path: project/live-studio/project/package-lock.json
+          cache-dependency-path: project/live-studio/package-lock.json
       - uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5.4.0
         with:
           dotnet-version: '10.0.x'
-      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5.7.0
-        with:
-          distribution: temurin
-          java-version: '21'
-      - name: Vollständig prüfen und Installer bauen
-        run: ./project/live-studio/project/build.ps1 -OutputDirectory "$PWD/build/live-studio/ci-release"
-      - name: Systeminstallation, App-Start, Update und Deinstallation isoliert prüfen
-        run: ./project/live-studio/project/scripts/Test-Installer.ps1
+      - name: MSI aus dem Stand des Tags bauen, Installation, Update und Deinstallation prüfen (Baustein windows-release)
+        run: ./project/tools/windows-release/Test-WindowsInstaller.ps1 -Bereich live-studio
+      - name: Geprüfte MSI zur Auslieferung zusammenstellen
+        run: |
+          $version = $env:RELEASE_TAG -replace '^live-studio/v', ''
+          [xml]$props = Get-Content -LiteralPath project/live-studio/Directory.Build.props -Raw
+          $asset = $props.Project.PropertyGroup.ReleaseAsset.Replace('$(Version)', $version)
+          $delivery = (New-Item -ItemType Directory -Path build/live-studio/delivery -Force).FullName
+          Copy-Item -LiteralPath "build/live-studio/installer-abnahme/$version/$asset" -Destination $delivery
       - name: Unveränderte Quelldateien bestätigen
         run: |
           $changes = git status --porcelain --untracked-files=normal
           if ($LASTEXITCODE -ne 0) { throw 'Git-Status konnte nicht gelesen werden.' }
           if ($changes) { throw "Der Build hat Quelldateien verändert oder neue Dateien erzeugt: $changes" }
-      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+      - name: Geprüfte Auslieferung kurzzeitig bereitstellen
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
         with:
-          name: MischWerk-Live-Studio-Windows
-          path: build/live-studio/ci-release/MischWerk-Live-Studio-Setup.exe
+          name: live-studio-delivery
+          path: build/live-studio/delivery/
           if-no-files-found: error
           retention-days: 1
+
   publish:
-    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/live-studio/v')
-    needs: windows
+    name: GitHub-Release anlegen
+    if: inputs.publish
+    needs: [check, build]
     runs-on: windows-latest
     timeout-minutes: 10
     permissions:
       contents: write
-      actions: read
     defaults:
       run:
         shell: pwsh
+    env:
+      RELEASE_TAG: ${{ inputs.tag }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
         with:
-          name: MischWerk-Live-Studio-Windows
-          path: build/live-studio/ci-release
-      - name: Release veröffentlichen
+          name: live-studio-delivery
+          path: build/live-studio/delivery
+      - name: Release mit Release-Notes und MSI anlegen
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          $package=Get-Content project/live-studio/project/package.json -Raw | ConvertFrom-Json
-          ./project/tools/Publish-WindowsInstaller.ps1 -Area live-studio -Version $package.shortVersion -Title 'MischWerk Live Studio' -Installer 'build/live-studio/ci-release/MischWerk-Live-Studio-Setup.exe' -Notes 'project/live-studio/project/docs/RELEASE_NOTES.md'
+          $version = $env:RELEASE_TAG -replace '^live-studio/v', ''
+          [xml]$props = Get-Content -LiteralPath project/live-studio/Directory.Build.props -Raw
+          $asset = $props.Project.PropertyGroup.ReleaseAsset.Replace('$(Version)', $version)
+          ./project/tools/Publish-WindowsInstaller.ps1 -Area live-studio -Version $version -Title 'MischWerk Live Studio' -Installer "build/live-studio/delivery/$asset" -Notes 'project/live-studio/docs/RELEASE_NOTES.md'

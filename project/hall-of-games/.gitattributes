@@ -1,2 +1,0 @@
-# Identische Build-Eingaben auch bei core.autocrlf=true.
-/project/src/** text=auto eol=lf

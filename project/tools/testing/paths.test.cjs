@@ -19,7 +19,12 @@ test('areaPaths findet das npm-Arbeitsverzeichnis auch eine Ebene tiefer und bil
   assert.equal(areaPaths('flach', { root }).projectRoot, path.join(root, 'project', 'flach', 'project'));
   assert.equal(areaPaths('tief', { root }).projectRoot, path.join(root, 'project', 'tief', 'project', 'userapp'));
   assert.equal(areaPaths('flach', { root }).testTempRoot, path.join(root, 'build', 'flach', 'test-temp'));
-  assert.equal(areaPaths('hall-of-games').projectRoot, path.join(REPOSITORY_ROOT, 'project', 'hall-of-games', 'project'));
+  // Ausdrücklich gewähltes Paket (Arbeitsverzeichnis von npm run) muss im Bereich liegen und package.json haben.
+  const web = path.join(root, 'project', 'flach', 'web');
+  fs.mkdirSync(web);
+  fs.writeFileSync(path.join(web, 'package.json'), '{}');
+  assert.equal(areaPaths('flach', { root, projectRoot: web }).projectRoot, web);
+  assert.throws(() => areaPaths('flach', { root, projectRoot: path.join(root, 'project', 'tief', 'project', 'userapp') }), /Kein npm-Paket des Bereichs/);
   assert.throws(() => areaPaths('fehlt', { root }), /Bereich fehlt/);
   assert.throws(() => areaPaths('../flach', { root }), /Ungültiger Bereichsname/);
 });

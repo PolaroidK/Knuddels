@@ -1,0 +1,40 @@
+# -Screenshots erneuert die versionierten Aufnahmen in docs/screenshots.
+# -PreviewScreenshots schreibt reine Vorschauaufnahmen nach build/verwaltung/screenshots im Repository-Stamm.
+[CmdletBinding()]
+param([switch]$Screenshots, [switch]$PreviewScreenshots)
+$ErrorActionPreference = 'Stop'
+if ($Screenshots -and $PreviewScreenshots) { throw '-Screenshots und -PreviewScreenshots dürfen nicht kombiniert werden.' }
+$repositoryRoot = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
+Push-Location $repositoryRoot
+try {
+    & (Join-Path $PSScriptRoot 'Check-Repository.ps1')
+    if (@(Get-ChildItem . -Recurse -File -Filter '*README*').Count -ne 0 -or @(Get-ChildItem . -Recurse -File -Filter 'AGENTS*.md').Count -ne 0) { throw 'Zusätzliche README- oder Agenteneinstiege gefunden.' }
+    foreach ($name in @('UEBERBLICK.md', 'CHANGELOG.md', 'THIRD_PARTY_NOTICES.md', 'docs/ARCHITEKTUR.md', 'docs/ENTWICKLUNG.md', 'docs/INTEGRATION.md', 'docs/RELEASE_NOTES.md', 'docs/VORSCHAU.md', 'MischWerk.Verwaltung/Assets/verwaltung.ico', 'MischWerk.Verwaltung/Assets/verwaltung.png')) {
+        if (!(Test-Path -LiteralPath $name -PathType Leaf)) { throw "Erforderliche Datei fehlt: $name" }
+    }
+    & dotnet restore MischWerk.Verwaltung.slnx --locked-mode
+    if ($LASTEXITCODE -ne 0) { throw 'Restore mit Lockdateien fehlgeschlagen.' }
+    & dotnet build MischWerk.Verwaltung.slnx -c Release --no-restore
+    if ($LASTEXITCODE -ne 0) { throw 'Release-Build fehlgeschlagen.' }
+    $testArguments = @('run', '--project', 'MischWerk.Verwaltung.Tests', '-c', 'Release', '--no-build', '--no-restore')
+    # Das Prüfprogramm akzeptiert ausschließlich absolute Ziele in den beiden vorgesehenen Ablagen.
+    $screenshotTarget = if ($Screenshots) { [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '../docs/screenshots')) }
+        elseif ($PreviewScreenshots) { [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '../../../build/verwaltung/screenshots')) }
+    if ($screenshotTarget) { $testArguments += @('--', '--screenshots', $screenshotTarget) }
+    & dotnet @testArguments
+    if ($LASTEXITCODE -ne 0) { throw 'Fach- oder Oberflächenprüfung fehlgeschlagen.' }
+    $auditText = & dotnet list MischWerk.Verwaltung.slnx package --vulnerable --include-transitive --no-restore --format json --output-version 1
+    if ($LASTEXITCODE -ne 0) { throw 'NuGet-Sicherheitsprüfung fehlgeschlagen.' }
+    $auditText | Set-Content -LiteralPath (Join-Path $repositoryRoot '../../build/verwaltung/nuget-audit.json') -Encoding utf8
+    $audit = ($auditText -join "`n") | ConvertFrom-Json
+    if (@($audit.problems | Where-Object { $null -ne $_ }).Count -gt 0) { throw 'Die NuGet-Prüfung meldet unvollständige Ergebnisse.' }
+    foreach ($component in $audit.projects) {
+        foreach ($framework in $component.frameworks) {
+            foreach ($package in @($framework.topLevelPackages) + @($framework.transitivePackages)) {
+                if ($package.vulnerabilities) { throw 'Bekanntes NuGet-Sicherheitsproblem gefunden.' }
+            }
+        }
+    }
+    Write-Output 'Repository, Release-Build und synthetische Fach- und Oberflächenprüfungen bestanden.'
+}
+finally { Pop-Location }

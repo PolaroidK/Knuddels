@@ -1,0 +1,16 @@
+<Project>
+  <!-- Temporäre Ausgaben liegen im Repository-Stamm unter build/mychannel-deploy/; der Pfad wird relativ zu dieser Datei aufgelöst, nie relativ zum Aufrufverzeichnis. -->
+  <PropertyGroup>
+    <MyChannelBuildRoot Condition="'$(MyChannelBuildRoot)' == ''">$(MSBuildThisFileDirectory)..\..\build\mychannel-deploy\</MyChannelBuildRoot>
+    <BaseOutputPath>$(MyChannelBuildRoot)bin\$(MSBuildProjectName)\</BaseOutputPath>
+    <BaseIntermediateOutputPath>$(MyChannelBuildRoot)obj\$(MSBuildProjectName)\</BaseIntermediateOutputPath>
+    <MSBuildProjectExtensionsPath>$(BaseIntermediateOutputPath)</MSBuildProjectExtensionsPath>
+    <DefaultItemExcludes>$(DefaultItemExcludes);**/bin/**;**/obj/**</DefaultItemExcludes>
+    <!-- Versionsstelle und Produktdaten der Releaseablage (Baustein windows-release). -->
+    <Version>1.2</Version>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <Company>Solvex</Company>
+    <Product>MyChannel Deploy</Product>
+    <ReleaseAsset>MyChannel-Deploy-$(Version).msi</ReleaseAsset>
+  </PropertyGroup>
+</Project>

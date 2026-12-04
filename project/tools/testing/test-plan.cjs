@@ -1,6 +1,7 @@
 'use strict';
-// Gemeinsames Testmodell aller npm-Bereiche: Stufen als Ordner, automatische Testsuche, Zuordnung von
-// Pfaden zu Funktionstests als Daten (tests/testplan.json) und die Auswahl nach Änderung.
+// Gemeinsames Testmodell aller npm-Pakete (Baustein npm-tests): Stufen als Ordner unter tests/, automatische
+// Testsuche und Auswahl der Funktionstests nach Änderung. Die Zuordnung von Pfaden zu Einheiten steht in
+// project/<bereich>/testplan.json; ausgewertet wird sie vom Baustein testauswahl (project/tools/select_tests.py).
 const fs = require('node:fs');
 const path = require('node:path');
 const { execFileSync } = require('node:child_process');
@@ -9,31 +10,16 @@ const { areaPaths } = require('./paths.cjs');
 // Reihenfolge der Stufen; Stufe 3 liegt je Einheit unter funktionen/<einheit>/.
 const STAGES = ['grundlagen', 'grundtest', 'funktionen', 'abnahme'];
 const DEFAULT_STAGES = ['grundlagen', 'grundtest'];
-// Gemeinsame Testhelfer des Bereichs; werden nie als Tests ausgeführt.
+// Gemeinsame Testhelfer des Pakets; werden nie als Tests ausgeführt.
 const HELPERS = 'hilfen';
 const PLAN_FILE = 'testplan.json';
-const TEST_FILE = /\.test\.(?:js|cjs|mjs)$/;
+// node:test führt JavaScript und (ab Node 24 ohne Schalter) TypeScript mit entfernbaren Typangaben aus.
+const TEST_FILE = /\.test\.(?:[cm]?[jt]s)$/;
 const UNIT_NAME = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const RUNNER = 'project/tools/test-runner.mjs';
+const SELECTOR = 'project/tools/select_tests.py';
 
 const toPosix = file => file.split(path.sep).join('/');
-
-// Kleines Glob ohne Abhängigkeit: ** über Ordnergrenzen, * und ? innerhalb eines Pfadteils.
-function globToRegExp(pattern) {
-  let source = '';
-  for (let index = 0; index < pattern.length; index++) {
-    const char = pattern[index];
-    if (char === '*' && pattern[index + 1] === '*') {
-      const slash = pattern[index + 2] === '/';
-      source += slash ? '(?:.*/)?' : '.*';
-      index += slash ? 2 : 1;
-    } else if (char === '*') source += '[^/]*';
-    else if (char === '?') source += '[^/]';
-    else source += char.replace(/[.+^${}()|[\]\\]/g, '\\$&');
-  }
-  return new RegExp(`^${source}$`);
-}
-const matchesPattern = (file, pattern) => globToRegExp(pattern).test(file);
 
 function listTests(directory) {
   if (!fs.existsSync(directory)) return [];
@@ -44,43 +30,39 @@ function listTests(directory) {
   }).sort();
 }
 
-// Liest und prüft tests/testplan.json. Fehler werden gesammelt und zusammen gemeldet.
-function readPlan(projectRoot) {
-  const file = path.join(projectRoot, 'tests', PLAN_FILE);
-  if (!fs.existsSync(file)) throw new Error(`tests/${PLAN_FILE} fehlt in ${toPosix(projectRoot)}.`);
+// Liest und prüft project/<bereich>/testplan.json im Standardformat
+// {"version": 1, "einheiten": {"<einheit>": [Globs relativ zur Produktwurzel]}, "ignoriert": [Globs]}.
+// Ohne Datei: null (der Bereich hat keine Funktionstests). Fehler werden gesammelt gemeldet.
+function readPlan(areaRoot) {
+  const file = path.join(areaRoot, PLAN_FILE);
+  if (!fs.existsSync(file)) return null;
   let plan;
-  try { plan = JSON.parse(fs.readFileSync(file, 'utf8')); } catch (error) { throw new Error(`tests/${PLAN_FILE} ist kein gültiges JSON: ${error.message}`); }
-  const problems = planProblems(plan, projectRoot);
+  try { plan = JSON.parse(fs.readFileSync(file, 'utf8')); } catch (error) { throw new Error(`${PLAN_FILE} ist kein gültiges JSON: ${error.message}`); }
+  const problems = planProblems(plan);
   if (problems.length) throw new Error(problems.join('\n'));
-  return { einheiten: plan.einheiten, alle_bei: plan.alle_bei ?? [] };
+  return { einheiten: plan.einheiten, ignoriert: plan.ignoriert ?? [] };
 }
 
-function planProblems(plan, projectRoot) {
+function planProblems(plan) {
   const problems = [];
   const patterns = (label, value) => {
-    if (!Array.isArray(value) || value.some(entry => typeof entry !== 'string' || !entry || entry.includes('\\') || entry.startsWith('./') || entry.includes('..'))) {
-      problems.push(`testplan.json: ${label} muss eine Liste von Pfadmustern mit / sein (relativ zum Arbeitsverzeichnis oder mit führendem / zum Repository-Stamm).`);
+    if (!Array.isArray(value) || !value.length || value.some(entry => typeof entry !== 'string' || !entry || entry.includes('\\') || entry.startsWith('/') || entry.startsWith('./') || entry.split('/').includes('..'))) {
+      problems.push(`${PLAN_FILE}: ${label} muss eine Liste von Pfadmustern mit / relativ zur Produktwurzel sein.`);
     }
   };
-  if (!plan || typeof plan !== 'object' || Array.isArray(plan)) return ['testplan.json: Objekt mit "einheiten" erwartet.'];
-  for (const key of Object.keys(plan)) if (!['einheiten', 'alle_bei'].includes(key)) problems.push(`testplan.json: unbekannter Schlüssel "${key}".`);
-  if (!plan.einheiten || typeof plan.einheiten !== 'object' || Array.isArray(plan.einheiten)) problems.push('testplan.json: "einheiten" muss ein Objekt sein.');
-  if (plan.alle_bei !== undefined) patterns('alle_bei', plan.alle_bei);
-  const units = Object.keys(plan.einheiten ?? {});
-  for (const unit of units) {
-    if (!UNIT_NAME.test(unit)) problems.push(`testplan.json: ungültiger Einheitenname "${unit}".`);
+  if (!plan || typeof plan !== 'object' || Array.isArray(plan)) return [`${PLAN_FILE}: Objekt mit "version", "einheiten" und "ignoriert" erwartet.`];
+  for (const key of Object.keys(plan)) if (!['version', 'einheiten', 'ignoriert'].includes(key)) problems.push(`${PLAN_FILE}: unbekannter Schlüssel "${key}".`);
+  if (plan.version !== 1) problems.push(`${PLAN_FILE}: "version" muss 1 sein.`);
+  if (!plan.einheiten || typeof plan.einheiten !== 'object' || Array.isArray(plan.einheiten) || !Object.keys(plan.einheiten).length) problems.push(`${PLAN_FILE}: "einheiten" muss mindestens eine Einheit enthalten.`);
+  if (plan.ignoriert !== undefined) patterns('ignoriert', plan.ignoriert);
+  for (const unit of Object.keys(plan.einheiten ?? {})) {
+    if (!UNIT_NAME.test(unit)) problems.push(`${PLAN_FILE}: ungültiger Einheitenname "${unit}" (kebab-case).`);
     patterns(`einheiten.${unit}`, plan.einheiten[unit]);
-    if (!listTests(path.join(projectRoot, 'tests', 'funktionen', unit)).length) problems.push(`testplan.json: Einheit "${unit}" hat keine Tests unter tests/funktionen/${unit}/.`);
-  }
-  const folder = path.join(projectRoot, 'tests', 'funktionen');
-  for (const entry of fs.existsSync(folder) ? fs.readdirSync(folder, { withFileTypes: true }) : []) {
-    if (!entry.isDirectory()) problems.push(`tests/funktionen/${entry.name}: nur Ordner je Einheit erlaubt.`);
-    else if (!units.includes(entry.name)) problems.push(`tests/funktionen/${entry.name}: Einheit fehlt in testplan.json.`);
   }
   return problems;
 }
 
-// Testdateien der gewählten Stufen, relativ zum Arbeitsverzeichnis. units begrenzt Stufe 3 auf diese Einheiten.
+// Testdateien der gewählten Stufen, relativ zum Paket. units begrenzt Stufe 3 auf diese Einheiten.
 function discoverTests(projectRoot, stages, units = null) {
   const tests = path.join(projectRoot, 'tests');
   return stages.flatMap(stage => {
@@ -91,40 +73,21 @@ function discoverTests(projectRoot, stages, units = null) {
   }).map(file => toPosix(path.relative(projectRoot, file)));
 }
 
-// Auswahl der Einheiten aus geänderten Dateien (Repository-relativ, mit /). projectPrefix ist das
-// Arbeitsverzeichnis relativ zum Stamm, etwa project/hall-of-games/project. Ergebnis: Liste der Einheiten.
-function selectUnits(plan, changedFiles, projectPrefix) {
-  const units = Object.keys(plan.einheiten);
-  const inProject = file => file.startsWith(projectPrefix + '/') ? file.slice(projectPrefix.length + 1) : null;
-  const hits = (file, pattern) => pattern.startsWith('/') ? matchesPattern(file, pattern.slice(1))
-    : inProject(file) !== null && matchesPattern(inProject(file), pattern);
-  const selected = new Set();
-  for (const file of changedFiles) {
-    const local = inProject(file);
-    // Eine geänderte Zuordnung kann jede Einheit betreffen.
-    if (local === `tests/${PLAN_FILE}` || plan.alle_bei.some(pattern => hits(file, pattern))) return units.slice().sort();
-    const own = local && /^tests\/funktionen\/([^/]+)\//.exec(local);
-    if (own && units.includes(own[1])) selected.add(own[1]);
-    for (const unit of units) if (plan.einheiten[unit].some(pattern => hits(file, pattern))) selected.add(unit);
-  }
-  return [...selected].sort();
-}
-
-// Geänderte Dateien gegenüber ref: Commits seit der gemeinsamen Basis plus geänderte und neue Arbeitsdateien.
-// null bedeutet: ref ist nicht auflösbar (etwa erster Push eines Branches) und alle Funktionstests laufen.
-function changedFiles(ref, { cwd }) {
-  const git = (...args) => execFileSync('git', args, { cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], maxBuffer: 64 * 1024 * 1024 });
+// Einheiten des Bereichs, deren Pfade sich seit ref geändert haben, über den Baustein testauswahl.
+// null bedeutet: ref ist nicht auflösbar (etwa erster Push eines Branches oder manueller Start), alle laufen.
+function selectUnits(area, ref, { root, python } = {}) {
+  const { repositoryRoot } = areaPaths(area, root ? { root } : {});
   if (!ref || /^0+$/.test(ref)) return null;
-  try { git('rev-parse', '--verify', '--quiet', `${ref}^{commit}`); } catch { return null; }
-  let committed;
-  try { committed = git('diff', '--name-only', '--no-renames', `${ref}...HEAD`); } catch { return null; }
-  const working = git('diff', '--name-only', '--no-renames', 'HEAD');
-  const untracked = git('ls-files', '--others', '--exclude-standard', '--full-name');
-  // git diff liefert Repository-relative Pfade, ls-files mit --full-name ebenso.
-  return [...new Set(`${committed}\n${working}\n${untracked}`.split('\n').map(line => line.trim()).filter(Boolean))].sort();
+  try {
+    execFileSync('git', ['rev-parse', '--verify', '--quiet', `${ref}^{commit}`], { cwd: repositoryRoot, stdio: 'ignore' });
+  } catch { return null; }
+  const interpreter = python ?? process.env.PYTHON ?? (process.platform === 'win32' ? 'python' : 'python3');
+  const output = execFileSync(interpreter, ['-B', path.join(repositoryRoot, SELECTOR), '--base', ref],
+    { cwd: repositoryRoot, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
+  return JSON.parse(output)[area] ?? [];
 }
 
-// Erwartete npm-Skripte eines umgestellten Bereichs; der relative Pfad hängt von der Tiefe des Arbeitsverzeichnisses ab.
+// Erwartete npm-Skripte eines Pakets; der relative Runnerpfad hängt von der Tiefe des Pakets ab.
 function expectedScripts(area, projectRoot, repositoryRoot) {
   const runner = toPosix(path.relative(projectRoot, path.join(repositoryRoot, RUNNER)));
   const base = `node ${runner} ${area}`;
@@ -136,25 +99,38 @@ function expectedScripts(area, projectRoot, repositoryRoot) {
   };
 }
 
-// Strukturprüfung für Bereiche mit tests/testplan.json: Ordner, Testplan und npm-Skripte.
-// files sind optional die Repository-relativen Dateien des Bestands, um verstreute Testdateien zu finden.
-function checkTestLayout(area, { root, files } = {}) {
-  const paths = areaPaths(area, root ? { root } : {});
-  const { projectRoot, repositoryRoot } = paths;
+// Ein Skript ruft den Runner direkt auf oder bettet genau diesen Aufruf in Anführungszeichen ein,
+// etwa in firebase emulators:exec "<aufruf>".
+const runsCommand = (script, command) => typeof script === 'string'
+  && (script === command || script.includes(`"${command}"`) || script.includes(`'${command}'`));
+
+// Strukturprüfung eines npm-Pakets: Stufenordner, Einheiten aus testplan.json und npm-Skripte.
+// projectRoot wählt das Paket (Standard: das einzige Paket des Bereichs); grundtest verlangt tests/grundtest/,
+// wenn der Grundtest des Produkts in diesem Paket liegt. files sind optional die Repository-relativen
+// Dateien des Bestands, um verstreute Testdateien zu finden.
+function checkTestLayout(area, { root, files, projectRoot: chosen, grundtest = true } = {}) {
+  const paths = areaPaths(area, { ...(root ? { root } : {}), ...(chosen ? { projectRoot: chosen } : {}) });
+  const { projectRoot, repositoryRoot, areaRoot } = paths;
   if (!projectRoot) return [`project/${area}: kein eindeutiges npm-Arbeitsverzeichnis gefunden.`];
   const label = toPosix(path.relative(repositoryRoot, projectRoot));
   const tests = path.join(projectRoot, 'tests');
   const problems = [];
+  if (!fs.existsSync(tests)) return [`${label}/tests/ fehlt.`];
   for (const entry of fs.readdirSync(tests, { withFileTypes: true })) {
-    if (entry.isFile() && entry.name === PLAN_FILE) continue;
-    if (!entry.isDirectory() || ![...STAGES, HELPERS].includes(entry.name)) problems.push(`${label}/tests/${entry.name}: erlaubt sind nur ${[...STAGES, HELPERS].join('/, ')}/ und ${PLAN_FILE}.`);
+    if (!entry.isDirectory() || ![...STAGES, HELPERS].includes(entry.name)) problems.push(`${label}/tests/${entry.name}: erlaubt sind nur ${[...STAGES, HELPERS].join('/, ')}/.`);
   }
   for (const stage of STAGES) {
     if (fs.existsSync(path.join(tests, stage)) && !discoverTests(projectRoot, [stage]).length) problems.push(`${label}/tests/${stage}/ enthält keine Testdateien.`);
   }
-  if (!discoverTests(projectRoot, ['grundtest']).length) problems.push(`${label}/tests/grundtest/ fehlt: Jedes Produkt besitzt einen Grundtest (Stufe 2).`);
+  if (grundtest && !discoverTests(projectRoot, ['grundtest']).length) problems.push(`${label}/tests/grundtest/ fehlt: Jedes Produkt besitzt einen Grundtest (Stufe 2).`);
   for (const file of listTests(path.join(tests, HELPERS))) problems.push(`${label}/${toPosix(path.relative(projectRoot, file))}: Testhelfer werden nie ausgeführt; Tests gehören in einen Stufenordner.`);
-  try { readPlan(projectRoot); } catch (error) { problems.push(...error.message.split('\n').map(line => `${label}/tests/${line}`)); }
+  let plan = null;
+  try { plan = readPlan(areaRoot); } catch (error) { problems.push(...error.message.split('\n').map(line => `project/${area}/${line}`)); }
+  const folder = path.join(tests, 'funktionen');
+  for (const entry of fs.existsSync(folder) ? fs.readdirSync(folder, { withFileTypes: true }) : []) {
+    if (!entry.isDirectory()) problems.push(`${label}/tests/funktionen/${entry.name}: nur Ordner je Einheit erlaubt.`);
+    else if (!plan || !(entry.name in plan.einheiten)) problems.push(`${label}/tests/funktionen/${entry.name}: Einheit fehlt in project/${area}/${PLAN_FILE}.`);
+  }
   const prefix = label + '/';
   for (const file of files ?? []) {
     if (file.startsWith(prefix) && TEST_FILE.test(file) && !file.startsWith(`${prefix}tests/`) && !file.includes('/node_modules/')) {
@@ -168,13 +144,13 @@ function checkTestLayout(area, { root, files } = {}) {
   for (const [name, command] of Object.entries(expected)) {
     if (name === 'test:acceptance' && !required.includes(name)) {
       if (name in scripts) problems.push(`${label}/package.json: Skript "test:acceptance" setzt tests/abnahme/ voraus.`);
-    } else if ((required.includes(name) || name in scripts) && scripts[name] !== command) {
-      problems.push(`${label}/package.json: Skript "${name}" muss "${command}" lauten.`);
+    } else if ((required.includes(name) || name in scripts) && !runsCommand(scripts[name], command)) {
+      problems.push(`${label}/package.json: Skript "${name}" muss "${command}" ausführen.`);
     }
   }
   return problems;
 }
 
 module.exports = {
-  STAGES, DEFAULT_STAGES, PLAN_FILE, matchesPattern, readPlan, discoverTests, selectUnits, changedFiles, expectedScripts, checkTestLayout,
+  STAGES, DEFAULT_STAGES, PLAN_FILE, readPlan, discoverTests, selectUnits, expectedScripts, checkTestLayout,
 };
