@@ -30,8 +30,6 @@ jobs:
           persist-credentials: false
           # Historie für die Auswahl der Funktionstests nach Änderung.
           fetch-depth: 0
-      - name: Festgelegte öffentliche API-Referenzen laden
-        run: git submodule update --init --depth 1 -- project/extern
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
         with:
           node-version: 24

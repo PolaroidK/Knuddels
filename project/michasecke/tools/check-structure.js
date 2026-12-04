@@ -10,7 +10,7 @@ const findings = checkAreaStructure('michasecke', {
   required: ['UEBERBLICK.md', 'src/backend/application/use-cases', 'src/backend/application/services', 'src/backend/composition',
     'src/backend/controllers', 'src/backend/domain', 'src/backend/infrastructure', 'src/backend/projections',
     'src/backend/repositories', 'src/backend/transport', 'src/client', 'tests', 'tools', 'docs', 'config/app.config'],
-  userapp: { submodules: true },
+  userapp: true,
   requireTracked: true,
 });
 reportAreaStructure('michasecke', findings);

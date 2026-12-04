@@ -13,9 +13,8 @@ Regressionstests erhalten.
 - Python 3.9 oder neuer für das lokale Transportarchiv.
 
 Der Bereich nutzt die gemeinsame Emulator-Laufzeit unter
-`project/emulator/Emulator` und die offiziellen Knuddels-Referenzen als
-Submodule unter `project/extern`; beides liegt im selben Repository, ein eigenes
-Submodul ist nicht nötig. Maintainer-Secrets und FTP-Zugang sind für Build, Tests,
+`project/emulator/Emulator` und die Signaturreferenzen unter
+`project/extern/referenz`; beides liegt im selben Repository. Maintainer-Secrets und FTP-Zugang sind für Build, Tests,
 Vorschau und lokales ZIP nicht erforderlich.
 
 ## Einrichtung
@@ -23,7 +22,6 @@ Vorschau und lokales ZIP nicht erforderlich.
 ```powershell
 git clone https://github.com/PolaroidK/Knuddels.git
 cd Knuddels
-git submodule update --init -- project/extern
 npm ci --ignore-scripts --prefix project/emulator/Emulator
 npm ci --ignore-scripts --prefix project/michasecke
 ```
@@ -42,7 +40,6 @@ npm ci --ignore-scripts --prefix project/michasecke
 | `../../build/michasecke/dist/` | Erzeugter, nicht versionierter FTP-Kandidat |
 | `../emulator/Emulator/` | Gemeinsame Emulator-Laufzeit (Bereich `emulator`) |
 | `../extern/referenz/` | Gemeinsame Knuddels-Signaturreferenzen aller UserApps |
-| `../extern/UserApps`, `../extern/UserApps.wiki` | Offizielle Knuddels-Referenzen als Submodule |
 | `../../build/michasecke/` | Ignorierte temporäre Build-Kandidaten, Prüfdateien und Testdaten |
 
 Die Bereichswurzel ist zugleich das npm-Paket. Metadaten und Build-Eingaben liegen unter `project/michasecke/`, der
@@ -112,7 +109,7 @@ Die Abnahme (Stufe 4, `tests/abnahme/`) läuft vor einem Release oder auf ausdr�
 Die Strukturprüfung betrachtet die Bereichswurzel: erlaubte Einträge, `UEBERBLICK.md`
 mit vorhandenen und versionierten Linkzielen, keine README-, AGENTS-, Regeldateien
 oder `.github/` im Bereich, die Pflichtpfade wie `src/`, `config/` und `tools/`, die erreichbaren
-gemeinsamen Bezüge (Emulator-Laufzeit, Signaturreferenzen, API-Submodule) sowie das
+gemeinsamen Bezüge (Emulator-Laufzeit, Signaturreferenzen) sowie das
 Fehlen ignorierter Rückstände außerhalb von `node_modules/`. Anschließend prüft
 `tools/audit-architecture.js` Schichten, Verdrahtung, Zyklen, Clientregeln und
 die Syntax von Client und Werkzeugen.
@@ -154,8 +151,7 @@ Releases steht in [RELEASE_NOTES.md](RELEASE_NOTES.md), alle Versionsänderungen
 
 ## CI
 
-Die CI installiert aus dem frischen Checkout die öffentlichen API-Submodule unter
-`project/extern` sowie die Abhängigkeiten von App und gemeinsamer Emulator-Laufzeit, prüft
+Die CI installiert aus dem frischen Checkout die Abhängigkeiten von App und gemeinsamer Emulator-Laufzeit, prüft
 zunächst den erzeugten FTP-Kandidaten, führt Grundlagen, Grundtest und die Funktionstests
 der geänderten Einheiten aus und bestätigt danach mit
 `git diff --exit-code -- project/michasecke` den reproduzierten Stand. Alle

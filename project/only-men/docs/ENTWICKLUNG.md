@@ -6,7 +6,7 @@ OnlyMen ist der Bereich `project/only-men` im gemeinsamen privaten Repository `P
 
 - Git, Node.js 24 und npm.
 - Microsoft Edge für die Vorschau und die Abnahme (Stufe 4).
-- Die initialisierten API-Submodule und die gemeinsamen Signaturreferenzen unter `project/extern/referenz` für die Strukturprüfung.
+- Die gemeinsamen Signaturreferenzen unter `project/extern/referenz` für die Strukturprüfung.
 - Die installierte Emulator-Laufzeit aus `project/emulator` für Grundtest, Versionstor, Kanalverbindung und den lokalen Emulatorstart.
 
 Die App lässt sich ohne FTP-Zugang und ohne private Schlüssel vollständig bauen. Für App-Build, Tests und Vorschau genügen die eigenen Quellen, die npm-Lockdateien von App und Emulator-Laufzeit, Node.js 24 und für die Vorschau Edge. Ein frischer Klon übernimmt weder `.local/` noch gespeicherte Emulator-Profile.
@@ -16,18 +16,17 @@ Die App lässt sich ohne FTP-Zugang und ohne private Schlüssel vollständig bau
 ```powershell
 git clone https://github.com/PolaroidK/Knuddels.git
 cd Knuddels
-git submodule update --init -- project/extern
 cd project/only-men
 npm ci --ignore-scripts
 npm ci --ignore-scripts --prefix ../emulator/Emulator
 ```
 
-Alle folgenden Befehle laufen in der Bereichswurzel `project/only-men`, in der Paket- und Lockdatei liegen; vom Repository-Stamm aus lauten sie gleich mit `--prefix project/only-men`. Die offiziellen Knuddels-Referenzen sind Submodule des Repository-Stamms und werden einmal nach dem Klonen geholt. Playwright ist eine festgelegte Entwicklungsabhängigkeit des Bereichs für Vorschauaufnahme und Abnahme; es steuert Microsoft Edge und lädt keine eigenen Browser.
+Alle folgenden Befehle laufen in der Bereichswurzel `project/only-men`, in der Paket- und Lockdatei liegen; vom Repository-Stamm aus lauten sie gleich mit `--prefix project/only-men`. Playwright ist eine festgelegte Entwicklungsabhängigkeit des Bereichs für Vorschauaufnahme und Abnahme; es steuert Microsoft Edge und lädt keine eigenen Browser.
 
 ## Aufbau
 
 - `src/`: bearbeitbare App-Quellen; `tools/`: Build-, Prüf- und Startwerkzeuge; `tests/`: Tests nach dem gemeinsamen Testmodell. Alle Pfade bildet der gemeinsame Helfer `project/tools/testing/paths.cjs` im Repository-Stamm, nie relativ zum Aufrufverzeichnis.
-- `../extern/referenz/`: gemeinsame Signaturreferenzen aller UserApps für Backend und Frontend; keine Laufzeitabhängigkeit und keine Kopie im Bereich. Offizielle Beispiele und Wiki liegen als Submodule unter `../extern/UserApps` und `../extern/UserApps.wiki`.
+- `../extern/referenz/`: gemeinsame Signaturreferenzen aller UserApps für Backend und Frontend; keine Laufzeitabhängigkeit und keine Kopie im Bereich. Offizielle Beispiele und Wiki stehen online unter https://github.com/knuddelsgmbh/UserApps.
 - `build/only-men/` im Repository-Stamm: temporäre Build-Kandidaten, Prüfprotokolle, Screenshots und isolierte Emulator-Daten; nicht versionieren oder hochladen. Innerhalb der Bereichswurzel entstehen keine Ausgaben; `node_modules/` ist ein ignorierter Werkzeugort. Lokale Einstellungen liegen im Repository-Stamm unter `.local/only-men/`; ein vorhandener Altbestand in der Bereichswurzel wird beim Emulatorstart übernommen und bleibt erhalten.
 - `build/only-men/dist/`: vollständiger, erzeugter FTP-Kandidat mit `main.js`, `app.config`, `server/` und `www/`. Die folgenden Abschnitte nennen ihn kurz `dist/`.
 

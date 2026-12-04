@@ -3,8 +3,8 @@
 Prüft die in repository_rules („Gemeinsame Quellen“) benannten Verträge, die der Baustein
 stammpruefung nicht kennt:
 
-- project/extern: die Submodule liegen nur unter project/extern/ und sind als Gitlink eingetragen;
-  die Signaturreferenzen unter project/extern/referenz/ gibt es genau einmal, ohne Kopien.
+- Keine Submodule (keine .gitmodules, keine Gitlinks); Wiki und Beispiele von Knuddels werden online gelesen.
+- project/extern: die Signaturreferenzen unter project/extern/referenz/ gibt es genau einmal, ohne Kopien.
 - Gemeinsames Testmodell der npm-Bereiche (Baustein npm-tests): Jeder Bereich mit testplan.json
   und genau einem npm-Arbeitsverzeichnis erfüllt checkTestLayout aus project/tools/testing/test-plan.cjs.
 
@@ -42,18 +42,12 @@ def git_lines(repo, *args):
 
 def submodule_findings(repo):
     out = []
-    declared = []
     if (repo.root / '.gitmodules').is_file():
-        declared = re.findall(r'(?m)^\s*path\s*=\s*(\S+)', repo.text('.gitmodules'))
-    gitlinks = {entry.split('\t', 1)[1] for entry in git_lines(repo, 'ls-files', '--stage', '-z')
-                if entry.startswith('160000 ') and '\t' in entry}
-    for path in declared:
-        if path not in gitlinks:
-            out.append(Finding(SHARED_SOURCES, path, f'{path}: in .gitmodules eingetragen, aber kein Gitlink im Index'))
-        if not path.startswith(EXTERN):
-            out.append(Finding(SHARED_SOURCES, path, f'{path}: Submodul außerhalb von {EXTERN}'))
-    for path in sorted(gitlinks - set(declared)):
-        out.append(Finding(SHARED_SOURCES, path, f'{path}: Gitlink ohne Eintrag in .gitmodules'))
+        out.append(Finding(SHARED_SOURCES, '.gitmodules', '.gitmodules: Das Repository verwendet keine Submodule'))
+    for entry in git_lines(repo, 'ls-files', '--stage', '-z'):
+        if entry.startswith('160000 ') and '	' in entry:
+            path = entry.split('	', 1)[1]
+            out.append(Finding(SHARED_SOURCES, path, f'{path}: Submodul (Gitlink) ist nicht erlaubt'))
     return out
 
 

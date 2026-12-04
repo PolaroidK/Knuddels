@@ -76,7 +76,6 @@ Für die Entwicklung auf Windows x64 mit Node.js 24 vom Repository-Stamm aus:
 ```powershell
 git clone https://github.com/PolaroidK/Knuddels.git
 cd Knuddels
-git submodule update --init -- project/extern
 npm ci --prefix project/emulator/Emulator
 node project/emulator/Emulator/node_modules/electron/install.js
 npm test --prefix project/emulator/Emulator

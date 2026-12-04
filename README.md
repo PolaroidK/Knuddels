@@ -134,7 +134,6 @@ Zum Hören ist kein Konto nötig. Live Studio und Musikredaktion benötigen ein 
 ```powershell
 git clone https://github.com/PolaroidK/Knuddels.git
 cd Knuddels
-git submodule update --init -- project/extern
 python -B project/tools/check_repository.py
 ```
 
@@ -167,7 +166,7 @@ Die MSI-Installer entstehen mit WiX aus NuGet; ein lokal installiertes Installer
 **Gemeinsame Bausteine**
 
 - Die vier UserApps testen gegen dieselbe [Emulator-Laufzeit](project/emulator/UEBERBLICK.md).
-- Die Knuddels-API-Referenzen liegen als Submodule unter [project/extern](project/extern).
+- Die Knuddels-Signaturreferenzen liegen unter [project/extern/referenz](project/extern/referenz); Wiki und Beispiele von Knuddels sind online verlinkt.
 - Alle MischWerk-Programme nutzen dasselbe Firebase-Projekt; die führende Quelle liegt unter [project/android-radio/firebase](project/android-radio/firebase).
 
 ## Hilfe und Lizenz

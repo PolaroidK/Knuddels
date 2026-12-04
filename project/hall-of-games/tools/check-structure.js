@@ -12,7 +12,7 @@ const errors = checkAreaStructure('hall-of-games', {
     'package.json', 'package-lock.json', 'node_modules', 'assets', 'contracts', 'docs', 'src', 'tests', 'tools'],
   required: ['UEBERBLICK.md', 'package.json', 'package-lock.json', 'src/backend/main.js', 'src/backend/app.config', 'contracts', 'tests', 'tools'],
   allowedIgnored: ['.local/', 'node_modules/'],
-  userapp: { submodules: false },
+  userapp: true,
 });
 
 function files(root) {

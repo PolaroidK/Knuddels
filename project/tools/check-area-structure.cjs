@@ -43,25 +43,18 @@ function linkFindings(paths, inventory) {
   return out;
 }
 
-// Gemeinsame Bezüge der UserApps: Signaturreferenzen, Emulator-Laufzeit und bei Bedarf die API-Submodule.
-function userappFindings(paths, { submodules }) {
+// Gemeinsame Bezüge der UserApps: Signaturreferenzen und Emulator-Laufzeit.
+function userappFindings(paths) {
   const out = [];
   for (const name of API_REFERENCES) {
     if (!fs.existsSync(path.join(paths.apiReferenceRoot, name))) out.push(`Gemeinsame Knuddels-Signaturreferenz fehlt: project/extern/referenz/${name}`);
   }
   if (!fs.existsSync(path.join(paths.emulatorRoot, 'server.js'))) out.push('Gemeinsame Emulator-Laufzeit fehlt: project/emulator/Emulator/server.js');
-  if (submodules) {
-    for (const name of ['UserApps/README.md', 'UserApps.wiki/Home.md']) {
-      if (!fs.existsSync(path.join(paths.externRoot, name))) {
-        out.push(`Referenz-Submodul ist nicht initialisiert: project/extern/${name} (git submodule update --init -- project/extern)`);
-      }
-    }
-  }
   return out;
 }
 
 // Liefert alle Befunde der Bereichswurzel. allowedRoot: zulässige Einträge direkt im Bereich; required: Pflichtpfade;
-// allowedIgnored: werkzeugeigene ignorierte Orte; userapp: { submodules } für die UserApp-Bezüge; requireTracked:
+// allowedIgnored: werkzeugeigene ignorierte Orte; userapp: true für die UserApp-Bezüge; requireTracked:
 // ab dem ersten Commit keine unversionierten Dateien im Bereich.
 function checkAreaStructure(area, { allowedRoot, required = [], allowedIgnored = ['node_modules/'], userapp = null, requireTracked = false, root } = {}) {
   const paths = areaPaths(area, root ? { root } : {});

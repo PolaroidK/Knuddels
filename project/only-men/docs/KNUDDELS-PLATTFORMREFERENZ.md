@@ -4,23 +4,15 @@ OnlyMen nutzt die offiziellen Knuddels-Referenzen für Plattformzugriffe und die
 
 Die Einhaltung der Plattformgrenzen (Persistenz, Ereignisgrößen, Auslieferungsstand) prüfen die Tests nach dem gemeinsamen Testmodell ([ENTWICKLUNG.md](ENTWICKLUNG.md#prüfen)) wiederholbar.
 
-## Quellen und gemeinsame Referenz-Submodule
+## Quellen und gemeinsame Referenzen
 
 | Quelle | Lokal | Zweck |
 | --- | --- | --- |
-| [Offizielles UserApps-Repository](https://github.com/knuddelsgmbh/UserApps) | [UserApps](https://github.com/knuddelsgmbh/UserApps#readme) | Beispiele und Vorlagen für JavaScript und TypeScript |
-| [Offizielles Entwickler-Wiki](https://github.com/knuddelsgmbh/UserApps/wiki) | [Wiki-Einstieg](https://github.com/knuddelsgmbh/UserApps/wiki) | Plattformkonzepte, Grenzen und Betriebsabläufe |
+| [Offizielles UserApps-Repository](https://github.com/knuddelsgmbh/UserApps) | – | Beispiele und Vorlagen für JavaScript und TypeScript |
+| [Offizielles Entwickler-Wiki](https://github.com/knuddelsgmbh/UserApps/wiki) | – | Plattformkonzepte, Grenzen und Betriebsabläufe |
 | [Vollständige API-Dokumentation](https://developer.knuddels.de/docs/) | [Backend](../../extern/referenz/knuddels-userapp-backend-api.js) und [Frontend](../../extern/referenz/knuddels-webapp-frontend-api.js) | Konkrete Klassen und Methodensignaturen |
 
-Hauptrepository und Wiki sind zwei eigenständige Git-Repositories und deshalb getrennte Submodule. Sie liegen genau einmal im Repository-Stamm unter `project/extern/UserApps` und `project/extern/UserApps.wiki` (von der Bereichswurzel `project/only-men` aus `../extern/UserApps` und `../extern/UserApps.wiki`) und werden von allen UserApp-Bereichen gemeinsam genutzt. Die Signaturreferenzen liegen daneben als einzige gemeinsame Quelle aller UserApps unter `project/extern/referenz`, ohne Kopie im Bereich; der OnlyMen-Build übernimmt ausschließlich `src/`. Referenzcode wird nicht importiert, installiert oder als zusätzliche App ausgeliefert.
-
-Git hält für jedes Submodul einen konkreten Commit fest. Ein vorhandener Checkout aktualisiert sich nicht automatisch bei Änderungen auf GitHub. Nach dem Klonen stellt dieser Befehl im Repository-Stamm die festgelegten Referenzstände her:
-
-```powershell
-git submodule update --init -- project/extern
-```
-
-Eine Aktualisierung auf neuere offizielle Stände betrifft alle UserApp-Bereiche und ist ein eigener Auftrag im Stamm (`git submodule update --init --remote -- project/extern`, anschließend `git diff --submodule=log -- project/extern`). Danach Änderungen fachlich prüfen und diese Einordnung bei Bedarf anpassen. Commit, Push und Auslieferung benötigen weiterhin einen ausdrücklichen Auftrag.
+Repository und Wiki werden online gelesen. Die Signaturreferenzen liegen als einzige gemeinsame Quelle aller UserApps unter `project/extern/referenz`, ohne Kopie im Bereich; der OnlyMen-Build übernimmt ausschließlich `src/`. Referenzcode wird nicht importiert, installiert oder als zusätzliche App ausgeliefert.
 
 ## Serverlaufzeit und Lifecycle
 

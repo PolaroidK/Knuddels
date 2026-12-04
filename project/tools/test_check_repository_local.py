@@ -49,21 +49,20 @@ class SubmoduleTests(unittest.TestCase):
     def git(self, root, *args):
         subprocess.run(['git', '-C', str(root), *args], check=True, capture_output=True)
 
-    def test_declared_submodule_outside_extern_without_gitlink(self):
-        with tempfile.TemporaryDirectory() as temp:
-            root = Path(temp)
-            self.git(root, 'init', '-q')
-            repo = make_repo(root, {'.gitmodules': '[submodule "x"]\n\tpath = project/x\n\turl = https://example.invalid/x.git\n'})
-            messages = [finding.message for finding in local.submodule_findings(repo)]
-            self.assertTrue(any('kein Gitlink' in message for message in messages))
-            self.assertTrue(any('außerhalb' in message for message in messages))
-
-    def test_gitlink_under_extern_passes(self):
+    def test_gitmodules_and_gitlink_are_findings(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
             self.git(root, 'init', '-q')
             self.git(root, 'update-index', '--add', '--cacheinfo', f'160000,{"1" * 40},project/extern/Ref')
             repo = make_repo(root, {'.gitmodules': '[submodule "r"]\n\tpath = project/extern/Ref\n\turl = https://example.invalid/r.git\n'})
+            subjects = [finding.subject for finding in local.submodule_findings(repo)]
+            self.assertEqual(subjects, ['.gitmodules', 'project/extern/Ref'])
+
+    def test_without_submodules_passes(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            self.git(root, 'init', '-q')
+            repo = make_repo(root, {})
             self.assertEqual(local.submodule_findings(repo), [])
 
 

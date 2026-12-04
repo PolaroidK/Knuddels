@@ -10,7 +10,7 @@ Diese Anleitung beschreibt Einrichtung, Build, Prüfung und Auslieferung von Hal
 - Microsoft Edge für die Abnahme (Stufe 4) sowie Python 3 mit `reportlab` für das PDF der Bug-Empfänger-Anleitung.
 - Eine ausdrücklich gewählte Bugempfänger-Konfiguration. Das synthetische Beispiel genügt für lokale Prüfbuilds und Tests ohne private Zugangsdaten.
 
-Für Build, Entwicklung und Tests ist keine private Signierung erforderlich; der Build benötigt keine geheime Datei vom ursprünglichen Rechner. Die offiziellen Knuddels-Repositories sind Submodule unter `project/extern/` (`git submodule update --init -- project/extern`); sie und die Signaturreferenzen unter `project/extern/referenz/` werden für Build und Tests nicht benötigt.
+Für Build, Entwicklung und Tests ist keine private Signierung erforderlich; der Build benötigt keine geheime Datei vom ursprünglichen Rechner. Die Signaturreferenzen unter `project/extern/referenz/` werden für Build und Tests nicht benötigt.
 
 ## Einrichtung
 
@@ -75,7 +75,6 @@ Der Dist-Vergleich bleibt für **alle** Dateien bytegenau, einschließlich des i
 - `build/hall-of-games/dist/`: temporärer FTP-Kandidat. Die fertige Ausgabe liegt mit Freigabe unter `<Dokumente>/Releases/Knuddels User Apps/Hall of Games`. Die einzelne notwendige Lizenzressource `www/assets/licenses/THIRD_PARTY_NOTICES.txt` gehört zum FTP-Paket; der Build erzeugt sie aus den unveränderten Texten unter `licenses/` (siehe [Drittanbieterhinweise](../THIRD_PARTY_NOTICES.md)); sonstige TXT-Beilagen sind verboten.
 - `project/hall-of-games/.local/`: vorhandene geschützte lokale Konfiguration; keine allgemeine Build-Ablage.
 - `project/emulator/Emulator/`: gemeinsame Emulator-Laufzeit (eigener Bereich, kein Submodul, keine Kopie).
-- `project/extern/UserApps` und `project/extern/UserApps.wiki`: offizielle Knuddels-Repositories als Submodule des Repository-Stamms.
 - `project/extern/referenz/`: gemeinsame Signaturreferenzen der Knuddels-API.
 
 ## Bauen
@@ -186,24 +185,16 @@ Der Release-Weg `.github/workflows/hall-of-games-release.yml` startet nur manuel
 
 ## Entwicklungsreferenzen
 
-Die offiziellen Knuddels-Quellen sind genau einmal als Git-Submodule im Repository-Stamm unter `project/extern/` eingebunden. Beide stehen nach der Initialisierung lokal zum Nachschlagen bereit:
+Die offiziellen Knuddels-Quellen werden online gelesen:
 
-| Referenz | Lokaler Einstieg | Offizielle Quelle |
-| --- | --- | --- |
-| UserApps-Hauptrepository mit Beispielen | [UserApps](../../extern/UserApps) | [knuddelsgmbh/UserApps](https://github.com/knuddelsgmbh/UserApps) |
-| Entwickler-Wiki mit Plattformhinweisen und Best Practices | [Wiki-Startseite](https://github.com/knuddelsgmbh/UserApps/wiki) | [UserApps-Wiki](https://github.com/knuddelsgmbh/UserApps/wiki) |
+| Referenz | Offizielle Quelle |
+| --- | --- |
+| UserApps-Hauptrepository mit Beispielen | [knuddelsgmbh/UserApps](https://github.com/knuddelsgmbh/UserApps) |
+| Entwickler-Wiki mit Plattformhinweisen und Best Practices | [UserApps-Wiki](https://github.com/knuddelsgmbh/UserApps/wiki) |
 
-Das Wiki hat ein eigenes Git-Repository (`https://github.com/knuddelsgmbh/UserApps.wiki.git`); ein Checkout des Hauptrepositorys enthält die Wiki-Seiten nicht. Zum Laden der im Repository festgehaltenen Stände im Repository-Stamm ausführen:
+Die Signaturreferenzen liegen einmal für alle UserApps unter `project/extern/referenz/`: [knuddels-userapp-backend-api.js](../../extern/referenz/knuddels-userapp-backend-api.js) und [knuddels-webapp-frontend-api.js](../../extern/referenz/knuddels-webapp-frontend-api.js). Sie sind Suchhilfe. Maßgeblich für konkrete Signaturen, Rückgaben und Grenzen ist weiterhin die aktuelle [offizielle Online-API](https://developer.knuddels.de/docs/). Für betroffene Entwicklungsaufgaben zusätzlich die passenden Wiki-Kapitel und [Best Practices](https://github.com/knuddelsgmbh/UserApps/wiki/Best-Practices) lesen; Beispiele vor der Übernahme gegen Online-API und HOG-Verträge prüfen.
 
-```bash
-git submodule update --init -- project/extern
-```
-
-Neue Upstream-Stände der Referenzen werden zentral für alle Bereiche übernommen (`git submodule update --remote -- project/extern`, Prüfung mit `git diff --submodule=log -- project/extern`); das Aktualisieren der Referenzen ändert keine App-Quellen und ersetzt keinen API-Abgleich.
-
-Die Signaturreferenzen liegen einmal für alle UserApps unter `project/extern/referenz/`: [knuddels-userapp-backend-api.js](../../extern/referenz/knuddels-userapp-backend-api.js) und [knuddels-webapp-frontend-api.js](../../extern/referenz/knuddels-webapp-frontend-api.js). Sie sind Suchhilfe und ohne Submodul-Initialisierung verfügbar. Maßgeblich für konkrete Signaturen, Rückgaben und Grenzen ist weiterhin die aktuelle [offizielle Online-API](https://developer.knuddels.de/docs/). Für betroffene Entwicklungsaufgaben zusätzlich die passenden Wiki-Kapitel und [Best Practices](https://github.com/knuddelsgmbh/UserApps/wiki/Best-Practices) lesen; Beispiele vor der Übernahme gegen Online-API und HOG-Verträge prüfen.
-
-Signaturreferenzen und Submodule unter `project/extern/` im Repository-Stamm dienen ausschließlich der Entwicklung. Referenzen und Beispiele weder zur Laufzeit importieren noch ausführen oder ausliefern. Der Build übernimmt App-Quellen aus `src/backend/` und `src/client/`; die Referenzen gehören nicht dazu. Die bestehende FTP-Inhaltsprüfung lehnt außerdem `API/`- und Git-Verzeichnisse in `dist/` ab.
+Die Signaturreferenzen unter `project/extern/referenz/` im Repository-Stamm dienen ausschließlich der Entwicklung. Referenzen und Beispiele weder zur Laufzeit importieren noch ausführen oder ausliefern. Der Build übernimmt App-Quellen aus `src/backend/` und `src/client/`; die Referenzen gehören nicht dazu. Die bestehende FTP-Inhaltsprüfung lehnt außerdem `API/`- und Git-Verzeichnisse in `dist/` ab.
 
 ## Beitrag zu einem neuen Spiel
 

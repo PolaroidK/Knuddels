@@ -87,7 +87,6 @@ Voraussetzungen: Node.js 24, npm und Git. Das Arbeitsverzeichnis für Paketbefeh
 ```powershell
 git clone https://github.com/PolaroidK/Knuddels.git
 cd Knuddels
-git submodule update --init -- project/extern
 npm ci --ignore-scripts --prefix project/hall-of-games
 npm ci --ignore-scripts --prefix project/emulator/Emulator
 $env:HOG_BUG_RECEIVER_CONFIG = 'tests/hilfen/bug-receiver.json'

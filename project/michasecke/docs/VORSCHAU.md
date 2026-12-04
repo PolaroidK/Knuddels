@@ -4,7 +4,6 @@
 gebauten Client. Aufnahme im Repository-Stamm:
 
 ```powershell
-git submodule update --init -- project/extern
 npm ci --ignore-scripts --prefix project/emulator/Emulator
 npm ci --ignore-scripts --prefix project/michasecke
 npm run build --prefix project/michasecke

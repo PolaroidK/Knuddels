@@ -29,4 +29,4 @@ Die feste Installation baut das WiX-Projekt `project/emulator/installer/K-UserAp
 - [Rendering, Fähigkeiten und Fallbacks](FAEHIGKEITEN.md)
 - [Entwicklung und Prüfung](ENTWICKLUNG.md)
 
-Die Laufzeitquelle enthält weder Benutzerprofile noch Abhängigkeiten oder fertige Windows-Produkte. Die offiziellen Knuddels-API-Referenzen liegen einmal im Repository unter `project/extern/UserApps` und `project/extern/UserApps.wiki`. Verantwortlich: PolaroidK; eigene Projektlizenz noch nicht festgelegt.
+Die Laufzeitquelle enthält weder Benutzerprofile noch Abhängigkeiten oder fertige Windows-Produkte. Die Knuddels-Signaturreferenzen liegen einmal im Repository unter `project/extern/referenz/`. Verantwortlich: PolaroidK; eigene Projektlizenz noch nicht festgelegt.

@@ -16,7 +16,7 @@ KCode, Zielprofilen oder Menüfunktionen aktualisiert.
   beschreibt Basisformatierungen, `#`, `°#°` für User Apps und Bilder für User
   Apps.
 - [Offizielles UserApps-Wiki: KCode](https://github.com/knuddelsgmbh/UserApps/wiki/KCode)
-  (im Repository als Submodul `project/extern/UserApps.wiki/KCode.md`), geprüft am 03.11.2026: beschreibt Nachrichten, Links und erweiterte
+  geprüft am 03.11.2026: beschreibt Nachrichten, Links und erweiterte
   Komponenten, enthält aber keine gesonderte Freigabeliste für das neue
   MyChannel-Editfenster. Einzelne Beispiele widersprechen den bestätigten
   MyChannel-Tags und der bisherigen Referenz (etwa Linkreihenfolge,

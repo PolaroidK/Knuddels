@@ -116,9 +116,8 @@ stehen unter [Entwicklung und Auslieferung](docs/ENTWICKLUNG.md) und im
 [Vorschau erneuern](docs/VORSCHAU.md).
 
 Die Support-Matrix verweist als Lesereferenz auf die offizielle KCode-Seite im
-Submodul `project/extern/UserApps.wiki`; zum Bauen und Prüfen ist das Submodul nicht
-erforderlich. Bei Bedarf holt `git submodule update --init -- project/extern` die
-Referenz in den Klon.
+[UserApps-Wiki](https://github.com/knuddelsgmbh/UserApps/wiki/KCode); zum Bauen und
+Prüfen ist sie nicht erforderlich.
 
 ## Hilfe und Mitwirken
 

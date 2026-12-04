@@ -13,14 +13,13 @@ Aus einem frischen Klon; alle weiteren Befehle laufen vom Repository-Stamm:
 ```powershell
 git clone https://github.com/PolaroidK/Knuddels.git
 cd Knuddels
-git submodule update --init -- project/extern
 npm ci --prefix project/emulator/Emulator
 node project/emulator/Emulator/node_modules/electron/install.js
 ```
 
 Für den Windows-Build wird Electron aus dem gepinnten npm-Paket verwendet; das Paket `electron` besitzt kein Postinstall mehr, deshalb lädt `node node_modules/electron/install.js` das Binary einmalig nach `npm ci` (für `app`, `build`, `test:desktop`, `capture:preview`; der reine Server und die App-Bereiche benötigen es nicht).
 
-Der Klon enthält den vollständigen Quellstand, die Lockdatei, Markenressourcen, synthetische Fixtures und alle eigenen Werkzeuge. Der Emulator selbst benötigt keine Submodule; die API-Referenzen sind Nachschlagewerke. `npm ci` lädt die festgelegten npm-Abhängigkeiten, `install.js` das Electron-Binary; der MSI-Build bezieht das WiX-SDK (`WixToolset.Sdk/6.0.2`) über `dotnet` aus NuGet, lokal zu installierende Installer-Werkzeuge gibt es nicht. Keine Maintainer-Dateien oder privaten Profile in den Klon kopieren.
+Der Klon enthält den vollständigen Quellstand, die Lockdatei, Markenressourcen, synthetische Fixtures und alle eigenen Werkzeuge. `npm ci` lädt die festgelegten npm-Abhängigkeiten, `install.js` das Electron-Binary; der MSI-Build bezieht das WiX-SDK (`WixToolset.Sdk/6.0.2`) über `dotnet` aus NuGet, lokal zu installierende Installer-Werkzeuge gibt es nicht. Keine Maintainer-Dateien oder privaten Profile in den Klon kopieren.
 
 ## Aufbau
 
@@ -44,7 +43,7 @@ Die Bereichswurzel ist `project/emulator/`; die Laufzeit liegt im Komponentenord
 
 Temporäre Paketierungs- und Prüfausgaben liegen ausschließlich unter `build/emulator/` im Repository-Stamm; die Skripte bilden diesen Pfad relativ zu ihrer eigenen Lage. Abhängigkeiten (`node_modules`), lokale Laufzeitdaten (`Emulator/data`) und Berichte (`Emulator/reports`) sind werkzeugeigene, ignorierte Ausgabeorte und werden nicht versioniert. Der Bereich besitzt keinen `dist/`-Ordner; Installer sind Release-Assets. Die Workflows des Bereichs liegen im Repository-Stamm unter `.github/workflows/emulator-*.yml`.
 
-Die offiziellen Knuddels-API-Referenzen liegen genau einmal im Repository als Submodule `project/extern/UserApps` und `project/extern/UserApps.wiki` (`git submodule update --init -- project/extern`); von der Bereichswurzel aus `../extern/UserApps`.
+Die Knuddels-Signaturreferenzen liegen genau einmal im Repository unter `project/extern/referenz/`; Wiki und Beispiele von Knuddels stehen online unter https://github.com/knuddelsgmbh/UserApps.
 
 ## Bauen
 

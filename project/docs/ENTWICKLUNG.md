@@ -6,7 +6,7 @@ Prüfen der einzelnen Bereiche stehen in `project/<bereich>/docs/ENTWICKLUNG.md`
 
 ## Voraussetzungen
 
-- Git mit Zugriff auf die Submodule unter `project/extern/`
+- Git
 - Python 3.11 oder neuer für die Stammprüfung und die Release-Werkzeuge
 - Node.js 24 für die gemeinsamen Node-Werkzeuge und die npm-Bereiche
 
@@ -18,7 +18,6 @@ steht in der [README](../../README.md#entwickeln).
 ```powershell
 git clone https://github.com/PolaroidK/Knuddels.git
 cd Knuddels
-git submodule update --init -- project/extern
 ```
 
 Ausgaben aller Bereiche entstehen unter `build/<bereich>/`.
@@ -43,8 +42,8 @@ python -B -m unittest discover -s project/tools -p "test_*.py"
 
 Repositoryeigene Zusatzprüfungen für die in den Regeln benannten gemeinsamen
 Quellen stehen in `project/tools/check_repository_local.py` (Test
-`test_check_repository_local.py`); die Stammprüfung lädt sie selbst. Sie prüfen
-die Submodule unter `project/extern/`, die einzige Fassung der
+`test_check_repository_local.py`); die Stammprüfung lädt sie selbst. Sie prüfen,
+dass es keine Submodule gibt, die einzige Fassung der
 Signaturreferenzen unter `project/extern/referenz/` und das gemeinsame
 Testmodell der npm-Bereiche.
 

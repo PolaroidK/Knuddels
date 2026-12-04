@@ -8,5 +8,5 @@ reportAreaStructure('only-men', checkAreaStructure('only-men', {
   required: ['UEBERBLICK.md', 'docs/screenshots/onlymen-entdecken-beispieldaten.png', 'docs/VORSCHAU.md', 'tools/capture-preview.js',
     'src/backend/main.js', 'src/client/only-men.html', 'tools/build-dist.js', 'package.json', 'package-lock.json'],
   allowedIgnored: ['node_modules/', '.local/'],
-  userapp: { submodules: true },
+  userapp: true,
 }));
