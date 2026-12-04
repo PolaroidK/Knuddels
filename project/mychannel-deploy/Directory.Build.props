@@ -7,7 +7,7 @@
     <MSBuildProjectExtensionsPath>$(BaseIntermediateOutputPath)</MSBuildProjectExtensionsPath>
     <DefaultItemExcludes>$(DefaultItemExcludes);**/bin/**;**/obj/**</DefaultItemExcludes>
     <!-- Versionsstelle und Produktdaten der Releaseablage (Baustein windows-release). -->
-    <Version>1.2</Version>
+    <Version>1.3</Version>
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
     <Company>Solvex</Company>
     <Product>MyChannel Deploy</Product>

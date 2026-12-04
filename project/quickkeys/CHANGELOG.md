@@ -1,6 +1,6 @@
 # Änderungen
 
-## Noch nicht veröffentlicht
+## Version 1.2 – 4. Dezember 2026
 
 - Neuer Installationsordner `C:\Program Files\Solvex\Knuddels QuickKeys` (bisher `C:\Program Files\Solvex\QuickKeys`). Ein Update entfernt die bisherige Installation samt Ordner vollständig, bevor es am neuen Ort installiert; Startmenü-Verknüpfung und Anmeldeaufgabe zeigen danach auf die neue EXE, der Autostart-Zustand bleibt erhalten. UpgradeCode, Einstellungen und Textbausteine bleiben unverändert.
 - Die Anwendung liegt jetzt unter `src/KnuddelsHotkeys/` samt Projektdatei; die Projektmappe heißt `KnuddelsQuickKeys.slnx`, der Quellstart lautet `dotnet run --project src/KnuddelsHotkeys/KnuddelsHotkeys.csproj`.

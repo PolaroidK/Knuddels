@@ -12,7 +12,7 @@
   <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
   <!-- Versionsstelle und Produktdaten der Releases-Ablage (Baustein windows-release). AssemblyVersion und FileVersion
        leitet das SDK vierstellig aus <Version> ab. -->
-  <Version>1.1</Version>
+  <Version>1.2</Version>
   <Company>Solvex</Company>
   <Product>AntiExtremismusTool</Product>
   <Copyright>Solvex</Copyright>

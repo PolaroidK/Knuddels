@@ -1,6 +1,6 @@
 # Änderungen
 
-## Noch nicht veröffentlicht
+## Version 1.3 – 4. Dezember 2026
 
 - Die MSI installiert die Lizenztexte der mitgelieferten .NET- und Windows-Desktop-Laufzeit 10.0.14 unter `Lizenzen\` im Programmordner; Quelle ist `licenses/`, der Publish prüft die Gleichheit mit den gebündelten Runtime-Packs. Neu: `THIRD_PARTY_NOTICES.md`.
 

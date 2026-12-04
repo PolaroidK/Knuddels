@@ -8,7 +8,7 @@
     <VSTestResultsDirectory>$(QuickKeysBuildRoot)test-results\</VSTestResultsDirectory>
     <!-- Versionsstelle und Produktdaten der Releaseablage (Baustein windows-release). AssemblyVersion, FileVersion
          und InformationalVersion der Anwendung leiten sich aus <Version> ab. -->
-    <Version>1.1</Version>
+    <Version>1.2</Version>
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
     <Company>Solvex</Company>
     <Product>Knuddels QuickKeys</Product>

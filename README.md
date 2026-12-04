@@ -90,9 +90,9 @@ Zum Hören ist kein Konto nötig. Live Studio und Musikredaktion benötigen ein 
   <tr>
     <td width="33%" valign="top" align="center">
       <a href="project/mychannel-deploy/UEBERBLICK.md"><img src="project/mychannel-deploy/docs/screenshots/readme-vorschau.jpg" alt="Vorschau MyChannel Deploy" width="100%"></a><br>
-      <b><a href="project/mychannel-deploy/UEBERBLICK.md">MyChannel Deploy</a></b> · 1.2<br>
+      <b><a href="project/mychannel-deploy/UEBERBLICK.md">MyChannel Deploy</a></b> · 1.3<br>
       Lädt freigegebene UserApps per FTP hoch<br>
-      <sub><a href="https://github.com/PolaroidK/Knuddels/releases/download/mychannel-deploy/v1.2/MyChannel-Deploy-1.2.msi">Installer</a> · <a href="https://github.com/PolaroidK/Knuddels/releases/tag/mychannel-deploy/v1.2">Release</a></sub>
+      <sub><a href="https://github.com/PolaroidK/Knuddels/releases/download/mychannel-deploy/v1.3/MyChannel-Deploy-1.3.msi">Installer</a> · <a href="https://github.com/PolaroidK/Knuddels/releases/tag/mychannel-deploy/v1.3">Release</a></sub>
     </td>
     <td width="33%" valign="top" align="center">
       <a href="project/emulator/UEBERBLICK.md"><img src="project/emulator/docs/screenshots/readme-vorschau.jpg" alt="Vorschau K-UserAppEmulator" width="100%"></a><br>
@@ -110,15 +110,15 @@ Zum Hören ist kein Konto nötig. Live Studio und Musikredaktion benötigen ein 
   <tr>
     <td width="33%" valign="top" align="center">
       <a href="project/quickkeys/UEBERBLICK.md"><img src="project/quickkeys/docs/screenshots/readme-vorschau.jpg" alt="Vorschau Knuddels QuickKeys" width="100%"></a><br>
-      <b><a href="project/quickkeys/UEBERBLICK.md">Knuddels QuickKeys</a></b> · 1.1<br>
+      <b><a href="project/quickkeys/UEBERBLICK.md">Knuddels QuickKeys</a></b> · 1.2<br>
       Textbausteine per Tastenkombination<br>
-      <sub><a href="https://github.com/PolaroidK/Knuddels/releases/download/quickkeys/v1.1/KnuddelsQuickKeys-1.1.msi">Installer</a> · <a href="https://github.com/PolaroidK/Knuddels/releases/tag/quickkeys/v1.1">Release</a></sub>
+      <sub><a href="https://github.com/PolaroidK/Knuddels/releases/download/quickkeys/v1.2/KnuddelsQuickKeys-1.2.msi">Installer</a> · <a href="https://github.com/PolaroidK/Knuddels/releases/tag/quickkeys/v1.2">Release</a></sub>
     </td>
     <td width="33%" valign="top" align="center">
       <a href="project/anti-extremismus-tool/UEBERBLICK.md"><img src="project/anti-extremismus-tool/docs/screenshots/readme-vorschau.jpg" alt="Vorschau AntiExtremismusTool" width="100%"></a><br>
-      <b><a href="project/anti-extremismus-tool/UEBERBLICK.md">AntiExtremismusTool</a></b> · 1.1<br>
+      <b><a href="project/anti-extremismus-tool/UEBERBLICK.md">AntiExtremismusTool</a></b> · 1.2<br>
       Ordnet Chattexte lokal ein<br>
-      <sub><a href="https://github.com/PolaroidK/Knuddels/releases/download/anti-extremismus-tool/v1.1/AntiExtremismusTool-1.1.msi">Installer</a> · <a href="https://github.com/PolaroidK/Knuddels/releases/tag/anti-extremismus-tool/v1.1">Release</a></sub>
+      <sub><a href="https://github.com/PolaroidK/Knuddels/releases/download/anti-extremismus-tool/v1.2/AntiExtremismusTool-1.2.msi">Installer</a> · <a href="https://github.com/PolaroidK/Knuddels/releases/tag/anti-extremismus-tool/v1.2">Release</a></sub>
     </td>
     <td width="33%" valign="top" align="center">
       <a href="project/browser-scripts/UEBERBLICK.md"><img src="project/browser-scripts/docs/screenshots/readme-vorschau.jpg" alt="Vorschau BrowserScripts" width="100%"></a><br>

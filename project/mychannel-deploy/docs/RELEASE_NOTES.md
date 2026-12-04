@@ -1,23 +1,9 @@
-MyChannel Deploy 1.2
+MyChannel Deploy 1.3
 
-Für Windows x64, ohne eingebettete FTP-Konten.
+Neu in 1.3:
 
-Neu in 1.2:
+- Die Lizenztexte der mitgelieferten .NET- und Windows-Desktop-Laufzeit liegen im Programmordner unter Lizenzen und sind in THIRD_PARTY_NOTICES.md aufgeführt.
 
-- Hersteller ist jetzt Solvex. Profile, Zuordnungen und Verlauf ziehen beim
-  ersten Start vollständig und geprüft in den neuen Datenordner um; der
-  bisherige Ordner wird erst danach entfernt.
-- Der Installer ist jetzt **MyChannel-Deploy-1.2.msi** statt
-  MyChannel-Deploy-Setup.exe.
+[Windows-Installer herunterladen](https://github.com/PolaroidK/Knuddels/releases/download/mychannel-deploy/v1.3/MyChannel-Deploy-1.3.msi)
 
-Das MSI installiert für alle Benutzer nach C:\Program Files\Solvex\MyChannel Deploy
-(bisher C:\Program Files\MyChannel Deploy), benötigt Administratorrechte und
-enthält die .NET-Laufzeit. Eine Installation des bisherigen Setups wird dabei
-automatisch entfernt. Der Anmeldestart im Infobereich zeigt danach auf den neuen
-Ort; Profile und Verlauf bleiben erhalten. Der Freigabe-Ablageort
-<Dokumente>\Releases\Knuddels User Apps bleibt unverändert. Der Installer ist
-nicht digital signiert.
-
-Profile und Zuordnungen werden für das aktuelle Windows-Konto DPAPI-geschützt
-abgelegt. Verbindungen nutzen den bestehenden unverschlüsselten FTP-Transport;
-FTPS und SFTP werden nicht unterstützt. Ein Upload startet keine Knuddels-App.
+Für Windows x64, ohne eingebettete FTP-Konten. Das MSI installiert für alle Benutzer nach C:\Program Files\Solvex\MyChannel Deploy, benötigt Administratorrechte und enthält die .NET-Laufzeit. Profile und Verlauf bleiben erhalten. Der Installer ist nicht digital signiert.
