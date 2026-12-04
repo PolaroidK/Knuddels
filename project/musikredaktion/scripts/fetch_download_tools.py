@@ -31,7 +31,7 @@ def main():
     for name, digest in expected.items():
         if Path(name).name != name or not (DEST / name).is_file() or sha(DEST / name) != digest: raise RuntimeError('Download-Werkzeug fehlt oder ist beschädigt: ' + name)
     notices = DEST / 'licenses'; notices.mkdir(exist_ok=True)
-    for path in (SOURCE / 'Lizenzen').iterdir():
+    for path in (ROOT / 'licenses' / 'MusikDownload').iterdir():
         if path.is_file(): shutil.copyfile(path, notices / path.name)
     shutil.copyfile(SOURCE / 'tools-manifest.json', DEST / 'tools-manifest.json')
     print('Download-Werkzeuge und Lizenzbeigaben OK.')

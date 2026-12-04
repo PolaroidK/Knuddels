@@ -135,7 +135,7 @@ Zum Hören ist kein Konto nötig. Live Studio und Musikredaktion benötigen ein 
 git clone https://github.com/PolaroidK/Knuddels.git
 cd Knuddels
 git submodule update --init -- project/extern
-node project/tools/check-repository.mjs
+python -B project/tools/check_repository.py
 ```
 
 Jeder Bereich liegt unter `project/<bereich>`, hat eine eigene Version und einen eigenen Tag `<bereich>/v<Version>`. Ein Release entsteht nur, wenn der Workflow des Bereichs manuell auf diesem Tag gestartet wird. Temporäre Ausgaben entstehen unter `build/<bereich>`. Der letzte Befehl prüft den gemeinsamen Stamm.
@@ -160,7 +160,7 @@ Jeder Bereich liegt unter `project/<bereich>`, hat eine eigene Version und einen
 | [AntiExtremismusTool](project/anti-extremismus-tool/docs/ENTWICKLUNG.md) | .NET SDK 10, PowerShell 7 |
 | [BrowserScripts](project/browser-scripts/docs/ENTWICKLUNG.md) | Node.js 24, Microsoft Edge |
 
-Die MSI-Installer entstehen mit WiX aus NuGet; ein lokal installiertes Installerwerkzeug ist nicht nötig. Welche geschützten Eingaben ein Release benötigt, steht in der [Build-Konfiguration](project/docs/BUILD-KONFIGURATION.md). Veröffentlichte Installer und APKs legt das Programm Brieftaube aus dem GitHub-Release unter `<Dokumente>\Releases` ab; Build-Skripte legen dort nichts ab. Stufen, Befehle und Testplan der npm-Bereiche beschreibt [Testen](project/docs/TESTEN.md). Die Vorschaubilder dieser Seite entstehen mit `node project/tools/render-previews.mjs`, das Kopfbild mit `npm ci --prefix project/tools/kopfbild` und `node project/tools/kopfbild/render-header.mjs`.
+Die MSI-Installer entstehen mit WiX aus NuGet; ein lokal installiertes Installerwerkzeug ist nicht nötig. Gemeinsame Werkzeuge, Stammprüfung, Teststufen, Workflows und benötigte Secrets beschreibt die [gemeinsame Entwicklungsanleitung](project/docs/ENTWICKLUNG.md). Veröffentlichte Installer und APKs legt das Programm Brieftaube aus dem GitHub-Release unter `<Dokumente>\Releases` ab; Build-Skripte legen dort nichts ab. Die Vorschaubilder dieser Seite entstehen mit `node project/tools/render-previews.mjs`, das Kopfbild mit `npm ci --prefix project/tools/kopfbild` und `node project/tools/kopfbild/render-header.mjs`.
 
 </details>
 

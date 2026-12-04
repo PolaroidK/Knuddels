@@ -82,7 +82,7 @@ Die Häkchen links markieren Titel für eine gemeinsame Bestätigung. **Alle aus
 
 ![Fehlende Angaben in synthetischen Titeln sind rot markiert](screenshots/musikredaktion-fehlende-angaben.png)
 
-Diese echten WPF-Aufnahmen entstehen mit `dotnet run --project MischWerk.Musikredaktion.Tests -c Release -- --aufbereitung` im isolierten Verzeichnis `build/musikredaktion/musikredaktion-regression/<Laufkennung>` als `aufbereitung-mehrfachbestaetigung.png` und `aufbereitung-fehlende-angaben.png`. Alle Titel und MP3-Dateien werden künstlich erzeugt; persönliche Musik wird dafür nicht gelesen.
+Diese echten WPF-Aufnahmen entstehen mit `dotnet run --project tests/MischWerk.Musikredaktion.Tests -c Release -- --aufbereitung-fenster` im isolierten Verzeichnis `build/musikredaktion/musikredaktion-regression/<Laufkennung>` als `aufbereitung-mehrfachbestaetigung.png` und `aufbereitung-fehlende-angaben.png`. Alle Titel und MP3-Dateien werden künstlich erzeugt; persönliche Musik wird dafür nicht gelesen.
 
 Die Sammelbestätigung speichert die angezeigten Angaben ohne neue Recherche und ohne Gain. Erfolgreiche Titel werden dauerhaft bestätigt und verschwinden aus der offenen Liste. Fehler blockieren die übrigen Titel nicht und bleiben unbestätigt. **Abbrechen** hält den Vorgang an; bereits abgeschlossene Bestätigungen bleiben erhalten und übrige Titel offen. Die Auswahl nach Prüfgrund betrifft die Anzeige und die Bestätigung; **Bereinigen** verarbeitet weiterhin die gesamte Arbeitsliste.
 

@@ -1,0 +1,102 @@
+{
+  "version": 1,
+  "einheiten": {
+    "download": [
+      "MusikDownload/**",
+      "MischWerk.Musikredaktion/Views/MusikDownloadView.*",
+      "MischWerk.Musikredaktion/Views/DownloadLinksWindow.*",
+      "tests/MischWerk.Musikredaktion.Tests/DownloadAudit.cs",
+      "tests/MischWerk.Musikredaktion.Tests/DownloadSelectionAudit.cs",
+      "tests/MischWerk.Musikredaktion.Tests/Stufen/DownloadTests.cs"
+    ],
+    "aufbereitung": [
+      "Aufbereitung/**",
+      "Aufbereitung.Core/**",
+      "Aufbereitung.Audio/**",
+      "MischWerk.Musikredaktion/Views/AufbereitungView.*",
+      "MischWerk.Musikredaktion/Views/PreparationSelectionWindow.*",
+      "MischWerk.Musikredaktion/Views/UnificationWindow.*",
+      "MischWerk.Musikredaktion/Views/LibraryReviewView.*",
+      "MischWerk.Musikredaktion/MainWindow.LibraryReview.cs",
+      "MischWerk.Musikredaktion/Services/DefectiveAudioSorter.cs",
+      "MischWerk.Musikredaktion/Services/FirebaseFingerprintLookup.cs",
+      "tests/MischWerk.Musikredaktion.Tests/BulkPreparationAudit.cs",
+      "tests/MischWerk.Musikredaktion.Tests/ManualMetadataAudit.cs",
+      "tests/MischWerk.Musikredaktion.Tests/PreparationConfirmationAudit.cs",
+      "tests/MischWerk.Musikredaktion.Tests/PreparationLayoutAudit.cs",
+      "tests/MischWerk.Musikredaktion.Tests/CleanMetadataAudit.cs",
+      "tests/MischWerk.Musikredaktion.Tests/AudioCandidateAudit.cs",
+      "tests/MischWerk.Musikredaktion.Tests/MetadataUnificationAudit.cs",
+      "tests/MischWerk.Musikredaktion.Tests/FingerprintLookupAudit.cs",
+      "tests/MischWerk.Musikredaktion.Tests/SessionMetadataAudit.cs",
+      "tests/MischWerk.Musikredaktion.Tests/MetadataSearchAudit.cs",
+      "tests/MischWerk.Musikredaktion.Tests/LibraryReviewAudit.cs",
+      "tests/MischWerk.Musikredaktion.Tests/LibraryReviewStatusAudit.cs",
+      "tests/MischWerk.Musikredaktion.Tests/Stufen/AufbereitungTests.cs"
+    ],
+    "ramp": [
+      "MusikSchnitt/Ramp/**",
+      "MischWerk.Musikredaktion/Services/Ramp*.cs",
+      "MischWerk.Musikredaktion/Views/RampView.*",
+      "tests/MischWerk.Musikredaktion.Tests/Ramp*.cs",
+      "tests/MischWerk.Musikredaktion.Tests/AutomaticRampReference.cs",
+      "tests/MischWerk.Musikredaktion.Tests/Fixtures/ramp-clock-2000ms.mp3",
+      "tests/MischWerk.Musikredaktion.Tests/Stufen/RampTests.cs"
+    ],
+    "schnitt": [
+      "MusikSchnitt/**",
+      "MischWerk.Musikredaktion/Views/MusikSchnittView.*",
+      "MischWerk.Musikredaktion/Views/SchnittWaveform.cs",
+      "MischWerk.Musikredaktion/Services/SchnittExport.cs",
+      "tests/MischWerk.Musikredaktion.Tests/SchnittAudit.cs",
+      "tests/MischWerk.Musikredaktion.Tests/SchnittEngineAudit.cs",
+      "tests/MischWerk.Musikredaktion.Tests/DecodedAudioProbePlayer.cs",
+      "tests/MischWerk.Musikredaktion.Tests/Fixtures/schnitt-sprache.wav",
+      "tests/MischWerk.Musikredaktion.Tests/Stufen/SchnittTests.cs"
+    ],
+    "gemeinsame-musik": [
+      "MischWerk.Musikredaktion/Services/Shared*.cs",
+      "MischWerk.Musikredaktion/Services/Firebase*.cs",
+      "MischWerk.Musikredaktion/Services/Firestore*.cs",
+      "MischWerk.Musikredaktion/Services/Music*.cs",
+      "MischWerk.Musikredaktion/Services/LocalFileIdentity.cs",
+      "MischWerk.Musikredaktion/Services/LocalMusicChangeDetector.cs",
+      "MischWerk.Musikredaktion/Services/ListRefresh.cs",
+      "MischWerk.Musikredaktion/Models/**",
+      "MischWerk.Musikredaktion/MainWindow.MusicSync.cs",
+      "MischWerk.Musikredaktion/Views/MusicSyncIssuesWindow.*",
+      "tests/MischWerk.Musikredaktion.Tests/Shared*.cs",
+      "tests/MischWerk.Musikredaktion.Tests/Music*.cs",
+      "tests/MischWerk.Musikredaktion.Tests/IncrementalSyncAudit.cs",
+      "tests/MischWerk.Musikredaktion.Tests/Catalog*.cs",
+      "tests/MischWerk.Musikredaktion.Tests/AudioIdentityTransitionAudit.cs",
+      "tests/MischWerk.Musikredaktion.Tests/Realtime*.cs",
+      "tests/MischWerk.Musikredaktion.Tests/ExistingLibraryRefreshAudit.cs",
+      "tests/MischWerk.Musikredaktion.Tests/PreviewBackend.SharedMusic.cs",
+      "tests/MischWerk.Musikredaktion.Tests/Stufen/GemeinsameMusikTests.cs"
+    ],
+    "oberflaeche": [
+      "MischWerk.Musikredaktion/*.xaml",
+      "MischWerk.Musikredaktion/*.xaml.cs",
+      "MischWerk.Musikredaktion/Design/**",
+      "MischWerk.Musikredaktion/Views/LoginWindow.*",
+      "MischWerk.Musikredaktion/Views/NoticeWindow.*",
+      "MischWerk.Musikredaktion/Services/TrayService.cs",
+      "tests/MischWerk.Musikredaktion.Tests/WindowsAndDropsAudit.cs",
+      "tests/MischWerk.Musikredaktion.Tests/ResponsivenessAudit.cs",
+      "tests/MischWerk.Musikredaktion.Tests/StandardsAudit.cs",
+      "tests/MischWerk.Musikredaktion.Tests/EmbeddedLibraryAudit.cs",
+      "tests/MischWerk.Musikredaktion.Tests/ScrollableLibraryAudit.cs",
+      "tests/MischWerk.Musikredaktion.Tests/QualityUiAudit.cs",
+      "tests/MischWerk.Musikredaktion.Tests/TablePresentationAudit.cs",
+      "tests/MischWerk.Musikredaktion.Tests/Stufen/OberflaecheTests.cs"
+    ]
+  },
+  "ignoriert": [
+    "docs/**",
+    "UEBERBLICK.md",
+    "CHANGELOG.md",
+    "THIRD_PARTY_NOTICES.md",
+    "licenses/**"
+  ]
+}

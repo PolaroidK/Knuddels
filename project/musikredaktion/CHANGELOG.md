@@ -1,5 +1,9 @@
 # Änderungen
 
+## Noch nicht veröffentlicht
+
+- Alle Lizenz- und Hinweistexte liegen gesammelt unter `licenses/` und werden von dort in das Paket übernommen; installierte Pfade unter `Lizenzen/` und `Ramp/Lizenzen/` bleiben gleich. Neu mitgeliefert wird der Lizenztext der Windows-Desktop-Laufzeit (`Lizenzen/WINDOWSDESKTOP-RUNTIME-LICENSE.txt`, .NET 10.0.14); die .NET-Drittanbieterhinweise entsprechen wieder unverändert dem Laufzeitpaket. Die Publish-Prüfung vergleicht jede Lizenzkopie byte-genau mit `licenses/`.
+
 ## Version 1.3 – 4. Dezember 2026
 
 - Solvex-Identität: Hersteller in Programm und Installer ist Solvex, die Kennung `de.solvex.musikredaktion` benennt Datenordner (`%LOCALAPPDATA%\de.solvex.musikredaktion`), Einstellungsschlüssel (`HKCU\Software\de.solvex.musikredaktion`), Autostart-Wert und Prozesssperre.

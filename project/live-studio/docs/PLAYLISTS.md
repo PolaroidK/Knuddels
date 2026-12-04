@@ -38,6 +38,6 @@ Neben vierstelligen Werten akzeptiert die Playlist-Erstellung eindeutige Kurzwer
 
 ## Prüfungen
 
-`npm run test:playlists` prüft freie und mehrfache Genres, Unicode, wörtliche Satzzeichen, technische Eingabegrenzen, genaue Vergleiche, alle 15 Jahrzehnte sowie Speicherung und Erhalt vorhandener Playlists.
+`tests/funktionen/bibliothek/playlists.test.js` prüft freie und mehrfache Genres, Unicode, wörtliche Satzzeichen, technische Eingabegrenzen, genaue Vergleiche, alle 15 Jahrzehnte sowie Speicherung und Erhalt vorhandener Playlists.
 
-`npm run test:studio` prüft das freie Feld bei leerer Bibliothek, Vorschläge aus unbekannten Tags und die unabhängige Jahrzehntzuordnung. `test:library-cache` liest echte synthetische ID3v2.4-Dateien mit mehreren Genres, prüft Satzzeichen, Cache-Neustart und einmalige Altcache-Ergänzung. Der Pakettest prüft zusätzlich Import, Filter und Erstellung einer Dream-Pop-Playlist über die wirkliche Oberfläche und die echten IPC-Handler.
+Die Studio-Simulation (`tests/funktionen/oberflaeche/`) prüft das freie Feld bei leerer Bibliothek, Vorschläge aus unbekannten Tags und die unabhängige Jahrzehntzuordnung. `tests/funktionen/bibliothek/bibliothekscache.test.js` liest echte synthetische ID3v2.4-Dateien mit mehreren Genres, prüft Satzzeichen, Cache-Neustart und einmalige Altcache-Ergänzung. Der Pakettest prüft zusätzlich Import, Filter und Erstellung einer Dream-Pop-Playlist über die wirkliche Oberfläche und die echten IPC-Handler.

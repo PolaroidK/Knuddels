@@ -103,7 +103,7 @@ jobs:
           ./project/musikredaktion/scripts/Test-SharedMetadataRules.ps1 -JavaPath (Join-Path $env:JAVA_HOME_21_X64 'bin/java.exe') -Realtime
       - name: Ruhe ohne periodische Musikscans prüfen
         working-directory: project/musikredaktion
-        run: dotnet run --project MischWerk.Musikredaktion.Tests/MischWerk.Musikredaktion.Tests.csproj --configuration Release --no-build --no-restore -- --realtime-idle
+        run: dotnet test tests/MischWerk.Musikredaktion.Tests -c Release --no-build --filter "FullyQualifiedName~GemeinsameMusikTests.Ruhe"
       - name: Geprüfte MSI bestimmen und Übergang vom Inno-Setup prüfen
         run: |
           [xml]$props = Get-Content -LiteralPath project/musikredaktion/Directory.Build.props -Raw

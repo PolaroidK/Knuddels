@@ -48,19 +48,19 @@ und der optionale öffentliche Metadatentest sind in [Vorschau](VORSCHAU.md) und
 | `Aufbereitung.Audio/` | MP3-Frameprüfung, ReplayGain-Analyse und verlustfreie Pegelanpassung; LGPL-Komponente. | Separate austauschbare Bibliothek; NLayer decodiert im Prozess. |
 | `MusikDownload/` | Eigenständiger Download-Kern mit Warteschlange, Tags und fest versionierten Hilfsprogrammen. | WPF-Ansicht in der Haupt-App; Tonspur ist die unveränderte externe Referenz. |
 | `MusikSchnitt/` | Lokale Randanalyse, Spracherkennung, Schnittplanung, Export und Prüflisten. | Eigene Kernbibliothek mit WPF-Ansichten in der Haupt-App; Modelle und FFmpeg werden beim Build geprüft. |
-| `MischWerk.Musikredaktion.Tests/` | Ausführbares synthetisches Windows-Prüfprogramm, simulierter HTTP-Dienst und interaktive Vorschau. `TestPaths` ermittelt Bereichswurzel und Repository-Stamm aus dem Ort der Testausgabe; die Schalter stehen als Tabelle in `Program.cs`. | `dotnet run`, nicht `dotnet test`; unabhängig vom Aufrufverzeichnis. |
+| `tests/MischWerk.Musikredaktion.Tests/` | xUnit-Testprojekt der Teststufen (Kategorien siehe [Prüfen](#prüfen)) mit simuliertem HTTP-Dienst; zugleich ausführbar für interaktive Vorschauen und Werkzeuge. `TestPaths` ermittelt Bereichswurzel und Repository-Stamm aus dem Ort der Testausgabe; die Werkzeugschalter stehen als Tabelle in `Program.cs`. | Tests mit `dotnet test` oder `Test-Stufen.ps1`, Vorschauen und Werkzeuge mit `dotnet run`; unabhängig vom Aufrufverzeichnis. |
 | `MischWerk.Musikredaktion.Betrieb/` | Betreiberwerkzeug für ausdrücklich beauftragte Diagnosen mit persönlicher Anmeldung. | Nicht im Prüfweg, nicht im Paket. |
-| `MischWerk.Musikredaktion.Tests/Fixtures/` | In [Testdaten](TESTDATEN.md) dokumentierte synthetische Testtöne, keine persönlichen Audiodateien. | Wird nur in die Testausgabe kopiert. |
+| `tests/MischWerk.Musikredaktion.Tests/Fixtures/` | In [Testdaten](TESTDATEN.md) dokumentierte synthetische Testtöne, keine persönlichen Audiodateien. | Wird nur in die Testausgabe kopiert. |
 | `firebase/` | Sichere Konfigurationsvorlage und Beschreibung des externen Backend-Vertrags. Die geprüften Regeln stammen aus der führenden Quelle `project/android-radio/firebase/` im Repository-Stamm. | Kein eigener Servercode und kein lokaler Webdienst. |
 | `installer/` | WiX-Projekt `MischWerk.Musikredaktion.Installer.wixproj` mit `Package.wxs`: MSI für alle Benutzer unter Programme\Solvex\Musikredaktion. | Veröffentlicht die App selbst und verpackt den Publish-Ordner. |
-| `licenses/` | Lizenztexte und Quellbeigaben unter `sources/` ([Herkunft](QUELLBEIGABEN.md)); Lizenzübersicht: [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md). | Werden in `Lizenzen/` der App veröffentlicht. |
+| `licenses/` | Einzige Quelle aller Lizenz- und Hinweistexte: Wurzel für App, Bibliotheken, .NET und Unicode, `MusikDownload/` und `MusikSchnitt/` für die Module, `Ramp/` für die Ramp-Runtime, Quellbeigaben unter `sources/` ([Herkunft](QUELLBEIGABEN.md)); Lizenzübersicht: [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md). | Werden nach `Lizenzen/`, `Lizenzen/MusikDownload/`, `Lizenzen/MusikSchnitt/`, `Ramp/Lizenzen/` und `Lizenzen/Quellen/` der App veröffentlicht; `scripts/Test-Publish.ps1` prüft die Kopien byte-genau. |
 | `docs/` | Bedienung, Fach- und Entwicklerdokumentation und aktuelle Screenshots. | Der Bereichsüberblick verlinkt die passenden Einstiege. |
 | `scripts/` | Gemeinsamer Prüfweg, Publish-Inhaltsprüfung und ausdrücklich aufzurufende Release-Kopie. | Keine automatische produktive Bereitstellung. |
 | `build/musikredaktion/` im Repository-Stamm | `bin/<Projekt>`, `obj/<Projekt>`, isolierte Prüfprofile, Diagnose, temporäre Publish-Ausgaben und die kurzlebige CI-Übergabe `dist/`. | Ignoriert; kein Quellbestand und keine Auslieferungsablage. |
 | `<Dokumente>/Releases/Windows/MischWerk Musikredaktion/` | Releases-Ablage: Brieftaube ruft den veröffentlichten GitHub-Release dorthin ab. | Kein Skript dieses Bereichs legt dort ab; lokale Builds bleiben unter `build/musikredaktion/`. |
 
 Die gemeinsame Solution `MischWerk.Musikredaktion.slnx` enthält App,
-Kernbibliotheken und Prüfprogramm. `Directory.Build.props` lenkt die
+Kernbibliotheken und Testprojekt. `Directory.Build.props` lenkt die
 Ausgaben aller Projekte nach `build/musikredaktion/` im Repository-Stamm und
 aktiviert die Lockdateien. `NuGet.Config` legt den öffentlichen Paketfeed fest.
 README, Git-Einstellungen, `AGENTS.md`, `agent-rules.json` und `.github/workflows/`
@@ -190,7 +190,7 @@ Den Zugriff der Musikredaktion auf das gemeinsame Backend beschreibt [FIREBASE-Z
 
 ### Daten und Schnittstellen
 
-Kennung des Programms ist `de.solvex.musikredaktion` (Hersteller Solvex, festgelegt in `AppPaths.ProductId`). Sie benennt den lokalen Datenordner `%LOCALAPPDATA%\de.solvex.musikredaktion`, den Einstellungsschlüssel `HKCU\Software\de.solvex.musikredaktion`, den Autostart-Wert unter `HKCU\Software\Microsoft\Windows\CurrentVersion\Run` und die Prozesssperre. `LegacyIdentityMigration` übernimmt beim ersten Start nach erhaltener Prozesssperre die Orte bis Version 1.2: Der Ordner `%LOCALAPPDATA%\MischWerk\Musikredaktion` wird in einem Schritt umbenannt, wenn der neue Ordner fehlt oder leer ist, und ein danach leerer Ordner `%LOCALAPPDATA%\MischWerk` entfällt; ist der bisherige Ordner noch gesperrt, arbeitet dieser Start dort weiter und der nächste versucht es erneut. Werte aus `HKCU\Software\MischWerk\Musikredaktion` werden übernommen und der alte Schlüssel entfernt, der Autostart-Wert „MischWerk Musikredaktion“ wird unter der neuen Kennung fortgeführt. Eine noch laufende ältere Version wird über ihre bisherige Prozesssperre erkannt und nach vorn geholt. Die MSI entfernt eine frühere Inno-Setup-Installation still und führt deren Autostart unter der neuen Kennung fort; ihre Deinstallation entfernt beide Autostart-Werte. `--kennung` im Prüfprogramm prüft die Übernahme mit Temp-Verzeichnissen und einem eigenen Test-Registry-Schlüssel.
+Kennung des Programms ist `de.solvex.musikredaktion` (Hersteller Solvex, festgelegt in `AppPaths.ProductId`). Sie benennt den lokalen Datenordner `%LOCALAPPDATA%\de.solvex.musikredaktion`, den Einstellungsschlüssel `HKCU\Software\de.solvex.musikredaktion`, den Autostart-Wert unter `HKCU\Software\Microsoft\Windows\CurrentVersion\Run` und die Prozesssperre. `LegacyIdentityMigration` übernimmt beim ersten Start nach erhaltener Prozesssperre die Orte bis Version 1.2: Der Ordner `%LOCALAPPDATA%\MischWerk\Musikredaktion` wird in einem Schritt umbenannt, wenn der neue Ordner fehlt oder leer ist, und ein danach leerer Ordner `%LOCALAPPDATA%\MischWerk` entfällt; ist der bisherige Ordner noch gesperrt, arbeitet dieser Start dort weiter und der nächste versucht es erneut. Werte aus `HKCU\Software\MischWerk\Musikredaktion` werden übernommen und der alte Schlüssel entfernt, der Autostart-Wert „MischWerk Musikredaktion“ wird unter der neuen Kennung fortgeführt. Eine noch laufende ältere Version wird über ihre bisherige Prozesssperre erkannt und nach vorn geholt. Die MSI entfernt eine frühere Inno-Setup-Installation still und führt deren Autostart unter der neuen Kennung fort; ihre Deinstallation entfernt beide Autostart-Werte. Der Grundlagentest `GrundlagenTests.Kennungsuebernahme` prüft die Übernahme mit Temp-Verzeichnissen und einem eigenen Test-Registry-Schlüssel.
 
 | Daten oder Schnittstelle | Führende Quelle und Zugriff | Lokaler Zustand beziehungsweise Fehlerverhalten |
 | --- | --- | --- |
@@ -234,7 +234,7 @@ Den Installer baut allein das WiX-Projekt (Baustein `windows-release`, `WixTools
 dotnet build installer/MischWerk.Musikredaktion.Installer.wixproj -c Release -p:Version=1.3 -o ../../build/musikredaktion/msi
 ```
 
-Das Ziel `PublishApplication` baut das Prüfprogramm, stellt mit `Prepare-GenreIndex.ps1` den Discogs-Auszug bereit und veröffentlicht die App self-contained für `win-x64` nach `build/musikredaktion/msi-paket`. Dabei holen und prüfen die Projektziele Download-Werkzeuge, Schnittmodelle und die Ramp-Runtime; eine zuvor mit `Prepare-FirebaseClient.ps1` vorbereitete Client-Verbindung geht als `Einrichtung/firebase-client.json` mit ein, sonst entsteht ein Vorschaupaket. Die MSI `MischWerk-Musikredaktion-<Version>.msi` enthält diesen Ordner ohne Symboldateien (`*.pdb`) sowie die leere Lesesperre `Ramp.lock` der Ramp-Analyse, die gewöhnliche Benutzer unter Programme nicht selbst anlegen dürfen. Sie ist unsigniert, installiert für alle Benutzer (`perMachine`, Hersteller Solvex) nach `%ProgramFiles%\Solvex\Musikredaktion` und legt eine Startmenüverknüpfung an. Ein Update ersetzt als MajorUpgrade die vorige Installation samt ihrer gebündelten Client-Verbindung; persönliche Daten bleiben unberührt.
+Das Ziel `PublishApplication` baut das Testprojekt `tests/MischWerk.Musikredaktion.Tests` (Werkzeug für den Discogs-Auszug), stellt mit `Prepare-GenreIndex.ps1` den Discogs-Auszug bereit und veröffentlicht die App self-contained für `win-x64` nach `build/musikredaktion/msi-paket`. Dabei holen und prüfen die Projektziele Download-Werkzeuge, Schnittmodelle und die Ramp-Runtime; eine zuvor mit `Prepare-FirebaseClient.ps1` vorbereitete Client-Verbindung geht als `Einrichtung/firebase-client.json` mit ein, sonst entsteht ein Vorschaupaket. Die MSI `MischWerk-Musikredaktion-<Version>.msi` enthält diesen Ordner ohne Symboldateien (`*.pdb`) sowie die leere Lesesperre `Ramp.lock` der Ramp-Analyse, die gewöhnliche Benutzer unter Programme nicht selbst anlegen dürfen. Sie ist unsigniert, installiert für alle Benutzer (`perMachine`, Hersteller Solvex) nach `%ProgramFiles%\Solvex\Musikredaktion` und legt eine Startmenüverknüpfung an. Ein Update ersetzt als MajorUpgrade die vorige Installation samt ihrer gebündelten Client-Verbindung; persönliche Daten bleiben unberührt.
 
 Der vollständige lokale Build legt die MSI zuerst unter `build/musikredaktion/installer-stage-<ID>` ab und kopiert sie erst nach erfolgreicher Paket- und Schutzprüfung nach `build/musikredaktion/installer/` (Vorschaupaket: `build/musikredaktion/preview-installer/`); `-OutputDirectory` wählt einen anderen Ordner unterhalb von `build/musikredaktion/`. Releases-Ablage: Brieftaube ruft den veröffentlichten GitHub-Release nach `<Dokumente>\Releases\Windows\MischWerk Musikredaktion\` ab; lokale Builds bleiben unter `build/musikredaktion/`.
 
@@ -262,138 +262,108 @@ Alle Befehle laufen in der Bereichswurzel `project/musikredaktion`; Ausgaben
 liegen unter `build/musikredaktion/` im Repository-Stamm.
 
 ```powershell
-./scripts/Test-Repository.ps1                        # Restore, Build, synthetischer Fachlauf, Oberflächenabnahme, NuGet-Prüfung
+pwsh ../tools/dotnet-tests/Test-Stufen.ps1 -Bereich musikredaktion -Stufe 1   # Grundlagen
+pwsh ../tools/dotnet-tests/Test-Stufen.ps1 -Bereich musikredaktion -Stufe 2   # Grundtest
+pwsh ../tools/dotnet-tests/Test-Stufen.ps1 -Bereich musikredaktion -Stufe 3   # Funktionstests nach Änderung (TEST_BASIS, sonst origin/main; -Alle für alle)
+pwsh ../tools/dotnet-tests/Test-Stufen.ps1 -Bereich musikredaktion -Stufe 4   # Abnahme samt Installer-Abnahme (installiert nur auf GitHub-Runnern)
+./scripts/Test-Repository.ps1                         # Restore, Build, Stufen 1 bis 3, NuGet-Prüfung
 ./scripts/Test-Repository.ps1 -Publish -PreviewPackage # zusätzlich selbstständiger Publish mit Paket- und Startprüfung
 ./scripts/Build-Release.ps1 -PreviewPackage           # vollständiger MSI-Bau ohne Produktionsverbindung
 ./scripts/Test-SharedMetadataRules.ps1 -JavaPath <Java-21-oder-neuer/bin/java.exe>
 ./scripts/Test-FirebaseRules.ps1                      # Regelprüfdienst mit angemeldetem Google-Cloud-Zugang
 ./scripts/Test-DeliveryGuards.ps1
-pwsh ../tools/windows-release/Test-WindowsInstaller.ps1 -Bereich musikredaktion # baut lokal nur die MSI 0.0.1 und die aktuelle Version
 ```
 
-Der Fachlauf verwendet ausschließlich synthetische Audiodateien, isolierte
-Profile unter `build/musikredaktion/musikredaktion-regression/<Laufkennung>` und
-simulierte Serverantworten ohne Netzwerk-Fallback. Persönliche Musik, echte
+Die Tests sind xUnit-Tests im Testprojekt `tests/MischWerk.Musikredaktion.Tests/`
+(Baustein dotnet-tests). Jeder Test trägt genau eine Kategorie
+`[Trait("Category", …)]`:
+
+| Kategorie | Inhalt |
+| --- | --- |
+| `Grundlagen` | Client-Verbindung, Sitzung, Dienstweg, Start und Tray, Kennungsübernahme, Verarbeitungsstand und Ablageorte. |
+| `Grundtest` | Aufbereitung synthetischer Titel als Kernaktion und erhaltener Laufstand nach Neustart. |
+| `Funktion:download` | Download-Engine und Download-Fenster. |
+| `Funktion:aufbereitung` | Bereinigen, Recherche, Angleichung, Bestätigung, Bibliotheksprüfung und Aufbereitungsfenster. |
+| `Funktion:ramp` | Ramp-Warteschlange, Regeln, Datenvertrag und Decoder. |
+| `Funktion:schnitt` | Musikschnitt mit Spracherhalt. |
+| `Funktion:gemeinsame-musik` | Abgleich, Übertragung, Rechte, Löschung, Wiederherstellung und Änderungsstream einschließlich 65 Sekunden Ruhe. |
+| `Funktion:oberflaeche` | Echte WPF-Fenster, Ablegen von Dateien, Bedienbarkeit während Hintergrundarbeit und Standardordner. |
+| `Abnahme` | Oberflächenabnahme auf eigenem, nie eingeblendetem Windows-Desktop. |
+
+Die Zuordnung der Pfade zu den Funktionseinheiten steht in
+[testplan.json](../testplan.json). Gezielt laufen einzelne Kategorien oder Tests
+nach einem Build mit `dotnet test tests/MischWerk.Musikredaktion.Tests -c Release --filter "Category=Funktion:aufbereitung"`
+beziehungsweise `--filter "FullyQualifiedName~GemeinsameMusikTests"`.
+
+Prüfungen ohne eigene WPF-Anwendung laufen im Testprozess, jede in einem
+eigenen leeren Prüfverzeichnis unter
+`build/musikredaktion/musikredaktion-regression/<Laufkennung>`. WPF-Prüfgruppen
+starten die Test-EXE mit ihrem Schalter (etwa `--fenster`, `--sync-controls`,
+`--abnahme`) in einem Kindprozess, weil WPF nur eine Anwendung je Prozess erlaubt
+und die Abnahme einen eigenen Windows-Desktop für ihren Thread benötigt. Alle
+Prüfungen verwenden ausschließlich synthetische Audiodateien, isolierte Profile
+und simulierte Serverantworten ohne Netzwerk-Fallback. Persönliche Musik, echte
 Konto-E-Mails und produktive Musikdokumente werden nicht verarbeitet. Die
-Herkunft der synthetischen Testeingaben steht unter
-[Testdaten](TESTDATEN.md). Diagnosen
-mit persönlicher Anmeldung gehören ausschließlich zum getrennten
+Herkunft der synthetischen Testeingaben steht unter [Testdaten](TESTDATEN.md);
+die Testtöne liegen unter `tests/MischWerk.Musikredaktion.Tests/Fixtures/`.
+Diagnosen mit persönlicher Anmeldung gehören ausschließlich zum getrennten
 [Betreiberwerkzeug](#betreiberwerkzeug).
 
-`python scripts/Check-Repository.py` prüft Regeln, eindeutige Einstiege, Projektreferenzen, lokale Dokumentationslinks, Action-SHAs und Artefaktfristen ohne Zugriff auf die zentrale Standarddatei. Die gemeinsame Artefaktbereinigung prüft der Stamm-Workflow `repository-structure.yml`.
+`python scripts/Check-Repository.py` prüft Regeln, eindeutige Einstiege, Projektreferenzen, lokale Dokumentationslinks, Action-SHAs und Artefaktfristen ohne Zugriff auf die zentrale Standarddatei. Die gemeinsame Artefaktbereinigung prüft der Stamm-Workflow `repository-check.yml`.
 
-Die ergänzende Oberflächenabnahme `--abnahme` läuft als eigener Prozess auf
-einem nicht eingeblendeten Windows-Desktop. Sie prüft WPF-Fokus, Tastatur-
-nachrichten, Automation-Namen, vorhandene Monitore und Layoutgrößen ohne
-Änderung des Nutzerdesktops. Fehlende physische Konfigurationen werden im
-lokalen JSON-Bericht als nicht ausgeführt ausgewiesen. `Test-Repository.ps1`
-führt diesen Prüfweg zusätzlich zum bisherigen Fachprüfprogramm aus.
+Die Oberflächenabnahme (`Abnahme`) prüft WPF-Fokus, Tastaturnachrichten,
+Automation-Namen, vorhandene Monitore und Layoutgrößen ohne Änderung des
+Nutzerdesktops. Fehlende physische Konfigurationen werden im lokalen
+JSON-Bericht als nicht ausgeführt ausgewiesen. Lokal läuft sie ohne
+Installer-Abnahme über `dotnet test tests/MischWerk.Musikredaktion.Tests -c Release --filter "Category=Abnahme"`.
 
-### Einzelaufrufe und gezielte Prüfungen
+Die Bedienbarkeitsprüfung (`Funktion:oberflaeche`) stellt echte WPF-Fenster
+außerhalb des sichtbaren Desktops dar. Ein Eingabetimer mit 20 ms Intervall
+führt während der Arbeit Such- und Navigationsaktionen aus; eine gemessene
+Oberflächenpause ab 500 ms lässt die Prüfung fehlschlagen. Vorübergehende
+Sperren an Abgleichsmanifest, Laufstand und Bearbeitungsjournal erzwingen ein
+tatsächliches Warten bis zur Freigabe nach 1,4 Sekunden. Dies ist ein begrenzter
+Regressionstest auf dem jeweiligen Prüfrechner, keine Garantie für sämtliche
+Rechner, Treiber und zukünftigen Fehlerfälle.
 
-```powershell
-# Gemeinsamer Weg für lokale Entwicklung und CI
-./scripts/Test-Repository.ps1
-
-# Zusätzlich selbstständigen Publish erzeugen und Paketinhalt prüfen
-./scripts/Test-Repository.ps1 -Publish
-
-# Nur für Entwicklung ohne Verbindung: ausdrücklich ein Vorschaupaket
-./scripts/Test-Repository.ps1 -Publish -PreviewPackage
-```
-
-Die zugrunde liegenden Aufrufe sind:
-
-```powershell
-dotnet restore MischWerk.Musikredaktion.slnx --locked-mode
-dotnet build MischWerk.Musikredaktion.slnx --configuration Release --no-restore
-dotnet run --project MischWerk.Musikredaktion.Tests --configuration Release --no-build --no-restore
-dotnet list MischWerk.Musikredaktion.slnx package --vulnerable --include-transitive --no-restore --format json
-```
-
-Gezielte Prüfungen für die lokalen Korrekturen der Arbeitsliste und der Downloads:
+Werkzeug- und Diagnoseschalter der Test-EXE (keine Tests): `--live-metadaten`
+fragt ausschließlich öffentliche Beispielangaben online ab; `--download-online`,
+`--playlist-online` und `--download-linkpruefung` brauchen einen ausdrücklich
+übergebenen Link; `--genre-*` dient `Prepare-GenreIndex.ps1`,
+`--realtime-emulator` dient `Test-SharedMetadataRules.ps1`.
 
 ```powershell
-dotnet run --project MischWerk.Musikredaktion.Tests --configuration Release -- --aufbereitung
-dotnet run --project MischWerk.Musikredaktion.Tests --configuration Release -- --download
-dotnet run --project MischWerk.Musikredaktion.Tests --configuration Release -- --schnitt
-dotnet run --project MischWerk.Musikredaktion.Tests --configuration Release -- --metadaten
+dotnet run --project tests/MischWerk.Musikredaktion.Tests --configuration Release -- --live-metadaten
 ```
 
-`--aufbereitung` prüft unter anderem 1.050 geprüfte und vier neue Titel, Neustart,
-gezieltes erneutes Hinzufügen sowie den Plus-Dialog mit Künstler-/Titelsuche.
-Die Download-Prüfung sichert den ausdrücklichen Start und mehrere URLs ab.
-Der native Schnittfall verbindet künstliche Ansagen mit einem im Test erzeugten
-Musikstück und prüft dessen vollständigen Erhalt zwischen den Randansagen.
-Die Metadatenprüfung simuliert Quellenausfälle, mehrdeutige Treffer, vertauschte Felder, einzelne Schreibfehler, Mitwirkende und widersprüchliche Jahre. Eine erneut geöffnete synthetische MP3 belegt tatsächlich geschriebene Tags und den korrigierten Dateinamen. Im normalen Gesamtlauf werden keine fremden Katalogdienste kontaktiert. Apple/iTunes, Deezer und Google einschließlich ihrer stillen Ausweichwege sind aus der automatischen Recherche entfernt. Alte gespeicherte `YearSource`-Werte bleiben ausschließlich zur Datenkompatibilität lesbar.
+### Abnahme
 
-Gezielte Prüfungen: `--library-review` für sichere Korrektur, Altbestätigungen, Wiederaufnahme, Quelländerung und Speicherfehler; `--ramp-queue` für Pause, Ordnerwechsel, manuelle Marken und Tag-Rebase. Beide gehören zusätzlich zum normalen Fachlauf. Die UI-Abnahme verwendet die echten Tabellenspalten einschließlich Bibliotheksprüfung und Ramp, mit freier Genretexteingabe, Zentrierung, wechselnden Zeilen, Fokus und Tooltips.
+Abgenommen wird die Release-MSI auf einem echten Windows-Rechner; das Ergebnis
+steht im Abschlussbericht.
 
-### Fachlauf, Metadaten und Testton
-
-```powershell
-dotnet run --project MischWerk.Musikredaktion.Tests/MischWerk.Musikredaktion.Tests.csproj --configuration Release
-```
-
-Die Tests erzeugen eigene Audiodaten, simulieren die Serverantworten und
-verwenden ein eigenes Profil unter `build/musikredaktion/musikredaktion-regression` im Repository-Stamm.
-Sie benötigen keine Firebase-Zugangsdaten und ändern keine persönlichen
-Musikdateien. Der tatsächliche Abgleich mit dem freigegebenen Live-Bestand
-muss mit einem angemeldeten Konto separat geprüft werden.
-
-Der gesonderte Live-Metadatentest verwendet ausschließlich öffentliche
-Beispielangaben, keine persönlichen Musikdateien:
-
-```powershell
-dotnet run --project MischWerk.Musikredaktion.Tests/MischWerk.Musikredaktion.Tests.csproj --configuration Release -- --live-metadaten
-```
-
-Gezielte simulierte Prüfungen für Namen, Genre und Jahr laufen mit
-`--metadaten`.
-
-Die Testton-Prüfungen für Gain und unveränderte MP3-Nutzdaten verwenden eine
-isolierte Kopie des versionierten synthetischen Testtons unter
-`MischWerk.Musikredaktion.Tests/Fixtures/testton.mp3`. Eine fehlende
-Fixture lässt den Lauf fehlschlagen. Persönliche lokale Prüfdateien werden
-nicht benötigt. Umfang und Grenzen stehen unter [Prüfumfang](#prüfumfang) und [Grenzen der Prüfungen](#grenzen-der-prüfungen).
-
-### Bedienbarkeit während Datei- und Hintergrundarbeit
-
-```powershell
-dotnet run --project MischWerk.Musikredaktion.Tests --configuration Release -- --bedienbarkeit
-dotnet run --project MischWerk.Musikredaktion.Tests --configuration Release -- --standardabweichungen
-dotnet run --project MischWerk.Musikredaktion.Tests --configuration Release -- --abnahme
-```
-
-Der gezielte Lauf ist auch im vollständigen Prüfweg enthalten. Er verwendet
-ausschließlich synthetische MP3s, ein isoliertes Profil und simulierte Dienste.
-Echte WPF-Fenster stehen außerhalb des sichtbaren Desktops. Ein Eingabetimer
-mit 20 ms Intervall führt während der Arbeit Such- und Navigationsaktionen aus;
-eine gemessene Oberflächenpause ab 500 ms lässt die Prüfung fehlschlagen.
-Vorübergehende Sperren an Abgleichsmanifest, Laufstand und Bearbeitungsjournal
-erzwingen ein tatsächliches Warten bis zur Freigabe nach 1,4 Sekunden. Weitere Fälle prüfen
-1.100 eingelesene MP3s, parallele Bereinigung, Bestätigung, Abbruch während
-aktiver Recherche sowie Fensterschluss während eines blockierten Abgleichs.
-Einstellungen, geschützte Anmeldung und unbeteiligte Testmusik bleiben bytegleich.
-Dies ist ein begrenzter Regressionstest auf dem jeweiligen Prüfrechner, keine
-Garantie für sämtliche Rechner, Treiber und zukünftigen Fehlerfälle.
+- [ ] Installation für alle Benutzer und Update von der Vorversion ohne Verlust von Anmeldung, Einstellungen, Musik und offenen Arbeitsständen.
+- [ ] Erststart über den Startmenüeintrag mit richtiger Versionsangabe und eigenem Programmsymbol.
+- [ ] Anmeldung mit einem echten Konto und erster Abgleich des gemeinsamen Musikbestands.
+- [ ] Verhalten ohne Netz: lokale Arbeit bleibt möglich, verständlicher Hinweis, Abgleich setzt nach Wiederverbindung fort.
+- [ ] Autostart und Tray nach Windows-Anmeldung.
+- [ ] Deinstallation entfernt Programm, Eintrag und Autostart und erhält die Nutzerdaten.
 
 ### Prüfumfang
 
 | Bereich | Prüfumfang |
 | --- | --- |
 | Gemeinsamer Musikordner | Upload und Download für alle Rollen, wiederholter Abgleich ohne Rückupload-Schleife, geänderte Fassungen, unverändertes Hinzufügedatum, Neuaufbau unter denselben Titelkennungen. |
-| Änderungsgesteuerter Abgleich | Ereignisbündelung, eigene Schreibereignisse, erhaltene Dateizeit, gesperrte unveränderte Nachbardateien, Verbindungsabbruch, begrenzte Fehlerwiederholung und 65 Sekunden Ruhe ohne Katalogabruf oder Dateiscan (`--realtime-idle`). |
-| Parallele Übertragung | Genau drei überlappende Uploads und Downloads, kollidierende Empfangsnamen, Wiederaufnahme nach Neustart, Abbruch ohne späte Übernahme, Korrektur während der Serverbestätigung (`--music-transfers`). |
-| Abgleich steuern | Pause, Fortsetzen und Abbrechen an Titelgrenzen, gespeicherte offene Vorgänge, gezielte Wiederholung und beschädigte Bedienstände (`--sync-improvements`, `--sync-controls`). |
-| Dateierhalt und Dubletten | Versionsbedingungen, private Abweichungen, Umbenennungen ohne Audioübertragung, MPEG-Nutzdatenvergleich ohne Gainbits, geschützte gemeinsame Entfernung (`--music-duplicates`). |
-| Rechte | Getrennte Freigaben für Veröffentlichen, Musikdaten und Audio, Empfang ohne Schreibrechte, Inhaberkonto als einzige Löschhoheit; keine Verwaltungs- oder Rechteverwaltungs-APIs in der Musikredaktion (`--musik-ohne-verwaltung`). |
+| Änderungsgesteuerter Abgleich | Ereignisbündelung, eigene Schreibereignisse, erhaltene Dateizeit, gesperrte unveränderte Nachbardateien, Verbindungsabbruch, begrenzte Fehlerwiederholung und 65 Sekunden Ruhe ohne Katalogabruf oder Dateiscan (`GemeinsameMusikTests`). |
+| Parallele Übertragung | Genau drei überlappende Uploads und Downloads, kollidierende Empfangsnamen, Wiederaufnahme nach Neustart, Abbruch ohne späte Übernahme, Korrektur während der Serverbestätigung (`GemeinsameMusikTests.Uebertragungen`). |
+| Abgleich steuern | Pause, Fortsetzen und Abbrechen an Titelgrenzen, gespeicherte offene Vorgänge, gezielte Wiederholung und beschädigte Bedienstände (`GemeinsameMusikTests.Verbesserungen`, `GemeinsameMusikTests.Steuerung`). |
+| Dateierhalt und Dubletten | Versionsbedingungen, private Abweichungen, Umbenennungen ohne Audioübertragung, MPEG-Nutzdatenvergleich ohne Gainbits, geschützte gemeinsame Entfernung (`GemeinsameMusikTests.Dubletten`). |
+| Rechte | Getrennte Freigaben für Veröffentlichen, Musikdaten und Audio, Empfang ohne Schreibrechte, Inhaberkonto als einzige Löschhoheit; keine Verwaltungs- oder Rechteverwaltungs-APIs in der Musikredaktion (`GemeinsameMusikTests.OhneVerwaltung`). |
 | Ramp | Gemeinsamer Schema-1-Vertrag mit den Testvektoren unter `project/contracts/ramp-v1.examples.json` im Repository-Stamm, Kennungsmuster und Grenzen, ID3-Ablage, Ramp-Transport und Schutz manueller Korrekturen. |
 | Frisch hinzugefügt | Nur Cloud-Titel der letzten 72 Stunden, genaue Fristgrenze, Zeitzonen und automatisches Ausblenden. |
 | Musikdownload | 320-kbit/s-Kodierung, Tags, freie Genres, atomare Dateinamen, Warteschlange, ausdrücklicher Start, Mehrfachlinks und Wiederherstellung mit simulierten Werkzeugantworten. |
 | Aufbereitung und Recherche | Genre, genaues Jahr, Schreibweisen, Fassungsabgleich, Schutz manueller Angaben, Gain, Umbenennung, Wiederholung, Sammelbestätigung und Bibliotheksprüfung; Audiosuche ausschließlich über den zentralen Zugang. |
 | Musikschnitt | YAMNet-Analyse, lokale Whisper-Transkription einer synthetischen Ansage, zusammenhängende Randbereiche, Musik- und Rapschutz, Stilleprüfung, MP3-Randschnitte mit erhaltenem Prüf- und Gainstand. |
-| Oberfläche | Echte WPF-Fenster außerhalb des sichtbaren Desktops, virtualisierte Listen, Bedienbarkeit während Hintergrundarbeit (Eingabepause unter 500 ms), Tastaturwege, Automation-Namen und Layoutsimulationen (`--abnahme`). |
+| Oberfläche | Echte WPF-Fenster außerhalb des sichtbaren Desktops, virtualisierte Listen, Bedienbarkeit während Hintergrundarbeit (Eingabepause unter 500 ms), Tastaturwege, Automation-Namen und Layoutsimulationen (Kategorie `Abnahme`). |
 | Anmeldung und Start | Geschützte Sitzung, Tokenerneuerung, Rolle beim Neustart, Passwort-Zurücksetzen, Tray, Autostart und Mehrfachstart. |
 | Paket und Installer | Paketinhalt des verpackten Programmordners, Hashes der Modelle und Werkzeuge, LGPL-Quellbeigabe, isolierter Paketstart; auf dem GitHub-Runner MSI-Installation, Update, Deinstallation und Übergang vom früheren Inno-Setup samt Autostart. |
 
@@ -425,9 +395,9 @@ Die Installer-Abnahme übernimmt der Baustein `project/tools/windows-release/Tes
 
 Die Redaktion liest `accountPermissions/{uid}` und beobachtet dessen echte Änderungen zusätzlich zum Katalogstream. Fehlende Musikflags werden nicht aus Rollen oder anderen Fachrechten ergänzt. Das lokale Manifest hält tatsächlichen Dateihash, bestätigte gemeinsame Basis, konkrete Audioidentität, übernommene Ramp-Revision und private Abweichungen getrennt. Der einzige gemeinsame Publisher/Receiver verwendet `syncSharedMusic` mit vollständiger Firestore-Ausgangsversion; die alten unbenutzten Wunsch-/Freigabe-Schreibwege sind entfernt.
 
-`dotnet run --project MischWerk.Musikredaktion.Tests -c Release -- --shared-client` prüft synthetisch die unabhängigen Freigaben, private Änderungen und gezielten Ramp-Transport. `Test-SharedMetadataRules.ps1 -JavaPath <Java21> -Realtime` prüft aktive Regeln und beide echten gRPC-Zielarten im isolierten Firestore-Emulator. Direkte Katalogwrites sind für alle normalen Clients gesperrt; nur der führende geschützte Dienst schreibt gemeinsam.
+Die Tests der Einheit `gemeinsame-musik` prüfen synthetisch die unabhängigen Freigaben, private Änderungen und gezielten Ramp-Transport. `Test-SharedMetadataRules.ps1 -JavaPath <Java21> -Realtime` prüft aktive Regeln und beide echten gRPC-Zielarten im isolierten Firestore-Emulator. Direkte Katalogwrites sind für alle normalen Clients gesperrt; nur der führende geschützte Dienst schreibt gemeinsam.
 
-Für die gemeinsame Dienstabnahme enthält das Prüfprogramm `--shared-emulator --connection <synthetische Verbindung> --output ../../build/musikredaktion/<Prüfziel>`. Sein Testtransport akzeptiert ausschließlich die vorab bereitgestellten lokalen Auth-/Firestore-/Storage-/Functions-Dienste eines Demo-Projekts und kann nicht auf Produktion zurückfallen. Der tatsächliche C#-Abgleich erzeugt den ersten Bestand und eine Empfängerkopie ohne Ramp. Das Studio-Harness bestätigt über datei- und laufgebundene Marker die erste Marke und die spätere Korrektur. `--idle` prüft danach drei vollständige weitere Läufe je Bestand, ohne den ursprünglichen gemeinsamen Beleg zu verändern. `--rights` prüft den Audio-only-Publisher mit kleinen und großen gemeinsamen Taghüllen. Verbindung, synthetische Konten und Belege bleiben unter `build/musikredaktion/`; sie gehören nicht in das Paket.
+Für die gemeinsame Dienstabnahme enthält die Test-EXE `--shared-emulator --connection <synthetische Verbindung> --output ../../build/musikredaktion/<Prüfziel>`. Sein Testtransport akzeptiert ausschließlich die vorab bereitgestellten lokalen Auth-/Firestore-/Storage-/Functions-Dienste eines Demo-Projekts und kann nicht auf Produktion zurückfallen. Der tatsächliche C#-Abgleich erzeugt den ersten Bestand und eine Empfängerkopie ohne Ramp. Das Studio-Harness bestätigt über datei- und laufgebundene Marker die erste Marke und die spätere Korrektur. `--idle` prüft danach drei vollständige weitere Läufe je Bestand, ohne den ursprünglichen gemeinsamen Beleg zu verändern. `--rights` prüft den Audio-only-Publisher mit kleinen und großen gemeinsamen Taghüllen. Verbindung, synthetische Konten und Belege bleiben unter `build/musikredaktion/`; sie gehören nicht in das Paket.
 
 ### Grenzen der Prüfungen
 

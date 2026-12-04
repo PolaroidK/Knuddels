@@ -37,7 +37,7 @@ $configuration | ConvertTo-Json -Depth 5 | Set-Content -LiteralPath $configPath 
 $firebaseCli=if ($env:FIREBASE_TEST_CLI) { $env:FIREBASE_TEST_CLI } else { (Get-Command firebase.cmd -ErrorAction Stop).Source }
 $runRoot=Join-Path $workRoot ('firestore-'+[Guid]::NewGuid().ToString('N'))
 New-Item -ItemType Directory -Path $runRoot -Force | Out-Null
-$command='node "'+(Join-Path $PSScriptRoot 'test-firestore-rules.js')+'"'
+$command='node "'+(Join-Path $projectRoot 'tests/hilfen/firestore-regeln.cjs')+'"'
 Push-Location $runRoot
 try {
     & $firebaseCli emulators:exec --only auth,firestore --project demo-mischwerk --config $configPath $command

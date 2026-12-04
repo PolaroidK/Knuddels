@@ -56,7 +56,7 @@ In der [Uploadanleitung](UPDATES.md#installation-und-upload) stehen der Einstieg
 
 ## Prüfen
 
-Die Tests folgen dem gemeinsamen Testmodell; Stufen, Ordner, Testplan und Befehle beschreibt [TESTEN.md](../../docs/TESTEN.md). `npm test` prüft Grundlagen (Laufzeitbestand, 9.500-Zeichen-Grenze, `/update`) und den Grundtest im zentralen AppRunner, `npm run test:changed` die betroffenen Funktionstests, `npm run test:acceptance` Edge und beide Rhino-Engines (Java 11+, `MISCHWERK_JAVA`).
+Die Tests folgen dem gemeinsamen Testmodell; Stufen, Ordner, Testplan und Befehle beschreibt [Teststufen der npm-Bereiche](../../docs/ENTWICKLUNG.md#teststufen-der-npm-bereiche). `npm test` prüft Grundlagen (Laufzeitbestand, 9.500-Zeichen-Grenze, `/update`) und den Grundtest im zentralen AppRunner, `npm run test:changed` die betroffenen Funktionstests, `npm run test:acceptance` Edge und beide Rhino-Engines (Java 11+, `MISCHWERK_JAVA`).
 
 | Befehl | Zweck |
 | --- | --- |

@@ -5,6 +5,8 @@
     <Company>Solvex</Company>
     <Product>MischWerk Musikredaktion</Product>
     <ReleaseAsset>MischWerk-Musikredaktion-$(Version).msi</ReleaseAsset>
+    <!-- Einzige Quelle aller Lizenz- und Hinweistexte; Projekte binden sie unabhängig von ihrer Ordnertiefe hierüber ein. -->
+    <AreaLicenseDir>$(MSBuildThisFileDirectory)licenses\</AreaLicenseDir>
     <Copyright>© Solvex</Copyright>
     <!-- WPF baut Markup in einem Zwischenprojekt mit Zufallsnamen; es nutzt die Ordner seines Hauptprojekts. -->
     <OutputProjectName>$([System.Text.RegularExpressions.Regex]::Replace($(MSBuildProjectName), '_[a-z0-9]+_wpftmp$', ''))</OutputProjectName>

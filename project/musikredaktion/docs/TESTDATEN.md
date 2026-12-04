@@ -1,16 +1,16 @@
 # Synthetische Audio-Testeingaben
 
-Die Dateien liegen unter `MischWerk.Musikredaktion.Tests/Fixtures/`.
+Die Dateien liegen unter `tests/MischWerk.Musikredaktion.Tests/Fixtures/`.
 
 `testton.mp3` enthält ausschließlich einen erzeugten Sinuston: 440 Hz,
 6 Sekunden, 44.100 Hz, Stereo, 128 kbit/s. Es handelt sich weder um Musik
 noch um eine Aufnahme einer Person. Die Datei gehört zu den Testeingaben;
-sie wird ins Prüfprogramm kopiert, aber nicht in die Anwendung ausgeliefert.
+sie wird in die Testausgabe kopiert, aber nicht in die Anwendung ausgeliefert.
 
 Erzeugung mit FFmpeg 7.1 und libmp3lame, ohne Metadaten:
 
 ```powershell
-ffmpeg -f lavfi -i "sine=frequency=440:sample_rate=44100:duration=6" -af "volume=0.25" -ac 2 -c:a libmp3lame -b:a 128k -map_metadata -1 -write_id3v1 0 -id3v2_version 0 -bitexact MischWerk.Musikredaktion.Tests/Fixtures/testton.mp3
+ffmpeg -f lavfi -i "sine=frequency=440:sample_rate=44100:duration=6" -af "volume=0.25" -ac 2 -c:a libmp3lame -b:a 128k -map_metadata -1 -write_id3v1 0 -id3v2_version 0 -bitexact tests/MischWerk.Musikredaktion.Tests/Fixtures/testton.mp3
 ```
 
 FFmpeg ist nur zur Neuerzeugung dieser Fixture nötig. Build und Prüfungen

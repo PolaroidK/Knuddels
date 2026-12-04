@@ -16,4 +16,22 @@
     <PackageReference Include="NAudio" Version="3.3.0" />
     <PackageReference Include="SoundFlow.Extensions.WebRtc.Apm" Version="1.4.2" />
   </ItemGroup>
+  <!-- Gleichheitsprüfung (Zeilenenden ausgenommen): licenses/ enthält die unveränderten Texte der tatsächlich
+       mitgelieferten .NET-Laufzeit und des SoundFlow-WebRTC-Pakets; electron-builder liefert sie von dort aus. -->
+  <Target Name="VerifyLicenseTexts" AfterTargets="Publish" Condition="'$(SelfContained)' == 'true'">
+    <ItemGroup>
+      <AudioNetCorePack Include="@(ResolvedRuntimePack)" Condition="'%(Identity)' == 'Microsoft.NETCore.App.Runtime.$(RuntimeIdentifier)'" />
+    </ItemGroup>
+    <Error Condition="'@(AudioNetCorePack)' == ''" Text="Das gebündelte .NET-Runtime-Pack für die Lizenzprüfung fehlt." />
+    <PropertyGroup>
+      <LicenseDirectory>$(MSBuildThisFileDirectory)../licenses/</LicenseDirectory>
+      <PackageRootDirectory>$([MSBuild]::EnsureTrailingSlash('$(NuGetPackageRoot)'))</PackageRootDirectory>
+      <CoreRuntimeDirectory>@(AudioNetCorePack->'%(PackageDirectory)')</CoreRuntimeDirectory>
+      <CoreRuntimePackage>$([MSBuild]::EnsureTrailingSlash('$(CoreRuntimeDirectory)'))</CoreRuntimePackage>
+      <CoreRuntimeVersion>@(AudioNetCorePack->'%(NuGetPackageVersion)')</CoreRuntimeVersion>
+      <WebRtcPackage>$(PackageRootDirectory)soundflow.extensions.webrtc.apm/1.4.2/</WebRtcPackage>
+    </PropertyGroup>
+    <Error Condition="!Exists('$(CoreRuntimePackage)LICENSE.TXT') Or !Exists('$(CoreRuntimePackage)THIRD-PARTY-NOTICES.TXT') Or !Exists('$(WebRtcPackage)SOUNDFLOW-THIRD-PARTY-NOTICES.txt')" Text="Lizenzbeigaben der wiederhergestellten Pakete fehlen." />
+    <Error Condition="'$([System.IO.File]::ReadAllText(`$(LicenseDirectory)LICENSE-DotNet.txt`).Replace(`&#13;`, ``))' != '$([System.IO.File]::ReadAllText(`$(CoreRuntimePackage)LICENSE.TXT`).Replace(`&#13;`, ``))' Or '$([System.IO.File]::ReadAllText(`$(LicenseDirectory)THIRD-PARTY-NOTICES-DotNet.txt`).Replace(`&#13;`, ``))' != '$([System.IO.File]::ReadAllText(`$(CoreRuntimePackage)THIRD-PARTY-NOTICES.TXT`).Replace(`&#13;`, ``))' Or '$([System.IO.File]::ReadAllText(`$(LicenseDirectory)THIRD-PARTY-NOTICES-WebRTC.txt`).Replace(`&#13;`, ``))' != '$([System.IO.File]::ReadAllText(`$(WebRtcPackage)SOUNDFLOW-THIRD-PARTY-NOTICES.txt`).Replace(`&#13;`, ``))'" Text="licenses/ entspricht nicht den Lizenztexten der .NET-Laufzeit $(CoreRuntimeVersion) beziehungsweise von SoundFlow.Extensions.WebRtc.Apm 1.4.2; Texte aus den Paketen übernehmen und THIRD_PARTY_NOTICES.md nachführen." />
+  </Target>
 </Project>

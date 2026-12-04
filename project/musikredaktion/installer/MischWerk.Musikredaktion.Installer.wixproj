@@ -26,7 +26,7 @@
       <DotnetHost Condition="'$(DotnetHost)' == ''">dotnet</DotnetHost>
     </PropertyGroup>
     <RemoveDir Directories="$(AppPublishDir)" />
-    <Exec Command="&quot;$(DotnetHost)&quot; build &quot;$(AreaDir)MischWerk.Musikredaktion.Tests\MischWerk.Musikredaktion.Tests.csproj&quot; -c Release -p:RestoreLockedMode=true --nologo" />
+    <Exec Command="&quot;$(DotnetHost)&quot; build &quot;$(AreaDir)tests\MischWerk.Musikredaktion.Tests\MischWerk.Musikredaktion.Tests.csproj&quot; -c Release -p:RestoreLockedMode=true --nologo" />
     <Exec Command="pwsh -NoProfile -File &quot;$(AreaDir)scripts\Prepare-GenreIndex.ps1&quot;" />
     <Exec Command="&quot;$(DotnetHost)&quot; publish &quot;$(AreaDir)MischWerk.Musikredaktion\MischWerk.Musikredaktion.csproj&quot; -c Release -r win-x64 --self-contained true -p:RestoreLockedMode=true -o &quot;$(AppPublishDir).&quot; --nologo" />
     <!-- Die Ramp-Analyse öffnet Ramp.lock im Programmordner als gemeinsame Lesesperre; unter Programme dürfen

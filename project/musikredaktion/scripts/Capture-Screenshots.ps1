@@ -10,7 +10,7 @@ if (!$drive) { throw 'Für datensparsame Aufnahmen wird ein freier temporärer L
 if ($LASTEXITCODE -ne 0) { throw 'Neutrales Testlaufwerk konnte nicht eingerichtet werden.' }
 Push-Location $repositoryRoot
 try {
-    & dotnet run --project MischWerk.Musikredaktion.Tests --configuration Release -- --screenshots --screenshot-root ($drive + '\Beispieldaten')
+    & dotnet run --project tests/MischWerk.Musikredaktion.Tests --configuration Release -- --screenshots --screenshot-root ($drive + '\Beispieldaten')
     if ($LASTEXITCODE -ne 0) { throw 'Screenshot-Aufnahme fehlgeschlagen; bisherige Bilder bleiben erhalten.' }
 } finally {
     Pop-Location

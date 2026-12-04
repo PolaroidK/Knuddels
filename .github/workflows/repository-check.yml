@@ -1,0 +1,58 @@
+name: Repository prüfen
+# Stammprüfung und Tests der gemeinsamen Werkzeuge; läuft ohne Pfadfilter bei jedem Push auf Branches.
+on:
+  push:
+    branches: ['**']
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: repository-check-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  stamm:
+    name: Stammprüfung und Werkzeugtests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      # Die Stammprüfung braucht Historie und Versions-Tags.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.13'
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: '24'
+      - name: Gemeinsame Python-Werkzeuge testen
+        run: python -B -m unittest discover -s project/tools -p 'test_*.py'
+      - name: Gemeinsame Artefaktbereinigung prüfen
+        run: node --test project/tools/cleanup-artifacts.test.cjs
+      - name: Inventar für UserApp-Freigaben prüfen
+        run: node --test project/tools/userapp-inventory.test.cjs project/tools/userapp-publish.test.cjs
+      - name: Gemeinsame Emulator-Laufzeit für den Versionstor-Vertrag installieren
+        run: npm ci --ignore-scripts --prefix project/emulator/Emulator
+      - name: Gemeinsamen Testunterbau prüfen
+        run: node --test project/tools/test-runner.test.mjs "project/tools/testing/*.test.*"
+      - name: Stammprüfung
+        run: python -B project/tools/check_repository.py
+
+  userapp-freigabe:
+    name: UserApp-Freigabe mit MyChannel Deploy
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: '24'
+      - uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5.4.0
+        with:
+          dotnet-version: '10.0.x'
+      - name: Freigabe mit MyChannel Deploy prüfen
+        run: node --test project/tools/userapp-integration.test.cjs

@@ -14,7 +14,7 @@ New-Item -ItemType Directory -Path $root -Force | Out-Null
 $target = Join-Path $root 'discogs-genres.bin'
 function Get-Sha([string]$Path) { (Get-FileHash -LiteralPath $Path -Algorithm SHA256).Hash }
 function Invoke-GenreTool([string[]]$Arguments) {
-    & dotnet run --project (Join-Path $repositoryRoot 'MischWerk.Musikredaktion.Tests/MischWerk.Musikredaktion.Tests.csproj') --configuration Release --no-build --no-restore -- @Arguments
+    & dotnet run --project (Join-Path $repositoryRoot 'tests/MischWerk.Musikredaktion.Tests/MischWerk.Musikredaktion.Tests.csproj') --configuration Release --no-build --no-restore -- @Arguments
     if ($LASTEXITCODE -ne 0) { throw 'Der Discogs-Auszug konnte nicht bereitgestellt werden.' }
 }
 $temporary = Join-Path $root 'discogs-genres.neu'

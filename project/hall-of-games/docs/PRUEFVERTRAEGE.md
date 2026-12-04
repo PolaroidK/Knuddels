@@ -1,6 +1,6 @@
 # Tests und Prüfverträge
 
-Hall of Games folgt dem gemeinsamen Testmodell aus [TESTEN.md](../../docs/TESTEN.md) mit dem gemeinsamen Runner `project/tools/test-runner.mjs` und den Helfern unter `project/tools/testing/`. Befehle stehen in [ENTWICKLUNG.md](ENTWICKLUNG.md#prüfen). Pfade gelten ab `project/hall-of-games/tests/`.
+Hall of Games folgt dem gemeinsamen Testmodell aus [Teststufen der npm-Bereiche](../../docs/ENTWICKLUNG.md#teststufen-der-npm-bereiche) mit dem gemeinsamen Runner `project/tools/test-runner.mjs` und den Helfern unter `project/tools/testing/`. Befehle stehen in [ENTWICKLUNG.md](ENTWICKLUNG.md#prüfen). Pfade gelten ab `project/hall-of-games/tests/`.
 
 | Ordner | Inhalt |
 | --- | --- |

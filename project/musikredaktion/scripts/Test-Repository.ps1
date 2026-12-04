@@ -16,8 +16,12 @@ try {
     if ($LASTEXITCODE -ne 0) { throw 'Repository-Regeln, Verweise oder Struktur sind ungültig.' }
     Invoke-Dotnet @('restore', 'MischWerk.Musikredaktion.slnx', '--locked-mode')
     Invoke-Dotnet @('build', 'MischWerk.Musikredaktion.slnx', '--configuration', 'Release', '--no-restore')
-    Invoke-Dotnet @('run', '--project', 'MischWerk.Musikredaktion.Tests/MischWerk.Musikredaktion.Tests.csproj', '--configuration', 'Release', '--no-build', '--no-restore')
-    Invoke-Dotnet @('run', '--project', 'MischWerk.Musikredaktion.Tests/MischWerk.Musikredaktion.Tests.csproj', '--configuration', 'Release', '--no-build', '--no-restore', '--', '--abnahme')
+    # Teststufen über den Baustein dotnet-tests: Grundlagen, Grundtest und die nach Änderung gewählten Funktionstests
+    # (Vergleichsstand TEST_BASIS, sonst origin/main). Die Abnahme (Stufe 4) läuft im Release-Weg.
+    foreach ($stage in 1..3) {
+        & pwsh -NoProfile -File (Join-Path $PSScriptRoot '../../tools/dotnet-tests/Test-Stufen.ps1') -Bereich musikredaktion -Stufe $stage
+        if ($LASTEXITCODE -ne 0) { throw "Teststufe $stage ist fehlgeschlagen." }
+    }
 
     $auditText = & dotnet list MischWerk.Musikredaktion.slnx package --vulnerable --include-transitive --no-restore --format json --output-version 1
     if ($LASTEXITCODE -ne 0) { throw 'Die NuGet-Sicherheitsprüfung konnte nicht ausgeführt werden.' }

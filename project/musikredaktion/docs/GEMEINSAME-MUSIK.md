@@ -119,7 +119,7 @@ Automatische Läufe verwenden auch beim Neustart das gespeicherte Manifest. Die 
 Der normale Programmprüflauf enthält Anfangssnapshot, Ereignisbündelung, eigene Schreibereignisse, unveränderte gesperrte Nachbardateien, erhaltene Dateizeit, Fehlerwiederholung, Aufbereitung/Schnitt und Beendigung. Ein zusätzlicher 65-Sekunden-Lauf prüft ausdrücklich die Ruhe nach dem anfänglichen Abgleich:
 
 ```powershell
-dotnet run --project MischWerk.Musikredaktion.Tests/MischWerk.Musikredaktion.Tests.csproj --configuration Release --no-build --no-restore -- --realtime-idle
+dotnet test tests/MischWerk.Musikredaktion.Tests -c Release --no-build --filter "FullyQualifiedName~GemeinsameMusikTests.Ruhe"
 ./scripts/Test-SharedMetadataRules.ps1 -JavaPath <Java-21-oder-neuer/bin/java.exe> -Realtime
 ```
 

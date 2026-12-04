@@ -108,7 +108,7 @@ Das Werkzeug versteht den Markdown-Umfang der Quelle (Überschriften, Absätze, 
 
 ## Prüfen
 
-Die Tests folgen dem gemeinsamen Testmodell; Stufen, Ordner, Testplan und Befehle beschreibt [TESTEN.md](../../docs/TESTEN.md). Bereichseigenes steht in [Tests und Prüfverträge](PRUEFVERTRAEGE.md).
+Die Tests folgen dem gemeinsamen Testmodell; Stufen, Ordner, Testplan und Befehle beschreibt [Teststufen der npm-Bereiche](../../docs/ENTWICKLUNG.md#teststufen-der-npm-bereiche). Bereichseigenes steht in [Tests und Prüfverträge](PRUEFVERTRAEGE.md).
 
 ```powershell
 npm ci --ignore-scripts --prefix project/hall-of-games          # Abhängigkeiten aus package-lock.json installieren

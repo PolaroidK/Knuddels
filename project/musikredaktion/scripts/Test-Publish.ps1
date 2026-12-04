@@ -26,7 +26,7 @@ $required = @(
     'coreclr.dll', 'hostfxr.dll', 'PresentationFramework.dll',
     'Lizenzen/LGPL-2.1.txt', 'Lizenzen/THIRD-PARTY-NOTICES.md',
     'Lizenzen/COPYING.AcoustID.txt', 'Lizenzen/COPYING.Audio.txt', 'Lizenzen/LICENSE.NLayer.txt',
-    'Lizenzen/DOTNET-RUNTIME-LICENSE.txt', 'Lizenzen/DOTNET-THIRD-PARTY-NOTICES.txt',
+    'Lizenzen/DOTNET-RUNTIME-LICENSE.txt', 'Lizenzen/DOTNET-THIRD-PARTY-NOTICES.txt', 'Lizenzen/WINDOWSDESKTOP-RUNTIME-LICENSE.txt',
     'Lizenzen/UNICODE-LICENSE.txt', 'Lizenzen/Drittanbieter.txt',
     'Lizenzen/Quellen/TagLibSharp-2.3.0.0-Source.zip',
     'Lizenzen/Quellen/AcoustID-Quellcode.zip', 'Lizenzen/Quellen/Audio-Quellcode.zip',
@@ -36,6 +36,23 @@ foreach ($relative in $required) {
     $path = Join-Path $publishRoot $relative
     if (!(Test-Path -LiteralPath $path -PathType Leaf) -or (Get-Item -LiteralPath $path).Length -eq 0) {
         throw "Erforderliche Paketdatei fehlt oder ist leer: $relative"
+    }
+}
+# Lizenzkopien im Paket: licenses/ ist die einzige Quelle; jede Kopie muss byte-gleich sein.
+$licenseRoot = Join-Path $PSScriptRoot '../licenses'
+$licenseTargets = @(
+    @{ Source = $licenseRoot; Target = 'Lizenzen'; Filter = '*.txt' },
+    @{ Source = (Join-Path $licenseRoot 'MusikDownload'); Target = 'Lizenzen/MusikDownload'; Filter = '*' },
+    @{ Source = (Join-Path $licenseRoot 'MusikSchnitt'); Target = 'Lizenzen/MusikSchnitt'; Filter = '*' },
+    @{ Source = (Join-Path $licenseRoot 'Ramp'); Target = 'Ramp/Lizenzen'; Filter = '*' }
+)
+foreach ($entry in $licenseTargets) {
+    foreach ($source in Get-ChildItem -LiteralPath $entry.Source -File -Filter $entry.Filter) {
+        if ($source.Name -eq 'COPYING.TagLibSharp.txt') { continue }
+        $copy = Join-Path $publishRoot "$($entry.Target)/$($source.Name)"
+        if (!(Test-Path -LiteralPath $copy -PathType Leaf) -or (Get-FileHash -LiteralPath $copy).Hash -ne (Get-FileHash -LiteralPath $source.FullName).Hash) {
+            throw "Lizenzkopie fehlt oder weicht von licenses/ ab: $($entry.Target)/$($source.Name)"
+        }
     }
 }
 $iconSource = Join-Path $PSScriptRoot '../MischWerk.Musikredaktion/Assets/MischWerk-Freigestellt.ico'

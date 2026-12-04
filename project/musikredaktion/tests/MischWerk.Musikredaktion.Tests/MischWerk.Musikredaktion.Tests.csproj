@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <!-- xUnit-Testprojekt (Baustein dotnet-tests) und zugleich ausführbares Werkzeug für Vorschau,
+         Aufnahmen, Discogs-Auszug und Emulatorprüfungen: die eigene Main in Program.cs bleibt erhalten. -->
+    <OutputType>Exe</OutputType>
+    <GenerateProgramFile>false</GenerateProgramFile>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.11.0" />
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="4.0.1">
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+    <ProjectReference Include="..\..\MischWerk.Musikredaktion\MischWerk.Musikredaktion.csproj" />
+    <Using Include="Xunit" />
+    <None Update="Fixtures\testton.mp3" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="Fixtures\schnitt-sprache.wav" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="Fixtures\ramp-clock-2000ms.mp3" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

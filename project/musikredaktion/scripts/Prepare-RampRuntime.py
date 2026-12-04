@@ -87,7 +87,7 @@ def prepare(root, manifest_path, manifest):
     cache = root / '../../build/musikredaktion/ramp-runtime-archives'
     output = root / '../../build/musikredaktion/ramp-runtime'
     worker = root / 'MusikSchnitt/Ramp/SeparateVocals.py'
-    notices = root / 'MusikSchnitt/Ramp/Lizenzen'
+    notices = root / 'licenses/Ramp'
     inputs = hashlib.sha256()
     for source in [manifest_path, Path(__file__), root / 'scripts/Prepare-RampRuntime.ps1', worker, *sorted(notices.rglob('*'))]:
         if source.is_file():

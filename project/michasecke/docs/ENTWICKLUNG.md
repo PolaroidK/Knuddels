@@ -92,7 +92,7 @@ Das Werkzeug prüft vorher den aufgelösten absoluten Pfad, löscht nur unterhal
 
 ## Prüfen
 
-Die Tests folgen dem gemeinsamen Testmodell; Stufen, Ordner, Testplan und Befehle beschreibt [TESTEN.md](../../docs/TESTEN.md).
+Die Tests folgen dem gemeinsamen Testmodell; Stufen, Ordner, Testplan und Befehle beschreibt [Teststufen der npm-Bereiche](../../docs/ENTWICKLUNG.md#teststufen-der-npm-bereiche).
 
 ```powershell
 npm ci --ignore-scripts --prefix project/michasecke          # Abhängigkeiten aus package-lock.json installieren

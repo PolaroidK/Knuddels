@@ -117,13 +117,13 @@ Der gemeinsame Prüfweg führt Restore mit Lockdateien, Release-Build, synthetis
 Musik und Übertragungen mit simuliertem Firebase-Dienst ausprobieren:
 
 ```powershell
-dotnet run --project MischWerk.Musikredaktion.Tests --configuration Release -- --vorschau
+dotnet run --project tests/MischWerk.Musikredaktion.Tests --configuration Release -- --vorschau
 ```
 
 Musikschnitt direkt mit künstlicher Randprobe öffnen:
 
 ```powershell
-dotnet run --project MischWerk.Musikredaktion.Tests --configuration Release -- --schnitt-vorschau
+dotnet run --project tests/MischWerk.Musikredaktion.Tests --configuration Release -- --schnitt-vorschau
 ```
 
 Die CI verwendet denselben Prüfweg. Entwicklungsprüfungen erzeugen ausdrücklich ein Vorschaupaket ohne Produktionsverbindung; Release-Builds benötigen die extern hinterlegte Client-Verbindung und brechen ohne direkte Anmeldung ab. Die echte MSI wird auf einem isolierten GitHub-Runner auf Installation, Update, Deinstallation und den Übergang vom früheren Inno-Setup geprüft. Ein Versionstag veröffentlicht ausschließlich diese geprüfte MSI. Umfang und Grenzen der Prüfung stehen unter [Prüfungen](docs/ENTWICKLUNG.md#prüfen).

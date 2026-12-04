@@ -6,10 +6,10 @@ Alle Befehle laufen in der Bereichswurzel `project/musikredaktion`. Einrichtung 
 
 ```powershell
 # Musik und Übertragungen mit simuliertem Firebase-Dienst ausprobieren
-dotnet run --project MischWerk.Musikredaktion.Tests --configuration Release -- --vorschau
+dotnet run --project tests/MischWerk.Musikredaktion.Tests --configuration Release -- --vorschau
 
 # Musikschnitt direkt mit künstlicher Randprobe öffnen
-dotnet run --project MischWerk.Musikredaktion.Tests --configuration Release -- --schnitt-vorschau
+dotnet run --project tests/MischWerk.Musikredaktion.Tests --configuration Release -- --schnitt-vorschau
 
 # Lokale Ansicht der App nach dem Build ohne Cloud-Anmeldung öffnen
 dotnet run --project MischWerk.Musikredaktion --configuration Release --no-build -- --vorschau

@@ -78,7 +78,7 @@ Voraussetzungen: Windows x64, Git, PowerShell 7, Node.js 24, .NET SDK 10 und JDK
 git clone https://github.com/PolaroidK/Knuddels.git
 cd Knuddels/project/live-studio
 npm ci
-npm run check:repository
+npm test
 npm run preview
 ```
 
@@ -90,7 +90,7 @@ Vollständige lokale Prüfung und Installerbau:
 ./build.ps1
 ```
 
-Der Bau führt alle eingerichteten Fachsuiten, beide vollständigen Abhängigkeitsaudits und einen Funktionstest des tatsächlich gebauten Windows-Pakets aus. Die MSI selbst baut das WiX-Projekt `installer/MischWerkLiveStudio.Installer.wixproj` (`dotnet build … -p:Version=<Version>`). Die geprüfte MSI liegt unter `build/live-studio/installer/`. Releases-Ablage: Brieftaube ruft den veröffentlichten GitHub-Release nach `<Dokumente>\Releases\Windows\MischWerk Live Studio\` ab; lokale Builds bleiben unter `build/live-studio/`. Der Build veröffentlicht nichts und benötigt keine privaten Signierschlüssel oder GitHub-Secrets.
+Der Bau führt alle Teststufen einschließlich der Abnahme des tatsächlich gebauten Windows-Pakets und beide vollständigen Abhängigkeitsaudits aus. Die MSI selbst baut das WiX-Projekt `installer/MischWerkLiveStudio.Installer.wixproj` (`dotnet build … -p:Version=<Version>`). Die geprüfte MSI liegt unter `build/live-studio/installer/`. Releases-Ablage: Brieftaube ruft den veröffentlichten GitHub-Release nach `<Dokumente>\Releases\Windows\MischWerk Live Studio\` ab; lokale Builds bleiben unter `build/live-studio/`. Der Build veröffentlicht nichts und benötigt keine privaten Signierschlüssel oder GitHub-Secrets.
 
 Version **1.1** verwendet den annotierten Tag **`live-studio/v1.1`**; der Release-Workflow dieses Bereichs wird manuell auf einem solchen Tag gestartet. Veröffentlichungen erfolgen nur auf ausdrücklichen Auftrag. Lokale Tests ersetzen keinen persönlichen Mikrofon- oder produktiven Sendetest.
 

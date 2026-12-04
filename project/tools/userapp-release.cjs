@@ -17,7 +17,7 @@ const definitions = {
   'mischwerk': { name: 'MischWerk', config: 'userapp/app/app.config', package: 'userapp' }
 };
 const AREAS = Object.keys(definitions);
-// Einheitliche Prüfung aller UserApps vor der Bereitstellung (gemeinsames Testmodell, project/docs/TESTEN.md).
+// Einheitliche Prüfung aller UserApps vor der Bereitstellung (gemeinsames Testmodell, project/docs/ENTWICKLUNG.md).
 const CHECKS = ['check:structure', 'check:dist', 'test:all'];
 
 function versionOf(area) {

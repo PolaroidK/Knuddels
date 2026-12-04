@@ -42,7 +42,7 @@ async function openStudio({ interactive = false, holdStartup = true } = {}) {
   const { app, BrowserWindow, ipcMain } = require("electron");
   await app.whenReady();
   let win;
-  const liveInfoWindows = require("../src/main-live-info").createLiveInfoWindows({ ipcMain, getOwner: () => win, service: interactive ? undefined : { load: async () => require("./studio-live-info-checks.cjs").fixture } });
+  const liveInfoWindows = require("../src/main-live-info").createLiveInfoWindows({ ipcMain, getOwner: () => win, service: interactive ? undefined : { load: async () => require("../tests/hilfen/studio/studio-live-info.cjs").fixture } });
   win = new BrowserWindow({ width: 1758, height: 920, show: false,
     webPreferences: { preload: path.join(__dirname, "studio-preview-preload.cjs"), sandbox: true, contextIsolation: true, offscreen: !interactive, backgroundThrottling: false } });
   win.on("closed", () => liveInfoWindows.close());

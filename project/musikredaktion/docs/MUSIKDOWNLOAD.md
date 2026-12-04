@@ -40,15 +40,15 @@ Private Inhalte, Kontologin bei YouTube, laufende Livestreams und das Aufteilen 
 Der reguläre Prüfweg verwendet synthetische Metadaten, simulierte Übertragungen und selbst erzeugte Audiosignale. Er prüft unter anderem tatsächliche 320-kbit/s-Kodierung, Pegelerhalt bei leisen und lauten Quellen, erlaubte Tags und Genres, Annahme ohne Kategoriefilter, atomare Veröffentlichung, Kollisionen, Wiedererkennung, Pause, Wiederherstellung, Wiederholen, festen Zielordner und automatische Übergabe an den simulierten gemeinsamen Cloud-Bestand.
 
 ```powershell
-dotnet run --project MischWerk.Musikredaktion.Tests --configuration Release -- --download
+dotnet test tests/MischWerk.Musikredaktion.Tests -c Release --filter "Category=Funktion:download"
 ```
 
 Online-Prüfungen laufen ausschließlich getrennt mit einem ausdrücklich übergebenen eigenen oder freigegebenen Link:
 
 ```powershell
-dotnet run --project MischWerk.Musikredaktion.Tests --configuration Release -- --download-online --url '<freigegebener Musiklink>'
+dotnet run --project tests/MischWerk.Musikredaktion.Tests --configuration Release -- --download-online --url '<freigegebener Musiklink>'
 # Nur die echte Titelauswahl eines ausdrücklich übergebenen Playlist-/Mix-Links prüfen:
-dotnet run --project MischWerk.Musikredaktion.Tests --configuration Release -- --playlist-online --url '<freigegebener Playlist-Link>'
+dotnet run --project tests/MischWerk.Musikredaktion.Tests --configuration Release -- --playlist-online --url '<freigegebener Playlist-Link>'
 ```
 
 Am 9. November 2026 bestand zusätzlich ein echter Live-Abruf eines öffentlich vom Künstler freigegebenen Titels. Geprüft wurden Kodierung, Tags, Genre-Begrenzung und Dateiname. Die Datei und ihr Quellverweis liegen ausschließlich im ignorierten Prüfbereich unter `build/musikredaktion/`; keine Übernahme in persönliche Musikordner und keine produktive Cloud-Veröffentlichung. Der normale Prüflauf enthält keinen echten Video-Link.
@@ -56,7 +56,7 @@ Am 9. November 2026 bestand zusätzlich ein echter Live-Abruf eines öffentlich 
 Die isolierten Layout-Aufrufe bleiben für die Gestaltung verfügbar:
 
 ```powershell
-dotnet run --project MischWerk.Musikredaktion.Tests --configuration Release -- --download-vorschau
+dotnet run --project tests/MischWerk.Musikredaktion.Tests --configuration Release -- --download-vorschau
 ./scripts/Capture-Screenshots.ps1
 ```
 

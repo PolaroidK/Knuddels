@@ -30,7 +30,7 @@ async function showInteractivePreview(ctx) {
 async function captureReadmePreview(ctx) {
   const { evaluate, snapshot, delay, work, captureStudioPage } = ctx;
   // Derselbe Renderer mit isoliertem Profil und ausschließlich synthetischer IPC.
-  await require("./studio-contrast-checks.cjs").checkActiveContrasts(ctx);
+  await require("../tests/hilfen/studio/studio-contrast.cjs").checkActiveContrasts(ctx);
   await evaluate("qa.seedReadmePreview()");
   assert.equal(win.isVisible(), false, "die Aufnahme übernimmt den Desktop nicht");
   assert.deepEqual((await snapshot()).errors, [], "keine Fehler in der Vorschau");

@@ -48,7 +48,7 @@ Der vorherige FTP-Stand und die Kandidaten werden nach einer erfolgreichen Über
 
 ## Prüfen
 
-Die Tests folgen dem gemeinsamen Testmodell; Stufen, Ordner, Testplan und Befehle beschreibt [TESTEN.md](../../docs/TESTEN.md).
+Die Tests folgen dem gemeinsamen Testmodell; Stufen, Ordner, Testplan und Befehle beschreibt [Teststufen der npm-Bereiche](../../docs/ENTWICKLUNG.md#teststufen-der-npm-bereiche).
 
 ```powershell
 npm run build              # FTP-Kandidat; Voraussetzung für npm test

@@ -15,7 +15,7 @@ unter `project/android-radio/firebase/` im Repository-Stamm; nur von dort
 wird bereitgestellt. Dieser Bereich enthält keine Kopien davon, sondern nur
 Clientcode und die sichere Vorlage
 [firebase-config.example.json](../firebase/firebase-config.example.json).
-Die lokale Regelprüfung `test:firestore-rules` liest die führenden Regeln direkt
+Die lokale Regelprüfung `tests/funktionen/firebase-regeln/` liest die führenden Regeln direkt
 aus dieser Quelle; ein Tag oder Release des Live Studios stellt nichts bereit.
 
 | Einstellung | Wert |

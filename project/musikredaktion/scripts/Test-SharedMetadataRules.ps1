@@ -80,7 +80,7 @@ try {
     Write-Document 'accountPermissions/mitglied' @{enabled=@{booleanValue=$true};ownerProtected=@{booleanValue=$true}} (Token 'mitglied') $false 'Ein Client vergibt sich keine Rechte oder Inhaberbindung'
 
     if ($Realtime) {
-        & dotnet run --project (Join-Path $repositoryRoot 'MischWerk.Musikredaktion.Tests/MischWerk.Musikredaktion.Tests.csproj') --configuration Release --no-build --no-restore -- --realtime-emulator $Port
+        & dotnet run --project (Join-Path $repositoryRoot 'tests/MischWerk.Musikredaktion.Tests/MischWerk.Musikredaktion.Tests.csproj') --configuration Release --no-build --no-restore -- --realtime-emulator $Port
         if ($LASTEXITCODE -ne 0) { throw 'Die echte Änderungsstream-Prüfung gegen den lokalen Emulator ist fehlgeschlagen.' }
     }
     "${checks} lokale Berechtigungsprüfungen erfolgreich." | Tee-Object -FilePath (Join-Path $output 'Ergebnis.txt')
