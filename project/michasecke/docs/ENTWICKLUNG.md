@@ -225,7 +225,7 @@ gegen den Produktivserver ausgeführt.
 Vorhandene FTP-Konfiguration liegt Windows-benutzergebunden unter
 `.local/michasecke/ftp/` im Repository-Stamm (ignoriert). Sie wird weder gelesen,
 verschoben noch ins Paket übernommen. Für eine später ausdrücklich beauftragte
-erstmalige Einrichtung dient `project/michasecke/tools/import-ftp-credentials.ps1`
+erstmalige Einrichtung dient `project/michasecke/tools/Import-FtpCredential.ps1`
 mit einem privaten Zugangsdokument.
 
 Ein später beauftragter Upload verwendet:

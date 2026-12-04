@@ -4,9 +4,9 @@
   "private": true,
   "description": "Knuddels-UserApp HOG für den Channel Hall of Games",
   "scripts": {
-    "build": "node tools/buildDist.js",
-    "check:structure": "node tools/checkArchitecture.js",
-    "check:dist": "node tools/buildDist.js --check",
+    "build": "node tools/build-dist.js",
+    "check:structure": "node tools/check-architecture.js",
+    "check:dist": "node tools/build-dist.js --check",
     "test": "node ../tools/test-runner.mjs hall-of-games",
     "test:changed": "node ../tools/test-runner.mjs hall-of-games --stufe funktionen --geaendert",
     "test:all": "node ../tools/test-runner.mjs hall-of-games --stufe alle",

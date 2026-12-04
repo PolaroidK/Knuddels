@@ -19,13 +19,13 @@ Ein Klick auf ein Bild führt zum Überblick mit Funktionen, Installation und Be
 <table>
   <tr>
     <td width="50%" valign="top" align="center">
-      <a href="project/hall-of-games/UEBERBLICK.md"><img src="project/assets/previews/hall-of-games.jpg" alt="Vorschau Hall of Games" width="100%"></a><br>
+      <a href="project/hall-of-games/UEBERBLICK.md"><img src="project/hall-of-games/docs/screenshots/readme-vorschau.jpg" alt="Vorschau Hall of Games" width="100%"></a><br>
       <b><a href="project/hall-of-games/UEBERBLICK.md">Hall of Games</a></b> · 1.1<br>
       Brett-, Karten-, Würfel- und Geschicklichkeitsspiele<br>
       <sub><a href="https://github.com/PolaroidK/Knuddels/releases/tag/hall-of-games/v1.1">Release</a></sub>
     </td>
     <td width="50%" valign="top" align="center">
-      <a href="project/michasecke/UEBERBLICK.md"><img src="project/assets/previews/michasecke.jpg" alt="Vorschau Michasecke" width="100%"></a><br>
+      <a href="project/michasecke/UEBERBLICK.md"><img src="project/michasecke/docs/screenshots/readme-vorschau.jpg" alt="Vorschau Michasecke" width="100%"></a><br>
       <b><a href="project/michasecke/UEBERBLICK.md">Michasecke</a></b> · 1.1<br>
       Digitales Wohnzimmer mit MichasCat und Gästebuch<br>
       <sub><a href="https://github.com/PolaroidK/Knuddels/releases/tag/michasecke/v1.1">Release</a></sub>
@@ -33,13 +33,13 @@ Ein Klick auf ein Bild führt zum Überblick mit Funktionen, Installation und Be
   </tr>
   <tr>
     <td width="50%" valign="top" align="center">
-      <a href="project/only-men/UEBERBLICK.md"><img src="project/assets/previews/only-men.jpg" alt="Vorschau OnlyMen" width="100%"></a><br>
+      <a href="project/only-men/UEBERBLICK.md"><img src="project/only-men/docs/screenshots/readme-vorschau.jpg" alt="Vorschau OnlyMen" width="100%"></a><br>
       <b><a href="project/only-men/UEBERBLICK.md">OnlyMen</a></b> · 1.0<br>
       Kontaktlounge für altersverifizierte Männer ab 18<br>
       <sub><a href="https://github.com/PolaroidK/Knuddels/releases/tag/only-men/v1.0">Release</a></sub>
     </td>
     <td width="50%" valign="top" align="center">
-      <a href="project/mischwerk/UEBERBLICK.md"><img src="project/assets/previews/mischwerk.jpg" alt="Vorschau MischWerk" width="100%"></a><br>
+      <a href="project/mischwerk/UEBERBLICK.md"><img src="project/mischwerk/docs/screenshots/readme-vorschau.jpg" alt="Vorschau MischWerk" width="100%"></a><br>
       <b><a href="project/mischwerk/UEBERBLICK.md">MischWerk</a></b> · 0.1.473<br>
       Radio, Musikwünsche und Sendeplan im Channel<br>
       <sub><a href="https://github.com/PolaroidK/Knuddels/releases/tag/mischwerk/v0.1.473">Release</a> · von <a href="https://github.com/YvesBerlin1990">Yves</a></sub>
@@ -54,13 +54,13 @@ Besucher nutzen die Apps direkt im Knuddels-Client. Betreiber bauen einen geprü
 <table>
   <tr>
     <td width="50%" valign="top" align="center">
-      <a href="project/android-radio/UEBERBLICK.md"><img src="project/assets/previews/android-radio.jpg" alt="Vorschau Radio MischWerk" width="100%"></a><br>
+      <a href="project/android-radio/UEBERBLICK.md"><img src="project/android-radio/docs/screenshots/readme-vorschau.jpg" alt="Vorschau Radio MischWerk" width="100%"></a><br>
       <b><a href="project/android-radio/UEBERBLICK.md">Radio MischWerk</a></b> · 1.1<br>
       App, Uhr und Homepage zum Hören<br>
       <sub><a href="https://github.com/PolaroidK/Knuddels/releases/download/android-radio/v1.1/Radio-MischWerk_1.1_APP.apk">Android</a> · <a href="https://github.com/PolaroidK/Knuddels/releases/download/android-radio/v1.1/Radio-MischWerk_1.1_WATCH.apk">Wear OS</a> · <a href="https://www.radio-mischwerk.de/">Homepage</a> · <a href="https://github.com/PolaroidK/Knuddels/releases/tag/android-radio/v1.1">Release</a></sub>
     </td>
     <td width="50%" valign="top" align="center">
-      <a href="project/live-studio/UEBERBLICK.md"><img src="project/assets/previews/live-studio.jpg" alt="Vorschau Live Studio" width="100%"></a><br>
+      <a href="project/live-studio/UEBERBLICK.md"><img src="project/live-studio/docs/screenshots/readme-vorschau.jpg" alt="Vorschau Live Studio" width="100%"></a><br>
       <b><a href="project/live-studio/UEBERBLICK.md">Live Studio</a></b> · 1.2<br>
       Senden mit zwei Decks, Mikrofon und Wunschbox<br>
       <sub><a href="https://github.com/PolaroidK/Knuddels/releases/download/live-studio/v1.2/MischWerk-Live-Studio-1.2.msi">Installer</a> · <a href="https://github.com/PolaroidK/Knuddels/releases/tag/live-studio/v1.2">Release</a></sub>
@@ -68,13 +68,13 @@ Besucher nutzen die Apps direkt im Knuddels-Client. Betreiber bauen einen geprü
   </tr>
   <tr>
     <td width="50%" valign="top" align="center">
-      <a href="project/musikredaktion/UEBERBLICK.md"><img src="project/assets/previews/musikredaktion.jpg" alt="Vorschau Musikredaktion" width="100%"></a><br>
+      <a href="project/musikredaktion/UEBERBLICK.md"><img src="project/musikredaktion/docs/screenshots/readme-vorschau.jpg" alt="Vorschau Musikredaktion" width="100%"></a><br>
       <b><a href="project/musikredaktion/UEBERBLICK.md">Musikredaktion</a></b> · 1.3<br>
       Gemeinsame Musik laden, aufbereiten und schneiden<br>
       <sub><a href="https://github.com/PolaroidK/Knuddels/releases/download/musikredaktion/v1.3/MischWerk-Musikredaktion-1.3.msi">Installer</a> · <a href="https://github.com/PolaroidK/Knuddels/releases/tag/musikredaktion/v1.3">Release</a></sub>
     </td>
     <td width="50%" valign="top" align="center">
-      <a href="project/verwaltung/UEBERBLICK.md"><img src="project/assets/previews/verwaltung.jpg" alt="Vorschau Verwaltung" width="100%"></a><br>
+      <a href="project/verwaltung/UEBERBLICK.md"><img src="project/verwaltung/docs/screenshots/readme-vorschau.jpg" alt="Vorschau Verwaltung" width="100%"></a><br>
       <b><a href="project/verwaltung/UEBERBLICK.md">Verwaltung</a></b> · 1.2<br>
       Konten, Rechte und DJ-Zugänge<br>
       <sub><a href="https://github.com/PolaroidK/Knuddels/releases/download/verwaltung/v1.2/MischWerk-Verwaltung-1.2.msi">Installer</a> · <a href="https://github.com/PolaroidK/Knuddels/releases/tag/verwaltung/v1.2">Release</a></sub>
@@ -89,19 +89,19 @@ Zum Hören ist kein Konto nötig. Live Studio und Musikredaktion benötigen ein 
 <table>
   <tr>
     <td width="33%" valign="top" align="center">
-      <a href="project/mychannel-deploy/UEBERBLICK.md"><img src="project/assets/previews/mychannel-deploy.jpg" alt="Vorschau MyChannel Deploy" width="100%"></a><br>
+      <a href="project/mychannel-deploy/UEBERBLICK.md"><img src="project/mychannel-deploy/docs/screenshots/readme-vorschau.jpg" alt="Vorschau MyChannel Deploy" width="100%"></a><br>
       <b><a href="project/mychannel-deploy/UEBERBLICK.md">MyChannel Deploy</a></b> · 1.2<br>
       Lädt freigegebene UserApps per FTP hoch<br>
       <sub><a href="https://github.com/PolaroidK/Knuddels/releases/download/mychannel-deploy/v1.2/MyChannel-Deploy-1.2.msi">Installer</a> · <a href="https://github.com/PolaroidK/Knuddels/releases/tag/mychannel-deploy/v1.2">Release</a></sub>
     </td>
     <td width="33%" valign="top" align="center">
-      <a href="project/emulator/UEBERBLICK.md"><img src="project/assets/previews/emulator.jpg" alt="Vorschau K-UserAppEmulator" width="100%"></a><br>
+      <a href="project/emulator/UEBERBLICK.md"><img src="project/emulator/docs/screenshots/readme-vorschau.jpg" alt="Vorschau K-UserAppEmulator" width="100%"></a><br>
       <b><a href="project/emulator/UEBERBLICK.md">K-UserAppEmulator</a></b> · 1.2<br>
       Führt die vier UserApps lokal aus<br>
       <sub><a href="https://github.com/PolaroidK/Knuddels/releases/download/emulator/v1.2/K-UserAppEmulator-1.2.msi">Installer</a> · <a href="https://github.com/PolaroidK/Knuddels/releases/tag/emulator/v1.2">Release</a></sub>
     </td>
     <td width="33%" valign="top" align="center">
-      <a href="project/kcode-studio/UEBERBLICK.md"><img src="project/assets/previews/kcode-studio.jpg" alt="Vorschau KCode Studio" width="100%"></a><br>
+      <a href="project/kcode-studio/UEBERBLICK.md"><img src="project/kcode-studio/docs/screenshots/readme-vorschau.jpg" alt="Vorschau KCode Studio" width="100%"></a><br>
       <b><a href="project/kcode-studio/UEBERBLICK.md">KCode Studio</a></b> · 1.1<br>
       KCode schreiben mit Live-Vorschau<br>
       <sub><a href="https://github.com/PolaroidK/Knuddels/releases/download/kcode-studio/v1.1/KCode-Studio-1.1.msi">Installer</a> · <a href="https://github.com/PolaroidK/Knuddels/releases/tag/kcode-studio/v1.1">Release</a></sub>
@@ -109,19 +109,19 @@ Zum Hören ist kein Konto nötig. Live Studio und Musikredaktion benötigen ein 
   </tr>
   <tr>
     <td width="33%" valign="top" align="center">
-      <a href="project/quickkeys/UEBERBLICK.md"><img src="project/assets/previews/quickkeys.jpg" alt="Vorschau Knuddels QuickKeys" width="100%"></a><br>
+      <a href="project/quickkeys/UEBERBLICK.md"><img src="project/quickkeys/docs/screenshots/readme-vorschau.jpg" alt="Vorschau Knuddels QuickKeys" width="100%"></a><br>
       <b><a href="project/quickkeys/UEBERBLICK.md">Knuddels QuickKeys</a></b> · 1.1<br>
       Textbausteine per Tastenkombination<br>
       <sub><a href="https://github.com/PolaroidK/Knuddels/releases/download/quickkeys/v1.1/KnuddelsQuickKeys-1.1.msi">Installer</a> · <a href="https://github.com/PolaroidK/Knuddels/releases/tag/quickkeys/v1.1">Release</a></sub>
     </td>
     <td width="33%" valign="top" align="center">
-      <a href="project/anti-extremismus-tool/UEBERBLICK.md"><img src="project/assets/previews/anti-extremismus-tool.jpg" alt="Vorschau AntiExtremismusTool" width="100%"></a><br>
+      <a href="project/anti-extremismus-tool/UEBERBLICK.md"><img src="project/anti-extremismus-tool/docs/screenshots/readme-vorschau.jpg" alt="Vorschau AntiExtremismusTool" width="100%"></a><br>
       <b><a href="project/anti-extremismus-tool/UEBERBLICK.md">AntiExtremismusTool</a></b> · 1.1<br>
       Ordnet Chattexte lokal ein<br>
       <sub><a href="https://github.com/PolaroidK/Knuddels/releases/download/anti-extremismus-tool/v1.1/AntiExtremismusTool-1.1.msi">Installer</a> · <a href="https://github.com/PolaroidK/Knuddels/releases/tag/anti-extremismus-tool/v1.1">Release</a></sub>
     </td>
     <td width="33%" valign="top" align="center">
-      <a href="project/browser-scripts/UEBERBLICK.md"><img src="project/assets/previews/browser-scripts.jpg" alt="Vorschau BrowserScripts" width="100%"></a><br>
+      <a href="project/browser-scripts/UEBERBLICK.md"><img src="project/browser-scripts/docs/screenshots/readme-vorschau.jpg" alt="Vorschau BrowserScripts" width="100%"></a><br>
       <b><a href="project/browser-scripts/UEBERBLICK.md">BrowserScripts</a></b> · 1.1<br>
       Admincall, EMS, Fotoverwaltung, Forum<br>
       <sub><a href="https://github.com/PolaroidK/Knuddels/releases/tag/browser-scripts/v1.1">Scripts</a></sub>

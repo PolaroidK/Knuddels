@@ -28,7 +28,7 @@ Alle folgenden Befehle laufen in der Bereichswurzel `project/only-men`, in der P
 
 - `src/`: bearbeitbare App-Quellen; `tools/`: Build-, Prüf- und Startwerkzeuge; `tests/`: Tests nach dem gemeinsamen Testmodell. Alle Pfade bildet der gemeinsame Helfer `project/tools/testing/paths.cjs` im Repository-Stamm, nie relativ zum Aufrufverzeichnis.
 - `../extern/referenz/`: gemeinsame Signaturreferenzen aller UserApps für Backend und Frontend; keine Laufzeitabhängigkeit und keine Kopie im Bereich. Offizielle Beispiele und Wiki liegen als Submodule unter `../extern/UserApps` und `../extern/UserApps.wiki`.
-- `build/only-men/` im Repository-Stamm: temporäre Build-Kandidaten, Prüfprotokolle, Screenshots und isolierte Emulator-Daten; nicht versionieren oder hochladen. Innerhalb der Bereichswurzel entstehen keine Ausgaben; `node_modules/` und `.local/` sind die einzigen ignorierten Werkzeugorte.
+- `build/only-men/` im Repository-Stamm: temporäre Build-Kandidaten, Prüfprotokolle, Screenshots und isolierte Emulator-Daten; nicht versionieren oder hochladen. Innerhalb der Bereichswurzel entstehen keine Ausgaben; `node_modules/` ist ein ignorierter Werkzeugort. Lokale Einstellungen liegen im Repository-Stamm unter `.local/only-men/`; ein vorhandener Altbestand in der Bereichswurzel wird beim Emulatorstart übernommen und bleibt erhalten.
 - `build/only-men/dist/`: vollständiger, erzeugter FTP-Kandidat mit `main.js`, `app.config`, `server/` und `www/`. Die folgenden Abschnitte nennen ihn kurz `dist/`.
 
 Die Emulator-Laufzeit liegt im Repository unter `project/emulator/Emulator/` (von der Bereichswurzel aus `../emulator/Emulator/`). Sie ist kein Submodul und wird nicht kopiert; es ist kein zusätzlicher Lesezugriff nötig.

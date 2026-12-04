@@ -2,6 +2,8 @@
 
 ## Noch nicht veröffentlicht
 
+- Build- und Assetwerkzeuge tragen einheitliche Dateinamen; ihre Aufrufe und Dokumentation sind angepasst. Spielpaket- und News-Verträge liegen unter `contracts/`. Spieldokumente und Assetbeschreibungen sind nach dem Dokumentstandard eingeordnet. Die lokale Bugempfänger-Konfiguration wird unter `.local/hall-of-games/` geführt und bei Bedarf aus dem bisherigen Ort übernommen.
+
 - Die Tests folgen dem gemeinsamen Testmodell (`project/docs/TESTEN.md`): Grundlagen und ein einheitlicher Spiel-Grundtest laufen bei jedem Prüflauf, spieleigene Regeltests nur bei Änderung des Spiels. Simulationen, Physik- und Lösbarkeitsschleifen, je Spiel kopierte Prüfungen gemeinsamer Bausteine, Quelltext-Regex-Tests und Doppelungen sind entfallen; die Pool-Abnahme entfällt. Eigener Testläufer und eigene Pfad- und Löschhelfer sind durch die gemeinsamen Werkzeuge ersetzt.
 
 ## Version 1.1 – 2. Dezember 2026

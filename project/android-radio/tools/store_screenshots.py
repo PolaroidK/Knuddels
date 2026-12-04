@@ -42,7 +42,7 @@ def export_store_images(source):
     work = ROOT / "../../build/android-radio/screenshots"
     work.mkdir(parents=True, exist_ok=True)
     staging = Path(tempfile.mkdtemp(prefix="store-webp-", dir=work))
-    target = ROOT / "android/screenshots"
+    target = ROOT / "docs/screenshots/store"
     backup = work / "previous-store"
     if not staging.resolve().is_relative_to(work.resolve()) or not target.resolve().is_relative_to(ROOT.resolve()):
         raise RuntimeError("Ungültiger Store-Aufnahmebereich.")

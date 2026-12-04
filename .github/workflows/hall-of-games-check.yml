@@ -17,7 +17,7 @@ jobs:
     name: Tests, Struktur und erzeugter FTP-Kandidat
     runs-on: ubuntu-latest
     env:
-      HOG_BUG_RECEIVER_CONFIG: project/config/bug-receiver.example.json
+      HOG_BUG_RECEIVER_CONFIG: tests/hilfen/bug-receiver.json
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

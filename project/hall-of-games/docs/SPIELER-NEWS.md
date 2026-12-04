@@ -2,7 +2,7 @@
 
 Die verbindlichen Integrationsregeln stehen in den Bereichsregeln für `project/hall-of-games` in der Regeldatei `agent-rules.json` im Repository-Stamm (Abschnitt 7.3).
 
-`config/player-news.js` ist die einzige redaktionelle Quelle. `releases` enthält Spielankündigungen, `updates` enthält spielerrelevante Aktualisierungen. Die Spielpakete selbst bleiben ausschließlich in `config/game-packages.js` registriert; die News-Konfiguration registriert keine Spiele und deklariert keine Asset- oder Paketabhängigkeiten.
+`contracts/player-news.js` ist die einzige redaktionelle Quelle. `releases` enthält Spielankündigungen, `updates` enthält spielerrelevante Aktualisierungen. Die Spielpakete selbst bleiben ausschließlich in `contracts/game-packages.js` registriert; die News-Konfiguration registriert keine Spiele und deklariert keine Asset- oder Paketabhängigkeiten.
 
 ## Ein neues Spiel integrieren
 
@@ -27,12 +27,12 @@ Das Datum ist eine feste redaktionelle Angabe; der Build setzt kein wechselndes 
 
 ## Was automatisch entsteht
 
-`tools/buildPlayerNews.js` prüft Paketzuordnung, Kalenderdatum, Texte und Spielernutzen. Es sortiert nach Datum und erzeugt die Inhalte in den vorhandenen Quellvorlagen, bevor Cache-Kennungen berechnet werden:
+`tools/build-player-news.js` prüft Paketzuordnung, Kalenderdatum, Texte und Spielernutzen. Es sortiert nach Datum und erzeugt die Inhalte in den vorhandenen Quellvorlagen, bevor Cache-Kennungen berechnet werden:
 
 - `menu-news-current.js`: höchstens fünf aktuelle Meldungen; die älteste entfällt beim nächsten Eintrag. Die bestehende kompakte Oberfläche zeigt die beiden neuesten Karten.
 - `HogPlayerNews.js`: gemeinsamer Backendbestand für die ausführliche private Chronik unter `/new` und für die Spielvorstellungen im Newsletter.
 
-`buildDist.js` verwendet dafür vorbereitete Quellinhalte im Speicher. Es überschreibt keine Anwendungsquellen und liefert ausschließlich den atomar gebauten Stand unter `dist/` aus. Die beiden Arrays nicht manuell in Quellen oder Dist-Dateien pflegen. Eine redaktionelle Änderung erneuert die gemeinsame HOG-Kennung und keine Spielkennung.
+`build-dist.js` verwendet dafür vorbereitete Quellinhalte im Speicher. Es überschreibt keine Anwendungsquellen und liefert ausschließlich den atomar gebauten Stand unter `dist/` aus. Die beiden Arrays nicht manuell in Quellen oder Dist-Dateien pflegen. Eine redaktionelle Änderung erneuert die gemeinsame HOG-Kennung und keine Spielkennung.
 
 ## Newsletter
 

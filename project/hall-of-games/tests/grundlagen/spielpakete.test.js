@@ -1,11 +1,11 @@
-// Stufe 1: Paketvertrag aller Spiele – config/game-packages.js gegen die tatsächlich geladenen Seiten – und der französische Kartensatz.
+// Stufe 1: Paketvertrag aller Spiele – contracts/game-packages.js gegen die tatsächlich geladenen Seiten – und der französische Kartensatz.
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 const { parsePage } = require('../hilfen/client-dom');
-const packages = require('../../config/game-packages.js');
+const packages = require('../../contracts/game-packages.js');
 
 const client = path.resolve(__dirname, '../../src/client');
 const games = Object.keys(packages).filter(id => id !== 'shared');
@@ -33,7 +33,7 @@ test('jedes Spielpaket deklariert genau die gemeinsamen Bausteine, die seine Sei
     assert.deepEqual(loaded.filter(file => !covered(file)), [], `${id}: geladen, aber nicht deklariert`);
     assert.deepEqual(declared.filter(entry => !(entry.endsWith('/') ? loaded.some(file => file.startsWith(entry)) : loaded.includes(entry))), [], `${id}: deklariert, aber nicht geladen`);
     // Laufzeitmodule erzeugt der Build aus Backendquellen; dann muss die Quelle existieren.
-    // Schach erhält seine Regelmodule per fester Kopierregel in tools/buildDist.js statt über das Manifest.
+    // Schach erhält seine Regelmodule per fester Kopierregel in tools/build-dist.js statt über das Manifest.
     const generated = new Map((packages[id].clientRuntimeModules || []).map(entry => [entry.target, entry.source]));
     for (const file of SCHACH_RULES) generated.set(`games/schach/app/rules/${file}`, `games/schach/shared/${file}`);
     const exists = file => generated.has(file) ? fs.existsSync(path.join(client, '../backend', generated.get(file))) : fs.existsSync(path.join(client, file));

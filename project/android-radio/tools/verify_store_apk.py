@@ -17,7 +17,7 @@ def expected_assets(root, module):
     }
     if module == "android":
         expected["assets/store-description.txt"] = (generated / "description/store-description.txt").read_bytes()
-        screenshots = sorted((root / "android/screenshots").glob("*.webp"))
+        screenshots = sorted((root / "docs/screenshots/store").glob("*.webp"))
         if len(screenshots) != 6:
             raise ValueError("Die vollständige aktuelle Reihe mit sechs Store-Aufnahmen fehlt.")
         expected.update({"assets/store-screenshots/" + image.name: image.read_bytes() for image in screenshots})

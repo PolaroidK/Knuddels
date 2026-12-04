@@ -28,7 +28,7 @@ class StoreAssetsPlugin : Plugin<Project> {
                     assetsDirectory.set(project.layout.buildDirectory.dir("generated/store/description"))
                 }
                 val screenshots = project.tasks.register("generateScreenshotAssets", GenerateStoreScreenshots::class.java) {
-                    sourceFiles.from(project.fileTree("screenshots") { include("*.webp") })
+                    sourceFiles.from(project.fileTree("../docs/screenshots/store") { include("*.webp") })
                     assetsDirectory.set(project.layout.buildDirectory.dir("generated/store/screenshots"))
                 }
                 components.onVariants { variant ->

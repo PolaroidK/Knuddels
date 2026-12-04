@@ -1,5 +1,9 @@
 # Änderungen
 
+## Noch nicht veröffentlicht
+
+- Lokale Altbestände werden beim Quellstart nach `.local/live-studio/` übernommen, ohne bestehende Ziele zu überschreiben.
+
 ## Version 1.2 – 4. Dezember 2026
 
 - Solvex-Identität: Hersteller ist Solvex, die Kennung `de.solvex.livestudio` bestimmt jetzt auch die AppUserModelID des laufenden Programms und den Profilordner `%APPDATA%\de.solvex.livestudio`. Der bisherige Ordner `%APPDATA%\mischwerk` wird beim ersten Start in einem Schritt übernommen und verschwindet dabei; ist der neue Ordner bereits belegt, bleibt der alte unberührt.

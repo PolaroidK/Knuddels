@@ -24,7 +24,7 @@ git clone https://github.com/PolaroidK/Knuddels.git
 cd Knuddels
 npm ci --ignore-scripts --prefix project/hall-of-games
 npm ci --ignore-scripts --prefix project/emulator/Emulator
-$env:HOG_BUG_RECEIVER_CONFIG = 'config/bug-receiver.example.json'
+$env:HOG_BUG_RECEIVER_CONFIG = 'tests/hilfen/bug-receiver.json'
 try {
     npm run build --prefix project/hall-of-games
     npm run check:dist --prefix project/hall-of-games
@@ -43,7 +43,7 @@ Für eine offizielle bytegleiche Auslieferung eine vorhandene, echte Empfängerk
 
 | Weg | Einrichtung |
 | --- | --- |
-| Lokale Standarddatei | Die echte Konfiguration unter `.local/bug-receiver.json` in der Bereichswurzel `project/hall-of-games/` ablegen. `.local/` ist ignoriert. |
+| Lokale Standarddatei | Die echte Konfiguration unter `.local/hall-of-games/bug-receiver.json` im Repository-Stamm ablegen. Vorhandene Dateien aus `project/hall-of-games/.local/` oder vom früheren Desktop-Pfad werden beim ersten lokalen Zugriff übernommen; der vorhandene Zielbestand wird nicht überschrieben und die alte Datei bleibt erhalten. |
 | Frei gewählte Datei | `HOG_BUG_RECEIVER_CONFIG` auf ihren Pfad setzen. Relative Pfade gelten ab der Bereichswurzel `project/hall-of-games/`, nicht ab dem Aufrufverzeichnis; absolute Pfade und Leerzeichen sind erlaubt. |
 | Geschützte Umgebung | `HOG_BUG_RECEIVER_JSON` über einen Secret-Speicher als vollständiges JSON bereitstellen. Nicht zusätzlich `HOG_BUG_RECEIVER_CONFIG` setzen. |
 
@@ -52,13 +52,13 @@ Nur einen expliziten Weg gleichzeitig verwenden. Eine bereits gesetzte JSON-Umge
 Beispiel für eine bereits vorhandene Datei, ohne Schlüsselwerte in der Konsole:
 
 ```powershell
-$env:HOG_BUG_RECEIVER_CONFIG = '.local/bug-receiver.json'
+$env:HOG_BUG_RECEIVER_CONFIG = '../../.local/hall-of-games/bug-receiver.json'
 npm run build --prefix project/hall-of-games
 npm run check:dist --prefix project/hall-of-games
 Remove-Item Env:HOG_BUG_RECEIVER_CONFIG
 ```
 
-Unter Linux entsprechend `export HOG_BUG_RECEIVER_CONFIG='.local/bug-receiver.json'`, anschließend dieselben npm-Befehle ausführen und die Variable danach mit `unset HOG_BUG_RECEIVER_CONFIG` entfernen. Außerhalb von CI bleibt die bisherige Datei unter `%USERPROFILE%/Desktop/Hall of Games Bug-Meldungen/Verbindung/poller-config.json` als letzter Übergangsweg erhalten. Eine fehlerhafte explizite oder lokale Konfiguration wird abgelehnt; der Build weicht dann nicht auf einen anderen Empfänger aus. Bestehende lokale Einstellungen bleiben geschützt.
+Unter Linux entsprechend `export HOG_BUG_RECEIVER_CONFIG='../../.local/hall-of-games/bug-receiver.json'`, anschließend dieselben npm-Befehle ausführen und die Variable danach mit `unset HOG_BUG_RECEIVER_CONFIG` entfernen. Außerhalb von CI werden die früheren lokalen Dateien beim ersten Zugriff zum neuen Standardort kopiert. Eine fehlerhafte explizite oder lokale Konfiguration wird abgelehnt; der Build weicht dann nicht auf einen anderen Empfänger aus. Bestehende lokale Einstellungen bleiben geschützt.
 
 Der produktive Empfänger und sein Submit-Token bleiben in der lokalen geschützten Konfiguration oder einer ausdrücklich gesetzten Prozessumgebung und werden nicht versioniert. Der Konfigurationsloader darf keine echten Werte ausgeben. Der Build übernimmt den Schlüssel ausschließlich als `HOG_BUG_RECEIVER_DEFAULT` in `dist/server/core/HogBugReportDelivery.js`; nur dieser bereits freigegebene Auslieferungsheader enthält die produktiven Empfängerwerte. Es werden weder Poller-Zugangsdaten noch weitere Geheimnisse kopiert.
 
@@ -101,7 +101,7 @@ Die Tests folgen dem gemeinsamen Testmodell; Stufen, Ordner, Testplan und Befehl
 ```powershell
 npm ci --ignore-scripts --prefix project/hall-of-games          # Abhängigkeiten aus package-lock.json installieren
 npm ci --ignore-scripts --prefix project/emulator/Emulator      # gemeinsame Emulator-Laufzeit (Versionstor am AppRunner)
-$env:HOG_BUG_RECEIVER_CONFIG = 'config/bug-receiver.example.json'
+$env:HOG_BUG_RECEIVER_CONFIG = 'tests/hilfen/bug-receiver.json'
 npm run build --prefix project/hall-of-games                    # FTP-Kandidat; Voraussetzung für npm test
 npm run check:structure --prefix project/hall-of-games          # Bereichsstruktur und Modulgrenzen
 npm run check:dist --prefix project/hall-of-games               # Dist-Bytegleichheit
@@ -114,7 +114,7 @@ Remove-Item Env:HOG_BUG_RECEIVER_CONFIG
 
 Eine Abnahmestufe (Stufe 4) gibt es nicht. Die eigene Testsuite der gemeinsamen Emulator-Laufzeit läuft nur im Workflow des Bereichs `emulator`.
 
-Die Bereichsstruktur prüft `tools/checkArchitecture.js`: Pflichtdateien, erlaubte Einträge der Bereichswurzel, Linkziele in `UEBERBLICK.md`, kein `dist/` in der Bereichswurzel, keine Ausgaben außerhalb `build/hall-of-games/` und die gepinnten bereichseigenen Workflows. Stammdateien wie `README.md`, `AGENTS.md` und `agent-rules.json` werden zentral geprüft.
+Die Bereichsstruktur prüft `tools/check-architecture.js`: Pflichtdateien, erlaubte Einträge der Bereichswurzel, Linkziele in `UEBERBLICK.md`, kein `dist/` in der Bereichswurzel, keine Ausgaben außerhalb `build/hall-of-games/` und die gepinnten bereichseigenen Workflows. Stammdateien wie `README.md`, `AGENTS.md` und `agent-rules.json` werden zentral geprüft.
 
 ### Gemeinsame Emulator-Laufzeit
 
@@ -186,7 +186,7 @@ Neue Spiele erhalten jeweils ein eigenes Paket unter `src/backend/games/<spiel-i
 
 Offene Arbeitsaufträge stehen in der [erneuerten Prompt-Sammlung](game-prompts/00_START_HIER.md). Neue Katalogspiele benötigen außerdem den gemeinsamen [News-/Newsletter-Eintrag](SPIELER-NEWS.md); fehlende Angaben stoppen den Build.
 
-Gemeinsame Verträge für Spielpakete: [Asset-Regeln](ASSET-REGELN.md), [Gewinnanimation](GEWINNANIMATION.md), [KI-Standard](KI-STANDARD.md) und [Spielerfarben](SPIELERFARBEN.md). Spielbeschreibungen einzelner Spiele mit ihren verlinkten Assetnotizen: [4-Knuddel-Gewinnt](games/4-knuddel-gewinnt.md), [8-Ball](games/8-ball.md), [Domino](games/domino.md), [Knuddelcode](games/knuddelcode.md), [Knuddelkatapult](games/knuddelkatapult.md), [Knuddelmeister](games/knuddelmeister.md), [Knuddelnetz](games/knuddelnetz.md) und [Knuno](games/knuno.md).
+Gemeinsame Verträge für Spielpakete: [Asset-Regeln](ASSET-REGELN.md), [Gewinnanimation](GEWINNANIMATION.md), [KI-Standard](KI-STANDARD.md) und [Spielerfarben](SPIELERFARBEN.md). Spielbeschreibungen einzelner Spiele mit ihren verlinkten Assetnotizen: [4-Knuddel-Gewinnt](spiele/4-knuddel-gewinnt.md), [8-Ball](spiele/8-ball.md), [Domino](spiele/domino.md), [Knuddelcode](spiele/knuddelcode.md), [Knuddelkatapult](spiele/knuddelkatapult.md), [Knuddelmeister](spiele/knuddelmeister.md), [Knuddelnetz](spiele/knuddelnetz.md) und [Knuno](spiele/knuno.md).
 
 ## Funktionsstand
 

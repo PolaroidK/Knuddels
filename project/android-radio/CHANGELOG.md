@@ -2,6 +2,8 @@
 
 ## Noch nicht veröffentlicht
 
+- Store- und Übersichtsbilder liegen unter `docs/screenshots/store/`; Aufnahme und Paketierung verwenden den neuen Ort.
+
 - `getScheduleEditorAccess` und `getModeratorEditorAccess` halten im Quellcode keine Mindestinstanz mehr bereit (`minInstances` 0 statt 1) und sparen damit rund 9,50 € im Monat. Der erste Aufruf nach einer Pause enthält einen Kaltstart von einigen Sekunden. Wirksam erst mit der nächsten beauftragten Bereitstellung der Codebase `default`.
 - Nicht mehr verwendete Weihnachtsgrafiken aus den Quellen entfernt; die Grafikdokumentation nennt den Bereichsüberblick als Verwender des Kopfbilds.
 

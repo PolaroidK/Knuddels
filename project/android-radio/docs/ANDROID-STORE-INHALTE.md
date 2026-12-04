@@ -8,7 +8,7 @@ Android und Google Play benötigen diese zusätzlichen Dateien nicht von sich au
 | --- | --- | --- | --- |
 | Änderungen | Oberster Versionsabschnitt der `CHANGELOG.md` | `generateChangelogAsset` | `assets/changelog.txt` |
 | Beschreibung | Erster Abschnitt `## Beschreibung` in `UEBERBLICK.md` | `generateDescriptionAsset` | `assets/store-description.txt` |
-| Bilder | `android/screenshots/` | `generateScreenshotAssets` | `assets/store-screenshots/` |
+| Bilder | `docs/screenshots/store/` | `generateScreenshotAssets` | `assets/store-screenshots/` |
 | Icon | `assets/icons/mischwerk-store.png` | `generateStoreIconAsset` | `assets/store-icon.png` |
 
 Die vier Tasks gehören zur Smartphone-App `:android`. Wear erhält Changelog und
@@ -27,7 +27,7 @@ Die vorhandene Aufnahme startet eine eigene unsichtbare, schreibgeschützte
 Emulatorinstanz auf Port 5582. Das persönliche Telefon wird nicht verwendet.
 `NavigationScreenshotTest` rendert die echten sechs App-Seiten über die vorhandene
 Test-Application mit synthetischen Daten. Die Bilder werden zunächst getrennt
-geprüft und dann gemeinsam nach `android/screenshots/` übernommen.
+geprüft und dann gemeinsam nach `docs/screenshots/store/` übernommen.
 WEBP-Qualität ist 90; die führende Nummer bestimmt die Reihenfolge.
 
 Aus der Bereichswurzel `project/android-radio`, in zwei getrennten Aufrufen:

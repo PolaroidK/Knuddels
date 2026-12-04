@@ -6,7 +6,7 @@ const { areaPaths } = require('../../tools/testing/paths.cjs');
 const { emulatorRoot: EMULATOR_ROOT } = require('../../tools/userapp-paths.cjs');
 const { areaRoot: AREA_ROOT, buildRoot: BUILD_ROOT } = areaPaths('hall-of-games');
 
-execFileSync(process.execPath, [path.join(__dirname, 'buildDist.js')], { cwd: AREA_ROOT, stdio: 'inherit' });
+execFileSync(process.execPath, [path.join(__dirname, 'build-dist.js')], { cwd: AREA_ROOT, stdio: 'inherit' });
 const server = path.join(EMULATOR_ROOT, 'server.js');
 if (!fs.existsSync(server)) {
   console.error('Emulator-Laufzeit fehlt: ' + server + ' (Bereich project/emulator im selben Repository).');

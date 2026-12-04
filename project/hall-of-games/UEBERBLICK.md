@@ -90,7 +90,7 @@ cd Knuddels
 git submodule update --init -- project/extern
 npm ci --ignore-scripts --prefix project/hall-of-games
 npm ci --ignore-scripts --prefix project/emulator/Emulator
-$env:HOG_BUG_RECEIVER_CONFIG = 'config/bug-receiver.example.json'
+$env:HOG_BUG_RECEIVER_CONFIG = 'tests/hilfen/bug-receiver.json'
 npm run build --prefix project/hall-of-games
 npm run check:structure --prefix project/hall-of-games
 npm test --prefix project/hall-of-games

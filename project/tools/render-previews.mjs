@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Erzeugt die gleich großen Vorschaukacheln der Stamm-README (project/assets/previews/<bereich>.jpg) aus den echten,
+// Erzeugt die gleich großen Vorschaukacheln der Stamm-README (project/<bereich>/docs/screenshots/readme-vorschau.jpg) aus den echten,
 // in den Bereichen gepflegten Aufnahmen mit synthetischen Daten. Bei geänderten Aufnahmen neu erzeugen.
 // Rendert mit dem Playwright-Stand des Bereichs browser-scripts in Microsoft Edge (headless).
 // Aufruf aus dem Repository-Stamm: node project/tools/render-previews.mjs [bereich …]
@@ -14,23 +14,23 @@ const { chromium } = require('playwright');
 
 // Anordnung: row nebeneinander, column untereinander. fit "top" zeigt bei hohen Aufnahmen den oberen Teil.
 const PREVIEWS = {
-  'hall-of-games': { images: ['project/docs/screenshots/hall-of-games-emulator.jpg'] },
-  'michasecke': { images: ['project/docs/screenshots/wohnzimmer-vorschau.png'] },
-  'only-men': { images: ['project/docs/screenshots/onlymen-entdecken-beispieldaten.png'], fit: 'top' },
-  'mischwerk': { images: ['project/assets/mischwerk-header.png', 'project/docs/screenshots/radio-harmonie-breit.png'], layout: 'column' },
+  'hall-of-games': { images: ['docs/screenshots/hall-of-games-emulator.jpg'] },
+  'michasecke': { images: ['docs/screenshots/wohnzimmer-vorschau.png'] },
+  'only-men': { images: ['docs/screenshots/onlymen-entdecken-beispieldaten.png'], fit: 'top' },
+  'mischwerk': { images: ['assets/mischwerk-header.png', 'docs/screenshots/radio-harmonie-breit.png'], layout: 'column' },
   'android-radio': {
-    images: ['project/android/screenshots/01_start.webp', 'project/android/screenshots/03_wunschbox.webp', 'project/android/screenshots/04_sendeplan.webp'],
+    images: ['docs/screenshots/store/01_start.webp', 'docs/screenshots/store/03_wunschbox.webp', 'docs/screenshots/store/04_sendeplan.webp'],
     layout: 'row',
   },
-  'live-studio': { images: ['project/docs/screenshots/live-studio-beispielbibliothek.png'] },
-  'musikredaktion': { images: ['project/docs/screenshots/musikredaktion-beispieltitel.png'] },
-  'verwaltung': { images: ['project/docs/screenshots/verwaltung-berechtigungen.png'] },
-  'emulator': { images: ['project/docs/screenshots/k-userapp-emulator-beispielchannel.png'] },
-  'mychannel-deploy': { images: ['project/docs/screenshots/dashboard-beispiel.png'] },
-  'kcode-studio': { images: ['project/docs/screenshots/kcode-studio-vorschau.png'] },
-  'quickkeys': { images: ['project/docs/screenshots/quickkeys-1.0.png'] },
-  'browser-scripts': { images: ['project/docs/screenshots/admincall-verwarnung.png'], fit: 'top' },
-  'anti-extremismus-tool': { images: ['project/docs/screenshots/kontextpruefung-beispiel.png'] },
+  'live-studio': { images: ['docs/screenshots/live-studio-beispielbibliothek.png'] },
+  'musikredaktion': { images: ['docs/screenshots/musikredaktion-beispieltitel.png'] },
+  'verwaltung': { images: ['docs/screenshots/verwaltung-berechtigungen.png'] },
+  'emulator': { images: ['docs/screenshots/k-userapp-emulator-beispielchannel.png'] },
+  'mychannel-deploy': { images: ['docs/screenshots/dashboard-beispiel.png'] },
+  'kcode-studio': { images: ['docs/screenshots/kcode-studio-vorschau.png'] },
+  'quickkeys': { images: ['docs/screenshots/quickkeys-1.0.png'] },
+  'browser-scripts': { images: ['docs/screenshots/admincall-verwarnung.png'], fit: 'top' },
+  'anti-extremismus-tool': { images: ['docs/screenshots/kontextpruefung-beispiel.png'] },
 };
 
 const requested = process.argv.slice(2);
@@ -49,8 +49,6 @@ const STYLE = `
   .top img { max-height: none; width: 620px; }
 `;
 
-const target = path.join(ROOT, 'project', 'assets', 'previews');
-fs.mkdirSync(target, { recursive: true });
 const browser = await chromium.launch({ channel: 'msedge', headless: true });
 const page = await browser.newPage({ viewport: { width: 760, height: 428 }, deviceScaleFactor: 1 });
 // Eine Datei im selben Ursprung wie die Bilder, damit Edge die lokalen Aufnahmen laden darf.
@@ -64,8 +62,10 @@ try {
     fs.writeFileSync(source, `<!doctype html><meta charset="utf-8"><style>${STYLE}</style><div class="tile ${layout} ${fit}">${tags}</div>`);
     await page.goto(pathToFileURL(source).href, { waitUntil: 'load' });
     await page.evaluate(() => Promise.all([...document.images].map(image => image.decode())));
-    await page.locator('.tile').screenshot({ path: path.join(target, `${area}.jpg`), type: 'jpeg', quality: 86 });
-    console.log(`Vorschau geschrieben: project/assets/previews/${area}.jpg`);
+    const target = path.join(ROOT, 'project', area, 'docs', 'screenshots', 'readme-vorschau.jpg');
+    fs.mkdirSync(path.dirname(target), { recursive: true });
+    await page.locator('.tile').screenshot({ path: target, type: 'jpeg', quality: 86 });
+    console.log(`Vorschau geschrieben: project/${area}/docs/screenshots/readme-vorschau.jpg`);
   }
 } finally {
   await browser.close();

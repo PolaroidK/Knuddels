@@ -46,7 +46,7 @@ fremde Hände bleiben bis zum Aufdecken ausschließlich serverseitig.
 
 ## Neuerzeugung
 
-`tools/card-deck/` enthält `buildCardDeck.py` und `acc.py` als
+`tools/card-deck/` enthält `build_card_deck.py` und `acc.py` als
 nachvollziehbare Quellwerkzeuge. Für eine erneute Generierung ist Pillow
 erforderlich. `CARD_DECK_TEMPLATE_DIR` kann auf den Ordner mit den Knuddel-
 Vorlagen zeigen; ohne Variable wird der lokale Vorlagenordner auf dem Desktop

@@ -21,6 +21,8 @@
     "check:repository": "node scripts/check-repository.cjs",
     "test:artifacts": "node --test ../tools/cleanup-artifacts.test.cjs",
     "test:errors": "node scripts/test-user-errors.js",
+    "test:local-migration": "node --test tests/local-migration.test.cjs",
+    "prestart": "node scripts/migrate-local.cjs",
     "start": "electron .",
     "screenshots": "node scripts/studio-preview.cjs --screenshots",
     "test:live-info": "node --test scripts/test-live-info-service.cjs",

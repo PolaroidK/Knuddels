@@ -19,3 +19,5 @@ npm run screenshots
 ## Kopfbanner und Symbol
 
 Das Kopfbanner des Bereichsüberblicks (`assets/readme-header.png`) wird mit `pwsh -File scripts/New-ReadmeHeader.ps1` aus dem bestehenden Radio-Emblem erzeugt. Das versionierte Windows-Symbol `assets/radio.ico` entsteht zur Ressourcenpflege mit `python scripts/prepare-app-icon.py` (Pillow 12.3.0) aus demselben Emblem; reguläre Builds verwenden die versionierte Datei.
+
+Die Vorschaukachel der Stamm-README wird aus den Bereichsaufnahmen mit `node project/tools/render-previews.mjs live-studio` im Repository-Stamm erzeugt und unter `docs/screenshots/readme-vorschau.jpg` abgelegt.

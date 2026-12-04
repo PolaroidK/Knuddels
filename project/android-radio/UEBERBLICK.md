@@ -21,9 +21,9 @@ Frisch im unsichtbaren Android-Emulator aufgenommen – mit echten App-Oberfläc
 und künstlichen Beispieldaten.
 
 <p align="center">
-  <a href="android/screenshots/01_start.webp"><img src="android/screenshots/01_start.webp" alt="Startseite mit kompaktem Player, Timer und MischWerk-Bühne" width="200"></a>
-  <a href="android/screenshots/03_wunschbox.webp"><img src="android/screenshots/03_wunschbox.webp" alt="Geöffnete Wunschbox mit Interpret, Titel und optionalem Namen" width="200"></a>
-  <a href="android/screenshots/04_sendeplan.webp"><img src="android/screenshots/04_sendeplan.webp" alt="Sendeplan mit Tagesnavigation und gemeinsamer Programmübersicht" width="200"></a>
+  <a href="docs/screenshots/store/01_start.webp"><img src="docs/screenshots/store/01_start.webp" alt="Startseite mit kompaktem Player, Timer und MischWerk-Bühne" width="200"></a>
+  <a href="docs/screenshots/store/03_wunschbox.webp"><img src="docs/screenshots/store/03_wunschbox.webp" alt="Geöffnete Wunschbox mit Interpret, Titel und optionalem Namen" width="200"></a>
+  <a href="docs/screenshots/store/04_sendeplan.webp"><img src="docs/screenshots/store/04_sendeplan.webp" alt="Sendeplan mit Tagesnavigation und gemeinsamer Programmübersicht" width="200"></a>
 </p>
 
 <p align="center"><sub>Startseite · Wunschbox · Sendeplan — Bilder zum Vergrößern anklicken.</sub></p>
@@ -32,9 +32,9 @@ und künstlichen Beispieldaten.
 <summary><strong>Team, Historie und Chartstürmer ansehen</strong></summary>
 
 <p align="center">
-  <a href="android/screenshots/02_team.webp"><img src="android/screenshots/02_team.webp" alt="Teamseite mit synthetischen Moderationsprofilen" width="200"></a>
-  <a href="android/screenshots/05_historie.webp"><img src="android/screenshots/05_historie.webp" alt="Titelhistorie mit Uhrzeit, Titel und Interpret" width="200"></a>
-  <a href="android/screenshots/06_chartstuermer.webp"><img src="android/screenshots/06_chartstuermer.webp" alt="Hörercharts mit Songbewertung über Sterne" width="200"></a>
+  <a href="docs/screenshots/store/02_team.webp"><img src="docs/screenshots/store/02_team.webp" alt="Teamseite mit synthetischen Moderationsprofilen" width="200"></a>
+  <a href="docs/screenshots/store/05_historie.webp"><img src="docs/screenshots/store/05_historie.webp" alt="Titelhistorie mit Uhrzeit, Titel und Interpret" width="200"></a>
+  <a href="docs/screenshots/store/06_chartstuermer.webp"><img src="docs/screenshots/store/06_chartstuermer.webp" alt="Hörercharts mit Songbewertung über Sterne" width="200"></a>
 </p>
 
 [Weitere Ansichten und Aufnahmewege](docs/VORSCHAU.md)

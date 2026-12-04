@@ -38,3 +38,5 @@ werden `docs/screenshots/musikredaktion-beispieltitel.png` und
 Bilder erneut erzeugen und auf lesbare Inhalte sowie private Daten prüfen.
 Der Renderweg erzeugt PNG-Dateien mit 96 DPI; Schrift und Darstellung hängen
 von Windows ab. Ein interaktiver Zugriff auf den Desktop ist nicht nötig.
+
+Die Vorschaukachel der Stamm-README wird aus den Bereichsaufnahmen mit `node project/tools/render-previews.mjs musikredaktion` im Repository-Stamm erzeugt und unter `docs/screenshots/readme-vorschau.jpg` abgelegt.

@@ -14,7 +14,7 @@
     "dev": "npm run emulator",
     "emulator": "npm run build && node tools/start-emulator.js",
     "sync:upload": "npm run build",
-    "ftp:upload": "powershell -NoProfile -ExecutionPolicy Bypass -File ./tools/upload-ftp.ps1",
+    "ftp:upload": "powershell -NoProfile -ExecutionPolicy Bypass -File ./tools/Publish-Ftp.ps1",
     "capture:preview": "node tools/capture-preview.js"
   },
   "license": "UNLICENSED",

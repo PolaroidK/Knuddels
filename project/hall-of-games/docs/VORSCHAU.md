@@ -35,3 +35,5 @@ Der Aufnahmeweg enthält keine privaten Zugangsdaten, produktiven Nachrichten, F
 ## Beobachtete Emulatorgrenze
 
 Bei 1280 × 800 lag im separaten Knuddelkästchen-Popup die Aufgabe-Schaltfläche außerhalb des sichtbaren Mausbereichs. Sie war per Tastatur mit **Enter** erreichbar; Bestätigung, genau eine Ergebnisszene und Rückkehr zur Lobby funktionierten. Die Ergebnisansicht wurde zusätzlich bei 1440 × 900 geprüft. Dieser Befund betrifft die beobachtete Emulatoransicht und belegt keinen Fehler oder Erfolg auf echten Knuddels-Geräten.
+
+Die Vorschaukachel der Stamm-README wird aus den Bereichsaufnahmen mit `node project/tools/render-previews.mjs hall-of-games` im Repository-Stamm erzeugt und unter `docs/screenshots/readme-vorschau.jpg` abgelegt.

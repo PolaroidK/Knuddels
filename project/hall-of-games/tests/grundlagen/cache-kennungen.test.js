@@ -3,8 +3,8 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const { cacheRevisions } = require('../../tools/cacheRevisions');
-const packages = require('../../config/game-packages');
+const { cacheRevisions } = require('../../tools/cache-revisions');
+const packages = require('../../contracts/game-packages');
 
 const root = path.resolve(__dirname, '../../src');
 function sources(folder, scope) {

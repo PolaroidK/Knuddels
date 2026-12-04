@@ -42,9 +42,9 @@ function prepare(area, { productive = true, checks = CHECKS } = {}) {
   const packageRoot = path.join(areaRoot, definition.package ?? '');
   const metadata = versionOf(area);
   if (area === 'hall-of-games' && productive) {
-    const { loadBugReceiver } = require(path.join(areaRoot, 'tools', 'bugReceiverConfig.js'));
+    const { loadBugReceiver } = require(path.join(areaRoot, 'tools', 'bug-receiver-config.js'));
     const receiver = loadBugReceiver(areaRoot);
-    const example = JSON.parse(fs.readFileSync(path.join(areaRoot, 'config', 'bug-receiver.example.json'), 'utf8'));
+    const example = JSON.parse(fs.readFileSync(path.join(areaRoot, 'tests', 'fixtures', 'bug-receiver.json'), 'utf8'));
     if (receiver.url === String(example.workerUrl).replace(/\/$/, '') || receiver.token === example.submitToken) throw new Error('Synthetische Empfängerdaten dürfen nicht produktiv bereitgestellt werden.');
   }
   const run = script => execSync('npm run ' + script, { cwd: packageRoot, stdio: 'inherit', env: process.env });

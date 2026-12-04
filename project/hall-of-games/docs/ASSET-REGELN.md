@@ -1,6 +1,6 @@
 # Asset-Regeln
 
-Wiederverwendbare Assets liegen zentral unter `src/client/assets/`. Spiele referenzieren diese Dateien und legen keine Kopien an. Die verbindliche Zuordnung zu den einzelnen Spielpaketen steht ausschließlich in `config/game-packages.js`; daraus leitet der Build Assetprüfung und Cache-Revisionen ab.
+Wiederverwendbare Assets liegen zentral unter `src/client/assets/`. Spiele referenzieren diese Dateien und legen keine Kopien an. Die verbindliche Zuordnung zu den einzelnen Spielpaketen steht ausschließlich in `contracts/game-packages.js`; daraus leitet der Build Assetprüfung und Cache-Revisionen ab.
 
 | Art | Verbindlicher Ort | Nicht erlaubt |
 | --- | --- | --- |

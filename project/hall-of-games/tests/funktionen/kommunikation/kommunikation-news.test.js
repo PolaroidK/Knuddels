@@ -1,7 +1,7 @@
 // Spieler-News, /new und Newsletter: neue Spiele werden zwingend angekündigt, genau einmal vorgestellt und nur an passende Abos versendet.
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { compilePlayerNews } = require('../../../tools/buildPlayerNews');
+const { compilePlayerNews } = require('../../../tools/build-player-news');
 const { readPlayerNewsSource } = require('../../hilfen/player-news');
 const { loadBackend } = require('../../hilfen/backend');
 
@@ -12,7 +12,7 @@ function story(id, day) {
 }
 
 test('neue Spielpakete ohne vollständige, spielerrelevante Ankündigung blockieren den Build; der historische Bestand bleibt eingefroren', () => {
-  const config = require('../../../config/player-news');
+  const config = require('../../../contracts/player-news');
   assert.equal(config.legacyPackages.length, 28, 'Den Bestand vom 31.10.2026 nicht um neue Pakete erweitern.');
   const packages = { shared: {}, old: {}, fresh: {} }, base = { legacyPackages: ['old'] };
   const variant = change => { const entry = story('fresh', 31); change(entry); return { ...base, releases: [entry] }; };

@@ -2,10 +2,10 @@
 // Dünner CLI-Einstieg für reproduzierbare KI-Duelle.
 'use strict';
 
-const adapters = require('./aiDuel/AiDuelAdapters');
-const random = require('./aiDuel/AiDuelRandom');
-const runner = require('./aiDuel/AiDuelRunner');
-const report = require('./aiDuel/AiDuelReport');
+const adapters = require('./ai-duel/ai-duel-adapters');
+const random = require('./ai-duel/ai-duel-random');
+const runner = require('./ai-duel/ai-duel-runner');
+const report = require('./ai-duel/ai-duel-report');
 
 function usage() { console.error('Aufruf: node tools/ai-duel.js <spiel> <stufe-a> <stufe-b> <anzahl> [seed] [--time-scale=<faktor>] [--min-score=<wert>]\nVerfügbar: ' + adapters.ids().join(', ')); }
 function option(args, name, fallback) { const value = args.find((entry) => entry.indexOf(name + '=') === 0); return value ? Number(value.slice(name.length + 1)) : fallback; }

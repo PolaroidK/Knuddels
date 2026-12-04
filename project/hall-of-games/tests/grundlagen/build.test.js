@@ -36,14 +36,14 @@ function fixtureBuild(root) { return path.resolve(root, '../../build/hall-of-gam
 function fixture(t) {
   const repositoryFixture = tempDir('hall-of-games', { t, prefix: 'build-' });
   const root = path.join(repositoryFixture, 'project', 'hall-of-games');
-  ['buildDist.js', 'cacheRevisions.js', 'buildPlayerNews.js', 'bugReceiverConfig.js', 'distInspection.js', 'buildReleaseMetadata.js'].forEach((file) => {
+  ['build-dist.js', 'cache-revisions.js', 'build-player-news.js', 'bug-receiver-config.js', 'dist-inspection.js', 'build-release-metadata.js'].forEach((file) => {
     write(root, 'tools/' + file, fs.readFileSync(path.join(repository, 'tools', file)));
   });
   // Der Build bildet seine Ablageorte über den gemeinsamen Pfadhelfer relativ zum Fixture-Stamm.
   write(repositoryFixture, 'project/tools/testing/paths.cjs', fs.readFileSync(path.join(repositoryRoot, 'project/tools/testing/paths.cjs')));
   write(root, 'package.json', JSON.stringify({ version: '1.0', buildNumber: 1 }));
   write(root, 'src/backend/core/HogNamespace.js', "var HOG = { version: '1.0', buildNumber: 1 };\n");
-  write(root, 'config/game-packages.js', 'module.exports = { sample: {} };');
+  write(root, 'contracts/game-packages.js', 'module.exports = { sample: {} };');
   write(root, 'src/backend/main.js', 'var App = {};\n');
   write(root, 'src/backend/app.config', 'appName = HOG\nappVersion = 1.0\nautoUpdate = false\n// Eigene Buildnummer: 1 (Test)\n');
   write(root, 'src/backend/core/HogAssetRevision.js', 'var HOG_ASSET_REVISION = "development";\n');
@@ -58,7 +58,7 @@ function build(root, values = {}, args = []) {
   const env = { ...process.env, CI: 'true', USERPROFILE: path.join(root, 'leeres-Profil') };
   delete env.HOG_BUG_RECEIVER_CONFIG;
   delete env.HOG_BUG_RECEIVER_JSON;
-  const result = spawnSync(process.execPath, ['tools/buildDist.js', ...args], {
+  const result = spawnSync(process.execPath, ['tools/build-dist.js', ...args], {
     cwd: root, env: { ...env, ...values }, encoding: 'utf8'
   });
   const output = result.stdout + result.stderr;

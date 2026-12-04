@@ -11,3 +11,5 @@ Das Werkzeug startet die vorhandene WPF-Prüfanwendung mit `--screenshot-output`
 Die WPF-Darstellung einschließlich des tatsächlichen Hintergrunds wird mit 1230 × 900 Bildpunkten bei 96 DPI zunächst als PNG unter `build/anti-extremismus-tool/preview-*` gerendert. Erst nach erfolgreicher vollständiger Aufnahme und PNG-Prüfung ersetzt der Helfer `docs/screenshots/kontextpruefung-beispiel.png`; das alte Bild wird direkt gelöscht. Dieses Bild ist die einzige versionierte Aufnahme des Bereichs und die Vorschau in `UEBERBLICK.md`; keine Prüfbildsammlungen oder Prüfberichte versionieren.
 
 Das Bild belegt die Darstellung des synthetischen Prüffalls. Es ersetzt weder eine fachliche Katalogabnahme noch die Prüfung von produktivem UAC, Autostart, realem F7 oder sämtlichen DPI-Konfigurationen. Keine Bilder vom aktiven Desktop und keine persönlichen Chats oder Wissensdateien übernehmen.
+
+Die Vorschaukachel der Stamm-README wird aus den Bereichsaufnahmen mit `node project/tools/render-previews.mjs anti-extremismus-tool` im Repository-Stamm erzeugt und unter `docs/screenshots/readme-vorschau.jpg` abgelegt.

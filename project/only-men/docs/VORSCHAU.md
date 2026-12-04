@@ -47,3 +47,5 @@ Aufnahmeausgaben nach Abschluss direkt löschen. Der Workflow
 `only-men-check.yml` erzeugt dieselbe Vorschau als Funktionsprüfung, überschreibt jedoch
 keine Quellen und lädt keine Actions-Artefakte hoch. Die isolierte Aufnahme belegt keine Abnahme
 im echten Knuddels-Client.
+
+Die Vorschaukachel der Stamm-README wird aus den Bereichsaufnahmen mit `node project/tools/render-previews.mjs only-men` im Repository-Stamm erzeugt und unter `docs/screenshots/readme-vorschau.jpg` abgelegt.

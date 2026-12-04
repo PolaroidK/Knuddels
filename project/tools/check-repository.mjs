@@ -169,7 +169,7 @@ const OVERVIEW = ['Vorschau', 'Funktionen', 'Voraussetzungen und Installation', 
 // Technisch benötigter Abschnitt: Der Gradle-Task generateDescriptionAsset liest ihn als Store-Beschreibung.
 const OVERVIEW_EXTRA = { 'android-radio': ['Beschreibung'] };
 // Fachdokumente je Objekt mit stabiler Kennung.
-const DOC_FOLDERS = new Set(['screenshots', 'games', 'game-prompts']);
+const DOC_FOLDERS = new Set(['screenshots', 'spiele', 'game-prompts']);
 for (const area of areas) {
   const docs = `project/${area}/docs/`;
   if (!tracked.has(`${docs}ENTWICKLUNG.md`)) fail(`${docs}ENTWICKLUNG.md fehlt oder ist nicht im Bestand.`);

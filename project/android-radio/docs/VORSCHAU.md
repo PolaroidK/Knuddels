@@ -45,3 +45,5 @@ Funktionstests prüfen die normale Darstellung. Der Wear-Prüfweg verwendet den 
 installierten Emulator unterstützten `swiftshader`-Renderer und 2 GB RAM. Die
 synthetischen Wear-Tests steuern die Animationsuhr auch bei gestopptem Audio, da
 die Goldreflexe unabhängig von der Wiedergabe laufen.
+
+Die Vorschaukachel der Stamm-README wird aus den Bereichsaufnahmen mit `node project/tools/render-previews.mjs android-radio` im Repository-Stamm erzeugt und unter `docs/screenshots/readme-vorschau.jpg` abgelegt.

@@ -31,3 +31,5 @@ im Repository-Stamm. Zuerst visuell prüfen, dann die bisherige versionierte Vor
 sicher ersetzen. Entbehrliche Bilder und isolierte Testdaten werden direkt
 gelöscht. Die Aufnahme bestätigt gebauten Client und simulierte
 Verbindung, keine native Knuddels- oder Geräteabnahme.
+
+Die Vorschaukachel der Stamm-README wird aus den Bereichsaufnahmen mit `node project/tools/render-previews.mjs michasecke` im Repository-Stamm erzeugt und unter `docs/screenshots/readme-vorschau.jpg` abgelegt.

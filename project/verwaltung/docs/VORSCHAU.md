@@ -20,3 +20,5 @@ Die Anmeldung wird mit 460 Pixel Breite und ihrer tatsächlich benötigten Inhal
 ![Knuddels-Zuordnung für die Wunschregie mit synthetischem Nick](screenshots/verwaltung-wunschregie.png)
 
 ![Konto anlegen ohne Arbeitsrechte](screenshots/verwaltung-konto-anlegen.png)
+
+Die Vorschaukachel der Stamm-README wird aus den Bereichsaufnahmen mit `node project/tools/render-previews.mjs verwaltung` im Repository-Stamm erzeugt und unter `docs/screenshots/readme-vorschau.jpg` abgelegt.

@@ -30,3 +30,5 @@ nicht ausgeführt. Die Fenster bleiben außerhalb des Desktops; PNGs entstehen
 direkt aus ihren Visuals mit neutralen Beispielpfaden. Nach Sichtprüfung werden
 `profile.png` und `zuordnung.png` als `profile-beispiel.png` und
 `zuordnung-beispiel.png` unter `docs/screenshots/` des Bereichs übernommen.
+
+Die Vorschaukachel der Stamm-README wird aus den Bereichsaufnahmen mit `node project/tools/render-previews.mjs mychannel-deploy` im Repository-Stamm erzeugt und unter `docs/screenshots/readme-vorschau.jpg` abgelegt.

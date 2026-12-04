@@ -4,7 +4,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const { tempDir } = require('../../../../tools/testing/paths.cjs');
-const { loadBugReceiver } = require('../../../tools/bugReceiverConfig');
+const { loadBugReceiver } = require('../../../tools/bug-receiver-config');
 
 const config = { workerUrl: 'https://config-test.workers.dev/', submitToken: 'config-test-'.repeat(4), pollToken: 'nicht-ausliefern' };
 
@@ -22,11 +22,22 @@ test('gültige Quellen liefern nur Adresse und Sendeschlüssel; lokale Einrichtu
   assert.deepEqual(loadBugReceiver(root, { HOG_BUG_RECEIVER_CONFIG: '.local/Verbindung mit Leerzeichen.json' }), expected);
   assert.deepEqual(loadBugReceiver(root, { CI: 'true', HOG_BUG_RECEIVER_CONFIG: file }), expected);
 
-  const profile = path.join(root, 'Benutzerprofil');
+  const sandbox = tempDir('hall-of-games', { t, prefix: 'bug-migration-' });
+  const area = path.join(sandbox, 'project', 'hall-of-games');
+  const profile = path.join(sandbox, 'Benutzerprofil');
+  const destination = path.join(sandbox, '.local', 'hall-of-games', 'bug-receiver.json');
   write(profile, 'Desktop/Hall of Games Bug-Meldungen/Verbindung/poller-config.json');
-  assert.equal(loadBugReceiver(root, { USERPROFILE: profile }).token, config.submitToken);
-  write(root, '.local/bug-receiver.json', '﻿' + JSON.stringify({ ...config, submitToken: 'lokaler-test-'.repeat(4) }, null, 2).replace(/\n/g, '\r\n'));
-  assert.equal(loadBugReceiver(root, { USERPROFILE: profile }).token, 'lokaler-test-'.repeat(4), 'BOM und CRLF werden gelesen.');
+  write(area, 'tests/hilfen/bug-receiver.json');
+  assert.equal(loadBugReceiver(area, { USERPROFILE: profile }).token, config.submitToken);
+  assert.ok(fs.existsSync(destination), 'Die alte Desktop-Konfiguration wird übernommen.');
+  assert.ok(fs.existsSync(destination + '.example'), 'Das sichere Beispiel liegt neben der lokalen Konfiguration.');
+  write(area, '.local/bug-receiver.json', JSON.stringify({ ...config, submitToken: 'lokaler-test-'.repeat(4) }));
+  assert.equal(loadBugReceiver(area, { USERPROFILE: profile }).token, config.submitToken, 'Das Ziel wird nicht überschrieben.');
+  fs.unlinkSync(destination);
+  assert.equal(loadBugReceiver(area, { USERPROFILE: profile }).token, 'lokaler-test-'.repeat(4), 'Der Bereichsbestand hat Vorrang vor dem Desktop.');
+  assert.ok(fs.existsSync(path.join(area, '.local', 'bug-receiver.json')), 'Die alte Konfiguration bleibt erhalten.');
+  fs.writeFileSync(destination, '\uFEFF' + JSON.stringify(config, null, 2).replace(/\n/g, '\r\n'));
+  assert.equal(loadBugReceiver(area, { USERPROFILE: profile }).token, config.submitToken, 'BOM und CRLF werden gelesen.');
   assert.throws(() => loadBugReceiver(root, { CI: 'true', USERPROFILE: profile }), /Konfiguration fehlt/, 'CI verlangt explizite Konfiguration.');
 });
 

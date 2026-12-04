@@ -33,3 +33,5 @@ Dateien werden direkt gelöscht. Nach sichtbaren
 Die Vorschau belegt diesen konkreten Ansichtsstand. Andere DPI-Stufen,
 produktive Hotkeys, native Dialoge, Autostart-Aufgaben und das echte Zielprogramm
 bleiben davon getrennte Abnahmen.
+
+Die Vorschaukachel der Stamm-README wird aus den Bereichsaufnahmen mit `node project/tools/render-previews.mjs quickkeys` im Repository-Stamm erzeugt und unter `docs/screenshots/readme-vorschau.jpg` abgelegt.

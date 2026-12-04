@@ -25,3 +25,5 @@ Die Aufnahme belegt diesen konkreten Zustand. Sie ersetzt keine Abnahme
 anderer DPI-Stufen, nativer Dialoge, Zwischenablage oder der Anzeige im
 tatsächlichen Knuddels-Client. Nach sichtbaren Änderungen Aufnahme erneuern
 und das Bild auf lesbare, vollständige Bereiche prüfen.
+
+Die Vorschaukachel der Stamm-README wird aus den Bereichsaufnahmen mit `node project/tools/render-previews.mjs kcode-studio` im Repository-Stamm erzeugt und unter `docs/screenshots/readme-vorschau.jpg` abgelegt.

@@ -6,6 +6,8 @@ const { areaPaths } = require('../../tools/testing/paths.cjs');
 const { emulatorRoot: EMULATOR } = require('../../tools/userapp-paths.cjs');
 const { areaRoot: AREA, buildRoot: BUILD, distRoot: DIST } = areaPaths('only-men');
 const server = path.join(EMULATOR, 'server.js');
+const { migrateLocal } = require('./migrate-local.cjs');
+migrateLocal(path.join(AREA, '.local'), path.resolve(AREA, '..', '..', '.local', 'only-men'));
 if (!fs.existsSync(server) || !fs.existsSync(path.join(EMULATOR, 'node_modules'))) {
   console.error('Emulator-Laufzeit fehlt oder ist nicht installiert: npm ci --ignore-scripts --prefix ' +
     path.relative(AREA, EMULATOR).split(path.sep).join('/') + ' (in der Bereichswurzel project/only-men ausführen).');

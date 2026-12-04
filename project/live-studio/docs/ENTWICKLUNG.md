@@ -254,3 +254,5 @@ Jede Wunschzeile trennt Titel, Herkunft/Wunschsteller und Status/Bedienung in dr
 „Annehmen“, „Vorbereitung“ und „Gespielt“ stehen passend zum bestätigten Zustand mit Icons direkt beim Wunsch. Bestätigungen und Fehler bleiben dort. Lokale Erkennung ersetzt keinen Firebase-Beleg; historische laufende und entfernte Wünsche werden nicht automatisch als gespielt behandelt. Kontowechsel und entfernte Wünsche verwerfen den vorherigen Anzeigestand. [WUNSCHREGIE.md](WUNSCHREGIE.md) beschreibt den gemeinsamen Regievertrag.
 
 Zusätzliche gezielte Prüfungen decken kurze Tippfehlertitel, die bestätigte Aufnahmeauswahl und die weiterhin sichtbaren Interpreten bei langen Decktiteln ab.
+
+Lokale Altbestände aus `.build/` und `build-local/` werden beim ersten Quellstart nach `.local/live-studio/` im Repository-Stamm verschoben. Besteht das jeweilige Ziel bereits, wird nichts überschrieben; die alte Serverkonfiguration ist keine Profilquelle.

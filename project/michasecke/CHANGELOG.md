@@ -2,6 +2,8 @@
 
 ## Noch nicht veröffentlicht
 
+- Die FTP-Werkzeuge tragen einheitliche PowerShell-Namen; Aufrufe und Entwicklungsanleitung sind angepasst.
+
 - Die Bereichswurzel `project/michasecke` ist zugleich das npm-Paket; die innere Ebene `project/` entfällt. Der Testplan liegt als `testplan.json` in der Bereichswurzel, die npm-Version lautet wie die App-Version 1.1, und die Prüfung läuft im Workflow `michasecke-check.yml`.
 - Die Tests folgen dem gemeinsamen Testmodell (`project/docs/TESTEN.md`): Grundlagen (Versionstor, Updates, Build, Speichern, Rechte) und ein App-Grundtest mit Kaffee-Aktion und Neustart laufen bei jedem Prüflauf, Funktionstests für Wohnzimmer, Oberfläche und FTP-Werkzeuge nur bei Änderung. Spiegeltests je Use Case, Quelltext-Regex-Tests und Doppelungen sind entfallen; eigener Testläufer, Syntaxprüfung je Datei sowie eigene Pfad- und Löschhelfer sind durch die gemeinsamen Werkzeuge ersetzt. Vorschau und Transportarchiv laufen nicht mehr bei jedem Push.
 
