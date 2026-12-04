@@ -1,5 +1,9 @@
 # Änderungen
 
+## Noch nicht veröffentlicht
+
+- Die mitinstallierten Lizenztexte der .NET- und Windows-Desktop-Laufzeit 10.0.14 stammen aus `licenses/` statt direkt aus den NuGet-Paketen; der Publish prüft, dass sie den gebündelten Runtime-Packs entsprechen. Neu: `THIRD_PARTY_NOTICES.md`.
+
 ## Version 1.1 – 4. Dezember 2026
 
 - Der Installer ist jetzt ein Windows-Installationspaket `KCode-Studio-<Version>.msi` (WiX-Projekt `installer/KCodeStudio.Installer.wixproj`, gebaut über NuGet ohne lokal installierten Installer-Compiler) statt des Inno-Setups `KCode-Studio-Setup.exe`. Es installiert immer für alle Benutzer, ersetzt bei Updates die vorhandene Installation (MajorUpgrade) und legt einen Startmenü-Eintrag an; die optionale Desktop-Verknüpfung und der Startknopf am Ende des Setups entfallen.

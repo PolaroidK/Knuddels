@@ -14,6 +14,13 @@ const packagedServer = path.join(packagedApp, 'server.js');
 const runtimeDataRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'knuddels-emulator-release-data-'));
 const exampleApp = path.join(runtimeDataRoot, 'Projekt mit Leerzeichen', 'dist');
 
+// Die von electron-builder mitgelieferten Electron-Lizenztexte entsprechen licenses/ (Zeilenenden normalisiert).
+const packagedProgram = path.join(packagedApp, '..', '..');
+for (const [packaged, licenseFile] of [['LICENSE.electron.txt', 'electron-LICENSE.txt'], ['LICENSES.chromium.html', 'electron-LICENSES.chromium.html']]) {
+    const read = file => fs.readFileSync(file, 'utf8').replace(/\r\n/g, '\n');
+    assert.strictEqual(read(path.join(packagedProgram, packaged)), read(path.join(emulatorRoot, '..', 'licenses', licenseFile)), packaged + ' weicht von licenses/' + licenseFile + ' ab.');
+}
+
 function freePort() {
     return new Promise(function(resolve) {
         const listener = net.createServer();

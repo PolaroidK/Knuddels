@@ -135,7 +135,7 @@ def verify_configured_backup(local_config=None, password=None):
         require(local_config or os.environ.get('GITHUB_ACTIONS') != 'true',
                 'Das Secret ANDROID_SIGNING_BACKUP_BASE64 fehlt.')
         require(backup.is_file(), 'Die lokale verschlüsselte Signiersicherung fehlt.')
-        return verify(backup, local_config, backup_password=password)
+        return verify(backup, local_config, backup_password=password, certificate_path=Path(__file__).with_name('certificate.sha256'))
     data = base64.b64decode(encoded, validate=True)
     require(data, 'Die verschlüsselte Signiersicherung ist leer.')
     with tempfile.TemporaryDirectory(prefix='signing-backup-') as temporary:

@@ -11,7 +11,7 @@ foreach($name in @('UEBERBLICK.md','CHANGELOG.md','LICENSE','Directory.Build.pro
     if(-not (Test-Path -LiteralPath (Join-Path $area $name) -PathType Leaf)) { throw "Erforderliche Datei fehlt: $name" }
 }
 # Bestehende Restschuld: Quellen, Projekt und Buildskript liegen direkt in der Bereichswurzel (benannte Abweichung).
-$allowed=@('UEBERBLICK.md','CHANGELOG.md','LICENSE','THIRD_PARTY_NOTICES.md','.gitignore','global.json','NuGet.Config','Directory.Build.props','testplan.json','KCodeStudio.csproj','build.ps1','assets','docs','installer','tests','tools')
+$allowed=@('UEBERBLICK.md','CHANGELOG.md','LICENSE','THIRD_PARTY_NOTICES.md','.gitignore','global.json','NuGet.Config','Directory.Build.props','testplan.json','KCodeStudio.csproj','build.ps1','assets','docs','installer','licenses','tests','tools')
 $unexpected=@(Get-ChildItem -LiteralPath $area -Force | Where-Object { $_.Name -notin $allowed -and $_.Name -notlike '*.cs' })
 if($unexpected.Count) { throw "Unzulässige Einträge in der Bereichswurzel: $(($unexpected | ForEach-Object Name) -join ', ')" }
 $forbidden=@(Get-ChildItem -LiteralPath $area -Force -Recurse | Where-Object { $_.Name -match '^(?i)(readme(\..+)?|agents(\..+)?|agents?-rules\.json|\.github)$' })

@@ -23,9 +23,9 @@ try {
     $expected=[ordered]@{
         'KnuddelsQuickKeys.exe'=(Join-Path $publish 'KnuddelsQuickKeys.exe')
         'Set-AutostartTask.ps1'=(Join-Path $root 'installer/Set-AutostartTask.ps1')
-        'dotnet-LICENSE.TXT'=(Join-Path $publish 'dotnet-LICENSE.TXT')
-        'dotnet-THIRD-PARTY-NOTICES.TXT'=(Join-Path $publish 'dotnet-THIRD-PARTY-NOTICES.TXT')
-        'windowsdesktop-LICENSE.txt'=(Join-Path $publish 'windowsdesktop-LICENSE.txt')
+        'dotnet-LICENSE.TXT'=(Join-Path $root 'licenses/dotnet-LICENSE.txt')
+        'dotnet-THIRD-PARTY-NOTICES.TXT'=(Join-Path $root 'licenses/dotnet-ThirdPartyNotices.txt')
+        'windowsdesktop-LICENSE.txt'=(Join-Path $root 'licenses/windowsdesktop-LICENSE.txt')
     }
     $actual=@(Get-ChildItem -LiteralPath $output -File -Recurse | Where-Object FullName -ne (Join-Path $output ([IO.Path]::GetFileName($msi))))
     if($actual.Count -ne $expected.Count -or @($actual | Where-Object DirectoryName -ne ([IO.Path]::GetFullPath($app))).Count) { throw 'Unerwarteter installierbarer Paketinhalt.' }

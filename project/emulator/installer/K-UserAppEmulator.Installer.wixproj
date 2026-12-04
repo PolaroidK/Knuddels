@@ -12,7 +12,7 @@
     <AreaDir>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..'))\</AreaDir>
     <EmulatorDir>$(AreaDir)Emulator\</EmulatorDir>
     <AppDir>$([System.IO.Path]::GetFullPath('$(AreaDir)..\..\build\emulator\desktop-package\win-unpacked'))\</AppDir>
-    <DefineConstants>ProductVersion=$(Version);ProductName=$(Product);Manufacturer=$(Company);AppDir=$(AppDir);EmulatorDir=$(EmulatorDir)</DefineConstants>
+    <DefineConstants>ProductVersion=$(Version);ProductName=$(Product);Manufacturer=$(Company);AppDir=$(AppDir);EmulatorDir=$(EmulatorDir);AreaDir=$(AreaDir)</DefineConstants>
   </PropertyGroup>
   <!-- Die Anwendung behält ihre eigene Version aus package.json; die Paketversion kommt aus $(Version). -->
   <Target Name="BuildApplication" BeforeTargets="CoreCompile">

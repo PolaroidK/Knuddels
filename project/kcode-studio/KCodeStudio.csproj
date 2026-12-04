@@ -16,16 +16,26 @@
   <ItemGroup>
     <Compile Remove="tests\**\*.cs" />
   </ItemGroup>
-  <!-- Eigenständige Veröffentlichung (Installer): Lizenz- und Drittherstellerhinweise der tatsächlich gebündelten
-       Laufzeitpakete liegen neben der EXE und werden mitinstalliert. -->
+  <!-- Eigenständige Veröffentlichung (Installer): Die Lizenz- und Drittherstellerhinweise der gebündelten .NET- und
+       Windows-Desktop-Laufzeit stammen allein aus licenses/ und liegen neben der EXE; vorher wird geprüft, dass
+       licenses/ den Texten der tatsächlich aufgelösten Runtime-Packs entspricht (Zeilenenden ausgenommen). -->
   <Target Name="CopyRuntimeLicenses" AfterTargets="Publish" Condition="'$(SelfContained)' == 'true'">
     <ItemGroup>
       <KCodeNetCorePack Include="@(ResolvedRuntimePack)" Condition="'%(Identity)' == 'Microsoft.NETCore.App.Runtime.$(RuntimeIdentifier)'" />
       <KCodeDesktopPack Include="@(ResolvedRuntimePack)" Condition="'%(Identity)' == 'Microsoft.WindowsDesktop.App.Runtime.$(RuntimeIdentifier)'" />
     </ItemGroup>
-    <Error Condition="'@(KCodeNetCorePack)' == '' or '@(KCodeDesktopPack)' == ''" Text="Gebündelte Runtime-Packs für die Lizenztexte fehlen." />
-    <Copy SourceFiles="@(KCodeNetCorePack->'%(PackageDirectory)\LICENSE.TXT')" DestinationFiles="$(PublishDir)dotnet-LICENSE.TXT" />
-    <Copy SourceFiles="@(KCodeNetCorePack->'%(PackageDirectory)\THIRD-PARTY-NOTICES.TXT')" DestinationFiles="$(PublishDir)dotnet-THIRD-PARTY-NOTICES.TXT" />
-    <Copy SourceFiles="@(KCodeDesktopPack->'%(PackageDirectory)\LICENSE')" DestinationFiles="$(PublishDir)windowsdesktop-LICENSE.txt" />
+    <Error Condition="'@(KCodeNetCorePack)' == '' or '@(KCodeDesktopPack)' == ''" Text="Gebündelte Runtime-Packs für die Lizenzprüfung fehlen." />
+    <PropertyGroup>
+      <KCodeLicenseDir>$(MSBuildThisFileDirectory)licenses\</KCodeLicenseDir>
+      <KCodeNetCorePackage>@(KCodeNetCorePack->'%(PackageDirectory)')</KCodeNetCorePackage>
+      <KCodeNetCoreDir>$([MSBuild]::EnsureTrailingSlash('$(KCodeNetCorePackage)'))</KCodeNetCoreDir>
+      <KCodeDesktopPackage>@(KCodeDesktopPack->'%(PackageDirectory)')</KCodeDesktopPackage>
+      <KCodeDesktopDir>$([MSBuild]::EnsureTrailingSlash('$(KCodeDesktopPackage)'))</KCodeDesktopDir>
+      <KCodeRuntimeVersion>@(KCodeNetCorePack->'%(NuGetPackageVersion)')</KCodeRuntimeVersion>
+    </PropertyGroup>
+    <Error Condition="'$([System.IO.File]::ReadAllText(`$(KCodeLicenseDir)dotnet-LICENSE.txt`).Replace(`&#13;`, ``))' != '$([System.IO.File]::ReadAllText(`$(KCodeNetCoreDir)LICENSE.TXT`).Replace(`&#13;`, ``))' Or '$([System.IO.File]::ReadAllText(`$(KCodeLicenseDir)dotnet-ThirdPartyNotices.txt`).Replace(`&#13;`, ``))' != '$([System.IO.File]::ReadAllText(`$(KCodeNetCoreDir)THIRD-PARTY-NOTICES.TXT`).Replace(`&#13;`, ``))' Or '$([System.IO.File]::ReadAllText(`$(KCodeLicenseDir)windowsdesktop-LICENSE.txt`).Replace(`&#13;`, ``))' != '$([System.IO.File]::ReadAllText(`$(KCodeDesktopDir)LICENSE`).Replace(`&#13;`, ``))'" Text="licenses/ entspricht nicht den Lizenztexten der gebündelten .NET-Laufzeit $(KCodeRuntimeVersion); Texte aus den Runtime-Packs übernehmen und THIRD_PARTY_NOTICES.md nachführen." />
+    <Copy SourceFiles="$(KCodeLicenseDir)dotnet-LICENSE.txt" DestinationFiles="$(PublishDir)dotnet-LICENSE.TXT" />
+    <Copy SourceFiles="$(KCodeLicenseDir)dotnet-ThirdPartyNotices.txt" DestinationFiles="$(PublishDir)dotnet-THIRD-PARTY-NOTICES.TXT" />
+    <Copy SourceFiles="$(KCodeLicenseDir)windowsdesktop-LICENSE.txt" DestinationFiles="$(PublishDir)windowsdesktop-LICENSE.txt" />
   </Target>
 </Project>

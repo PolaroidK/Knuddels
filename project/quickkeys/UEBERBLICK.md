@@ -170,3 +170,5 @@ Windows-Einstellungen verändern.
 Repository-Inhaber ist [PolaroidK](https://github.com/PolaroidK);
 die Anwendung nennt **Solvex** als Hersteller. Eine Projektlizenz wurde bisher
 nicht festgelegt. Die Bedingungen für Weitergabe und Wiederverwendung sind offen.
+Die mitgelieferte .NET-Laufzeit behält ihre eigenen Lizenzen; siehe
+[Drittanbieterhinweise](THIRD_PARTY_NOTICES.md).

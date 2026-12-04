@@ -26,6 +26,13 @@ const DIST = path.join(BUILD_ROOT, 'dist');
 // Temporäre Kandidaten, Rollbackkopien und das interne Manifest liegen unter build/hall-of-games/.
 const BUILD = BUILD_ROOT;
 const MAX_CHARS = 9500;
+// Die ausgelieferte Lizenzressource entsteht allein aus den unveränderten Texten unter licenses/ (THIRD_PARTY_NOTICES.md).
+const LICENSES = path.join(ROOT, 'licenses');
+const LICENSE_NOTICE = path.join('www', 'assets', 'licenses', 'THIRD_PARTY_NOTICES.txt');
+const LICENSED_COMPONENTS = [
+  { file: 'three.js-LICENSE.txt', title: 'three.js 0.160.0 (Schach and Knuddelturm renderer bundles)', source: 'https://github.com/mrdoob/three.js/tree/r160' },
+  { file: 'tabler-icons-LICENSE.txt', title: 'Tabler Icons 3.46.0 (selected interface PNG icons)', source: 'https://github.com/tabler/tabler-icons/tree/v3.46.0' }
+];
 const APPROVED_3D_VENDOR_BUNDLES = new Set(['games/schach/app/vendor/hog-chess-three.js', 'games/knuddelturm/app/vendor/hog-knuddelturm-three.js']);
 const MODULE_DIRS = ['core', 'domain', 'ui', 'shared', 'games'];
 const CACHEABLE_ASSET = /\.(?:css|gif|jpe?g|js|json|png|svg|webp|glb)(?:[?#].*)?$/i;
@@ -137,7 +144,24 @@ function buildInto(target, receiver) {
   clientRuntimeModules().forEach((module) => {
     copyChecked(path.join(BACKEND, module.source), path.join(target, 'www', module.target));
   });
+  writeLicenseNotice(target);
   writeReleaseMetadata(ROOT, target);
+}
+
+// Fügt die Lizenztexte aus licenses/ unverändert mit Bestandteil und Quelle zu der einen FTP-Lizenzressource zusammen.
+function writeLicenseNotice(target) {
+  if (!fs.existsSync(LICENSES)) { return; }
+  const present = fs.readdirSync(LICENSES).sort(), expected = LICENSED_COMPONENTS.map(component => component.file).sort();
+  if (present.join('|') !== expected.join('|')) {
+    throw new Error('licenses/ passt nicht zu den ausgelieferten Bestandteilen: ' + present.join(', '));
+  }
+  const parts = LICENSED_COMPONENTS.map(component => component.title + '\nSource: ' + component.source + '\n\n' +
+    sourceContent(path.join(LICENSES, component.file)).toString('utf8').replace(/\s+$/, '') + '\n');
+  const text = 'Hall of Games - Third-party notices\n\n' + parts.join('\n');
+  if (text.length >= MAX_CHARS) { throw new Error(LICENSE_NOTICE + ' hat ' + text.length + ' Zeichen (weniger als ' + MAX_CHARS + ' erforderlich)'); }
+  const destination = path.join(target, LICENSE_NOTICE);
+  fs.mkdirSync(path.dirname(destination), { recursive: true });
+  fs.writeFileSync(destination, text);
 }
 
 function removeUnexpectedFiles(target, source) {

@@ -89,4 +89,4 @@ Fehler mit Programmversion, erwartetem und tatsächlichem Verhalten sowie einem 
 
 ## Lizenz und Verantwortliche
 
-Für den eigenen Programmcode ist keine Lizenz festgelegt; die Bedingungen für Weitergabe und Wiederverwendung sind offen. Die mitgelieferte .NET-Laufzeit besitzt eigene [Lizenz-](licenses/dotnet-LICENSE.txt) und [Drittherstellerhinweise](licenses/dotnet-ThirdPartyNotices.txt); diese liegen auch im installierten Programm. Maintainer ist [PolaroidK](https://github.com/PolaroidK).
+Für den eigenen Programmcode ist keine Lizenz festgelegt; die Bedingungen für Weitergabe und Wiederverwendung sind offen. Die mitgelieferte .NET- und Windows-Desktop-Laufzeit behält ihre eigenen Lizenzen; Übersicht und Lizenztexte stehen in den [Drittanbieterhinweisen](THIRD_PARTY_NOTICES.md) und liegen auch im installierten Programm. Maintainer ist [PolaroidK](https://github.com/PolaroidK).

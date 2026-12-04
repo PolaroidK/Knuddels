@@ -56,7 +56,10 @@ dotnet build installer/KnuddelsQuickKeys.Installer.wixproj -c Release -p:Version
 ```
 
 Dieser Befehl allein veröffentlicht die selbständige win-x64-Single-File-EXE samt
-Lizenztexten der gebündelten Laufzeit und erzeugt die vollständige, unsignierte
+Lizenztexten der gebündelten Laufzeit (aus `licenses/`; das Ziel
+`CopyRuntimeLicenseTexts` bricht ab, wenn sie nicht den Texten der tatsächlich
+aufgelösten Runtime-Packs entsprechen, siehe
+[Drittanbieterhinweise](../THIRD_PARTY_NOTICES.md)) und erzeugt die vollständige, unsignierte
 MSI `KnuddelsQuickKeys-<Version>.msi` (`<ReleaseAsset>` in `Directory.Build.props`).
 Warnungen bleiben Buildfehler.
 
@@ -114,7 +117,7 @@ Selbsttest der enthaltenen EXE rendert auch den Reiter des Tastaturhelfers.
 (`msiexec /a`) unter `build/quickkeys/`; dabei wird nichts installiert oder
 registriert. App-EXE, `Set-AutostartTask.ps1` und die Lizenztexte der tatsächlich
 gebündelten .NET-/WindowsDesktop-Laufzeit werden Datei für Datei gegen die
-Paketierungseingaben verglichen; weitere Dateien brechen ab. Produktname,
+Paketierungseingaben (für die Lizenztexte `licenses/`) verglichen; weitere Dateien brechen ab. Produktname,
 Hersteller Solvex und Version der EXE werden geprüft, die enthaltene EXE rendert
 mit --self-test die passive WPF-Ansicht. Der Entpackungspfad der
 Single-File-Laufzeit liegt ausschließlich unter dem eigenen Prüfverzeichnis.

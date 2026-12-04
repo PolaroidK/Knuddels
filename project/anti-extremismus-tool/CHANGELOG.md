@@ -1,5 +1,9 @@
 # Änderungen
 
+## Noch nicht veröffentlicht
+
+- Die mitinstallierten Laufzeitlizenzen unter `Lizenzen\` entsprechen jetzt der tatsächlich gebündelten .NET-Laufzeit 10.0.14 (bisher ältere Texte der .NET-Bibliothekslizenz); neu ist der Lizenztext der Windows-Desktop-Laufzeit. Der Publish prüft die Gleichheit mit den Runtime-Packs. Neu: `THIRD_PARTY_NOTICES.md`.
+
 ## Version 1.1 – 4. Dezember 2026
 
 - Hersteller ist Solvex (Programm- und Installer-Metadaten). Die technische Kennung lautet `de.solvex.antiextremismustool`: Instanzsperre, Aktivierungssignal, Anmeldestart-Aufgabe und Datenordner `%LOCALAPPDATA%\de.solvex.antiextremismustool`. Der Anzeigename im Programm bleibt „AntiExtremismusTool (AET)“; Produktname der Installation ist `AntiExtremismusTool`, der Installationsordner heißt bewusst `Anti-Extremismus-Tool`.

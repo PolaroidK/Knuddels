@@ -13,7 +13,7 @@ foreach($name in @('agents-rules.json','project','build','dist','docs/HISTORIE.m
     if(Test-Path -LiteralPath (Join-Path $root $name)) { throw "Abgelöste Datei oder Struktur: $name" }
 }
 # Bestehende Restschuld: KnuddelsHotkeys.csproj und KnuddelsHotkeys.slnx liegen in der Bereichswurzel (benannte Abweichung).
-$allowed=@('UEBERBLICK.md','CHANGELOG.md','LICENSE','THIRD_PARTY_NOTICES.md','.gitignore','global.json','NuGet.Config','Directory.Build.props','testplan.json','KnuddelsHotkeys.csproj','KnuddelsHotkeys.slnx','docs','installer','src','tests','tools')
+$allowed=@('UEBERBLICK.md','CHANGELOG.md','LICENSE','THIRD_PARTY_NOTICES.md','.gitignore','global.json','NuGet.Config','Directory.Build.props','testplan.json','KnuddelsHotkeys.csproj','KnuddelsHotkeys.slnx','docs','installer','licenses','src','tests','tools')
 foreach($entry in Get-ChildItem -LiteralPath $root -Force) {
     if($entry.Name -notin $allowed) { throw "Nicht erlaubter Eintrag in der Bereichswurzel: $($entry.Name)" }
 }

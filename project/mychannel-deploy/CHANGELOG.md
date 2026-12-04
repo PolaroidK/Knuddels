@@ -1,5 +1,9 @@
 # Änderungen
 
+## Noch nicht veröffentlicht
+
+- Die MSI installiert die Lizenztexte der mitgelieferten .NET- und Windows-Desktop-Laufzeit 10.0.14 unter `Lizenzen\` im Programmordner; Quelle ist `licenses/`, der Publish prüft die Gleichheit mit den gebündelten Runtime-Packs. Neu: `THIRD_PARTY_NOTICES.md`.
+
 ## Version 1.2 – 4. Dezember 2026
 
 - Solvex-Identität: Hersteller und Installer-Herausgeber sind „Solvex“, die technische Kennung ist `de.solvex.mychanneldeploy` (Programmdatenordner `%LOCALAPPDATA%\de.solvex.mychanneldeploy`, Instanz- und Importsperre, Autostart-Wert). Der erste Start übernimmt den bisherigen Ordner `%LOCALAPPDATA%\MyChannel Deploy` vollständig und SHA-256-geprüft und entfernt ihn erst danach; der Installer entfernt den alten Autostart-Wert „MyChannel Deploy“. Der Freigabe-Ablageort `<Dokumente>\Releases\Knuddels User Apps` bleibt unverändert.

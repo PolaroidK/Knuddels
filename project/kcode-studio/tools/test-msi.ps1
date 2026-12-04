@@ -66,6 +66,9 @@ try {
     $areaRoot=Get-KCodeAreaRoot
     Assert ((Get-FileHash -LiteralPath (Join-Path $app 'README.txt')).Hash -eq (Get-FileHash -LiteralPath (Join-Path $areaRoot 'installer/INSTALLATION.txt')).Hash) 'README.txt ist nicht die Offline-Kurzanleitung.'
     Assert ((Get-FileHash -LiteralPath (Join-Path $app 'LICENSE.txt')).Hash -eq (Get-FileHash -LiteralPath (Join-Path $areaRoot 'LICENSE')).Hash) 'LICENSE.txt ist nicht die MIT-Lizenz des Bereichs.'
+    foreach($pair in @(@('dotnet-LICENSE.TXT','licenses/dotnet-LICENSE.txt'),@('dotnet-THIRD-PARTY-NOTICES.TXT','licenses/dotnet-ThirdPartyNotices.txt'),@('windowsdesktop-LICENSE.txt','licenses/windowsdesktop-LICENSE.txt'))) {
+        Assert ((Get-FileHash -LiteralPath (Join-Path $app $pair[0])).Hash -eq (Get-FileHash -LiteralPath (Join-Path $areaRoot $pair[1])).Hash) "$($pair[0]) ist nicht der Text aus $($pair[1])."
+    }
     $exe=Join-Path $app 'KCode-Studio.exe'
     $metadata=[Diagnostics.FileVersionInfo]::GetVersionInfo($exe)
     Assert ($metadata.ProductName -ceq $product.Product -and $metadata.CompanyName -ceq $product.Company -and $metadata.ProductVersion -eq $product.Version) 'Produktidentität oder Version der EXE stimmt nicht.'

@@ -29,6 +29,7 @@ Die Bereichswurzel ist `project/emulator/`; die Laufzeit liegt im Komponentenord
 | Pfad | Inhalt |
 | --- | --- |
 | `UEBERBLICK.md`, `CHANGELOG.md`, `THIRD_PARTY_NOTICES.md` | Bereichsüberblick, Änderungen und Drittanbieterhinweise |
+| `licenses` | Unveränderte Lizenztexte von Electron und allen produktiven npm-Paketen; erzeugt von `tools/update-licenses.mjs` |
 | `Emulator/app` | Desktop-Start, Fenster, Registrierung und IPC |
 | `Emulator/runtime` | UserApp-Laufzeit, Daten, Kompatibilität, Strukturprüfung und Buildstarter |
 | `Emulator/www` | Emulatoroberfläche und Browser-API |
@@ -111,6 +112,10 @@ Der Workflow `.github/workflows/emulator-check.yml` prüft den Bereich bei Pushe
 ## Sicherheitsprüfung
 
 `tools/audit-dependencies.mjs` führt beide npm-Audits aus: Der ausgelieferte und der vollständige Abhängigkeitsbaum müssen frei von bekannten Funden sein. Ausnahmen gibt es keine; die frühere Freigabe für GHSA-fc5q-39xc-vjpf ist seit dem 2. Dezember 2026 entfallen, weil die Buildkette den Befund nicht mehr enthält. Unvollständige Auditergebnisse brechen ebenfalls ab. Die Paketprüfung lehnt zusätzlich eine versehentliche Auslieferung von Buildwerkzeugen wie electron-builder, node-gyp oder picomatch im Installer ab.
+
+## Lizenztexte
+
+`licenses/` und die Tabelle in `THIRD_PARTY_NOTICES.md` sind die einzige Quelle der mitgelieferten Fremdlizenztexte. Nach jeder Änderung an `Emulator/package-lock.json` oder der Electron-Version werden sie nach `npm ci` und `node node_modules/electron/install.js` mit `node project/emulator/tools/update-licenses.mjs` neu erzeugt. `Emulator/test/third-party-licenses.test.js` (Teil von `npm test`) vergleicht jeden Text mit der Paketquelle und verlangt jeden produktiven Eintrag des Sperrbaums; `Emulator/test/packaged-release.test.js` vergleicht die von electron-builder mitgelieferten `LICENSE.electron.txt` und `LICENSES.chromium.html` mit `licenses/`. Die MSI installiert die Texte der npm-Pakete aus `licenses/` nach `Lizenzen\`.
 
 ## Abhängigkeiten
 

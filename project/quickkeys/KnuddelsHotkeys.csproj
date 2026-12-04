@@ -24,16 +24,26 @@
     <Resource Include="src\knuddels_hotkeys\assets\app-quickkeys-wpf.ico" />
   </ItemGroup>
 
-  <!-- Die selbständige EXE enthält die .NET- und Windows-Desktop-Laufzeit; deren Lizenztexte aus den tatsächlich
-       aufgelösten Runtime-Packs gehören neben die EXE in die Veröffentlichung und damit in die Installation. -->
+  <!-- Eigenständige Veröffentlichung (Installer): Die Lizenz- und Drittherstellerhinweise der gebündelten .NET- und
+       Windows-Desktop-Laufzeit stammen allein aus licenses/ und liegen neben der EXE; vorher wird geprüft, dass
+       licenses/ den Texten der tatsächlich aufgelösten Runtime-Packs entspricht (Zeilenenden ausgenommen). -->
   <Target Name="CopyRuntimeLicenseTexts" AfterTargets="Publish" Condition="'$(SelfContained)' == 'true'">
     <ItemGroup>
-      <QuickKeysNetRuntimePack Include="@(ResolvedRuntimePack)" Condition="'%(Identity)' == 'Microsoft.NETCore.App.Runtime.$(RuntimeIdentifier)'" />
-      <QuickKeysDesktopRuntimePack Include="@(ResolvedRuntimePack)" Condition="'%(Identity)' == 'Microsoft.WindowsDesktop.App.Runtime.$(RuntimeIdentifier)'" />
+      <QuickKeysNetCorePack Include="@(ResolvedRuntimePack)" Condition="'%(Identity)' == 'Microsoft.NETCore.App.Runtime.$(RuntimeIdentifier)'" />
+      <QuickKeysDesktopPack Include="@(ResolvedRuntimePack)" Condition="'%(Identity)' == 'Microsoft.WindowsDesktop.App.Runtime.$(RuntimeIdentifier)'" />
     </ItemGroup>
-    <Error Condition="'@(QuickKeysNetRuntimePack)' == '' or '@(QuickKeysDesktopRuntimePack)' == ''" Text="Gebündelte Runtime-Packs fehlen." />
-    <Copy SourceFiles="%(QuickKeysNetRuntimePack.PackageDirectory)\LICENSE.TXT" DestinationFiles="$(PublishDir)dotnet-LICENSE.TXT" />
-    <Copy SourceFiles="%(QuickKeysNetRuntimePack.PackageDirectory)\THIRD-PARTY-NOTICES.TXT" DestinationFiles="$(PublishDir)dotnet-THIRD-PARTY-NOTICES.TXT" />
-    <Copy SourceFiles="%(QuickKeysDesktopRuntimePack.PackageDirectory)\LICENSE" DestinationFiles="$(PublishDir)windowsdesktop-LICENSE.txt" />
+    <Error Condition="'@(QuickKeysNetCorePack)' == '' or '@(QuickKeysDesktopPack)' == ''" Text="Gebündelte Runtime-Packs für die Lizenzprüfung fehlen." />
+    <PropertyGroup>
+      <QuickKeysLicenseDir>$(MSBuildThisFileDirectory)licenses\</QuickKeysLicenseDir>
+      <QuickKeysNetCorePackage>@(QuickKeysNetCorePack->'%(PackageDirectory)')</QuickKeysNetCorePackage>
+      <QuickKeysNetCoreDir>$([MSBuild]::EnsureTrailingSlash('$(QuickKeysNetCorePackage)'))</QuickKeysNetCoreDir>
+      <QuickKeysDesktopPackage>@(QuickKeysDesktopPack->'%(PackageDirectory)')</QuickKeysDesktopPackage>
+      <QuickKeysDesktopDir>$([MSBuild]::EnsureTrailingSlash('$(QuickKeysDesktopPackage)'))</QuickKeysDesktopDir>
+      <QuickKeysRuntimeVersion>@(QuickKeysNetCorePack->'%(NuGetPackageVersion)')</QuickKeysRuntimeVersion>
+    </PropertyGroup>
+    <Error Condition="'$([System.IO.File]::ReadAllText(`$(QuickKeysLicenseDir)dotnet-LICENSE.txt`).Replace(`&#13;`, ``))' != '$([System.IO.File]::ReadAllText(`$(QuickKeysNetCoreDir)LICENSE.TXT`).Replace(`&#13;`, ``))' Or '$([System.IO.File]::ReadAllText(`$(QuickKeysLicenseDir)dotnet-ThirdPartyNotices.txt`).Replace(`&#13;`, ``))' != '$([System.IO.File]::ReadAllText(`$(QuickKeysNetCoreDir)THIRD-PARTY-NOTICES.TXT`).Replace(`&#13;`, ``))' Or '$([System.IO.File]::ReadAllText(`$(QuickKeysLicenseDir)windowsdesktop-LICENSE.txt`).Replace(`&#13;`, ``))' != '$([System.IO.File]::ReadAllText(`$(QuickKeysDesktopDir)LICENSE`).Replace(`&#13;`, ``))'" Text="licenses/ entspricht nicht den Lizenztexten der gebündelten .NET-Laufzeit $(QuickKeysRuntimeVersion); Texte aus den Runtime-Packs übernehmen und THIRD_PARTY_NOTICES.md nachführen." />
+    <Copy SourceFiles="$(QuickKeysLicenseDir)dotnet-LICENSE.txt" DestinationFiles="$(PublishDir)dotnet-LICENSE.TXT" />
+    <Copy SourceFiles="$(QuickKeysLicenseDir)dotnet-ThirdPartyNotices.txt" DestinationFiles="$(PublishDir)dotnet-THIRD-PARTY-NOTICES.TXT" />
+    <Copy SourceFiles="$(QuickKeysLicenseDir)windowsdesktop-LICENSE.txt" DestinationFiles="$(PublishDir)windowsdesktop-LICENSE.txt" />
   </Target>
 </Project>

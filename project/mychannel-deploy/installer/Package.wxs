@@ -31,7 +31,9 @@
 
     <StandardDirectory Id="ProgramFiles64Folder">
       <Directory Id="SOLVEXFOLDER" Name="Solvex">
-        <Directory Id="INSTALLFOLDER" Name="MyChannel Deploy" />
+        <Directory Id="INSTALLFOLDER" Name="MyChannel Deploy">
+          <Directory Id="LICENSEFOLDER" Name="Lizenzen" />
+        </Directory>
       </Directory>
     </StandardDirectory>
     <StandardDirectory Id="ProgramMenuFolder" />
@@ -46,6 +48,8 @@
                     Description="Knuddels-UserApps per FTP ausliefern" WorkingDirectory="INSTALLFOLDER" Advertise="no" />
         </File>
       </Component>
+      <!-- Lizenztexte der mitgelieferten .NET- und Windows-Desktop-Laufzeit, unverändert aus licenses/. -->
+      <Files Directory="LICENSEFOLDER" Include="$(var.AreaDir)\licenses\*.txt" />
       <!-- Start im Infobereich nach der Windows-Anmeldung des installierenden Kontos wie beim früheren Setup; die
            Deinstallation entfernt den Wert wieder. Der Autostart-Wert bis Version 1.1 wird bei der Installation entfernt. -->
       <Component Id="Autostart" Directory="INSTALLFOLDER">

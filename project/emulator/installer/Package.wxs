@@ -43,7 +43,9 @@
 
     <StandardDirectory Id="ProgramFiles64Folder">
       <Directory Id="SOLVEXFOLDER" Name="Solvex">
-        <Directory Id="INSTALLFOLDER" Name="K-UserAppEmulator" />
+        <Directory Id="INSTALLFOLDER" Name="K-UserAppEmulator">
+          <Directory Id="LICENSEFOLDER" Name="Lizenzen" />
+        </Directory>
       </Directory>
     </StandardDirectory>
     <StandardDirectory Id="ProgramMenuFolder" />
@@ -68,6 +70,11 @@
            Lizenzhinweise LICENSE.electron.txt und LICENSES.chromium.html. -->
       <Files Include="$(var.AppDir)**">
         <Exclude Files="$(var.AppDir)K-UserAppEmulator.exe" />
+      </Files>
+      <!-- Lizenztexte der mitgelieferten npm-Pakete unverändert aus licenses/ (einzige Quelle, THIRD_PARTY_NOTICES.md);
+           die Electron-Texte liegen bereits als LICENSE.electron.txt und LICENSES.chromium.html im Programmordner. -->
+      <Files Directory="LICENSEFOLDER" Include="$(var.AreaDir)licenses\*.txt">
+        <Exclude Files="$(var.AreaDir)licenses\electron-LICENSE.txt" />
       </Files>
     </ComponentGroup>
 

@@ -133,3 +133,24 @@ test('ein Fehler während der Dateisynchronisierung stellt den letzten FTP-Stand
   assert.match(result.output, /Absichtlicher Synchronisierungsfehler/);
   assert.equal(digest(path.join(fixtureBuild(root), 'dist')), before);
 });
+
+test('die FTP-Lizenzressource entsteht unverändert aus licenses/; fremde oder fehlende Lizenzdateien brechen ab', (t) => {
+  const root = fixture(t);
+  ['three.js-LICENSE.txt', 'tabler-icons-LICENSE.txt'].forEach((file) => write(root, 'licenses/' + file, fs.readFileSync(path.join(repository, 'licenses', file))));
+  write(root, 'src/client/assets/icons/beispiel.png', 'png');
+  validBuild(root);
+  const notice = fs.readFileSync(path.join(fixtureBuild(root), 'dist/www/assets/licenses/THIRD_PARTY_NOTICES.txt'), 'utf8');
+  ['three.js-LICENSE.txt', 'tabler-icons-LICENSE.txt'].forEach((file) => {
+    assert.ok(notice.includes(fs.readFileSync(path.join(repository, 'licenses', file), 'utf8').replace(/\r\n/g, '\n').trimEnd()), file);
+  });
+  write(root, 'licenses/fremd-LICENSE.txt', 'unbekannt');
+  const result = build(root, { HOG_BUG_RECEIVER_JSON: JSON.stringify(config) });
+  assert.equal(result.status, 1); assert.match(result.output, /licenses\/ passt nicht/);
+});
+
+test('licenses/ entspricht den Lizenztexten der installierten Pakete', () => {
+  const three = path.join(repository, 'node_modules/three/LICENSE');
+  const normalize = file => fs.readFileSync(file, 'utf8').replace(/\r\n/g, '\n');
+  assert.equal(require(path.join(repository, 'node_modules/three/package.json')).version, '0.160.0');
+  assert.equal(normalize(path.join(repository, 'licenses/three.js-LICENSE.txt')), normalize(three));
+});

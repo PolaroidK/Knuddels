@@ -135,4 +135,5 @@ Fachprüfungen berücksichtigen.
 
 Das Projekt steht unter der [MIT-Lizenz](LICENSE), Copyright 2026
 **KCode Studio contributors**. Repository-Inhaber ist
-[PolaroidK](https://github.com/PolaroidK).
+[PolaroidK](https://github.com/PolaroidK). Die mitgelieferte .NET-Laufzeit
+behält ihre eigenen Lizenzen; siehe [Drittanbieterhinweise](THIRD_PARTY_NOTICES.md).

@@ -1,5 +1,9 @@
 # Änderungen
 
+## Noch nicht veröffentlicht
+
+- Die mitinstallierten Lizenztexte der .NET- und Windows-Desktop-Laufzeit 10.0.14 stammen aus `licenses/` statt direkt aus den NuGet-Paketen; der Publish prüft, dass sie den gebündelten Runtime-Packs entsprechen. Neu: `THIRD_PARTY_NOTICES.md`.
+
 ## Version 1.1 – 4. Dezember 2026
 
 - Knuddels QuickKeys führt die Solvex-Identität: Hersteller in EXE und Installer ist „Solvex“, die Programmkennung `de.solvex.quickkeys` gilt für Datenordner (`%LOCALAPPDATA%\de.solvex.quickkeys`), Instanzsperre, Weckkanal, Autostart-Wert und Anmeldeaufgabe. Updates von Version 1.0 und die Deinstallation funktionieren weiter.

@@ -3,7 +3,7 @@ const path = require('path');
 const fs = require('fs');
 
 const tests = [
-    'project-layout.test.js', 'watch-dist.test.js',
+    'project-layout.test.js', 'third-party-licenses.test.js', 'watch-dist.test.js',
     'age-verification.test.js', 'user-roles.test.js', 'rhino-pruefung.test.js',
     'client-platform.test.js', 'app-registry.test.js', 'server-mime.test.js', 'desktop-startup.test.js', 'desktop-data-migration.test.js',
     'compatibility.test.js', 'persistence-features.test.js', 'runtime-features.test.js', 'economy-features.test.js',

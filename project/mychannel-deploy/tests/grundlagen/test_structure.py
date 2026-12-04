@@ -9,7 +9,7 @@ REPOSITORY_ROOT = AREA_ROOT.parents[1]
 AREA = "project/mychannel-deploy"
 ALLOWED_ROOT_ENTRIES = {
     "UEBERBLICK.md", "CHANGELOG.md", "LICENSE", "THIRD_PARTY_NOTICES.md", ".gitignore", "global.json", "NuGet.Config",
-    "Directory.Build.props", "testplan.json", "contracts", "docs", "installer", "src", "tests", "tools",
+    "Directory.Build.props", "testplan.json", "contracts", "docs", "installer", "licenses", "src", "tests", "tools",
 }
 REQUIRED_FILES = [
     "UEBERBLICK.md", "Directory.Build.props", "CHANGELOG.md", "docs/RELEASE_NOTES.md",

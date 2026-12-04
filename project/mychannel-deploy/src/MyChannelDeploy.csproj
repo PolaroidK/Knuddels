@@ -18,4 +18,23 @@
   <ItemGroup>
     <Resource Include="assets\mychannel_deploy_96.png" />
   </ItemGroup>
+  <!-- Eigenständige Veröffentlichung (Installer): Die MSI installiert die Lizenztexte der gebündelten .NET- und
+       Windows-Desktop-Laufzeit aus licenses/; hier wird geprüft, dass licenses/ den Texten der tatsächlich
+       aufgelösten Runtime-Packs entspricht (Zeilenenden ausgenommen). -->
+  <Target Name="VerifyRuntimeLicenses" AfterTargets="Publish" Condition="'$(SelfContained)' == 'true'">
+    <ItemGroup>
+      <MyChannelNetCorePack Include="@(ResolvedRuntimePack)" Condition="'%(Identity)' == 'Microsoft.NETCore.App.Runtime.$(RuntimeIdentifier)'" />
+      <MyChannelDesktopPack Include="@(ResolvedRuntimePack)" Condition="'%(Identity)' == 'Microsoft.WindowsDesktop.App.Runtime.$(RuntimeIdentifier)'" />
+    </ItemGroup>
+    <Error Condition="'@(MyChannelNetCorePack)' == '' or '@(MyChannelDesktopPack)' == ''" Text="Gebündelte Runtime-Packs für die Lizenzprüfung fehlen." />
+    <PropertyGroup>
+      <MyChannelLicenseDir>$(MSBuildThisFileDirectory)..\licenses\</MyChannelLicenseDir>
+      <MyChannelNetCorePackage>@(MyChannelNetCorePack->'%(PackageDirectory)')</MyChannelNetCorePackage>
+      <MyChannelNetCoreDir>$([MSBuild]::EnsureTrailingSlash('$(MyChannelNetCorePackage)'))</MyChannelNetCoreDir>
+      <MyChannelDesktopPackage>@(MyChannelDesktopPack->'%(PackageDirectory)')</MyChannelDesktopPackage>
+      <MyChannelDesktopDir>$([MSBuild]::EnsureTrailingSlash('$(MyChannelDesktopPackage)'))</MyChannelDesktopDir>
+      <MyChannelRuntimeVersion>@(MyChannelNetCorePack->'%(NuGetPackageVersion)')</MyChannelRuntimeVersion>
+    </PropertyGroup>
+    <Error Condition="'$([System.IO.File]::ReadAllText(`$(MyChannelLicenseDir)dotnet-LICENSE.txt`).Replace(`&#13;`, ``))' != '$([System.IO.File]::ReadAllText(`$(MyChannelNetCoreDir)LICENSE.TXT`).Replace(`&#13;`, ``))' Or '$([System.IO.File]::ReadAllText(`$(MyChannelLicenseDir)dotnet-ThirdPartyNotices.txt`).Replace(`&#13;`, ``))' != '$([System.IO.File]::ReadAllText(`$(MyChannelNetCoreDir)THIRD-PARTY-NOTICES.TXT`).Replace(`&#13;`, ``))' Or '$([System.IO.File]::ReadAllText(`$(MyChannelLicenseDir)windowsdesktop-LICENSE.txt`).Replace(`&#13;`, ``))' != '$([System.IO.File]::ReadAllText(`$(MyChannelDesktopDir)LICENSE`).Replace(`&#13;`, ``))'" Text="licenses/ entspricht nicht den Lizenztexten der gebündelten .NET-Laufzeit $(MyChannelRuntimeVersion); Texte aus den Runtime-Packs übernehmen und THIRD_PARTY_NOTICES.md nachführen." />
+  </Target>
 </Project>

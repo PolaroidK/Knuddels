@@ -1,20 +1,20 @@
 # Drittanbieterhinweise
 
-Diese Übersicht nennt die fremden Bestandteile von MischWerk mit Herkunft und Lizenz. Die vollständigen Lizenztexte liegen jeweils neben den Dateien und werden mit ausgeliefert.
+Diese Übersicht nennt die fremden Bestandteile von MischWerk mit Herkunft und Lizenz. Die vollständigen, unveränderten Lizenztexte liegen unter [licenses/](licenses). Die App liefert neben jeder Schrift eine Kopie unter `userapp/app/www/fonts/` aus; der Grundlagentest `userapp/tests/grundlagen/lizenzen.test.cjs` prüft, dass jede Kopie bytegleich mit ihrem Text unter `licenses/` ist.
 
 ## Mit der Knuddels-App ausgeliefert
 
-Alle Dateien liegen unter [userapp/app/www/fonts/](userapp/app/www/fonts).
+Die Schriftdateien liegen unter [userapp/app/www/fonts/](userapp/app/www/fonts).
 
 | Schrift | Datei | Urheber | Lizenz | Lizenztext |
 | --- | --- | --- | --- | --- |
-| Schrift Outfit | `outfit-latin.woff2` | The Outfit Project Authors | SIL Open Font License 1.1 | [outfit-OFL.txt](userapp/app/www/fonts/outfit-OFL.txt) |
-| Schrift Fraunces | `fraunces-latin.woff2` | The Fraunces Project Authors | SIL Open Font License 1.1 | [fraunces-OFL.txt](userapp/app/www/fonts/fraunces-OFL.txt) |
-| Schrift Rajdhani Medium | `rajdhani-medium-latin.woff2` | Indian Type Foundry | SIL Open Font License 1.1 | [rajdhani-OFL.txt](userapp/app/www/fonts/rajdhani-OFL.txt) |
-| Schrift Josefin Sans | `josefin-sans-semibold-latin.woff2` | The Josefin Sans Project Authors | SIL Open Font License 1.1 | [josefin-sans-OFL.txt](userapp/app/www/fonts/josefin-sans-OFL.txt) |
-| Schrift Petit Formal Script | `petit-formal-script-latin.woff2` | Pablo Impallari, Brenda Gallo, Rodrigo Fuenzalida | SIL Open Font License 1.1 | [petit-formal-script-OFL.txt](userapp/app/www/fonts/petit-formal-script-OFL.txt) |
+| Schrift Outfit | `outfit-latin.woff2` | The Outfit Project Authors | SIL Open Font License 1.1 | [outfit-OFL.txt](licenses/outfit-OFL.txt) |
+| Schrift Fraunces | `fraunces-latin.woff2` | The Fraunces Project Authors | SIL Open Font License 1.1 | [fraunces-OFL.txt](licenses/fraunces-OFL.txt) |
+| Schrift Rajdhani Medium | `rajdhani-medium-latin.woff2` | Indian Type Foundry | SIL Open Font License 1.1 | [rajdhani-OFL.txt](licenses/rajdhani-OFL.txt) |
+| Schrift Josefin Sans | `josefin-sans-semibold-latin.woff2` | The Josefin Sans Project Authors | SIL Open Font License 1.1 | [josefin-sans-OFL.txt](licenses/josefin-sans-OFL.txt) |
+| Schrift Petit Formal Script | `petit-formal-script-latin.woff2` | Pablo Impallari, Brenda Gallo, Rodrigo Fuenzalida | SIL Open Font License 1.1 | [petit-formal-script-OFL.txt](licenses/petit-formal-script-OFL.txt) |
 
-Die Schriften sind unveränderte Latin-Untermengen und werden lokal ausgeliefert, ohne externe Fontabrufe.
+Die Schriften sind unveränderte Latin-Untermengen und werden lokal ausgeliefert, ohne externe Fontabrufe. Quellen der Lizenztexte: `OFL.txt` der jeweiligen Schrift im Repository [google/fonts](https://github.com/google/fonts) (`ofl/outfit`, `ofl/fraunces`, `ofl/rajdhani`) beziehungsweise `LICENSE` der npm-Pakete `@fontsource/josefin-sans` und `@fontsource/petit-formal-script` 5.3.0.
 
 ## Nur für Entwicklung und Prüfung
 

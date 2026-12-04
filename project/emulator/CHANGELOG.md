@@ -1,5 +1,9 @@
 # Änderungen
 
+## Noch nicht veröffentlicht
+
+- Die MSI installiert die Lizenztexte aller mitgelieferten npm-Pakete in den Programmordner unter `Lizenzen\`. Bisher fehlten im Programmpaket Lizenztexte, die electron-builder beim Packen entfernt (etwa der im Readme stehende Text von cookie-signature). Quelle ist der neue Ordner `licenses/` mit den unveränderten Texten von Electron und allen produktiven npm-Paketen; `THIRD_PARTY_NOTICES.md` führt sie als Tabelle mit Version und Lizenz, ein Test sichert die Gleichheit mit den installierten Paketen ab.
+
 ## Version 1.2 – 4. Dezember 2026
 
 - Einheitliche Solvex-Identität: Hersteller (`author`, Publisher im Installer, CompanyName der EXE) ist Solvex. Der Programmdatenordner folgt der Kennung `de.solvex.userappemulator` (`%LOCALAPPDATA%\de.solvex.userappemulator`); der bisherige Ordner `%LOCALAPPDATA%\KnuddelsEmulator` mit Registrierungen, Einstellungen, Profilen und App-Daten wird beim ersten Start übernommen, sofern der neue Ort leer ist, und erst nach erfolgreicher Übernahme entfernt. Der Prozess verwendet dieselbe AppUserModelID wie die Verknüpfungen. Die App-ID bleibt unverändert.

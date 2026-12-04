@@ -8,4 +8,23 @@
   <ProjectReference Include="../AntiExtremismusTool.Core/AntiExtremismusTool.Core.csproj"/>
   <Resource Include="../../assets/aet.png" Link="Assets/aet.png"/><Resource Include="../../assets/aet.ico" Link="Assets/aet.ico"/>
  </ItemGroup>
+ <!-- Eigenständige Veröffentlichung (Installer): Die MSI installiert die Lizenztexte der gebündelten .NET- und
+      Windows-Desktop-Laufzeit aus licenses/; hier wird geprüft, dass licenses/ den Texten der tatsächlich
+      aufgelösten Runtime-Packs entspricht (Zeilenenden ausgenommen). -->
+ <Target Name="VerifyRuntimeLicenses" AfterTargets="Publish" Condition="'$(SelfContained)' == 'true'">
+   <ItemGroup>
+     <AetNetCorePack Include="@(ResolvedRuntimePack)" Condition="'%(Identity)' == 'Microsoft.NETCore.App.Runtime.$(RuntimeIdentifier)'" />
+     <AetDesktopPack Include="@(ResolvedRuntimePack)" Condition="'%(Identity)' == 'Microsoft.WindowsDesktop.App.Runtime.$(RuntimeIdentifier)'" />
+   </ItemGroup>
+   <Error Condition="'@(AetNetCorePack)' == '' or '@(AetDesktopPack)' == ''" Text="Gebündelte Runtime-Packs für die Lizenzprüfung fehlen." />
+   <PropertyGroup>
+     <AetLicenseDir>$(MSBuildThisFileDirectory)..\..\licenses\</AetLicenseDir>
+     <AetNetCorePackage>@(AetNetCorePack->'%(PackageDirectory)')</AetNetCorePackage>
+     <AetNetCoreDir>$([MSBuild]::EnsureTrailingSlash('$(AetNetCorePackage)'))</AetNetCoreDir>
+     <AetDesktopPackage>@(AetDesktopPack->'%(PackageDirectory)')</AetDesktopPackage>
+     <AetDesktopDir>$([MSBuild]::EnsureTrailingSlash('$(AetDesktopPackage)'))</AetDesktopDir>
+     <AetRuntimeVersion>@(AetNetCorePack->'%(NuGetPackageVersion)')</AetRuntimeVersion>
+   </PropertyGroup>
+   <Error Condition="'$([System.IO.File]::ReadAllText(`$(AetLicenseDir)dotnet-LICENSE.txt`).Replace(`&#13;`, ``))' != '$([System.IO.File]::ReadAllText(`$(AetNetCoreDir)LICENSE.TXT`).Replace(`&#13;`, ``))' Or '$([System.IO.File]::ReadAllText(`$(AetLicenseDir)dotnet-ThirdPartyNotices.txt`).Replace(`&#13;`, ``))' != '$([System.IO.File]::ReadAllText(`$(AetNetCoreDir)THIRD-PARTY-NOTICES.TXT`).Replace(`&#13;`, ``))' Or '$([System.IO.File]::ReadAllText(`$(AetLicenseDir)windowsdesktop-LICENSE.txt`).Replace(`&#13;`, ``))' != '$([System.IO.File]::ReadAllText(`$(AetDesktopDir)LICENSE`).Replace(`&#13;`, ``))'" Text="licenses/ entspricht nicht den Lizenztexten der gebündelten .NET-Laufzeit $(AetRuntimeVersion); Texte aus den Runtime-Packs übernehmen und THIRD_PARTY_NOTICES.md nachführen." />
+ </Target>
 </Project>

@@ -1,6 +1,7 @@
 """Baut und signiert einen Android-Bereich lokal aus der gemeinsamen verschlüsselten Sicherung.
 
-Die verschlüsselte Sicherung liegt ignoriert unter .local/signing/. Entschlüsselte Dateien
+Die verschlüsselte Sicherung liegt ignoriert unter .local/signing/solvex-release-backup.tar.gpg;
+ANDROID_SIGNING_BACKUP_FILE nennt bei Bedarf einen anderen Ort. Entschlüsselte Dateien
 existieren nur während des Aufrufs; die Signierkonfiguration liegt dafür kurzlebig unter
 .local/<bereich>/keystore.properties. Die bereichseigenen Angaben (Produkt, Paket, APKs,
 Gradle-Tasks) stehen in project/<bereich>/signing/release.json.
@@ -21,7 +22,8 @@ sys.dont_write_bytecode = True
 
 HERE = Path(__file__).resolve().parent
 REPOSITORY = HERE.parents[2]
-BACKUP = HERE / 'solvex-release-backup.tar.gpg'
+# Standardort der Sicherung; ANDROID_SIGNING_BACKUP_FILE übersteuert ihn (etwa im Release-Weg).
+BACKUP = REPOSITORY / '.local' / 'signing' / 'solvex-release-backup.tar.gpg'
 CERTIFICATE = HERE / 'certificate.sha256'
 
 

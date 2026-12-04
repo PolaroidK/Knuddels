@@ -135,4 +135,6 @@ sämtliche Prüfbefehle, Ausgabeorte und die sichere Veröffentlichung.
 ## Lizenz und Verantwortliche
 
 Maintainer ist [PolaroidK](https://github.com/PolaroidK). Eine eigene Projektlizenz
-ist nicht festgelegt; daraus folgt keine allgemeine Weitergabefreigabe.
+ist nicht festgelegt; daraus folgt keine allgemeine Weitergabefreigabe. Die
+mitgelieferte .NET-Laufzeit behält ihre eigenen Lizenzen; siehe
+[Drittanbieterhinweise](THIRD_PARTY_NOTICES.md).

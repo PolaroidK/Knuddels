@@ -76,8 +76,10 @@ Offline-Kurzanleitung ([INSTALLATION.txt](../installer/INSTALLATION.txt)) als
 `README.txt`, der MIT-Lizenz als `LICENSE.txt` sowie den Lizenz- und
 Drittherstellerhinweisen der gebündelten Laufzeit (`dotnet-LICENSE.TXT`,
 `dotnet-THIRD-PARTY-NOTICES.TXT`, `windowsdesktop-LICENSE.txt`; das Ziel
-`CopyRuntimeLicenses` in `KCodeStudio.csproj` legt sie aus den tatsächlich
-aufgelösten Runtime-Packs neben die EXE). `-p:Version=<Version>` setzt nur die
+`CopyRuntimeLicenses` in `KCodeStudio.csproj` kopiert sie aus `licenses/` neben
+die EXE und bricht ab, wenn `licenses/` nicht den Texten der tatsächlich
+aufgelösten Runtime-Packs entspricht; siehe
+[Drittanbieterhinweise](../THIRD_PARTY_NOTICES.md)). `-p:Version=<Version>` setzt nur die
 Paketversion; die Anwendung behält ihre Version aus `Directory.Build.props`.
 
 ## Prüfen

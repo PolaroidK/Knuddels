@@ -111,6 +111,20 @@ class SignierwerkzeugTests(unittest.TestCase):
                 with self.assertRaisesRegex(RuntimeError, 'Passwort der Signiersicherung fehlt'):
                     module.verify(temp / 'test.gpg')
 
+    def test_beide_werkzeuge_erwarten_die_sicherung_unter_local_signing(self):
+        build = load('build_ort', 'build_signed_release.py')
+        verify = load('verify_ort', 'verify_signing_backup.py')
+        expected = HERE.parents[2] / '.local' / 'signing' / 'solvex-release-backup.tar.gpg'
+        self.assertEqual(build.BACKUP, expected)
+        seen = []
+        with patch.object(verify.Path, 'is_file', return_value=True), \
+             patch.object(verify, 'verify', side_effect=lambda backup, *a, **k: seen.append((backup, k))), \
+             patch.dict(os.environ, {}, clear=True):
+            verify.verify_configured_backup(password='archiv')
+        self.assertEqual(seen[0][0], expected)
+        # Auch lokal gilt der festgelegte Fingerabdruck des Bausteins, nicht eine Datei neben der Sicherung.
+        self.assertEqual(seen[0][1]['certificate_path'], HERE / 'certificate.sha256')
+
 
 if __name__ == '__main__':
     unittest.main()

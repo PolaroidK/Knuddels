@@ -71,7 +71,7 @@ Der Dist-Vergleich bleibt für **alle** Dateien bytegenau, einschließlich des i
   - `src/backend/games/<spiel-id>/` und `src/client/games/<spiel-id>/`: Spielpakete.
   - `tests/` und `tools/`: Tests und Werkzeuge.
 - `build/hall-of-games/` im Repository-Stamm: temporäre Kandidaten, Rollbackkopien, synthetische Testprojekte, Emulator-Testdaten und das interne FTP-Manifest. Werkzeuge bilden diesen Pfad über den gemeinsamen Helfer `project/tools/testing/paths.cjs` im Repository-Stamm, nie relativ zum Aufrufverzeichnis.
-- `build/hall-of-games/dist/`: temporärer FTP-Kandidat. Die fertige Ausgabe liegt mit Freigabe unter `<Dokumente>/Releases/Knuddels User Apps/Hall of Games`. Die einzelne notwendige Lizenzressource `www/assets/licenses/THIRD_PARTY_NOTICES.txt` gehört zum FTP-Paket; sonstige TXT-Beilagen sind verboten.
+- `build/hall-of-games/dist/`: temporärer FTP-Kandidat. Die fertige Ausgabe liegt mit Freigabe unter `<Dokumente>/Releases/Knuddels User Apps/Hall of Games`. Die einzelne notwendige Lizenzressource `www/assets/licenses/THIRD_PARTY_NOTICES.txt` gehört zum FTP-Paket; der Build erzeugt sie aus den unveränderten Texten unter `licenses/` (siehe [Drittanbieterhinweise](../THIRD_PARTY_NOTICES.md)); sonstige TXT-Beilagen sind verboten.
 - `project/hall-of-games/.local/`: vorhandene geschützte lokale Konfiguration; keine allgemeine Build-Ablage.
 - `project/emulator/Emulator/`: gemeinsame Emulator-Laufzeit (eigener Bereich, kein Submodul, keine Kopie).
 - `project/extern/UserApps` und `project/extern/UserApps.wiki`: offizielle Knuddels-Repositories als Submodule des Repository-Stamms.

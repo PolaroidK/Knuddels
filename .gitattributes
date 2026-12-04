@@ -26,11 +26,8 @@
 *.pack binary
 *.bmp binary
 # Unverändert übernommene fremde Lizenztexte (Leerzeichen am Zeilenende bleiben erhalten)
+project/*/licenses/** -whitespace
 project/android-radio/assets/licenses/* -whitespace
 project/android-radio/firebase/hosting/preview/assets/*-OFL.txt -whitespace
 project/android-radio/firebase/hosting/public/assets/*-OFL.txt -whitespace
 project/mischwerk/userapp/app/www/fonts/rajdhani-OFL.txt -whitespace
-project/musikredaktion/MusikDownload/Lizenzen/yt-dlp-THIRD_PARTY_LICENSES.txt -whitespace
-project/musikredaktion/MusikSchnitt/Ramp/Lizenzen/Microsoft-Visual-C-Runtime-License.txt -whitespace
-project/musikredaktion/MusikSchnitt/Lizenzen/NAudio-LICENSE.txt -whitespace
-project/musikredaktion/licenses/Apache-2.0.txt -whitespace
