@@ -42,7 +42,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5.4.0
         with:
-          dotnet-version: '10.0.x'
+          global-json-file: project/kcode-studio/global.json
       - name: Strukturprüfung, Fachprüfungen, MSI bauen und inhaltlich prüfen
         run: ./project/kcode-studio/build.ps1
       - name: MSI und unveränderten Quellstand des Bereichs prüfen
@@ -68,7 +68,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5.4.0
         with:
-          dotnet-version: '10.0.x'
+          global-json-file: project/kcode-studio/global.json
       - name: MSI in zwei Versionen bauen, Installation, Update und Deinstallation prüfen (Baustein windows-release)
         shell: pwsh
         run: ./project/tools/windows-release/Test-WindowsInstaller.ps1 -Bereich kcode-studio
@@ -91,7 +91,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5.4.0
         with:
-          dotnet-version: '10.0.x'
+          global-json-file: project/kcode-studio/global.json
       - name: Strukturprüfung, Fachprüfungen, MSI bauen und inhaltlich prüfen
         run: ./project/kcode-studio/build.ps1
       - name: Ausschließlich die geprüfte MSI am Versionstag veröffentlichen

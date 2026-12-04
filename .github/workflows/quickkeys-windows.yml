@@ -46,7 +46,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5.4.0
         with:
-          dotnet-version: '10.0.x'
+          global-json-file: project/quickkeys/global.json
       - name: Bereichsstruktur, Tests, Programm und MSI prüfen
         run: ./project/quickkeys/tools/build.ps1 -TestOutputDir build/quickkeys/release-check
       - name: MSI-Installation, Update und Deinstallation prüfen (Baustein windows-release)
@@ -78,7 +78,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5.4.0
         with:
-          dotnet-version: '10.0.x'
+          global-json-file: project/quickkeys/global.json
       - name: Bereichsstruktur, Tests, Programm und MSI vollständig prüfen
         run: ./project/quickkeys/tools/build.ps1 -TestOutputDir build/quickkeys/release-check
       - name: MSI-Installation, Update und Deinstallation prüfen (Baustein windows-release)

@@ -44,7 +44,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5.4.0
         with:
-          dotnet-version: '10.0.x'
+          global-json-file: project/anti-extremismus-tool/global.json
       - name: Bereichsstruktur, Funktionstests, Programm und MSI-Installer prüfen
         run: ./project/anti-extremismus-tool/tools/build.ps1
       - name: MSI installieren, aktualisieren und deinstallieren (Installer-Abnahme, Baustein windows-release)
@@ -79,7 +79,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5.4.0
         with:
-          dotnet-version: '10.0.x'
+          global-json-file: project/anti-extremismus-tool/global.json
       - name: Bereichsstruktur, Funktionstests, Programm und MSI-Installer vollständig prüfen
         run: ./project/anti-extremismus-tool/tools/build.ps1
       - name: MSI installieren, aktualisieren und deinstallieren (Installer-Abnahme, Baustein windows-release)

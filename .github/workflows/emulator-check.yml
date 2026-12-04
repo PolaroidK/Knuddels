@@ -74,7 +74,7 @@ jobs:
           npm run test:desktop --prefix project/emulator/Emulator
       - uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5.4.0
         with:
-          dotnet-version: '10.0.x'
+          global-json-file: project/emulator/global.json
       - name: MSI bauen, Installation, Update und Deinstallation prüfen (Baustein windows-release)
         run: ./project/tools/windows-release/Test-WindowsInstaller.ps1 -Bereich emulator
       - name: Unveränderte Quelldateien des Bereichs bestätigen
@@ -126,7 +126,7 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw 'Laufzeittests fehlgeschlagen.' }
       - uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5.4.0
         with:
-          dotnet-version: '10.0.x'
+          global-json-file: project/emulator/global.json
       - name: MSI aus dem Stand des Tags bauen, Installation, Update und Deinstallation prüfen (Baustein windows-release)
         run: ./project/tools/windows-release/Test-WindowsInstaller.ps1 -Bereich emulator
       - name: Verpacktes Programmverzeichnis der MSI prüfen (Server und Desktop-Anwendung)
