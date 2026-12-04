@@ -3,6 +3,8 @@
 ## Noch nicht veröffentlicht
 
 - Der Bereich liegt ohne innere `project/`-Ebene direkt unter `project/browser-scripts/`; der Build liegt als Werkzeug unter `tools/build.mjs` (`npm run build` und `npm run check:dist` bleiben unverändert). Die Paketversion lautet wie die Scriptversionen `1.1`. Die Scripts selbst sind unverändert.
+- Einzige Versionsstelle aller Scripts ist `version` in `package.json`; `userscriptVersions` entfällt, die Kategorien stehen in `userscriptCategories`. Build, `check:dist` und Grundtest verlangen, dass `@version` jeder Scriptquelle genau dieser Produktversion entspricht. Die ausgelieferten Scripts sind unverändert.
+- Die Tests folgen dem gemeinsamen Stufenmodell: `testplan.json` mit den Einheiten `admincall`, `ems`, `fotoverwaltung` und `forum`, Stufenordner unter `tests/` und die npm-Skripte `test`, `test:changed`, `test:all` und `test:acceptance` über den gemeinsamen Testrunner. Die bisherigen Fachprüfungen aus `tools/check-*.mjs` sind Funktionstests, die Edge-Browserprüfung ist die Abnahme (Stufe 4) und läuft im Release-Weg; `npm run test:browser` bleibt als Kurzname. `docs/ENTWICKLUNG.md` enthält die Abnahmeliste unter „Prüfen › Abnahme“.
 
 ## Version 1.1 – 2. Dezember 2026
 

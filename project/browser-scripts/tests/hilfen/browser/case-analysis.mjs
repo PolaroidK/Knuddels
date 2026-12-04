@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { createCaseAnalysis } from '../src/case-analysis.mjs';
+import { createCaseAnalysis } from '../../../src/case-analysis.mjs';
 import { join } from 'node:path';
 
 export async function checkCaseAnalysisInBrowser({ fixture, shell, passed, browser, output }) {

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { join } from 'node:path';
-import { checkForumSurfaces } from './test-forum-surfaces.mjs';
-import { checkForumPerformance } from './test-forum-performance-browser.mjs';
+import { checkForumSurfaces } from './forum-surfaces.mjs';
+import { checkForumPerformance } from './forum-performance.mjs';
 
 // Ausschließlich künstliche Inhalte; die Verschachtelung entspricht dem gelesenen nativen DOM.
 const forumShell = (content, title = 'Teamforum', extra = '') => `<!doctype html><html lang="de"><head><meta charset="utf-8"><title>${title} – künstliches Forum</title><style>

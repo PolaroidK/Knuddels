@@ -3,12 +3,15 @@ import assert from 'node:assert/strict';
 import { mkdirSync, mkdtempSync, copyFileSync, writeFileSync, readFileSync, readdirSync, renameSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
-import { root, buildRoot, buildDirectory, distributionFiles, readDistributionEntries, distributionTree, build } from '../tools/build.mjs';
-import { removeBuildPath } from '../../tools/testing/paths.cjs';
+import { root, buildRoot, buildDirectory, distributionFiles, readDistributionEntries, distributionTree, build } from '../../tools/build.mjs';
+import { removeBuildPath } from '../../../tools/testing/paths.cjs';
 
 const removeBuild = target => removeBuildPath('browser-scripts', target);
 
 mkdirSync(buildRoot, { recursive: true });
+// Jede Scriptquelle trägt die Produktversion aus package.json als @version.
+const { version } = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8'));
+const script = (text, name = 'Prüfscript') => `// ==UserScript==\n// @name ${name}\n// @version ${version}\n// ==/UserScript==\n${text}`;
 function fixture(t) {
   // Jede Fixture bildet die Bereichslage project/browser-scripts/ nach, damit ihre temporären
   // Ausgaben wie im Repository unter <Fixture>/build/browser-scripts/ entstehen.
@@ -17,7 +20,7 @@ function fixture(t) {
   const directory = join(base, 'project/browser-scripts');
   mkdirSync(join(directory, 'src'), { recursive: true });
   copyFileSync(join(root, 'package.json'), join(directory, 'package.json'));
-  for (const file of distributionFiles.filter(name => name.endsWith('.js'))) writeFileSync(join(directory, 'src', file), '(function() {\nconst text = "Grüße";\n/*__BROWSER_SCRIPTS_MODULES__*/\n})();\n');
+  for (const file of distributionFiles.filter(name => name.endsWith('.js'))) writeFileSync(join(directory, 'src', file), script('(function() {\nconst text = "Grüße";\n/*__BROWSER_SCRIPTS_MODULES__*/\n})();\n', file));
   mkdirSync(join(directory, 'src/admincall'), { recursive: true });
   writeFileSync(join(directory, 'src/admincall/main.mjs'), "import { buildWarningMacro } from '../warning-format.mjs';\nimport { resources } from './resources.mjs';\n\nconsole.log(buildWarningMacro, resources);\n");
   writeFileSync(join(directory, 'src/admincall/resources.mjs'), "import { createCaseAnalysis } from '../case-analysis.mjs';\n\nexport const resources = { analysis: createCaseAnalysis, standard: /*__BROWSER_SCRIPTS_WARNING_STANDARD__*/ {},\n  base: /*__BROWSER_SCRIPTS_AC_BASE_CSS__*/ \"\", light: /*__BROWSER_SCRIPTS_AC_LIGHT_CSS__*/ \"\", dark: /*__BROWSER_SCRIPTS_AC_DARK_CSS__*/ \"\" };\n");
@@ -49,7 +52,7 @@ function faultBuild(directory, fault, args = []) {
 test('prüft ohne Schreibzugriffe', t => {
   const directory = fixture(t); build({ directory }); const before = snapshot(directory);
   build({ directory, check: true }); assert.deepEqual(snapshot(directory), before);
-  writeFileSync(join(directory, 'src/Extended_EMS.js'), 'const text = "Neu"; /*__BROWSER_SCRIPTS_MODULES__*/');
+  writeFileSync(join(directory, 'src/Extended_EMS.js'), script('const text = "Neu"; /*__BROWSER_SCRIPTS_MODULES__*/'));
   assert.throws(() => build({ directory, check: true }), /veraltet/);
   assert.deepEqual(snapshot(directory), before);
 });
@@ -128,13 +131,13 @@ test('ungültiges Script und fremde Dist-Datei erhalten die Auslieferung', t => 
   const directory = fixture(t); build({ directory }); const before = snapshot(directory);
   writeFileSync(join(directory, 'src/Extended_EMS.js'), 'const = kaputt; /*__BROWSER_SCRIPTS_MODULES__*/');
   assert.throws(() => build({ directory }), /Syntax/); assert.deepEqual(snapshot(directory), before);
-  writeFileSync(join(directory, 'src/Extended_EMS.js'), 'const text = "Okay"; /*__BROWSER_SCRIPTS_MODULES__*/');
+  writeFileSync(join(directory, 'src/Extended_EMS.js'), script('const text = "Okay"; /*__BROWSER_SCRIPTS_MODULES__*/'));
   writeFileSync(join(directory, 'dist/fremd.txt'), 'Fremde Datei erhalten');
   assert.throws(() => build({ directory }), /Unerwartete/); assert.equal(readFileSync(join(directory, 'dist/fremd.txt'), 'utf8'), 'Fremde Datei erhalten');
 });
 test('Kopierfehler während der Übernahme stellt die bisherigen Dateien wieder her', t => {
   const directory = fixture(t); build({ directory }); const before = snapshot(directory);
-  for (const name of distributionFiles.filter(file => file.endsWith('.js') && file !== 'extended_admincall.js')) writeFileSync(join(directory, 'src', name), 'const text = "Neuer Stand"; /*__BROWSER_SCRIPTS_MODULES__*/');
+  for (const name of distributionFiles.filter(file => file.endsWith('.js') && file !== 'extended_admincall.js')) writeFileSync(join(directory, 'src', name), script('const text = "Neuer Stand"; /*__BROWSER_SCRIPTS_MODULES__*/'));
   mkdirSync(join(directory, 'tools'), { recursive: true });
   copyFileSync(join(root, 'tools/build.mjs'), join(directory, 'tools/build.mjs'));
   copyFileSync(join(root, 'tools/bundle-modules.mjs'), join(directory, 'tools/bundle-modules.mjs')); copySharedPaths(directory);
@@ -148,13 +151,13 @@ test('Kopierfehler während der Übernahme stellt die bisherigen Dateien wieder 
 test('ein zusätzliches registriertes Script wird mitgebaut und geprüft', t => {
   const directory = fixture(t); build({ directory }); const before = snapshot(directory);
   const name = 'Further_Script.js';
-  const source = '// ==UserScript==\n// @name Prüfscript\n// @namespace fixture\n// @version 1.0\n// ==/UserScript==\nconst text = "Grüße";\n';
+  const source = '// ==UserScript==\n// @name Prüfscript\n// @namespace fixture\n// @version ' + version + '\n// ==/UserScript==\nconst text = "Grüße";\n';
   writeFileSync(join(directory, 'src', name), source);
   assert.throws(() => build({ directory }), /Nicht registrierte Scriptquellen/);
   assert.deepEqual(snapshot(directory), before);
   const manifestPath = join(directory, 'package.json');
   const manifest = JSON.parse(readFileSync(manifestPath, 'utf8'));
-  manifest.userscriptVersions[name] = { version: '1.0', category: 'Knuddels' };
+  manifest.userscriptCategories[name] = 'Knuddels';
   writeFileSync(manifestPath, JSON.stringify(manifest));
   build({ directory }); build({ directory, check: true });
   assert.equal(readFileSync(join(directory, 'dist/Knuddels', name), 'utf8'), source);
@@ -166,7 +169,7 @@ test('ein zusätzliches registriertes Script wird mitgebaut und geprüft', t => 
 
 test('kurze Windows-Ordnersperren bei Sicherung und Übernahme werden begrenzt behandelt', { skip: process.platform !== 'win32' }, t => {
   const directory = fixture(t); build({ directory });
-  writeFileSync(join(directory, 'src/Extended_EMS.js'), 'const text = "Neue Ausgabe"; /*__BROWSER_SCRIPTS_MODULES__*/');
+  writeFileSync(join(directory, 'src/Extended_EMS.js'), script('const text = "Neue Ausgabe"; /*__BROWSER_SCRIPTS_MODULES__*/'));
   const result = faultBuild(directory, `
     const fs = require('fs'), path = require('path'), rename = fs.renameSync, counts = {};
     fs.renameSync = function(a, b) {
@@ -208,7 +211,7 @@ test('unsichere oder unter Windows kollidierende neue Scriptpfade werden abgewie
   const original = JSON.parse(readFileSync(manifestPath, 'utf8'));
   for (const name of ['../outside.js', 'nested/script.js', 'extended_ems.js']) {
     const manifest = structuredClone(original);
-    manifest.userscriptVersions[name] = { version: '1.0', category: 'Knuddels' };
+    manifest.userscriptCategories[name] = 'Knuddels';
     writeFileSync(manifestPath, JSON.stringify(manifest));
     assert.throws(() => build({ directory }), /Ungültiger Scriptdateiname|kollidierende Dateinamen/);
     assert.deepEqual(snapshot(directory), before);
@@ -218,8 +221,8 @@ test('unsichere oder unter Windows kollidierende neue Scriptpfade werden abgewie
 test('Kategorien steuern alle Ausgaben; zusätzliche Websites brauchen keine zweite Dateiliste', t => {
   const directory = fixture(t), path = join(directory, 'package.json');
   const manifest = JSON.parse(readFileSync(path, 'utf8'));
-  manifest.userscriptVersions['Synthetic_Web.js'] = { version: '1.0', category: 'BeispielWeb' };
-  const source = '// ==UserScript==\n// @name Synthetisches Website-Script\n// @namespace fixture\n// @version 1.0\n// ==/UserScript==\nconst text = "Grüße";\n';
+  manifest.userscriptCategories['Synthetic_Web.js'] = 'BeispielWeb';
+  const source = '// ==UserScript==\n// @name Synthetisches Website-Script\n// @namespace fixture\n// @version ' + version + '\n// ==/UserScript==\nconst text = "Grüße";\n';
   writeFileSync(join(directory, 'src/Synthetic_Web.js'), source); writeFileSync(path, JSON.stringify(manifest));
   build({ directory }); build({ directory, check: true });
   assert.deepEqual(distributionTree(join(directory, 'dist')), {
@@ -228,7 +231,7 @@ test('Kategorien steuern alle Ausgaben; zusätzliche Websites brauchen keine zwe
   assert.equal(readFileSync(join(directory, 'dist/BeispielWeb/Synthetic_Web.js'), 'utf8'), source);
   const before = snapshot(directory);
   for (const category of ['../outside', '/absolute', 'nested/scripts', 'Knuddels.', 'CON', 'knuddels', '']) {
-    manifest.userscriptVersions['Synthetic_Web.js'].category = category; writeFileSync(path, JSON.stringify(manifest));
+    manifest.userscriptCategories['Synthetic_Web.js'] = category; writeFileSync(path, JSON.stringify(manifest));
     assert.throws(() => build({ directory }), /Ungültiger|kollidierende Kategorien/);
     assert.deepEqual(snapshot(directory), before);
   }
@@ -237,7 +240,7 @@ test('Kategorien steuern alle Ausgaben; zusätzliche Websites brauchen keine zwe
 test('Release-Liste übernimmt registrierte Kategoriepfade und erzeugt keine Auslieferung', t => {
   const directory = fixture(t), path = join(directory, 'package.json');
   const manifest = JSON.parse(readFileSync(path, 'utf8'));
-  manifest.userscriptVersions['Synthetic_Web.js'] = { version: '1.0', category: 'BeispielWeb' };
+  manifest.userscriptCategories['Synthetic_Web.js'] = 'BeispielWeb';
   writeFileSync(path, JSON.stringify(manifest));
   const result = faultBuild(directory, '', ['--list']);
   assert.equal(result.status, 0, result.stderr);
@@ -281,5 +284,22 @@ test('fremde verschachtelte Dateien, leere Kategorien und Verknüpfungen bleiben
       assert.throws(() => build({ directory }), /Unerwartete/); assert.deepEqual(snapshot(directory), before);
       assert.throws(() => build({ directory, check: true }), /Unerwartete/);
     }
+  }
+});
+
+test('abweichende, fehlende oder doppelte @version einer Scriptquelle ersetzt keinen gültigen Stand', t => {
+  const directory = fixture(t); build({ directory }); const before = snapshot(directory);
+  const path = join(directory, 'src/Extended_EMS.js'), original = readFileSync(path, 'utf8');
+  for (const invalid of [original.replace('// @version ' + version, '// @version 9.9'), original.replace('// @version ' + version + '\n', ''),
+    original.replace('// ==/UserScript==', '// @version ' + version + '\n// ==/UserScript==')]) {
+    writeFileSync(path, invalid);
+    assert.throws(() => build({ directory }), /@version/); assert.deepEqual(snapshot(directory), before);
+    assert.throws(() => build({ directory, check: true }), /@version/);
+  }
+  const manifestPath = join(directory, 'package.json'), manifest = JSON.parse(readFileSync(manifestPath, 'utf8'));
+  writeFileSync(path, original);
+  for (const value of ['1.1.0', '1', 'v1.1']) {
+    writeFileSync(manifestPath, JSON.stringify({ ...manifest, version: value }));
+    assert.throws(() => build({ directory }), /Produktversion/); assert.deepEqual(snapshot(directory), before);
   }
 });

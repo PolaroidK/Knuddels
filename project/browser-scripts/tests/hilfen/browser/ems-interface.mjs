@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { join } from 'node:path';
-import { distributionPath } from './build.mjs';
+import { distributionPath } from '../../../tools/build.mjs';
 
 export async function checkEmsInterface({ fixture, shell, passed, output, jqueryui }) {
   const mail = 'grüße+&$@example.invalid';

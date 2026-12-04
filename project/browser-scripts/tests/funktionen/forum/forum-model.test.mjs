@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createForumModel } from '../src/forum-model.mjs';
+import { createForumModel } from '../../../src/forum-model.mjs';
 const model = createForumModel();
 test('Forum: Thema nur anhand gültiger gleichursprünglicher Kennung zuordnen', () => {
   const base = 'https://forum.knuddels.de/ubbthreads.php?ubb=postlist&Board=9';

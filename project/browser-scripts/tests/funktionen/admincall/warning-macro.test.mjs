@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { buildWarningMacro, formatWarningMessage, macroLimits } from '../src/warning-format.mjs';
+import { buildWarningMacro, formatWarningMessage, macroLimits } from '../../../src/warning-format.mjs';
 
 test('Q-08: Kurzcomment-Grenzen, Trennzeichen und fehlende Parameter', () => {
   for (const length of [9, 10, 120, 121]) {

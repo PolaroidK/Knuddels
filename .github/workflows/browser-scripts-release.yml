@@ -1,8 +1,9 @@
 name: BrowserScripts – Release
 # Release-Weg nach Standard: auf dem Bereichstag starten (Use workflow from: Tag browser-scripts/v<Version>).
-# Prüft den Tag, führt den Prüfweg des Bereichs vollständig per workflow_call aus (darin check:dist gegen die
-# versionierten Scriptdateien) und veröffentlicht nur mit publish=true genau die Scriptdateien aus
-# node project/browser-scripts/tools/build.mjs --list. Eine Abnahme (Stufe 4) gibt es für die Userscripts nicht.
+# Prüft den Tag gegen version in project/browser-scripts/package.json (Baustein release-stand), führt den Prüfweg
+# des Bereichs vollständig per workflow_call aus (darin check:dist gegen die versionierten Scriptdateien), danach die
+# Abnahme (Stufe 4) in Edge, und veröffentlicht nur mit publish=true genau die Scriptdateien aus
+# node project/browser-scripts/tools/build.mjs --list.
 on:
   workflow_dispatch:
     inputs:
@@ -38,25 +39,38 @@ jobs:
           persist-credentials: false
       - name: Versionsstelle und Release-Notes am Tag prüfen (Baustein release-stand)
         run: python3 -B project/tools/release_state.py --root . --area browser-scripts --tag "$RELEASE_TAG" --release
-      - name: Tag gegen die Versionen aller Userscripts prüfen
-        run: |
-          python3 - <<'PY'
-          import json, os
-          tag = os.environ['RELEASE_TAG']
-          scripts = json.load(open('project/browser-scripts/package.json', encoding='utf-8'))['userscriptVersions']
-          wrong = [name for name, entry in scripts.items() if f"browser-scripts/v{entry['version']}" != tag]
-          if wrong:
-              raise SystemExit(f'Tag {tag} und Produktversion weichen ab: {", ".join(wrong)}')
-          PY
 
   check:
     needs: tag
     uses: ./.github/workflows/browser-scripts-check.yml
 
+  acceptance:
+    name: Abnahme in Edge (Stufe 4)
+    needs: tag
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - name: Reproduzierbare Zeilenenden verwenden
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: project/browser-scripts/package-lock.json
+      - name: Abhängigkeiten installieren
+        run: npm ci --ignore-scripts --prefix project/browser-scripts
+      - name: Vollständige ausgelieferte Scripts in Edge prüfen
+        run: npm run test:acceptance --prefix project/browser-scripts
+      - name: Unveränderten Bereichsstand bestätigen
+        run: git diff --exit-code -- project/browser-scripts
+
   publish:
     name: GitHub-Release anlegen
     if: inputs.publish
-    needs: [tag, check]
+    needs: [tag, check, acceptance]
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:

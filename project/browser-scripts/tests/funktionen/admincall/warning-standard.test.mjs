@@ -3,10 +3,10 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
 import { webcrypto } from 'node:crypto';
-import { buildWarningMacro, caseHeadings, isLongStandardText, macroLimits, validateWarningCollection, warningCategories } from '../src/warning-format.mjs';
-import { distributionPath } from '../tools/build.mjs';
+import { buildWarningMacro, caseHeadings, isLongStandardText, macroLimits, validateWarningCollection, warningCategories } from '../../../src/warning-format.mjs';
+import { distributionPath } from '../../../tools/build.mjs';
 
-const standard = JSON.parse(readFileSync(new URL('../src/Warntexts_default.json', import.meta.url), 'utf8'));
+const standard = JSON.parse(readFileSync(new URL('../../../src/Warntexts_default.json', import.meta.url), 'utf8'));
 const delivered = readFileSync(distributionPath('extended_admincall.js'), 'utf8');
 const modules = Object.fromEntries(delivered.split('// Modul: ').slice(1).map(part => [part.slice(0, part.indexOf('\n')), part.slice(part.indexOf('\n'))]));
 const runtime = ['../warning-format.mjs', 'settings-storage.mjs', 'warning-collection.mjs'].map(name => modules[name]).join('\n');

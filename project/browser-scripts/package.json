@@ -11,9 +11,12 @@
     "build": "node tools/build.mjs",
     "check:dist": "node tools/build.mjs --check",
     "check:structure": "node tools/check-structure.mjs",
-    "test": "node tools/check.mjs && node --test tests/*.test.mjs",
-    "test:browser": "node tools/test-browser.mjs",
-    "capture:preview": "node tools/test-browser.mjs --capture-preview"
+    "test": "node ../tools/test-runner.mjs browser-scripts",
+    "test:changed": "node ../tools/test-runner.mjs browser-scripts --stufe funktionen --geaendert",
+    "test:all": "node ../tools/test-runner.mjs browser-scripts --stufe alle",
+    "test:acceptance": "node ../tools/test-runner.mjs browser-scripts --stufe abnahme",
+    "test:browser": "npm run test:acceptance",
+    "capture:preview": "node tests/abnahme/browser.test.mjs --capture-preview"
   },
   "devDependencies": {
     "jquery": "3.7.1",
@@ -21,23 +24,11 @@
     "marked": "18.2.1",
     "playwright": "1.64.1"
   },
-  "userscriptVersions": {
-    "extended_admincall.js": {
-      "version": "1.1",
-      "category": "Knuddels"
-    },
-    "Extended_EMS.js": {
-      "version": "1.1",
-      "category": "Knuddels"
-    },
-    "Extended_Photo_Administration.js": {
-      "version": "1.1",
-      "category": "Knuddels"
-    },
-    "Extended_Forum.js": {
-      "version": "1.1",
-      "category": "Knuddels"
-    }
+  "userscriptCategories": {
+    "extended_admincall.js": "Knuddels",
+    "Extended_EMS.js": "Knuddels",
+    "Extended_Photo_Administration.js": "Knuddels",
+    "Extended_Forum.js": "Knuddels"
   },
   "userscriptNamespace": "de.solvex.browserscripts"
 }

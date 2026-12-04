@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { claimQuotes, formatQuote, hasFormatCharacters, quoteColor, remainingQuotes, toggleQuote } from '../src/admincall/quote-text.mjs';
+import { claimQuotes, formatQuote, hasFormatCharacters, quoteColor, remainingQuotes, toggleQuote } from '../../../src/admincall/quote-text.mjs';
 
 const make = (key, author, statement, timestamp = '29.11.2026, 20:28 Uhr', highlighted = false) => {
   const data = { author, statement, timestamp };

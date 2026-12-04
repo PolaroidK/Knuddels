@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { photoAge, photoNick, photoUrl, largerPhotoUrl } from '../src/photo/photo-data.mjs';
-import { checkPhotoImage, fetchPhotoResource, parsePhotoScore } from '../src/photo/ai-check.mjs';
-import { photoScorePresentation } from '../src/photo/ai-view.mjs';
+import { photoAge, photoNick, photoUrl, largerPhotoUrl } from '../../../src/photo/photo-data.mjs';
+import { checkPhotoImage, fetchPhotoResource, parsePhotoScore } from '../../../src/photo/ai-check.mjs';
+import { photoScorePresentation } from '../../../src/photo/ai-view.mjs';
 
 const proxies = ['https://proxy.hovida.de/?', 'https://proxy.mein-chatserver.de/?', 'https://quizgame.bplaced.net/proxy/index.php?url=', 'https://hproxy.kntools.de/moderate?url='];
 const nativeFetch = globalThis.fetch;

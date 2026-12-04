@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createCaseAnalysis } from '../src/case-analysis.mjs';
+import { createCaseAnalysis } from '../../../src/case-analysis.mjs';
 
 const api = createCaseAnalysis();
 test('Native Windows-1252-Suchkennung bleibt beim Lesen und über zehn Folgeseiten unverändert', async () => {

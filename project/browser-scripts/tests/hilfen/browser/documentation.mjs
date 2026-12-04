@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join, resolve, relative, dirname } from 'node:path';
 import { marked, Renderer } from 'marked';
-import { root, distributionEntries } from './build.mjs';
+import { root, distributionEntries } from '../../../tools/build.mjs';
 
 export function renderMarkdown(source) {
   const counts = new Map();

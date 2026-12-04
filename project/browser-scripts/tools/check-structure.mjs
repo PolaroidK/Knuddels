@@ -11,7 +11,7 @@ import { checkAreaStructure, areaInventory } from '../../tools/check-area-struct
 const findings = checkAreaStructure('browser-scripts', {
   allowedRoot: ['UEBERBLICK.md', 'CHANGELOG.md', 'LICENSE', 'THIRD_PARTY_NOTICES.md', 'licenses', 'docs', 'assets', 'contracts', 'src',
     'tests', 'tools', 'dist', 'testplan.json', 'package.json', 'package-lock.json', 'node_modules', '.gitignore'],
-  required: ['UEBERBLICK.md', 'CHANGELOG.md', 'package.json', 'package-lock.json', 'tools/build.mjs', 'src/Warntexts_default.json',
+  required: ['UEBERBLICK.md', 'CHANGELOG.md', 'package.json', 'package-lock.json', 'testplan.json', 'tools/build.mjs', 'src/Warntexts_default.json',
     'src/settings.example.json', 'assets/browser-scripts-header.png', 'assets/forum-icon.png', 'docs/ENTWICKLUNG.md', 'docs/BEDIENUNG.md',
     'docs/VORSCHAU.md', 'docs/RELEASE_NOTES.md'],
 });

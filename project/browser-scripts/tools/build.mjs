@@ -13,29 +13,28 @@ export const root = fileURLToPath(new URL('../', import.meta.url));
 // relativ zur Bereichswurzel gebildet, nie relativ zum Aufrufverzeichnis.
 export const buildDirectory = (directory = root) => resolve(directory, '../../build/browser-scripts');
 export const buildRoot = buildDirectory(root);
-// Die Paketmetadaten sind die gemeinsame Scriptliste für Build und Prüfungen.
+// Die Paketmetadaten sind die gemeinsame Scriptliste für Build und Prüfungen: version ist die einzige
+// maßgebliche Produktversion aller Scripts, userscriptCategories ordnet jede Scriptquelle ihrer Kategorie zu.
 export function readDistributionEntries(directory = root) {
   const config = JSON.parse(readFileSync(join(directory, 'package.json'), 'utf8'));
-  const versions = config.userscriptVersions;
-  if (!versions || typeof versions !== 'object' || Array.isArray(versions)) {
-    throw new Error('Die Scriptliste userscriptVersions fehlt oder ist ungültig.');
+  const { version, userscriptCategories: categoriesByName } = config;
+  if (typeof version !== 'string' || !/^\d+\.\d+$/.test(version)) throw new Error('Die Produktversion version in package.json muss X.Y lauten.');
+  if (!categoriesByName || typeof categoriesByName !== 'object' || Array.isArray(categoriesByName)) {
+    throw new Error('Die Scriptliste userscriptCategories fehlt oder ist ungültig.');
   }
-  const files = Object.keys(versions);
+  const files = Object.keys(categoriesByName);
   const reserved = name => /^(?:CON|PRN|AUX|NUL|COM[0-9]|LPT[0-9])(?:\.|$)/i.test(name);
   if (!files.length || files.some(name => !/^[A-Za-z0-9][A-Za-z0-9_.-]*\.js$/.test(name) || reserved(name) ||
-      !versions[name] || typeof versions[name] !== 'object' || Array.isArray(versions[name]) ||
-      Object.keys(versions[name]).sort().join(',') !== 'category,version' ||
-      typeof versions[name].version !== 'string' || !/^\d+\.\d+$/.test(versions[name].version) || typeof versions[name].category !== 'string' ||
-      !/^[A-Za-z0-9][A-Za-z0-9_-]*$/.test(versions[name].category) || reserved(versions[name].category))) {
-    throw new Error('Ungültiger Scriptdateiname, Kategorie oder ungültige X.X-Version in userscriptVersions.');
+      typeof categoriesByName[name] !== 'string' || !/^[A-Za-z0-9][A-Za-z0-9_-]*$/.test(categoriesByName[name]) || reserved(categoriesByName[name]))) {
+    throw new Error('Ungültiger Scriptdateiname oder ungültige Kategorie in userscriptCategories.');
   }
   if (new Set(files.map(name => name.toLowerCase())).size !== files.length) {
     throw new Error('Die Scriptliste enthält unter Windows kollidierende Dateinamen.');
   }
   if (!files.includes('extended_admincall.js')) throw new Error('Admincall fehlt in der Scriptliste.');
-  const categories = [...new Set(files.map(name => versions[name].category))];
+  const categories = [...new Set(files.map(name => categoriesByName[name]))];
   if (new Set(categories.map(name => name.toLowerCase())).size !== categories.length) throw new Error('Unter Windows kollidierende Kategorien.');
-  return files.map(name => ({ name, ...versions[name], path: versions[name].category + '/' + name }));
+  return files.map(name => ({ name, version, category: categoriesByName[name], path: categoriesByName[name] + '/' + name }));
 }
 
 export const readDistributionFiles = (directory = root) => readDistributionEntries(directory).map(entry => entry.name);
@@ -172,6 +171,11 @@ export function build({ check = false, directory = root } = {}) {
   for (const { name, content } of sources) {
     const result = spawnSync(process.execPath, ['--check'], { input: content, encoding: 'utf8' });
     if (result.status !== 0) throw new Error('Ungültige Userscript-Syntax: ' + name);
+  }
+  // Jede Scriptquelle trägt genau eine @version-Angabe, und sie gleicht der Produktversion aus package.json.
+  for (const { name, version, content } of sources) {
+    const declared = [...content.toString('utf8').matchAll(/^\/\/ @version[ \t]+(\S+)[ \t]*$/gm)].map(match => match[1]);
+    if (declared.length !== 1 || declared[0] !== version) throw new Error(`@version in src/${name} muss genau einmal der Produktversion ${version} aus package.json entsprechen.`);
   }
   const existing = distributionTree(distributionDirectory);
   const paths = entries.map(entry => entry.path).sort();

@@ -83,7 +83,7 @@ cd Knuddels/project/browser-scripts
 npm ci --ignore-scripts
 npm run build
 npm test
-npm run test:browser
+npm run test:acceptance
 npm run check:structure
 npm run check:dist
 ```

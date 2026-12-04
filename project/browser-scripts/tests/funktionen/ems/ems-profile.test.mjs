@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { parseEmsProfile, statusColor } from '../src/ems/profile.mjs';
+import { parseEmsProfile, statusColor } from '../../../src/ems/profile.mjs';
 
 test('S-02 bis S-04: benannte Profildaten, Geschlecht und fehlende Einzelwerte', () => {
   for (const token of ['männlich', 'mÃ¤nnlich', 'mÃƒÂ¤nnlich', 'm�nnlich', 'männl.']) {

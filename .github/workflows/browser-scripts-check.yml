@@ -2,9 +2,9 @@ name: BrowserScripts prüfen
 on:
   push:
     branches: ['**']
-    paths: ['project/browser-scripts/**', 'project/tools/check-area-structure.cjs', 'project/tools/testing/paths.cjs', '.github/workflows/browser-scripts-check.yml']
+    paths: ['project/browser-scripts/**', 'project/tools/check-area-structure.cjs', 'project/tools/test-runner.mjs', 'project/tools/testing/**', '.github/workflows/browser-scripts-check.yml']
   pull_request:
-    paths: ['project/browser-scripts/**', 'project/tools/check-area-structure.cjs', 'project/tools/testing/paths.cjs', '.github/workflows/browser-scripts-check.yml']
+    paths: ['project/browser-scripts/**', 'project/tools/check-area-structure.cjs', 'project/tools/test-runner.mjs', 'project/tools/testing/**', '.github/workflows/browser-scripts-check.yml']
   workflow_call:
   workflow_dispatch:
 permissions:
@@ -14,22 +14,34 @@ concurrency:
   cancel-in-progress: true
 jobs:
   verify:
+    name: Tests, Struktur und installierbare Scripts
+    # Windows, damit die Grundlagentests zu Windows-Ordnersperren beim Build mitlaufen.
     runs-on: windows-latest
     timeout-minutes: 15
     steps:
-      - run: git config --global core.autocrlf false
+      - name: Reproduzierbare Zeilenenden verwenden
+        run: git config --global core.autocrlf false
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          # Historie für die Auswahl der Funktionstests nach Änderung.
+          fetch-depth: 0
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
         with:
           node-version: 24
           cache: npm
           cache-dependency-path: project/browser-scripts/package-lock.json
-      - run: npm ci --ignore-scripts --prefix project/browser-scripts
-      - run: npm run check:structure --prefix project/browser-scripts
-      - run: npm run check:dist --prefix project/browser-scripts
-      - run: npm test --prefix project/browser-scripts
-      - run: npm run test:browser --prefix project/browser-scripts
-      - run: npm audit --prefix project/browser-scripts --audit-level=moderate
-      - run: git diff --exit-code -- project/browser-scripts
+      - name: Abhängigkeiten installieren
+        run: npm ci --ignore-scripts --prefix project/browser-scripts
+      - name: Entwicklungsabhängigkeiten prüfen
+        run: npm audit --prefix project/browser-scripts --audit-level=moderate
+      - name: Bereichsstruktur und dist/-Vertrag prüfen
+        run: npm run check:structure --prefix project/browser-scripts
+      - name: Installierbare Scripts mit dem Neubau vergleichen
+        run: npm run check:dist --prefix project/browser-scripts
+      - name: Grundlagen und Grundtest (Stufe 1 und 2)
+        run: npm test --prefix project/browser-scripts
+      - name: Funktionstests der geänderten Einheiten (Stufe 3)
+        run: npm run test:changed --prefix project/browser-scripts -- ${{ github.event_name == 'pull_request' && format('origin/{0}', github.base_ref) || github.event.before }}
+      - name: Unveränderten Bereichsstand bestätigen
+        run: git diff --exit-code -- project/browser-scripts

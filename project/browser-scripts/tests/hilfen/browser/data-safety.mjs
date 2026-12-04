@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { distributionPath } from './build.mjs';
+import { distributionPath } from '../../../tools/build.mjs';
 
 // Mehrere Tabs teilen sich hier einen Scriptmanager-Speicher. Nur künstliche Daten.
 const shell = content => `<!doctype html><html lang="de"><head><meta charset="utf-8"><style></style></head><body><div id="header"><h1>Knuddels.de - Meldesystem - Meldung 1234567890</h1></div>

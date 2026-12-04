@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "einheiten": {
+    "admincall": [
+      "src/extended_admincall.js",
+      "src/admincall/**",
+      "src/ac_*.css",
+      "src/Warntexts_default.json",
+      "src/warning-format.mjs",
+      "src/case-analysis.mjs",
+      "dist/Knuddels/extended_admincall.js",
+      "tests/funktionen/admincall/**",
+      "package.json",
+      "package-lock.json",
+      "testplan.json",
+      "tools/build.mjs",
+      "tools/bundle-modules.mjs"
+    ],
+    "ems": [
+      "src/Extended_EMS.js",
+      "src/ems/**",
+      "src/ems.css",
+      "src/case-analysis.mjs",
+      "src/admincall/case-context.mjs",
+      "dist/Knuddels/Extended_EMS.js",
+      "dist/Knuddels/extended_admincall.js",
+      "tests/funktionen/ems/**",
+      "package.json",
+      "package-lock.json",
+      "testplan.json",
+      "tools/build.mjs",
+      "tools/bundle-modules.mjs"
+    ],
+    "forum": [
+      "src/Extended_Forum.js",
+      "src/forum/**",
+      "src/forum.css",
+      "src/forum-model.mjs",
+      "src/ac_*.css",
+      "assets/forum-icon.png",
+      "dist/Knuddels/Extended_Forum.js",
+      "tests/funktionen/forum/**",
+      "package.json",
+      "package-lock.json",
+      "testplan.json",
+      "tools/build.mjs",
+      "tools/bundle-modules.mjs"
+    ],
+    "fotoverwaltung": [
+      "src/Extended_Photo_Administration.js",
+      "src/photo/**",
+      "src/photo.css",
+      "dist/Knuddels/Extended_Photo_Administration.js",
+      "tests/funktionen/fotoverwaltung/**",
+      "package.json",
+      "package-lock.json",
+      "testplan.json",
+      "tools/build.mjs",
+      "tools/bundle-modules.mjs"
+    ]
+  },
+  "ignoriert": [
+    "docs/**",
+    "UEBERBLICK.md",
+    "CHANGELOG.md"
+  ]
+}

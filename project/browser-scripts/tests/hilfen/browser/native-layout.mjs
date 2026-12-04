@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { join } from 'node:path';
-import { distributionPath } from './build.mjs';
+import { distributionPath } from '../../../tools/build.mjs';
 
 export async function checkNativeLayout({ fixture, passed, output, jqueryui }) {
   // Datensparsame Farbauszüge der nativen style0.css/red_color_overwrite.css.
