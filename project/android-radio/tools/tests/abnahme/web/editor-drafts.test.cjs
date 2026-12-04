@@ -88,7 +88,7 @@ test('Laufende Sendungs- und Profilspeicherungen sperren widersprüchliche Aktio
 });
 for(const live of [true,false])test(`Mitglied entfernen erhält den offenen Entwurf des nächsten Profils (${live?'Firebase':'Demo'})`,async({page,context})=>{test.setTimeout(60000);
   const f=await editorFixture(context);await page.goto(live?'/preview/?firebase=live#team':'/preview/#team');
-  if(live)await login(page);else{await page.keyboard.press('Control+Backquote');await page.locator('[data-preview-role="admin"]').click();}await openEditing(page);const first=live?'Mara':'Mitglied 1',second=live?'Jonas':'Mitglied 2';
+  if(live)await login(page);else{await expect(page.locator('body')).not.toHaveAttribute('inert');await page.keyboard.press('Control+Backquote');await page.locator('[data-preview-role="admin"]').click();}await openEditing(page);const first=live?'Mara':'Mitglied 1',second=live?'Jonas':'Mitglied 2';
   await teamEditor(page,second);await page.locator('#team-edit-name').fill('Mein erhaltenes Profil');await page.locator('#team-edit-function').fill('Technik noch offen');await page.locator('#team-editor-close').click();await teamEditor(page,first);await page.locator('#team-edit-remove').click();await page.locator('#team-edit-confirm-remove').click();await expect(page.locator('#team-edit-name')).toHaveValue('Mein erhaltenes Profil');await expect(page.locator('#team-edit-function')).toHaveValue('Technik noch offen');await expect(page.locator('#editor-draft-index summary')).toHaveText('Entwürfe (1)');expect(await unsaved(page)).toBe(true);f.verify();
 });
 test('Verlorene Speicherantwort wiederholt denselben Beleg ohne doppelte Sendung',async({page,context})=>{
