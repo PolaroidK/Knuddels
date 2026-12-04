@@ -1,5 +1,3 @@
-import java.util.Properties
-
 plugins {
     id("radio.store-assets")
     alias(libs.plugins.android.application)
@@ -8,46 +6,22 @@ plugins {
 
 val releaseVersionName = providers.gradleProperty("release.versionName").get()
 val releaseVersionCode = providers.gradleProperty("release.versionCode").get().toInt()
-val keystorePropertiesFile = providers.environmentVariable("RADIO_SIGNING_PROPERTIES")
-    .orNull?.let(rootProject::file) ?: rootProject.file("keystore.properties")
-val keystoreProperties = Properties().apply {
-    if (keystorePropertiesFile.isFile) {
-        keystorePropertiesFile.reader(Charsets.UTF_8).use { load(it) }
-    }
-}
-val releaseStoreFile = keystoreProperties.getProperty("storeFile")?.let(rootProject::file)
-val hasReleaseSigning = keystorePropertiesFile.isFile &&
-    releaseStoreFile?.isFile == true &&
-    listOf("storePassword", "keyAlias", "keyPassword").all {
-        !keystoreProperties.getProperty(it).isNullOrBlank()
-    }
 
 android {
     namespace = "de.solvex.radiomischwerk"
     compileSdk {
         version = release(androidCommon.versions.compileSdk.get().toInt()) {
-            minorApiLevel = androidCommon.versions.compileSdkMinor.get().toInt()
+            minorApiLevel = libs.versions.compileSdkMinor.get().toInt()
         }
     }
 
     defaultConfig {
         applicationId = "de.solvex.radiomischwerk"
-        minSdk = androidCommon.versions.wearMinSdk.get().toInt()
+        minSdk = libs.versions.wearMinSdk.get().toInt()
         targetSdk = androidCommon.versions.targetSdk.get().toInt()
         versionCode = releaseVersionCode
         versionName = releaseVersionName
 
-    }
-
-    signingConfigs {
-        if (hasReleaseSigning) {
-            create("release") {
-                storeFile = releaseStoreFile
-                storePassword = keystoreProperties.getProperty("storePassword")
-                keyAlias = keystoreProperties.getProperty("keyAlias")
-                keyPassword = keystoreProperties.getProperty("keyPassword")
-            }
-        }
     }
 
     buildTypes {
@@ -55,9 +29,6 @@ android {
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))
-            if (hasReleaseSigning) {
-                signingConfig = signingConfigs.getByName("release")
-            }
         }
     }
     compileOptions {
@@ -70,10 +41,14 @@ android {
     }
 }
 
+// Gemeinsame Bausteine: Grundtest (Stufe 2), Versionsschema und Release-Signierung.
+apply(from = rootProject.file("../gradle/android-grundtest.gradle"))
+apply(from = rootProject.file("../gradle/android-release.gradle"))
+
 dependencies {
-    implementation(project(":core:design"))
-    implementation(project(":core:model"))
-    implementation(project(":feature:player-wear-ui"))
+    implementation(project(":core-design"))
+    implementation(project(":core-model"))
+    implementation(project(":core-player-wear-ui"))
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.compose.runtime)

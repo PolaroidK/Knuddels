@@ -1,4 +1,9 @@
 [versions]
+# Bereichseigene Plattformwerte über androidCommon hinaus: Wear-OS-Untergrenze (Wear OS 3) der Uhr
+# und der von ihr genutzten Module, Nebenversion der Compile-SDK 36.1 und JDK der reinen JVM-Module.
+wearMinSdk = "30"
+compileSdkMinor = "1"
+jdk = "21"
 agp = "9.2.1"
 coreKtx = "1.19.1"
 coroutines = "1.10.2"

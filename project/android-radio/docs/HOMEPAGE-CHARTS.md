@@ -269,7 +269,8 @@ Knuddels, Wunschqueue, Titelanzeige und die separate Historie bleiben unverände
 
 ```powershell
 npm --prefix tools run check
-npm --prefix tools run test:charts
+npm --prefix tools test
+node ../tools/test-runner.mjs android-radio --stufe funktionen  # im Ordner tools; enthält die Einheit charts
 npm exec --yes --cache ../../build/android-radio/npm-cache --package=node@22 -- node tools/test-listener-charts-firebase.cjs
 npm --prefix tools run capture:web
 ```

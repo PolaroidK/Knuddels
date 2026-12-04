@@ -21,7 +21,7 @@ class StoreAssetsPlugin : Plugin<Project> {
                 variant.sources.assets?.addGeneratedSourceDirectory(changelog, GenerateStoreText::assetsDirectory)
                 variant.sources.assets?.addGeneratedSourceDirectory(icon, GenerateStoreIcon::assetsDirectory)
             }
-            if (project.name == "android") {
+            if (project.name == "app") {
                 val description = project.tasks.register("generateDescriptionAsset", GenerateStoreText::class.java) {
                     sourceFiles.from(project.rootProject.file("UEBERBLICK.md"))
                     kind.set("description")

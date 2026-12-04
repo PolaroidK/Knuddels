@@ -6,6 +6,8 @@
 
 - `getScheduleEditorAccess` und `getModeratorEditorAccess` halten im Quellcode keine Mindestinstanz mehr bereit (`minInstances` 0 statt 1) und sparen damit rund 9,50 € im Monat. Der erste Aufruf nach einer Pause enthält einen Kaltstart von einigen Sekunden. Wirksam erst mit der nächsten beauftragten Bereitstellung der Codebase `default`.
 - Nicht mehr verwendete Weihnachtsgrafiken aus den Quellen entfernt; die Grafikdokumentation nennt den Bereichsüberblick als Verwender des Kopfbilds.
+- Signierte Releases von App und Watch entstehen über den gemeinsamen Baustein android-release aus der lokal unter `.local/signing/` beziehungsweise im Secret `ANDROID_SIGNING_BACKUP_BASE64` gehaltenen Signiersicherung; die Sicherung liegt nicht mehr im Repository. Die geprüften APKs heißen `Radio-MischWerk_<Version>_APP.apk` und `Radio-MischWerk_<Version>_WATCH.apk`.
+- Die Module heißen nach dem gemeinsamen Standard `app/`, `wear/` und `core-<name>/`; App und Watch prüfen beim Testlauf zusätzlich den gemeinsamen Grundtest (Start, Musikwunsch beziehungsweise Fernsteuerung ohne Smartphone, Neustart). Die bisherigen Unit-Tests laufen als Funktionstests nach Einheiten aus `testplan.json`. Für Nutzer ändert sich nichts.
 
 ## Version 1.1 – 27. November 2026
 

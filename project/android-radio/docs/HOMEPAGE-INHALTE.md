@@ -274,7 +274,7 @@ npm --prefix tools run check
 npm --prefix firebase/functions test
 npm --prefix firebase/functions-read test
 npm --prefix firebase/functions-publish test
-npm --prefix tools run test:content
+npm --prefix tools test
 npm --prefix tools run capture:web
 npm --prefix tools run test:rules
 npm --prefix tools run test:team-firebase

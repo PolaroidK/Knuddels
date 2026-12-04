@@ -10,15 +10,15 @@ App und Wear tragen gemeinsam Version **1.1 / Build 2** (maßgeblich in
 
 | Bestandteil | Quellen und Zuständigkeit |
 | --- | --- |
-| Smartphone/Tablet | `android/`: Einstieg, Manifest und Verdrahtung |
+| Smartphone/Tablet | `app/`: Einstieg, Manifest und Verdrahtung |
 | Wear-Begleitapp | `wear/`: Einstieg und Fernsteuerung, kein eigener Stream |
-| Gemeinsame Gestaltung und Modelle | `core/design/` und `core/model/` |
-| Senderdaten und Relay | `data/station/` und `data/relay/` |
-| Wiedergabe und Oberflächen | `feature/playback/`, `player-ui/`, `player-wear-ui/`, `wishbox/` |
+| Gemeinsame Gestaltung und Modelle | `core-design/` und `core-model/` |
+| Senderdaten und Relay | `core-station/` und `core-relay/` |
+| Wiedergabe und Oberflächen | `core-playback/`, `core-player-ui/`, `core-player-wear-ui/`, `core-wishbox/` |
 | Homepage und Hosting | `firebase/hosting/preview/` und getrennt `public/` |
 | Firebase | Vier Codebases `functions/`, `functions-read/`, `functions-publish/`, `functions-desktop/`, Regeln und Indizes unter `firebase/` |
 | Gemeinsame Ressourcen | `assets/`, führende Quellen und technische Ziele in `manifest.json` |
-| Werkzeuge und Dokumentation | `tools/`, `docs/`, sichere Signierwerkzeuge unter `signing/` |
+| Werkzeuge und Dokumentation | `tools/`, `docs/`; `signing/release.json` mit den Angaben für den Baustein android-release |
 
 Die tatsächlichen Modulabhängigkeiten werden automatisch gegen die Allowlist
 in `build.gradle.kts` geprüft. Keine zusätzlichen leeren Module oder
@@ -38,7 +38,7 @@ an ID 1, Pfad `/stream` und Server `https://mischwerk.spcast.eu`. Timeout sind
 zehn Sekunden, Netzwerkzugriffe liegen außerhalb des UI-Threads. Titel und
 Sendemodus werden unabhängig abgefragt; eine verspätete Historie überschreibt
 keinen aktuelleren Titel. Firebase-Projektion, öffentlicher Statusfallback und
-geprüfte Streamstatistik folgen der in `data:station` getesteten Priorität.
+geprüfte Streamstatistik folgen der in `core-station` getesteten Priorität.
 Android lauscht nicht mehr selbst auf `currentTrack/current`; dieses Dokument
 hat seit der Stilllegung von `publishCurrentTrack` keinen Schreibweg. Maßgeblich
 sind die öffentliche Titelprojektion und ersatzweise die Streamstatistik.
@@ -71,10 +71,10 @@ der App aus den letzten Apps beendet den Dienst nur ohne Wiedergabewunsch;
 Verbinden, Nachpuffern und Neuversuch laufen weiter.
 
 Navigation und Sperrregeln stehen typisiert in `RadioPage` und `RadioPageAccess`
-(`core:model`); `MainActivity` hält nur die gewählte Seite, `PlayerEntry` bildet
+(`core-model`); `MainActivity` hält nur die gewählte Seite, `PlayerEntry` bildet
 das App-Gerüst, `PlayerDeck.kt` den kompakten Player. Die saisonale Gestaltung
 (`appearanceSettings/current`) liefert `FirebaseSeasonalAppearanceRepository` in
-`data:station` mit Cache und Listener-Neuversuch; die Verdrahtung liegt in
+`core-station` mit Cache und Listener-Neuversuch; die Verdrahtung liegt in
 `SeasonalAppearanceWiring`. Ein Senderstatus gilt bis zum früheren Ende aus
 45-Sekunden-Frische und Studio-Lease (`validUntil`); danach gibt der
 `WishStatusTracker` ihn frei.
@@ -85,7 +85,7 @@ synchronisiert Titel, Wiedergabe und den zuletzt am Handy abgesendeten Wunsch
 Keine Wunscheingabe und kein eigener Media3-Stream auf der Uhr. Ohne bestätigte
 Handyverbindung sind Befehle gesperrt. Verbindungsabgleich und Wiederverbindung
 verwenden den bestehenden Data-Layer-Vertrag. Pfade, Schlüssel und die ausdrückliche
-Zustandskodierung stehen an einer Stelle in `WearDataContract` (`core:model`) und
+Zustandskodierung stehen an einer Stelle in `WearDataContract` (`core-model`) und
 sind durch einen JVM-Rundlauftest gegen das bisherige Drahtformat gesichert. Ein
 Uhrbefehl erhält auf dem Handy einen eigenen MediaController auf dem Main-Looper,
 der nach der Ausführung freigegeben wird. Die Hauptseite zeigt das vollständige

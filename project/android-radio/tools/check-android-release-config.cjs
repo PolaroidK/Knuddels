@@ -9,7 +9,7 @@ function validateReleaseConfig(config) {
   const clients = Array.isArray(config.client) ? config.client.filter(client =>
     client?.client_info?.android_client_info?.package_name === 'de.solvex.radiomischwerk') : [];
   if (clients.length !== 1
-    || clients[0].client_info.mobilesdk_app_id !== '1:164723186428:android:20f47a9c1389a032c35579') {
+    || clients[0].client_info.mobilesdk_app_id !== '1:164723186428:app:20f47a9c1389a032c35579') {
     throw new Error('Die freigegebene Radio-MischWerk-Android-App fehlt oder ist mehrdeutig.');
   }
   if (!Array.isArray(clients[0].api_key)
@@ -20,7 +20,7 @@ function validateReleaseConfig(config) {
 
 function checkFile(file) {
   if (!fs.existsSync(file)) {
-    throw new Error('Für den vollständigen Android-Release fehlt android/google-services.json.');
+    throw new Error('Für den vollständigen Android-Release fehlt app/google-services.json.');
   }
   let config;
   try { config = JSON.parse(fs.readFileSync(file, 'utf8').replace(/^\uFEFF/, '')); }
@@ -30,7 +30,7 @@ function checkFile(file) {
 
 if (require.main === module) {
   try {
-    checkFile(process.argv[2] ? path.resolve(process.argv[2]) : path.resolve(__dirname, '../android/google-services.json'));
+    checkFile(process.argv[2] ? path.resolve(process.argv[2]) : path.resolve(__dirname, '../app/google-services.json'));
     console.log('Firebase-Projekt und Android-App für den vollständigen Release geprüft.');
   } catch (error) {
     console.error(error.message);

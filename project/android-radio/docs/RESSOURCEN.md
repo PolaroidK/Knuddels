@@ -6,8 +6,8 @@ Variante. Das vollständige Original liegt unter `logos/mischwerk-logo.png`;
 seine 512er-Medienableitung und die freigestellte Variante bleiben getrennt.
 
 `manifest.json` ordnet jeder Quelle ihre technisch erforderlichen Ziele zu.
-Android-Ressourcen entstehen beim Build unter `build/android-radio/design/generated/shared-*`
-und `build/android-radio/player-ui/generated/shared-res`; ihre vorhandenen Ressourcen-IDs
+Android-Ressourcen entstehen beim Build unter `build/android-radio/core-design/generated/shared-*`
+und `build/android-radio/core-player-ui/generated/shared-res`; ihre vorhandenen Ressourcen-IDs
 bleiben gleich. Die Schriftlizenzen werden in die APK übernommen.
 Adaptive XML-Launcher bleiben in den jeweiligen App-Modulen. Raster-Fallbacks
 für Android vor API 26 werden bei Mindest-API 30/31 nicht benötigt.

@@ -2,7 +2,7 @@
 
 ## Pflichtkonfiguration des Release-Builds
 
-Die lokale Radio-Konfiguration bleibt unter `android/google-services.json` und
+Die lokale Radio-Konfiguration bleibt unter `app/google-services.json` und
 ist aus Git ausgeschlossen. Der signierte GitHub-Workflow stellt dieselbe Datei
 über `ANDROID_GOOGLE_SERVICES_JSON_BASE64` bereit; der Inhalt wird nicht in Dokumentation ausgegeben.
 `verifyReleaseConfiguration` prüft Projekt und App-Kennung und verhindert einen
@@ -19,7 +19,7 @@ nachgeführt werden. Details stehen in
 ## Firebase-Projekt
 
 - Projekt: `Radio MischWerk` (`radio-mischwerk`), gemeinsam mit Live Studio, Musikredaktion und Verwaltung ([Übersicht](GEMEINSAMES-FIREBASE.md)).
-- Android-App: `de.solvex.radiomischwerk`; die lokale `android/google-services.json` ist ignoriert und bleibt außerhalb von Git.
+- Android-App: `de.solvex.radiomischwerk`; die lokale `app/google-services.json` ist ignoriert und bleibt außerhalb von Git.
 - Tarif: Blaze aktiviert. Kostenüberwachung und Budgetwarnung sind auf Betreiberwunsch zurückgestellt und keine Voraussetzung.
 - Authentication: anonyme Anmeldung aktiviert. App Check API aktiviert, Play Integrity für den lokalen Release-Schlüssel registriert. Ein Debug-Token für das AVD `Pixel_9_Pro_XL` ist registriert. Die Callables erzwingen App Check; ein Release-Lauf mit Play Integrity auf einem physischen Gerät bleibt ein gesonderter Nachweis.
 - Firestore: Standarddatenbank, Standard-Tarif, Region `europe-west3`, produktive Regeln aktiv. Die Region ist dauerhaft festgelegt.
@@ -183,7 +183,7 @@ Die [Signaturvalidierung](../firebase/functions-publish/request-auth.js) und ihr
 Vom Android-Emulator ist der Host-PC typischerweise unter `10.0.2.2` erreichbar. Aus der Bereichswurzel `project/android-radio`:
 
 ```powershell
-.\gradlew.bat :android:assembleDebug `
+.\gradlew.bat :app:assembleDebug `
   -PwishRelay.useFirebaseInDebug=true `
   -Pfirebase.auth.emulatorHost=10.0.2.2 `
   -Pfirebase.functions.emulatorHost=10.0.2.2 `

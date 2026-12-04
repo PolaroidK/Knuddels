@@ -1,6 +1,58 @@
 {
   "building_blocks": [
     {
+      "name": "android-grundtest",
+      "leading": "Apps-Normal",
+      "files": [
+        {
+          "path": "project/gradle/android-grundtest.gradle",
+          "sha256": "96ea1fc8082fb91e74b06e4755c0847a185b6a5f5d3770cbb457d8e99000784e"
+        },
+        {
+          "path": "project/gradle/funktionstests.gradle",
+          "sha256": "8b24b6bef2e680e4e521c23144cbe310cd900da29d5e071c7679c7523187a1d3"
+        },
+        {
+          "path": "project/tools/android-grundtest/src/test/java/de/solvex/androidtest/AndroidGrundtest.java",
+          "sha256": "3a208ae49fa016b626de4643b5cf6e5c9dd76187a395e7feb9f34c795b169e06"
+        },
+        {
+          "path": "project/tools/android-grundtest/src/test/java/de/solvex/androidtest/Kernaktion.java",
+          "sha256": "b86470923b50851297be92d1565bb55a13580e7d2af980cfc32fcd1e3d3ef1b2"
+        }
+      ]
+    },
+    {
+      "name": "android-release",
+      "leading": "Apps-Normal",
+      "files": [
+        {
+          "path": "project/gradle/android-release.gradle",
+          "sha256": "d583afc2935c3a85280d7a4a902d6d042a67d37a95a35bb6a6269c84c8c4da41"
+        },
+        {
+          "path": "project/tools/android-release/archive_diagnostics.py",
+          "sha256": "a5dc214ef1d3851b8c77f7d88cac10b87650af0e72ecdc271f165f2d8c640969"
+        },
+        {
+          "path": "project/tools/android-release/build_signed_release.py",
+          "sha256": "8630529295c07447c721ec1712f0b68f880a042b7ce2de2e220489ccce2d5939"
+        },
+        {
+          "path": "project/tools/android-release/certificate.sha256",
+          "sha256": "7be53d5e6c2649aa33ff3563d9b0e24d1e8a5e04cdbd3b15a78b3443cef1b200"
+        },
+        {
+          "path": "project/tools/android-release/test_signing_password.py",
+          "sha256": "6b3d181107d87d0af697cd85b259138b53474b745daa120904819d06d33ad702"
+        },
+        {
+          "path": "project/tools/android-release/verify_signing_backup.py",
+          "sha256": "563aebbf28fc42b2a347121cf7de9bc552aa7eb551d94faf4d1a9dce4226df7a"
+        }
+      ]
+    },
+    {
       "name": "artefaktbereinigung",
       "leading": "Apps-Normal",
       "files": [

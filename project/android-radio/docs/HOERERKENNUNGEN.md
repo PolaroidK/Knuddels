@@ -85,11 +85,11 @@ Alle vorhandenen Chartstimmen und Quittungen blieben unverändert.
 Die Prüfwege ab Repository-Stamm:
 
 ```powershell
-npm --prefix tools run test:listener-session
+npm --prefix tools test
 npm --prefix firebase/functions test
 npm --prefix firebase/functions-read test
 npm --prefix tools run test:rules
-.\gradlew.bat '-Pfirebase.emulatorNetwork=true' :android:assembleDebug :android:assembleDebugAndroidTest
+.\gradlew.bat '-Pfirebase.emulatorNetwork=true' :app:assembleDebug :app:assembleDebugAndroidTest
 node tools/test-listener-charts-firebase.cjs
 node tools/test-listener-native.cjs
 ```
@@ -104,7 +104,7 @@ Wiederherstellung und einer extern entfernten synthetischen Gastsitzung.
 Für die persönliche Debug-APK anschließend erneut ohne Emulatorfreigabe bauen:
 
 ```powershell
-.\gradlew.bat '-PwishRelay.useFirebaseInDebug=true' '-PpublicRadio.usePreviewData=false' :android:assembleDebug
+.\gradlew.bat '-PwishRelay.useFirebaseInDebug=true' '-PpublicRadio.usePreviewData=false' :app:assembleDebug
 ```
 
 Diese Fassung verwendet die vorhandene lokale Radio-Konfiguration und die echten

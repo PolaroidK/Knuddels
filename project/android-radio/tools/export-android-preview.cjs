@@ -33,7 +33,7 @@ return { version: 3, team: {...team, updatedAt: now, moderators: [], profiles: t
   pages: PAGE_IDS.map(id => publicPage(id, null)) };
 }
 if (require.main === module) {
-const target = path.join(root, '../../build/android-radio/android/generated/homepagePreviewAssets/public-radio-preview.json');
+const target = path.join(root, '../../build/android-radio/app/generated/homepagePreviewAssets/public-radio-preview.json');
 fs.mkdirSync(path.dirname(target), { recursive: true });
 createHomepagePreviewSnapshot().then(snapshot => {
   fs.writeFileSync(target, JSON.stringify(snapshot));

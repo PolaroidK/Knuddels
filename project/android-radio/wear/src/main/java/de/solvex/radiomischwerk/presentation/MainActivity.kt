@@ -15,6 +15,9 @@ import de.solvex.radiomischwerk.feature.playerwearui.WearPlayerEntry
 import de.solvex.radiomischwerk.feature.playerwearui.WearPlayerRemoteController
 
 class MainActivity : ComponentActivity() {
+    /** Fernsteuerung der gekoppelten Smartphone-App; der Grundtest prüft über sie die Kernaktion. */
+    internal lateinit var remoteController: WearPlayerRemoteController
+        private set
     private var isAmbient by mutableStateOf(false)
     private val ambientObserver by lazy {
         AmbientLifecycleObserver(this, mainExecutor, object : AmbientLifecycleObserver.AmbientLifecycleCallback {
@@ -32,7 +35,7 @@ class MainActivity : ComponentActivity() {
         installSplashScreen()
         super.onCreate(savedInstanceState)
         lifecycle.addObserver(ambientObserver)
-        val remoteController = WearPlayerRemoteController(this)
+        remoteController = WearPlayerRemoteController(this)
         setContent {
             RadioMischWerkDesign {
                 val remoteState by remoteController.state.collectAsState()

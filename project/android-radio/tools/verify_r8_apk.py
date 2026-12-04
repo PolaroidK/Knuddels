@@ -40,7 +40,7 @@ def validate(apk, reports):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--module", choices=("android", "wear"), required=True)
+    parser.add_argument("--module", choices=("app", "wear"), required=True)
     parser.add_argument("apk", type=Path)
     args = parser.parse_args()
     result = validate(args.apk, ROOT / f"../../build/android-radio/{args.module}/outputs/mapping/release")

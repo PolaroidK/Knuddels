@@ -24,7 +24,7 @@ const hash=file=>crypto.createHash('sha256').update(fs.readFileSync(file)).diges
 function run(file,args){return execFileSync(file,args,{encoding:'utf8',windowsHide:true,timeout:30000,maxBuffer:20*1024*1024,stdio:['ignore','pipe','pipe']});}
 async function main(){
   fs.mkdirSync(work,{recursive:true});
-  const source=JSON.parse(fs.readFileSync(path.join(root, 'android/google-services.json'),'utf8'));
+  const source=JSON.parse(fs.readFileSync(path.join(root, 'app/google-services.json'),'utf8'));
   const client=source.client.find(item=>item.client_info.android_client_info.package_name===packageName);
   if(!client||source.project_info.project_id!=='radio-mischwerk')throw new Error('Unerwartete lokale Android-Konfiguration.');
   const projectId=source.project_info.project_id,projectNumber=source.project_info.project_number,appId=client.client_info.mobilesdk_app_id;
@@ -68,9 +68,9 @@ async function main(){
       report.artifacts.push({label,path:relative.replaceAll('\\','/'),sha256:hash(file),packageName:identity?.[1],versionCode:identity?.[2],versionName:identity?.[3],certificateSha256:signer,certificateRegistered:signer?certificates.some(item=>item.type==='SHA_256'&&item.sha===signer):null,googleAppId:resource('google_app_id'),projectId:resource('project_id'),debuggable:/application-debuggable/.test(badging)});
     }catch{report.artifacts.push({label,path:relative.replaceAll('\\','/'),sha256:hash(file),inspectionFailed:true});}
   }
-  artifact('../../build/android-radio/android/outputs/apk/debug/android-debug.apk','Aktueller lokaler Debug-Build');
-  artifact('../../build/android-radio/android/outputs/apk/release/android-release.apk','Vorhandener lokaler Release-Build');
-  artifact(`../../build/android-radio/dist/android/Radio MischWerk_${versionName}_APP.apk`,'Vorhandene fertige APK');
+  artifact('../../build/android-radio/app/outputs/apk/debug/app-debug.apk','Aktueller lokaler Debug-Build');
+  artifact('../../build/android-radio/app/outputs/apk/release/app-release.apk','Vorhandener lokaler Release-Build');
+  artifact(`../../build/android-radio/delivery/App/Radio-MischWerk_${versionName}_APP.apk`,'Vorhandene fertige APK');
   const adb=path.join(sdk,'platform-tools/adb.exe');let deviceSecret;
   if(!configOnly&&deviceModel)try{
     const devices=run(adb,['devices','-l']).split(/\r?\n/).filter(line=>/^\S+\s+device\s/.test(line));

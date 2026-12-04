@@ -1,0 +1,102 @@
+{
+  "version": 1,
+  "einheiten": {
+    "charts": [
+      "core-model/src/main/kotlin/de/solvex/radiomischwerk/model/SongRatings.kt",
+      "core-station/src/main/java/de/solvex/radiomischwerk/data/station/DefaultSongRatingsRepository.kt",
+      "core-station/src/main/java/de/solvex/radiomischwerk/data/station/FirebaseSongRatingsApi.kt",
+      "core-station/src/test/java/de/solvex/radiomischwerk/funktionen/charts/**",
+      "tools/listener-charts-model.cjs",
+      "tools/listener-charts-preview.cjs",
+      "tools/tests/funktionen/charts/**"
+    ],
+    "gestaltung": [
+      "core-design/src/main/java/de/solvex/radiomischwerk/design/RadioHalo.kt",
+      "core-design/src/main/java/de/solvex/radiomischwerk/design/RadioPageLayout.kt",
+      "core-design/src/main/java/de/solvex/radiomischwerk/design/RadioWorkshopGeometry.kt",
+      "core-design/src/test/java/de/solvex/radiomischwerk/funktionen/gestaltung/**"
+    ],
+    "historie": [
+      "core-station/src/main/java/de/solvex/radiomischwerk/data/station/TrackHistoryParser.kt",
+      "core-station/src/main/java/de/solvex/radiomischwerk/data/station/DefaultStationRepository.kt",
+      "core-station/src/test/java/de/solvex/radiomischwerk/funktionen/historie/**"
+    ],
+    "inhalte": [
+      "core-model/src/main/kotlin/de/solvex/radiomischwerk/model/PublicContent.kt",
+      "core-model/src/main/kotlin/de/solvex/radiomischwerk/model/PublicRadioDataSource.kt",
+      "core-station/src/main/java/de/solvex/radiomischwerk/data/station/CachedPublicRadioRepository.kt",
+      "core-station/src/main/java/de/solvex/radiomischwerk/data/station/PublicContentParser.kt",
+      "core-station/src/main/java/de/solvex/radiomischwerk/data/station/PublicRadioCache.kt",
+      "core-station/src/main/java/de/solvex/radiomischwerk/data/station/PublicRadioResponseParser.kt",
+      "core-station/src/test/java/de/solvex/radiomischwerk/funktionen/inhalte/**"
+    ],
+    "navigation": [
+      "core-model/src/main/kotlin/de/solvex/radiomischwerk/model/RadioPage.kt",
+      "core-model/src/test/kotlin/de/solvex/radiomischwerk/funktionen/navigation/**"
+    ],
+    "sendeplan": [
+      "core-model/src/main/kotlin/de/solvex/radiomischwerk/model/ScheduleEditor.kt",
+      "core-model/src/main/kotlin/de/solvex/radiomischwerk/model/SchedulePresentation.kt",
+      "core-player-ui/src/main/java/de/solvex/radiomischwerk/feature/playerui/ScheduleEditorViewModel.kt",
+      "core-station/src/main/java/de/solvex/radiomischwerk/data/station/FirebaseScheduleEditorRepository.kt",
+      "core-model/src/test/kotlin/de/solvex/radiomischwerk/funktionen/sendeplan/**",
+      "core-player-ui/src/test/java/de/solvex/radiomischwerk/funktionen/sendeplan/**"
+    ],
+    "sender": [
+      "core-station/src/main/java/de/solvex/radiomischwerk/data/station/DefaultStationRepository.kt",
+      "core-station/src/main/java/de/solvex/radiomischwerk/data/station/StationRepository.kt",
+      "core-station/src/main/java/de/solvex/radiomischwerk/data/station/StationResponseParser.kt",
+      "core-station/src/main/java/de/solvex/radiomischwerk/data/station/StationEndpoints.kt",
+      "core-station/src/test/java/de/solvex/radiomischwerk/funktionen/sender/**"
+    ],
+    "sendung": [
+      "core-model/src/main/kotlin/de/solvex/radiomischwerk/model/BroadcastPresence.kt",
+      "core-model/src/main/kotlin/de/solvex/radiomischwerk/model/RadioModels.kt",
+      "core-model/src/test/kotlin/de/solvex/radiomischwerk/funktionen/sendung/**"
+    ],
+    "uhr": [
+      "core-model/src/main/kotlin/de/solvex/radiomischwerk/model/WearDataContract.kt",
+      "core-playback/src/main/java/de/solvex/radiomischwerk/feature/playback/WearPlaybackCommandService.kt",
+      "core-playback/src/main/java/de/solvex/radiomischwerk/feature/playback/WearPlayerStateSync.kt",
+      "core-player-wear-ui/src/main/java/de/solvex/radiomischwerk/feature/playerwearui/WearPlayerRemoteController.kt",
+      "core-model/src/test/kotlin/de/solvex/radiomischwerk/funktionen/uhr/**",
+      "core-playback/src/test/java/de/solvex/radiomischwerk/funktionen/uhr/**"
+    ],
+    "weihnachten": [
+      "core-model/src/main/kotlin/de/solvex/radiomischwerk/model/SeasonalAppearance.kt",
+      "core-station/src/main/java/de/solvex/radiomischwerk/data/station/FirebaseSeasonalAppearanceRepository.kt",
+      "core-player-ui/src/main/java/de/solvex/radiomischwerk/feature/playerui/ChristmasLights.kt",
+      "core-player-ui/src/test/java/de/solvex/radiomischwerk/funktionen/weihnachten/**",
+      "core-station/src/test/java/de/solvex/radiomischwerk/funktionen/weihnachten/**"
+    ],
+    "wiedergabe": [
+      "core-model/src/main/kotlin/de/solvex/radiomischwerk/model/RadioModels.kt",
+      "core-model/src/main/kotlin/de/solvex/radiomischwerk/model/SleepTimer.kt",
+      "core-playback/src/main/java/de/solvex/radiomischwerk/feature/playback/PlaybackCommands.kt",
+      "core-playback/src/main/java/de/solvex/radiomischwerk/feature/playback/PlaybackController.kt",
+      "core-playback/src/main/java/de/solvex/radiomischwerk/feature/playback/PlaybackStateMachine.kt",
+      "core-playback/src/main/java/de/solvex/radiomischwerk/feature/playback/PlayerViewModel.kt",
+      "core-playback/src/main/java/de/solvex/radiomischwerk/feature/playback/SleepTimerController.kt",
+      "core-model/src/test/kotlin/de/solvex/radiomischwerk/funktionen/wiedergabe/**",
+      "core-playback/src/test/java/de/solvex/radiomischwerk/funktionen/wiedergabe/**"
+    ],
+    "wunschbox": [
+      "core-model/src/main/kotlin/de/solvex/radiomischwerk/model/WishDelivery.kt",
+      "core-model/src/main/kotlin/de/solvex/radiomischwerk/model/WishboxFreshness.kt",
+      "core-relay/src/main/java/de/solvex/radiomischwerk/data/relay/FakeWishRelayApi.kt",
+      "core-relay/src/main/java/de/solvex/radiomischwerk/data/relay/HttpsWishRelayApi.kt",
+      "core-relay/src/main/java/de/solvex/radiomischwerk/data/relay/WishRelayApi.kt",
+      "core-wishbox/src/main/java/de/solvex/radiomischwerk/feature/wishbox/WishboxStatusRefresh.kt",
+      "core-wishbox/src/main/java/de/solvex/radiomischwerk/feature/wishbox/WishTextValidator.kt",
+      "core-wishbox/src/main/java/de/solvex/radiomischwerk/feature/wishbox/WishStatusTracker.kt",
+      "core-model/src/test/kotlin/de/solvex/radiomischwerk/funktionen/wunschbox/**",
+      "core-relay/src/test/java/de/solvex/radiomischwerk/funktionen/wunschbox/**",
+      "core-wishbox/src/test/java/de/solvex/radiomischwerk/funktionen/wunschbox/**"
+    ]
+  },
+  "ignoriert": [
+    "docs/**",
+    "UEBERBLICK.md",
+    "CHANGELOG.md"
+  ]
+}

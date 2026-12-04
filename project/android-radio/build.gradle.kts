@@ -1,8 +1,4 @@
 // Top-level build file where you can add configuration options common to all sub-projects/modules.
-import java.util.Properties
-import java.security.KeyStore
-import java.security.MessageDigest
-
 plugins {
     alias(libs.plugins.android.application) apply false
     alias(libs.plugins.android.library) apply false
@@ -19,19 +15,19 @@ allprojects {
 }
 
 val allowedProjectDependencies = mapOf(
-    ":core:design" to emptySet(),
-    ":core:model" to emptySet(),
-    ":data:station" to setOf(":core:model"),
-    ":data:relay" to setOf(":core:model"),
-    ":feature:playback" to setOf(":core:design", ":core:model", ":data:station"),
-    ":feature:player-ui" to setOf(":core:design", ":core:model"),
-    ":feature:player-wear-ui" to setOf(":core:design", ":core:model"),
-    ":feature:wishbox" to setOf(":core:design", ":core:model", ":data:relay"),
-    ":android" to setOf(
-        ":core:design", ":core:model", ":data:station", ":data:relay",
-        ":feature:playback", ":feature:player-ui", ":feature:wishbox"
+    ":core-design" to emptySet(),
+    ":core-model" to emptySet(),
+    ":core-station" to setOf(":core-model"),
+    ":core-relay" to setOf(":core-model"),
+    ":core-playback" to setOf(":core-design", ":core-model", ":core-station"),
+    ":core-player-ui" to setOf(":core-design", ":core-model"),
+    ":core-player-wear-ui" to setOf(":core-design", ":core-model"),
+    ":core-wishbox" to setOf(":core-design", ":core-model", ":core-relay"),
+    ":app" to setOf(
+        ":core-design", ":core-model", ":core-station", ":core-relay",
+        ":core-playback", ":core-player-ui", ":core-wishbox"
     ),
-    ":wear" to setOf(":core:design", ":core:model", ":feature:player-wear-ui")
+    ":wear" to setOf(":core-design", ":core-model", ":core-player-wear-ui")
 )
 
 val verifyModuleDependencies = tasks.register("verifyModuleDependencies") {
@@ -71,19 +67,14 @@ subprojects {
     }
 }
 
-val releaseVersionName = providers.gradleProperty("release.versionName").get()
-val keystorePropertiesFile = providers.environmentVariable("RADIO_SIGNING_PROPERTIES")
-    .orNull?.let(rootProject::file) ?: rootProject.file("keystore.properties")
-val keystoreProperties = Properties().apply {
-    if (keystorePropertiesFile.isFile) {
-        keystorePropertiesFile.reader(Charsets.UTF_8).use { load(it) }
+// Die Kernmodule enthalten ausschließlich Funktionstests (Stufe 3), die funktionstests.gradle ohne
+// -Pfunktionen ausschließt. Ein Testlauf ohne gefundene Tests gilt dort als bestanden, wie es der
+// Gradle-Vertrag für Module ohne Treffer vorsieht.
+subprojects {
+    tasks.withType<Test>().configureEach {
+        failOnNoDiscoveredTests.set(false)
     }
 }
-val hasReleaseSigning = keystorePropertiesFile.isFile &&
-    keystoreProperties.getProperty("storeFile")?.let(rootProject::file)?.isFile == true &&
-    listOf("storePassword", "keyAlias", "keyPassword").all {
-        !keystoreProperties.getProperty(it).isNullOrBlank()
-    }
 
 // Sämtliche temporären Gradle-Ausgaben werden im Stammverzeichnis gesammelt.
 layout.buildDirectory = rootDir.resolve("../../build/android-radio")
@@ -91,53 +82,6 @@ subprojects {
     layout.buildDirectory = rootProject.layout.buildDirectory.dir(name)
 }
 
-// Sync statt Copy: Das Zielverzeichnis enthält danach ausschließlich das aktuelle APK,
-// damit keine APKs älterer Versionen liegen bleiben.
-tasks.register<Sync>("packageAndroidRelease") {
-    group = "distribution"
-    description = "Legt das Android-Release-APK als Zwischenausgabe unter build/android-radio/dist/android/ ab."
-    dependsOn(":android:assembleRelease")
-    dependsOn("verifyReleaseSigning")
-    from(layout.buildDirectory.dir("android/outputs/apk/release")) {
-        include("*.apk")
-        rename { "Radio MischWerk_${releaseVersionName}_APP.apk" }
-    }
-    into(rootDir.resolve("../../build/android-radio/dist/android"))
-}
-
-tasks.register<Sync>("packageWearRelease") {
-    group = "distribution"
-    description = "Legt das Wear-Release-APK als Zwischenausgabe unter build/android-radio/dist/wear/ ab."
-    dependsOn(":wear:assembleRelease")
-    dependsOn("verifyReleaseSigning")
-    from(layout.buildDirectory.dir("wear/outputs/apk/release")) {
-        include("*.apk")
-        rename { "Radio MischWerk_${releaseVersionName}_WATCH.apk" }
-    }
-    into(rootDir.resolve("../../build/android-radio/dist/wear"))
-}
-
-val verifyReleaseSigning = tasks.register("verifyReleaseSigning") {
-    group = "distribution"
-    description = "Prüft die lokale Release-Signierung, bevor Release-APKs gebaut werden."
-    doLast {
-        check(hasReleaseSigning) {
-            "Release-Signierung fehlt. Lege keystore.properties anhand der Beispieldatei an."
-        }
-        val expected = "3b4a029b8aec50d3a35e12c80a85f7672d14c82edda374f4f72a7af9d53b2907"
-        val valid = runCatching {
-            val file = rootProject.file(keystoreProperties.getProperty("storeFile"))
-            val store = KeyStore.getInstance(file, keystoreProperties.getProperty("storePassword").toCharArray())
-            val alias = keystoreProperties.getProperty("keyAlias")
-            val certificate = store.getCertificate(alias) ?: return@runCatching false
-            val digest = MessageDigest.getInstance("SHA-256").digest(certificate.encoded)
-                .joinToString("") { "%02x".format(it.toInt() and 0xff) }
-            digest == expected && store.isKeyEntry(alias) &&
-                store.getKey(alias, keystoreProperties.getProperty("keyPassword").toCharArray()) != null
-        }.getOrDefault(false)
-        check(valid) { "Die Release-Signierkonfiguration ist ungültig oder verwendet nicht das bestätigte Solvex-Zertifikat." }
-    }
-}
 val verifyReleaseConfiguration = tasks.register<Exec>("verifyReleaseConfiguration") {
     group = "verification"
     description = "Verhindert Android-Releases ohne die vollständige Radio-MischWerk-Konfiguration."
@@ -157,10 +101,7 @@ subprojects {
     tasks.configureEach {
         val releasePackaging = setOf("assembleRelease", "packageRelease", "bundleRelease",
             "validateSigningRelease", "packageReleaseBundle", "signReleaseBundle")
-        if (path.substringBeforeLast(':') in setOf(":android", ":wear") && name in releasePackaging) {
-            dependsOn(verifyReleaseSigning)
-        }
-        if (path.substringBeforeLast(':') == ":android" && name in releasePackaging) {
+        if (path.substringBeforeLast(':') == ":app" && name in releasePackaging) {
             dependsOn(verifyReleaseConfiguration)
         }
     }
@@ -169,20 +110,20 @@ subprojects {
 tasks.register<Exec>("captureStoreScreenshots") {
     group = "verification"
     description = "Erstellt App-/Wear-Layoutaufnahmen mit Beispieldaten im unsichtbaren Emulator."
-    dependsOn(":android:assembleDebug", ":android:assembleDebugAndroidTest",
-        ":feature:player-ui:assembleDebugAndroidTest", ":feature:player-wear-ui:assembleDebugAndroidTest")
+    dependsOn(":app:assembleDebug", ":app:assembleDebugAndroidTest",
+        ":core-player-ui:assembleDebugAndroidTest", ":core-player-wear-ui:assembleDebugAndroidTest")
     workingDir(rootDir)
     commandLine(listOf(
         providers.gradleProperty("screenshot.python").orElse("python").get(),
         "tools/capture_screenshots.py",
-        "--avd", providers.gradleProperty("screenshot.avd").orElse("Pixel_9_Pro_XL").get(),
+        "--avd", providers.gradleProperty("screenshot.avd").orElse("Galaxy_S25_Ultra").get(),
     ) + if (providers.gradleProperty("screenshot.storeOnly").orNull == "true") listOf("--store-only") else emptyList())
 }
 
 tasks.register<Exec>("verifyWearEmulator") {
     group = "verification"
     description = "Prüft die Begleitapp und synthetische Zustände unsichtbar auf Wear OS."
-    dependsOn(":wear:assembleDebug", ":feature:player-wear-ui:assembleDebugAndroidTest")
+    dependsOn(":wear:assembleDebug", ":core-player-wear-ui:assembleDebugAndroidTest")
     workingDir(rootDir)
     commandLine(providers.gradleProperty("screenshot.python").orElse("python").get(),
         "tools/verify_wear.py", "--avd", providers.gradleProperty("wear.avd").orElse("Codex_RadioWear_Verification").get())

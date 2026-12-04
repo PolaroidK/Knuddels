@@ -17,7 +17,7 @@ def capture_pages(adb, serial, staging):
     if not re.fullmatch(r"emulator-\d+", serial):
         raise RuntimeError("Store-Aufnahmen benötigen einen ausdrücklich ausgewählten Emulator.")
     for folder in ["debug", "androidTest/debug"]:
-        apks = list((ROOT / "../../build/android-radio/android/outputs/apk" / folder).glob("*.apk"))
+        apks = list((ROOT / "../../build/android-radio/app/outputs/apk" / folder).glob("*.apk"))
         if len(apks) != 1:
             raise RuntimeError("Keine eindeutige App-/Test-APK für " + folder)
         subprocess.run([adb, "-s", serial, "install", "-r", "-t", "--user", "0", str(apks[0])], check=True)

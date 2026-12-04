@@ -114,8 +114,8 @@ async function checkAndroid({ page, visitor, db, work, expect }) {
     }
   }
 
-  adb('install', '-r', path.join(root, '../../build/android-radio/android/outputs/apk/debug/android-debug.apk'));
-  adb('install', '-r', path.join(root, '../../build/android-radio/android/outputs/apk/androidTest/debug/android-debug-androidTest.apk'));
+  adb('install', '-r', path.join(root, '../../build/android-radio/app/outputs/apk/debug/app-debug.apk'));
+  adb('install', '-r', path.join(root, '../../build/android-radio/app/outputs/apk/androidTest/debug/app-debug-androidTest.apk'));
   adb('shell', 'pm', 'grant', application, 'android.permission.POST_NOTIFICATIONS');
   assert.ok(!adb('reverse', '--list').includes(port), 'Der Prüfport auf dem Emulator muss frei sein.');
   try {

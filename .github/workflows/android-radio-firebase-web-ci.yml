@@ -5,10 +5,16 @@ on:
     branches: [main]
     paths:
       - 'project/android-radio/**'
+      - 'project/tools/test-runner.mjs'
+      - 'project/tools/testing/**'
+      - 'project/tools/select_tests.py'
       - '.github/workflows/android-radio-firebase-web-ci.yml'
   pull_request:
     paths:
       - 'project/android-radio/**'
+      - 'project/tools/test-runner.mjs'
+      - 'project/tools/testing/**'
+      - 'project/tools/select_tests.py'
       - '.github/workflows/android-radio-firebase-web-ci.yml'
   workflow_dispatch:
 
@@ -29,6 +35,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          fetch-depth: 0
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
         with:
           node-version: '22'
@@ -46,52 +53,42 @@ jobs:
       - name: Abhängigkeiten aus Lockdateien installieren
         run: |
           set -euo pipefail
-          for directory in project/tools project/firebase/functions project/firebase/functions-read project/firebase/functions-publish project/firebase/functions-desktop; do
+          for directory in tools firebase/functions firebase/functions-read firebase/functions-publish firebase/functions-desktop; do
             npm ci --prefix "$directory" --ignore-scripts --no-audit --no-fund
           done
       - name: Syntax und alle vier Functions-Codebases prüfen
         run: |
           set -euo pipefail
-          npm --prefix project/tools run check
-          for directory in project/firebase/functions project/firebase/functions-read project/firebase/functions-publish project/firebase/functions-desktop; do
+          npm --prefix tools run check
+          for directory in firebase/functions firebase/functions-read firebase/functions-publish firebase/functions-desktop; do
             npm test --prefix "$directory"
           done
       - name: Firestore-Regeln und Wunschübermittlung isoliert prüfen
-        run: npm --prefix project/tools run test:rules
+        run: npm --prefix tools run test:rules
       - name: Studio-Vertrag und paginierte Wunschqueue isoliert prüfen
-        run: npm --prefix project/tools run test:studio-v2
+        run: npm --prefix tools run test:studio-v2
       - name: Drei Wunschaktionen und kleine Queueabfragen prüfen
-        run: node project/tools/test-studio-wishes.cjs
-      - name: Betreiberfreigaben und private Originalablage isoliert prüfen
-        run: |
-          node project/tools/test-studio-operator.cjs
-          node --test project/tools/studio-operator-private.test.cjs
-      - name: Privaten lokalen Firebase-Konfigurationszugang prüfen
-        run: npm --prefix project/tools run test:local-firebase
-      - name: Release-Konfiguration ohne private Daten prüfen
-        run: npm --prefix project/tools run test:release
-      - name: Signierarchive und temporäre Geheimnisbereinigung synthetisch prüfen
-        run: npm --prefix project/tools run test:signing
-      - name: Inhaltsrevisionen und verspätete Antworten prüfen
-        run: npm --prefix project/tools run test:content
-      - name: Wiederverwendbare Hörerkennungen ohne Startanmeldung prüfen
-        run: npm --prefix project/tools run test:listener-session
-      - name: Lokale Stimmen und automatische Monatsabschlüsse prüfen
-        run: npm --prefix project/tools run test:charts
+        run: node tools/test-studio-wishes.cjs
+      - name: Werkzeugpaket Stufe 1 und 2 (Grundlagen und Grundtest, Baustein npm-tests)
+        run: npm --prefix tools test
+      - name: Werkzeugpaket Stufe 3 – Funktionstests der geänderten Einheiten
+        env:
+          TEST_BASIS: ${{ github.event_name == 'push' && github.event.before || github.event_name == 'pull_request' && github.event.pull_request.base.sha || '' }}
+        run: npm --prefix tools run test:changed
+      - name: Werkzeugpaket Stufe 4 – Betreiberfreigaben gegen eigene Auth- und Firestore-Emulatoren
+        run: npm --prefix tools run test:acceptance
       - name: Headless-Browser bereitstellen
         working-directory: project/android-radio/tools
         run: npx --no-install playwright install --with-deps chromium
       - name: Homepage-Vorschau mit synthetischen Daten prüfen
-        run: npm --prefix project/tools run test:web
-      - name: Gemeinsamen Firebase-Startstand ohne produktive Zugriffe prüfen
-        run: npm --prefix project/tools run test:preview-data
+        run: npm --prefix tools run test:web
       - name: Teamprofile mit Auth, Functions, Firestore und Storage isoliert prüfen
-        run: npm --prefix project/tools run test:team-firebase
+        run: npm --prefix tools run test:team-firebase
       - name: Gemeinsame Hörercharts-Schnittstelle mit Firebase-Emulatoren prüfen
-        run: npm --prefix project/tools run test:charts-firebase
+        run: npm --prefix tools run test:charts-firebase
       - name: Abhängigkeiten auf bekannte Probleme prüfen
         run: |
           set -euo pipefail
-          for directory in project/tools project/firebase/functions project/firebase/functions-read project/firebase/functions-publish project/firebase/functions-desktop; do
+          for directory in tools firebase/functions firebase/functions-read firebase/functions-publish firebase/functions-desktop; do
             npm audit --prefix "$directory" --audit-level=high
           done

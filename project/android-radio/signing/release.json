@@ -1,0 +1,34 @@
+{
+  "produkt": "Radio MischWerk",
+  "paket": "de.solvex.radiomischwerk",
+  "gradleTasks": [
+    ":core-model:test",
+    "testDebugUnitTest",
+    "lintDebug",
+    "lintRelease",
+    "verifyModuleDependencies",
+    ":app:assembleRelease",
+    ":wear:assembleRelease"
+  ],
+  "apks": [
+    {
+      "art": "App",
+      "modul": "app",
+      "datei": "Radio-MischWerk_{version}_APP.apk",
+      "assets": [
+        "assets/changelog.txt",
+        "assets/store-icon.png",
+        "assets/store-description.txt"
+      ]
+    },
+    {
+      "art": "Watch",
+      "modul": "wear",
+      "datei": "Radio-MischWerk_{version}_WATCH.apk",
+      "assets": [
+        "assets/changelog.txt",
+        "assets/store-icon.png"
+      ]
+    }
+  ]
+}

@@ -33,8 +33,8 @@ WEBP-Qualität ist 90; die führende Nummer bestimmt die Reihenfolge.
 Aus der Bereichswurzel `project/android-radio`, in zwei getrennten Aufrufen:
 
 ```powershell
-.\gradlew.bat :android:captureStoreScreenshots '-Pscreenshot.storeOnly=true' '-PpublicRadio.usePreviewData=true'
-.\gradlew.bat :android:assembleDebug :wear:assembleDebug
+.\gradlew.bat :app:captureStoreScreenshots '-Pscreenshot.storeOnly=true' '-PpublicRadio.usePreviewData=true'
+.\gradlew.bat :app:assembleDebug :wear:assembleDebug
 ```
 
 Der vollständige bisherige `captureStoreScreenshots`-Aufruf ohne `storeOnly`
@@ -53,8 +53,8 @@ Die zentrale Store-Ableitung wird von beiden APKs unverändert übernommen.
 python tools/prepare-launcher-assets.py
 .\gradlew.bat :build-logic:test
 python -m unittest discover -s tools -p test_store_apk.py
-python tools/verify_store_apk.py --module android "../../build/android-radio/dist/android/Radio MischWerk_1.1_APP.apk"
-python tools/verify_store_apk.py --module wear "../../build/android-radio/dist/wear/Radio MischWerk_1.1_WATCH.apk"
+python tools/verify_store_apk.py --module app ../../build/android-radio/delivery/App/Radio-MischWerk_1.1_APP.apk
+python tools/verify_store_apk.py --module wear ../../build/android-radio/delivery/Watch/Radio-MischWerk_1.1_WATCH.apk
 ```
 
 Die letzte Prüfung öffnet die tatsächliche APK und vergleicht alle Store-Einträge

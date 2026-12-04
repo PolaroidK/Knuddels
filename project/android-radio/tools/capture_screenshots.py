@@ -107,7 +107,7 @@ def main():
             subprocess.run([adb, "-s", serial, "shell", "svc", "power", "stayon", "true"], check=True)
             if args.content_only:
                 for folder in ["debug", "androidTest/debug"]:
-                    apks = list((ROOT / "../../build/android-radio/android/outputs/apk" / folder).glob("*.apk"))
+                    apks = list((ROOT / "../../build/android-radio/app/outputs/apk" / folder).glob("*.apk"))
                     if len(apks) != 1:
                         raise RuntimeError("Keine eindeutige App-/Test-APK für den Firebase-Rundlauf.")
                     subprocess.run([adb, "-s", serial, "install", "-r", "-t", str(apks[0])], check=True)
@@ -170,7 +170,7 @@ def main():
                         (WORK / "content-layout-timeout-logcat.log").write_bytes(diagnostics.stdout + diagnostics.stderr)
                         raise
                     print(matrix_result.stdout, flush=True)
-                    matrix_source = PROJECT / "feature/player-ui/src/androidTest/java/de/solvex/radiomischwerk/feature/playerui/ContentLayoutTest.kt"
+                    matrix_source = PROJECT / "core-player-ui/src/androidTest/java/de/solvex/radiomischwerk/feature/playerui/ContentLayoutTest.kt"
                     matrix_count = len(re.findall(r"@Test\s+fun\s", matrix_source.read_text(encoding="utf-8")))
                     if f"OK ({matrix_count} tests)" not in matrix_result.stdout or "FAILURES" in matrix_result.stdout:
                         raise RuntimeError("Native Inhalts- und Größenprüfung fehlgeschlagen")
@@ -220,7 +220,7 @@ def main():
                             raise RuntimeError("Ungültige PNG-Aufnahme: " + extra)
             # Die fünf echten App-Reiter über dieselbe isolierte Test-Application aufnehmen.
             for folder in ["debug", "androidTest/debug"]:
-                apks = list((ROOT / "../../build/android-radio/android/outputs/apk" / folder).glob("*.apk"))
+                apks = list((ROOT / "../../build/android-radio/app/outputs/apk" / folder).glob("*.apk"))
                 if len(apks) != 1:
                     raise RuntimeError("Keine eindeutige App-APK für " + folder)
                 subprocess.run([adb, "-s", serial, "install", "-r", "-t", str(apks[0])], check=True)
@@ -247,10 +247,10 @@ def main():
                 verify_content_roundtrip()
             # Funktionsnachweise gehören zum wiederholbaren Aufnahmeweg, nicht nur zu einem lokalen Hilfsaufruf.
             groups = [
-                ("navigation-audio", "de.solvex.radiomischwerk", PROJECT / "android/src/androidTest/java/de/solvex/radiomischwerk",
+                ("navigation-audio", "de.solvex.radiomischwerk", PROJECT / "app/src/androidTest/java/de/solvex/radiomischwerk",
                  ["PlayerNavigationTest", "ChartsNavigationTest", "PlaybackSessionTest", "WishboxEntryTest", "SharedWishStatusTest", "SleepTimerServiceTest"],
                  "de.solvex.radiomischwerk.test/de.solvex.radiomischwerk.PlaybackTestRunner"),
-                ("controls", "de.solvex.radiomischwerk.feature.playerui", PROJECT / "feature/player-ui/src/androidTest/java/de/solvex/radiomischwerk/feature/playerui",
+                ("controls", "de.solvex.radiomischwerk.feature.playerui", PROJECT / "core-player-ui/src/androidTest/java/de/solvex/radiomischwerk/feature/playerui",
                  ["PlayerTransportTest", "TrackHistoryListTest", "PlayerHaloRenderTest", "NavigationTooltipTest", "SongRatingsUiTest", "RatingAccessibilityTest", "DisplayReviewTest", "WorkshopReflectionsTest"],
                  "de.solvex.radiomischwerk.feature.playerui.test/androidx.test.runner.AndroidJUnitRunner"),
             ]

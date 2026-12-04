@@ -1,59 +1,56 @@
+'use strict';
+// Strukturprüfung von Radio MischWerk: gemeinsame Strukturprüfung der Bereichswurzel
+// (project/tools/check-area-structure.cjs) mit den Daten dieses Bereichs und dazu die fachliche
+// Zuordnung der Firebase-Codebases. Stammdateien, Workflows und Pins prüft allein die Stammprüfung.
 const fs = require('node:fs');
 const path = require('node:path');
-const { execFileSync } = require('node:child_process');
+const { checkAreaStructure, reportAreaStructure } = require('../../tools/check-area-structure.cjs');
 
-// Die Stamm-AGENTS.md verweist auf die führenden Zuständigkeiten in agent-rules.json.
-const locations = [
-  ['.', ['.idea', '.gradle', 'android', 'wear', 'core', 'data', 'feature', 'firebase', 'gradle', 'signing', 'tools', 'docs', 'assets', 'build-logic'],
-    ['UEBERBLICK.md', 'CHANGELOG.md', '.gitignore', 'build.gradle.kts', 'settings.gradle.kts', 'gradle.properties', 'gradlew', 'gradlew.bat',
-      'local.properties', 'keystore.properties', 'keystore.properties.example']],
+const ROOT = path.resolve(__dirname, '..');
+
+// Erlaubte Einträge je Ordner; nicht aufgeführte Dateien und Ordner sind falsch abgelegt.
+const LOCATIONS = [
   ['firebase', ['.firebase', 'functions', 'functions-read', 'functions-publish', 'functions-desktop', 'hosting',
     'rules-tests', 'test-support'], ['.firebaserc', 'firebase.json', 'firestore.rules',
-      'firestore.indexes.json', 'storage.rules', 'storage-cors.json', 'ANDROID-RELAY-SHARED-STATE.json']],
+    'firestore.indexes.json', 'storage.rules', 'storage-cors.json', 'ANDROID-RELAY-SHARED-STATE.json']],
   ['firebase/hosting', ['preview', 'public', 'templates'], []],
   ['assets', ['logos', 'icons', 'backgrounds', 'fonts', 'team', 'licenses'], ['manifest.json']],
 ];
+const CODEBASES = ['default:functions', 'station-read:functions-read', 'knuddels-relay:functions-publish', 'desktop-admin:functions-desktop'];
 
-function checkStructure(root) {
-  const problems = [];
-  const repository = path.resolve(root, '../..');
-  const names = execFileSync('git', ['ls-files', '--cached', '--others', '--exclude-standard', '-z'],
-    { cwd: repository, encoding: 'utf8' }).split('\0').filter(Boolean);
-  const entries = [...new Set(names.filter(name => /(^|\/)(README|AGENTS(?:\.override)?)\.md$/i.test(name)))].sort();
-  if (entries.join(',') !== 'AGENTS.md,README.md') problems.push('README und AGENTS.md müssen eindeutige Stammeinstiege sein.');
-  for (const [relative, directories, files] of locations) {
+function areaFindings(root = ROOT) {
+  const out = [];
+  for (const [relative, directories, files] of LOCATIONS) {
     const directory = path.join(root, relative);
     if (!fs.existsSync(directory)) continue;
     for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
       if (relative === 'firebase' && /^firebase-debug(?:\..+)?\.log$/.test(entry.name)) continue;
       const allowed = entry.isDirectory() ? directories : files;
-      if (entry.isSymbolicLink() || !allowed.includes(entry.name)) {
-        problems.push(`Nicht zugeordneter Ablageort: ${path.posix.join(relative, entry.name)}`);
-      }
+      if (entry.isSymbolicLink() || !allowed.includes(entry.name)) out.push(`Nicht zugeordneter Ablageort: ${relative}/${entry.name}`);
     }
   }
-  const configPath = path.join(root, 'firebase/firebase.json');
-  if (fs.existsSync(configPath)) {
-    const config = JSON.parse(fs.readFileSync(configPath, 'utf8').replace(/^\uFEFF/, ''));
-    const actual = (config.functions || []).map(item => `${item.codebase}:${item.source}`).sort();
-    const expected = ['default:functions', 'station-read:functions-read', 'knuddels-relay:functions-publish', 'desktop-admin:functions-desktop'].sort();
-    if (JSON.stringify(actual) !== JSON.stringify(expected)) problems.push('Firebase-Codebases weichen von der Modulzuordnung ab.');
-    if (config.hosting?.public !== 'hosting/public') problems.push('Hosting muss aus hosting/public ausliefern; preview bleibt getrennt.');
-  }
-  return problems;
+  const config = JSON.parse(fs.readFileSync(path.join(root, 'firebase/firebase.json'), 'utf8').replace(/^﻿/, ''));
+  const actual = (config.functions || []).map(item => `${item.codebase}:${item.source}`).sort();
+  if (JSON.stringify(actual) !== JSON.stringify([...CODEBASES].sort())) out.push('Firebase-Codebases weichen von der Modulzuordnung ab.');
+  if (config.hosting?.public !== 'hosting/public') out.push('Hosting muss aus hosting/public ausliefern; preview bleibt getrennt.');
+  return out;
 }
 
 if (require.main === module) {
-  const root = path.resolve(__dirname, '..');
-  const problems = checkStructure(root);
-  const ignored = execFileSync('git', ['ls-files', '-ci', '--exclude-standard', '-z'], { cwd: root, encoding: 'utf8' });
-  for (const file of ignored.split('\0').filter(Boolean)) problems.push(`Ignorierte Datei im Git-Index: ${file}`);
-  if (problems.length) {
-    console.error(problems.join('\n'));
-    process.exitCode = 1;
-  } else {
-    console.log('Stammstruktur, Projektzuordnung, Firebase-Codebases und Git-Ausschlüsse geprüft.');
-  }
+  const findings = checkAreaStructure('android-radio', {
+    allowedRoot: ['.gitignore', '.gradle', 'UEBERBLICK.md', 'CHANGELOG.md', 'testplan.json', 'build.gradle.kts', 'settings.gradle.kts',
+      'gradle.properties', 'gradlew', 'gradlew.bat', 'local.properties', 'gradle', 'build-logic', 'app', 'wear', 'core-design',
+      'core-model', 'core-playback', 'core-player-ui', 'core-player-wear-ui', 'core-relay', 'core-station', 'core-wishbox',
+      'firebase', 'signing', 'tools', 'docs', 'assets'],
+    required: ['UEBERBLICK.md', 'CHANGELOG.md', 'testplan.json', 'signing/release.json', 'firebase/firebase.json'],
+    // Werkzeugeigene ignorierte Orte: Gradle-Projektcaches, lokale SDK- und Firebase-Clientkonfiguration,
+    // Paketabhängigkeiten und der nicht versionierte Knuddels-Zugang der Homepage.
+    allowedIgnored: ['.gradle/', 'local.properties', 'app/google-services.json', 'build-logic/.gradle/', 'build-logic/.kotlin/',
+      'firebase/.firebase/', 'firebase/hosting/public/knuddelsAccess.txt', 'tools/node_modules/', 'tools/__pycache__/',
+      'firebase/functions/node_modules/', 'firebase/functions-read/node_modules/', 'firebase/functions-publish/node_modules/',
+      'firebase/functions-desktop/node_modules/'],
+  });
+  reportAreaStructure('android-radio', [...findings, ...areaFindings()]);
 }
 
-module.exports = { checkStructure };
+module.exports = { areaFindings };

@@ -18,8 +18,8 @@ exports.check = async ({ auth, db, Timestamp, work }) => {
     const deadline = Date.now()+120_000;
     while(Date.now()<deadline){try{if(android('shell','getprop','sys.boot_completed').trim()==='1')break;}catch{}await wait(500);}
     assert.equal(android('shell','getprop','sys.boot_completed').trim(),'1');
-    android('install','-r',path.join(root,'../../build/android-radio/android/outputs/apk/debug/android-debug.apk'));
-    android('install','-r',path.join(root,'../../build/android-radio/android/outputs/apk/androidTest/debug/android-debug-androidTest.apk'));
+    android('install','-r',path.join(root,'../../build/android-radio/app/outputs/apk/debug/app-debug.apk'));
+    android('install','-r',path.join(root,'../../build/android-radio/app/outputs/apk/androidTest/debug/app-debug-androidTest.apk'));
     android('shell','pm','clear','de.solvex.radiomischwerk');
     await db.doc('listenerChartSettings/homepage').set({visible:true});
     const station = () => db.doc('station/current').set({wishboxOpen:true,onAir:false,updatedAt:Timestamp.now(),serverTime:Timestamp.now(),moderatorNick:'Emulatorstudio',topic:'Nur lokale Prüfung'});

@@ -31,13 +31,13 @@ dependencyResolutionManagement {
 }
 
 rootProject.name = "Radio MischWerk"
-include(":android")
+include(":app")
 include(":wear")
-include(":core:design")
-include(":core:model")
-include(":data:station")
-include(":data:relay")
-include(":feature:playback")
-include(":feature:player-ui")
-include(":feature:player-wear-ui")
-include(":feature:wishbox")
+include(":core-design")
+include(":core-model")
+include(":core-station")
+include(":core-relay")
+include(":core-playback")
+include(":core-player-ui")
+include(":core-player-wear-ui")
+include(":core-wishbox")

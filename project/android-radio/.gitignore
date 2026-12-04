@@ -8,7 +8,7 @@
 /.idea/
 /local.properties
 /keystore.properties
-/android/google-services.json
+/app/google-services.json
 /local.properties
 /.idea/caches
 /.idea/libraries

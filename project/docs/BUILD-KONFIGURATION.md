@@ -7,9 +7,8 @@ Lokale Prüfpakete verwenden die dokumentierten Vorschau- und Debug-Wege der jew
 | Live Studio | `MISCHWERK_FIREBASE_CONFIG_JSON` | Freigegebene Studio-Clientkonfiguration gemäß Studio-Bauanleitung |
 | Musikredaktion und Verwaltung | `MISCHWERK_FIREBASE_CLIENT` | Vier freigegebene Felder der Radio-Desktop-Clientkonfiguration gemäß jeweiliger Entwicklungsanleitung |
 | Android | `ANDROID_GOOGLE_SERVICES_JSON_BASE64` | Projektgenaue Android-Clientkonfiguration aus Firebase für Radio MischWerk |
-| Android und Wear | `ANDROID_KEYSTORE_BASE64`, `ANDROID_SIGNING_PROPERTIES_BASE64` | Unveränderte Solvex-Signieridentität aus der passwortverschlüsselten Sicherung gemäß Signieranleitung |
-| Android und Wear | `ANDROID_SIGNING_BACKUP_BASE64` | Base64-Kopie der passwortverschlüsselten Signiersicherung `solvex-release-backup.tar.gpg`; der Workflow `android-radio-check-signing.yml` prüft sie, wenn die Datei nicht im Repository liegt |
+| Android und Wear | `ANDROID_SIGNING_BACKUP_BASE64`, `ANDROID_SIGNING_BACKUP_PASSWORD` | Base64-Kopie der passwortverschlüsselten Signiersicherung `solvex-release-backup.tar.gpg` und ihr Archivpasswort; der Release-Weg signiert damit über den Baustein android-release |
 
 GitHub gibt bestehende Secret-Werte über seine Verwaltungsoberfläche und API nicht zurück.
 
-Die [Android-Signieranleitung](../android-radio/docs/SIGNIERUNG.md) beschreibt den lokalen Release mit verdeckter Passwortabfrage. Die verschlüsselte Sicherung dient der Wiederherstellung und wird weder in die APKs noch in Release-Assets eingebunden.
+Die [Signieranleitung](SIGNIERUNG.md) beschreibt den lokalen Release mit verdeckter Passwortabfrage. Die verschlüsselte Sicherung dient der Wiederherstellung und wird weder in die APKs noch in Release-Assets eingebunden.

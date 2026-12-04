@@ -116,7 +116,7 @@ Android SDK 36.1, Node.js 22 und Python ab 3.11 vorgesehen.
 
 Der vollständige Weg von Klonen und Debug-Start bis zu Tests und lokalem Release
 steht in [Entwicklung und Release](docs/ENTWICKLUNG.md).
-Die [Signieranleitung](docs/SIGNIERUNG.md) erklärt den lokalen Build mit
+Die [Signieranleitung](../docs/SIGNIERUNG.md) erklärt den lokalen Build mit
 der verschlüsselten Sicherung und dem berechtigt bekannten Passwort. Die passende
 Firebase-Clientkonfiguration ist eine unabhängige Voraussetzung; GitHub-Secrets
 werden nicht mitgeklont.

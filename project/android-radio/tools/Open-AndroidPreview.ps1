@@ -21,7 +21,7 @@ Push-Location $taskRoot
 try {
     if (-not $env:JAVA_HOME) { $env:JAVA_HOME = 'C:\Program Files\Android\Android Studio\jbr' }
     $env:PATH = (Join-Path $env:JAVA_HOME 'bin') + ';' + $env:PATH
-    & ./gradlew.bat :android:assembleDebug '-PwishRelay.useFirebaseInDebug=true' '-PpublicRadio.usePreviewData=false' *> (Join-Path $taskLogs 'build.log')
+    & ./gradlew.bat :app:assembleDebug '-PwishRelay.useFirebaseInDebug=true' '-PpublicRadio.usePreviewData=false' *> (Join-Path $taskLogs 'build.log')
     if ($LASTEXITCODE -ne 0) { throw 'Der aktuelle Debug-Build ist fehlgeschlagen. Es wird keine alte APK als Ersatz installiert.' }
     $taskState = & $taskAdb -s $taskSerial get-state 2>$null
     $taskRunning = $LASTEXITCODE -eq 0 -and $taskState -eq 'device'
@@ -56,7 +56,7 @@ try {
     # Derselbe stabile Renderer wie im isolierten Aufnahmeweg; vermeidet verlorene Text-Layer im AVD.
     Invoke-PreviewAdb shell setprop debug.hwui.renderer skiagl | Out-Null
     Invoke-PreviewAdb shell setprop debug.hwui.use_partial_updates false | Out-Null
-    $taskApk = Join-Path $taskRoot '../../build/android-radio/android/outputs/apk/debug/android-debug.apk'
+    $taskApk = Join-Path $taskRoot '../../build/android-radio/app/outputs/apk/debug/app-debug.apk'
     Invoke-PreviewAdb install -r $taskApk | Out-Null
     $taskPackagePaths = @(Invoke-PreviewAdb shell pm path de.solvex.radiomischwerk)
     $taskInstalled = $taskPackagePaths[0].Trim().Substring(8)

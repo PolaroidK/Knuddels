@@ -25,7 +25,7 @@
       "targets": [
         "firebase/hosting/preview/assets/xmas-player.json",
         "firebase/hosting/public/assets/xmas-player.json",
-        "build/player-ui/generated/shared-res/raw/xmas_player.json"
+        "build/core-player-ui/generated/shared-res/raw/xmas_player.json"
       ]
     },
     {
@@ -33,7 +33,7 @@
       "targets": [
         "firebase/hosting/preview/assets/designs-weihnachten.webp",
         "firebase/hosting/public/assets/designs-weihnachten.webp",
-        "build/player-ui/generated/shared-res/drawable-nodpi/designs_weihnachten.webp"
+        "build/core-player-ui/generated/shared-res/drawable-nodpi/designs_weihnachten.webp"
       ]
     },
     {
@@ -41,7 +41,7 @@
       "targets": [
         "firebase/hosting/preview/assets/christmas-page-snow.png",
         "firebase/hosting/public/assets/christmas-page-snow.png",
-        "build/design/generated/shared-res/drawable-nodpi/christmas_page_snow.png"
+        "build/core-design/generated/shared-res/drawable-nodpi/christmas_page_snow.png"
       ]
     },
     {
@@ -49,7 +49,7 @@
       "targets": [
         "firebase/hosting/preview/assets/xmas-corner-bow.png",
         "firebase/hosting/public/assets/xmas-corner-bow.png",
-        "build/design/generated/shared-res/drawable-nodpi/xmas_corner_bow.png"
+        "build/core-design/generated/shared-res/drawable-nodpi/xmas_corner_bow.png"
       ]
     },
     {
@@ -57,7 +57,7 @@
       "targets": [
         "firebase/hosting/preview/assets/xmas-corner-fir.png",
         "firebase/hosting/public/assets/xmas-corner-fir.png",
-        "build/design/generated/shared-res/drawable-nodpi/xmas_corner_fir.png"
+        "build/core-design/generated/shared-res/drawable-nodpi/xmas_corner_fir.png"
       ]
     },
     {
@@ -65,7 +65,7 @@
       "targets": [
         "firebase/hosting/preview/assets/xmas-snow.png",
         "firebase/hosting/public/assets/xmas-snow.png",
-        "build/design/generated/shared-res/drawable-nodpi/xmas_snow.png"
+        "build/core-design/generated/shared-res/drawable-nodpi/xmas_snow.png"
       ]
     },
     {
@@ -73,7 +73,7 @@
       "targets": [
         "firebase/hosting/preview/assets/xmas-kugel.png",
         "firebase/hosting/public/assets/xmas-kugel.png",
-        "build/player-ui/generated/shared-res/drawable-nodpi/xmas_kugel.png"
+        "build/core-player-ui/generated/shared-res/drawable-nodpi/xmas_kugel.png"
       ]
     },
     {
@@ -86,7 +86,7 @@
     {
       "source": "backgrounds/homepage-stage-mobile-readable.png",
       "targets": [
-        "build/player-ui/generated/shared-res/drawable-nodpi/homepage_stage_mobile.png",
+        "build/core-player-ui/generated/shared-res/drawable-nodpi/homepage_stage_mobile.png",
         "firebase/hosting/preview/assets/homepage-stage-readable.png",
         "firebase/hosting/public/assets/homepage-stage-readable.png"
       ]
@@ -101,7 +101,7 @@
     {
       "source": "fonts/fraunces-variable.ttf",
       "targets": [
-        "build/design/generated/shared-res/font/fraunces_variable.ttf"
+        "build/core-design/generated/shared-res/font/fraunces_variable.ttf"
       ]
     },
     {
@@ -114,7 +114,7 @@
     {
       "source": "fonts/outfit-variable.ttf",
       "targets": [
-        "build/design/generated/shared-res/font/outfit_variable.ttf"
+        "build/core-design/generated/shared-res/font/outfit_variable.ttf"
       ]
     },
     {
@@ -131,13 +131,13 @@
     {
       "source": "icons/mischwerk-emblem-monochrome.png",
       "targets": [
-        "build/design/generated/shared-res/drawable-nodpi/mischwerk_emblem_monochrome.png"
+        "build/core-design/generated/shared-res/drawable-nodpi/mischwerk_emblem_monochrome.png"
       ]
     },
     {
       "source": "icons/mischwerk-emblem.png",
       "targets": [
-        "build/design/generated/shared-res/drawable-nodpi/mischwerk_emblem.png"
+        "build/core-design/generated/shared-res/drawable-nodpi/mischwerk_emblem.png"
       ]
     },
     {
@@ -150,7 +150,7 @@
     {
       "source": "licenses/LICENSE-Lucide.txt",
       "targets": [
-        "build/design/generated/shared-assets/licenses/LICENSE-Lucide.txt",
+        "build/core-design/generated/shared-assets/licenses/LICENSE-Lucide.txt",
         "firebase/hosting/preview/assets/LICENSE-Lucide.txt",
         "firebase/hosting/public/assets/LICENSE-Lucide.txt"
       ]
@@ -158,7 +158,7 @@
     {
       "source": "licenses/OFL-Fraunces.txt",
       "targets": [
-        "build/design/generated/shared-assets/licenses/OFL-Fraunces.txt",
+        "build/core-design/generated/shared-assets/licenses/OFL-Fraunces.txt",
         "firebase/hosting/preview/assets/OFL-Fraunces.txt",
         "firebase/hosting/public/assets/OFL-Fraunces.txt"
       ]
@@ -166,7 +166,7 @@
     {
       "source": "licenses/OFL-Outfit.txt",
       "targets": [
-        "build/design/generated/shared-assets/licenses/OFL-Outfit.txt",
+        "build/core-design/generated/shared-assets/licenses/OFL-Outfit.txt",
         "firebase/hosting/preview/assets/OFL-Outfit.txt",
         "firebase/hosting/public/assets/OFL-Outfit.txt"
       ]
@@ -181,13 +181,13 @@
     {
       "source": "logos/mischwerk-logo-512.png",
       "targets": [
-        "build/design/generated/shared-res/drawable-nodpi/mischwerk_logo_512.png"
+        "build/core-design/generated/shared-res/drawable-nodpi/mischwerk_logo_512.png"
       ]
     },
     {
       "source": "logos/mischwerk-logo-freigestellt.png",
       "targets": [
-        "build/player-ui/generated/shared-res/drawable-nodpi/mischwerk_logo_free.png",
+        "build/core-player-ui/generated/shared-res/drawable-nodpi/mischwerk_logo_free.png",
         "firebase/hosting/preview/assets/mischwerk-logo-freigestellt.png",
         "firebase/hosting/public/assets/mischwerk-logo-freigestellt.png"
       ]
@@ -195,7 +195,7 @@
     {
       "source": "logos/mischwerk-logo.png",
       "targets": [
-        "build/design/generated/shared-res/drawable-nodpi/mischwerk_logo.png"
+        "build/core-design/generated/shared-res/drawable-nodpi/mischwerk_logo.png"
       ]
     },
     {
@@ -203,7 +203,7 @@
       "targets": [
         "firebase/hosting/preview/assets/mischwerk-radio.png",
         "firebase/hosting/public/assets/mischwerk-radio.png",
-        "build/player-ui/generated/shared-res/drawable-nodpi/mischwerk_radio.png"
+        "build/core-player-ui/generated/shared-res/drawable-nodpi/mischwerk_radio.png"
       ]
     },
     {
@@ -211,7 +211,7 @@
       "targets": [
         "firebase/hosting/preview/assets/team-profile-female.png",
         "firebase/hosting/public/assets/team-profile-female.png",
-        "build/player-ui/generated/shared-res/drawable-nodpi/team_profile_female.png"
+        "build/core-player-ui/generated/shared-res/drawable-nodpi/team_profile_female.png"
       ]
     },
     {
@@ -219,7 +219,7 @@
       "targets": [
         "firebase/hosting/preview/assets/team-profile-male.png",
         "firebase/hosting/public/assets/team-profile-male.png",
-        "build/player-ui/generated/shared-res/drawable-nodpi/team_profile_male.png"
+        "build/core-player-ui/generated/shared-res/drawable-nodpi/team_profile_male.png"
       ]
     },
     {
@@ -227,7 +227,7 @@
       "targets": [
         "firebase/hosting/preview/assets/team-profile-placeholder.png",
         "firebase/hosting/public/assets/team-profile-placeholder.png",
-        "build/player-ui/generated/shared-res/drawable-nodpi/team_profile_placeholder.png"
+        "build/core-player-ui/generated/shared-res/drawable-nodpi/team_profile_placeholder.png"
       ]
     },
     {
@@ -247,7 +247,7 @@
       "targets": [
         "firebase/hosting/preview/assets/xmas-kabel.png",
         "firebase/hosting/public/assets/xmas-kabel.png",
-        "build/player-ui/generated/shared-res/drawable-nodpi/xmas_kabel.png"
+        "build/core-player-ui/generated/shared-res/drawable-nodpi/xmas_kabel.png"
       ]
     },
     {
@@ -259,7 +259,7 @@
       "targets": [
         "firebase/hosting/preview/assets/xmas-birne-warmweiss-aus.png",
         "firebase/hosting/public/assets/xmas-birne-warmweiss-aus.png",
-        "build/player-ui/generated/shared-res/drawable-nodpi/xmas_birne_warmweiss_aus.png"
+        "build/core-player-ui/generated/shared-res/drawable-nodpi/xmas_birne_warmweiss_aus.png"
       ]
     },
     {
@@ -267,7 +267,7 @@
       "targets": [
         "firebase/hosting/preview/assets/xmas-birne-warmweiss-an.png",
         "firebase/hosting/public/assets/xmas-birne-warmweiss-an.png",
-        "build/player-ui/generated/shared-res/drawable-nodpi/xmas_birne_warmweiss_an.png"
+        "build/core-player-ui/generated/shared-res/drawable-nodpi/xmas_birne_warmweiss_an.png"
       ]
     },
     {
@@ -279,7 +279,7 @@
       "targets": [
         "firebase/hosting/preview/assets/xmas-birne-rot-aus.png",
         "firebase/hosting/public/assets/xmas-birne-rot-aus.png",
-        "build/player-ui/generated/shared-res/drawable-nodpi/xmas_birne_rot_aus.png"
+        "build/core-player-ui/generated/shared-res/drawable-nodpi/xmas_birne_rot_aus.png"
       ]
     },
     {
@@ -287,7 +287,7 @@
       "targets": [
         "firebase/hosting/preview/assets/xmas-birne-rot-an.png",
         "firebase/hosting/public/assets/xmas-birne-rot-an.png",
-        "build/player-ui/generated/shared-res/drawable-nodpi/xmas_birne_rot_an.png"
+        "build/core-player-ui/generated/shared-res/drawable-nodpi/xmas_birne_rot_an.png"
       ]
     },
     {
@@ -299,7 +299,7 @@
       "targets": [
         "firebase/hosting/preview/assets/xmas-birne-gruen-aus.png",
         "firebase/hosting/public/assets/xmas-birne-gruen-aus.png",
-        "build/player-ui/generated/shared-res/drawable-nodpi/xmas_birne_gruen_aus.png"
+        "build/core-player-ui/generated/shared-res/drawable-nodpi/xmas_birne_gruen_aus.png"
       ]
     },
     {
@@ -307,7 +307,7 @@
       "targets": [
         "firebase/hosting/preview/assets/xmas-birne-gruen-an.png",
         "firebase/hosting/public/assets/xmas-birne-gruen-an.png",
-        "build/player-ui/generated/shared-res/drawable-nodpi/xmas_birne_gruen_an.png"
+        "build/core-player-ui/generated/shared-res/drawable-nodpi/xmas_birne_gruen_an.png"
       ]
     },
     {
@@ -319,7 +319,7 @@
       "targets": [
         "firebase/hosting/preview/assets/xmas-birne-bernstein-aus.png",
         "firebase/hosting/public/assets/xmas-birne-bernstein-aus.png",
-        "build/player-ui/generated/shared-res/drawable-nodpi/xmas_birne_bernstein_aus.png"
+        "build/core-player-ui/generated/shared-res/drawable-nodpi/xmas_birne_bernstein_aus.png"
       ]
     },
     {
@@ -327,7 +327,7 @@
       "targets": [
         "firebase/hosting/preview/assets/xmas-birne-bernstein-an.png",
         "firebase/hosting/public/assets/xmas-birne-bernstein-an.png",
-        "build/player-ui/generated/shared-res/drawable-nodpi/xmas_birne_bernstein_an.png"
+        "build/core-player-ui/generated/shared-res/drawable-nodpi/xmas_birne_bernstein_an.png"
       ]
     },
     {
@@ -339,7 +339,7 @@
       "targets": [
         "firebase/hosting/preview/assets/xmas-birne-eisblau-aus.png",
         "firebase/hosting/public/assets/xmas-birne-eisblau-aus.png",
-        "build/player-ui/generated/shared-res/drawable-nodpi/xmas_birne_eisblau_aus.png"
+        "build/core-player-ui/generated/shared-res/drawable-nodpi/xmas_birne_eisblau_aus.png"
       ]
     },
     {
@@ -347,7 +347,7 @@
       "targets": [
         "firebase/hosting/preview/assets/xmas-birne-eisblau-an.png",
         "firebase/hosting/public/assets/xmas-birne-eisblau-an.png",
-        "build/player-ui/generated/shared-res/drawable-nodpi/xmas_birne_eisblau_an.png"
+        "build/core-player-ui/generated/shared-res/drawable-nodpi/xmas_birne_eisblau_an.png"
       ]
     },
     {
@@ -359,7 +359,7 @@
       "targets": [
         "firebase/hosting/preview/assets/xmas-tafel.png",
         "firebase/hosting/public/assets/xmas-tafel.png",
-        "build/player-ui/generated/shared-res/drawable-nodpi/xmas_tafel.png"
+        "build/core-player-ui/generated/shared-res/drawable-nodpi/xmas_tafel.png"
       ]
     },
     {
@@ -367,7 +367,7 @@
       "targets": [
         "firebase/hosting/preview/assets/xmas-tafel-kompakt.png",
         "firebase/hosting/public/assets/xmas-tafel-kompakt.png",
-        "build/player-ui/generated/shared-res/drawable-nodpi/xmas_tafel_kompakt.png"
+        "build/core-player-ui/generated/shared-res/drawable-nodpi/xmas_tafel_kompakt.png"
       ]
     },
     {
@@ -379,7 +379,7 @@
       "targets": [
         "firebase/hosting/preview/assets/xmas-eckgirlande.png",
         "firebase/hosting/public/assets/xmas-eckgirlande.png",
-        "build/player-ui/generated/shared-res/drawable-nodpi/xmas_eckgirlande.png"
+        "build/core-player-ui/generated/shared-res/drawable-nodpi/xmas_eckgirlande.png"
       ]
     },
     {
@@ -391,7 +391,7 @@
       "targets": [
         "firebase/hosting/preview/assets/xmas-schleife.png",
         "firebase/hosting/public/assets/xmas-schleife.png",
-        "build/player-ui/generated/shared-res/drawable-nodpi/xmas_schleife.png"
+        "build/core-player-ui/generated/shared-res/drawable-nodpi/xmas_schleife.png"
       ]
     },
     {
@@ -403,7 +403,7 @@
       "targets": [
         "firebase/hosting/preview/assets/xmas-kranz-schmal.png",
         "firebase/hosting/public/assets/xmas-kranz-schmal.png",
-        "build/player-ui/generated/shared-res/drawable-nodpi/xmas_kranz_schmal.png"
+        "build/core-player-ui/generated/shared-res/drawable-nodpi/xmas_kranz_schmal.png"
       ]
     },
     {
@@ -415,7 +415,7 @@
       "targets": [
         "firebase/hosting/preview/assets/xmas-zweig-unten-links.png",
         "firebase/hosting/public/assets/xmas-zweig-unten-links.png",
-        "build/player-ui/generated/shared-res/drawable-nodpi/xmas_zweig_unten_links.png"
+        "build/core-player-ui/generated/shared-res/drawable-nodpi/xmas_zweig_unten_links.png"
       ]
     },
     {
@@ -427,7 +427,7 @@
       "targets": [
         "firebase/hosting/preview/assets/xmas-zweig-unten-rechts.png",
         "firebase/hosting/public/assets/xmas-zweig-unten-rechts.png",
-        "build/player-ui/generated/shared-res/drawable-nodpi/xmas_zweig_unten_rechts.png"
+        "build/core-player-ui/generated/shared-res/drawable-nodpi/xmas_zweig_unten_rechts.png"
       ]
     },
     {
@@ -439,7 +439,7 @@
       "targets": [
         "firebase/hosting/preview/assets/xmas-geschenk-schneeflocken.png",
         "firebase/hosting/public/assets/xmas-geschenk-schneeflocken.png",
-        "build/player-ui/generated/shared-res/drawable-nodpi/xmas_geschenk_schneeflocken.png"
+        "build/core-player-ui/generated/shared-res/drawable-nodpi/xmas_geschenk_schneeflocken.png"
       ]
     },
     {
@@ -451,7 +451,7 @@
       "targets": [
         "firebase/hosting/preview/assets/xmas-geschenk-tannen.png",
         "firebase/hosting/public/assets/xmas-geschenk-tannen.png",
-        "build/player-ui/generated/shared-res/drawable-nodpi/xmas_geschenk_tannen.png"
+        "build/core-player-ui/generated/shared-res/drawable-nodpi/xmas_geschenk_tannen.png"
       ]
     },
     {
@@ -463,7 +463,7 @@
       "targets": [
         "firebase/hosting/preview/assets/xmas-geschenk-creme.png",
         "firebase/hosting/public/assets/xmas-geschenk-creme.png",
-        "build/player-ui/generated/shared-res/drawable-nodpi/xmas_geschenk_creme.png"
+        "build/core-player-ui/generated/shared-res/drawable-nodpi/xmas_geschenk_creme.png"
       ]
     },
     {
@@ -475,7 +475,7 @@
       "targets": [
         "firebase/hosting/preview/assets/xmas-geschenk-goldstreifen.png",
         "firebase/hosting/public/assets/xmas-geschenk-goldstreifen.png",
-        "build/player-ui/generated/shared-res/drawable-nodpi/xmas_geschenk_goldstreifen.png"
+        "build/core-player-ui/generated/shared-res/drawable-nodpi/xmas_geschenk_goldstreifen.png"
       ]
     },
     {
@@ -487,7 +487,7 @@
       "targets": [
         "firebase/hosting/preview/assets/xmas-geschenk-sterne.png",
         "firebase/hosting/public/assets/xmas-geschenk-sterne.png",
-        "build/player-ui/generated/shared-res/drawable-nodpi/xmas_geschenk_sterne.png"
+        "build/core-player-ui/generated/shared-res/drawable-nodpi/xmas_geschenk_sterne.png"
       ]
     }
   ]

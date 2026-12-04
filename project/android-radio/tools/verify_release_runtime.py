@@ -15,7 +15,7 @@ PACKAGE = "de.solvex.radiomischwerk"
 
 
 def release_version():
-    """Liest die gemeinsame Produktversion wie Build-Release.ps1 aus gradle.properties."""
+    """Liest die gemeinsame Produktversion aus gradle.properties."""
     lines = (ROOT / "gradle.properties").read_text(encoding="utf-8").splitlines()
     values = dict(line.split("=", 1) for line in lines if line.startswith(("release.versionName=", "release.versionCode=")))
     name = values.get("release.versionName", "").strip()
@@ -27,14 +27,14 @@ def release_version():
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--module", choices=("android", "wear"), required=True)
+    parser.add_argument("--module", choices=("app", "wear"), required=True)
     parser.add_argument("--apk", type=Path)
     parser.add_argument("--avd")
     parser.add_argument("--gpu", choices=("host", "swiftshader", "swangle", "software"))
     args = parser.parse_args()
     wear = args.module == "wear"
     suffix = "WATCH" if wear else "APP"
-    apk = args.apk or ROOT / f"../../build/android-radio/dist/{args.module}/Radio MischWerk_{release_version()}_{suffix}.apk"
+    apk = args.apk or ROOT / f"../../build/android-radio/delivery/{'Watch' if wear else 'App'}/Radio-MischWerk_{release_version()}_{suffix}.apk"
     if not apk.is_file():
         raise RuntimeError("Die zu prüfende Release-APK fehlt.")
     sdk = Path(os.environ.get("ANDROID_HOME") or os.environ.get("ANDROID_SDK_ROOT") or Path.home() / "AppData/Local/Android/Sdk")

@@ -57,7 +57,7 @@ Die gemeinsame native Textdarstellung überspringt leere oder ausschließlich au
 Leerraum bestehende Absatzzeilen. Inhaltliche Absätze, Fett/Kursiv und Listen bleiben
 erhalten; gespeicherte Teamdaten werden nicht geändert.
 [Profil ohne Leerflächen](screenshots/android/profile-empty-paragraphs.png)
-zeigt ausschließlich synthetische Inhalte. Aufnahme: `:feature:player-ui:connectedDebugAndroidTest`
+zeigt ausschließlich synthetische Inhalte. Aufnahme: `:core-player-ui:connectedDebugAndroidTest`
 mit `-Pandroid.testInstrumentationRunnerArguments.class=de.solvex.radiomischwerk.feature.playerui.ContentLayoutTest#emptyEditorialParagraphsDoNotCreateBlankProfileAreas`
 und `-Pandroid.testInstrumentationRunnerArguments.captureScreenshots=true`.
 Die Datei `screenshots/android-profile-empty-paragraphs.png` entsteht im externen
@@ -185,7 +185,7 @@ und bloßes Schließen verlängern den Timer nicht. „Timer beenden“ ist eine
 ## Gemeinsamer Sendeplan: Zeitbedeutung und Darstellungsvertrag
 
 Führend bleiben `date`, `start`, `end`, `timing` und das optionale `until` aus dem
-bestehenden öffentlichen Firebase-Vertrag. `ScheduleDayRow` in `core:model`
+bestehenden öffentlichen Firebase-Vertrag. `ScheduleDayRow` in `core-model`
 erhält den Ursprungseintrag und seine Zeitart. Die native Oberfläche erzeugt
 keine Ersatzdatenquelle. Kalender-Minuten liegen wie im Web auf der UTC-Achse
 des ISO-Datums; sie dürfen hier nicht wie ein tatsächlicher Unix-Sendezeitpunkt

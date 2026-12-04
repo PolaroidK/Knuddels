@@ -1,6 +1,6 @@
 # Entwicklung, Prüfung und lokaler Release
 
-Die folgenden Befehle beginnen in `project/android-radio` des gemeinsamen Repositories. Temporäre Ausgaben des Bereichs liegen im gemeinsamen Stamm unter `build/android-radio/`, APK-Pakete unter `build/android-radio/dist/`.
+Die folgenden Befehle beginnen in `project/android-radio` des gemeinsamen Repositories. Temporäre Ausgaben des Bereichs liegen im gemeinsamen Stamm unter `build/android-radio/`, geprüfte signierte APKs unter `build/android-radio/delivery/`.
 
 ## Voraussetzungen
 
@@ -32,20 +32,26 @@ npm ci --prefix firebase/functions-publish --ignore-scripts --no-audit --no-fund
 Produktbestandteile, Zuständigkeiten und Modulgrenzen beschreibt die
 [technische Übersicht](ARCHITEKTUR.md).
 
-Die Gradle-Wurzel ist die Bereichswurzel. Abhängigkeiten stehen in
-`gradle/libs.versions.toml`; die gemeinsamen Plattformwerte (`minSdk`,
-`wearMinSdk`, `compileSdk`, `targetSdk`, Java- und JDK-Version) kommen aus
-dem Stamm-Katalog [`project/gradle/android.versions.toml`](../../gradle/android.versions.toml),
-den `settings.gradle.kts` als `androidCommon` einbindet.
+Die Gradle-Wurzel ist die Bereichswurzel. Gradle-Module: `:app` (Smartphone und Tablet, `app/`),
+`:wear` (Wear OS, `wear/`) und die Bibliotheksmodule `:core-design`, `:core-model`, `:core-station`,
+`:core-relay`, `:core-playback`, `:core-player-ui`, `:core-player-wear-ui` und `:core-wishbox` in
+gleichnamigen Ordnern. `build-logic/` ist der Included Build mit dem Store-Plugin.
+
+Abhängigkeiten stehen in `gradle/libs.versions.toml`, dort auch die bereichseigenen Plattformwerte
+`wearMinSdk`, `compileSdkMinor` und `jdk`. Die gemeinsamen Plattformwerte (`minSdk`, `compileSdk`,
+`targetSdk`, Java-Version) und die Grundtest-Bibliotheken kommen aus dem Stamm-Katalog
+[`project/gradle/android.versions.toml`](../../gradle/android.versions.toml), den
+`settings.gradle.kts` als `androidCommon` einbindet. App und Watch binden die Bausteine
+`project/gradle/android-grundtest.gradle` und `android-release.gradle` ein.
 
 ## Bauen
 
 ```powershell
-.\gradlew.bat :core:model:test testDebugUnitTest lintDebug verifyModuleDependencies :android:assembleDebug :wear:assembleDebug
+.\gradlew.bat :core-model:test testDebugUnitTest lintDebug verifyModuleDependencies :app:assembleDebug :wear:assembleDebug
 ```
 
-Die Ausgaben liegen unter `build/android-radio/android/` und `build/android-radio/wear/`. Die Debug-Apps
-benötigen keine `keystore.properties`. Ohne Firebase-Clientdatei bleiben echte
+Die Ausgaben liegen unter `build/android-radio/app/` und `build/android-radio/wear/`. Die Debug-Apps
+benötigen keine Signierdaten. Ohne Firebase-Clientdatei bleiben echte
 Firebase-Funktionen unkonfiguriert; das ist keine vollständige Release-Ausgabe.
 Synthetische Appdaten werden ausdrücklich über `-PpublicRadio.usePreviewData=true`
 aktiviert. Auf einem eigenen Emulator kann die App über `adb install -r` mit der
@@ -62,30 +68,61 @@ Daten schreiben; sie gehören nicht zum regulären Testlauf.
 
 ## Prüfen
 
-Struktur- und Quellprüfung:
+Struktur- und Quellprüfung (`tools/check-structure.cjs` nutzt die gemeinsame Strukturprüfung
+`project/tools/check-area-structure.cjs`):
 
 ```powershell
 npm --prefix tools run check
 ```
 
+### Android-Teststufen
+
+| Stufe | Aufruf |
+| --- | --- |
+| 1 und 2 | `.\gradlew.bat :core-model:test testDebugUnitTest lintDebug verifyModuleDependencies`; `testDebugUnitTest` enthält den gemeinsamen Grundtest (Baustein android-grundtest) für App und Watch |
+| 3 | `.\gradlew.bat :core-model:test testDebugUnitTest -Pfunktionen --tests '*.funktionen.<einheit>.*'` für die von `python -B ../tools/select_tests.py` gewählten Einheiten aus [`testplan.json`](../testplan.json); ohne `-Pfunktionen` laufen die Funktionstests nicht mit |
+| 4 | Gerätetests aus `app/src/androidTest` und den Modulen mit `connectedDebugAndroidTest` auf dem eigenen Emulator |
+
+Der Grundtest startet App beziehungsweise Watch in Robolectric, führt die Kernaktion aus und prüft das
+Ergebnis vor und nach dem Neustart: Die App sendet einen Musikwunsch über den Debug-Wunsch-Fake und
+behält ihn als eigenen Wunsch (`app/src/test/.../WunschKernaktion.kt`); die Watch löst ohne gekoppeltes
+Smartphone keine Wiedergabe aus (`wear/src/test/.../FernsteuerungKernaktion.kt`, mit einem Testersatz der
+Wear-Systembibliothek unter `wear/src/test/java/com/google/android/wearable/compat/`). Beide Kernaktionen
+schalten die Systemanimationen ab, damit endlose Oberflächenanimationen den Robolectric-Looper nicht blockieren.
+Kernmodule enthalten nur Funktionstests; ein Testlauf ohne gefundene Tests gilt dort als bestanden. Funktionstests liegen im Paket
+`de.solvex.radiomischwerk.funktionen.<einheit>`; alle Funktionstests auf einmal laufen mit
+`.\gradlew.bat :core-model:test testDebugUnitTest -Pfunktionen`.
+
 Abhängigkeiten je Paket mit `npm audit --audit-level=high --prefix <Paketpfad>`
 prüfen. Keine ungeprüften Zwangsupdates durchführen.
 
+### Teststufen des Werkzeugpakets
+
+Das npm-Paket `tools/` folgt dem gemeinsamen Testmodell (Baustein npm-tests, Runner
+`project/tools/test-runner.mjs`) mit Stufenordnern unter `tools/tests/`:
+
+| Stufe | Ordner | Aufruf |
+| --- | --- | --- |
+| 1 | `tests/grundlagen/` | `npm --prefix tools test` (zusammen mit Stufe 2) |
+| 2 | `tests/grundtest/` | Hörercharts im lokalen Vorschaudienst: zwei Browser stimmen ab, der Dienst startet neu und behält Stimmen und Einstellungen |
+| 3 | `tests/funktionen/<einheit>/` | `npm --prefix tools run test:changed` wählt die geänderten Einheiten aus [`testplan.json`](../testplan.json) |
+| 4 | `tests/abnahme/` | `npm --prefix tools run test:acceptance` startet eigene Auth- und Firestore-Emulatoren (JDK 21) und prüft die Betreiberfreigaben |
+
+Gemeinsame Testhilfen liegen in `tests/hilfen/`. Die Playwright-Prüfungen der Homepage (`tools/web-tests/`,
+`npm --prefix tools run test:web`) und die Emulatorläufe `test:rules`, `test:studio-v2`, `test:team-firebase`
+und `test:charts-firebase` bleiben eigene Aufrufe.
+
 ### Firebase und Web isoliert prüfen
 
-Der Werkzeugbaum verwendet den vorhandenen privaten `@mischwerk/node-gyp-glob`-Adapter für die zwei festen `node-gyp`-Dateimuster `build/*.sln` und `build/*.mk`. Nur die Abhängigkeit `node-gyp → tinyglobby` wird darauf gebunden. Der tatsächliche Paketname bleibt ehrlich; es wird kein behobener `picomatch`-Release vorgetäuscht. So entfällt die indirekte, laut [GHSA-fc5q-39xc-vjpf](https://github.com/advisories/GHSA-fc5q-39xc-vjpf) verwundbare Globparserkette aus den Entwicklungswerkzeugen. Unbekannte Muster und Optionen werden vor Dateizugriff abgewiesen. `node --test tools/node-gyp-glob.test.cjs` prüft die wirkliche Auflösung im installierten Verbraucher, Dateisemantik und auf Windows zusätzlich den echten Solution-/Make-Verbraucherzweig. Der normale Check führt diese Fälle ebenfalls aus. Der unveränderte CI-Auditgrenzwert ist `high`. Produktive Functions-Lockdateien werden durch diesen Werkzeugfix nicht verändert.
+Der Werkzeugbaum verwendet den vorhandenen privaten `@mischwerk/node-gyp-glob`-Adapter für die zwei festen `node-gyp`-Dateimuster `build/*.sln` und `build/*.mk`. Nur die Abhängigkeit `node-gyp → tinyglobby` wird darauf gebunden. Der tatsächliche Paketname bleibt ehrlich; es wird kein behobener `picomatch`-Release vorgetäuscht. So entfällt die indirekte, laut [GHSA-fc5q-39xc-vjpf](https://github.com/advisories/GHSA-fc5q-39xc-vjpf) verwundbare Globparserkette aus den Entwicklungswerkzeugen. Unbekannte Muster und Optionen werden vor Dateizugriff abgewiesen. `tools/tests/grundlagen/node-gyp-glob.test.cjs` prüft die wirkliche Auflösung im installierten Verbraucher, Dateisemantik und auf Windows zusätzlich den echten Solution-/Make-Verbraucherzweig. `npm --prefix tools test` führt diese Fälle aus. Der unveränderte CI-Auditgrenzwert ist `high`. Produktive Functions-Lockdateien werden durch diesen Werkzeugfix nicht verändert.
 
 Der Studiovertrag wird zusätzlich mit `npm --prefix tools run test:studio-v2` gegen echte lokale Auth-/Firestore-Emulatoren geprüft. `node tools/test-studio-v2.cjs --isolated` verwendet ein getrenntes Demo-Projekt und andere Ports. Einen laufenden gemeinsamen Integrationsslot niemals mit Seed-/Resettests im selben Namensraum überschreiben. `--serve` und der kontrollierte lokale Migrationsweg stehen im [führenden Studiovertrag](STUDIO-SENDUNGSVERTRAG.md). Diese Befehle veröffentlichen nichts.
 
 ```powershell
 npm --prefix tools exec -- playwright install chromium
-npm --prefix tools run test:release
-npm --prefix tools run test:signing
-npm --prefix tools run test:maintenance
-npm --prefix tools run test:local-firebase
-npm --prefix tools run test:preview-data
-npm --prefix tools run test:content
-npm --prefix tools run test:charts
+npm --prefix tools test
+npm --prefix tools run test:changed
+npm --prefix tools run test:acceptance
 npm --prefix tools run test:rules
 npm --prefix tools run test:team-firebase
 npm --prefix tools run test:charts-firebase
@@ -108,7 +145,7 @@ Die tatsächlichen signierten Release-APKs lassen sich zusätzlich getrennt auf
 eigenen unsichtbaren Emulatorinstanzen prüfen:
 
 ```powershell
-python tools/verify_release_runtime.py --module android
+python tools/verify_release_runtime.py --module app
 python tools/verify_release_runtime.py --module wear
 ```
 
@@ -150,7 +187,7 @@ einer Ersetzung abgeglichen. Gleiche Versionsnummern allein belegen keine
 Bytegleichheit und erteilen keine neue Freigabe für spätere Ersetzungen.
 
 Der vollständige lokale Release braucht die Radio-MischWerk-Firebase-Clientdatei
-unter `android/google-services.json` sowie den bestätigten Solvex-Schlüssel.
+unter `app/google-services.json` sowie den bestätigten Solvex-Schlüssel.
 Die Datei ist Clientkonfiguration und kein privater Serverschlüssel. Berechtigte
 Projektmitglieder laden sie aus den Firebase-Projekteinstellungen für die
 bestehende Android-App `de.solvex.radiomischwerk`. Dazu sind eigene Firebase-
@@ -158,37 +195,23 @@ Leserechte erforderlich; ein Repo-Klon verleiht diese Rechte nicht. Der Build
 prüft die genaue bestehende Projekt-/App-Kennung. Fremde Projekte oder Fakewerte
 sind kein offizieller MischWerk-Release. Details: [Firebase-Einrichtung](FIREBASE-ANDROID-EINRICHTUNG.md).
 
-Mit vorhandener lokaler Konfiguration:
+Signiert gebaut wird über den Baustein android-release aus der verschlüsselten Sicherung unter
+`.local/signing/`; `ANDROID_SIGNING_BACKUP_FILE` nennt dem Baustein diese Datei (Einrichtung:
+[Signierung](../../docs/SIGNIERUNG.md)):
 
 ```powershell
-tools/Build-Release.ps1
+python ../tools/android-release/build_signed_release.py --area android-radio
 ```
 
-Ohne vorhandene Schlüsseldatei, mit dem Passwort der mitgelieferten GPG-Sicherung:
+Der Aufruf führt die Gradle-Aufgaben aus `signing/release.json` aus: JVM-Tests, Debug-/Release-Lint,
+Modulgrenzen und beide Release-APKs. Danach prüft er Signatur, Paketidentität, Version und die
+Pflicht-Store-Inhalte. Fehlende/falsche Firebase-Konfiguration, Emulatorziele oder eine falsche
+Functions-Region verhindern das Packen der App (`verifyReleaseConfiguration`). Ohne Signierdaten
+entsteht nur eine unsignierte Release-APK, etwa für eine R8-Prüfung. Geprüfte Ausgaben sind
+ausschließlich:
 
-```powershell
-python signing/build-signed-release.py
-```
-
-Dieser zweite Aufruf fragt nur das Sicherungspasswort ab. Schlüssel, Alias und
-Keystore-/Schlüsselpasswörter werden aus der Sicherung in einem geschützten
-temporären Bereich bereitgestellt. Danach läuft derselbe `Build-Release.ps1`-
-und Gradle-Weg. Auch bei Fehlern werden entschlüsselte Geheimniskopien ohne
-Papierkorb entfernt. GnuPG muss bereitstehen; vollständiger Weg und CI-Ersatzwerte:
-[Signierung](SIGNIERUNG.md).
-
-Beide Wege prüfen JVM-Tests, Debug-/Release-Lint, Modulgrenzen, Signatur,
-Paketidentität, Version und Mindest-SDK. Fehlende/falsche Firebase-Konfiguration,
-Emulatorziele, eine falsche Functions-Region oder fehlende Release-Signierung
-verhindern das Packen. Auch direkte Gradle-Paketierungsaufgaben prüfen vorab
-die tatsächliche Zertifikatidentität und den Zugriff auf den privaten Schlüssel.
-Ausgaben sind ausschließlich:
-
-- `build/android-radio/dist/android/Radio MischWerk_<Version>_APP.apk`
-- `build/android-radio/dist/wear/Radio MischWerk_<Version>_WATCH.apk`
-
-`packageAndroidRelease` und `packageWearRelease` gleichen ihr Zielverzeichnis ab;
-dort liegt danach nur das APK der aktuellen Version aus `gradle.properties`.
+- `build/android-radio/delivery/App/Radio-MischWerk_<Version>_APP.apk`
+- `build/android-radio/delivery/Watch/Radio-MischWerk_<Version>_WATCH.apk`
 
 Beide Release-Module aktivieren `isMinifyEnabled` und `isShrinkResources` mit
 `proguard-android-optimize.txt`. AGP 9.2.1 verwendet damit R8 im Full Mode und
@@ -211,13 +234,12 @@ Auslieferung ist der veröffentlichte Release mit seinen geprüften Assets.
 ## CI
 
 Android-CI prüft beide Apps ohne private Schlüssel; Firebase-/Web-CI prüft alle
-drei Codebases, Regeln und Browser. Der Signierworkflow `android-radio-release.yml` startet
+vier Codebases, Regeln und Browser. Der Signierworkflow `android-radio-release.yml` startet
 ausschließlich manuell per `workflow_dispatch`; ein Tag-Push startet keinen Lauf.
 **Nur ein Lauf auf dem Tag `android-radio/v*` mit den Eingaben `tag` (gleich dem Tag)
 und `publish`** startet seinen nachfolgenden Veröffentlichungsjob. Secrets, Namen und Fork-Einrichtung stehen in der
-[Signieranleitung](SIGNIERUNG.md). Die Linux-CI verwendet dieselben
-Gradle-Prüf- und Paketierungstasks; Windows ergänzt über PowerShell die
-Signatur-, Metadaten-, Store- und R8-Prüfung der beiden APKs. Weder der lokale Release noch diese Anleitung
+[Signieranleitung](../../docs/SIGNIERUNG.md). Der Release-Weg baut wie lokal mit
+`build_signed_release.py` und prüft danach Mindest-SDK, Store-Inhalte und R8 beider APKs. Weder der lokale Release noch diese Anleitung
 lösen einen Push, Upload oder einen Workflowlauf aus.
 
 Actions-Artefakte sind kurzlebig: ein Tag Höchstdauer, Schutz aktiver Läufe und

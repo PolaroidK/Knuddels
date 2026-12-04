@@ -1,0 +1,28 @@
+// Gemeinsamer Android-Grundtest (Stufe 2): Jedes App-Modul bindet diese Datei
+// ein und erhält damit den Test aus project/tools/android-grundtest.
+def katalog = extensions.getByType(VersionCatalogsExtension).named('androidCommon')
+
+android {
+    sourceSets.named('test') {
+        java.directories.add(file("${rootDir}/../tools/android-grundtest/src/test/java").path)
+    }
+    testOptions.unitTests.includeAndroidResources = true
+}
+
+// Fehlschläge zeigen in der Konsole Ursache und Stacktrace; der CI-Lauf hat sonst
+// nur die Kurzform und keinen Testbericht.
+tasks.withType(Test).configureEach {
+    testLogging {
+        events 'failed'
+        exceptionFormat 'full'
+        showCauses true
+        showStackTraces true
+    }
+}
+
+dependencies {
+    testImplementation katalog.findBundle('grundtest').get()
+}
+
+// Funktionstests (Stufe 3) laufen nur ausgewählt, siehe funktionstests.gradle.
+apply from: "${rootDir}/../gradle/funktionstests.gradle"

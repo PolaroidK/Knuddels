@@ -15,7 +15,7 @@ def expected_assets(root, module):
         "assets/changelog.txt": (generated / "changelog/changelog.txt").read_bytes(),
         "assets/store-icon.png": (root / "assets/icons/mischwerk-store.png").read_bytes(),
     }
-    if module == "android":
+    if module == "app":
         expected["assets/store-description.txt"] = (generated / "description/store-description.txt").read_bytes()
         screenshots = sorted((root / "docs/screenshots/store").glob("*.webp"))
         if len(screenshots) != 6:
@@ -54,7 +54,7 @@ def validate_apk(apk, expected):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--module", required=True, choices=("android", "wear"))
+    parser.add_argument("--module", required=True, choices=("app", "wear"))
     parser.add_argument("apk", type=Path)
     args = parser.parse_args()
     assets = expected_assets(ROOT, args.module)

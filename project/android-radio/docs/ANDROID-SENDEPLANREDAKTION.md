@@ -67,9 +67,9 @@ einschließlich AutoDJ-Lücken, ohne zusätzliche Knuddels-Quittung.
 
 ## Zuständigkeit
 
-- `core:model`: Redaktionsverträge, Tippfolge und Eingabeprüfung.
-- `data:station`: Firebase-Zugriff, private Speicherbelege und öffentlicher Cache.
-- `feature:player-ui`: Konto-Menü, Dialoge, Formular und zustandsführendes ViewModel.
+- `core-model`: Redaktionsverträge, Tippfolge und Eingabeprüfung.
+- `core-station`: Firebase-Zugriff, private Speicherbelege und öffentlicher Cache.
+- `core-player-ui`: Konto-Menü, Dialoge, Formular und zustandsführendes ViewModel.
 - `android`: Verdrahtung und gemeinsame App-Check-Attestierung.
 
 ## Wiederholbare Prüfungen
@@ -93,11 +93,11 @@ Arbeitsverzeichnis unter `build/android-radio/` starten, damit Debug-Protokolle 
 Aus der Bereichswurzel `project/android-radio` mit dem vorhandenen JDK/SDK bauen:
 
 ```powershell
-.\gradlew.bat :android:assembleDebug :android:assembleDebugAndroidTest :feature:player-ui:assembleDebugAndroidTest '-Pfirebase.emulatorNetwork=true' '-PwishRelay.useFirebaseInDebug=true'
+.\gradlew.bat :app:assembleDebug :app:assembleDebugAndroidTest :core-player-ui:assembleDebugAndroidTest '-Pfirebase.emulatorNetwork=true' '-PwishRelay.useFirebaseInDebug=true'
 ```
 
-Die Prüf-APKs liegen unter `build/android-radio/android/outputs/apk/{debug,androidTest/debug}`
-und `build/android-radio/player-ui/outputs/apk/androidTest/debug`. Auf dem isolierten Emulator
+Die Prüf-APKs liegen unter `build/android-radio/app/outputs/apk/{debug,androidTest/debug}`
+und `build/android-radio/core-player-ui/outputs/apk/androidTest/debug`. Auf dem isolierten Emulator
 installieren und gezielt ausführen:
 
 ```powershell

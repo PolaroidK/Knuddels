@@ -60,13 +60,13 @@ def main():
             android("shell", "dumpsys", "battery", "unplug")
             android("shell", "input", "keyevent", "224")
             package = "de.solvex.radiomischwerk.feature.playerwearui.test"
-            android("install", "-r", "-t", str(ROOT / "../../build/android-radio/player-wear-ui/outputs/apk/androidTest/debug/player-wear-ui-debug-androidTest.apk"))
+            android("install", "-r", "-t", str(ROOT / "../../build/android-radio/core-player-wear-ui/outputs/apk/androidTest/debug/core-player-wear-ui-debug-androidTest.apk"))
             android("shell", "pm", "clear", package)
             result = android("shell", "am", "instrument", "-w", "-r", "-e", "class",
                 "de.solvex.radiomischwerk.feature.playerwearui.WearPlayerBehaviorTest",
                 package + "/androidx.test.runner.AndroidJUnitRunner", text=True)
             (WORK / "native-tests.log").write_text(result.stdout + result.stderr, encoding="utf-8")
-            test_source = ROOT / "feature/player-wear-ui/src/androidTest/java/de/solvex/radiomischwerk/feature/playerwearui/WearPlayerBehaviorTest.kt"
+            test_source = ROOT / "core-player-wear-ui/src/androidTest/java/de/solvex/radiomischwerk/feature/playerwearui/WearPlayerBehaviorTest.kt"
             expected = len(re.findall(r"@Test\s+fun\s", test_source.read_text(encoding="utf-8")))
             if f"OK ({expected} tests)" not in result.stdout or "FAILURES" in result.stdout:
                 raise RuntimeError("Wear-Funktionsprüfungen fehlgeschlagen; siehe native-tests.log.")

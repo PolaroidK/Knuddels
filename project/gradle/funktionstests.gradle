@@ -1,0 +1,13 @@
+// Gemeinsamer Ausschluss der Funktionstests (Baustein android-grundtest). App-Module erhalten
+// ihn über android-grundtest.gradle, Kernmodule mit Funktionstests binden diese Datei direkt ein.
+// Funktionstests (Stufe 3) liegen im Paket <hauptpaket>.funktionen.<einheit> und laufen
+// ohne -Pfunktionen nicht mit. Der Prüfweg führt gewählte Einheiten mit
+// -Pfunktionen --tests '*.funktionen.<einheit>.*' aus; Module ohne Treffer gelten als bestanden.
+def funktionen = providers.gradleProperty('funktionen').present
+tasks.withType(Test).configureEach {
+    if (funktionen) {
+        filter.failOnNoMatchingTests = false
+    } else {
+        exclude '**/funktionen/**'
+    }
+}

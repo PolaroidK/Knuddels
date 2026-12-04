@@ -24,10 +24,10 @@ function prepare(mode) {
       if (targets.has(target)) throw new Error(`Doppeltes Ressourcenziel: ${target}`);
       targets.add(target);
       const web = /^firebase\/hosting\/(preview|public)\/assets\/[A-Za-z0-9_.-]+$/.test(target);
-      const native = /^build\/(design|player-ui)\/generated\/shared-(res|assets)\//.test(target);
+      const native = /^build\/core-(design|player-ui)\/generated\/shared-(res|assets)\//.test(target);
       if (!web && !native) throw new Error(`Nicht erlaubtes Ressourcenziel: ${target}`);
-      const selected = mode === '--web' ? web : mode === '--design' ? target.startsWith('build/design/')
-        : mode === '--player-ui' ? target.startsWith('build/player-ui/') : web;
+      const selected = mode === '--web' ? web : mode === '--design' ? target.startsWith('build/core-design/')
+        : mode === '--player-ui' ? target.startsWith('build/core-player-ui/') : web;
       if (!selected) continue;
       const buildRoot = path.resolve(root, '../../build/android-radio');
       const output = native ? confined(target.slice('build/'.length), buildRoot) : confined(target);
