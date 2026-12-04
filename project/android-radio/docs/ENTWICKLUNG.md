@@ -175,7 +175,7 @@ Keystore-/Schlüsselpasswörter werden aus der Sicherung in einem geschützten
 temporären Bereich bereitgestellt. Danach läuft derselbe `Build-Release.ps1`-
 und Gradle-Weg. Auch bei Fehlern werden entschlüsselte Geheimniskopien ohne
 Papierkorb entfernt. GnuPG muss bereitstehen; vollständiger Weg und CI-Ersatzwerte:
-[Signierung](../signing/SIGNING.md).
+[Signierung](SIGNIERUNG.md).
 
 Beide Wege prüfen JVM-Tests, Debug-/Release-Lint, Modulgrenzen, Signatur,
 Paketidentität, Version und Mindest-SDK. Fehlende/falsche Firebase-Konfiguration,
@@ -215,7 +215,7 @@ drei Codebases, Regeln und Browser. Der Signierworkflow `android-radio-release.y
 ausschließlich manuell per `workflow_dispatch`; ein Tag-Push startet keinen Lauf.
 **Nur ein Lauf auf dem Tag `android-radio/v*` mit den Eingaben `tag` (gleich dem Tag)
 und `publish`** startet seinen nachfolgenden Veröffentlichungsjob. Secrets, Namen und Fork-Einrichtung stehen in der
-[Signieranleitung](../signing/SIGNING.md). Die Linux-CI verwendet dieselben
+[Signieranleitung](SIGNIERUNG.md). Die Linux-CI verwendet dieselben
 Gradle-Prüf- und Paketierungstasks; Windows ergänzt über PowerShell die
 Signatur-, Metadaten-, Store- und R8-Prüfung der beiden APKs. Weder der lokale Release noch diese Anleitung
 lösen einen Push, Upload oder einen Workflowlauf aus.
@@ -229,7 +229,7 @@ Commit separat geprüft werden.
 
 Homepage-Vorschau und Hosting-Ausgabe bleiben getrennt. Der bewusste Weg für
 Vorbereitung, Veröffentlichung und Rücknahme steht unter
-[Hosting](../firebase/hosting/HOSTING.md). Geteilte Callables, Auth-/App-Check-
+[Hosting](HOSTING.md). Geteilte Callables, Auth-/App-Check-
 Verträge und produktive Daten werden durch eine lokale Prüfung nicht verändert.
 
 ## Weiterführende Verträge
@@ -239,4 +239,4 @@ Verträge und produktive Daten werden durch eine lokale Prüfung nicht veränder
 [Android-Sendeplanredaktion](ANDROID-SENDEPLANREDAKTION.md) ·
 [Homepage-Inhalte](HOMEPAGE-INHALTE.md) · [Layout](HOMEPAGE-LAYOUT.md) ·
 [Team](HOMEPAGE-TEAM.md) · [Charts](HOMEPAGE-CHARTS.md) ·
-[Ressourcen](../assets/ASSETS.md)
+[Ressourcen](RESSOURCEN.md)

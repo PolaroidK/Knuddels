@@ -46,7 +46,7 @@ beziehungsweise 42 px Birnenabstand, Schneefall mit 120-s-Zyklus, Seed 481,
 Dichtefaktor 0,000068, 12–52 Partikeln, drei Größen 0,70 / 1,18 / 2,75 und
 Geschwindigkeiten 12 / 19 / 27; der Schneefall im Player hat eigene Werte
 (`playerSnow`). Quellen und Produktionsdateien beschreibt
-[ASSETS.md](../assets/ASSETS.md).
+[RESSOURCEN.md](RESSOURCEN.md).
 
 ## Breiten und offene Grenzen
 
@@ -125,4 +125,4 @@ Knuddels-Breitenmatrix gilt bei 100 % Schrift.
 6. Diese Datei im Bereich android-radio unter
    docs/MISCHWERK-DESIGNREFERENZ.md führen und Änderungen mit dem
    Bereich mischwerk abstimmen. Führende Asset- und Betriebsdokumentation stehen in
-   assets/ASSETS.md und firebase/hosting/HOSTING.md.
+   docs/RESSOURCEN.md und docs/HOSTING.md.

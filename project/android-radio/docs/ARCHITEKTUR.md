@@ -144,7 +144,7 @@ Emblem mit 66-%-Sicherheitszone und separatem Hintergrund `#050506`; die
 MediaSession nutzt die unveränderte 512er-Ableitung. Outfit und Fraunces werden
 mit ihren OFL-Lizenzen lokal in Android eingebunden. Rajdhani gehört zum
 Web-Lauftext und wird nicht mehr in Android kopiert. Herkunft, Beleuchtungs-
-Ableitung der Bühne und Ressourcenauflösung: [ASSETS.md](../assets/ASSETS.md).
+Ableitung der Bühne und Ressourcenauflösung: [RESSOURCEN.md](RESSOURCEN.md).
 
 Der kompakte native Vinylplayer ordnet Play/Stopp links, Titel–Interpret als
 antippbaren Outfit-Lauftext mittig und den Timer rechts an. Das Chevron steht

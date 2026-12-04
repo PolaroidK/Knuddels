@@ -112,7 +112,7 @@ Die konkrete Abrechnung hängt vom tatsächlichen Betrieb ab.
 
 Die normale Vorschau kopiert oder veröffentlicht nichts automatisch. Vorbereitung,
 Bereitstellung und Live-Abgleich sind in
-[hosting/HOSTING.md](../firebase/hosting/HOSTING.md#bereitstellung-ausschließlich-auf-auftrag)
+[HOSTING.md](HOSTING.md#bereitstellung-ausschließlich-auf-auftrag)
 dokumentiert.
 
 ## Gemeinsamer Sendeplan aus Firebase und JSON

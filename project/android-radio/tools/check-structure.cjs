@@ -9,9 +9,9 @@ const locations = [
       'local.properties', 'keystore.properties', 'keystore.properties.example']],
   ['firebase', ['.firebase', 'functions', 'functions-read', 'functions-publish', 'functions-desktop', 'hosting',
     'rules-tests', 'test-support'], ['.firebaserc', 'firebase.json', 'firestore.rules',
-      'firestore.indexes.json', 'storage.rules', 'storage-cors.json', 'ANDROID-RELAY-SHARED-STATE.json', 'LIVE-STUDIO-WUNSCHWEITERLEITUNG.md']],
-  ['firebase/hosting', ['preview', 'public', 'templates'], ['HOSTING.md']],
-  ['assets', ['logos', 'icons', 'backgrounds', 'fonts', 'team', 'licenses'], ['manifest.json', 'ASSETS.md']],
+      'firestore.indexes.json', 'storage.rules', 'storage-cors.json', 'ANDROID-RELAY-SHARED-STATE.json']],
+  ['firebase/hosting', ['preview', 'public', 'templates'], []],
+  ['assets', ['logos', 'icons', 'backgrounds', 'fonts', 'team', 'licenses'], ['manifest.json']],
 ];
 
 function checkStructure(root) {

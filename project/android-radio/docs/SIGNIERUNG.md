@@ -24,7 +24,7 @@ GitHub-Secret. Ein berechtigter Klon enthält die Sicherung, aber kein Passwort.
 
 Voraussetzungen: GnuPG, JDK 21, Node.js 22, Python ab 3.11,
 Android SDK sowie unter Windows PowerShell und die freigegebene Firebase-Clientdatei gemäß
-[Build-Anleitung](../docs/ENTWICKLUNG.md). GnuPG muss über `PATH` erreichbar
+[Build-Anleitung](ENTWICKLUNG.md). GnuPG muss über `PATH` erreichbar
 sein; bei Git für Windows kann alternativ `SIGNING_GPG` auf die vorhandene
 `gpg.exe` zeigen. Aus dem Bereichsordner project/android-radio:
 

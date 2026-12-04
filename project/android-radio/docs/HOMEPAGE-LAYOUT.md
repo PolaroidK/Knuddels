@@ -54,7 +54,7 @@ Basisstile. `homepage-entry.js` verbindet die getrennten Komponenten
 für Navigation, Player, Lauftext, Sendeplan, Historie, Stationskontext und Konto.
 Die vorhandenen Fachereignisse, Datenquellen und Abrufintervalle bleiben erhalten.
 Der statisch erzeugte Einstieg vermeidet zusätzliche Laufzeitabrufe für Vorlagen.
-Der Pflegeweg steht unter [Hosting](../firebase/hosting/HOSTING.md).
+Der Pflegeweg steht unter [Hosting](HOSTING.md).
 
 ## Sendeplan: Wochenfenster und Abrufe
 
